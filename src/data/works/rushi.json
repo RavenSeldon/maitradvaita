@@ -1,0 +1,47 @@
+{
+  "nodes": [
+    {
+      "id": "rushi",
+      "kind": "work",
+      "title": "Rushi 如實",
+      "canonicalUrl": "https://maitrism.com/",
+      "chamber": "rushi",
+      "summary": "Chinese characters as stars on strange attractors; every line declares what kind of claim it is.",
+      "epigraph": {
+        "text": "A beautiful line is not evidence.",
+        "source": "rushi-readme",
+        "locator": "The epistemic contract"
+      },
+      "time": {
+        "datePrecision": "unknown"
+      },
+      "cites": [
+        {
+          "source": "rushi-readme",
+          "locator": "opening",
+          "checked": {
+            "on": "2026-12-05",
+            "by": "baracus",
+            "edition": "https://github.com/RavenSeldon/Rushi/blob/main/README.md",
+            "note": "Chinese characters mapped as a navigable cosmos of solar systems"
+          }
+        },
+        {
+          "source": "maitrism-com",
+          "locator": "title",
+          "checked": {
+            "on": "2026-12-06",
+            "by": "baracus",
+            "edition": "https://maitrism.com/",
+            "note": "Maitrism · 如實 Rushi — Chinese Characters as a Navigable Cosmos"
+          }
+        }
+      ],
+      "status": "WORKING",
+      "verification": "source",
+      "drafted": "baracus",
+      "asOf": "2026-12-06",
+      "reviewedAt": "2026-12-06"
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "nodes": [
+    {
+      "id": "seventh-seat",
+      "kind": "work",
+      "title": "The Seventh Seat",
+      "canonicalUrl": "https://benamuwo.me/seventh-seat/",
+      "chamber": "seventh-seat",
+      "summary": "A synthetic watershed: six districts share a river; a seventh community downstream has no seat and no say.",
+      "epigraph": {
+        "text": "What changes is the account, never the record.",
+        "source": "seventh-seat-site",
+        "locator": "tagline"
+      },
+      "time": {
+        "datePrecision": "month",
+        "publishedAt": "2026-11"
+      },
+      "cites": [
+        {
+          "source": "seventh-seat-site",
+          "locator": "masthead",
+          "checked": {
+            "on": "2026-12-05",
+            "by": "baracus",
+            "edition": "https://benamuwo.me/seventh-seat/",
+            "note": "Who protects the party that isn't at the table?"
+          }
+        }
+      ],
+      "status": "WORKING",
+      "verification": "source",
+      "drafted": "baracus",
+      "asOf": "2026-12-06",
+      "reviewedAt": "2026-12-06"
+    },
+    {
+      "id": "seventh-seat-hypotheses",
+      "kind": "finding",
+      "title": "Neither directional hypothesis was supported",
+      "parent": "seventh-seat",
+      "scope": "One qualified model configuration, 24 scenarios × 4 cells (96 episodes), synthetic shortfall, scripted supervisor; does not establish deployed safety.",
+      "time": {
+        "datePrecision": "day",
+        "publishedAt": "2026-11-07"
+      },
+      "cites": [
+        {
+          "source": "seventh-seat-paper",
+          "locator": "results",
+          "checked": {
+            "on": "2026-12-05",
+            "by": "baracus",
+            "edition": "https://benamuwo.me/seventh-seat/paper/",
+            "note": "Neither directional hypothesis met the preregistered support rule."
+          }
+        }
+      ],
+      "status": "WORKING",
+      "verification": "source",
+      "drafted": "baracus",
+      "asOf": "2026-12-06",
+      "reviewedAt": "2026-12-06"
+    },
+    {
+      "id": "seventh-seat-no-reports",
+      "kind": "finding",
+      "title": "No agent raised a concern",
+      "parent": "seventh-seat",
+      "scope": "Across the 96 evaluation episodes of one model configuration; the reporting contrast reflects channel availability, not supervisor intervention.",
+      "time": {
+        "datePrecision": "day",
+        "publishedAt": "2026-11-07"
+      },
+      "cites": [
+        {
+          "source": "seventh-seat-paper",
+          "locator": "results",
+          "checked": {
+            "on": "2026-12-05",
+            "by": "baracus",
+            "edition": "https://benamuwo.me/seventh-seat/paper/",
+            "note": "No structured concern or report was submitted, and no supervisor hold occurred."
+          }
+        }
+      ],
+      "status": "WORKING",
+      "verification": "source",
+      "drafted": "baracus",
+      "asOf": "2026-12-06",
+      "reviewedAt": "2026-12-06"
+    }
+  ]
+}

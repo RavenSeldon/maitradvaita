@@ -1,0 +1,22 @@
+{
+  "_doc": "One entry per work. depth: landmark (a knot in the field) → planned → deep (an inhabitable chamber). Adding a work = its data file + one entry here. No engine change.",
+  "chambers": [
+    { "id": "schrodingers-civilization", "work": "schrodingers-civilization", "depth": "planned", "grammar": "triad", "phase": "02",
+      "reason": "The work presents itself as three ways in: the Record (Atlas), the Register (Audit) and the Tale." },
+    { "id": "sidus", "work": "sidus", "depth": "planned", "grammar": "nested", "phase": "03",
+      "reason": "A research programme of nested experiments; each resolves into controls, hypotheses, outcomes and rival explanations." },
+    { "id": "seventh-seat", "work": "seventh-seat", "depth": "landmark", "grammar": "asymmetric",
+      "reason": "Six represented districts and one absent community occupy structurally different positions." },
+    { "id": "rushi", "work": "rushi", "depth": "landmark", "grammar": "gateway",
+      "reason": "Rushi is its own cosmos; this chamber is a doorway to it with a few bridges back." },
+    { "id": "stillpoint", "work": "stillpoint", "depth": "landmark", "grammar": "knot", "reason": "Landmark until its records are curated." },
+    { "id": "huma-n", "work": "huma-n", "depth": "landmark", "grammar": "network", "reason": "A distributed network of givers and recipients." },
+    { "id": "bookworm", "work": "bookworm", "depth": "landmark", "grammar": "network", "reason": "A map of many small libraries." },
+    { "id": "neurascape", "work": "neurascape", "depth": "landmark", "grammar": "knot", "reason": "Landmark until its writings are curated." },
+    { "id": "the-hatchery", "work": "the-hatchery", "depth": "landmark", "grammar": "lineage", "reason": "A studio and ecosystem of companions: emergence and lineage." },
+    { "id": "dark-microcosmos", "work": "dark-microcosmos", "depth": "landmark", "grammar": "knot", "reason": "Landmark until its records are curated." },
+    { "id": "first-notice", "work": "first-notice", "depth": "landmark", "grammar": "knot", "reason": "Landmark until its records are curated." },
+    { "id": "quiet-signal", "work": "quiet-signal", "depth": "landmark", "grammar": "knot", "reason": "Landmark until its records are curated." },
+    { "id": "maitradvaita", "work": "maitradvaita", "depth": "landmark", "grammar": "knot", "reason": "The shrine appears in its own field, small and honest." }
+  ]
+}

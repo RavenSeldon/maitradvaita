@@ -1,0 +1,31 @@
+{
+  "nodes": [
+    {
+      "id": "first-notice",
+      "kind": "work",
+      "title": "First Notice",
+      "canonicalUrl": "https://benamuwo.me/first-notice/",
+      "summary": "A proposed Canadian protocol for early notification of AI-agent incidents.",
+      "time": {
+        "datePrecision": "unknown"
+      },
+      "cites": [
+        {
+          "source": "benamuwo-com",
+          "locator": "First Notice",
+          "checked": {
+            "on": "2026-12-06",
+            "by": "baracus",
+            "edition": "https://benamuwo.com/",
+            "note": "A proposed Canadian protocol for early notification of AI-agent incidents."
+          }
+        }
+      ],
+      "status": "WORKING",
+      "verification": "source",
+      "drafted": "baracus",
+      "asOf": "2026-12-06",
+      "reviewedAt": "2026-12-06"
+    }
+  ]
+}

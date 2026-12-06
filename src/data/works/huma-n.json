@@ -1,0 +1,47 @@
+{
+  "nodes": [
+    {
+      "id": "huma-n",
+      "kind": "work",
+      "title": "The HUMA-N Project",
+      "canonicalUrl": "https://humanproject.vercel.app/",
+      "summary": "A month-long giving drive in Vancouver. Gifts went to the Evelyne Saller Centre, public libraries, the SPCA and more.",
+      "epigraph": {
+        "text": "Our Community is our Ecology.",
+        "source": "human-site",
+        "locator": "intro"
+      },
+      "time": {
+        "datePrecision": "year",
+        "publishedAt": "2026"
+      },
+      "cites": [
+        {
+          "source": "human-site",
+          "locator": "intro",
+          "checked": {
+            "on": "2026-12-05",
+            "by": "baracus",
+            "edition": "https://humanproject.vercel.app/",
+            "note": "Help U, Me, All of us, Now."
+          }
+        },
+        {
+          "source": "benamuwo-com",
+          "locator": "The HUMA-N Project",
+          "checked": {
+            "on": "2026-12-06",
+            "by": "baracus",
+            "edition": "https://benamuwo.com/",
+            "note": "A scrapbook of a donation drive."
+          }
+        }
+      ],
+      "status": "WORKING",
+      "verification": "source",
+      "drafted": "baracus",
+      "asOf": "2026-12-06",
+      "reviewedAt": "2026-12-06"
+    }
+  ]
+}

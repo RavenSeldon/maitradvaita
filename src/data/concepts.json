@@ -1,0 +1,102 @@
+{
+  "nodes": [
+    {
+      "id": "method-preregistration",
+      "kind": "method",
+      "title": "Preregistration",
+      "summary": "Fixing hypotheses or claim families before results are seen.",
+      "time": {
+        "datePrecision": "unknown"
+      },
+      "cites": [
+        {
+          "source": "schrociv-site",
+          "locator": "02 / Atlas",
+          "checked": {
+            "on": "2026-12-05",
+            "by": "baracus",
+            "edition": "https://benamuwo.me/schrodingers_civ/",
+            "note": "A preregistered audit"
+          }
+        },
+        {
+          "source": "seventh-seat-paper",
+          "locator": "results",
+          "checked": {
+            "on": "2026-12-05",
+            "by": "baracus",
+            "edition": "https://benamuwo.me/seventh-seat/paper/",
+            "note": "the preregistered support rule"
+          }
+        }
+      ],
+      "status": "WORKING",
+      "verification": "source",
+      "drafted": "baracus",
+      "asOf": "2026-12-06",
+      "reviewedAt": "2026-12-06"
+    },
+    {
+      "id": "method-two-clocks",
+      "kind": "method",
+      "title": "Two clocks",
+      "summary": "Faithful when published, versus stale as the record changed.",
+      "time": {
+        "datePrecision": "unknown"
+      },
+      "cites": [
+        {
+          "source": "schrociv-site",
+          "locator": "02 / Atlas",
+          "checked": {
+            "on": "2026-12-05",
+            "by": "baracus",
+            "edition": "https://benamuwo.me/schrodingers_civ/",
+            "note": "Two clocks distinguish what was faithful when published from what became stale as the record changed."
+          }
+        }
+      ],
+      "status": "WORKING",
+      "verification": "source",
+      "drafted": "baracus",
+      "asOf": "2026-12-06",
+      "reviewedAt": "2026-12-06"
+    },
+    {
+      "id": "concept-maitradvaita",
+      "kind": "concept",
+      "title": "Maitrādvaita",
+      "summary": "Ben Amuwo's coinage. No outside usage was found as of Dec 2026.",
+      "time": {
+        "datePrecision": "unknown"
+      },
+      "cites": [
+        {
+          "source": "neurascape",
+          "locator": "post list",
+          "checked": {
+            "on": "2026-12-06",
+            "by": "baracus",
+            "edition": "https://benamuwo.me/",
+            "note": "Maitrism | Maitrādvaita"
+          }
+        },
+        {
+          "source": "rushi-readme",
+          "locator": "Compound readings",
+          "checked": {
+            "on": "2026-12-05",
+            "by": "baracus",
+            "edition": "https://github.com/RavenSeldon/Rushi/blob/main/README.md",
+            "note": "Maitrādvaita now relates 愛 to 不二, remains an OPEN QUESTION / Original Interpretation"
+          }
+        }
+      ],
+      "status": "WORKING",
+      "verification": "source",
+      "drafted": "baracus",
+      "asOf": "2026-12-06",
+      "reviewedAt": "2026-12-06"
+    }
+  ]
+}

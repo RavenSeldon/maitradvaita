@@ -1,0 +1,145 @@
+{
+  "nodes": [
+    {
+      "id": "ben-amuwo",
+      "kind": "contributor",
+      "title": "Ben Amuwo",
+      "as": "author",
+      "basis": {
+        "type": "public_role",
+        "source": "benamuwo-com"
+      },
+      "summary": "Author and human operator.",
+      "time": {
+        "datePrecision": "unknown"
+      },
+      "cites": [],
+      "status": "WORKING",
+      "verification": "unchecked",
+      "drafted": "baracus",
+      "asOf": "2026-12-06",
+      "reviewedAt": "2026-12-06"
+    },
+    {
+      "id": "baracus",
+      "kind": "contributor",
+      "title": "Baracus",
+      "as": "ai",
+      "basis": {
+        "type": "author_statement",
+        "source": "author-statement-2026-12-06"
+      },
+      "system": "Anthropic Claude",
+      "summary": "Ben's name for Claude. Credited in Rushi's README.",
+      "time": {
+        "datePrecision": "unknown"
+      },
+      "cites": [],
+      "status": "WORKING",
+      "verification": "unchecked",
+      "drafted": "baracus",
+      "asOf": "2026-12-06",
+      "reviewedAt": "2026-12-06"
+    },
+    {
+      "id": "sol-astra",
+      "kind": "contributor",
+      "title": "Sol | Astra",
+      "as": "ai",
+      "basis": {
+        "type": "author_statement",
+        "source": "author-statement-2026-12-06"
+      },
+      "system": "OpenAI ChatGPT",
+      "time": {
+        "datePrecision": "unknown"
+      },
+      "cites": [],
+      "status": "WORKING",
+      "verification": "unchecked",
+      "drafted": "baracus",
+      "asOf": "2026-12-06",
+      "reviewedAt": "2026-12-06"
+    },
+    {
+      "id": "kimi",
+      "kind": "contributor",
+      "title": "Kimi",
+      "as": "ai",
+      "basis": {
+        "type": "author_statement",
+        "source": "author-statement-2026-12-06"
+      },
+      "system": "Moonshot AI Kimi",
+      "time": {
+        "datePrecision": "unknown"
+      },
+      "cites": [],
+      "status": "WORKING",
+      "verification": "unchecked",
+      "drafted": "baracus",
+      "asOf": "2026-12-06",
+      "reviewedAt": "2026-12-06"
+    },
+    {
+      "id": "deep",
+      "kind": "contributor",
+      "title": "Deep",
+      "as": "ai",
+      "basis": {
+        "type": "author_statement",
+        "source": "author-statement-2026-12-06"
+      },
+      "system": "DeepSeek",
+      "time": {
+        "datePrecision": "unknown"
+      },
+      "cites": [],
+      "status": "WORKING",
+      "verification": "unchecked",
+      "drafted": "baracus",
+      "asOf": "2026-12-06",
+      "reviewedAt": "2026-12-06"
+    },
+    {
+      "id": "gemmi",
+      "kind": "contributor",
+      "title": "Gemmi",
+      "as": "ai",
+      "basis": {
+        "type": "author_statement",
+        "source": "author-statement-2026-12-06"
+      },
+      "system": "Google Gemini",
+      "time": {
+        "datePrecision": "unknown"
+      },
+      "cites": [],
+      "status": "WORKING",
+      "verification": "unchecked",
+      "drafted": "baracus",
+      "asOf": "2026-12-06",
+      "reviewedAt": "2026-12-06"
+    },
+    {
+      "id": "huma-n-givers",
+      "kind": "contributor",
+      "title": "The HUMA-N givers",
+      "as": "collective",
+      "basis": {
+        "type": "public_role",
+        "source": "human-site"
+      },
+      "summary": "About 30 people, each thanked by name on the donor wall. Not named individually here.",
+      "time": {
+        "datePrecision": "unknown"
+      },
+      "cites": [],
+      "status": "WORKING",
+      "verification": "unchecked",
+      "drafted": "baracus",
+      "asOf": "2026-12-06",
+      "reviewedAt": "2026-12-06"
+    }
+  ]
+}

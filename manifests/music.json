@@ -1,0 +1,128 @@
+{
+  "_doc": "Add a track: put the file in public/audio/, add an entry here, run npm run check. No engine change. Only original, licensed or authorised audio. A streaming subscription is not a licence to host.",
+  "defaults": {
+    "autoplay": false,
+    "volume": 0.35,
+    "rememberPreference": true
+  },
+  "tracks": [
+    {
+      "id": "01_01-fission",
+      "title": "Fission",
+      "artist": "Rushi soundtrack · artist not recorded",
+      "src": "/audio/01_01-fission.m4a",
+      "regions": [
+        "field"
+      ],
+      "gain": 1,
+      "loop": false,
+      "licence": "Reused from the user’s local Rushi project at the user’s request for this local palace. Original artist and redistribution licence are not recorded; no new public licence is asserted.",
+      "creditUrl": null
+    },
+    {
+      "id": "02_02-sirens",
+      "title": "Sirens",
+      "artist": "Rushi soundtrack · artist not recorded",
+      "src": "/audio/02_02-sirens.m4a",
+      "regions": [
+        "field"
+      ],
+      "gain": 1,
+      "loop": false,
+      "licence": "Reused from the user’s local Rushi project at the user’s request for this local palace. Original artist and redistribution licence are not recorded; no new public licence is asserted.",
+      "creditUrl": null
+    },
+    {
+      "id": "03_03-mercury",
+      "title": "Mercury",
+      "artist": "Rushi soundtrack · artist not recorded",
+      "src": "/audio/03_03-mercury.m4a",
+      "regions": [
+        "field"
+      ],
+      "gain": 1,
+      "loop": false,
+      "licence": "Reused from the user’s local Rushi project at the user’s request for this local palace. Original artist and redistribution licence are not recorded; no new public licence is asserted.",
+      "creditUrl": null
+    },
+    {
+      "id": "04_04-lament",
+      "title": "Lament",
+      "artist": "Rushi soundtrack · artist not recorded",
+      "src": "/audio/04_04-lament.m4a",
+      "regions": [
+        "field"
+      ],
+      "gain": 1,
+      "loop": false,
+      "licence": "Reused from the user’s local Rushi project at the user’s request for this local palace. Original artist and redistribution licence are not recorded; no new public licence is asserted.",
+      "creditUrl": null
+    },
+    {
+      "id": "04a_04a-good",
+      "title": "Good",
+      "artist": "Rushi soundtrack · artist not recorded",
+      "src": "/audio/04a_04a-good.m4a",
+      "regions": [
+        "field"
+      ],
+      "gain": 1,
+      "loop": false,
+      "licence": "Reused from the user’s local Rushi project at the user’s request for this local palace. Original artist and redistribution licence are not recorded; no new public licence is asserted.",
+      "creditUrl": null
+    },
+    {
+      "id": "05_05-mind_loaded",
+      "title": "Mind Loaded",
+      "artist": "Rushi soundtrack · artist not recorded",
+      "src": "/audio/05_05-mind_loaded.m4a",
+      "regions": [
+        "field"
+      ],
+      "gain": 1,
+      "loop": false,
+      "licence": "Reused from the user’s local Rushi project at the user’s request for this local palace. Original artist and redistribution licence are not recorded; no new public licence is asserted.",
+      "creditUrl": null
+    },
+    {
+      "id": "05a_05a-requiem",
+      "title": "Requiem",
+      "artist": "Rushi soundtrack · artist not recorded",
+      "src": "/audio/05a_05a-requiem.m4a",
+      "regions": [
+        "field"
+      ],
+      "gain": 1,
+      "loop": false,
+      "licence": "Reused from the user’s local Rushi project at the user’s request for this local palace. Original artist and redistribution licence are not recorded; no new public licence is asserted.",
+      "creditUrl": null
+    },
+    {
+      "id": "06_06-listen",
+      "title": "Listen",
+      "artist": "Rushi soundtrack · artist not recorded",
+      "src": "/audio/06_06-listen.m4a",
+      "regions": [
+        "field"
+      ],
+      "gain": 1,
+      "loop": false,
+      "licence": "Reused from the user’s local Rushi project at the user’s request for this local palace. Original artist and redistribution licence are not recorded; no new public licence is asserted.",
+      "creditUrl": null
+    }
+  ],
+  "_example": {
+    "id": "ambient-001",
+    "title": "Track title",
+    "artist": "Artist",
+    "src": "/audio/ambient-001.mp3",
+    "regions": [
+      "field",
+      "sidus"
+    ],
+    "gain": 0.65,
+    "loop": true,
+    "licence": "Who holds the rights and what permits hosting",
+    "creditUrl": null
+  }
+}

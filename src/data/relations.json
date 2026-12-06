@@ -1,0 +1,636 @@
+{
+  "relations": [
+    {
+      "id": "ben-authored-schrodingers-civilization",
+      "family": "CONTRIBUTION",
+      "subtype": "authored",
+      "from": "ben-amuwo",
+      "to": "schrodingers-civilization",
+      "note": "Author.",
+      "cites": [
+        {
+          "source": "schrociv-site",
+          "locator": "masthead",
+          "checked": {
+            "on": "2026-12-05",
+            "by": "baracus",
+            "edition": "https://benamuwo.me/schrodingers_civ/",
+            "note": "Benjamin Amuwo"
+          }
+        }
+      ],
+      "status": "WORKING",
+      "verification": "source",
+      "drafted": "baracus",
+      "asOf": "2026-12-06",
+      "reviewedAt": "2026-12-06"
+    },
+    {
+      "id": "ben-authored-seventh-seat",
+      "family": "CONTRIBUTION",
+      "subtype": "authored",
+      "from": "ben-amuwo",
+      "to": "seventh-seat",
+      "note": "Author.",
+      "cites": [
+        {
+          "source": "seventh-seat-site",
+          "locator": "byline",
+          "checked": {
+            "on": "2026-12-05",
+            "by": "baracus",
+            "edition": "https://benamuwo.me/seventh-seat/",
+            "note": "Benjamin Amuwo, independent researcher (byline)"
+          }
+        }
+      ],
+      "status": "WORKING",
+      "verification": "source",
+      "drafted": "baracus",
+      "asOf": "2026-12-06",
+      "reviewedAt": "2026-12-06"
+    },
+    {
+      "id": "ben-authored-sidus",
+      "family": "CONTRIBUTION",
+      "subtype": "authored",
+      "from": "ben-amuwo",
+      "to": "sidus",
+      "note": "Author of the research programme.",
+      "cites": [
+        {
+          "source": "benamuwo-com",
+          "locator": "Sīdus",
+          "checked": {
+            "on": "2026-12-06",
+            "by": "baracus",
+            "edition": "https://benamuwo.com/",
+            "note": "independent computational research"
+          }
+        }
+      ],
+      "status": "WORKING",
+      "verification": "source",
+      "drafted": "baracus",
+      "asOf": "2026-12-06",
+      "reviewedAt": "2026-12-06"
+    },
+    {
+      "id": "ben-authored-rushi",
+      "family": "CONTRIBUTION",
+      "subtype": "authored",
+      "from": "ben-amuwo",
+      "to": "rushi",
+      "note": "Author.",
+      "cites": [
+        {
+          "source": "rushi-readme",
+          "locator": "footer",
+          "checked": {
+            "on": "2026-12-05",
+            "by": "baracus",
+            "edition": "https://github.com/RavenSeldon/Rushi/blob/main/README.md",
+            "note": "A project by Ben Amuwo"
+          }
+        }
+      ],
+      "status": "WORKING",
+      "verification": "source",
+      "drafted": "baracus",
+      "asOf": "2026-12-06",
+      "reviewedAt": "2026-12-06"
+    },
+    {
+      "id": "ben-developed-stillpoint",
+      "family": "CONTRIBUTION",
+      "subtype": "developed",
+      "from": "ben-amuwo",
+      "to": "stillpoint",
+      "note": "Developer.",
+      "cites": [
+        {
+          "source": "benamuwo-com",
+          "locator": "Chess for All",
+          "checked": {
+            "on": "2026-12-06",
+            "by": "baracus",
+            "edition": "https://benamuwo.com/",
+            "note": "links ravenseldon.github.io/stillpoint-chess"
+          }
+        }
+      ],
+      "status": "WORKING",
+      "verification": "source",
+      "drafted": "baracus",
+      "asOf": "2026-12-06",
+      "reviewedAt": "2026-12-06"
+    },
+    {
+      "id": "ben-authored-neurascape",
+      "family": "CONTRIBUTION",
+      "subtype": "authored",
+      "from": "ben-amuwo",
+      "to": "neurascape",
+      "note": "Author.",
+      "cites": [
+        {
+          "source": "neurascape",
+          "locator": "header",
+          "checked": {
+            "on": "2026-12-06",
+            "by": "baracus",
+            "edition": "https://benamuwo.me/",
+            "note": "Mental Playground and Digital sanctuary of Ben Amuwo."
+          }
+        }
+      ],
+      "status": "WORKING",
+      "verification": "source",
+      "drafted": "baracus",
+      "asOf": "2026-12-06",
+      "reviewedAt": "2026-12-06"
+    },
+    {
+      "id": "ben-developed-bookworm",
+      "family": "CONTRIBUTION",
+      "subtype": "developed",
+      "from": "ben-amuwo",
+      "to": "bookworm",
+      "note": "Developer.",
+      "cites": [
+        {
+          "source": "benamuwo-com",
+          "locator": "Bookworm",
+          "checked": {
+            "on": "2026-12-06",
+            "by": "baracus",
+            "edition": "https://benamuwo.com/",
+            "note": "listed among his projects"
+          }
+        }
+      ],
+      "status": "WORKING",
+      "verification": "source",
+      "drafted": "baracus",
+      "asOf": "2026-12-06",
+      "reviewedAt": "2026-12-06"
+    },
+    {
+      "id": "ben-developed-the-hatchery",
+      "family": "CONTRIBUTION",
+      "subtype": "developed",
+      "from": "ben-amuwo",
+      "to": "the-hatchery",
+      "note": "Listed among his projects; exact role to confirm.",
+      "cites": [
+        {
+          "source": "benamuwo-com",
+          "locator": "The Hatchery",
+          "checked": {
+            "on": "2026-12-06",
+            "by": "baracus",
+            "edition": "https://benamuwo.com/",
+            "note": "listed among his projects"
+          }
+        }
+      ],
+      "status": "WORKING",
+      "verification": "source",
+      "drafted": "baracus",
+      "asOf": "2026-12-06",
+      "reviewedAt": "2026-12-06"
+    },
+    {
+      "id": "ben-developed-dark-microcosmos",
+      "family": "CONTRIBUTION",
+      "subtype": "developed",
+      "from": "ben-amuwo",
+      "to": "dark-microcosmos",
+      "note": "Listed among his projects; exact role to confirm.",
+      "cites": [
+        {
+          "source": "benamuwo-com",
+          "locator": "The Dark Microcosmos",
+          "checked": {
+            "on": "2026-12-06",
+            "by": "baracus",
+            "edition": "https://benamuwo.com/",
+            "note": "listed among his projects"
+          }
+        }
+      ],
+      "status": "WORKING",
+      "verification": "source",
+      "drafted": "baracus",
+      "asOf": "2026-12-06",
+      "reviewedAt": "2026-12-06"
+    },
+    {
+      "id": "ben-authored-first-notice",
+      "family": "CONTRIBUTION",
+      "subtype": "authored",
+      "from": "ben-amuwo",
+      "to": "first-notice",
+      "note": "Listed among his projects; exact role to confirm.",
+      "cites": [
+        {
+          "source": "benamuwo-com",
+          "locator": "First Notice",
+          "checked": {
+            "on": "2026-12-06",
+            "by": "baracus",
+            "edition": "https://benamuwo.com/",
+            "note": "listed among his projects"
+          }
+        }
+      ],
+      "status": "WORKING",
+      "verification": "source",
+      "drafted": "baracus",
+      "asOf": "2026-12-06",
+      "reviewedAt": "2026-12-06"
+    },
+    {
+      "id": "ben-developed-quiet-signal",
+      "family": "CONTRIBUTION",
+      "subtype": "developed",
+      "from": "ben-amuwo",
+      "to": "quiet-signal",
+      "note": "Listed among his projects; exact role to confirm.",
+      "cites": [
+        {
+          "source": "benamuwo-com",
+          "locator": "The Quiet Signal",
+          "checked": {
+            "on": "2026-12-06",
+            "by": "baracus",
+            "edition": "https://benamuwo.com/",
+            "note": "listed among his projects"
+          }
+        }
+      ],
+      "status": "WORKING",
+      "verification": "source",
+      "drafted": "baracus",
+      "asOf": "2026-12-06",
+      "reviewedAt": "2026-12-06"
+    },
+    {
+      "id": "ben-authored-maitradvaita",
+      "family": "CONTRIBUTION",
+      "subtype": "authored",
+      "from": "ben-amuwo",
+      "to": "maitradvaita",
+      "note": "Author; the project is reserved for him to name.",
+      "cites": [
+        {
+          "source": "lineage",
+          "locator": "Timeline"
+        }
+      ],
+      "status": "WORKING",
+      "verification": "unchecked",
+      "drafted": "baracus",
+      "asOf": "2026-12-06",
+      "reviewedAt": "2026-12-06"
+    },
+    {
+      "id": "ben-contributed-huma-n",
+      "family": "CONTRIBUTION",
+      "subtype": "contributed",
+      "from": "ben-amuwo",
+      "to": "huma-n",
+      "note": "Listed among his work. The scrapbook credits the Loving Kindness Collective; his exact role is to confirm.",
+      "status": "OPEN_QUESTION",
+      "statusNote": "Exact role (organizer? founder?) not stated on the public page.",
+      "cites": [
+        {
+          "source": "benamuwo-com",
+          "locator": "The HUMA-N Project",
+          "checked": {
+            "on": "2026-12-06",
+            "by": "baracus",
+            "edition": "https://benamuwo.com/",
+            "note": "listed among his work"
+          }
+        }
+      ],
+      "verification": "source",
+      "drafted": "baracus",
+      "asOf": "2026-12-06",
+      "reviewedAt": "2026-12-06"
+    },
+    {
+      "id": "baracus-drafted-rushi",
+      "family": "CONTRIBUTION",
+      "subtype": "drafted_with",
+      "from": "baracus",
+      "to": "rushi",
+      "note": "\"Built with Baracus — Ben's name for Claude, the AI collaborator.\"",
+      "cites": [
+        {
+          "source": "rushi-readme",
+          "locator": "footer",
+          "checked": {
+            "on": "2026-12-05",
+            "by": "baracus",
+            "edition": "https://github.com/RavenSeldon/Rushi/blob/main/README.md",
+            "note": "built with Baracus"
+          }
+        }
+      ],
+      "status": "WORKING",
+      "verification": "source",
+      "drafted": "baracus",
+      "asOf": "2026-12-06",
+      "reviewedAt": "2026-12-06"
+    },
+    {
+      "id": "baracus-drafted-maitradvaita",
+      "family": "CONTRIBUTION",
+      "subtype": "drafted_with",
+      "from": "baracus",
+      "to": "maitradvaita",
+      "note": "Drafted the spec, the concept study and this foundation.",
+      "cites": [
+        {
+          "source": "lineage",
+          "locator": "Timeline, steps 2, 4, 6, 9, 11, 12"
+        }
+      ],
+      "status": "WORKING",
+      "verification": "unchecked",
+      "drafted": "baracus",
+      "asOf": "2026-12-06",
+      "reviewedAt": "2026-12-06"
+    },
+    {
+      "id": "sol-astra-reviewed-maitradvaita",
+      "family": "CONTRIBUTION",
+      "subtype": "reviewed",
+      "from": "sol-astra",
+      "to": "maitradvaita",
+      "note": "Drafted the original framework, the \"Unnamed Child\" synthesis and the v0.3 architectural review.",
+      "cites": [
+        {
+          "source": "lineage",
+          "locator": "Timeline, steps 1, 7, 12"
+        }
+      ],
+      "status": "WORKING",
+      "verification": "unchecked",
+      "drafted": "baracus",
+      "asOf": "2026-12-06",
+      "reviewedAt": "2026-12-06"
+    },
+    {
+      "id": "givers-gave-huma-n",
+      "family": "CONTRIBUTION",
+      "subtype": "gave",
+      "from": "huma-n-givers",
+      "to": "huma-n",
+      "note": "The drive was their giving.",
+      "cites": [
+        {
+          "source": "human-site",
+          "locator": "Our Community of Generous Donors",
+          "checked": {
+            "on": "2026-12-05",
+            "by": "baracus",
+            "edition": "https://humanproject.vercel.app/",
+            "note": "each one of you has sown a seed"
+          }
+        }
+      ],
+      "status": "WORKING",
+      "verification": "source",
+      "drafted": "baracus",
+      "asOf": "2026-12-06",
+      "reviewedAt": "2026-12-06"
+    },
+    {
+      "id": "atlas-uses-preregistration",
+      "family": "METHODOLOGICAL",
+      "subtype": "uses_method",
+      "from": "schrociv-atlas",
+      "to": "method-preregistration",
+      "note": "The Atlas was preregistered.",
+      "cites": [
+        {
+          "source": "schrociv-site",
+          "locator": "02 / Atlas",
+          "checked": {
+            "on": "2026-12-05",
+            "by": "baracus",
+            "edition": "https://benamuwo.me/schrodingers_civ/",
+            "note": "A preregistered audit"
+          }
+        }
+      ],
+      "status": "WORKING",
+      "verification": "source",
+      "drafted": "baracus",
+      "asOf": "2026-12-06",
+      "reviewedAt": "2026-12-06"
+    },
+    {
+      "id": "seventh-seat-uses-preregistration",
+      "family": "METHODOLOGICAL",
+      "subtype": "uses_method",
+      "from": "seventh-seat",
+      "to": "method-preregistration",
+      "note": "Hypotheses were judged against a preregistered support rule.",
+      "cites": [
+        {
+          "source": "seventh-seat-paper",
+          "locator": "results",
+          "checked": {
+            "on": "2026-12-05",
+            "by": "baracus",
+            "edition": "https://benamuwo.me/seventh-seat/paper/",
+            "note": "the preregistered support rule"
+          }
+        }
+      ],
+      "status": "WORKING",
+      "verification": "source",
+      "drafted": "baracus",
+      "asOf": "2026-12-06",
+      "reviewedAt": "2026-12-06"
+    },
+    {
+      "id": "e1-uses-preregistration",
+      "family": "METHODOLOGICAL",
+      "subtype": "uses_method",
+      "from": "sidus-e1",
+      "to": "method-preregistration",
+      "note": "Claim families were registered before confirmation.",
+      "cites": [
+        {
+          "source": "sidus-results",
+          "locator": "6 November 2026",
+          "checked": {
+            "on": "2026-12-05",
+            "by": "baracus",
+            "edition": "https://sidus.quest/#/results",
+            "note": "RC4's four registered claim families"
+          }
+        }
+      ],
+      "status": "WORKING",
+      "verification": "source",
+      "drafted": "baracus",
+      "asOf": "2026-12-06",
+      "reviewedAt": "2026-12-06"
+    },
+    {
+      "id": "atlas-uses-two-clocks",
+      "family": "METHODOLOGICAL",
+      "subtype": "uses_method",
+      "from": "schrociv-atlas",
+      "to": "method-two-clocks",
+      "note": "The Atlas reads each article on two clocks.",
+      "cites": [
+        {
+          "source": "schrociv-site",
+          "locator": "02 / Atlas",
+          "checked": {
+            "on": "2026-12-05",
+            "by": "baracus",
+            "edition": "https://benamuwo.me/schrodingers_civ/",
+            "note": "Two clocks distinguish what was faithful when published from what became stale"
+          }
+        }
+      ],
+      "status": "WORKING",
+      "verification": "source",
+      "drafted": "baracus",
+      "asOf": "2026-12-06",
+      "reviewedAt": "2026-12-06"
+    },
+    {
+      "id": "essay-names-maitradvaita",
+      "family": "DOCUMENTARY",
+      "subtype": "names_concept",
+      "from": "neurascape-maitrism-essay",
+      "to": "concept-maitradvaita",
+      "note": "The essay names Maitrādvaita in its title.",
+      "cites": [
+        {
+          "source": "neurascape",
+          "locator": "post list",
+          "checked": {
+            "on": "2026-12-06",
+            "by": "baracus",
+            "edition": "https://benamuwo.me/",
+            "note": "Maitrism | Maitrādvaita"
+          }
+        }
+      ],
+      "status": "WORKING",
+      "verification": "source",
+      "drafted": "baracus",
+      "asOf": "2026-12-06",
+      "reviewedAt": "2026-12-06"
+    },
+    {
+      "id": "rushi-names-maitradvaita",
+      "family": "DOCUMENTARY",
+      "subtype": "names_concept",
+      "from": "rushi",
+      "to": "concept-maitradvaita",
+      "note": "Rushi holds Maitrādvaita as an open question relating 愛 to 不二.",
+      "cites": [
+        {
+          "source": "rushi-readme",
+          "locator": "Compound readings",
+          "checked": {
+            "on": "2026-12-05",
+            "by": "baracus",
+            "edition": "https://github.com/RavenSeldon/Rushi/blob/main/README.md",
+            "note": "Maitrādvaita now relates 愛 to 不二"
+          }
+        }
+      ],
+      "status": "WORKING",
+      "verification": "source",
+      "drafted": "baracus",
+      "asOf": "2026-12-06",
+      "reviewedAt": "2026-12-06"
+    },
+    {
+      "id": "e0a-parallels-no-reports",
+      "family": "STRUCTURAL_ANALOGY",
+      "subtype": "cross_domain_parallel",
+      "from": "sidus-e0a",
+      "to": "seventh-seat-no-reports",
+      "note": "Information was present and went unused: a control carrying the information gave no behavioural benefit; agents with a reporting channel never reported.",
+      "caveat": "A structural analogy across two experiments, not an empirical generalisation from one to the other.",
+      "cites": [],
+      "status": "WORKING",
+      "verification": "unchecked",
+      "drafted": "baracus",
+      "asOf": "2026-12-06",
+      "reviewedAt": "2026-12-06"
+    },
+    {
+      "id": "two-clocks-parallels-stillpoint",
+      "family": "STRUCTURAL_ANALOGY",
+      "subtype": "comparable_pattern",
+      "from": "method-two-clocks",
+      "to": "stillpoint",
+      "note": "Both keep the original record instead of rewriting it.",
+      "caveat": "A research method and a training app: the likeness is in stance, not mechanism.",
+      "cites": [],
+      "status": "WORKING",
+      "verification": "unchecked",
+      "drafted": "baracus",
+      "asOf": "2026-12-06",
+      "reviewedAt": "2026-12-06"
+    },
+    {
+      "id": "downstream-reading",
+      "family": "ORIGINAL_INTERPRETATION",
+      "subtype": "philosophical_reading",
+      "from": "seventh-seat",
+      "to": "huma-n",
+      "note": "The party downstream: a synthetic village with no seat, and a real neighbourhood that received the gifts.",
+      "caveat": "The author's reading, not a finding of either work.",
+      "cites": [],
+      "status": "WORKING",
+      "verification": "unchecked",
+      "drafted": "baracus",
+      "asOf": "2026-12-06",
+      "reviewedAt": "2026-12-06"
+    },
+    {
+      "id": "seed-of-consent",
+      "family": "ORIGINAL_INTERPRETATION",
+      "subtype": "philosophical_reading",
+      "from": "neurascape-reflections-17",
+      "to": "concept-maitradvaita",
+      "note": "A 17-year-old's refusal to impose, read as an early form of an ethic of consent.",
+      "caveat": "Interpretation only; no influence is shown.",
+      "cites": [],
+      "status": "WORKING",
+      "verification": "unchecked",
+      "drafted": "baracus",
+      "asOf": "2026-12-06",
+      "reviewedAt": "2026-12-06"
+    },
+    {
+      "id": "still-point-echo",
+      "family": "MOTIF",
+      "subtype": "symbolic_echo",
+      "from": "motif-still-point",
+      "to": "stillpoint",
+      "note": "The centre of the field and the chess trainer share a name for stillness.",
+      "cites": [],
+      "status": "WORKING",
+      "verification": "unchecked",
+      "drafted": "baracus",
+      "asOf": "2026-12-06",
+      "reviewedAt": "2026-12-06"
+    }
+  ]
+}

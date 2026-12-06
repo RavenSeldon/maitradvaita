@@ -1,0 +1,14 @@
+import { mkdir, cp, writeFile } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
+import { join } from 'node:path';
+import { loadData } from '../src/core/load.js';
+import { readManifest } from '../src/core/manifests.js';
+
+const root = fileURLToPath(new URL('../', import.meta.url));
+const out = join(root, 'dist');
+await mkdir(out, { recursive: true });
+for (const file of ['index.html', 'src/app', 'src/core', 'public', 'docs', 'src/data', 'manifests']) {
+  await cp(join(root, file), join(out, file), { recursive: true });
+}
+await writeFile(join(out, 'data.json'), JSON.stringify({ ...loadData(), chambers: readManifest('chambers').chambers, music: readManifest('music') }));
+console.log('Built the palace in dist/ · static, self-contained, no runtime dependencies.');

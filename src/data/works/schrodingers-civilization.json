@@ -1,0 +1,125 @@
+{
+  "nodes": [
+    {
+      "id": "schrodingers-civilization",
+      "kind": "work",
+      "title": "Schrödinger's Civilization",
+      "canonicalUrl": "https://benamuwo.me/schrodingers_civ/",
+      "summary": "What survives the telling? A study of claim transmission, an audit of the language behind it, and the story of the people who carried the work.",
+      "chamber": "schrodingers-civilization",
+      "epigraph": {
+        "text": "The poetry must be preserved, but the facts more fiercely.",
+        "source": "schrociv-site",
+        "locator": "The Translator's Tale, Prologue (quoted on the project page)"
+      },
+      "time": {
+        "datePrecision": "month",
+        "publishedAt": "2026-09"
+      },
+      "cites": [
+        {
+          "source": "schrociv-site",
+          "locator": "masthead",
+          "checked": {
+            "on": "2026-12-05",
+            "by": "baracus",
+            "edition": "https://benamuwo.me/schrodingers_civ/",
+            "note": "Benjamin Amuwo · AI Incident Response Sprint · September 2026"
+          }
+        }
+      ],
+      "status": "WORKING",
+      "verification": "source",
+      "drafted": "baracus",
+      "asOf": "2026-12-06",
+      "reviewedAt": "2026-12-06"
+    },
+    {
+      "id": "schrociv-audit",
+      "kind": "artifact",
+      "title": "Minded-Language Audit v1.0",
+      "parent": "schrodingers-civilization",
+      "role": "register",
+      "summary": "Four tiers of vocabulary, a publication boundary, and the limits of what a lexical audit can tell us.",
+      "time": {
+        "datePrecision": "month",
+        "publishedAt": "2026-09"
+      },
+      "cites": [
+        {
+          "source": "schrociv-site",
+          "locator": "01 / Audit",
+          "checked": {
+            "on": "2026-12-05",
+            "by": "baracus",
+            "edition": "https://benamuwo.me/schrodingers_civ/",
+            "note": "Who is speaking when a Worker speaks?"
+          }
+        }
+      ],
+      "status": "WORKING",
+      "verification": "source",
+      "drafted": "baracus",
+      "asOf": "2026-12-06",
+      "reviewedAt": "2026-12-06"
+    },
+    {
+      "id": "schrociv-atlas",
+      "kind": "artifact",
+      "title": "Claim Transmission Atlas v1.0",
+      "parent": "schrodingers-civilization",
+      "role": "record",
+      "summary": "How faithfully did the press transmit the record?",
+      "time": {
+        "datePrecision": "month",
+        "publishedAt": "2026-09"
+      },
+      "cites": [
+        {
+          "source": "schrociv-site",
+          "locator": "02 / Atlas",
+          "checked": {
+            "on": "2026-12-05",
+            "by": "baracus",
+            "edition": "https://benamuwo.me/schrodingers_civ/",
+            "note": "A preregistered audit of 24 articles and four claim families."
+          }
+        }
+      ],
+      "status": "WORKING",
+      "verification": "source",
+      "drafted": "baracus",
+      "asOf": "2026-12-06",
+      "reviewedAt": "2026-12-06"
+    },
+    {
+      "id": "schrociv-tale",
+      "kind": "artifact",
+      "title": "The Translator's Tale; or, Schrödinger's Cat's Tail",
+      "parent": "schrodingers-civilization",
+      "role": "tale",
+      "summary": "A history of the Claim Transmission Atlas, and of the people who carried it.",
+      "time": {
+        "datePrecision": "month",
+        "publishedAt": "2026-09"
+      },
+      "cites": [
+        {
+          "source": "schrociv-site",
+          "locator": "03 / Tale",
+          "checked": {
+            "on": "2026-12-05",
+            "by": "baracus",
+            "edition": "https://benamuwo.me/schrodingers_civ/",
+            "note": "23 chapters"
+          }
+        }
+      ],
+      "status": "WORKING",
+      "verification": "source",
+      "drafted": "baracus",
+      "asOf": "2026-12-06",
+      "reviewedAt": "2026-12-06"
+    }
+  ]
+}

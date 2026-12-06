@@ -1,0 +1,31 @@
+{
+  "nodes": [
+    {
+      "id": "the-hatchery",
+      "kind": "work",
+      "title": "The Hatchery",
+      "canonicalUrl": "https://hatchery.world/",
+      "summary": "A creative studio and fledgling ecosystem for CLI companions and Codex Pets.",
+      "time": {
+        "datePrecision": "unknown"
+      },
+      "cites": [
+        {
+          "source": "benamuwo-com",
+          "locator": "The Hatchery",
+          "checked": {
+            "on": "2026-12-06",
+            "by": "baracus",
+            "edition": "https://benamuwo.com/",
+            "note": "A creative studio and fledgling ecosystem for CLI companions and Codex Pets."
+          }
+        }
+      ],
+      "status": "WORKING",
+      "verification": "source",
+      "drafted": "baracus",
+      "asOf": "2026-12-06",
+      "reviewedAt": "2026-12-06"
+    }
+  ]
+}

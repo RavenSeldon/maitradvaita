@@ -1,0 +1,89 @@
+{
+  "nodes": [
+    {
+      "id": "neurascape",
+      "kind": "work",
+      "title": "Neurascape",
+      "canonicalUrl": "https://benamuwo.me/",
+      "summary": "A personal digital landscape for writing, images, experiments and fragments.",
+      "epigraph": {
+        "text": "Far too Patient to be of this Earth",
+        "source": "neurascape",
+        "locator": "Featured project: The Most Wanted"
+      },
+      "time": {
+        "datePrecision": "unknown"
+      },
+      "cites": [
+        {
+          "source": "neurascape",
+          "locator": "header",
+          "checked": {
+            "on": "2026-12-06",
+            "by": "baracus",
+            "edition": "https://benamuwo.me/",
+            "note": "Mental Playground and Digital sanctuary of Ben Amuwo."
+          }
+        }
+      ],
+      "status": "WORKING",
+      "verification": "source",
+      "drafted": "baracus",
+      "asOf": "2026-12-06",
+      "reviewedAt": "2026-12-06"
+    },
+    {
+      "id": "neurascape-maitrism-essay",
+      "kind": "artifact",
+      "title": "Maitrism | Maitrādvaita (essay)",
+      "parent": "neurascape",
+      "time": {
+        "datePrecision": "unknown"
+      },
+      "cites": [
+        {
+          "source": "neurascape",
+          "locator": "post list",
+          "checked": {
+            "on": "2026-12-06",
+            "by": "baracus",
+            "edition": "https://benamuwo.me/",
+            "note": "Love is something contingent beings do in a universe that does not guarantee it."
+          }
+        }
+      ],
+      "status": "WORKING",
+      "verification": "source",
+      "drafted": "baracus",
+      "asOf": "2026-12-06",
+      "reviewedAt": "2026-12-06"
+    },
+    {
+      "id": "neurascape-reflections-17",
+      "kind": "artifact",
+      "title": "Reflections from a 17 Year Old",
+      "parent": "neurascape",
+      "note": "Dated only by the age in its title.",
+      "time": {
+        "datePrecision": "unknown"
+      },
+      "cites": [
+        {
+          "source": "neurascape",
+          "locator": "post list",
+          "checked": {
+            "on": "2026-12-06",
+            "by": "baracus",
+            "edition": "https://benamuwo.me/",
+            "note": "I don't believe I have the right to impose my wishes or perspective on anyone."
+          }
+        }
+      ],
+      "status": "WORKING",
+      "verification": "source",
+      "drafted": "baracus",
+      "asOf": "2026-12-06",
+      "reviewedAt": "2026-12-06"
+    }
+  ]
+}

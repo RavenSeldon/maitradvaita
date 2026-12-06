@@ -1,0 +1,131 @@
+{
+  "nodes": [
+    {
+      "id": "sidus",
+      "kind": "work",
+      "title": "Sīdus",
+      "canonicalUrl": "https://sidus.quest/",
+      "chamber": "sidus",
+      "summary": "Does a mind, or an artificial system, have limited resources for knowing what is happening inside itself, and are there rules for what it monitors?",
+      "epigraph": {
+        "text": "Per aspera ad astra.",
+        "source": "sidus-site",
+        "locator": "masthead"
+      },
+      "time": {
+        "datePrecision": "unknown"
+      },
+      "cites": [
+        {
+          "source": "sidus-site",
+          "locator": "meta description",
+          "checked": {
+            "on": "2026-12-05",
+            "by": "baracus",
+            "edition": "https://sidus.quest/",
+            "note": "an open research programme on bounded self-monitoring, metarepresentation"
+          }
+        }
+      ],
+      "status": "WORKING",
+      "verification": "source",
+      "drafted": "baracus",
+      "asOf": "2026-12-06",
+      "reviewedAt": "2026-12-06"
+    },
+    {
+      "id": "sidus-e0a",
+      "kind": "finding",
+      "title": "E0-A: an informative-but-unused control",
+      "parent": "sidus",
+      "scope": "Passed its frozen test at the declared scope. Archived record: Zenodo DOI 10.5281/zenodo.22661563.",
+      "time": {
+        "datePrecision": "day",
+        "publishedAt": "2026-09-07"
+      },
+      "cites": [
+        {
+          "source": "sidus-results",
+          "locator": "7 September 2026 · Frozen confirmation",
+          "checked": {
+            "on": "2026-12-05",
+            "by": "baracus",
+            "edition": "https://sidus.quest/#/results",
+            "note": "E0-A · Passed its frozen test at the declared scope"
+          }
+        },
+        {
+          "source": "benamuwo-com",
+          "locator": "Sīdus",
+          "checked": {
+            "on": "2026-12-06",
+            "by": "baracus",
+            "edition": "https://benamuwo.com/",
+            "note": "an informative-but-unused control … zero behavioural benefit; \"Information alone was not enough.\""
+          }
+        }
+      ],
+      "status": "WORKING",
+      "verification": "source",
+      "drafted": "baracus",
+      "asOf": "2026-12-06",
+      "reviewedAt": "2026-12-06"
+    },
+    {
+      "id": "sidus-e0b",
+      "kind": "finding",
+      "title": "E0-B: what does the message represent?",
+      "parent": "sidus",
+      "scope": "Validated in the tested fixture only; redescription and process remain non-identified.",
+      "time": {
+        "datePrecision": "day",
+        "publishedAt": "2026-10-08"
+      },
+      "cites": [
+        {
+          "source": "sidus-results",
+          "locator": "8 October 2026",
+          "checked": {
+            "on": "2026-12-05",
+            "by": "baracus",
+            "edition": "https://sidus.quest/#/results",
+            "note": "functional correctness monitoring is validated; redescription and process remain non-identified in the tested fixture"
+          }
+        }
+      ],
+      "status": "WORKING",
+      "verification": "source",
+      "drafted": "baracus",
+      "asOf": "2026-12-06",
+      "reviewedAt": "2026-12-06"
+    },
+    {
+      "id": "sidus-e1",
+      "kind": "finding",
+      "title": "E1: several useful monitors, one finite budget",
+      "parent": "sidus",
+      "scope": "Working paper; recovery history unresolved; independent replication pending.",
+      "time": {
+        "datePrecision": "day",
+        "publishedAt": "2026-11-06"
+      },
+      "cites": [
+        {
+          "source": "sidus-results",
+          "locator": "6 November 2026",
+          "checked": {
+            "on": "2026-12-05",
+            "by": "baracus",
+            "edition": "https://sidus.quest/#/results",
+            "note": "RC4's four registered claim families are confirmed … Working paper; recovery history unresolved; independent replication pending."
+          }
+        }
+      ],
+      "status": "WORKING",
+      "verification": "source",
+      "drafted": "baracus",
+      "asOf": "2026-12-06",
+      "reviewedAt": "2026-12-06"
+    }
+  ]
+}

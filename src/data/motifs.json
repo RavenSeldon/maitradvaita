@@ -1,0 +1,19 @@
+{
+  "nodes": [
+    {
+      "id": "motif-still-point",
+      "kind": "motif",
+      "title": "The still point",
+      "summary": "The unnamed centre of the field. Symbolic only; it asserts nothing.",
+      "time": {
+        "datePrecision": "unknown"
+      },
+      "cites": [],
+      "status": "WORKING",
+      "verification": "unchecked",
+      "drafted": "baracus",
+      "asOf": "2026-12-06",
+      "reviewedAt": "2026-12-06"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "nodes": [
+    {
+      "id": "dark-microcosmos",
+      "kind": "work",
+      "title": "The Dark Microcosmos",
+      "canonicalUrl": "https://benamuwo.me/microcosmos",
+      "summary": "A short-round galactic game of six living worlds, where small decisions ripple into shared consequences.",
+      "time": {
+        "datePrecision": "unknown"
+      },
+      "cites": [
+        {
+          "source": "benamuwo-com",
+          "locator": "The Dark Microcosmos",
+          "checked": {
+            "on": "2026-12-06",
+            "by": "baracus",
+            "edition": "https://benamuwo.com/",
+            "note": "A short-round galactic game of six living worlds, where small decisions ripple into shared consequences."
+          }
+        }
+      ],
+      "status": "WORKING",
+      "verification": "source",
+      "drafted": "baracus",
+      "asOf": "2026-12-06",
+      "reviewedAt": "2026-12-06"
+    }
+  ]
+}

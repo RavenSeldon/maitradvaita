@@ -1,0 +1,132 @@
+/* The workspace is a navigation scaffold. The galaxy renderer remains separate. */
+#project-explorer, #record-context, #workspace-tabs, #explorer-toggle { display: none; }
+body.workspace-active { --pane-bg: #080a0deb; }
+.workspace-active .masthead { height: 64px; margin: 0; padding: 0 24px; background: #030405ed; }
+.workspace-active .brand { font-size: 15px; }
+.workspace-active .brand-star { font-size: 32px; }
+.workspace-active .brand small { font-size: 6px; margin-top: 3px; }
+.workspace-active #workspace-shell { display: grid; grid-template-columns: 220px minmax(0,1fr) 240px; min-height: calc(100svh - 124px); }
+.workspace-active #workspace-center { min-width: 0; background: #020305b8; }
+.workspace-active #project-explorer, .workspace-active #record-context { display: block; background: var(--pane-bg); padding: 17px 14px 80px; border-right: 1px solid #bcb8ac20; position: sticky; top: 0; height: calc(100svh - 60px); overflow-y: auto; font-size: 11px; }
+.workspace-active #record-context { border-right: 0; border-left: 1px solid #bcb8ac20; padding: 17px 18px 80px; }
+.pane-heading { display: flex; justify-content: space-between; align-items: center; color: #c1b9a8; font-size: 9px; letter-spacing: .16em; margin-bottom: 20px; }
+.pane-heading span { font: 17px var(--serif); color: var(--gold); }
+.explorer-home { display: flex; align-items: center; min-height: 40px; color: #aaa8a1; font-size: 11px; }
+#project-explorer details { margin: 8px 0; }
+#project-explorer summary { display: flex; align-items: center; gap: 9px; cursor: pointer; min-height: 38px; color: #c9c6bd; font-size: 12px; }
+#project-explorer summary::before { content: '›'; color: #7c7e83; }
+#project-explorer details[open] summary::before { transform: rotate(90deg); }
+#project-explorer summary small { margin-left: auto; color: #7f8187; font-size: 9px; }
+.explorer-project a, .empty-room-link { display: block; padding: 9px 9px 9px 24px; color: #aaaeb7; border-radius: 3px; line-height: 1.5; }
+.explorer-project a:hover, .explorer-project a[aria-current] { color: #eadbb6; background: #d7bd8320; }
+.explorer-project a.explorer-child { font-size: 10px; padding-left: 37px; border-left: 1px solid #d1bd891f; margin-left: 10px; }
+.empty-room-link { color: #d8aabc; }
+.workspace-active #workspace-tabs { display: flex; overflow-x: auto; align-items: stretch; min-height: 43px; border-bottom: 1px solid #bcb8ac20; background: #0b0d11; position: sticky; top: 0; z-index: 6; }
+.overview-tab, .workspace-tab { display: flex; flex-shrink: 0; align-items: center; font-size: 10px; border-right: 1px solid #bcb8ac20; color: #8e949e; }
+.overview-tab { padding: 0 16px; min-height: 43px; }
+.workspace-tab > a { padding: 12px; max-width: 190px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.workspace-tab > button { width: 30px; min-height: 40px; color: #8f9399; }
+.workspace-tab.active, .overview-tab.active { background: #14161b; color: #e2d6bd; box-shadow: inset 0 2px 0 #d5b97f; }
+.context-title { font: 21px/1.35 var(--serif); color: #ded7c8; margin-bottom: 9px; }
+.context-kind { font-size: 9px; text-transform: uppercase; letter-spacing: .1em; }
+#record-context h2 { font: 12px var(--sans); color: #c2bdb2; margin: 28px 0 13px; }
+#record-context h2 small { margin-left: 6px; color: var(--gold); font-size: 9px; }
+.context-link { display: block; padding: 12px 0; border-bottom: 1px solid #ffffff0e; font-size: 11px; line-height: 1.5; }
+.context-link strong { display: block; color: #cbc6ba; font-weight: 400; }
+.context-link small { display: block; margin-top: 6px; font-size: 9px; color: #92939c; }
+.context-link span { display: block; font-size: 9px; color: #b9a2cc; margin-top: 5px; }
+.context-empty, .context-note, .scale-list { font-size: 11px; line-height: 1.8; color: #8e929b; }
+.context-note { margin-top: 25px; }
+.scale-list { padding-left: 16px; }
+.workspace-active .wayfinder { height: 60px; padding: 0 22px; background: #040506f5; border-top: 1px solid #cbb78422; }
+.workspace-active .view-switch { border: 0; background: transparent; padding: 0; }
+.workspace-active .view-switch a { padding: 6px 12px; min-height: 40px; }
+.workspace-active .footer-motto { font-size: 10px; width: auto; }
+.workspace-active .display-controls { width: auto; }
+.workspace-active .page { padding: 30px 28px 95px; }
+.workspace-active .page h1 { font-size: clamp(28px,3vw,44px); }
+.workspace-active .chamber-heading { margin: 15px 0 25px; }
+.workspace-active .chamber-seal { display: none; }
+.workspace-active .chamber-content { display: block; }
+.workspace-active .chamber-note { display: none; }
+.workspace-active .record-summary { font-size: 14px; }
+.workspace-active blockquote { font-size: 21px; margin: 25px 0; }
+.workspace-active .triad .child-grid { grid-template-columns: 1fr; }
+.workspace-active .realm-heading { margin: 10px 0 30px; gap: 15px; }
+.workspace-active .realm-emblem { width: 110px; height: 110px; }
+.workspace-active .realm-heading h1 em { font-size: 22px; }
+.realm-system-list { display: grid; gap: 0; }
+.realm-system-entry { display: flex; align-items: center; gap: 20px; padding: 20px 0; border-bottom: 1px solid var(--line); }
+.realm-system-entry > span:first-child { font-size: 32px; color: var(--realm); }
+.realm-system-entry > span:nth-child(2) { flex: 1; }
+.realm-system-entry strong { display: block; font: 23px var(--serif); font-weight: 400; }
+.realm-system-entry small { display: block; margin-top: 8px; font-size: 10px; color: #93969d; }
+.systems-overview { padding: 30px 26px 100px; }
+.workspace-page-heading h1 { font-size: 34px; margin: 10px 0 13px; }
+.workspace-page-heading > p:last-child { font-size: 12px; }
+.project-system-map { width: 100%; min-height: 340px; overflow: visible; margin-top: 20px; }
+.system-star .node-hit { fill: transparent; stroke: none; }
+.system-star .node-halo { fill: #dfc79708; stroke: #d7c49955; stroke-width: .6px; }
+.system-star .node-light { fill: #e1d4ba; filter: drop-shadow(0 0 5px #e1d4ba); }
+.system-star text { fill: #b9bec8; font: 11px var(--sans); }
+.system-star:hover text, .system-star:focus text, .system-star.selected text { fill: #f0dfb6; }
+.system-star.selected .node-halo { stroke: #e2bd77; stroke-width: 1.5; }
+.system-star:focus { outline: none; }
+.system-star:focus .node-hit { stroke: #e2bd77; stroke-width: 2; }
+.local-system { border-bottom: 1px solid #c7b18530; background: radial-gradient(ellipse at center,#141c2c60,transparent 70%),#020406; }
+.local-system > summary { min-height: 46px; padding: 12px 24px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 15px; color: #d5c6a6; font-size: 12px; }
+.local-system > summary::before { content: '⌄'; }
+.local-system > summary span { flex: 1; }
+.local-system > summary small { color: #7e899b; font-size: 9px; }
+.local-system svg { display: block; width: 100%; max-height: 370px; }
+.map-edge { stroke: #baa67566; stroke-width: 1; }
+.map-edge.interpretation { stroke: #aba0d27a; stroke-dasharray: 6 5; }
+.map-edge.myth { stroke: #be81976b; stroke-dasharray: 2 6; }
+.map-edge.containment { stroke: #73849b75; stroke-dasharray: 2 4; }
+.map-key { display: flex; flex-wrap: wrap; gap: 10px 18px; padding: 8px 20px 16px; color: #99a1b1; font-size: 8px; }
+.map-key small { flex-basis: 100%; font-size: 9px; color: #7a8291; }
+.ariela-door { display: flex; align-items: center; gap: 18px; padding: 22px 0; border-top: 1px solid #d7a3bd3b; border-bottom: 1px solid #d7a3bd3b; color: #dfb6c9; }
+.ariela-door small { color: #9f98a4; font-size: 10px; flex: 1; }
+.hide-myth .realm-emblem canvas, .hide-myth .card-art, .hide-myth .chamber-seal { visibility: hidden; }
+/* Repairs from the interrupted visual pass: separate Ariela's touch target. */
+@media(max-width:650px) { .realm-star[data-realm="ariela"] { top: 9%; } }
+@media(min-width:651px) and (max-height:850px) { .cosmos-field { margin-top: 30px; height: max(330px,calc(100svh - 335px)); } }
+@media(max-width:1100px) {
+  .workspace-active #workspace-shell { grid-template-columns: 195px minmax(0,1fr); }
+  .workspace-active #record-context { position: static; grid-column: 2; height: auto; border-top: 1px solid var(--line); padding: 25px 28px 100px; }
+  .workspace-active #project-explorer { grid-row: span 2; }
+  .workspace-active .masthead nav { gap: 14px; }
+  .workspace-active .masthead nav > a:first-child { display: none; }
+  .workspace-active #workspace-center .page { padding-bottom: 30px; }
+}
+@media(max-width:700px) {
+  .workspace-active .masthead { height: 66px; padding: 0 12px; }
+  .workspace-active .brand { font-size: 12px; }
+  .workspace-active .brand small { font-size: 5px; }
+  .workspace-active .brand-star { font-size: 27px; }
+  .workspace-active #workspace-shell { display: block; }
+  .workspace-active #explorer-toggle { display: flex; align-items: center; width: 100%; padding: 8px 20px; min-height: 44px; background: #0d1016; border-bottom: 1px solid var(--line); font-size: 11px; color: #c1b9aa; }
+  .workspace-active #project-explorer { display: none; }
+  .workspace-active .explorer-open #project-explorer { display: block; position: static; width: 100%; height: auto; max-height: 65svh; padding: 20px; }
+  .workspace-active #workspace-tabs { position: static; }
+  .workspace-active #record-context { border-left: 0; padding: 25px 22px 135px; }
+  .workspace-active .page { padding: 25px 20px 35px; }
+  .workspace-active .wayfinder { height: 110px; padding: 7px 18px; }
+  .workspace-active .view-switch a { padding: 7px 18px; }
+  .workspace-active .footer-motto { font-size: 9px; }
+  .workspace-active .page h1 { font-size: 33px; }
+  .systems-overview { padding: 25px 18px 40px; }
+  .project-system-map { min-width: 600px; }
+  .systems-overview { overflow-x: auto; }
+  .local-system svg { min-width: 580px; }
+  .local-system { overflow-x: auto; }
+  .local-system > summary { min-width: 300px; padding: 12px 16px; }
+  .local-system > summary small { display: none; }
+  .map-key { min-width: 300px; }
+  .ariela-door { flex-wrap: wrap; }
+  .ariela-door small { flex-basis: 65%; }
+  .workspace-active .realm-emblem { width: 60px; height: 60px; }
+}
+
+.planes-link { display: inline-flex; gap: 8px; align-items: center; margin-top: 6px; font: 600 10px var(--sans); letter-spacing: .18em; text-transform: uppercase; color: var(--gold); }
+.planes-link:hover, .planes-link:focus-visible { color: #f1e3c2; }

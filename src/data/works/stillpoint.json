@@ -1,0 +1,36 @@
+{
+  "nodes": [
+    {
+      "id": "stillpoint",
+      "kind": "work",
+      "title": "Stillpoint",
+      "canonicalUrl": "https://ravenseldon.github.io/stillpoint-chess/",
+      "summary": "Private, local-first chess training: a Blunder Bank of your own errors, an Opening Dojo, a local coach.",
+      "epigraph": {
+        "text": "Preserve the original response instead of rewriting it as mastery.",
+        "source": "stillpoint-readme",
+        "locator": "README"
+      },
+      "time": {
+        "datePrecision": "unknown"
+      },
+      "cites": [
+        {
+          "source": "stillpoint-readme",
+          "locator": "README",
+          "checked": {
+            "on": "2026-12-05",
+            "by": "baracus",
+            "edition": "https://github.com/RavenSeldon/stillpoint-chess",
+            "note": "a private, local-first chess training web app"
+          }
+        }
+      ],
+      "status": "WORKING",
+      "verification": "source",
+      "drafted": "baracus",
+      "asOf": "2026-12-06",
+      "reviewedAt": "2026-12-06"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "nodes": [
+    {
+      "id": "maitradvaita",
+      "kind": "work",
+      "title": "This shrine (maitradvaita.com, name reserved)",
+      "canonicalUrl": "https://maitradvaita.com/",
+      "summary": "The connective architecture of the CANON. It is in the field too, because it is part of the body of work.",
+      "time": {
+        "datePrecision": "day",
+        "createdAt": "2026-12-06"
+      },
+      "cites": [
+        {
+          "source": "lineage",
+          "locator": "Timeline"
+        }
+      ],
+      "status": "WORKING",
+      "verification": "unchecked",
+      "drafted": "baracus",
+      "asOf": "2026-12-06",
+      "reviewedAt": "2026-12-06"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "name": "maitradvaita",
+  "private": true,
+  "version": "0.0.0",
+  "description": "An enduring, authored digital shrine to Ben Amuwo and the CANON. Name reserved for the author.",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "dev": "node scripts/build.js && node scripts/serve.js",
+    "build": "node scripts/check.js && node scripts/build.js",
+    "preview": "node scripts/serve.js",
+    "check": "node scripts/check.js",
+    "check:verbose": "node scripts/check.js --verbose",
+    "test": "node --test tests/*.test.js"
+  }
+}

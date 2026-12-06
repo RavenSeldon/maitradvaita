@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <meta name="description" content="An explorable mind palace of Ben Amuwo's works. Research, language, humanity, imagination, memory and practice, held in a cosmos of relation.">
+  <title>Maitrādvaita · The mind palace</title>
+  <link rel="icon" href="./public/artwork/sigil.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./src/app/palace.css">
+  <link rel="stylesheet" href="./src/app/workspace.css">
+  <script type="module" src="./src/app/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#/reading">Skip to the reading index</a>
+  <canvas id="stars" aria-hidden="true"></canvas>
+  <header class="masthead">
+    <a class="brand" href="#/" aria-label="Maitrādvaita home"><span class="brand-star" aria-hidden="true">✧</span><span>MAITRĀDVAITA<small>A MIND PALACE · BEN AMUWO</small></span></a>
+    <nav aria-label="Main navigation"><a href="#/systems">Project systems</a><a href="#/about">The philosophy</a><span class="music-controls"><button id="music-toggle" aria-label="Play background music" aria-pressed="false" disabled><span class="music-glyph" aria-hidden="true">♫</span><span id="music-state">Music</span></button><button id="music-open" aria-label="Soundtrack settings" aria-expanded="false" aria-controls="music-panel">⌄</button></span><button id="search-open" aria-label="Search the palace"><span aria-hidden="true">⌕</span><span class="search-label">Search</span><kbd>/</kbd></button></nav>
+  </header>
+  <div id="workspace-shell">
+    <button id="explorer-toggle" aria-expanded="false" aria-controls="project-explorer">☰ Explorer</button>
+    <aside id="project-explorer" aria-label="Project explorer"></aside>
+    <div id="workspace-center"><nav id="workspace-tabs" aria-label="Open records"></nav><main id="main" tabindex="-1"><p class="loading">Gathering the threads…</p></main></div>
+    <aside id="record-context" aria-label="Record context and backlinks"></aside>
+  </div>
+  <footer class="wayfinder">
+    <nav class="footer-motto" aria-label="The living principles"><a href="#/reading" aria-label="如實 — read the record" lang="zh-Hant">如實</a><span>·</span><a href="#/chambers" aria-label="道 — find a way" lang="zh-Hant">道</a><span>·</span><a href="#/about" aria-label="愛 — honour the contributors" lang="zh-Hant">愛</a></nav>
+    <nav class="view-switch" aria-label="Explore the palace"><a href="#/" data-view="cosmos"><span aria-hidden="true">◎</span> Cosmos</a><a href="#/systems" data-view="chambers"><span aria-hidden="true">⋈</span> Systems</a><a href="#/strata" data-view="strata"><span aria-hidden="true">≣</span> Planes</a><a href="#/reading" data-view="reading"><span aria-hidden="true">≡</span> Reading</a></nav>
+    <div class="display-controls"><button id="layers-open" aria-expanded="false" aria-controls="layers-panel">Layers <span aria-hidden="true">◇</span></button><button id="still" aria-pressed="false" title="無為 · depth without friction — pause decorative motion">Still <span lang="zh-Hant">無為</span></button></div>
+  </footer>
+  <section id="music-panel" class="floating-panel soundtrack-panel" aria-labelledby="soundtrack-heading" hidden>
+    <div class="dialog-head"><h2 id="soundtrack-heading">The listening room</h2><button id="music-close" aria-label="Close soundtrack settings">×</button></div>
+    <p class="eyebrow">A CONTINUOUS THREAD · FROM RUSHI</p><h3 id="music-title">The quiet between worlds</h3><p id="music-credit"></p>
+    <label class="sr-only" for="music-tracks">Choose a track</label><select id="music-tracks"></select>
+    <div class="transport"><button id="music-prev" aria-label="Previous track">←</button><button id="music-panel-toggle">Play</button><button id="music-next" aria-label="Next track">→</button></div>
+    <label class="volume-label" for="music-volume">Volume <output id="music-volume-output">35%</output></label><input id="music-volume" type="range" min="0" max="100" value="35">
+    <p id="music-message" role="status">Silence until you choose.</p><a class="soundtrack-note" href="./docs/SOUNDTRACK.md">Playlist & provenance ↗</a>
+  </section>
+  <section id="layers-panel" class="floating-panel" aria-label="Visible layers" hidden>
+    <h2>Ways of seeing</h2><p>One lens, throughout the palace.</p>
+    <label><input type="checkbox" value="record" checked> Record <small>Works, people & findings</small></label>
+    <label><input type="checkbox" value="relation" checked> Relation <small>Documented connections</small></label>
+    <label><input type="checkbox" value="interpretation" checked> Interpretation <small>Readings & analogies</small></label>
+    <label><input type="checkbox" value="myth" checked> Myth <small>Symbol & atmosphere</small></label>
+    <button id="layers-close" class="text-button">Return to the palace ↗</button>
+  </section>
+  <dialog id="search-dialog" aria-labelledby="search-title"><div class="dialog-head"><h2 id="search-title">Find a thread.</h2><button id="search-close" aria-label="Close search">×</button></div><label class="sr-only" for="search-input">Search works, ideas and collaborators</label><input id="search-input" type="search" placeholder="A work, an idea, a name…" autocomplete="off"><p id="search-count" class="eyebrow" role="status"></p><div id="search-results"></div></dialog>
+  <div id="announcement" class="sr-only" role="status" aria-live="polite"></div>
+  <noscript><p class="no-script">The interactive palace needs JavaScript. The complete <a href="./src/data/">plain JSON records</a> and <a href="./docs/CANON.md">CANON document</a> remain available without it.</p></noscript>
+</body>
+</html>

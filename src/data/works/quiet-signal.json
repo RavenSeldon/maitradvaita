@@ -1,0 +1,31 @@
+{
+  "nodes": [
+    {
+      "id": "quiet-signal",
+      "kind": "work",
+      "title": "The Quiet Signal",
+      "canonicalUrl": "https://benamuwo.me/quiet-signal/",
+      "summary": "Playable experiment.",
+      "time": {
+        "datePrecision": "unknown"
+      },
+      "cites": [
+        {
+          "source": "benamuwo-com",
+          "locator": "The Quiet Signal",
+          "checked": {
+            "on": "2026-12-06",
+            "by": "baracus",
+            "edition": "https://benamuwo.com/",
+            "note": "Playable experiment."
+          }
+        }
+      ],
+      "status": "WORKING",
+      "verification": "source",
+      "drafted": "baracus",
+      "asOf": "2026-12-06",
+      "reviewedAt": "2026-12-06"
+    }
+  ]
+}

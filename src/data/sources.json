@@ -1,0 +1,142 @@
+{
+  "sources": [
+    {
+      "key": "benamuwo-com",
+      "title": "Ben Amuwo — Research, Community, and Humane Futures",
+      "url": "https://benamuwo.com/",
+      "kind": "project-page"
+    },
+    {
+      "key": "neurascape",
+      "title": "Ben Amuwo's Neurascape",
+      "url": "https://benamuwo.me/",
+      "kind": "project-page"
+    },
+    {
+      "key": "schrociv-site",
+      "title": "Schrödinger's Civilization",
+      "url": "https://benamuwo.me/schrodingers_civ/",
+      "kind": "project-page"
+    },
+    {
+      "key": "schrociv-repo",
+      "title": "schrodingers_civ (repository)",
+      "url": "https://github.com/RavenSeldon/schrodingers_civ",
+      "kind": "repository"
+    },
+    {
+      "key": "seventh-seat-site",
+      "title": "The Seventh Seat",
+      "url": "https://benamuwo.me/seventh-seat/",
+      "kind": "project-page"
+    },
+    {
+      "key": "seventh-seat-paper",
+      "title": "The Seventh Seat — paper",
+      "url": "https://benamuwo.me/seventh-seat/paper/",
+      "kind": "paper"
+    },
+    {
+      "key": "seventh-seat-release",
+      "title": "The Seventh Seat — release research-2026-11-07",
+      "url": "https://github.com/RavenSeldon/seventh-seat/releases/tag/research-2026-11-07",
+      "kind": "record"
+    },
+    {
+      "key": "sidus-site",
+      "title": "Sīdus — Towards Metarepresentational Ecology",
+      "url": "https://sidus.quest/",
+      "kind": "project-page"
+    },
+    {
+      "key": "sidus-results",
+      "title": "Sīdus — experimental records",
+      "url": "https://sidus.quest/#/results",
+      "kind": "record"
+    },
+    {
+      "key": "sidus-e0a-record",
+      "title": "Sīdus E0-A archived record (Zenodo)",
+      "url": "https://doi.org/10.5281/zenodo.22661563",
+      "kind": "record"
+    },
+    {
+      "key": "rushi-readme",
+      "title": "Rushi README",
+      "url": "https://github.com/RavenSeldon/Rushi/blob/main/README.md",
+      "kind": "repository"
+    },
+    {
+      "key": "rushi-schema",
+      "title": "Rushi data schema",
+      "url": "https://github.com/RavenSeldon/Rushi/blob/main/docs/SCHEMA.md",
+      "kind": "repository"
+    },
+    {
+      "key": "maitrism-com",
+      "title": "Maitrism · 如實 Rushi",
+      "url": "https://maitrism.com/",
+      "kind": "project-page"
+    },
+    {
+      "key": "stillpoint-readme",
+      "title": "Stillpoint README",
+      "url": "https://github.com/RavenSeldon/stillpoint-chess",
+      "kind": "repository"
+    },
+    {
+      "key": "stillpoint-app",
+      "title": "Stillpoint",
+      "url": "https://ravenseldon.github.io/stillpoint-chess/",
+      "kind": "project-page"
+    },
+    {
+      "key": "human-site",
+      "title": "The HUMA-N Project scrapbook",
+      "url": "https://humanproject.vercel.app/",
+      "kind": "project-page"
+    },
+    {
+      "key": "bookworm-site",
+      "title": "Bookworm",
+      "url": "https://bookworm.guide/",
+      "kind": "project-page"
+    },
+    {
+      "key": "hatchery-site",
+      "title": "The Hatchery",
+      "url": "https://hatchery.world/",
+      "kind": "project-page"
+    },
+    {
+      "key": "microcosmos-site",
+      "title": "The Dark Microcosmos",
+      "url": "https://benamuwo.me/microcosmos",
+      "kind": "project-page"
+    },
+    {
+      "key": "first-notice-site",
+      "title": "First Notice",
+      "url": "https://benamuwo.me/first-notice/",
+      "kind": "project-page"
+    },
+    {
+      "key": "quiet-signal-site",
+      "title": "The Quiet Signal",
+      "url": "https://benamuwo.me/quiet-signal/",
+      "kind": "project-page"
+    },
+    {
+      "key": "lineage",
+      "title": "docs/LINEAGE.md (this repository)",
+      "url": "docs/LINEAGE.md",
+      "kind": "reference"
+    },
+    {
+      "key": "author-statement-2026-12-06",
+      "title": "Ben Amuwo, in the project thread, 6 Dec 2026: the named AI collaborators",
+      "url": null,
+      "kind": "author-statement"
+    }
+  ]
+}
