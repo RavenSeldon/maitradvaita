@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { loadData } from '../src/core/load.js';
 import { buildGraph, view, route } from '../src/core/graph.js';
-import { readManifest, validateManifests } from '../src/core/manifests.js';
+import { readManifest, validateManifests, contrast, PALACE_NIGHT } from '../src/core/manifests.js';
 import { RELATIONS } from '../src/core/vocab.js';
 import { chamberModel, deepChamber, chamberOf, roomFor, walk, chamberGeometry, CHAMBER_VIEW } from '../src/app/chamber-model.js';
 import { chamberPage, chamberTrail } from '../src/app/chamber.js';
@@ -138,4 +138,20 @@ test('the tongues point their words into the chamber', () => {
   const glossary = JSON.parse(JSON.stringify(data.i18n?.glossary || { words: [] }));
   const html = tonguesPage(glossary, visible(), [{ code: 'en', lang: 'en', name: 'English', status: 'source' }], { chambers });
   assert.ok(html.includes('href="#/chamber/schrodingers-civilization"'));
+});
+
+test('a chamber theme is borrowed, cited, legible and additive', () => {
+  const t = schro.theme;
+  assert.equal(t.source, 'schrociv-web-repo');
+  assert.ok(contrast(t.accent, PALACE_NIGHT) >= 4.5 && contrast(t.accent, t.panel) >= 4.5, 'accent text meets WCAG AA');
+  const errs = theme => validateManifests(data, { chambers: { chambers: chambers.map(c => c.id === schro.id ? { ...schro, theme } : c) } }).errors;
+  assert.deepEqual(errs(t), []);
+  assert.ok(errs({ ...t, accent: '#3a3550' }).length, 'a dim accent is refused');
+  assert.ok(errs({ ...t, source: undefined }).length, 'an uncited theme is refused');
+  assert.ok(errs({ ...t, font: 'Arial' }).length, 'themes carry tokens, not new type');
+  assert.ok(errs({ ...t, motifs: ['sparkles'] }).length);
+  const html = chamberPage(visible(), schro, { sources: data.sources });
+  assert.ok(html.includes('--chamber-accent:#d0bce9') && html.includes('chamber-dot') && html.includes('is-themed'));
+  // Unthemed chambers render exactly as before.
+  assert.ok(!chamberPage(visible(), { ...schro, theme: undefined }, { sources: data.sources }).includes('is-themed'));
 });

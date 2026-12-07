@@ -36,6 +36,22 @@ Every point-and-link diagram is drawn by the Systems renderer, so it matches the
 - Line colours and dashes live in `atlas.css` `.constellation-edge.*`. The Planes canvas (`strata.js` `FAMILY`) mirrors them, so change both together.
 - Chamber positions come from `chamberGeometry` in `chamber-model.js`. Add a grammar there; don't add a new renderer.
 
+## Theme: the work's own look, layered on
+Ben links the project's site. The chamber borrows a few of its tokens; it never replaces the palace look or the Systems renderer.
+1. **Extract.** Read the site's CSS: the `:root` variables, headings, eyebrows, quotes and rules. A local repo is quickest; otherwise fetch the page. Note the palette (background, ink, accent), the type, one or two signature motifs, and the mood in a sentence.
+2. **Carry or translate.**
+   - Carry the accent colour, the panel and hairline tones, and at most two motifs.
+   - Translate the fonts into the palace type, since chamber themes don't load fonts. Translate backgrounds into the palace night.
+   - Never recolour the line grammar (edges), the register chips, or † and standing marks: meaning stays palace-wide.
+3. **Scope as tokens.** In `manifests/chambers.json`, add `theme: {source, locator, accent, panel?, line?, motifs?, note}`.
+   - `source` is a registered source for the site or repo. `locator` names the file, selectors and commit.
+   - Motifs available now: `title-dot` (an accent full stop after the h1) and `chapter-rule` (an 80px accent hairline). Add a new motif to `THEME_MOTIFS` in `manifests.js` and to `chamber.css` only when a site needs one.
+   - The page sets `--chamber-accent/panel/line` on `.chamber-deep.is-themed`. CSS reads them with palace fallbacks, so an unthemed chamber is unchanged.
+4. **Check.**
+   - `npm run check` refuses an accent below 4.5:1 on the palace night (`#08090d`) or on its own panel, a panel that isn't a night tone, unknown keys (such as fonts), and an uncited theme.
+   - Look at 1440 and 390 widths. The work should be recognisable; the palace should still be home.
+   - Decorative motifs are `aria-hidden` or CSS-only, so they never enter the title or what screen readers read.
+
 ## 4. Check
 ```bash
 npm run build && npm test

@@ -38,6 +38,25 @@ function validateRooms(c, { nodes = [], sources = [] }) {
   return errors;
 }
 
+// A chamber theme is a few tokens borrowed from the work's own site, layered on
+// the palace's look. It never recolours the line grammar or the registers.
+export const THEME_TOKENS = ['accent', 'panel', 'line'], THEME_MOTIFS = ['title-dot', 'chapter-rule'];
+const hex = v => /^#[0-9a-f]{6}$/i.test(v ?? '');
+const luminance = h => { const [r, g, b] = [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255).map(c => c <= .03928 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4); return .2126 * r + .7152 * g + .0722 * b; };
+export const contrast = (a, b) => { const [x, y] = [luminance(a), luminance(b)].sort((m, n) => n - m); return (x + .05) / (y + .05); };
+export const PALACE_NIGHT = '#08090d';
+function validateTheme(c, { sources = [] }) {
+  const t = c.theme, at = `chamber ${c.id} theme`, errors = [];
+  if (!sources.some(s => s.key === t?.source) || !t.locator) errors.push(`${at}: cite the work's own site (a registered source and a locator)`);
+  for (const k of Object.keys(t || {})) if (![...THEME_TOKENS, 'source', 'locator', 'motifs', 'note'].includes(k)) errors.push(`${at}: unknown key "${k}"`);
+  for (const k of THEME_TOKENS) if (t?.[k] !== undefined && !hex(t[k])) errors.push(`${at}: ${k} must be a #rrggbb colour`);
+  for (const m of t?.motifs || []) if (!THEME_MOTIFS.includes(m)) errors.push(`${at}: unknown motif "${m}"`);
+  // The accent carries text: WCAG AA (4.5:1) on the palace night and on its own panel.
+  if (hex(t?.accent)) for (const bg of [PALACE_NIGHT, t.panel].filter(hex)) if (contrast(t.accent, bg) < 4.5) errors.push(`${at}: accent ${t.accent} is below 4.5:1 on ${bg}`);
+  if (hex(t?.panel) && contrast(t.panel, PALACE_NIGHT) > 1.6) errors.push(`${at}: panel must stay a night tone (contrast with the night ≤ 1.6)`);
+  return errors;
+}
+
 export function validateManifests(data, { chambers = readManifest('chambers'), music = readManifest('music') } = {}) {
   const errors = [];
   const works = new Set(data.nodes.filter((n) => n.kind === 'work').map((n) => n.id));
@@ -50,6 +69,7 @@ export function validateManifests(data, { chambers = readManifest('chambers'), m
     if (c.grammar === 'custom' && !c.module) errors.push(`chamber ${c.id}: a custom grammar names its module`);
     if (!c.reason) errors.push(`chamber ${c.id}: record why this grammar fits the work (reason)`);
     if (c.depth === 'deep') errors.push(...validateRooms(c, data));
+    if (c.theme !== undefined) errors.push(...validateTheme(c, data));
     else if (c.rooms !== undefined) errors.push(`chamber ${c.id}: only a deep chamber has rooms`);
   }
   for (const w of works) if (!seen.has(w)) errors.push(`work ${w}: has no chamber entry (add one with depth "landmark")`);

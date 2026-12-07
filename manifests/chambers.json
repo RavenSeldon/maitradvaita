@@ -8,6 +8,15 @@
       "grammar": "triad",
       "phase": "02",
       "reason": "The work presents itself as three ways in: the Record (Atlas), the Register (Audit) and the Tale.",
+      "theme": {
+        "source": "schrociv-web-repo",
+        "locator": "src/styles.css: :root tokens, .title-dot, .chapter-rule, .pull (commit 32179cf)",
+        "accent": "#d0bce9",
+        "panel": "#15161c",
+        "line": "#383941",
+        "motifs": ["title-dot", "chapter-rule"],
+        "note": "Lavender on cool ink, hairlines and square edges: an austere, documentary register. Its Arial and Georgia stay behind; the palace type carries the words."
+      },
       "rooms": [
         {
           "id": "record",

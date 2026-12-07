@@ -120,3 +120,6 @@ Scope: Baracus (Claude) implemented roadmap Phase 02 at Ben's request: stop addi
 
 ## 2026-12-07 · One diagram language
 The chamber map now uses the Systems renderer (`constellationFigure`): the sigil as root, branch stems, filaments, hover-lighting and the one-shot packet. Planes uses the same family colours and dashes as Systems. 93 tests and 6 browser checks pass. Chamber routes have no overflow at 1440, 768, 390 or 320 px, and there are no page errors.
+
+## 2026-12-07 · Chamber themes
+Schrödinger's Civilization takes its site's lavender accent (`#d0bce9`), panel and hairline tones, its accent full stop and its chapter rule. These come from SchroCivWeb `src/styles.css` at commit 32179cf. The accent's contrast is 11.4:1 on the palace night and 10.4:1 on its panel. Edges, registers and type are unchanged. The manifest refuses an uncited theme, an illegible accent, or font keys. 94 tests pass.
