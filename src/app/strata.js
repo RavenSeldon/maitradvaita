@@ -17,15 +17,16 @@ const link = id => `#/node/${encodeURIComponent(id)}`;
 const shared = n => !n.parent && n.kind !== 'work';
 const rgb = hex => hex.match(/[a-f\d]{2}/gi).map(n => parseInt(n, 16)).join(',');
 const INK = { record: '233,225,208', relation: '158,191,232', interpretation: '183,164,206', myth: '211,151,160', authorship: '216,191,140', containment: '233,225,208' };
-// Rushi's line grammar: colour names the kind of claim, and so does the pattern,
+// The Systems page's line grammar (atlas.css .constellation-edge), so a link looks
+// the same on every diagram. Colour names the kind of claim, and so does the pattern,
 // so colour is never the only carrier. Solid = documented, dashed = analogy, dotted = proposed.
 const FAMILY = {
-  DOCUMENTARY: { c: '228,174,96', dash: [], name: 'documented' },
-  METHODOLOGICAL: { c: '107,164,255', dash: [], name: 'shared method' },
-  STRUCTURAL_ANALOGY: { c: '169,184,214', dash: [6, 5], name: 'analogy' },
-  CONTRAST: { c: '243,156,133', dash: [6, 5], name: 'contrast' },
-  ORIGINAL_INTERPRETATION: { c: '224,122,142', dash: [.5, 5], name: 'original interpretation' },
-  MOTIF: { c: '183,164,232', dash: [6, 5], name: 'motif' },
+  DOCUMENTARY: { c: '198,170,115', dash: [], name: 'documented' },
+  METHODOLOGICAL: { c: '136,173,229', dash: [], name: 'shared method' },
+  STRUCTURAL_ANALOGY: { c: '172,168,203', dash: [6, 5], name: 'analogy' },
+  CONTRAST: { c: '220,157,136', dash: [6, 5], name: 'contrast' },
+  ORIGINAL_INTERPRETATION: { c: '210,139,157', dash: [1, 5], name: 'original interpretation' },
+  MOTIF: { c: '179,155,219', dash: [6, 5], name: 'motif' },
   CONTRIBUTION: { c: '234,242,255', dash: [], name: 'authorship' },
   CONTAINS: { c: '234,242,255', dash: [], name: 'contains' },
 };

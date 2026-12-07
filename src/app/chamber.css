@@ -14,23 +14,9 @@
 .chamber-key ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
 .chamber-key .register { margin: 0; }
 
+.chamber-figure { isolation: isolate; position: relative; min-width: 0; overflow-x: clip; }
+.chamber-figure .constellation-svg { width: 100%; height: auto; aspect-ratio: 760 / 450; }
 .chamber-plan { display: grid; grid-template-columns: minmax(0, 1fr) 240px; gap: 26px; align-items: center; margin-bottom: 18px; }
-.chamber-map { width: 100%; height: auto; display: block; overflow: visible; }
-.chamber-contains { stroke: #eee8db40; stroke-width: 1; stroke-dasharray: 1 5; stroke-linecap: round; fill: none; }
-.chamber-link path { fill: none; stroke-width: 1.6; }
-.chamber-link.link-known path { stroke: #e4ae60b8; }
-.chamber-link.link-inferred path { stroke: #b7a4ceb8; stroke-dasharray: 7 6; }
-.chamber-heart > circle:first-child { fill: none; stroke: var(--realm, var(--gold)); stroke-opacity: .5; }
-.chamber-heart > circle:last-child { fill: var(--ivory); }
-.chamber-vertex { cursor: pointer; }
-.chamber-vertex .vertex-halo { fill: color-mix(in srgb, var(--realm, #dfc18b) 9%, transparent); stroke: var(--room-line); transition: fill .3s ease, stroke .3s ease; }
-.chamber-vertex .vertex-core { fill: #0d0e13; stroke: var(--realm, var(--gold)); stroke-width: 1.4; }
-.chamber-vertex .vertex-numeral { fill: var(--ivory); font: 600 11px/1 var(--sans); letter-spacing: .1em; }
-.chamber-vertex .vertex-label { fill: var(--gold); font: 600 11px/1 var(--sans); letter-spacing: .22em; text-transform: uppercase; }
-.chamber-vertex .vertex-title { fill: #d9d3c6; font: italic 15px/1 var(--serif); }
-.chamber-vertex:is(:hover, :focus-visible) .vertex-halo, .chamber-vertex[aria-current] .vertex-halo { fill: color-mix(in srgb, var(--realm, #dfc18b) 22%, transparent); stroke: var(--realm, var(--gold)); }
-.chamber-vertex:focus-visible { outline: none; }
-.chamber-vertex:focus-visible .vertex-core { stroke-width: 3; }
 
 .chamber-rooms-nav { display: grid; gap: 8px; }
 .chamber-rooms-nav a { display: grid; grid-template-columns: 32px 1fr; gap: 0 10px; padding: 12px 14px; border: 1px solid var(--line); color: var(--ivory); text-decoration: none; background: #0c0d12; }
@@ -134,8 +120,6 @@
   .chamber-rooms-nav a small { grid-row: auto; }
 }
 @media (max-width: 560px) {
-  .chamber-map .vertex-title { display: none; }
-  .chamber-map .vertex-label { font-size: 15px; }
   .chamber-rooms-nav { grid-template-columns: 1fr; }
   .chamber-trail { grid-template-columns: 1fr 1fr; }
   .chamber-trail .trail-where { grid-column: 1 / -1; }
@@ -144,8 +128,6 @@
   .chamber-trail .trail-next { justify-self: end; text-align: right; }
   .chamber-trail.is-threshold { grid-template-columns: 1fr; }
 }
-@media (prefers-reduced-motion: reduce) { .chamber-vertex .vertex-halo { transition: none; } }
-body.still .chamber-vertex .vertex-halo { transition: none; }
 
 /* Project sigils: Astra's silhouettes, carried wherever the project recurs. */
 .sigil-icon { width: 1.25em; height: 1.25em; flex: none; vertical-align: -.25em; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
@@ -156,7 +138,6 @@ body.still .chamber-vertex .vertex-halo { transition: none; }
 .chamber-enter { display: flex; align-items: center; gap: 14px; }
 .trail-where { display: inline-flex; align-items: center; gap: 8px; }
 .trail-where .trail-sigil { width: 18px; height: 18px; }
-.chamber-heart .project-sigil-ink { stroke-width: 1.05; }
 .realm-system-entry > span:first-child .sigil-icon { width: 30px; height: 30px; stroke-width: 1.25; color: color-mix(in srgb, var(--realm, var(--gold)) 75%, #fff0d8); filter: drop-shadow(0 0 4px color-mix(in srgb, var(--realm, var(--gold)) 45%, transparent)); }
 .archive-node .sigil-icon { width: 18px; height: 18px; stroke-width: 1.5; color: var(--realm, var(--gold)); }
 .explorer-project > a.with-sigil .sigil-icon { width: 15px; height: 15px; opacity: .85; }

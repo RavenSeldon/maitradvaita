@@ -187,11 +187,11 @@ body.hide-relation .archive-branches > li::before { display: none; }
 .archive-jump[hidden] { display: none; }
 .archive-jump select { max-width: 260px; min-width: 0; min-height: 36px; padding: 7px 10px; border: 1px solid #bba67d33; border-radius: 3px; background: #0b0b10cc; color: #c8b99c; font: 11px var(--sans); }
 .archive-banner h2, .archive-shared, .archive-relations { scroll-margin-top: 24px; }
-@media (max-width: 700px) { .system-focus-map .constellation-node text { font-size: 21px; }.system-focus-map .constellation-node.is-root text { font-size: 25px; } }
+@media (max-width: 700px) { :is(.system-focus-map,.chamber-figure) .constellation-node text { font-size: 21px; }:is(.system-focus-map,.chamber-figure) .constellation-node.is-root text { font-size: 25px; } }
 .constellation-mobile-label, .system-mobile-records { display: none; }
 @media (max-width: 700px) {
-  .system-focus-map .constellation-node:not(.is-root) > text:not(.constellation-mobile-label) { display: none; }
-  .system-focus-map .constellation-node .constellation-mobile-label { display: block; font: 25px var(--sans); fill: #dfd0b2; }
+  :is(.system-focus-map,.chamber-figure) .constellation-node:not(.is-root) > text:not(.constellation-mobile-label) { display: none; }
+  :is(.system-focus-map,.chamber-figure) .constellation-node .constellation-mobile-label { display: block; font: 25px var(--sans); fill: #dfd0b2; }
   .system-mobile-records { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 18px; list-style: none; padding: 0; margin: 0 auto 15px; }
   .system-mobile-records a { display: flex; align-items: baseline; gap: 8px; min-height: 44px; padding: 11px 0; border-bottom: 1px solid #b3a07830; color: #c7bfad; font: 13px/1.4 var(--serif); }
   .system-mobile-records small { color: var(--realm); font: 8px var(--sans); }
@@ -211,4 +211,5 @@ body.hide-relation .archive-branches > li::before { display: none; }
 .still .edge-signal, .still .edge-head { display: none; }
 @media (prefers-reduced-motion: reduce) { .edge-signal, .edge-head { display: none; } }
 /* Folded records: counted beside the record that holds them, not drawn. */
+.constellation-node text.constellation-eyebrow { font: 600 10px var(--sans); letter-spacing: .22em; text-transform: uppercase; fill: var(--gold, #d8bf8c); }
 .constellation-folded { font: 600 11px var(--sans); letter-spacing: .06em; fill: #d8bf8cb3; pointer-events: none; }

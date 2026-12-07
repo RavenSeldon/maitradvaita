@@ -125,6 +125,9 @@ test('the chamber page leads into every other view, escapes text and never loops
   for (const href of ['#/systems/schrodingers-civilization', '#/strata/schrodingers-civilization', '#/reading', '#/node/motif-cats-tail', '#/chamber/schrodingers-civilization/register'])
     assert.ok(html.includes(`href="${href}"`), href);
   assert.ok(!/<script|requestAnimationFrame|setInterval|infinite/.test(html));
+  // The map is drawn by the Systems renderer: same stars, filaments and sigil.
+  assert.ok(html.includes('class="constellation-svg"') && html.includes('class="project-sigil"') && html.includes('constellation-edge contains'));
+  assert.ok(!html.includes('chamber-vertex'), 'no bespoke map primitives');
   assert.ok(html.includes('Schrödinger&#39;s Civilization'));
   const trail = chamberTrail(visible(), schro, 'schrociv-atlas-finding-stale');
   assert.ok(trail.includes('rel="prev"') && trail.includes('#/chamber/schrodingers-civilization/record'));

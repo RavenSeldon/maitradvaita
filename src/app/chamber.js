@@ -1,12 +1,13 @@
 // A deep chamber, rendered from chamber-model.js. Static HTML and SVG: the map
 // is drawn once and does not move. Every path keeps its register; lore stays
 // above the record; authorship is credit, shown apart from the paths.
-import { chamberModel, chamberGeometry, CHAMBER_VIEW, walk } from './chamber-model.js';
+import { chamberModel, chamberGeometry, walk } from './chamber-model.js';
 import { relationRegister, registerChip, standingNote, REGISTERS } from './register.js';
 import { projectDoor } from './project-doors.js';
-import { esc, recordName, recordLink } from './constellation.js';
+import { esc, recordName, recordLink, constellationFigure, mountConstellation } from './constellation.js';
 import { realmFor } from './realms.js';
-import { projectSigil, sigilIcon } from './project-sigils.js';
+import { drawRealm } from './sky.js';
+import { sigilIcon } from './project-sigils.js';
 
 export const chamberLink = (work, room = null) => `#/chamber/${encodeURIComponent(work)}${room ? `/${encodeURIComponent(room)}` : ''}`;
 const human = s => String(s || '').toLowerCase().replaceAll('_', ' ');
@@ -30,25 +31,20 @@ function pathItem(r, byId, here) {
 }
 
 function chamberMap(model, link) {
+  // Drawn by the Systems renderer: the work's sigil is the root, each room a star,
+  // documented and inferred paths keep their family's line. One edge per pair and
+  // direction; its tooltip lists every relation it carries.
   const { center, points } = chamberGeometry(model.chamber.grammar, model.rooms.length);
-  const at = new Map(model.rooms.map((room, i) => [room.id, points[i]]));
-  const bend = (a, b, side) => {
-    const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2, dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy) || 1;
-    return `M${a.x},${a.y} Q${Math.round(mx - dy / len * 34 * side)},${Math.round(my + dx / len * 34 * side)} ${b.x},${b.y}`;
-  };
-  const roots = model.rooms.map(room => `<path class="chamber-contains" d="M${center.x},${center.y} L${at.get(room.id).x},${at.get(room.id).y}"/>`).join('');
+  const positions = new Map([[model.work.id, { ...center, w: 25 }]]);
+  model.rooms.forEach((room, i) => positions.set(room.node.id, { ...points[i], w: 27, mark: numeral(i), eyebrow: `${numeral(i)} · ${room.label}`, href: link(room.id), aria: `${room.label}: ${recordName(room.node)}, ${room.clearings.length} clearings` }));
+  const roomOf = new Map(model.rooms.map(r => [r.id, r.node.id]));
+  const contains = model.rooms.map(room => ({ id: `contains:${room.node.id}`, from: model.work.id, to: room.node.id, family: 'CONTAINS', subtype: 'contains' }));
   const paths = model.between.map(b => {
-    const registers = [...new Set(b.relations.map(relationRegister))];
-    const register = registers.includes('known') ? 'known' : registers[0];
-    // Opposite directions between one pair bow to opposite sides, so neither hides the other.
-    const [first, second] = [b.from, b.to].sort(), side = b.from === first ? 1 : -1;
-    return `<g class="chamber-link link-${register}"><path d="${bend(at.get(first), at.get(second), side)}"/><title>${esc(b.relations.map(r => `${REGISTERS[relationRegister(r)].label}: ${r.note}`).join('\n'))}</title></g>`;
-  }).join('');
-  const rooms = model.rooms.map((room, i) => {
-    const p = at.get(room.id);
-    return `<a class="chamber-vertex" href="${link(room.id)}" data-room-link="${esc(room.id)}" aria-label="${esc(room.label)}: ${esc(recordName(room.node))}, ${room.clearings.length} clearings"><circle class="vertex-halo" cx="${p.x}" cy="${p.y}" r="44"/><circle class="vertex-core" cx="${p.x}" cy="${p.y}" r="${8 + Math.min(10, room.clearings.length * 1.5)}"/><text class="vertex-numeral" x="${p.x}" y="${p.y + 4}" text-anchor="middle">${numeral(i)}</text><text class="vertex-label" x="${p.x}" y="${p.y + (p.y > center.y ? 66 : -58)}" text-anchor="middle">${esc(room.label)}</text><text class="vertex-title" x="${p.x}" y="${p.y + (p.y > center.y ? 86 : -40)}" text-anchor="middle">${esc(recordName(room.node))}</text></a>`;
-  }).join('');
-  return `<svg class="chamber-map" viewBox="0 0 ${CHAMBER_VIEW.width} ${CHAMBER_VIEW.height}" role="group" aria-label="The rooms of ${esc(recordName(model.work))} and the paths between them">${roots}${paths}<g class="chamber-heart" aria-hidden="true"><circle cx="${center.x}" cy="${center.y}" r="34"/>${projectSigil(model.work.id, center.x, center.y) || `<circle cx="${center.x}" cy="${center.y}" r="3"/>`}</g>${rooms}</svg>`;
+    const known = b.relations.find(r => relationRegister(r) === 'known');
+    return { ...(known || b.relations[0]), from: roomOf.get(b.from), to: roomOf.get(b.to), title: b.relations.map(r => `${REGISTERS[relationRegister(r)].label}: ${r.note}`).join('\n') };
+  });
+  const system = { root: model.work, nodes: [model.work, ...model.rooms.map(r => r.node)], edges: [...contains, ...paths] };
+  return `<div class="chamber-figure"><div class="system-nebula" aria-hidden="true"></div><canvas class="system-galaxy" data-galaxy="${realmFor(model.work.id).id}" aria-hidden="true"></canvas>${constellationFigure(system, positions, { label: `The rooms of ${recordName(model.work)} and the paths between them` })}</div>`;
 }
 
 function roomSection(room, model, byId, visible, sourceTitle) {
@@ -119,8 +115,13 @@ export function chamberTrail(visible, chamber, id) {
 
 // Arrival in a named room: bring it into view and give it focus, once.
 export function mountChamber(room) {
-  const host = document.querySelector('.chamber-deep'); if (!host) return;
+  const host = document.querySelector('.chamber-deep'); if (!host) return null;
+  const figure = host.querySelector('.chamber-figure');
+  const view = figure ? mountConstellation(figure) : null;
+  const galaxy = figure?.querySelector('.system-galaxy');
+  if (galaxy) drawRealm(galaxy, galaxy.dataset.galaxy);
   const target = room && host.querySelector(`#room-${CSS.escape(room)}`);
   host.querySelectorAll('[data-room-link]').forEach(a => { if (a.dataset.roomLink === room) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current'); });
   if (target) { target.scrollIntoView({ block: 'start' }); target.querySelector('h2')?.focus({ preventScroll: true }); }
+  return view;
 }

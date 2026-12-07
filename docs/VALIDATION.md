@@ -117,3 +117,6 @@ Scope: Baracus (Claude) implemented roadmap Phase 02 at Ben's request: stop addi
 - **Fixed in passing.** Record pages two levels deep showed the fallback realm (Imagination) instead of their work's realm.
 - **Evidence.** `npm test`: 93 pass (11 new in `tests/chamber.test.js`). Build succeeds. Playwright sweep of chamber, room, record, Planes, Reading, Tongues, lore and realm routes at 1440/390/320: no page errors, no horizontal overflow. Existing browser scripts were re-run (see below). Safari/Firefox, touch devices and screen readers remain unreviewed.
 - **Older browser scripts, re-run after the change:** project doors, lore, i18n, atlas (Systems/Reading), system glide and strata all PASS with no page errors.
+
+## 2026-12-07 · One diagram language
+The chamber map now uses the Systems renderer (`constellationFigure`): the sigil as root, branch stems, filaments, hover-lighting and the one-shot packet. Planes uses the same family colours and dashes as Systems. 93 tests and 6 browser checks pass. Chamber routes have no overflow at 1440, 768, 390 or 320 px, and there are no page errors.

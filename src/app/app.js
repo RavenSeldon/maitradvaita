@@ -29,7 +29,7 @@ const main = $('#main');
 const motion = mountMotion(main);
 const layers = new Set(['record', 'relation', 'interpretation', 'myth']);
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-let data, graph, current, strataView, systemsView, ambientView, cosmosView, lastHash = '', still = reduced.matches;
+let data, graph, current, strataView, systemsView, chamberFigure, ambientView, cosmosView, lastHash = '', still = reduced.matches;
 try { still ||= localStorage.getItem('palace-still') === 'true'; } catch { /* Storage is optional. */ }
 
 function setStill(value) {
@@ -168,6 +168,7 @@ function render({ focus = false } = {}) {
   ambientView?.destroy(); ambientView = null;
   strataView?.destroy(); strataView = null;
   systemsView?.destroy(); systemsView = null;
+  chamberFigure?.destroy(); chamberFigure = null;
   current = view(graph, { layers });
   document.body.classList.toggle('hide-myth', !layers.has('myth'));
   document.body.classList.toggle('hide-relation', !layers.has('relation'));
@@ -194,7 +195,7 @@ function render({ focus = false } = {}) {
       (link || main).focus({ preventScroll:true });
     } else if (!room) { main.focus({ preventScroll: true }); scrollTo(0, 0); }
   }
-  if (screen === 'chamber') mountChamber(room);
+  if (screen === 'chamber') chamberFigure = mountChamber(room);
   $('#announcement').textContent = `${main.querySelector('h1')?.innerText.replace(/\s+/g, ' ').trim().replace(/[.。]$/, '') || 'Palace view'}.`;
   motion.enter({ animate:!withinSystems });
   ambientView = mountAmbient(main);
