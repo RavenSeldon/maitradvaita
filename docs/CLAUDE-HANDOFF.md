@@ -42,6 +42,10 @@ Canvas loops have a 24-fps draw ceiling, pause when offscreen/hidden or in Still
 
 Reading emits `palace-reading-render` after filtering/arrangement changes. Preserve cancellation and unobserving of detached accents. Rushi's camera/projection principles informed the Canvas adaptation; Rushi itself was not changed and its React/Three stack was not imported.
 
+## Deep chambers (Phase 02, 7 Dec 2026)
+
+Schrödinger's Civilization is the first deep chamber: `#/chamber/schrodingers-civilization[/record|register|tale]`. Works are groves, rooms are the records the manifest names, clearings are the records beneath them, paths are typed relations. Reuse `src/app/chamber-model.js` for the next chamber (Sīdus, nested): add sourced records under its artifacts, set `depth: "deep"` and `rooms` in `manifests/chambers.json`, then run `npm run check`, `npm test` and `node scripts/check-chamber-citations.mjs --chamber <work>`. Every view takes `chambers` from `data.chambers`; do not add a new surface for a chamber. All chamber records are † until Ben accepts them.
+
 ## Functional priorities
 
 1. **One coherent journey.** Review project → child record → typed neighbour → Back. Improve orientation, per-record reading position and disclosure state before adding more surfaces. Reproduce defects and add focused regressions.

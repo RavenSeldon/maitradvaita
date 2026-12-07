@@ -45,7 +45,7 @@ export function mountWorkspace() {
     document.getElementById('explorer-toggle').setAttribute('aria-expanded', String(open));
   });
 }
-export function syncWorkspace(visible, screen, id, { containment = true } = {}) {
+export function syncWorkspace(visible, screen, id, { containment = true, chambers = [] } = {}) {
   mapView?.destroy(); mapView = null;
   latest = visible; active = screen === 'node' ? id : null;
   const enabled = ['node', 'realm'].includes(screen);
@@ -57,7 +57,7 @@ export function syncWorkspace(visible, screen, id, { containment = true } = {}) 
   const opened = new Set([...explorer.querySelectorAll('details[open]')].map(d => d.dataset.realm));
   explorer.innerHTML = `<div class="pane-heading">EXPLORER <span>≡</span></div><a class="explorer-home" href="#/">◎ Galaxy overview</a><a class="explorer-home" href="#/systems">⊙ Project systems</a><a class="explorer-home" href="#/strata">≣ Four planes</a>${realms.map(r => {
     const works = realmWorks(r, visible);
-    return `<details data-realm="${r.id}" ${opened.has(r.id) || works.some(n => n.id === root?.id) || r.id === id ? 'open' : ''}><summary><span style="color:${r.color}">${r.symbol}</span> ${r.title}<small>${works.length}</small></summary>${works.map(n => `<div class="explorer-project"><a href="${link(n.id)}" ${id === n.id ? 'aria-current="page"' : ''}>${esc(name(n))}</a>${(n.id === root?.id ? visible.nodes.filter(child => child.parent === n.id) : []).map(child => `<a class="explorer-child" href="${link(child.id)}" ${id === child.id ? 'aria-current="page"' : ''}>${esc(name(child))}</a>`).join('')}</div>`).join('') || (r.id === 'ariela' ? '<a class="empty-room-link" href="#/realm/ariela">Open empty art room ↗</a>' : '<p class="context-empty">No visible projects.</p>')}</details>`;
+    return `<details data-realm="${r.id}" ${opened.has(r.id) || works.some(n => n.id === root?.id) || r.id === id ? 'open' : ''}><summary><span style="color:${r.color}">${r.symbol}</span> ${r.title}<small>${works.length}</small></summary>${works.map(n => `<div class="explorer-project"><a href="${link(n.id)}" ${id === n.id ? 'aria-current="page"' : ''}>${esc(name(n))}</a>${chambers.some(c => c.work === n.id && c.depth === 'deep') ? `<a class="explorer-child explorer-chamber" href="#/chamber/${encodeURIComponent(n.id)}">◈ Walk the chamber</a>` : ''}${(n.id === root?.id ? visible.nodes.filter(child => child.parent === n.id) : []).map(child => `<a class="explorer-child" href="${link(child.id)}" ${id === child.id ? 'aria-current="page"' : ''}>${esc(name(child))}</a>`).join('')}</div>`).join('') || (r.id === 'ariela' ? '<a class="empty-room-link" href="#/realm/ariela">Open empty art room ↗</a>' : '<p class="context-empty">No visible projects.</p>')}</details>`;
   }).join('')}<a class="explorer-home" href="https://benamuwo.com/" target="_blank" rel="noopener noreferrer"><span translate="no">benamuwo.com</span> ↗</a><a class="explorer-home" href="#/reading">≡ Complete reading index</a><a class="explorer-home" href="#/symbols">如實 · Living principles</a>`;
   const context = document.getElementById('record-context');
   const selected = byId.get(id);

@@ -144,11 +144,11 @@ export function walk(model, id) {
 // Fixed geometry for a chamber map. Grammar chooses the arrangement; no simulation.
 export const CHAMBER_VIEW = { width: 760, height: 440 };
 export function chamberGeometry(grammar, count) {
-  const cx = CHAMBER_VIEW.width / 2, cy = CHAMBER_VIEW.height / 2 + 6;
+  const cx = CHAMBER_VIEW.width / 2, cy = CHAMBER_VIEW.height / 2 - 14;
   const at = (angle, rx, ry) => ({ x: Math.round(cx + Math.cos(angle) * rx), y: Math.round(cy + Math.sin(angle) * ry) });
   let points;
-  if (grammar === 'triad' && count === 3) points = [210, 330, 90].map(d => at(d * Math.PI / 180, 250, 150));
+  if (grammar === 'triad' && count === 3) points = [210, 330, 90].map(d => at(d * Math.PI / 180, 250, 140));
   else if (grammar === 'nested') points = Array.from({ length: count }, (_, i) => ({ x: cx, y: Math.round(cy - 150 + (i + 1) * (300 / (count + 1))) }));
-  else points = Array.from({ length: count }, (_, i) => at(-Math.PI / 2 + i / Math.max(1, count) * Math.PI * 2, 250, 150));
+  else points = Array.from({ length: count }, (_, i) => at(-Math.PI / 2 + i / Math.max(1, count) * Math.PI * 2, 250, 125));
   return { center: { x: cx, y: cy }, points };
 }

@@ -105,3 +105,14 @@ Also passed this turn:
 Screenshots from this run: `/var/folders/_n/nw97c0hx34g6nh0321386l8c0000gn/T/palace-final-sweep-EWaet3/` (temporary local review evidence). Browser checks use Chromium; real-device touch, Safari/Firefox, screen readers and sustained low-end performance remain unverified. Native-language review is still outstanding.
 
 `CLAUDE-HANDOFF.md` is now a consolidated current-state brief, replacing contradictory chronological addenda. `HANDOFF.md` points to it while retaining history. Recovery before this pass: `.checkpoints/pre-final-visual-sweep-2026-12-07.tgz`. No commit or deployment.
+
+## First deep chamber · Schrödinger's Civilization · 2026-12-07
+
+Scope: Baracus (Claude) implemented roadmap Phase 02 at Ben's request: stop adding surfaces; make one grove fully alive and weave the existing views through it. Not author acceptance; every new record is † and awaits Ben.
+
+- **Sources.** Records were drawn from the live site (`benamuwo.me/schrodingers_civ/`: Atlas and Audit derived reading editions, explorer, Tale index and Prologue) and the public repositories (`RavenSeldon/schrodingers_civ` at `a21ef70`, `RavenSeldon/SchroCivWeb`). Local clones matched `origin/main`. `node scripts/check-chamber-citations.mjs` re-read all 37 checked citations in the grove against their live editions: 37/37 verbatim after correcting one earlier note (CORRECTIONS 15).
+- **Data.** +16 nodes (artifacts, findings with declared scope, two open questions, the Reality before myth law, one concept, one method, the Workers' Federation as credited AI colleagues), +8 relations (one an AI-proposed interpretation with caveat), +6 sources. No date was invented: September 2026 comes from the papers; the frozen package's 2026-09-11 from its README; the founding law's date is `unknown`.
+- **Primitives.** `chamber-model.js` (rooms, clearings, paths, walk, geometry) and `chamber.js` (static page, map, record trail). Rooms come from the manifest; `manifests.js` validates them. No animation loops; the map is static SVG.
+- **Weaving.** Systems (door + room links), Reading (chamber link on the work), Planes (Walk the chamber · room), Tongues (three words linked into rooms), lore pages (Walk into the grove it echoes), record pages (room trail with previous/next/return), explorer, realm page.
+- **Fixed in passing.** Record pages two levels deep showed the fallback realm (Imagination) instead of their work's realm.
+- **Evidence.** `npm test`: 93 pass (11 new in `tests/chamber.test.js`). Build succeeds. Playwright sweep of chamber, room, record, Planes, Reading, Tongues, lore and realm routes at 1440/390/320: no page errors, no horizontal overflow. Existing browser scripts were re-run (see below). Safari/Firefox, touch devices and screen readers remain unreviewed.

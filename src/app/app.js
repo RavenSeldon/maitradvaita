@@ -13,6 +13,9 @@ import { projectDoor } from './project-doors.js';
 import { mountMotion } from './motion.js';
 import { mountAmbient } from './ambient.js';
 import { mountDepthSky, mountCosmosOrbit } from './spatial-motion.js';
+import { chamberPage, chamberTrail, chamberLink, mountChamber } from './chamber.js';
+import { deepChamber, chamberOf, roomFor } from './chamber-model.js';
+import { projectFor } from './workspace-model.js';
 mountWorkspace();
 
 const $ = s => document.querySelector(s);
@@ -79,7 +82,7 @@ function realmPage(id) {
   const r = realms.find(r => r.id === id);
   if (!r) return missing();
   const works = realmWorks(r, current);
-  main.innerHTML = `<section class="page realm-page" style="--realm:${r.color}"><a class="breadcrumb" href="#/">The cosmos <span>/</span> ${r.numeral} · ${r.title}</a><div class="realm-heading"><div><p class="eyebrow">CONSTELLATION ${r.numeral} · ${works.length} ${works.length === 1 ? 'WORK' : 'WORKS'}</p><h1>${r.title}<em>${r.subtitle}</em></h1><p>${r.description}</p></div><div class="realm-emblem" aria-hidden="true"><canvas id="realm-galaxy" data-realm="${r.id}"></canvas><span>${r.symbol}</span></div></div><div class="realm-system-list">${works.map(n => `<a class="realm-system-entry" href="${href(n.id)}"><span aria-hidden="true">⊙</span><span><strong>${esc(title(n))}</strong><small>${current.nodes.filter(child => child.parent === n.id).length} contained records · enter system</small></span><span aria-hidden="true">↗</span></a>`).join('') || (r.id === 'ariela' ? empty('Ariela is open.', 'No works yet. A place for art of all kinds, waiting to be filled.') : empty('The doorway is quiet.', 'Turn on the Record layer to see its works.'))}</div>${r.id === 'language' ? `<a class="button tongue-door" href="#/tongues"><span lang="zh-Hant" aria-hidden="true">言</span> Language · the tongues ↗</a>` : ''}<nav class="realm-neighbors" aria-label="Other realms">${realms.filter(other => other !== r).map(other => `<a href="#/realm/${other.id}"><small>${other.numeral}</small> ${other.title} <span>↗</span></a>`).join('')}</nav></section>`;
+  main.innerHTML = `<section class="page realm-page" style="--realm:${r.color}"><a class="breadcrumb" href="#/">The cosmos <span>/</span> ${r.numeral} · ${r.title}</a><div class="realm-heading"><div><p class="eyebrow">CONSTELLATION ${r.numeral} · ${works.length} ${works.length === 1 ? 'WORK' : 'WORKS'}</p><h1>${r.title}<em>${r.subtitle}</em></h1><p>${r.description}</p></div><div class="realm-emblem" aria-hidden="true"><canvas id="realm-galaxy" data-realm="${r.id}"></canvas><span>${r.symbol}</span></div></div><div class="realm-system-list">${works.map(n => `<a class="realm-system-entry" href="${href(n.id)}"><span aria-hidden="true">⊙</span><span><strong>${esc(title(n))}</strong><small>${current.nodes.filter(child => child.parent === n.id).length} contained records · ${deepChamber(data.chambers, n.id) ? 'a deep chamber' : 'enter system'}</small></span><span aria-hidden="true">↗</span></a>${deepChamber(data.chambers, n.id) ? `<a class="realm-chamber-door" href="${chamberLink(n.id)}">Enter the ${esc(title(n))} chamber ⟶</a>` : ''}`).join('') || (r.id === 'ariela' ? empty('Ariela is open.', 'No works yet. A place for art of all kinds, waiting to be filled.') : empty('The doorway is quiet.', 'Turn on the Record layer to see its works.'))}</div>${r.id === 'language' ? `<a class="button tongue-door" href="#/tongues"><span lang="zh-Hant" aria-hidden="true">言</span> Language · the tongues ↗</a>` : ''}<nav class="realm-neighbors" aria-label="Other realms">${realms.filter(other => other !== r).map(other => `<a href="#/realm/${other.id}"><small>${other.numeral}</small> ${other.title} <span>↗</span></a>`).join('')}</nav></section>`;
   drawRealm($('#realm-galaxy'), r.id);
 }
 function empty(heading, message) { return `<div class="empty"><h2>${esc(heading)}</h2><p>${esc(message)}</p></div>`; }
@@ -95,12 +98,22 @@ function nodePage(id) {
   const n = current.nodes.find(n => n.id === id);
   if (!n) return missing();
   const parent = n.parent ? graph.byId.get(n.parent) : null;
-  const r = realmFor(parent?.id || id), chamber = data.chambers.find(c => c.work === id);
+  const r = realmFor(projectFor(current, id)?.id || parent?.id || id), chamber = data.chambers.find(c => c.work === id);
   const children = current.nodes.filter(x => x.parent === id);
   const relations = current.relations.filter(x => x.from === id || x.to === id);
   const date = nodeDate(graph, id);
+  const deep = chamberOf(current, data.chambers, id);
   const displayDate = date ? date.date.slice(0, date.precision === 'year' ? 4 : date.precision === 'month' ? 7 : 10) : null;
-  main.innerHTML = `<article class="page chamber-page" style="--realm:${r.color}"><a class="breadcrumb" href="${parent ? href(parent.id) : '#/chambers'}">${parent ? esc(title(parent)) : 'The chambers'} <span>/</span> ${esc(label(n.kind))}</a><div class="chamber-heading"><div><p class="eyebrow">${n.kind === 'motif' ? 'IV · MYTH · LORE OF THE GROVES' : `${esc(r.title)} ${chamber ? `· ${esc(chamber.grammar)} CHAMBER` : ''}`}</p><h1>${n.glyph ? `<span class="lore-glyph" lang="zh-Hant" title="${esc(n.glyph.gloss)}">${esc(n.glyph.text)}</span> ` : ''}${esc(title(n))}</h1>${meta(n)}<p class="date-note">${date ? `${esc(displayDate)}${date.derived ? ' · derived from earliest dated child' : ` · ${esc(date.precision)} precision`}` : 'Date not established'}</p></div><div class="chamber-seal">${ornament(chamber?.grammar, r.color)}</div></div>${projectDoor(current, n.id)}${n.epigraph ? `<blockquote>${esc(n.epigraph.text)}<cite>${sourceLink(n.epigraph)} · ${esc(n.epigraph.locator)}</cite></blockquote>` : ''}${n.kind === 'motif' ? lorePanel(n) : ''}<div class="chamber-content"><section class="primary-record" aria-label="Work record">${recordBody(n)}</section><aside class="chamber-note"><span class="eyebrow">WITHIN THIS CHAMBER</span><p>${children.length} records<br>${relations.length} direct ${relations.length === 1 ? 'thread' : 'threads'}</p><span class="little-rule"></span><p>${n.kind === 'motif' ? 'A piece of lore. It hangs on the myth plane, above the groves it echoes.' : chamber?.depth === 'planned' ? 'A doorway into the existing records. The deeper chamber remains planned.' : 'A place in the palace; the original work remains its own world.'}</p></aside></div>${children.length ? `<section class="chamber-records ${esc(chamber?.grammar || '')}"><div class="section-heading"><p class="eyebrow">EXPLORE WITHIN</p><h2>${chamber?.grammar === 'triad' ? 'Record. Register. Tale.' : chamber?.grammar === 'nested' ? 'Within the question.' : 'The collected threads.'}</h2></div><div class="child-grid">${children.map((child, i) => `<article class="child-record"><p class="eyebrow">${esc(child.role || child.kind)} · ${String(i + 1).padStart(2, '0')}</p><h3><a href="${href(child.id)}">${esc(child.title)} ↗</a></h3>${meta(child)}${recordBody(child)}</article>`).join('')}</div></section>` : ''}${relations.length ? `<section class="threads"><div class="section-heading"><p class="eyebrow">FOLLOW A THREAD</p><h2>Held in relation.</h2><p>A connection is an invitation to read, never a proof.</p></div>${relations.map(relationCard).join('')}</section>` : ''}<div class="endnote"><a href="#/chambers">← Back to the chambers</a></div></article>`;
+  main.innerHTML = `<article class="page chamber-page" style="--realm:${r.color}"><a class="breadcrumb" href="${parent ? href(parent.id) : '#/chambers'}">${parent ? esc(title(parent)) : 'The chambers'} <span>/</span> ${esc(label(n.kind))}</a><div class="chamber-heading"><div><p class="eyebrow">${n.kind === 'motif' ? 'IV · MYTH · LORE OF THE GROVES' : `${esc(r.title)} ${chamber ? `· ${esc(chamber.grammar)} CHAMBER` : ''}`}</p><h1>${n.glyph ? `<span class="lore-glyph" lang="zh-Hant" title="${esc(n.glyph.gloss)}">${esc(n.glyph.text)}</span> ` : ''}${esc(title(n))}</h1>${meta(n)}<p class="date-note">${date ? `${esc(displayDate)}${date.derived ? ' · derived from earliest dated child' : ` · ${esc(date.precision)} precision`}` : 'Date not established'}</p></div><div class="chamber-seal">${ornament(chamber?.grammar, r.color)}</div></div>${deep ? chamberTrail(current, deep, n.id) : ''}${projectDoor(current, n.id)}${n.epigraph ? `<blockquote>${esc(n.epigraph.text)}<cite>${sourceLink(n.epigraph)} · ${esc(n.epigraph.locator)}</cite></blockquote>` : ''}${n.kind === 'motif' ? lorePanel(n) : ''}<div class="chamber-content"><section class="primary-record" aria-label="Work record">${recordBody(n)}</section><aside class="chamber-note"><span class="eyebrow">WITHIN THIS CHAMBER</span><p>${children.length} records<br>${relations.length} direct ${relations.length === 1 ? 'thread' : 'threads'}</p><span class="little-rule"></span><p>${n.kind === 'motif' ? 'A piece of lore. It hangs on the myth plane, above the groves it echoes.' : chamber?.depth === 'deep' ? 'A grove you can walk through: its rooms, clearings and paths are gathered in the chamber.' : chamber?.depth === 'planned' ? 'A doorway into the existing records. The deeper chamber remains planned.' : 'A place in the palace; the original work remains its own world.'}</p></aside></div>${children.length ? `<section class="chamber-records ${esc(chamber?.grammar || '')}"><div class="section-heading"><p class="eyebrow">EXPLORE WITHIN</p><h2>${chamber?.grammar === 'triad' ? 'Record. Register. Tale.' : chamber?.grammar === 'nested' ? 'Within the question.' : 'The collected threads.'}</h2></div><div class="child-grid">${children.map((child, i) => `<article class="child-record"><p class="eyebrow">${esc(child.role || child.kind)} · ${String(i + 1).padStart(2, '0')}</p><h3><a href="${href(child.id)}">${esc(child.title)} ↗</a></h3>${meta(child)}${recordBody(child)}</article>`).join('')}</div></section>` : ''}${relations.length ? `<section class="threads"><div class="section-heading"><p class="eyebrow">FOLLOW A THREAD</p><h2>Held in relation.</h2><p>A connection is an invitation to read, never a proof.</p></div>${relations.map(relationCard).join('')}</section>` : ''}<div class="endnote">${deep ? `<a href="${chamberLink(deep.work, roomFor(current, deep, id)?.id)}">← Return to the chamber</a> · ` : ''}<a href="#/chambers">Back to the chambers</a></div></article>`;
+}
+function chamberView(id) {
+  const deep = deepChamber(data.chambers, id);
+  const html = deep && chamberPage(current, deep, { glossary: data.i18n?.glossary, sources: data.sources });
+  if (!html) {
+    if (deep) { main.innerHTML = `<section class="page">${empty('The chamber is dark in these layers.', 'Turn on the Record layer to walk through its rooms.')}<a class="button" href="${href(id)}">Return to the record ⟶</a></section>`; return; }
+    return missing();
+  }
+  main.innerHTML = html;
 }
 function glyphReadings(g) {
   if (!g?.readings) return '';
@@ -112,7 +125,19 @@ function otherTongues(n) {
   return `<div class="lore-tongues"><h3>In other tongues</h3><ul>${words.map(w => `<li><span lang="en" translate="no">${esc(w.en.text)}</span><span class="tongue-forms" translate="no">${tongueLine(w)}</span></li>`).join('')}</ul><a href="#/tongues">Learn with the tongues ↗</a></div>`;
 }
 function lorePanel(n) {
-  return `<section class="lore-panel" aria-label="Lore">${registerChip('imagined')}${glyphReadings(n.glyph)}${Array.isArray(n.lore) ? `<div class="lore-verse">${n.lore.map(line => `<p>${esc(line)}</p>`).join('')}</div>` : ''}<p class="lore-note">Lore belongs to the myth plane. It echoes the records below without supporting them.${n.glyph ? ` Its character, ${esc(n.glyph.text)}, means “${esc(n.glyph.gloss)}”.` : ''}</p>${standingNote(n, graph.byId)}${otherTongues(n)}<a class="button" href="#/strata/${encodeURIComponent(n.id)}">See its echoes on the planes ↗</a></section>`;
+  return `<section class="lore-panel" aria-label="Lore">${registerChip('imagined')}${glyphReadings(n.glyph)}${Array.isArray(n.lore) ? `<div class="lore-verse">${n.lore.map(line => `<p>${esc(line)}</p>`).join('')}</div>` : ''}<p class="lore-note">Lore belongs to the myth plane. It echoes the records below without supporting them.${n.glyph ? ` Its character, ${esc(n.glyph.text)}, means “${esc(n.glyph.gloss)}”.` : ''}</p>${standingNote(n, graph.byId)}${otherTongues(n)}${loreGroves(n)}<a class="button" href="#/strata/${encodeURIComponent(n.id)}">See its echoes on the planes ↗</a></section>`;
+}
+// Lore hangs above groves; where a grove is a deep chamber, the echo leads into its room.
+function loreGroves(n) {
+  const doors = new Map();
+  for (const relation of current.relations.filter(r => r.family === 'MOTIF' && (r.from === n.id || r.to === n.id))) {
+    const record = relation.from === n.id ? relation.to : relation.from;
+    const deep = chamberOf(current, data.chambers, record);
+    if (!deep) continue;
+    const room = roomFor(current, deep, record);
+    doors.set(`${deep.id}/${room?.id || ''}`, `<a href="${chamberLink(deep.work, room?.id)}">${esc(graph.byId.get(deep.work).title)}${room ? ` · ${esc(room.label)}` : ''} ↗</a>`);
+  }
+  return doors.size ? `<div class="lore-groves"><h3>Walk into the grove it echoes</h3><p>${[...doors.values()].join('')}</p><p class="muted">The lore stays above; the records below do not rest on it.</p></div>` : '';
 }
 function matches(n, q) { return `${n.title || ''} ${n.title ? tr(n.title) : ''} ${n.summary ? tr(n.summary) : ''} ${n.summary || ''} ${n.kind || ''} ${n.system || ''} ${n.scope || ''} ${n.note || ''} ${(n.lore || []).join(' ')} ${n.glyph?.text || ''} ${n.glyph?.gloss || ''} ${n.id}`.toLowerCase().includes(q); }
 function about() {
@@ -150,14 +175,15 @@ function render({ focus = false } = {}) {
   const withinSystems = previousSystems && ['systems', 'chambers'].includes(screen);
   let id; try { id = decodeURIComponent(parts[1] || ''); } catch { id = ''; }
   document.body.dataset.screen = screen;
-  if (screen === 'cosmos') cosmos(); else if (screen === 'chambers' || screen === 'systems') main.innerHTML = systemsPage(current, id, { containment: layers.has('relation') }); else if (screen === 'realm') realmPage(id); else if (screen === 'node') nodePage(id); else if (screen === 'reading') main.innerHTML = readingPage(); else if (screen === 'about') about(); else if (screen === 'symbols') symbols(); else if (screen === 'strata') main.innerHTML = strataPage(current, layers, { sources: data.sources }); else if (screen === 'tongues') main.innerHTML = tonguesPage(data.i18n?.glossary, current, languages(), { lens: learningLens(), current: language().code }); else missing();
+  if (screen === 'cosmos') cosmos(); else if (screen === 'chambers' || screen === 'systems') main.innerHTML = systemsPage(current, id, { containment: layers.has('relation'), chambers: data.chambers }); else if (screen === 'realm') realmPage(id); else if (screen === 'node') nodePage(id); else if (screen === 'chamber') chamberView(id); else if (screen === 'reading') main.innerHTML = readingPage(); else if (screen === 'about') about(); else if (screen === 'symbols') symbols(); else if (screen === 'strata') main.innerHTML = strataPage(current, layers, { sources: data.sources }); else if (screen === 'tongues') main.innerHTML = tonguesPage(data.i18n?.glossary, current, languages(), { lens: learningLens(), current: language().code, chambers: data.chambers }); else missing();
   if (language().code !== 'en') main.insertAdjacentHTML('afterbegin', draftNote());
-  syncWorkspace(current, screen, id, { containment: layers.has('relation') });
+  syncWorkspace(current, screen, id, { containment: layers.has('relation'), chambers: data.chambers });
   if (['systems', 'chambers'].includes(screen)) systemsView = mountSystems({ previous: previousSystems });
-  if (screen === 'reading') mountReading(current, { relationCard });
-  if (screen === 'strata') strataView = mountStrata(current, layers, { still:still || reduced.matches, go: h => { location.hash = h; }, focus: id });
+  if (screen === 'reading') mountReading(current, { relationCard, chambers: data.chambers });
+  const room = screen === 'chamber' ? (() => { try { return decodeURIComponent(parts[2] || ''); } catch { return ''; } })() : '';
+  if (screen === 'strata') strataView = mountStrata(current, layers, { still:still || reduced.matches, go: h => { location.hash = h; }, focus: id, chambers: data.chambers });
   document.querySelectorAll('[data-view]').forEach(a => {
-    const active = a.dataset.view === (['node', 'realm', 'systems'].includes(screen) ? 'chambers' : screen);
+    const active = a.dataset.view === (['node', 'realm', 'systems', 'chamber'].includes(screen) ? 'chambers' : screen);
     if (active) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
   });
   document.title = `${main.querySelector('h1')?.innerText.replace(/\s+/g, ' ') || 'The mind palace'} · Maitrādvaita`;
@@ -165,8 +191,9 @@ function render({ focus = false } = {}) {
     if (withinSystems) {
       const link = [...main.querySelectorAll('.system-selector a, .realm-ribbon a')].find(a => a.getAttribute('href') === previousSystems.focus);
       (link || main).focus({ preventScroll:true });
-    } else { main.focus({ preventScroll: true }); scrollTo(0, 0); }
+    } else if (!room) { main.focus({ preventScroll: true }); scrollTo(0, 0); }
   }
+  if (screen === 'chamber') mountChamber(room);
   $('#announcement').textContent = `${main.querySelector('h1')?.innerText.replace(/\s+/g, ' ').trim().replace(/[.。]$/, '') || 'Palace view'}.`;
   motion.enter({ animate:!withinSystems });
   ambientView = mountAmbient(main);

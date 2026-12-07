@@ -496,7 +496,9 @@
   },
   {
    "id": "record",
-   "links": [],
+   "links": [
+    "schrociv-atlas"
+   ],
    "en": {
     "text": "record"
    },
@@ -544,7 +546,9 @@
   },
   {
    "id": "language",
-   "links": [],
+   "links": [
+    "schrociv-audit"
+   ],
    "en": {
     "text": "language"
    },
@@ -568,7 +572,9 @@
   },
   {
    "id": "effort",
-   "links": [],
+   "links": [
+    "schrociv-tale"
+   ],
    "en": {
     "text": "diligent effort (vīrya)"
    },

@@ -22,11 +22,15 @@ const cell = (word, code, lang) => word[code]?.text
   ? `<td lang="${lang}"><span>${esc(word[code].text)}</span>${word[code].say ? `<small>${esc(word[code].say)}</small>` : ''}</td>`
   : '<td class="tongue-missing">—</td>';
 
-export function tonguesPage(glossary, visible, locales, { lens = 'off', current = 'en' } = {}) {
+import { chamberOf } from './chamber-model.js';
+const chamberHref = id => `#/chamber/${encodeURIComponent(id)}`;
+
+export function tonguesPage(glossary, visible, locales, { lens = 'off', current = 'en', chambers = [] } = {}) {
   const ids = new Set(visible.nodes.map(n => n.id)), byId = new Map(visible.nodes.map(n => [n.id, n]));
   const words = glossary?.words || [];
   const today = wordOfDay(words);
-  const links = w => (w.links || []).filter(id => ids.has(id)).map(id => `<a href="#/node/${encodeURIComponent(id)}">${esc(byId.get(id).title)}</a>`).join(' · ');
+  const chamberFor = id => chamberOf(visible, chambers, id);
+  const links = w => (w.links || []).filter(id => ids.has(id)).map(id => `<a href="#/node/${encodeURIComponent(id)}">${esc(byId.get(id).title)}</a>${chamberFor(id) ? ` <a class="tongue-chamber" href="${chamberHref(chamberFor(id).work)}">in the ${esc(byId.get(chamberFor(id).work)?.title)} chamber ↗</a>` : ''}`).join(' · ');
   const lensButton = (value, title, text) => `<button type="button" data-lens="${value}" aria-pressed="${lens === value}"><strong>${title}</strong><span>${text}</span></button>`;
   return `<section class="page tongues-page" aria-labelledby="tongues-title">
     <div class="page-heading"><p class="eyebrow"><span lang="zh-Hant" translate="no">言</span> · THE TONGUES</p><h1 id="tongues-title">Six tongues. <em>One palace.</em></h1><p>Read the palace in a language you are growing into. English stays the source; every other language is a draft, waiting for a native speaker’s review.</p></div>

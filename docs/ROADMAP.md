@@ -35,9 +35,11 @@ The phases come from the v0.3 review. Each has an exit condition. Foundation acc
 
 **Exit:** usable and recognisable without detailed content.
 
-## 02 · Schrödinger's Civilization: the first deep chamber (triad)
-- Record, Register and Tale, ingested from its repository with checked citations
-- Establish the reusable spatial primitives
+## 02 · Schrödinger's Civilization: the first deep chamber (triad) *(implemented 7 Dec 2026; awaiting Ben's review)*
+- [x] Record, Register and Tale, ingested from the public site and repositories with checked citations (`#/chamber/schrodingers-civilization`)
+- [x] Establish the reusable spatial primitives (`src/app/chamber-model.js`: rooms, clearings, paths, walk, geometry; rooms declared in `manifests/chambers.json`)
+- [x] Systems, Reading, Planes, Tongues, lore and record pages lead into and out of the chamber
+- [ ] **Ben:** accept, amend or reject the chamber's AI-drafted records (all †)
 
 **Exit:** a complete, independently navigable chamber.
 

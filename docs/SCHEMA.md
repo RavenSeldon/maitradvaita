@@ -70,8 +70,13 @@ The rules:
 - `route(view, a, b)` returns the shortest semantic path, its weakest tier, the families it passes through, and `establishes: null` (a route is not a proof). Missing endpoints return `null`. Implicit containment respects the Relation layer; semantic routes exclude contributor endpoints, including motif links. Explicit `includeContribution` opts into authorship traversal.
 - `nodeDate(g, id)` returns a node's own date, or its earliest child's date marked `derived: true`.
 
+## Deep chambers (`manifests/chambers.json`)
+
+A chamber with `depth: "deep"` names its `rooms`: `[{ id, label, node, invitation?, passages? }]`. Each `node` is a record inside the chamber's own work; rooms never nest inside other rooms; a `triad` has exactly three. A room holds every record beneath it (its clearings). `passages: { source, locator, items: [{ title, url }] }` lists navigation into the original work (safe HTTPS, registered source); it is not a citation. The chamber view (`#/chamber/<work>[/<room>]`) is derived by `chamberModel(view, chamber)`, which respects the active layers and keeps authorship apart from paths. `node scripts/check-chamber-citations.mjs` re-reads every checked citation in a deep chamber against its live edition (network; not part of `npm test`).
+
 ## Adding things (no engine change)
 - **A work:** add `src/data/works/<id>.json` and one entry in `manifests/chambers.json` (depth `landmark`). Then run `npm run check`.
+- **A deep chamber:** add records beneath the work's main artifacts, set its manifest entry to `depth: "deep"` with `rooms`, then run `npm run check`, `npm test` and the citation check.
 - **A relation:** add it to `relations.json` with a family, subtype, note, citations (or a caveat if it is an interpretation), status and verification.
 - **A track:** put the file in `public/audio/` and add one entry in `manifests/music.json` with its licence.
 - **A contributor:** add an entry in `contributors.json` with a basis. Contributions follow only where a source documents them.

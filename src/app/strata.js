@@ -7,6 +7,9 @@ import { random, gaussian } from './stellar-model.js';
 import { loreModel, nextEcho } from './lore-model.js';
 import { relationRegister, registerChip, standingNote, REGISTERS } from './register.js';
 import { tr } from './i18n.js';
+import { chamberOf, roomFor } from './chamber-model.js';
+import { chamberLink } from './chamber.js';
+let chamberList = [];
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const name = n => n.id === 'maitradvaita' ? 'The mind palace' : n.title;
@@ -71,10 +74,18 @@ function focusContents(visible, id) {
   const endpoint = id => `<button data-focus="${esc(id)}" ${id === n.id ? 'aria-current="true"' : ''}>${esc(name(byId.get(id)))}</button>`;
   const threads = items => items.map(r => `<li data-thread="${esc(r.id)}" style="--ink:rgb(${FAMILY[r.family].c})"><p class="thread-kind">${REGISTERS[relationRegister(r)]?.glyph || ''} ${esc(FAMILY[r.family].name)} · ${esc(say(r.subtype))}</p><div class="thread-endpoints">${endpoint(r.from)}<span aria-label="to">→</span>${endpoint(r.to)}</div>${r.caveat ? `<details><summary>Read the caveat</summary><p>${esc(r.caveat)}</p></details>` : ''}</li>`).join('');
   const members = visible.nodes.filter(n => context.members.has(n.id));
-  return `<div class="strata-selection"><p class="eyebrow">${n.kind === 'motif' ? 'IV · MYTH · A PIECE OF LORE' : shared(n) ? (n.kind === 'contributor' ? 'CONTRIBUTOR' : 'SHARED ACROSS WORKS') : esc(realm.title.toUpperCase())} · ${esc(n.kind)}</p><h2>${n.glyph ? `<span class="lore-glyph" lang="zh-Hant" title="${esc(n.glyph.gloss)}">${esc(n.glyph.text)}</span>` : ''}${esc(name(n))}</h2>${n.summary ? `<p>${esc(n.summary)}</p>` : ''}${n.kind === 'motif' ? `${verse(n)}<p class="lore-standing">${registerChip('imagined')}${standingNote(n, byId)}</p>` : ''}${projectDoor({ nodes: [...byId.values()] }, n.id, { compact: true })}<a class="strata-enter" href="${link(n.id)}">Enter the record <span aria-hidden="true">↗</span></a><button class="strata-clear" data-focus="">Show the whole palace</button></div>
+  return `<div class="strata-selection"><p class="eyebrow">${n.kind === 'motif' ? 'IV · MYTH · A PIECE OF LORE' : shared(n) ? (n.kind === 'contributor' ? 'CONTRIBUTOR' : 'SHARED ACROSS WORKS') : esc(realm.title.toUpperCase())} · ${esc(n.kind)}</p><h2>${n.glyph ? `<span class="lore-glyph" lang="zh-Hant" title="${esc(n.glyph.gloss)}">${esc(n.glyph.text)}</span>` : ''}${esc(name(n))}</h2>${n.summary ? `<p>${esc(n.summary)}</p>` : ''}${n.kind === 'motif' ? `${verse(n)}<p class="lore-standing">${registerChip('imagined')}${standingNote(n, byId)}</p>` : ''}${projectDoor({ nodes: [...byId.values()] }, n.id, { compact: true })}<a class="strata-enter" href="${link(n.id)}">Enter the record <span aria-hidden="true">↗</span></a>${chamberDoor(visible, n.id)}<button class="strata-clear" data-focus="">Show the whole palace</button></div>
     ${members.length > 1 ? `<section class="strata-members"><h3>Within ${esc(name(context.root))}</h3>${members.map(n => endpoint(n.id)).join('')}</section>` : ''}
     <section class="strata-connections"><h3>Threads of ${context.root.kind === 'work' ? 'this system' : 'this record'} <span>${context.relations.length}</span></h3><ul>${threads(context.relations) || '<li class="context-empty">No semantic connections recorded in the visible layers.</li>'}</ul></section>
     ${context.contributions.length ? `<details class="strata-credits"><summary>Authorship & contributions · ${context.contributions.length}</summary><ul>${threads(context.contributions)}</ul></details>` : ''}`;
+}
+
+// A record inside a deep chamber offers the way into its room.
+function chamberDoor(visible, id) {
+  const deep = chamberOf(visible, chamberList, id);
+  if (!deep) return '';
+  const room = roomFor(visible, deep, id);
+  return `<a class="strata-enter strata-chamber" href="${chamberLink(deep.work, room?.id)}">Walk the chamber${room ? ` · ${esc(room.label)}` : ''} <span aria-hidden="true">⟶</span></a>`;
 }
 
 const verse = n => Array.isArray(n.lore) && n.lore.length ? `<div class="lore-verse">${n.lore.map(line => `<p>${esc(line)}</p>`).join('')}</div>` : '';
@@ -144,7 +155,8 @@ function dust(model, visible, budget) {
   return out;
 }
 
-export function mountStrata(visible, layers, { still = false, go = () => {}, focus: initial = null } = {}) {
+export function mountStrata(visible, layers, { still = false, go = () => {}, focus: initial = null, chambers = [] } = {}) {
+  chamberList = chambers;
   const canvas = document.getElementById('strata-canvas');
   if (!canvas) return;
   const model = strataModel(visible, realms, layers);
