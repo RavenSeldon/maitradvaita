@@ -306,7 +306,7 @@ export function mountStrata(visible, layers, { still = false, go = () => {}, foc
       }
       const w = ctx.measureText(text).width;
       x = Math.max(w / 2 + 10, Math.min(W - w / 2 - 10, x));
-      const box = [x - w / 2, y - 12, x + w / 2, y + 4];
+      const box = [x - w / 2 - 6, y - 15, x + w / 2 + 6, y + 6];
       if (!force && placed.some(b => box[0] < b[2] && box[2] > b[0] && box[1] < b[3] && box[3] > b[1])) return;
       placed.push(box); ctx.shadowColor = '#000'; ctx.shadowBlur = 8; ctx.fillStyle = color; ctx.textAlign = 'center'; ctx.fillText(text, x, y); ctx.shadowBlur = 0; ctx.textAlign = 'left';
     };

@@ -1,4 +1,5 @@
 import { projectDoor } from './project-doors.js';
+import { sigilIcon } from './project-sigils.js';
 import { readingCollection } from './atlas-model.js';
 import { esc, recordName, recordLink } from './constellation.js';
 import { deepChamber } from './chamber-model.js';
@@ -17,7 +18,7 @@ export function readingPage() {
 export function mountReading(visible, { relationCard, chambers = [] }) {
   const host = document.querySelector('.archive-page');
   const byId = new Map(visible.nodes.map(n => [n.id, n]));
-  const node = (n, context = false) => `<a class="archive-record ${context ? 'is-context' : ''}" href="${recordLink(n.id)}" data-node-id="${esc(n.id)}"><span class="archive-node" aria-hidden="true">${n.kind === 'work' ? '◇' : '·'}</span><span><strong>${esc(recordName(n))}</strong><small>${context ? 'Containing record · context' : `${n.kind === 'motif' ? `${n.glyph ? `<span lang="zh-Hant">${esc(n.glyph.text)}</span> · ` : ''}✧ Imagined lore · asserts nothing` : `${esc(n.as === 'ai' ? `AI · ${n.system}` : n.kind)} · ${verification(n)}`}`}</small>${!context && n.drafted && !n.acceptedBy ? '<small class="archive-acceptance">Awaiting acceptance</small>' : ''}</span><span class="archive-arrow" aria-hidden="true">↗</span></a>${!context && n.kind === 'work' && deepChamber(chambers, n.id) ? `<a class="archive-chamber" href="${chamberLink(n.id)}"><span aria-hidden="true">◈</span> Walk the chamber · ${deepChamber(chambers, n.id).rooms.map(r => esc(r.label)).join(', ')}</a>` : ''}${!context && n.kind === 'work' ? projectDoor(visible, n.id, { compact: true }) : ''}`;
+  const node = (n, context = false) => `<a class="archive-record ${context ? 'is-context' : ''}" href="${recordLink(n.id)}" data-node-id="${esc(n.id)}"><span class="archive-node" aria-hidden="true">${n.kind === 'work' ? sigilIcon(n.id) || '◇' : '·'}</span><span><strong>${esc(recordName(n))}</strong><small>${context ? 'Containing record · context' : `${n.kind === 'motif' ? `${n.glyph ? `<span lang="zh-Hant">${esc(n.glyph.text)}</span> · ` : ''}✧ Imagined lore · asserts nothing` : `${esc(n.as === 'ai' ? `AI · ${n.system}` : n.kind)} · ${verification(n)}`}`}</small>${!context && n.drafted && !n.acceptedBy ? '<small class="archive-acceptance">Awaiting acceptance</small>' : ''}</span><span class="archive-arrow" aria-hidden="true">↗</span></a>${!context && n.kind === 'work' && deepChamber(chambers, n.id) ? `<a class="archive-chamber" href="${chamberLink(n.id)}">Walk the chamber · ${deepChamber(chambers, n.id).rooms.map(r => esc(r.label)).join(', ')}</a>` : ''}${!context && n.kind === 'work' ? projectDoor(visible, n.id, { compact: true }) : ''}`;
   const tree = branch => {
     const matched = new Set(branch.children.map(n => n.id));
     if (branch.matched) matched.add(branch.work.id);

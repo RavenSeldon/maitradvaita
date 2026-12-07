@@ -35,3 +35,11 @@ export function projectSigil(id, x, y, connected = []) {
   }).join('');
   return `<g class="project-sigil" transform="translate(${x} ${y}) scale(${projectSigilScale})" aria-hidden="true"><ellipse class="project-sigil-aura" rx="25" ry="19"/><g class="project-sigil-ink">${sigil.drawing}</g>${stars}</g>`;
 }
+
+// The same silhouette as a small inline icon, inked in currentColor, for lists,
+// links and headings wherever the project recurs. '' when a project has none.
+export function sigilIcon(id, cls = '') {
+  const sigil = Object.hasOwn(projectSigils, id) ? projectSigils[id] : null;
+  if (!sigil) return '';
+  return `<svg class="sigil-icon${cls ? ' ' + cls : ''}" viewBox="-22 -22 44 44" aria-hidden="true" focusable="false"><g>${sigil.drawing}</g></svg>`;
+}
