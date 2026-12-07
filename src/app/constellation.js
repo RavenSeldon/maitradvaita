@@ -1,4 +1,4 @@
-import { constellationLayout } from './atlas-model.js';
+import { constellationLayout, foldSystem } from './atlas-model.js';
 import { projectSigil, projectPort } from './project-sigils.js';
 
 export const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -13,8 +13,9 @@ function lines(text, width = 25) {
   }
   return out.slice(0, 2).map((line, i) => line + (i === 1 && out.length > 2 ? '…' : ''));
 }
-export function constellationSVG(system, { selected = null, miniature = false } = {}) {
-  if (!system?.root) return '';
+export function constellationSVG(full, { selected = null, miniature = false } = {}) {
+  if (!full?.root) return '';
+  const system = foldSystem(full, selected);
   const positions = constellationLayout(system);
   const ports = [];
   const edges = system.edges.map(r => {
@@ -39,8 +40,8 @@ export function constellationSVG(system, { selected = null, miniature = false } 
     // The project is the visual anchor. Reserve space for its emblem and label.
     const crown = 38;
     const halo = root ? 25 : 12;
-    const body = `<circle class="constellation-hit" cx="${p.x}" cy="${p.y}" r="${sigil ? 60 : 25}"/>${!sigil ? `<circle class="constellation-halo" cx="${p.x}" cy="${p.y}" r="${halo}"/>` : ''}${root && !sigil ? `<path class="constellation-diamond" d="M${p.x},${p.y - crown} ${p.x + crown},${p.y} ${p.x},${p.y + crown} ${p.x - crown},${p.y}Z"/>` : ''}${sigil || `<path class="constellation-flare" d="M${p.x - 18},${p.y}h36 M${p.x},${p.y - 18}v36"/><circle class="constellation-core" cx="${p.x}" cy="${p.y}" r="${root ? 4 : 2.6}"/>`}${!miniature ? `<text x="${p.x}" y="${p.y + (sigil ? 65 : root ? 55 : 31)}" text-anchor="middle">${lines(recordName(n)).map((line, i) => `<tspan x="${p.x}" dy="${i ? 17 : 0}">${esc(line)}</tspan>`).join('')}</text>${!root ? `<text class="constellation-mobile-label" x="${p.x}" y="${p.y + 35}" text-anchor="middle">${String(i + 1).padStart(2, '0')}</text>` : ''}` : ''}`;
-    return miniature ? `<g>${body}</g>` : `<a class="constellation-node ${root ? 'is-root' : ''} ${n.id === selected ? 'is-selected' : ''}" data-constellation-node="${esc(n.id)}" href="${recordLink(n.id)}" aria-label="Read ${esc(recordName(n))}">${body}<title>${esc(recordName(n))} · ${esc(n.kind)}</title></a>`;
+    const body = `<circle class="constellation-hit" cx="${p.x}" cy="${p.y}" r="${sigil ? 60 : 25}"/>${!sigil ? `<circle class="constellation-halo" cx="${p.x}" cy="${p.y}" r="${halo}"/>` : ''}${root && !sigil ? `<path class="constellation-diamond" d="M${p.x},${p.y - crown} ${p.x + crown},${p.y} ${p.x},${p.y + crown} ${p.x - crown},${p.y}Z"/>` : ''}${sigil || `<path class="constellation-flare" d="M${p.x - 18},${p.y}h36 M${p.x},${p.y - 18}v36"/><circle class="constellation-core" cx="${p.x}" cy="${p.y}" r="${root ? 4 : 2.6}"/>`}${!miniature ? `<text x="${p.x}" y="${p.y + (sigil ? 65 : root ? 55 : 31)}" text-anchor="middle">${lines(recordName(n), p.w).map((line, i) => `<tspan x="${p.x}" dy="${i ? 17 : 0}">${esc(line)}</tspan>`).join('')}</text>${system.folded?.get(n.id) && !root ? `<text class="constellation-folded" x="${p.x + 15}" y="${p.y - 12}">+${system.folded.get(n.id)}</text>` : ''}${!root ? `<text class="constellation-mobile-label" x="${p.x}" y="${p.y + 35}" text-anchor="middle">${String(i + 1).padStart(2, '0')}</text>` : ''}` : ''}`;
+    return miniature ? `<g>${body}</g>` : `<a class="constellation-node ${root ? 'is-root' : ''} ${n.id === selected ? 'is-selected' : ''}" data-constellation-node="${esc(n.id)}" href="${recordLink(n.id)}" aria-label="Read ${esc(recordName(n))}${system.folded?.get(n.id) ? `, which holds ${system.folded.get(n.id)} more records` : ''}">${body}<title>${esc(recordName(n))} · ${esc(n.kind)}</title></a>`;
   }).join('');
   return `<svg class="constellation-svg" viewBox="0 0 760 450" ${miniature ? 'aria-hidden="true"' : `role="group" aria-label="Records and connections within ${esc(recordName(system.root))}"`}>${edges}${stars}</svg>`;
 }

@@ -210,3 +210,5 @@ body.hide-relation .archive-branches > li::before { display: none; }
 .has-star-focus .constellation-edge.is-lit .edge-bloom { opacity: .8; }
 .still .edge-signal, .still .edge-head { display: none; }
 @media (prefers-reduced-motion: reduce) { .edge-signal, .edge-head { display: none; } }
+/* Folded records: counted beside the record that holds them, not drawn. */
+.constellation-folded { font: 600 11px var(--sans); letter-spacing: .06em; fill: #d8bf8cb3; pointer-events: none; }
