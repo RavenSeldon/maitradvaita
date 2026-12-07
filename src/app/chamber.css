@@ -15,7 +15,7 @@
 .chamber-key .register { margin: 0; }
 
 .chamber-figure { isolation: isolate; position: relative; min-width: 0; overflow-x: clip; }
-.chamber-figure .constellation-svg { width: 100%; height: auto; aspect-ratio: 760 / 450; }
+.chamber-figure .constellation-svg { width: 100%; height: auto; aspect-ratio: 760 / 520; }
 .chamber-plan { display: grid; grid-template-columns: minmax(0, 1fr) 240px; gap: 26px; align-items: center; margin-bottom: 18px; }
 
 .chamber-rooms-nav { display: grid; gap: 8px; }

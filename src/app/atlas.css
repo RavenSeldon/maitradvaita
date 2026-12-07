@@ -17,7 +17,7 @@
 .system-horizon > span:first-child { color: var(--realm); }
 .system-horizon > span:nth-child(2) { font: italic 14px var(--serif); text-transform: none; letter-spacing: 0; color: #8d897f; }
 .system-horizon a { color: #d0bea0; padding: 8px 0; }
-.system-theater { isolation: isolate; position: relative; max-width: 1440px; min-height: 390px; height: clamp(390px, 48vh, 540px); margin: 0 auto; }
+.system-theater { isolation: isolate; position: relative; max-width: 1440px; min-height: 440px; height: clamp(440px, 56vh, 620px); margin: 0 auto; }
 .system-nebula { z-index: -2; position: absolute; inset: -8% -2%; opacity: .72; pointer-events: none; background: radial-gradient(ellipse at 36% 56%, color-mix(in srgb, var(--realm) 16%, transparent), transparent 42%), radial-gradient(ellipse at 58% 20%, #9489ae18, transparent 35%), radial-gradient(ellipse at 66% 64%, color-mix(in srgb, var(--realm) 9%, transparent), transparent 30%); mask-image: radial-gradient(ellipse, #000 10%, transparent 72%); }
 .system-nebula::after { content: ''; position: absolute; inset: 10% 14%; border-radius: 50%; transform: rotate(-20deg); box-shadow: inset 0 10px 40px #0009, inset 0 -15px 55px color-mix(in srgb, var(--realm) 9%, transparent); }
 .system-galaxy { position: absolute; z-index: -1; inset: -15% 10%; width: 80%; height: 130%; opacity: .55; pointer-events: none; }
@@ -79,7 +79,7 @@
 .system-vacancy h2 { font: 32px var(--serif); margin: 20px 0 0; }
 .system-vacancy p { font: italic 17px/1.6 var(--serif); color: #ada396; }
 .system-vacancy a { color: var(--realm); font: 11px var(--sans); margin-top: 15px; }
-.local-constellation { max-width: 800px; height: 400px; margin: auto; }
+.local-constellation { max-width: 860px; height: 460px; margin: auto; }
 .local-system .local-constellation svg { max-height: none; min-width: 0; }
 .hide-myth .system-galaxy, .hide-myth .system-nebula { visibility: hidden; }
 /* Reading: editorial realm banners, real containment trees, a complete text index. */
@@ -168,7 +168,7 @@ body.hide-relation .archive-branches > li::before { display: none; }
   .system-neighbor { display: none; }.system-galaxy { inset: -15% 0; width: 100%; }
   .system-selector { gap: 8px; }.system-selector a { padding-inline: 0; }.system-selector a > span { font-size: 15px; }.system-selector a i { width: 80%; }
   .system-description h2 { font-size: 27px; }.system-description > p:not(.eyebrow) { font-size: 15px; }
-  .system-word-map ul { grid-template-columns: 1fr; }.local-constellation { height: 300px; min-width: 0; }.local-system .map-key { min-width: 0; }
+  .system-word-map ul { grid-template-columns: 1fr; }.local-constellation { height: 340px; min-width: 0; }.local-system .map-key { min-width: 0; }
   .archive-tools { flex-wrap: wrap; gap: 16px; }.archive-search { flex-basis: 100%; }.archive-kind { flex: 1; width: auto; min-width: 0; }.archive-view button { padding-inline: 10px; }
   .archive-summary { flex-wrap: wrap; gap: 8px 20px; margin-bottom: 25px; }.archive-summary > a { margin-left: 0; }
   .archive-realms { grid-template-columns: repeat(2,minmax(0,1fr)); }.archive-banner { min-height: 235px; }.archive-emblem { height: 90px; }
@@ -191,6 +191,7 @@ body.hide-relation .archive-branches > li::before { display: none; }
 .constellation-mobile-label, .system-mobile-records { display: none; }
 @media (max-width: 700px) {
   :is(.system-focus-map,.chamber-figure) .constellation-node:not(.is-root) > text:not(.constellation-mobile-label) { display: none; }
+  :is(.system-focus-map,.chamber-figure) .constellation-branches { mask: none !important; }
   :is(.system-focus-map,.chamber-figure) .constellation-node .constellation-mobile-label { display: block; font: 25px var(--sans); fill: #dfd0b2; }
   .system-mobile-records { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 18px; list-style: none; padding: 0; margin: 0 auto 15px; }
   .system-mobile-records a { display: flex; align-items: baseline; gap: 8px; min-height: 44px; padding: 11px 0; border-bottom: 1px solid #b3a07830; color: #c7bfad; font: 13px/1.4 var(--serif); }

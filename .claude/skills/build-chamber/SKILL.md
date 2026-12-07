@@ -36,6 +36,14 @@ Every point-and-link diagram is drawn by the Systems renderer, so it matches the
 - Line colours and dashes live in `atlas.css` `.constellation-edge.*`. The Planes canvas (`strata.js` `FAMILY`) mirrors them, so change both together.
 - Chamber positions come from `chamberGeometry` in `chamber-model.js`. Add a grammar there; don't add a new renderer.
 
+### Room to breathe (Ben's binding vow)
+Every diagram and structure in the palace gives its labels space, so they never compete with the art.
+- The stage is `STAGE` (760×520). The spacing rules are `ROOM` in `atlas-model.js` (row ≥ 84, root at y 404) and `BREATH` in `constellation.js` (labels 14 apart, 16 clear of other stars, branches knocked out 4 around each label).
+- Rows hold only as many stars as their labels allow. The layout prefers ~16-character labels and adds a row before it squeezes one. A word longer than its room is clipped with "…".
+- Branches pass *behind* labels through a soft mask (a cartographer's halo). Never shorten a branch or hide a label to make room.
+- New positions (chamber grammars, new maps) must pass the test in `tests/atlas.test.js` ("every constellation lets its labels breathe"). If a map can't pass, fold it (`foldSystem`) or give it more rows; never loosen `BREATH`.
+- For any new diagram that isn't a constellation, follow the same rule: measure label boxes and keep them apart, and look at it at 1440, 390 and 320 widths before calling it done.
+
 ## Theme: the work's own look, layered on
 Ben links the project's site. The chamber borrows a few of its tokens; it never replaces the palace look or the Systems renderer.
 1. **Extract.** Read the site's CSS: the `:root` variables, headings, eyebrows, quotes and rules. A local repo is quickest; otherwise fetch the page. Note the palette (background, ink, accent), the type, one or two signature motifs, and the mood in a sentence.

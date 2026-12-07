@@ -142,18 +142,18 @@ export function walk(model, id) {
 }
 
 // Fixed geometry for a chamber map. Grammar chooses the arrangement; no simulation.
-export const CHAMBER_VIEW = Object.freeze({ width: 760, height: 450 });
+export const CHAMBER_VIEW = Object.freeze({ width: 760, height: 520 });
 export function chamberGeometry(grammar, count) {
   // The same stage as a project system: the work's sigil low and centred, its
   // rooms branching above it, so every chamber reads like the Systems page.
-  const center = { x: CHAMBER_VIEW.width / 2, y: 338 };
+  const center = { x: CHAMBER_VIEW.width / 2, y: 404 };
   const arc = (i, n, rx, top, sag) => {
     const t = n === 1 ? 0 : (i / (n - 1)) * 2 - 1;
     return { x: Math.round(center.x + t * rx), y: Math.round(top + sag * t * t) };
   };
   let points;
-  if (grammar === 'triad' && count === 3) points = [0, 1, 2].map(i => arc(i, 3, 230, 100, 100));
-  else if (grammar === 'nested') points = Array.from({ length: count }, (_, i) => ({ x: center.x + (i % 2 ? 80 : -80), y: Math.round(250 - i * (160 / Math.max(1, count - 1))) }));
-  else points = Array.from({ length: count }, (_, i) => arc(i, count, 290, 96, 150));
+  if (grammar === 'triad' && count === 3) points = [0, 1, 2].map(i => arc(i, 3, 230, 120, 110));
+  else if (grammar === 'nested') points = Array.from({ length: count }, (_, i) => ({ x: center.x + (i % 2 ? 80 : -80), y: Math.round(300 - i * (190 / Math.max(1, count - 1))) }));
+  else points = Array.from({ length: count }, (_, i) => arc(i, count, 290, 110, 170));
   return { center, points };
 }

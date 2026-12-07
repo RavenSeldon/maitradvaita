@@ -1,8 +1,9 @@
+import { STAGE } from './constellation.js';
 // Keep the same constellation spatially continuous across a Systems selection.
 // Measurements are taken once per navigation; WAAPI does the finite interpolation.
 const maps = host => [...host.querySelectorAll('[data-system-map]')];
 const fitted = rect => {
-  const width = Math.min(rect.width, rect.height * 760 / 450);
+  const width = Math.min(rect.width, rect.height * STAGE.width / STAGE.height);
   return { x: rect.x + rect.width / 2, y: rect.y + rect.height / 2, width };
 };
 export function captureSystems(host) {

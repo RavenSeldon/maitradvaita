@@ -47,8 +47,11 @@ export function foldSystem(system, selected = null) {
 }
 
 // A branching constellation, derived only from the active project's hierarchy.
-// Shared neighbors have their own upper rows; position does not imply a new edge.
-// Each point carries a label width (in characters) so labels never collide.
+// Shared neighbours sit in their own upper rows; position does not imply a new edge.
+// Room to breathe is the rule (Ben's vow): rows sit at least ROOM.row apart, a row
+// holds only as many stars as their labels allow, and each label's width (in
+// characters) comes from the space its star is given, so no label meets another.
+export const ROOM = Object.freeze({ left: 40, right: 720, top: 44, bottom: 300, root: 404, row: 84, maxRow: 124, minChars: 11, maxChars: 24, char: 6.8, gap: 20 });
 export function constellationLayout(system) {
   const points = new Map();
   if (!system?.root) return points;
@@ -60,27 +63,41 @@ export function constellationLayout(system) {
     }
     return level;
   };
-  const chars = spacing => Math.max(10, Math.min(25, Math.floor(spacing / 7.2)));
   const descendants = system.nodes.filter(n => system.memberIds.has(n.id) && n.id !== root.id);
   const neighbors = system.nodes.filter(n => !system.memberIds.has(n.id));
-  const levels = Math.max(1, ...descendants.map(depth));
-  // Give project emblems and two-line titles a little space below the branches.
-  points.set(root.id, { x: 380, y: descendants.length || system.nodes.length > 1 ? (root.kind === 'work' ? 338 : 352) : 235, w: 25 });
-  // Neighbours: one row up to five, otherwise two (three past ten), staggered within a row.
-  const rows = neighbors.length <= 5 ? 1 : neighbors.length <= 10 ? 2 : 3, perRow = Math.ceil(neighbors.length / rows) || 1;
-  const gap = Math.min(66, 150 / rows);
-  neighbors.forEach((n, i) => {
-    const row = Math.floor(i / perRow), inRow = Math.min(perRow, neighbors.length - row * perRow), col = i % perRow;
-    const spacing = 640 / (inRow + 1), stagger = inRow > 3;
-    points.set(n.id, { x: Math.round(60 + (col + 1) * spacing), y: Math.round(48 + row * gap + (stagger && col % 2 ? gap * .36 : 0)), w: chars(spacing * (stagger ? 1.7 : 1)) });
-  });
-  const top = neighbors.length ? Math.round(48 + rows * gap + (perRow > 3 ? gap * .45 : 12)) : 70, bottom = 262;
-  for (let level = 1; level <= levels; level++) {
-    const row = descendants.filter(n => depth(n) === level);
-    const spacing = 580 / (row.length + 1), stagger = row.length > 3;
-    const y = levels === 1 ? Math.min(bottom - 6, Math.max(top, (top + bottom) / 2 + 20)) : bottom - (level - 1) / (levels - 0.5) * Math.max(70, bottom - top);
-    row.forEach((n, i) => points.set(n.id, { x: Math.round(90 + (i + 1) * spacing), y: Math.round(y + (stagger ? (i % 2 ? -22 : 18) : 0)), w: chars(spacing * (stagger ? 1.7 : 1)) }));
-  }
+  points.set(root.id, { x: 380, y: descendants.length || system.nodes.length > 1 ? (root.kind === 'work' ? ROOM.root : ROOM.root + 14) : 270, w: 25 });
+  // Prefer rows roomy enough for ~16-character labels; fall back to the tightest
+  // legal rows only when the stage cannot hold that many.
+  const fit = chars => Math.max(1, Math.floor((ROOM.right - ROOM.left) / (chars * ROOM.char + ROOM.gap)));
+  const levels = Math.max(0, ...descendants.map(depth));
+  const plan = capacity => {
+    const split = list => { const rows = Math.ceil(list.length / capacity), per = Math.ceil(list.length / rows) || 1; return Array.from({ length: rows }, (_, i) => list.slice(i * per, (i + 1) * per)); };
+    const bands = [];
+    for (let level = 1; level <= levels; level++) bands.push(...split(descendants.filter(n => depth(n) === level)));
+    return { bands, split, count: bands.length + (neighbors.length ? split(neighbors).length : 0) };
+  };
+  const maxBands = Math.floor((ROOM.bottom - ROOM.top) / ROOM.row) + 1;
+  const roomy = plan(fit(16)), { bands, split, count } = roomy.count <= maxBands ? roomy : plan(fit(ROOM.minChars));
+  if (!count) return points;
+  const gap = count > 1 ? Math.min(ROOM.maxRow, (ROOM.bottom - ROOM.top) / (count - 1)) : 0;
+  const yOf = i => Math.round(count === 1 ? Math.max(ROOM.top, ROOM.bottom - 30) : ROOM.bottom - i * gap);
+  const place = (row, y, sag = 0) => {
+    const cell = (ROOM.right - ROOM.left) / row.length;
+    const w = Math.max(ROOM.minChars - 2, Math.min(ROOM.maxChars, Math.floor((cell - ROOM.gap) / ROOM.char)));
+    row.forEach((n, i) => {
+      const x = ROOM.left + cell * (i + .5), t = (x - 380) / ((ROOM.right - ROOM.left) / 2);
+      points.set(n.id, { x: Math.round(x), y: Math.round(y - sag * (1 - t * t)), w });
+    });
+  };
+  // The row nearest the work arches like a canopy, so the trunk's branches fan
+  // out beneath it instead of running through its labels.
+  const canopy = count === 1 ? 50 : Math.max(0, Math.min(40, gap - 110));
+  bands.forEach((row, i) => place(row, yOf(i), i === 0 ? canopy : 0));
+  // Neighbours stand above whatever they connect to, so their branches rise
+  // instead of crossing the tree.
+  const anchor = n => { const xs = system.edges.filter(e => e.from === n.id || e.to === n.id).map(e => points.get(e.from === n.id ? e.to : e.from)?.x).filter(x => x !== undefined); return xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : 380; };
+  const ordered = [...neighbors].sort((a, b) => anchor(a) - anchor(b));
+  split(ordered).forEach((row, i) => place(row, yOf(bands.length + i)));
   return points;
 }
 

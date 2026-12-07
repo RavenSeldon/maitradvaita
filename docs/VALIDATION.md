@@ -123,3 +123,6 @@ The chamber map now uses the Systems renderer (`constellationFigure`): the sigil
 
 ## 2026-12-07 · Chamber themes
 Schrödinger's Civilization takes its site's lavender accent (`#d0bce9`), panel and hairline tones, its accent full stop and its chapter rule. These come from SchroCivWeb `src/styles.css` at commit 32179cf. The accent's contrast is 11.4:1 on the palace night and 10.4:1 on its panel. Edges, registers and type are unchanged. The manifest refuses an uncited theme, an illegible accent, or font keys. 94 tests pass.
+
+## 2026-12-07 · Room to breathe
+Ben made this a binding vow: every map gives its labels space. The shared stage is now 760×520, and rows are sized to their labels. Branches pass behind labels through a soft knockout. A new test measures all 44 local maps: no labels crowd each other, no label sits on another star, and nothing leaves the stage. 95 tests and 6 browser checks pass. Systems, workspace and chamber maps were checked at 1440, 390 and 320 px.
