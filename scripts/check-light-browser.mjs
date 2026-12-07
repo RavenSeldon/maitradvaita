@@ -1,0 +1,43 @@
+// Optional motion/lifecycle checks against the local preview.
+import assert from 'node:assert/strict';
+import { mkdtemp } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+const { chromium } = await import(process.env.PLAYWRIGHT_MODULE || 'playwright');
+const browser = await chromium.launch({headless:true});
+const shots=await mkdtemp(join(tmpdir(),'maitradvaita-light-'));
+const page=await browser.newPage({viewport:{width:1440,height:1000},reducedMotion:'no-preference'});
+const errors=[],external=[];
+page.on('pageerror',e=>errors.push(e.message));
+const origin=process.env.PALACE_URL || 'http://127.0.0.1:4387';
+page.on('request',r=>{if(new URL(r.url()).origin!==origin)external.push(r.url());});
+const count=()=>page.evaluate(()=>document.getAnimations().filter(a=>a.effect?.target?.matches('.edge-signal,.edge-head')&&a.playState==='running').length);
+try {
+  await page.goto(`${origin}/#/systems/sidus`);await page.locator('.system-focus-map').waitFor();
+  await page.waitForFunction(()=>document.getAnimations().some(a=>a.effect?.target?.matches('.edge-head')));
+  assert.ok(await count()>0);
+  const packet=page.locator('.system-focus-map .edge-head').first();
+  const start=await packet.evaluate(n=>getComputedStyle(n).strokeDashoffset);
+  await page.waitForTimeout(220);
+  assert.notEqual(await packet.evaluate(n=>getComputedStyle(n).strokeDashoffset),start);
+  await page.screenshot({path:join(shots,'travelling-light.png')});
+  await page.waitForFunction(()=>!document.getAnimations().some(a=>a.effect?.target?.matches('.edge-signal,.edge-head')));
+  assert.equal(await count(),0);
+  const star=page.locator('.system-focus-map [data-constellation-node="sidus-e1"]');
+  await star.focus();assert.ok(await count()>0);
+  assert.equal(await page.locator('.system-focus-map .constellation-edge.is-lit').count(),2);
+  await page.locator('#still').click();assert.equal(await count(),0);
+  assert.equal(await packet.evaluate(n=>getComputedStyle(n).display),'none');
+  await page.locator('#still').click();
+  await page.locator('.system-focus-map [data-constellation-node="sidus-e0a"]').focus();assert.ok(await count()>0);
+  await page.evaluate(()=>{window.previousPackets=document.getAnimations().filter(a=>a.effect?.target?.matches('.edge-signal,.edge-head'));});
+  await page.locator('.view-switch a[href="#/reading"]').click();await page.locator('.archive-page').waitFor();
+  assert.equal(await page.evaluate(()=>window.previousPackets.filter(a=>a.playState!=='idle').length),0);
+  await page.locator('.view-switch a[href="#/systems"]').click();await page.locator('.system-focus-map').waitFor();
+  await page.emulateMedia({reducedMotion:'reduce'});await page.waitForFunction(()=>document.body.classList.contains('still'));assert.equal(await count(),0);
+  await page.locator('.system-focus-map [data-constellation-node="sidus-e1"]').focus();assert.equal(await count(),0);
+  await page.keyboard.press('Enter');await page.locator('.local-system').waitFor();
+  assert.equal(await count(),0);
+  assert.deepEqual(errors,[]);assert.deepEqual(external,[]);
+  console.log(`PASS: packets travel, finish, replay on focus, cancel on Still and navigation, honor reduced motion. No third-party requests or page errors. Screenshot: ${shots}`);
+} finally {await browser.close();}

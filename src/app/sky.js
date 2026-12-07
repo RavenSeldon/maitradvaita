@@ -1,5 +1,6 @@
 import { random, gaussian, attractorPoints, particleBudget } from './stellar-model.js';
 import { realms } from './realms.js';
+import { projectDepth, placeDepthDoors } from './depth-model.js';
 
 // Cached point data, one render on layout/resize, no continuous draw loop.
 function surface(canvas, width, height) {
@@ -131,6 +132,60 @@ export function drawPalace(canvas) {
   });
   canvas.dataset.particles = String(count + realms.length * 4200 + 1400);
 
+}
+
+// Rushi's orbit/projection design, adapted to the existing Canvas renderer.
+// Cache grain and galaxy textures once; project both nuclei and their DOM doors.
+export function createPalaceScene(canvas) {
+  const links=[...canvas.parentElement.querySelectorAll('.realm-star')];
+  const textures=realms.map((realm,i)=>{
+    const tile=document.createElement('canvas');tile.width=tile.height=192;
+    galaxy(tile.getContext('2d'),96,96,56,realm.color,130+i*42,realm.galaxy);return tile;
+  });
+  let ctx,w,h,sx,sy,obstacle,cloud=[],anchors=[];
+  function resize(){
+    links.forEach(el=>{el.style.removeProperty('left');el.style.removeProperty('top');});
+    const box=canvas.getBoundingClientRect();w=box.width;h=box.height;if(!w||!h)return;
+    ctx=surface(canvas,w,h);sx=w<650?w*.5:w*.32;sy=h*.45;
+    const hub=canvas.parentElement.querySelector('.sanctum').getBoundingClientRect();
+    obstacle={x:w/2,y:h/2+10,w:hub.width+8,h:hub.height+36};
+    const points=attractorPoints(w<650?7000:14000),rand=random(20261205);cloud=[];
+    for(let i=0;i<points.length;i+=3){
+      const z=points[i+2]*.65,scale=1+z/4;
+      cloud.push({x:(points[i]+points[i+2]*.13+gaussian(rand)*.012)*scale,
+        y:(-points[i+1]+points[i]*h*.1/sy+gaussian(rand)*.012)*scale,z,
+        color:i%4,size:.45+rand()*.5});
+    }
+    anchors=links.map((el,i)=>{
+      const r=el.getBoundingClientRect(),orb=el.querySelector('.star-orb').getBoundingClientRect();
+      const x=orb.x+orb.width/2-box.x,y=orb.y+orb.height/2-box.y;
+      const z=Math.sin(i*Math.PI*2/links.length)*.85,scale=1+z/4;
+      return {el,i,x:(x-w/2)/sx*scale,y:(y-h/2)/sy*scale,z,
+        offset:r.y+r.height/2-(orb.y+orb.height/2),half:r.width/2,height:r.height};
+    });
+  }
+  function draw(yaw){
+    if(!ctx)return;ctx.clearRect(0,0,w,h);ctx.globalCompositeOperation='screen';
+    const colors=['rgba(158,191,232,.5)','rgba(217,225,237,.5)','rgba(220,190,146,.45)','rgba(174,155,196,.45)'];
+    for(let color=0;color<4;color++){
+      ctx.fillStyle=colors[color];
+      for(const p of cloud){if(p.color!==color)continue;const q=projectDepth(p,yaw);
+        ctx.fillRect(w/2+q.x*sx,h/2+q.y*sy,p.size*q.scale,p.size*q.scale);}
+    }
+    ctx.globalCompositeOperation='source-over';
+    const projected=placeDepthDoors(anchors.map(a=>{
+      const q=projectDepth(a,yaw);return {...a,q,x:w/2+q.x*sx,y:h/2+q.y*sy+a.offset,w:a.half*2,h:a.height};
+    }).sort((a,b)=>a.q.z-b.q.z),w,h,obstacle).reverse();
+    for(const a of projected){
+      const x=a.x,y=a.y-a.offset;
+      const size=(w<650?128:192)*Math.max(.65,Math.min(1.15,a.q.scale));
+      ctx.globalAlpha=Math.max(.45,Math.min(1,a.q.scale));ctx.drawImage(textures[a.i],x-size/2,y-size/2,size,size);
+      a.el.style.left=`${x}px`;a.el.style.top=`${y+a.offset}px`;
+      a.el.style.zIndex=String(10+Math.round((2-a.q.z)*10));
+    }
+    ctx.globalAlpha=1;
+  }
+  return {resize,draw,destroy(){links.forEach(el=>{el.style.removeProperty('left');el.style.removeProperty('top');el.style.removeProperty('z-index');});}};
 }
 export function ornament(grammar = 'knot', color = '#d8bf8c') {
   let paths = '';

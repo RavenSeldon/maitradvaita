@@ -1,0 +1,29 @@
+{
+  "_doc": "Navigation labels drafted by Astra / Codex, 2026-12-06. All translations remain unreviewed. URLs and source resource titles stay verbatim.",
+  "columns": [
+    "en",
+    "fr",
+    "zh-Hans",
+    "ja",
+    "nl",
+    "yo"
+  ],
+  "rows": [
+    [
+      "This palace · website address reserved",
+      "Ce palais · adresse web réservée",
+      "当前宫殿 · 公共域名已预留",
+      "この宮殿 · 公開用ドメインは予約済み",
+      "Dit paleis · webadres gereserveerd",
+      "Ààfin yìí · a ti fi orúkọ ojúlé pamọ́"
+    ],
+    [
+      "Project resources",
+      "Ressources du projet",
+      "项目资源",
+      "プロジェクト資料",
+      "Projectbronnen",
+      "Àwọn ohun èlò iṣẹ́"
+    ]
+  ]
+}

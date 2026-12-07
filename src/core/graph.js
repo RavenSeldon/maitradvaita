@@ -55,10 +55,14 @@ export function view(g, { layers = new Set(['record', 'relation', 'interpretatio
   // A child is hidden when its parent is hidden.
   for (const id of [...visible]) {
     let p = g.byId.get(id).parent;
-    while (p) { if (!visible.has(p) && !undated.includes(p)) { visible.delete(id); break; } p = g.byId.get(p)?.parent; }
+    const seen = new Set([id]);
+    while (p) {
+      if (seen.has(p) || (!visible.has(p) && !undated.includes(p))) { visible.delete(id); break; }
+      seen.add(p); p = g.byId.get(p)?.parent;
+    }
   }
   const relations = g.relations.filter((r) => layers.has(relLayer(r)) && visible.has(r.from) && visible.has(r.to));
-  return { nodes: g.nodes.filter((n) => visible.has(n.id)), relations, undated };
+  return { nodes: g.nodes.filter((n) => visible.has(n.id)), relations, undated, layers: new Set(layers) };
 }
 
 export function weakestTier(tiers) {
@@ -70,10 +74,14 @@ export function weakestTier(tiers) {
 // A route is a path through relationships. It never establishes a new
 // proposition between its endpoints: `establishes` is always null.
 export function route(v, a, b, { includeContribution = false } = {}) {
-  const rels = v.relations.filter((r) => includeContribution || r.family !== 'CONTRIBUTION');
+  const contributors = new Set(v.nodes.filter(n => n.kind === 'contributor').map(n => n.id));
+  const rels = v.relations.filter((r) => includeContribution ||
+    (r.family !== 'CONTRIBUTION' && !contributors.has(r.from) && !contributors.has(r.to)));
   // Containment (a work contains its artifacts and findings) is an implicit documentary edge.
   const ids = new Set(v.nodes.map((n) => n.id));
-  for (const n of v.nodes) if (n.parent && ids.has(n.parent))
+  if (!ids.has(a) || !ids.has(b)) return null;
+  for (const n of v.nodes) if ((v.layers?.has('relation') ?? true) && n.parent && ids.has(n.parent) &&
+    (includeContribution || (!contributors.has(n.id) && !contributors.has(n.parent))))
     rels.push({ id: `contains:${n.parent}>${n.id}`, family: 'DOCUMENTARY', subtype: 'contains', from: n.parent, to: n.id });
   const adj = new Map();
   for (const r of rels) {

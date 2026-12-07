@@ -1,0 +1,103 @@
+/* 言 · The tongues: language switcher, learning lenses, draft note and the Tongues page. */
+.display-controls { width:auto; min-width:200px; align-items:center; }
+.lang-controls { display:inline-flex; gap:6px; align-items:center; }
+.lang-controls[hidden], .lang-controls select[hidden] { display:none; }
+.lang-controls select {
+  font:inherit; font-size:10px; color:#d9cfbc; background:#0c0e14; border:1px solid var(--line);
+  border-radius:999px; padding:6px 22px 6px 10px; min-height:32px; max-width:118px; cursor:pointer;
+  appearance:none; background-image:linear-gradient(45deg,transparent 50%,#b5ad9e 50%),linear-gradient(135deg,#b5ad9e 50%,transparent 50%);
+  background-position:calc(100% - 12px) 50%,calc(100% - 8px) 50%; background-size:4px 4px; background-repeat:no-repeat;
+}
+.lang-controls select:focus-visible { outline:2px solid var(--gold); outline-offset:2px; }
+
+/* The draft note: present on every translated view, never alarming. */
+.i18n-note {
+  max-width:1100px; margin:18px auto 0; padding:12px 18px; border:1px solid #d8bf8c33; border-radius:10px;
+  background:#d8bf8c0d; color:#cfc6b5; font-size:13px; line-height:1.55;
+}
+.i18n-note p { margin:0; }
+.i18n-note p + p { margin-top:6px; }
+.i18n-note strong { color:var(--gold); font-weight:600; }
+.i18n-note a, .i18n-note button { color:var(--gold); }
+
+/* Glosses lens: the English source beneath each translated phrase, like furigana. */
+body[data-lens="glosses"]:not([data-lang="en"]) [data-src]::after {
+  content:attr(data-src); display:block; font:400 .62em/1.3 var(--sans); letter-spacing:.02em; text-transform:none;
+  color:#9f998f; opacity:.85; margin-top:.15em; font-style:normal; white-space:normal;
+}
+body[data-lens="glosses"]:not([data-lang="en"]) h1 [data-src]::after,
+body[data-lens="glosses"]:not([data-lang="en"]) h1[data-src]::after { font-size:.28em; }
+body[data-lens="glosses"]:not([data-lang="en"]) :is(a, button, .eyebrow, small, label, option, summary, nav)[data-src]::after,
+body[data-lens="glosses"]:not([data-lang="en"]) :is(a, button, .eyebrow, small, label, nav) [data-src]::after { display:none; }
+
+/* Reach lens: dotted underline invites a peek; the peek is one quiet tooltip. */
+body[data-lens="reach"]:not([data-lang="en"]) main [data-src] { text-decoration:underline dotted #d8bf8c55; text-underline-offset:.25em; cursor:help; }
+.i18n-peek {
+  position:fixed; z-index:200; max-width:min(360px, calc(100vw - 16px)); padding:6px 10px; border-radius:6px;
+  background:#14161ef2; border:1px solid #d8bf8c44; color:#eee8db; font:400 12px/1.45 var(--sans); pointer-events:none;
+  box-shadow:0 8px 24px #0009;
+}
+.i18n-peek[hidden] { display:none; }
+
+/* Readings and other tongues on lore. */
+.glyph-readings { display:flex; flex-wrap:wrap; gap:14px; color:#bdb5a6; font-size:13px; margin:10px 0 0; }
+.lore-tongues { margin:20px 0; padding-top:14px; border-top:1px solid var(--line); }
+.lore-tongues h3 { font:600 10px/1 var(--sans); letter-spacing:.2em; text-transform:uppercase; color:var(--gold); margin:0 0 10px; }
+.lore-tongues ul { list-style:none; padding:0; margin:0 0 10px; display:grid; gap:8px; }
+.lore-tongues li { display:grid; gap:2px; }
+.lore-tongues li > span:first-child { color:#eee8db; font-family:var(--serif); }
+.tongue-forms { color:#c6bdac; font-size:13px; line-height:1.7; overflow-wrap:anywhere; }
+.tongue-forms i { font-style:normal; color:#6f6b63; }
+.tongue-forms small { color:#8f897f; }
+.tongue-door { margin:28px 0 0; display:inline-flex; gap:8px; }
+
+/* The Tongues page. */
+.tongues-page h2 { font-family:var(--serif); font-weight:400; font-size:24px; margin:0 0 8px; color:#eee8db; }
+.tongues-page section { margin-top:48px; }
+.tongue-languages { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin-top:28px; }
+.tongue-languages p { margin:0; padding:12px 14px; border:1px solid var(--line); border-radius:10px; display:grid; gap:4px; }
+.tongue-languages p > span { font-family:var(--serif); font-size:19px; color:#eee8db; }
+.tongue-languages small { color:#9f998f; font-size:11px; }
+.tongue-languages .tongue-priority { color:var(--gold); }
+.tongue-lenses { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; margin-top:16px; }
+.tongue-lenses button {
+  text-align:left; padding:16px; border:1px solid var(--line); border-radius:12px; background:#0c0e14aa; color:#cfc6b5;
+  display:grid; gap:6px; font:inherit; cursor:pointer; min-height:44px;
+}
+.tongue-lenses button strong { color:#eee8db; font-family:var(--serif); font-weight:400; font-size:18px; }
+.tongue-lenses button span { font-size:13px; line-height:1.5; }
+.tongue-lenses button[aria-pressed="true"] { border-color:var(--gold); background:#d8bf8c12; }
+.tongue-lenses button:focus-visible { outline:2px solid var(--gold); outline-offset:2px; }
+.tongue-today { padding:22px; border:1px solid #d8bf8c33; border-radius:14px; background:radial-gradient(circle at 20% 0%,#d8bf8c14,transparent 60%); }
+.tongue-today h2 { font-size:30px; }
+.tongue-today .tongue-forms { font-size:16px; }
+.tongue-links { font-size:13px; color:#a4a19c; }
+.tongue-table-wrap { overflow-x:auto; margin-top:16px; border:1px solid var(--line); border-radius:10px; }
+.tongue-table-wrap:focus-visible { outline:2px solid var(--gold); outline-offset:2px; }
+.tongue-table-wrap table { border-collapse:collapse; min-width:760px; width:100%; font-size:13px; }
+.tongue-table-wrap th, .tongue-table-wrap td { padding:9px 12px; text-align:left; vertical-align:top; border-bottom:1px solid #ffffff0d; }
+.tongue-table-wrap th { font:600 10px/1.2 var(--sans); letter-spacing:.12em; color:var(--gold); position:sticky; top:0; background:#0b0c11; }
+.tongue-table-wrap td span { display:block; color:#eee8db; }
+.tongue-table-wrap td small { display:block; color:#8f897f; font-size:11px; margin-top:2px; }
+.tongue-table-wrap td:first-child span { font-family:var(--serif); }
+.tongue-word-links { columns:2 260px; padding-left:18px; color:#a4a19c; font-size:13px; line-height:1.8; margin-top:18px; }
+.tongue-galaxy { padding:22px; border:1px dashed #d8bf8c40; border-radius:14px; }
+.tongue-galaxy ul { list-style:none; padding:0; margin:14px 0 0; display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px; }
+.tongue-galaxy li { display:grid; gap:4px; }
+.tongue-galaxy strong { color:#eee8db; font-family:var(--serif); font-weight:400; font-size:16px; }
+.tongue-galaxy span { color:#a4a19c; font-size:13px; line-height:1.55; }
+
+@media (max-width:760px) {
+  .lang-controls select { max-width:88px; font-size:9px; padding:6px 18px 6px 8px; min-height:44px; }
+  .display-controls { min-width:0; }
+  .i18n-note { margin:12px 16px 0; font-size:12px; }
+}
+@media (max-width:400px) {
+  .lang-controls select { max-width:72px; }
+  #lens-select { max-width:64px; }
+}
+.view-switch a { white-space:nowrap; }
+@media (max-width:420px) {
+  body:has(.lang-controls:not([hidden])) .footer-motto { display:none; }
+  body:has(.lang-controls:not([hidden])) .display-controls { grid-column:1 / -1; justify-content:space-between; }
+}

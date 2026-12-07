@@ -32,7 +32,24 @@
       "verification": "source",
       "drafted": "baracus",
       "asOf": "2026-12-06",
-      "reviewedAt": "2026-12-06"
+      "reviewedAt": "2026-12-06",
+      "resources": [
+        {
+          "title": "Minded-Language Audit v1.0",
+          "url": "https://benamuwo.me/schrodingers_civ/audit/",
+          "source": "benamuwo-com"
+        },
+        {
+          "title": "Claim Transmission Atlas v1.0",
+          "url": "https://benamuwo.me/schrodingers_civ/atlas/",
+          "source": "benamuwo-com"
+        },
+        {
+          "title": "The Translator's Tale; or, Schrödinger's Cat's Tail",
+          "url": "https://benamuwo.me/schrodingers_civ/tale/",
+          "source": "benamuwo-com"
+        }
+      ]
     },
     {
       "id": "schrociv-audit",
@@ -61,7 +78,12 @@
       "verification": "source",
       "drafted": "baracus",
       "asOf": "2026-12-06",
-      "reviewedAt": "2026-12-06"
+      "reviewedAt": "2026-12-06",
+      "canonicalUrl": "https://benamuwo.me/schrodingers_civ/audit/",
+      "canonicalSource": {
+        "source": "benamuwo-com",
+        "locator": "AI Safety / Schrödinger’s Civilization / The Audit"
+      }
     },
     {
       "id": "schrociv-atlas",
@@ -90,7 +112,12 @@
       "verification": "source",
       "drafted": "baracus",
       "asOf": "2026-12-06",
-      "reviewedAt": "2026-12-06"
+      "reviewedAt": "2026-12-06",
+      "canonicalUrl": "https://benamuwo.me/schrodingers_civ/atlas/",
+      "canonicalSource": {
+        "source": "benamuwo-com",
+        "locator": "AI Safety / Schrödinger’s Civilization / The Atlas"
+      }
     },
     {
       "id": "schrociv-tale",
@@ -119,7 +146,12 @@
       "verification": "source",
       "drafted": "baracus",
       "asOf": "2026-12-06",
-      "reviewedAt": "2026-12-06"
+      "reviewedAt": "2026-12-06",
+      "canonicalUrl": "https://benamuwo.me/schrodingers_civ/tale/",
+      "canonicalSource": {
+        "source": "benamuwo-com",
+        "locator": "AI Safety / Schrödinger’s Civilization / The Translator’s Tale"
+      }
     }
   ]
 }

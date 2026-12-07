@@ -1,0 +1,10 @@
+{
+  "_doc": "English is the source and authoritative. Every other language is a draft until a named native speaker reviews it: set status to \"reviewed\" only with reviewedBy and reviewedOn. Yorùbá is the least certain and is first in line for review.",
+  "locales": [
+    { "code": "fr", "lang": "fr", "name": "Français", "status": "draft", "drafted": "baracus" },
+    { "code": "zh-Hans", "lang": "zh-Hans", "name": "简体中文", "status": "draft", "drafted": "baracus" },
+    { "code": "ja", "lang": "ja", "name": "日本語", "status": "draft", "drafted": "baracus" },
+    { "code": "nl", "lang": "nl", "name": "Nederlands", "status": "draft", "drafted": "baracus" },
+    { "code": "yo", "lang": "yo", "name": "Yorùbá", "status": "draft", "drafted": "baracus", "review": "priority" }
+  ]
+}

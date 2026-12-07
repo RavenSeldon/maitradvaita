@@ -1,0 +1,42 @@
+import assert from 'node:assert/strict';
+const { chromium } = await import(process.env.PLAYWRIGHT_MODULE || 'playwright');
+const origin = process.env.PALACE_URL || 'http://127.0.0.1:4387';
+const browser = await chromium.launch({ headless:true });
+const page = await browser.newPage({ viewport:{width:1440,height:1000}, reducedMotion:'no-preference' });
+const errors=[]; page.on('pageerror',e=>errors.push(e.message));
+const settled = () => page.waitForFunction(() => !document.getAnimations().some(a => a.id === 'palace-arrival'));
+try {
+  await page.goto(`${origin}/#/tongues`); await page.locator('.tongues-page').waitFor();
+  await page.waitForFunction(() => document.getAnimations().some(a => a.id === 'palace-arrival'));
+  await settled();
+  await page.locator('[data-language="fr"]').focus();
+  await page.waitForFunction(() => document.getAnimations().some(a => a.animationName === 'palace-light-pass'));
+  await page.locator('#still').click();
+  await page.waitForFunction(() => document.getAnimations().length === 0);
+  await page.locator('#search-open').click();
+  await page.locator('#search-dialog').waitFor();
+  assert.equal(await page.evaluate(()=>document.getAnimations().length),0,'Still suppresses panel arrivals and pseudo-element effects');
+  await page.keyboard.press('Escape'); await page.locator('#search-dialog').waitFor({state:'hidden'});
+  await page.locator('#still').click();
+  await page.locator('#search-open').click();
+  await page.waitForFunction(() => document.getAnimations().some(a => a.id === 'palace-arrival' && a.effect.target.id === 'search-dialog'));
+  await page.keyboard.press('Escape'); await page.locator('#search-dialog').waitFor({state:'hidden'});
+  await page.waitForFunction(() => !document.getAnimations().some(a=>a.effect.target.id==='search-dialog'));
+  await page.locator('.view-switch a[href="#/reading"]').click();
+  await page.waitForFunction(() => document.getAnimations().some(a => a.id === 'palace-arrival'));
+  await page.evaluate(() => { window.previousArrivals=document.getAnimations().filter(a=>a.id==='palace-arrival'); location.hash='#/tongues'; });
+  await page.locator('.tongues-page').waitFor();
+  assert.ok(await page.evaluate(()=>window.previousArrivals.every(a=>a.playState==='idle')),'route replacement cancels previous arrivals');
+  await settled();
+  await page.locator('#music-toggle').click();
+  await page.waitForFunction(()=>document.querySelector('audio')?.currentTime>0);
+  await page.locator('#still').click();
+  assert.ok(await page.locator('audio').evaluate(a=>!a.paused),'Still does not pause the soundtrack');
+  await page.locator('#music-toggle').click();
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await page.locator('#still').click(); // Even opting out of Still cannot bypass the OS preference.
+  await page.locator('.view-switch a[href="#/reading"]').click(); await page.locator('.archive-page').waitFor();
+  assert.equal(await page.evaluate(()=>document.getAnimations().length),0,'reduced motion suppresses arrivals regardless of Still toggle');
+  assert.deepEqual(errors,[]);
+  console.log('PASS: finite route and panel arrivals, light sweeps, immediate Still cancellation including pseudo-elements, route cleanup, reduced-motion precedence, uninterrupted audio. No page errors.');
+} finally { await browser.close(); }

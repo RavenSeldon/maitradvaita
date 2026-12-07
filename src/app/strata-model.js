@@ -55,7 +55,10 @@ export function strataModel(visible, realms, layers) {
     const a = (i + 0.5) / Math.max(1, others.length) * Math.PI * 2 + Math.PI / 7;
     points.set(n.id, { x: Math.cos(a) * 2.45, y: Math.sin(a) * 2.45, z: 0 });
   });
-  // Anything else (motifs, unknown kinds) floats on its own plane above what it echoes.
+  // Motifs hang on the myth plane in the direction of what they echo, then are
+  // spread apart deterministically so no two lanterns share one point of sky.
+  placeMotifs(visible, points);
+  // Anything else (unknown kinds) floats on its own plane above what it touches.
   for (const n of visible.nodes) {
     if (points.has(n.id)) continue;
     const linked = visible.relations.filter(r => r.from === n.id || r.to === n.id).map(r => points.get(r.from === n.id ? r.to : r.from)).filter(Boolean);
@@ -81,6 +84,29 @@ export function strataModel(visible, realms, layers) {
   return { points, threads, planes, author: author?.id || null };
 }
 function relLayerOf(t) { return RELATIONS[t.family]?.layer; }
+
+export const MOTIF_RING = [1.05, 1.5];
+function placeMotifs(visible, points) {
+  const motifs = visible.nodes.filter(n => !points.has(n.id) && n.kind === 'motif');
+  if (!motifs.length) return;
+  const TAU = Math.PI * 2, gap = TAU / Math.max(motifs.length, 1) * .7;
+  const wanted = motifs.map((n, i) => {
+    const linked = visible.relations.filter(r => r.from === n.id || r.to === n.id)
+      .map(r => points.get(r.from === n.id ? r.to : r.from)).filter(Boolean);
+    const x = linked.reduce((s, p) => s + p.x, 0), y = linked.reduce((s, p) => s + p.y, 0);
+    const a = linked.length && Math.hypot(x, y) > 1e-6 ? Math.atan2(y, x) : i / motifs.length * TAU;
+    return { n, a: (a + TAU) % TAU };
+  }).sort((p, q) => p.a - q.a || p.n.id.localeCompare(q.n.id));
+  // Forward pass enforces the gap; if that pushes the last past the first
+  // (around the circle), fall back to an even spread in the same order.
+  for (let i = 1; i < wanted.length; i++) wanted[i].a = Math.max(wanted[i].a, wanted[i - 1].a + gap);
+  if (wanted.length > 1 && wanted[wanted.length - 1].a - wanted[0].a > TAU - gap)
+    wanted.forEach((w, i) => { w.a = wanted[0].a + i / wanted.length * TAU; });
+  wanted.forEach(({ n, a }, i) => {
+    const r = MOTIF_RING[i % 2];
+    points.set(n.id, { x: Math.cos(a) * r, y: Math.sin(a) * r, z: planeZ('myth') });
+  });
+}
 export { relLayerOf };
 
 // A child keeps its containing system in view. Shared records keep their own

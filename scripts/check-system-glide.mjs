@@ -1,0 +1,63 @@
+import assert from 'node:assert/strict';
+import { mkdtemp } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+const { chromium } = await import(process.env.PLAYWRIGHT_MODULE || 'playwright');
+const origin = process.env.PALACE_URL || 'http://127.0.0.1:4387';
+const browser = await chromium.launch({headless:true});
+const page = await browser.newPage({viewport:{width:1440,height:1000},reducedMotion:'no-preference'});
+const shots = await mkdtemp(join(tmpdir(),'palace-system-glide-'));
+const errors=[];page.on('pageerror',e=>errors.push(e.message));
+const settle = () => page.waitForFunction(()=>!document.getAnimations().some(a=>a.id==='system-glide'));
+const choose = async id => {
+  await page.locator(`.system-selector a[href="#/systems/${id}"]`).click();
+  await page.locator(`.systems-page[data-system="${id}"]`).waitFor();
+};
+try {
+  await page.goto(`${origin}/?lang=fr#/systems/seventh-seat`);
+  await page.locator('.system-neighbor[data-system-map="sidus"]').waitFor();
+  await page.waitForTimeout(650);
+  await page.evaluate(()=>scrollTo(0,180));
+  const beforeScroll=await page.evaluate(()=>scrollY);
+  const preview=await page.locator('[data-system-map="sidus"] svg').boundingBox();
+  await page.locator('.system-neighbor[data-system-map="sidus"]').click();
+  await page.locator('.systems-page[data-system="sidus"]').waitFor();
+  assert.equal(await page.evaluate(()=>scrollY),beforeScroll,'no jump to the top');
+  const start=await page.evaluate(()=> {
+    const a=document.getAnimations().find(a=>a.id==='system-glide'&&a.effect.target.closest('.system-focus-map'));
+    return {frames:a?.effect.getKeyframes(),main:document.getAnimations().some(a=>a.id==='palace-arrival'&&a.effect.target.id==='main')};
+  });
+  assert.ok(start.frames && start.frames[0].transform.includes('rotate('));
+  assert.ok(!start.main,'no competing whole-page fade');
+  assert.ok(preview.width>0);
+  assert.equal(await page.locator('.system-departing[aria-hidden="true"][inert]').count(),1);
+  await page.waitForTimeout(180);await page.screenshot({path:join(shots,'mid-glide.png')});
+  await settle();
+  assert.equal(await page.locator('.system-departing').count(),0);
+  assert.equal(await page.locator('.system-focus-map svg').evaluate(el=>getComputedStyle(el).transform),'none');
+  assert.equal(await page.locator('.system-selector a[aria-current]').evaluate(el=>el===document.activeElement),true);
+  await page.goBack();await page.locator('.systems-page[data-system="seventh-seat"]').waitFor();await settle();
+  // Keyboard navigation and rapid replacement remain immediately available.
+  await page.locator('.system-selector a[href="#/systems/sidus"]').focus();await page.keyboard.press('Enter');
+  await page.locator('.systems-page[data-system="sidus"]').waitFor();
+  await page.evaluate(()=>{window.oldGlides=document.getAnimations().filter(a=>a.id==='system-glide');location.hash='#/systems/schrodingers-civilization';});
+  await page.locator('.systems-page[data-system="schrodingers-civilization"]').waitFor();
+  assert.ok(await page.evaluate(()=>window.oldGlides.every(a=>a.playState==='idle')));
+  await page.locator('#still').click();
+  assert.equal(await page.evaluate(()=>document.getAnimations().filter(a=>a.id==='system-glide').length),0);
+  assert.equal(await page.locator('.system-departing').count(),0);
+  await choose('sidus');assert.equal(await page.evaluate(()=>document.getAnimations().filter(a=>a.id==='system-glide').length),0);
+  await page.locator('#still').click();
+  await choose('seventh-seat');await page.setViewportSize({width:390,height:844});await settle();
+  await choose('sidus');await settle();
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),390);
+  await page.screenshot({path:join(shots,'phone-settled.png')});
+  await choose('seventh-seat');await page.emulateMedia({reducedMotion:'reduce'});
+  await page.waitForFunction(()=>document.body.classList.contains('still'));await settle();
+  await choose('sidus');assert.equal(await page.evaluate(()=>document.getAnimations().filter(a=>a.id==='system-glide').length),0);
+  await page.locator('.view-switch a[href="#/reading"]').click();await page.locator('.archive-page').waitFor();
+  assert.equal(await page.locator('.system-departing').count(),0);
+  assert.deepEqual(errors,[]);
+  console.log('PASS: preview-to-centre glide, outgoing constellation, stable scroll/header, keyboard focus, Back, rapid replacement, Still/reduced motion, resize and mobile layout, route cleanup. No page errors.');
+  console.log(`Screenshots: ${shots}`);
+} finally {await browser.close();}

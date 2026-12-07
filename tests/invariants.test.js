@@ -55,9 +55,19 @@ test('III · a route is not a proof', () => {
 });
 
 test('III · semantic routes never pass through the author', () => {
-  const v = view(g);
-  const r = route(v, 'bookworm', 'first-notice');
-  assert.equal(r, null, 'two works joined only by authorship have no semantic route');
+  // On the documented layers these two works are joined only by authorship.
+  const documented = view(g, { layers: new Set(['record', 'relation']) });
+  assert.equal(route(documented, 'bookworm', 'first-notice'), null, 'two works joined only by authorship have no semantic route');
+  // With every layer on, any route that exists is honest: it never steps through a contributor.
+  const v = view(g), people = new Set(v.nodes.filter(n => n.kind === 'contributor').map(n => n.id));
+  const works = v.nodes.filter(n => n.kind === 'work').map(n => n.id);
+  for (const a of works) for (const b of works) {
+    const r = route(v, a, b); if (!r) continue;
+    for (const id of r.steps) {
+      const rel = v.relations.find(x => x.id === id);
+      if (rel) assert.ok(!people.has(rel.from) && !people.has(rel.to), `${a} → ${b} via ${id}`);
+    }
+  }
 });
 
 test('III · authorship topology ≠ semantic topology', () => {

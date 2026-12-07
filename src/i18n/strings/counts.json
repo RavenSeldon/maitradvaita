@@ -1,0 +1,285 @@
+{
+ "_doc": "Numbers and composed labels. '#' rows are numeric patterns ({0}, {1} place each number in order). '{0}' rows are templates; a captured name is itself looked up, and stays in its original language if it is a record title. Drafted by Baracus, 2026-12-06; not reviewed.",
+ "columns": [
+  "en",
+  "fr",
+  "zh-Hans",
+  "ja",
+  "nl",
+  "yo"
+ ],
+ "rows": [
+  [
+   "# WORKS",
+   "{0} ŒUVRES",
+   "{0} 部作品",
+   "{0} 作品",
+   "{0} WERKEN",
+   "IṢẸ́ {0}"
+  ],
+  [
+   "# WORK",
+   "{0} ŒUVRE",
+   "{0} 部作品",
+   "{0} 作品",
+   "{0} WERK",
+   "IṢẸ́ {0}"
+  ],
+  [
+   "# DOORWAYS",
+   "{0} PORTES",
+   "{0} 道门",
+   "{0} つの戸口",
+   "{0} DEUREN",
+   "ÌLẸ̀KÙN {0}"
+  ],
+  [
+   "# records · # relationships",
+   "{0} notices · {1} relations",
+   "{0} 条记录 · {1} 个关系",
+   "{0} 件の記録 · {1} 件の関係",
+   "{0} records · {1} relaties",
+   "àkọsílẹ̀ {0} · ìbáṣepọ̀ {1}"
+  ],
+  [
+   "# records · # recorded connections",
+   "{0} notices · {1} liens enregistrés",
+   "{0} 条记录 · {1} 个记录在案的联系",
+   "{0} 件の記録 · {1} 件の記録されたつながり",
+   "{0} records · {1} vastgelegde verbanden",
+   "àkọsílẹ̀ {0} · ìsopọ̀ {1} tí a kọ sílẹ̀"
+  ],
+  [
+   "# CONTAINED RECORDS · # CONNECTIONS",
+   "{0} NOTICES CONTENUES · {1} LIENS",
+   "包含 {0} 条记录 · {1} 个联系",
+   "含まれる記録 {0} · つながり {1}",
+   "{0} ONDERLIGGENDE RECORDS · {1} VERBANDEN",
+   "ÀKỌSÍLẸ̀ {0} NÍNÚ · ÌSOPỌ̀ {1}"
+  ],
+  [
+   "# contained records",
+   "{0} notices contenues",
+   "包含 {0} 条记录",
+   "含まれる記録 {0} 件",
+   "{0} onderliggende records",
+   "àkọsílẹ̀ {0} nínú"
+  ],
+  [
+   "# records",
+   "{0} notices",
+   "{0} 条记录",
+   "{0} 件の記録",
+   "{0} records",
+   "àkọsílẹ̀ {0}"
+  ],
+  [
+   "# direct threads",
+   "{0} fils directs",
+   "{0} 条直接的线",
+   "直接の糸 {0} 本",
+   "{0} directe draden",
+   "okùn tààrà {0}"
+  ],
+  [
+   "# direct thread",
+   "{0} fil direct",
+   "{0} 条直接的线",
+   "直接の糸 {0} 本",
+   "{0} directe draad",
+   "okùn tààrà {0}"
+  ],
+  [
+   "# visible records",
+   "{0} notices visibles",
+   "{0} 条可见记录",
+   "表示中の記録 {0} 件",
+   "{0} zichtbare records",
+   "àkọsílẹ̀ {0} tí a rí"
+  ],
+  [
+   "# citations",
+   "{0} citations",
+   "{0} 条引证",
+   "引用 {0} 件",
+   "{0} citaten",
+   "ìtọ́kasí {0}"
+  ],
+  [
+   "# citation",
+   "{0} citation",
+   "{0} 条引证",
+   "引用 {0} 件",
+   "{0} citaat",
+   "ìtọ́kasí {0}"
+  ],
+  [
+   "# semantic threads in view.",
+   "{0} fils de sens visibles.",
+   "视野中有 {0} 条意义之线。",
+   "意味の糸が {0} 本見えています。",
+   "{0} betekenisdraden in beeld.",
+   "okùn ìtumọ̀ {0} wà ní ojú."
+  ],
+  [
+   "Authorship & contributions · #",
+   "Paternité et contributions · {0}",
+   "作者身份与贡献 · {0}",
+   "著者性と貢献 · {0}",
+   "Auteurschap en bijdragen · {0}",
+   "Òǹkọ̀wé àti ìkópa · {0}"
+  ],
+  [
+   "CONSTELLATION I · # WORKS",
+   "CONSTELLATION I · {0} ŒUVRES",
+   "星座 I · {0} 部作品",
+   "星座 I · {0} 作品",
+   "STERRENBEELD I · {0} WERKEN",
+   "ÌRÀWỌ̀ I · IṢẸ́ {0}"
+  ],
+  [
+   "CONSTELLATION VII · # WORKS",
+   "CONSTELLATION VII · {0} ŒUVRES",
+   "星座 VII · {0} 部作品",
+   "星座 VII · {0} 作品",
+   "STERRENBEELD VII · {0} WERKEN",
+   "ÌRÀWỌ̀ VII · IṢẸ́ {0}"
+  ],
+  [
+   "finding · #",
+   "résultat · {0}",
+   "发现 · {0}",
+   "知見 · {0}",
+   "bevinding · {0}",
+   "àwárí · {0}"
+  ],
+  [
+   "Read {0}",
+   "Lire {0}",
+   "阅读{0}",
+   "{0}を読む",
+   "Lees {0}",
+   "Ka {0}"
+  ],
+  [
+   "Explore {0}",
+   "Explorer {0}",
+   "探索{0}",
+   "{0}を探索",
+   "Verken {0}",
+   "Ṣàwárí {0}"
+  ],
+  [
+   "Close {0} tab",
+   "Fermer l’onglet {0}",
+   "关闭“{0}”标签",
+   "{0}のタブを閉じる",
+   "Sluit tabblad {0}",
+   "Pa táàbù {0} dé"
+  ],
+  [
+   "Records and connections within {0}",
+   "Notices et liens dans {0}",
+   "{0}之中的记录与联系",
+   "{0}のなかの記録とつながり",
+   "Records en verbanden binnen {0}",
+   "Àkọsílẹ̀ àti ìsopọ̀ nínú {0}"
+  ],
+  [
+   "Within {0}",
+   "Dans {0}",
+   "在{0}之中",
+   "{0}のなか",
+   "Binnen {0}",
+   "Nínú {0}"
+  ],
+  [
+   "{0}, {1} works",
+   "{0}, {1} œuvres",
+   "{0}，{1} 部作品",
+   "{0}、{1} 作品",
+   "{0}, {1} werken",
+   "{0}, iṣẹ́ {1}"
+  ],
+  [
+   "{0}, {1} work",
+   "{0}, {1} œuvre",
+   "{0}，{1} 部作品",
+   "{0}、{1} 作品",
+   "{0}, {1} werk",
+   "{0}, iṣẹ́ {1}"
+  ],
+  [
+   "Check recorded {0} by {1}",
+   "Vérification enregistrée le {0} par {1}",
+   "{1} 于 {0} 记录核对",
+   "{0}に{1}が確認を記録",
+   "Controle vastgelegd op {0} door {1}",
+   "{1} ṣàkọsílẹ̀ àyẹ̀wò ní {0}"
+  ],
+  [
+   "{0} · nested CHAMBER",
+   "{0} · CHAMBRE imbriquée",
+   "{0} · 嵌套的室",
+   "{0} · 入れ子の部屋",
+   "{0} · geneste KAMER",
+   "{0} · YÀRÁ inú"
+  ],
+  [
+   "{0} · derived from earliest dated child",
+   "{0} · déduit de l’enfant daté le plus ancien",
+   "{0} · 由最早有日期的子记录推得",
+   "{0} · 日付のある最古の子記録から導出",
+   "{0} · afgeleid van het vroegst gedateerde onderdeel",
+   "{0} · a mú un láti ọmọ tí ó ní ọjọ́ tí ó ṣáájú jù"
+  ],
+  [
+   "Language · {0}",
+   "Langue · {0}",
+   "语言 · {0}",
+   "言語 · {0}",
+   "Taal · {0}",
+   "Èdè · {0}"
+  ],
+  [
+   "{0} selected. {1} semantic threads in view.",
+   "{0} sélectionné. {1} fils de sens visibles.",
+   "已选择{0}。视野中有 {1} 条意义之线。",
+   "{0}を選択中。意味の糸が {1} 本見えています。",
+   "{0} geselecteerd. {1} betekenisdraden in beeld.",
+   "A ti yan {0}. Okùn ìtumọ̀ {1} wà ní ojú."
+  ],
+  [
+   "Echo {0} of {1}: {2}. Imagined lore; it asserts nothing about the record. {3} echoes lit.",
+   "Écho {0} sur {1} : {2}. Légende imaginée ; elle n’affirme rien sur la notice. {3} échos allumés.",
+   "第 {0} 个回声，共 {1} 个：{2}。想象的传说，不对记录作任何断言。已点亮 {3} 个回声。",
+   "こだま {0}/{1}：{2}。想像の伝承で、記録については何も主張しません。{3} のこだまが灯りました。",
+   "Echo {0} van {1}: {2}. Verbeelde overlevering; ze beweert niets over het record. {3} echo’s aangestoken.",
+   "Àtúnkọ {0} nínú {1}: {2}. Ìtàn àròsọ ni; kò sọ ohunkóhun nípa àkọsílẹ̀. A tan àtúnkọ {3}."
+  ],
+  [
+   "Echo {0} of {1}: {2}. Imagined lore; it asserts nothing about the record. {3} echo lit.",
+   "Écho {0} sur {1} : {2}. Légende imaginée ; elle n’affirme rien sur la notice. {3} écho allumé.",
+   "第 {0} 个回声，共 {1} 个：{2}。想象的传说，不对记录作任何断言。已点亮 {3} 个回声。",
+   "こだま {0}/{1}：{2}。想像の伝承で、記録については何も主張しません。{3} のこだまが灯りました。",
+   "Echo {0} van {1}: {2}. Verbeelde overlevering; ze beweert niets over het record. {3} echo aangestoken.",
+   "Àtúnkọ {0} nínú {1}: {2}. Ìtàn àròsọ ni; kò sọ ohunkóhun nípa àkọsílẹ̀. A tan àtúnkọ {3}."
+  ],
+  [
+   "Drafted by {0}.",
+   "Rédigé par {0}.",
+   "由 {0} 起草。",
+   "{0}による下書き。",
+   "Opgesteld door {0}.",
+   "{0} ló kọ ọ́."
+  ],
+  [
+   "Light in {0}",
+   "Lumière sur {0}",
+   "点亮{0}",
+   "{0}に光を",
+   "Licht op {0}",
+   "Ìmọ́lẹ̀ lórí {0}"
+  ]
+ ]
+}

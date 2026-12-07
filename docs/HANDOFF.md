@@ -1,3 +1,5 @@
+> **Current continuation brief (2026-12-07): [CLAUDE-HANDOFF.md](CLAUDE-HANDOFF.md).** This file retains the implementation history; earlier counts, layout descriptions and motion directions below are historical and may be superseded.
+
 # Agent handoff — 5 December 2026
 
 ## Latest instruction and stopping point
@@ -101,3 +103,199 @@ Ben asked for a multi-planar interface without doing too much, inspired by a sho
 - Second pass, same day, after Ben asked that the existing beauty be preserved: the renderer now uses the palace's own language instead of a wireframe. Transparent canvas over the shared star field, deterministic star dust per plane (15,000 grains desktop, 7,000 phone, drawn only on interaction), realm-coloured clouds and flared stars for works, Georgia names with collision skipping, letterspaced plane numerals I–IV, glowing threads. The author is a gold flared star at the floor's centre. The Systems page links to the planes. The footer switch was tightened so four items fit at 390 px (labels hide below 380 px).
 - Third pass: connections now follow Rushi's line grammar (src/data/edgeTypes.js in ~/Root/rushi). Quadratic Bézier arcs that crest exactly on their plane and bow away from the centre; colour and pattern by relation family (documented gold solid, shared method blue solid, analogy moonlight dashed, contrast coral dashed, original interpretation crimson dotted, motif violet dashed); each arc is named at its crest by its subtype. Rushi-style focus: selecting a star lights its whole system's threads, dims the rest and opens a card; selecting it again (or Enter) enters the record; Escape clears. Selection is deep-linkable as `#/strata/<id>` (replaceState, no history spam). Shared methods and concepts are labelled "shared across works" in neutral starlight rather than inheriting a realm.
 - Pre-change snapshot: `.checkpoints/pre-planes-2026-12-06.tgz` (excludes dist and audio).
+
+## Addendum — 6 December 2026 · a quieter observatory (Astra / Codex)
+
+Ben resumed work in this chat and then explicitly emphasized **signal over noise**: connection lines should improve fidelity and reduce clutter. This pass builds on Baracus's planes renderer. The earlier stopping instruction is historical; this addendum records the newly authorized work.
+
+### What changed
+
+- The planes now have a thread navigator: choose any visible record, follow directed relation endpoints, read interpretation caveats, or enter the existing reader. Child selections keep their containing project's whole system in view. Shared methods expose their direct neighbors; authorship remains separate.
+- The overview omits authorship/containment lines and keeps semantic curves faint. Selecting a system removes unrelated lines and dims unrelated stars. Hovering or keyboard-focusing a navigator thread brings forward that curve and its label. Idle connection labels are gone; names have bounded widths and collision checks. Relation colours and patterns are preserved, with contrast added to the legend.
+- A plane-emphasis control changes the visual focus without altering the global layer filter. Other planes remain as faint orientation marks. The global Layers control still determines available records and relations everywhere.
+- Bounded zoom (75–175%), rotation, tilt, Reset and keyboard controls preserve the camera while entering a record and returning to the planes in the same page session. Selection remains deep-linkable through `#/strata/<id>`. Local record maps now link directly to that focused view; the explorer also exposes Four planes.
+- Corrected thread height interpolation: arcs now meet the encoded plane without overshooting it when endpoints are at different heights (such as a record-to-motif relation). Direction is also explicit in the textual planes list.
+- Lifecycle cleanup cancels animation frames and disconnects the resize observer on navigation. Mounting happens after workspace layout changes. Still cancels an entrance already in progress; entrance runs at most once per page session. Pointer cancellation no longer leaves a stale drag.
+- Navigator sits beside the scene on desktop and below it on narrow screens. The original stars, dust, seven realms, reader, source records and opt-in soundtrack remain in use. No new assets or runtime dependencies.
+
+### Verification
+
+- `npm test`: **46/46** passed (four new tests cover project context, directed shared-method links, all 16 layer combinations, and bounded curve height). `npm run build`: passes. Data remains **34 nodes / 28 relations / 23 sources**; the existing **10 warnings / 62 claims awaiting author acceptance** remain.
+- Headless Chromium: record selection → child → reader → focused planes; camera return produces identical canvas pixels at the same viewport. A shared method exposes three directed incoming connections. Hovering its thread reveals the curve label; overview has no relation labels. Keyboard selection/entry/Escape/rotation/reset exercised.
+- Hidden selected motif is unavailable in the picker and inspector, then restored when its layer returns; all layers off yields no record options. No page errors observed.
+- 1440, 768, 390 and 320 px viewports have no document-width overflow. Desktop and narrow-phone screenshots inspected. Tests also observed zero canvas redraws at rest, cancellation of an active entrance by Still, and one audio element continuing to advance through navigation after opt-in playback; paused after the check.
+- Reusable browser check: `scripts/check-strata-browser.mjs`. Uses an **existing** Playwright installation, not an added package dependency. With the preview server running: `PLAYWRIGHT_MODULE=/absolute/path/to/playwright/index.mjs node scripts/check-strata-browser.mjs`. Optional `PALACE_URL` overrides localhost. Screenshots are written into a fresh temporary directory. The normal `npm test` command remains dependency-free.
+
+### Recovery and limits
+
+Pre-edit source snapshot: `.checkpoints/pre-astra-navigation-2026-12-06.tgz` (source, tests, scripts, docs, index, manifests and package files; excludes media and dist). No Git repository was created and no deployment was performed.
+
+Camera survives route changes, not a full reload. Plane emphasis resets on remount. Individual selections replace the current planes history entry, so Back returns between pages rather than stepping through every selected star. No free pan, pinch zoom, editing or WebGL was added. Small-screen selection works through the native picker; actual-device touch and screen-reader testing remain open. Labels are selectively omitted to preserve space; full names and directed relationships remain in the navigator and words view. Zoom may move outer nodes offscreen; Reset returns to the bounded overview.
+
+## Addendum — 6 December 2026 · Systems & Reading parity (Astra / Codex)
+
+Ben accepted the Planes panel for now and requested Systems and Reading at the same visual standard, providing four game-menu references: wide stellar constellations and coloured branching skill trees. The design borrows their navigation and visual grammar; it reuses no game images, code, scores, unlock mechanics or invented records. The earlier **signal over noise** instruction remains the guiding constraint.
+
+### Systems
+
+- Replaced the staggered project grid with an immersive realm ribbon, one focused project constellation, neighboring project previews, a project selector, and entry into the real reader. `#/systems/<work-id>` and `#/systems/<realm-id>` are supported; a child ID resolves to its project. `#/chambers` remains an alias.
+- Containment branches are dotted, existing relation families retain distinct patterns/colours, and only incident edges brighten on pointer or keyboard focus. The author is never inserted as a semantic hub. Neighbor thumbnails depict their own actual local graphs.
+- Reuses the palace's deterministic realm galaxy renderer and a quiet CSS nebula. Nothing loops at rest. The resize observer is disconnected on navigation. Hiding Myth hides the decorative galaxy/nebula; hiding Relation removes containment lines as well as documented relations.
+- Narrow screens use numbered stars and full record links immediately beneath the map, avoiding tiny/colliding labels. Realm navigation scrolls horizontally within its own ribbon; the selected realm is brought into view. Ariela retains its empty-room state.
+- The same constellation renderer replaces the old elliptical local maps inside record pages. Records now have direct links back to their focused Systems view and the accepted Planes view.
+
+### Reading
+
+- Replaced the plain list with seven coloured realm banners and actual work/descendant trees, plus separate shared shelves for methods, concepts, people and motifs. An Index switch retains a conventional text arrangement. Both arrangements cover all 34 visible records exactly once without an active query.
+- Query and record-kind filters preserve matching children's ancestors as clearly marked context. Counts exclude those context-only nodes. Relationship search includes endpoint names, family, subtype, note and caveat. Relationships are collapsed by default and open for a query; their existing source/acceptance disclosures remain available.
+- Added section jump navigation, clear filters, explicit AI/system attribution, and separate verification/awaiting-acceptance labels. Query, kind and arrangement persist across routes for the current loaded page session.
+- Systems and Reading use the full-width palace shell; the explorer/context/tab workspace remains available in record and realm pages. Relation cards now show their recorded direction with a one-way arrow.
+
+### Files and verification
+
+New implementation: `atlas-model.js`, `constellation.js`, `systems.js`, `reading.js`, `atlas.css` under `src/app/`. Routing/lifecycle integration is in `app.js`; the shared local map and workspace scoping are in `workspace.js`; stylesheet entry in `index.html`.
+
+- **52/52 unit tests pass**, including six new atlas tests for selection, deterministic placement, complete archive coverage, child-search context, relation search, and all 16 layer combinations. Build and data contract pass; **34 nodes, 28 relations, 23 sources**, and the existing **10 warnings / 62 claims awaiting acceptance** are unchanged.
+- `scripts/check-atlas-browser.mjs` verifies keyboard project → child → project navigation, incident path focus, empty Ariela, hidden layers, matching records across both archive arrangements, search/filter persistence, caveat search, section jump focus, explicit AI attribution, and uninterrupted opt-in audio. No page errors. Document width matches **1440 / 768 / 390 / 320 px** in both routes. Desktop and phone screenshots were visually reviewed.
+- The existing `check-strata-browser.mjs` also passes, including identical camera rendering on return, layer isolation, keyboard controls, idle rendering, immediate Still cancellation, and audio continuity. Its local-map link selector was narrowed to the Planes URL because maps now offer two destinations.
+- Both optional browser scripts use `PLAYWRIGHT_MODULE=/absolute/path/to/playwright/index.mjs`; no runtime or package dependency was added. `npm test` stays dependency-free.
+
+Recovery: `.checkpoints/pre-systems-reading-2026-12-06.tgz` contains the pre-edit source/docs/manifests/scripts/tests and package files, excluding media and `dist`. No deployment or source-content acceptance occurred.
+
+Limits: constellation placement is a bounded editorial hierarchy, not a force simulation. Labels are truncated on the desktop map; full titles are available in SVG titles, the words list and the reader. Mobile has numbered DOM alternatives. No panning, pinch zoom, dynamic editing or saved cross-reload preferences were introduced. Real-device touch and screen-reader testing are still open. The complete archive is intentionally scrollable; section jumps and the text index provide shorter routes through it.
+
+## Addendum · propagating light and implementation audit · 2026-12-06
+
+Ben approved the overall aesthetic and requested more vibrant, propagating connections plus validation beneath the interface. The shared SVG renderer now combines a coloured aura, fine core and finite travelling packet on entry or node focus/hover. Preview miniatures stay static. Still/reduced-motion stop the packets; controllers cancel active animations and remove listeners when Systems or a local record map unmounts. No perpetual connection loop or new dependency was added.
+
+The audit reproduced and corrected containment cycles, ambiguous source keys, invalid calendar dates, non-author acceptance metadata, hidden containment routing, nonexistent route endpoints and semantic shortcuts through contributors. `tests/hardening.test.js` adds seven regression tests. Existing data, acceptance states and the accepted Planes design remain unchanged.
+
+Verification: **59/59 tests**, production build and all three optional Chromium browser scripts pass. Atlas and Planes regressions cover 1440/768/390/320 widths, navigation, layer isolation and audio continuity. `scripts/check-light-browser.mjs` verifies packet travel and completion, focus replay, Still/reduced-motion cancellation, route cleanup, no page errors and no third-party requests in that check. A travelling-light screenshot was visually reviewed. Full scope, reproductions and limitations: **[VALIDATION.md](VALIDATION.md)**.
+
+The ledger remains 34 nodes / 28 relations / 23 sources; 45 source-labelled claims, 17 unchecked, 62 AI-drafted claims awaiting author acceptance, and 10 warnings. This session did not independently reverify the source claims, resolve publication rights or complete real-device/screen-reader/cross-browser testing. Metadata acceptance is not authenticated identity. No deployment or content acceptance occurred. Recovery: `.checkpoints/pre-light-audit-2026-12-06.tgz`.
+
+## Addendum · the upper planes: readings (III) and lore (IV) · 2026-12-06 (Baracus / Claude)
+
+Ben asked to flesh out the Planes, especially the 3rd and 4th planes (interpretation | myth), using the existing projects and his "auraful lore", with whimsy on the myth plane and rigour underneath. Groves = works, clearings = records, paths = shared ideas. This pass keeps the accepted Planes design, Systems and Reading, and adds one coherent increment.
+
+### What changed
+
+- **Data (all drafted by Baracus, WORKING, unchecked, awaiting Ben †).** 11 new motifs plus lore for the existing still point (12 total), each with a Chinese character glyph and its gloss (靜 星 燈 席 川 書 尾 鏡 慈 林 卵 戲), a one-line summary and 3 lines of verse. Seven epigraphs quote only text already recorded in registered sources (Sīdus masthead, benamuwo.com check note, Seventh Seat masthead, HUMA-N intro, Stillpoint README, Neurascape post list) or Ben's own planes brief, registered as `author-statement-2026-12-06-planes`. 31 MOTIF echoes; each note names the textual hook it hangs on (e.g. Quiet Signal is echoed "by its title alone"). 8 new interpretation-layer claims: 4 structural analogies, the first CONTRAST (Stillpoint ↔ First Notice: who should see a mistake), 3 original readings. Every one carries a caveat; scoped findings keep their scope in the caveat. No record node, date, citation, acceptance or licence was changed or invented. No lore touches a contributor.
+- **Private archive kept out.** The Instagram exports and the continuity profile informed tone only. No caption, persona, health or personal detail from them is in the data. Vision Kid, Certainty Machine and Mañjuśrī remain absent (no public source). The Hatchery stays as already recorded (source-checked via benamuwo.com per CORRECTIONS 8); its lore is drawn only from that one-line summary.
+- **Schema.** Optional `lore` and `glyph` fields, valid on myth nodes only (validator rule II, documented in SCHEMA.md).
+- **Registers** (`src/app/register.js`): one shared vocabulary for what kind of knowing a link is: Documented ■, Inferred ◆ (caveated), Imagined ✧ (asserts nothing), Authorship ✎ (credit, never meaning). Derived from the CANON layer only; verification and acceptance never change it. Standing (†, drafted and unaccepted) is shown separately. Used on Planes, record-page relation cards and Reading.
+- **Planes.** Motifs hang on plane IV as their glyphs, placed toward what they echo and spread apart deterministically (`placeMotifs` in strata-model.js). At rest, myth threads are fainter than relation threads unless the Myth lens is chosen. New section "Where the forest begins to dream": III readings with caveats always visible, IV lore cards with verse, epigraph and source, echo buttons and "Light its echoes". **Wander an echo** steps through the lore in data order (keyboard-accessible, announced in the status line). Selecting a star now sends one **finite pulse** (1.4 s) along each focused thread in its recorded direction; none in Still/reduced motion; cancelled by Still, a new selection and unmount.
+- **Record pages and Reading.** Motif pages are labelled IV · MYTH with their verse, gloss and a link to their echoes on the Planes. Reading labels motifs "Imagined lore · asserts nothing" and its search (and the global search) now matches lore lines and glyphs.
+- Files: `src/data/{motifs,relations,sources}.json`, `src/core/validate.js`, `src/app/{register,lore-model}.js` (new), `strata.js`, `strata-model.js`, `app.js`, `reading.js`, `atlas-model.js`, `palace.css`, `tests/lore.test.js` (new), `scripts/check-lore-browser.mjs` (new), and the three existing browser scripts (counts now derived from data).
+
+### Verification
+
+66/66 tests; build and contract pass (45 nodes / 67 relations / 24 sources; 10 warnings; 112 drafted claims awaiting acceptance). All four browser scripts pass in headless Chromium; desktop 1440, 768, 390 and 320 checked, screenshots reviewed. Four older tests had encoded data coincidences; they were restated as the invariants they protect (CORRECTIONS 11). Details: VALIDATION.md addendum.
+
+Browser scripts: `PLAYWRIGHT_MODULE=<path>/playwright-core/index.mjs node scripts/check-lore-browser.mjs` (the cached Chromium on this Mac is revision 1248 = playwright-core 1.64.0; this session installed that only in a scratch folder). Optional `SCREENSHOT_DIR`.
+
+### Open for Ben
+
+- Accept, edit or strike any lore or reading. Acceptance is recorded per claim with `acceptedBy` and changes standing only, never register or verification.
+- The glyph choices and glosses are Baracus's; a reader of Chinese should confirm they read well.
+- Not done: real-device touch, screen-reader pass, Safari/Firefox. The interpretation plane still has no nodes of its own (readings are arcs); that is by design of the CANON layers.
+
+Recovery: `.checkpoints/pre-lore-planes-2026-12-06.tgz` (source, scripts, tests, docs, manifests; no media or dist). No deployment, commit or acceptance was performed.
+
+## Addendum · six tongues: the palace in French, Chinese, Japanese, Dutch and Yorùbá · 2026-12-06 (Baracus / Claude)
+
+Ben asked for Maitrādvaita to be accessible holistically in French, Mandarin, Japanese and Dutch as well as English, with as much Yorùbá as possible, in a way that helps him grow in those languages; for other languages to be woven into the myth; and for "N’aie pas peur" as an aura addition (the Schrödinger's Civilization beat). Truth over beauty; mechanics of any language galaxy scaffolded, not built (無為).
+
+### What changed
+
+- **Engine** (`src/app/i18n.js`): modelled on Sīdus and benamuwo.com. English is the source; any untranslated phrase stays English and is marked `lang="en"`. Translation writes text only, never HTML. A MutationObserver translates later renders. `?lang=fr|zh-Hans|ja|nl|yo` or the footer select; remembered in localStorage (`palace-lang`). Canvas plane labels and motif names go through `tr()`. Search also matches translated titles.
+- **Learning lenses** (`palace-lens`), chosen beside the language: *Immersion* (only the chosen tongue), *Glosses* (the English under each phrase, like furigana), *Reach* (no glosses; point or focus to peek, Escape to let go). No scores, streaks or counts anywhere.
+- **Draft note** on every translated view: drafted by Baracus, not reviewed, English stays the record, Yorùbá first for review, record titles and quotations stay original, one-press "Read in English".
+- **Dictionaries** (`src/i18n/strings/`): `core` (interface), `counts` (numbers and composed labels), `lore` (all 13 motifs: titles, glosses, summaries, verse), `prose` (philosophy, signs, realms, registers, galaxy ideas). About 530 phrases × 5 languages. Contract in `src/core/i18n-check.js`.
+- **言 Tongues page** (`#/tongues`, footer tab, and a door from the Language realm): the languages and their status, the three lenses, a deterministic word of the day, a 24-word glossary in six tongues with pinyin and kana · rōmaji, and **the language galaxy as a scaffold only**: echo walk in a tongue, character roots, the Yorùbá tone garden, a proverb room (only proverbs Ben chooses, with sources), fading glosses (device-only, never a number), speak it back (browser voices, nothing recorded). None is built.
+- **Myth:** new motif **N’aie pas peur** (安, "peace, at ease"), drafted †. Its first line speaks all five tongues; it quotes the Audit page's specimen "My child, it is I, the Author. N’aie pas peur." (new source `schrociv-audit-page`, S4 locator) and echoes the Audit as *counted, not endorsed* and the still point as myth-to-myth. Truth and beauty reconciled: the record keeps what was said; the myth keeps what it hoped to give. Every motif glyph now shows its simplified-Chinese and Japanese readings, and motif pages list linked glossary words "in other tongues".
+- Files: `src/app/{i18n,tongues}.js`, `src/app/tongues.css`, `src/core/{i18n-load,i18n-check}.js`, `src/i18n/**`, `app.js`, `strata.js`, `index.html`, `scripts/{build,check}.js`, `src/data/{motifs,relations,sources}.json`, `src/core/validate.js`, `tests/i18n.test.js`, `scripts/check-i18n-browser.mjs`.
+
+### Open for Ben
+
+- **Every translation is a machine draft.** Fact-check, and if possible ask native speakers, Yorùbá first (tone marks especially). Mark a language reviewed in `locales.json` only with `reviewedBy` and `reviewedOn`.
+- Accept, edit or strike the N’aie pas peur motif and its two echoes (†).
+- Choose which galaxy idea, if any, to build next. Proverbs need sources Ben picks.
+- A few long provenance paragraphs on the philosophy page stay in English on purpose (they make claims about the records).
+
+Snapshot of this state: `.checkpoints/tongues-2026-12-06.tgz`; the state before it is `.checkpoints/pre-lore-planes-2026-12-06.tgz` plus the planes addendum. No deployment, commit or acceptance was performed.
+
+## Addendum · multilingual refinement and review · 2026-12-06 (Astra / Codex)
+
+Ben requested review of Baracus's six-tongue expansion and a visual pass guided by the spacious, dark palace reference. The expansion is retained. `refinement.css` supplies script-aware native font stacks, larger reading copy, quieter stars, a responsive navigation/settings dock and a compact translation disclosure. Tongues has selectable language cards, a clearer daily-word presentation and an English/selected-language glossary pair on phones. French learning copy received a small, still-unreviewed edit.
+
+Functional repairs: English entry receives the complete language registry; review dates must exist; numeric patterns preserve exact placeholder indices; Reach tooltips clear on language/lens/route changes and expose a keyboard description. Footer clearance follows measured height. No language was certified, source claim accepted or galaxy mechanic built.
+
+Evidence and boundaries: **[LANGUAGE-REVIEW.md](LANGUAGE-REVIEW.md)**. **76 unit tests**, build, multilingual and atlas/Planes browser checks pass. New optional check: `PLAYWRIGHT_MODULE=/absolute/path/to/playwright/index.mjs node scripts/check-language-refinement.mjs`. Data remains 46 nodes / 69 relations / 25 sources; 115 drafted claims await acceptance. Original-language records remain original; these are not fully translated source editions. Native review, especially Yorùbá, remains open.
+
+Recovery: `.checkpoints/pre-language-refinement-2026-12-06.tgz`. No deployment or commit.
+
+## Final visual pass and continuation · 2026-12-06 (Astra / Codex)
+
+Ben requested coherent original-project links, a clearer search control, restrained transitions, and a clean handoff for Baracus to improve functionality/integration. **Start the next pass with [CLAUDE-HANDOFF.md](CLAUDE-HANDOFF.md).**
+
+- Project doors now appear in records/context, Systems, Reading and the Planes navigator. All 13 works have a doorway; eight child records gain direct, portfolio-sourced destinations. The reserved shrine stays local because its domain currently parks elsewhere. [PROJECT-LINKS.md](PROJECT-LINKS.md) records mappings, HTTP/redirect evidence and unresolved Neurascape article slugs.
+- Search has an illuminated lens icon; the visible slash is removed. `/` still opens search outside form controls. Escape closes it even with a populated query (a real native-search-input behaviour caught by the browser check).
+- `motion.js` adds finite route, panel and disclosure arrivals. Project doors and language choices have a one-pass light sweep; the search lens turns slightly on interaction. Stillness and reduced motion suppress these, including pseudo-elements. Existing connection packets remain finite. No new idle animation loop.
+- Stillness stops decoration, not reading/navigation or the soundtrack. It remembers the preference locally. The motion browser check verifies that audio continues when Still is enabled and reduced motion still wins if the toggle is switched off.
+
+**Evidence:** 80 unit tests pass; build/data contract and diff whitespace checks pass. Browser scripts passing this final pass: project-doors, motion, light, atlas, strata, i18n and language-refinement. They cover project/child URLs, reserved-domain handling, layers, search/button/shortcut/Escape, responsive layouts, finite effects and cancellation, audio independence, five translated languages and English restoration. French desktop screenshots were inspected. This is Chromium evidence, not a native-language, real-device, screen-reader or cross-browser certification.
+
+The source graph and its claim states are preserved: 46 nodes / 69 relations / 25 sources; 115 drafted claims await author acceptance. No deployment, commit or backend was added. Existing machine translations remain drafts. Recovery: `.checkpoints/pre-project-doors-2026-12-06.tgz`; earlier checkpoints remain available. The localhost preview serves the rebuilt `dist/` at port 4387.
+
+## Addendum · constellation navigation · 2026-12-07 (Astra / Codex)
+
+Ben requested spatial movement when focusing another system. Within a realm, the selected side constellation now grows and glides into the centre with a slight swivel; the old focus recedes toward its new preview. The header remains steady, scroll position is preserved, and keyboard focus survives the render. Phones use a bounded directional entrance. `src/app/systems-motion.js` owns these finite effects; departing copies are inert, hidden from assistive technology and removed on completion.
+
+Rapid navigation cancels the previous transition. Stillness, OS reduced motion, resize, a hidden document and leaving Systems cancel motion immediately. No new idle loop or dependency. Recovery: `.checkpoints/pre-system-glide-2026-12-07.tgz`. The new optional `scripts/check-system-glide.mjs` checks preview geometry, stable header/scroll, keyboard focus, Back, rapid replacement, cancellation, mobile overflow and route cleanup. Unit suite remains 80 passing; build and atlas navigation checks pass. French desktop mid-transition and phone settled screenshots were inspected. Cross-browser and real-device checks remain open.
+
+## Addendum · revolving doors and ambient life · 2026-12-07 (Astra / Codex)
+
+Ben explicitly requested stronger depth in Systems transitions and more ongoing ambient animation. This supersedes the earlier finite-only aesthetic direction. Systems now turns constellations through a 1.25-second perspective arc. `ambient.js` adds slow galaxy/sky movement, drifting nebulae, breathing halos, rotating root diamonds and at most three repeating light packets along existing semantic edges. Reading text and controls remain stationary.
+
+Planes now rotates its actual camera once per three minutes, with a 24-fps ceiling and smaller dust budget. Pointer or keyboard inspection pauses rotation; offscreen/hidden/unmounted Planes stops the loop. Stillness and OS reduced motion suppress all new effects; navigation and audio remain independent. The existing data, languages and claim states are unchanged.
+
+80 unit tests and build pass. Glide, strata, motion and the new ambient Chromium check pass; screenshots of Systems mid-turn and Planes were inspected. `CLAUDE-HANDOFF.md` has implementation details, cancellation requirements and remaining device/browser limitations. Recovery: `.checkpoints/pre-ambient-motion-2026-12-07.tgz`. No deployment or commit.
+
+## Addendum · time passing in every room · 2026-12-07 (Astra / Codex)
+
+At Ben's request, the moving star backdrop now persists across routes and language changes. Cosmos has 14 lights flowing along its existing Lorenz river, with galaxy doors and nuclei aligned. Reading gains breathing realm emblems and a travelling heading accent; Tongues gains slowly turning star accents and small light traces around its heading, daily word and unbuilt galaxy scaffold. Text and controls stay steady. Reading's dynamic filters release and rebuild their decorative timelines without retaining detached records.
+
+80 unit tests and build pass. New `check-all-view-motion.mjs`, existing ambient and language-refinement checks pass in Chromium; Cosmos and Tongues screenshots were inspected. Still/reduced motion, offscreen pause, continuous sky identity, language changes, filter cleanup and moving 390/320 layouts are covered. See the latest `CLAUDE-HANDOFF.md` section. Recovery: `.checkpoints/pre-all-view-motion-2026-12-07.tgz`; no deployment, dependency, backend or content-state change.
+
+## Addendum · spatial Cosmos and deep field · 2026-12-07 (Astra / Codex)
+
+Ben requested an actual whole-Cosmos rotation and more immersive star depth, drawing on the existing Rushi implementation. Its local camera/projection/deep-field implementation was reviewed read-only. The design is adapted to Maitrādvaita's Canvas renderer: the cloud and seven galaxy nuclei rotate in 3D, their upright door links follow the projection, and a near/far star shell provides genuine parallax across every route. This replaces the previous flat sky animation and small Cosmos light overlay. No dependency or backend was added.
+
+The orbit takes about 8.7 minutes and pauses over doorways/keyboard focus. Both spatial loops have a 24-fps ceiling, retain their pose under Stillness, honor reduced motion, stop hidden/offscreen and dispose cleanly. Bounded label separation fixes crossing/offscreen labels during the back half of the orbit. Reading/Tongues accents and source records remain intact.
+
+82 unit tests and build pass. The depth browser check samples a full revolution every 15 degrees at 1440/390/320, with explicit bounds/overlap assertions and lifecycle checks. Orbit screenshots were inspected. See the latest `CLAUDE-HANDOFF.md` for code ownership and remaining real-device/performance review. Recovery: `.checkpoints/pre-depth-cosmos-2026-12-07.tgz`; no deployment or commit.
+
+
+## Final aesthetic sweep · 2026-12-07
+
+Ben requested a final visual pass before Baracus focuses on functionality/integration. Refined `refinement.css`: adaptive compact desktop dock, archive/provenance legibility, tab-close hit areas, scroll surfaces and a bounded search overlay with fixed-access heading/query/close controls. Kept the approved spatial composition and motion. Added `check-visual-sweep.mjs`; seven routes/five widths and short-screen search pass, alongside all six languages, 82 unit tests, build, depth, motion and atlas checks. See `VALIDATION.md` for scope and limits.
+
+Continue from **`CLAUDE-HANDOFF.md`**, now rewritten as one current brief covering lifecycle ownership, visual invariants, unresolved functional work and reproducible checks. This is the finish line for the aesthetic pass, not content acceptance or public release. Snapshot: `.checkpoints/pre-final-visual-sweep-2026-12-07.tgz`.
+
+
+## Project root symbols · 2026-12-07
+
+At Ben’s request, each of the 13 project roots now has a distinct, simple SVG icon, defined in `src/app/project-sigils.js`. The shared constellation renderer carries it into Systems, miniature previews and local record maps. The outer halo/diamond and existing focus/navigation/motion remain; other branch nodes retain stars. Symbols are editorial navigation marks, not claims of official branding. All actual work IDs were checked for coverage and distinct drawings; all 13 rendered in Chromium, keyboard navigation to Neurascape’s record retained its icon, and desktop/390px renderings were inspected. Build, JavaScript syntax and diff checks pass.
+
+
+## Project emblem presence · 2026-12-07
+
+Ben requested more grandeur from the project icons. Increased their geometry to 1.9×, expanded the halo/diamond and root hit area, added a restrained realm-coloured aura and brighter fine strokes. Project roots sit 14 SVG units higher to leave room for the enlarged emblem and two-line title; branch positions are unchanged. This shared treatment carries into previews and local maps. All 13 Systems roots were checked at 1440/390/320 for viewport/stage bounds and emblem-to-branch overlap; desktop/phone renders were inspected. The Systems glide regression, 82 unit tests and build pass. No new animation loop or dependencies.
+
+
+## Icons as roots, not badges · 2026-12-07
+
+Ben clarified that integration, rather than size alone, was the aim. Project symbols now use a quieter 1.65× scale, fine strokes and diffuse aura without the opaque disc, surrounding ring or rotating diamond. Each drawing declares a few real attachment points in `project-sigils.js`; `constellation.js` brings each existing root edge to the appropriate point with a short curved stem. Only used attachment points become tiny stars. The existing light packets follow these paths. Edge count, type and direction remain unchanged; no decorative connections were invented. The title sits closer to its drawing. Expanded hit areas remain. Generic non-project roots retain the old star treatment.
+
+Verified all 13 project roots at 1440/390/320, with no root clipping, branch-node overlap, document overflow or page errors. Compared each rendered edge’s endpoints against the filtered graph and checked keyboard entry into the local record map. The light-packet browser regression passes, including Stillness and reduced-motion cancellation. Build and 82 unit tests pass. This entry supersedes the previous badge/scale treatment.

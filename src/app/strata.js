@@ -1,8 +1,12 @@
+import { projectDoor } from './project-doors.js';
 // The planes view, drawn in the palace's own light: star dust, realm glows, serif names.
-// Canvas 2D, drawn only on demand: no loop at rest (CANON VII).
+// Canvas 2D: slow ambient revolution, on-demand rendering in Still/reduced motion.
 import { strataModel, strataFocus, threadHeight } from './strata-model.js';
 import { realms, realmFor } from './realms.js';
 import { random, gaussian } from './stellar-model.js';
+import { loreModel, nextEcho } from './lore-model.js';
+import { relationRegister, registerChip, standingNote, REGISTERS } from './register.js';
+import { tr } from './i18n.js';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const name = n => n.id === 'maitradvaita' ? 'The mind palace' : n.title;
@@ -29,7 +33,7 @@ const RIM = 2.85;
 const homeCamera = () => ({ yaw: -0.55, pitch: 0.58, zoom: 1 });
 let state = homeCamera(), visited = false;
 
-export function strataPage(visible, layers) {
+export function strataPage(visible, layers, { sources = [] } = {}) {
   const model = strataModel(visible, realms, layers);
   const byId = new Map(visible.nodes.map(n => [n.id, n]));
   const option = n => `<option value="${esc(n.id)}">${esc(name(n))}</option>`;
@@ -51,9 +55,10 @@ export function strataPage(visible, layers) {
         <div class="strata-controls" role="group" aria-label="View controls"><button data-turn="-1" aria-label="Turn left">⟲</button><button data-turn="0" aria-label="Reset the view">Reset</button><button data-turn="1" aria-label="Turn right">⟳</button><span class="control-divider"></span><button data-zoom="-1" aria-label="Zoom out">−</button><output id="strata-zoom" aria-label="Zoom level">100%</output><button data-zoom="1" aria-label="Zoom in">+</button></div>
         <figcaption>${['DOCUMENTARY', 'METHODOLOGICAL', 'STRUCTURAL_ANALOGY', 'CONTRAST', 'ORIGINAL_INTERPRETATION', 'MOTIF'].map(f => `<span class="dash-${FAMILY[f].dash.length ? (FAMILY[f].dash[0] < 1 ? 'dot' : 'dash') : 'solid'}" style="--ink:rgb(${FAMILY[f].c})">${FAMILY[f].name}</span>`).join('')}<span class="dash-faint" style="--ink:rgb(${FAMILY.CONTRIBUTION.c})">authorship · on the record</span></figcaption>
       </figure>
-      <aside class="strata-navigator" aria-label="Thread navigator"><p class="eyebrow">道 · FOLLOW A THREAD</p><label for="strata-record">Find your place</label><select id="strata-record"><option value="">The whole palace</option>${options}${other.length ? `<optgroup label="Shared records & contributors">${other.map(option).join('')}</optgroup>` : ''}</select><p id="strata-status" class="strata-status" role="status"></p><div id="strata-focus" class="strata-focus"></div></aside>
+      <aside class="strata-navigator" aria-label="Thread navigator"><p class="eyebrow">道 · FOLLOW A THREAD</p><label for="strata-record">Find your place</label><select id="strata-record"><option value="">The whole palace</option>${options}${other.length ? `<optgroup label="Shared records & contributors">${other.map(option).join('')}</optgroup>` : ''}</select>${loreModel(visible).motifs.some(m => m.echoes.length) ? '<button type="button" class="strata-wander" data-wander><span aria-hidden="true">✧</span> Wander an echo<small>Follow one piece of lore to the groves it touches</small></button>' : ''}<p id="strata-status" class="strata-status" role="status"></p><div id="strata-focus" class="strata-focus"></div></aside>
     </div>
     <p id="strata-instructions" class="strata-note">Height names the kind of claim, never its truth or importance. Choose a plane to bring it into light; the others stay in view. Select a star to follow its threads.</p>
+    ${lorePage(visible, sources)}
     <details class="strata-words"><summary>The planes in words</summary>${words}</details><p class="endnote">Positions are editorial. A thread is a recorded relation, not a proof. Authorship stays on the record floor.</p>
   </section>`;
 }
@@ -64,12 +69,33 @@ function focusContents(visible, id) {
   const context = strataFocus(visible, id), byId = new Map(visible.nodes.map(n => [n.id, n]));
   const realm = realmFor(context.root.id);
   const endpoint = id => `<button data-focus="${esc(id)}" ${id === n.id ? 'aria-current="true"' : ''}>${esc(name(byId.get(id)))}</button>`;
-  const threads = items => items.map(r => `<li style="--ink:rgb(${FAMILY[r.family].c})"><p class="thread-kind">${esc(FAMILY[r.family].name)} · ${esc(say(r.subtype))}</p><div class="thread-endpoints">${endpoint(r.from)}<span aria-label="to">→</span>${endpoint(r.to)}</div>${r.caveat ? `<details><summary>Read the caveat</summary><p>${esc(r.caveat)}</p></details>` : ''}</li>`).join('');
+  const threads = items => items.map(r => `<li data-thread="${esc(r.id)}" style="--ink:rgb(${FAMILY[r.family].c})"><p class="thread-kind">${REGISTERS[relationRegister(r)]?.glyph || ''} ${esc(FAMILY[r.family].name)} · ${esc(say(r.subtype))}</p><div class="thread-endpoints">${endpoint(r.from)}<span aria-label="to">→</span>${endpoint(r.to)}</div>${r.caveat ? `<details><summary>Read the caveat</summary><p>${esc(r.caveat)}</p></details>` : ''}</li>`).join('');
   const members = visible.nodes.filter(n => context.members.has(n.id));
-  return `<div class="strata-selection"><p class="eyebrow">${shared(n) ? (n.kind === 'contributor' ? 'CONTRIBUTOR' : 'SHARED ACROSS WORKS') : esc(realm.title.toUpperCase())} · ${esc(n.kind)}</p><h2>${esc(name(n))}</h2>${n.summary ? `<p>${esc(n.summary)}</p>` : ''}<a class="strata-enter" href="${link(n.id)}">Enter the record <span aria-hidden="true">↗</span></a><button class="strata-clear" data-focus="">Show the whole palace</button></div>
+  return `<div class="strata-selection"><p class="eyebrow">${n.kind === 'motif' ? 'IV · MYTH · A PIECE OF LORE' : shared(n) ? (n.kind === 'contributor' ? 'CONTRIBUTOR' : 'SHARED ACROSS WORKS') : esc(realm.title.toUpperCase())} · ${esc(n.kind)}</p><h2>${n.glyph ? `<span class="lore-glyph" lang="zh-Hant" title="${esc(n.glyph.gloss)}">${esc(n.glyph.text)}</span>` : ''}${esc(name(n))}</h2>${n.summary ? `<p>${esc(n.summary)}</p>` : ''}${n.kind === 'motif' ? `${verse(n)}<p class="lore-standing">${registerChip('imagined')}${standingNote(n, byId)}</p>` : ''}${projectDoor({ nodes: [...byId.values()] }, n.id, { compact: true })}<a class="strata-enter" href="${link(n.id)}">Enter the record <span aria-hidden="true">↗</span></a><button class="strata-clear" data-focus="">Show the whole palace</button></div>
     ${members.length > 1 ? `<section class="strata-members"><h3>Within ${esc(name(context.root))}</h3>${members.map(n => endpoint(n.id)).join('')}</section>` : ''}
     <section class="strata-connections"><h3>Threads of ${context.root.kind === 'work' ? 'this system' : 'this record'} <span>${context.relations.length}</span></h3><ul>${threads(context.relations) || '<li class="context-empty">No semantic connections recorded in the visible layers.</li>'}</ul></section>
     ${context.contributions.length ? `<details class="strata-credits"><summary>Authorship & contributions · ${context.contributions.length}</summary><ul>${threads(context.contributions)}</ul></details>` : ''}`;
+}
+
+const verse = n => Array.isArray(n.lore) && n.lore.length ? `<div class="lore-verse">${n.lore.map(line => `<p>${esc(line)}</p>`).join('')}</div>` : '';
+
+// The upper planes, read aloud: III readings (inferred, caveated) and IV lore
+// (imagined). Everything comes from the active view through loreModel().
+function lorePage(visible, sources) {
+  const { readings, motifs } = loreModel(visible);
+  if (!readings.length && !motifs.length) return '';
+  const byId = new Map(visible.nodes.map(n => [n.id, n])), source = new Map(sources.map(x => [x.key, x]));
+  const to = id => `<button type="button" data-focus="${esc(id)}">${esc(name(byId.get(id)))}</button>`;
+  const cite = e => { const x = source.get(e.source); return x?.url && /^https?:\/\//.test(x.url) ? `<a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(x.title)} ↗</a>` : esc(x?.title || e.source); };
+  const reading = r => `<li style="--ink:rgb(${FAMILY[r.family].c})"><p class="thread-kind">${registerChip(relationRegister(r))} <span>${esc(FAMILY[r.family].name)} · ${esc(say(r.subtype))}</span></p><p class="thread-endpoints">${to(r.from)}<span aria-label="to">→</span>${to(r.to)}</p><p class="lore-note">${esc(r.note)}</p><p class="lore-caveat"><span>Caveat</span> ${esc(r.caveat)}</p>${standingNote(r, byId)}</li>`;
+  const card = ({ node: n, echoes }) => `<article class="lore-card" id="lore-${esc(n.id)}">${n.glyph ? `<span class="lore-glyph" lang="zh-Hant" title="${esc(n.glyph.gloss)}">${esc(n.glyph.text)}</span><span class="lore-gloss">${esc(n.glyph.gloss)}</span>` : ''}<h4>${esc(name(n))}</h4>${n.summary ? `<p class="lore-summary">${esc(n.summary)}</p>` : ''}${verse(n)}${n.epigraph ? `<blockquote>“${esc(n.epigraph.text)}”<cite>${cite(n.epigraph)} · ${esc(n.epigraph.locator)}</cite></blockquote>` : ''}${echoes.length ? `<div class="lore-echoes"><span>Echoes in</span>${echoes.map(r => to(r.from === n.id ? r.to : r.from)).join('')}</div><button type="button" class="lore-light" data-focus="${esc(n.id)}" data-light><span aria-hidden="true">✧</span> Light its echoes</button>` : '<p class="lore-note">No echo is visible in the current layers.</p>'}<footer>${registerChip('imagined')}${standingNote(n, byId)}</footer></article>`;
+  return `<section class="strata-lore" aria-labelledby="lore-title">
+    <header><p class="eyebrow">III · IV · THE UPPER PLANES, READ ALOUD</p><h2 id="lore-title">Where the forest <em>begins to dream.</em></h2><p>Works are groves, records are clearings, shared ideas are paths. Above them, readings compare and lore imagines. A reading is inferred and carries its caveat. Lore asserts nothing about the record. <span class="standing"><span aria-hidden="true">†</span> marks a claim drafted by an AI collaborator that Ben has not yet accepted.</span></p></header>
+    <div class="lore-columns">
+      ${readings.length ? `<section class="lore-readings" aria-labelledby="lore-readings-title"><h3 id="lore-readings-title"><span>III</span> Readings &amp; analogies <small>${readings.length}</small></h3><ul>${readings.map(reading).join('')}</ul></section>` : ''}
+      ${motifs.length ? `<section class="lore-myth" aria-labelledby="lore-myth-title"><h3 id="lore-myth-title"><span>IV</span> Lore of the groves <small>${motifs.length}</small></h3><div class="lore-grove">${motifs.map(card).join('')}</div></section>` : ''}
+    </div>
+  </section>`;
 }
 
 function glow(c, x, y, radius, color, alpha) {
@@ -124,7 +150,31 @@ export function mountStrata(visible, layers, { still = false, go = () => {}, foc
   const model = strataModel(visible, realms, layers);
   const ctx = canvas.getContext('2d');
   let W = 0, H = 0, hover = null, selected = null, projected = [], grains = [];
-  let frame = 0, entrance = 0, disposed = false, emphasis = 'all';
+  let frame = 0, entrance = 0, disposed = false, emphasis = 'all', activeThread = null;
+  // A finite pulse of light travelling each focused thread in its recorded direction.
+  let pulse = 0, pulseU = null, calm = still;
+  const lifetime = new AbortController();
+  let orbit = 0, lastOrbit = 0, orbitPhase = 0, inView = false, pointerInside = false, keyboardInside = false;
+  const stage = canvas.closest('.strata-stage');
+  function stopOrbit() { cancelAnimationFrame(orbit); orbit = 0; lastOrbit = 0; }
+  function syncOrbit() {
+    stopOrbit();
+    if (disposed || calm || document.hidden || !inView || pointerInside || keyboardInside) return;
+    const step = now => {
+      if (!lastOrbit) lastOrbit = now;
+      const elapsed = now - lastOrbit;
+      // 24 fps ceiling, elapsed-time speed, no catch-up after a suspended tab.
+      if (elapsed >= 1000 / 24) {
+        state.yaw = (state.yaw + Math.min(elapsed,100) * Math.PI / 90000) % (Math.PI * 2);
+        orbitPhase = (orbitPhase + Math.min(elapsed,100) / 6500) % 1;
+        if (!entrance && !pulse) draw();
+        lastOrbit = now;
+      }
+      orbit = requestAnimationFrame(step);
+    };
+    orbit = requestAnimationFrame(step);
+  }
+  const lore = loreModel(visible);
   const contexts = new Map(visible.nodes.map(n => [n.id, strataFocus(visible, n.id)]));
   const proj = (p, rise = 1) => {
     const cy = Math.cos(state.yaw), sy = Math.sin(state.yaw), cp = Math.cos(state.pitch), sp = Math.sin(state.pitch);
@@ -136,10 +186,9 @@ export function mountStrata(visible, layers, { still = false, go = () => {}, foc
   function size() {
     const r = canvas.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1);
     W = r.width; H = r.height; canvas.width = W * dpr; canvas.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    grains = dust(model, visible, W < 650 ? 7000 : 15000);
+    grains = dust(model, visible, W < 650 ? 2500 : 6000);
   }
-  // A quadratic Bézier, as in Rushi. A lifted thread peaks exactly on its plane
-  // and bows a little away from the centre, so arcs fan out instead of crossing the author.
+  // A bowed path in the floor, with a bounded rise to its claim's plane.
   // Focusing a work lights its whole system: the work and every record it contains.
   const familyOf = id => contexts.get(id)?.members || new Set();
   function threadPath(t, rise) {
@@ -157,6 +206,7 @@ export function mountStrata(visible, layers, { still = false, go = () => {}, foc
   function stroke(pts) { ctx.beginPath(); pts.forEach((q, i) => i ? ctx.lineTo(q.x, q.y) : ctx.moveTo(q.x, q.y)); ctx.stroke(); }
   function draw(rise = 1) {
     ctx.clearRect(0, 0, W, H);
+    ctx.lineCap = 'round'; ctx.setLineDash([]);
     ctx.globalCompositeOperation = 'screen';
     for (const g of grains) {
       ctx.globalAlpha = emphasis === 'all' || model.planes.find(p => p.z === g.z)?.layer === emphasis ? 1 : .2;
@@ -172,49 +222,83 @@ export function mountStrata(visible, layers, { still = false, go = () => {}, foc
       const tag = ring.reduce((m, q) => q.x < m.x ? q : m);
       ctx.font = `600 ${W < 560 ? 8 : 9.5}px ${SANS}`; ctx.fillStyle = `rgba(${ink},.82)`;
       ctx.letterSpacing = '2.5px';
-      const text = W < 560 ? NUMERAL[plane.layer] : `${NUMERAL[plane.layer]} · ${plane.layer.toUpperCase()}`;
+      const text = W < 560 ? NUMERAL[plane.layer] : `${NUMERAL[plane.layer]} · ${tr(plane.layer).toUpperCase()}`;
       ctx.fillText(text, Math.max(10, tag.x - ctx.measureText(text).width - 14), tag.y + 3);
       ctx.letterSpacing = '0px';
     }
     const focus = selected || hover, family = familyOf(focus);
     const near = t => focus && (family.has(t.from) || family.has(t.to));
-    const curveLabels = [];
+    const curveLabels = [], packets = [];
     for (const t of model.threads) {
       if (!model.points.get(t.from) || !model.points.get(t.to)) continue;
-      const pts = threadPath(t, rise), f = FAMILY[t.family] || FAMILY.CONTAINS, on = near(t);
-      // Rushi's contextual light: everything visible at rest, the focused star's threads full, the rest receding.
-      let alpha = t.kind === 'authorship' ? .14 : t.kind === 'containment' ? .16 : .55;
-      if (focus) alpha = on ? (t.kind === 'authorship' || t.kind === 'containment' ? .55 : 1) : alpha * .22;
-      if (emphasis !== 'all' && (t.kind === 'authorship' || t.kind === 'containment' ? 'record' : t.kind) !== emphasis) alpha *= .18;
+      const on = near(t), inspecting = t.id === activeThread;
+      if (!focus && (t.kind === 'authorship' || t.kind === 'containment')) continue;
+      // Selection removes unrelated routes, leaving their stars as landmarks.
+      if (focus && !on) continue;
+      const threadPlane = t.kind === 'authorship' || t.kind === 'containment' ? 'record' : t.kind;
+      if (emphasis !== 'all' && threadPlane !== emphasis) continue;
+      const pts = threadPath(t, rise), f = FAMILY[t.family] || FAMILY.CONTAINS;
+      // Quiet at rest; a chosen system carries only its own connections.
+      // Lore outnumbers the record's links; at rest it whispers unless its plane is chosen.
+      let alpha = t.kind === 'authorship' ? .045 : t.kind === 'containment' ? .07 : t.kind === 'myth' && emphasis !== 'myth' ? .1 : .26;
+      if (focus) alpha = t.kind === 'authorship' || t.kind === 'containment' ? .18 : .65;
+      if (activeThread) alpha *= inspecting ? 1.4 : .22;
       ctx.lineCap = 'round'; ctx.setLineDash(f.dash);
-      if (t.kind !== 'authorship' && t.kind !== 'containment') { ctx.strokeStyle = `rgba(${f.c},${alpha * .16})`; ctx.lineWidth = on ? 6 : 4; stroke(pts); }
-      ctx.strokeStyle = `rgba(${f.c},${alpha})`; ctx.lineWidth = on ? 1.3 : .85; stroke(pts);
+      if (t.kind !== 'authorship' && t.kind !== 'containment') { ctx.strokeStyle = `rgba(${f.c},${alpha * .16})`; ctx.lineWidth = inspecting ? 5 : 3; stroke(pts); }
+      ctx.strokeStyle = `rgba(${f.c},${alpha})`; ctx.lineWidth = inspecting ? 1.4 : on ? 1 : .65; stroke(pts);
       ctx.setLineDash([]);
       if (t.kind === 'authorship' || t.kind === 'containment') continue;
+      if (on || (!focus && packets.length < 3)) packets.push({ pts, c: f.c });
       const peak = pts[20];
-      glow(ctx, peak.x, peak.y, on ? 14 : 8, f.c, alpha * .45);
-      curveLabels.push({ text: say(t.subtype), q: peak, c: f.c, alpha, on });
+      if (inspecting) glow(ctx, peak.x, peak.y, 10, f.c, alpha * .35);
+      if (inspecting) curveLabels.push({ text: say(t.subtype), q: peak, c: f.c, alpha, on });
+    }
+    for (const [i, { pts, c }] of packets.entries()) {
+      const u = pulseU ?? (!calm && i < 3 ? (orbitPhase + i / 3) % 1 : null);
+      if (u === null) continue;
+      const q = pts[Math.round(u * (pts.length - 1))], fade = Math.sin(u * Math.PI) * (pulseU === null ? .65 : 1);
+      glow(ctx, q.x, q.y, 16, c, .55 * fade); glow(ctx, q.x, q.y, 3.5, '255,248,232', .9 * fade);
     }
     projected = visible.nodes.map(n => ({ n, q: proj(model.points.get(n.id), rise) })).sort((a, b) => b.q.d - a.q.d);
+    const litNodes = new Set(family);
+    for (const t of model.threads) if (near(t)) { litNodes.add(t.from); litNodes.add(t.to); }
     for (const { n, q } of projected) {
+      ctx.globalAlpha = focus && !litNodes.has(n.id) ? .25 : 1;
       const author = n.id === model.author, work = n.kind === 'work', hot = n.id === hover;
       const tint = author || n.kind === 'contributor' ? INK.authorship : n.kind === 'motif' ? INK.myth : shared(n) ? '234,242,255' : rgb(realmFor(n.parent || n.id).color);
       if (n.id === selected) { ctx.strokeStyle = `rgba(${tint},.75)`; ctx.lineWidth = .8; ctx.beginPath(); ctx.arc(q.x, q.y, 15, 0, Math.PI * 2); ctx.stroke(); }
       if (author) { glow(ctx, q.x, q.y, hot ? 54 : 44, tint, .5); flare(ctx, q.x, q.y, hot ? 30 : 24, '255,236,205', .9); glow(ctx, q.x, q.y, 6, '255,240,215', 1); continue; }
       const r = work ? 3.2 : 1.8;
       glow(ctx, q.x, q.y, (work ? 26 : 12) * (hot ? 1.6 : 1), tint, work ? .55 : .4);
+      if (n.kind === 'motif' && n.glyph) {
+        // A piece of lore is drawn as its character, small, in the myth plane's ink.
+        ctx.font = `${hot || n.id === selected ? 17 : 13}px ${SERIF}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillStyle = `rgba(${tint},.95)`; ctx.fillText(n.glyph.text, q.x, q.y); ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+        continue;
+      }
       ctx.fillStyle = work ? 'rgba(255,240,215,.95)' : `rgba(${tint},.95)`; ctx.beginPath(); ctx.arc(q.x, q.y, r * (hot ? 1.4 : 1), 0, Math.PI * 2); ctx.fill();
       if (work) flare(ctx, q.x, q.y, hot ? 20 : 11, tint, .7);
     }
+    ctx.globalAlpha = 1;
     ctx.globalCompositeOperation = 'source-over';
     // Names: works in serif, the author in spaced capitals; skip a label that would collide.
     const placed = [];
     const label = (text, x, y, font, color, force) => {
-      ctx.font = font; const w = ctx.measureText(text).width, box = [x - w / 2, y - 12, x + w / 2, y + 4];
+      text = tr(text);
+      if (x < 0 || x > W || y < 0 || y > H) return;
+      ctx.font = font;
+      const maxWidth = Math.min(250, W - 28);
+      if (ctx.measureText(text).width > maxWidth) {
+        while (text.length && ctx.measureText(text + '…').width > maxWidth) text = text.slice(0, -1);
+        text += '…';
+      }
+      const w = ctx.measureText(text).width;
+      x = Math.max(w / 2 + 10, Math.min(W - w / 2 - 10, x));
+      const box = [x - w / 2, y - 12, x + w / 2, y + 4];
       if (!force && placed.some(b => box[0] < b[2] && box[2] > b[0] && box[1] < b[3] && box[3] > b[1])) return;
       placed.push(box); ctx.shadowColor = '#000'; ctx.shadowBlur = 8; ctx.fillStyle = color; ctx.textAlign = 'center'; ctx.fillText(text, x, y); ctx.shadowBlur = 0; ctx.textAlign = 'left';
     };
-    const named = projected.slice().reverse().filter(({ n }) => n.id === hover || n.id === selected || (focus && model.threads.some(t => near(t) && (t.from === n.id || t.to === n.id))) || n.id === model.author || (n.kind === 'work' && W >= 560));
+    const named = projected.slice().reverse().filter(({ n }) => n.id === hover || n.id === selected || (focus && model.threads.some(t => near(t) && (t.from === n.id || t.to === n.id))) || (!focus && n.id === model.author) || (!focus && n.kind === 'work' && W >= 560));
     const first = named.find(({ n }) => n.id === (selected || hover));
     for (const { n, q } of [first, ...named.filter(x => x !== first)].filter(Boolean)) {
       if (n.id === model.author) { ctx.letterSpacing = '3px'; label(name(n).toUpperCase(), q.x, q.y + 24, `600 9px ${SANS}`, 'rgba(228,212,175,.9)', n.id === hover); ctx.letterSpacing = '0px'; continue; }
@@ -235,7 +319,7 @@ export function mountStrata(visible, layers, { still = false, go = () => {}, foc
   const zoomOutput = document.getElementById('strata-zoom');
   function redraw() {
     cancelAnimationFrame(entrance); entrance = 0;
-    if (frame || disposed) return;
+    if (pulse || frame || disposed) return; // A running pulse draws every frame itself.
     frame = requestAnimationFrame(() => { frame = 0; if (!disposed) draw(); });
   }
   function updateZoom() {
@@ -245,8 +329,23 @@ export function mountStrata(visible, layers, { still = false, go = () => {}, foc
   }
   function zoom(delta) { state.zoom = Math.max(.75, Math.min(1.75, Math.round((state.zoom + delta) * 100) / 100)); updateZoom(); redraw(); }
   function reset() { state = homeCamera(); updateZoom(); redraw(); }
+  function stopLight() { cancelAnimationFrame(pulse); pulse = 0; pulseU = null; }
+  function light() {
+    stopLight();
+    if (calm || disposed || !selected) return; // Still and reduced motion: the static focus is the whole message.
+    cancelAnimationFrame(entrance); entrance = 0; cancelAnimationFrame(frame); frame = 0;
+    const start = performance.now();
+    const step = now => {
+      if (disposed) return;
+      const u = Math.min(1, (now - start) / 1400);
+      pulseU = u < 1 ? u : null; draw();
+      pulse = u < 1 ? requestAnimationFrame(step) : 0;
+    };
+    pulse = requestAnimationFrame(step);
+  }
   function select(n, { route = true } = {}) {
-    selected = n?.id || null; hover = null;
+    stopLight();
+    selected = n?.id || null; hover = null; activeThread = null;
     if (route) history.replaceState(history.state, '', selected ? `#/strata/${encodeURIComponent(selected)}` : '#/strata');
     picker.value = selected || '';
     card.innerHTML = focusContents(visible, selected);
@@ -254,8 +353,33 @@ export function mountStrata(visible, layers, { still = false, go = () => {}, foc
     status.textContent = n ? `${name(n)} selected. ${contexts.get(n.id).relations.length} semantic threads in view.` : `${visible.nodes.length} records · ${visible.relations.length} recorded connections`;
     canvasStatus.textContent = '';
     redraw();
+    if (selected && route) light();
   }
+  const inspectThread = e => {
+    const id = e.target.closest('[data-thread]')?.dataset.thread || null;
+    if (activeThread !== id) { activeThread = id; redraw(); }
+  };
+  card.addEventListener('pointerover', inspectThread);
+  card.addEventListener('focusin', inspectThread);
+  card.addEventListener('pointerleave', () => { activeThread = null; redraw(); });
+  card.addEventListener('focusout', e => { if (!card.contains(e.relatedTarget)) { activeThread = null; redraw(); } });
   picker.addEventListener('change', () => select(visible.nodes.find(n => n.id === picker.value)));
+  // Discovery: step through the lore, one echo at a time, in data order.
+  const wander = document.querySelector('[data-wander]');
+  wander?.addEventListener('click', () => {
+    const id = nextEcho(lore, selected), stops = lore.motifs.filter(m => m.echoes.length);
+    const m = stops.find(x => x.node.id === id); if (!m) return;
+    select(m.node);
+    status.textContent = `Echo ${stops.indexOf(m) + 1} of ${stops.length}: ${name(m.node)}. Imagined lore; it asserts nothing about the record. ${m.echoes.length} ${m.echoes.length === 1 ? 'echo' : 'echoes'} lit.`;
+  });
+  const lorePanel = document.querySelector('.strata-lore');
+  lorePanel?.addEventListener('click', e => {
+    const b = e.target.closest('[data-focus]'); if (!b) return;
+    const n = visible.nodes.find(x => x.id === b.dataset.focus); if (!n) return;
+    document.querySelector('.strata-stage').scrollIntoView({ block: 'center', behavior: calm ? 'instant' : 'smooth' });
+    select(n);
+    picker.focus({ preventScroll: true });
+  });
   card.addEventListener('click', e => {
     const b = e.target.closest('[data-focus]'); if (!b) return;
     select(visible.nodes.find(n => n.id === b.dataset.focus));
@@ -330,8 +454,19 @@ export function mountStrata(visible, layers, { still = false, go = () => {}, foc
     if (bounds.width !== W || bounds.height !== H) { size(); redraw(); }
   });
   observer.observe(canvas);
+  const viewport = new IntersectionObserver(([entry]) => { inView = entry.isIntersecting; syncOrbit(); });
+  viewport.observe(canvas);
+  const on = (target, type, fn) => target.addEventListener(type, fn, {signal:lifetime.signal});
+  on(stage, 'pointerenter', () => { pointerInside = true; syncOrbit(); });
+  on(stage, 'pointerleave', () => { pointerInside = false; syncOrbit(); });
+  on(stage, 'focusin', () => { keyboardInside = true; syncOrbit(); });
+  on(stage, 'focusout', e => { keyboardInside = stage.contains(e.relatedTarget); syncOrbit(); });
+  on(document, 'visibilitychange', () => {
+    if (document.hidden) { stopLight(); cancelAnimationFrame(entrance); entrance = 0; cancelAnimationFrame(frame); frame = 0; }
+    syncOrbit();
+  });
   return {
-    setStill(value) { if (value) redraw(); },
-    destroy() { disposed = true; observer.disconnect(); cancelAnimationFrame(frame); cancelAnimationFrame(entrance); },
+    setStill(value) { calm = value; if (value) { stopLight(); redraw(); } syncOrbit(); },
+    destroy() { disposed = true; lifetime.abort(); viewport.disconnect(); stopOrbit(); observer.disconnect(); cancelAnimationFrame(frame); cancelAnimationFrame(entrance); stopLight(); },
   };
 }

@@ -34,7 +34,7 @@ Georgia and the system sans-serif are intentional local font stacks. There are n
 
 Navigation uses native links and buttons, visible keyboard focus, a skip link, route focus management, a native search dialog, and Escape dismissal. The field requires no WebGL. The full reading view is independent of the decorative canvas.
 
-The sky is drawn on initial layout and resize only. There is no continuous JavaScript animation loop or pointer redraw handler. Still mode removes CSS animations and transitions; reduced-motion preferences are honored. The preference is saved locally when storage is available. Silence is the default.
+At Ben's explicit request (2026-12-07), Cosmos projects a slowly rotating 3D cloud, galaxy nuclei and upright door labels; a persistent spatial star shell supplies near/far parallax across every route. The camera/projection approach is adapted from Rushi's local implementation using the existing Canvas renderer. Cosmos, sky and Planes each have a 24-fps draw ceiling and stop hidden/offscreen; Cosmos door inspection and Planes inspection pause their orbit. Other decoration uses bounded browser animation timelines. Stillness freezes motion, and OS reduced motion takes precedence. Reading copy and controls remain steady. The preference is saved locally when storage is available. Silence is the default.
 
 The phone layout keeps all six realm doors reachable, reduces secondary labels, and moves controls into a two-row navigation dock. Short desktop screens use a more compact field to keep the lower constellations above navigation.
 

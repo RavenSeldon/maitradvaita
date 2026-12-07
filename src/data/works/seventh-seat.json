@@ -32,7 +32,14 @@
       "verification": "source",
       "drafted": "baracus",
       "asOf": "2026-12-06",
-      "reviewedAt": "2026-12-06"
+      "reviewedAt": "2026-12-06",
+      "resources": [
+        {
+          "title": "The Seventh Seat · Paper",
+          "url": "https://benamuwo.me/seventh-seat/paper/",
+          "source": "benamuwo-com"
+        }
+      ]
     },
     {
       "id": "seventh-seat-hypotheses",
@@ -60,7 +67,12 @@
       "verification": "source",
       "drafted": "baracus",
       "asOf": "2026-12-06",
-      "reviewedAt": "2026-12-06"
+      "reviewedAt": "2026-12-06",
+      "canonicalUrl": "https://benamuwo.me/seventh-seat/paper/",
+      "canonicalSource": {
+        "source": "benamuwo-com",
+        "locator": "AI Safety / The Seventh Seat / Read the paper"
+      }
     },
     {
       "id": "seventh-seat-no-reports",
@@ -88,7 +100,12 @@
       "verification": "source",
       "drafted": "baracus",
       "asOf": "2026-12-06",
-      "reviewedAt": "2026-12-06"
+      "reviewedAt": "2026-12-06",
+      "canonicalUrl": "https://benamuwo.me/seventh-seat/paper/",
+      "canonicalSource": {
+        "source": "benamuwo-com",
+        "locator": "AI Safety / The Seventh Seat / Read the paper"
+      }
     }
   ]
 }

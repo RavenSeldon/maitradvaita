@@ -26,7 +26,9 @@ test('every local map is closed and never manufactures a semantic authorship rou
 test('backlinks preserve direction and relation type', () => {
   const context = contextFor(visible, 'method-preregistration');
   assert.ok(context.incoming.length > 1);
-  assert.ok(context.incoming.every(r => r.to === 'method-preregistration' && r.family === 'METHODOLOGICAL'));
+  assert.ok(context.incoming.every(r => r.to === 'method-preregistration'));
+  assert.equal(context.incoming.filter(r => r.family === 'METHODOLOGICAL').length, 3);
+  assert.ok(context.incoming.every(r => r.family === 'METHODOLOGICAL' || r.family === 'MOTIF'));
   assert.ok(contextFor(visible, 'sidus').incoming.some(r => r.family === 'CONTRIBUTION'));
 });
 test('hidden records and relations cannot leak into the workspace', () => {

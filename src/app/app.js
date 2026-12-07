@@ -1,9 +1,18 @@
 import { buildGraph, view, nodeDate, relTier } from '../core/graph.js';
 import { realms, realmWorks, realmFor } from './realms.js';
-import { drawStars, drawPalace, drawRealm, ornament } from './sky.js';
+import { drawPalace, drawRealm, ornament } from './sky.js';
 import { mountSoundtrack } from './soundtrack.js';
-import { mountWorkspace, syncWorkspace, projectSystems } from './workspace.js';
+import { mountWorkspace, syncWorkspace } from './workspace.js';
 import { strataPage, mountStrata } from './strata.js';
+import { systemsPage, mountSystems } from './systems.js';
+import { readingPage, mountReading } from './reading.js';
+import { relationRegister, registerChip, standingNote } from './register.js';
+import { mountI18n, tr, setLanguage, setLens, language, languages, learningLens, onLanguageChange } from './i18n.js';
+import { tonguesPage, tongueLine, wordsFor } from './tongues.js';
+import { projectDoor } from './project-doors.js';
+import { mountMotion } from './motion.js';
+import { mountAmbient } from './ambient.js';
+import { mountDepthSky, mountCosmosOrbit } from './spatial-motion.js';
 mountWorkspace();
 
 const $ = s => document.querySelector(s);
@@ -13,29 +22,32 @@ const title = n => n.id === 'maitradvaita' ? 'The mind palace' : n.title;
 const href = id => `#/node/${encodeURIComponent(id)}`;
 const safeUrl = url => /^(https?:\/\/|docs\/)/.test(url || '') ? url : '#';
 const main = $('#main');
+const motion = mountMotion(main);
 const layers = new Set(['record', 'relation', 'interpretation', 'myth']);
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-let data, graph, current, query = '', lastHash = '', still = reduced.matches;
+let data, graph, current, strataView, systemsView, ambientView, cosmosView, lastHash = '', still = reduced.matches;
 try { still ||= localStorage.getItem('palace-still') === 'true'; } catch { /* Storage is optional. */ }
 
 function setStill(value) {
   still = value; document.body.classList.toggle('still', still);
+  strataView?.setStill(still || reduced.matches);
+  document.dispatchEvent(new CustomEvent('palace-still-change', { detail: still }));
   $('#still').setAttribute('aria-pressed', String(still));
   $('#still').innerHTML = `${still ? 'Stillness on' : 'Still'} <span lang="zh-Hant">無為</span>`;
   try { localStorage.setItem('palace-still', String(still)); } catch { /* Private browsing is supported. */ }
 }
 setStill(still);
-reduced.addEventListener('change', event => { if (event.matches) setStill(true); });
+reduced.addEventListener('change', event => { if (event.matches) setStill(true); else strataView?.setStill(still); });
 $('#still').addEventListener('click', () => setStill(!still));
-drawStars($('#stars'));
+mountDepthSky($('#stars')); // Persistent spatial sky; navigation does not reset its clock.
 let resizeFrame;
 window.addEventListener('resize', () => {
   cancelAnimationFrame(resizeFrame);
-  resizeFrame = requestAnimationFrame(() => { drawStars($('#stars')); if ($('#palace-canvas')) drawPalace($('#palace-canvas')); if ($('#realm-galaxy')) drawRealm($('#realm-galaxy'), $('#realm-galaxy').dataset.realm); });
+  resizeFrame = requestAnimationFrame(() => { if ($('#realm-galaxy')) drawRealm($('#realm-galaxy'), $('#realm-galaxy').dataset.realm); });
 });
 
 function meta(n) {
-  return `<div class="record-meta"><span>${esc(label(n.status))}</span><span>${n.verification === 'source' ? 'Source checked' : esc(label(n.verification))}</span>${n.drafted && !n.acceptedBy ? '<span>Awaiting acceptance</span>' : ''}</div>`;
+  return `<div class="record-meta"><span>${esc(label(n.status))}</span><span>${n.verification === 'source' ? 'Source checked' : esc(label(n.verification))}</span>${n.drafted && !n.acceptedBy ? '<span title="Drafted by an AI collaborator; the author has not accepted it">† Awaiting acceptance</span>' : ''}</div>`;
 }
 function sourceLink(c) {
   const source = data.sources.find(s => s.key === c.source);
@@ -44,7 +56,7 @@ function sourceLink(c) {
   return `<a href="${esc(safeUrl(source.url))}" target="_blank" rel="noopener noreferrer">${esc(source.title)} ↗</a>`;
 }
 function citations(n) {
-  return `<details class="citations"><summary><span class="source-sigil" lang="zh-Hant">如實</span> Sources & provenance <span>${(n.cites || []).length} citation${(n.cites || []).length === 1 ? '' : 's'}</span></summary><div>${(n.cites || []).map(c => `<article>${sourceLink(c)}<p>${esc(c.locator)}</p>${c.checked ? `<small>Check recorded ${esc(c.checked.on)} by ${esc(c.checked.by)}${c.checked.edition ? ` · ${esc(c.checked.edition)}` : ''}</small>` : '<small>No source check recorded.</small>'}</article>`).join('') || '<p>No citations recorded for this entry.</p>'}${n.basis ? `<p>Recorded basis: ${esc(label(n.basis.type))} · ${sourceLink(n.basis)}</p>` : ''}${n.drafted ? `<p>Drafted by ${esc(graph.byId.get(n.drafted)?.title || n.drafted)}. ${n.acceptedBy ? `Accepted by ${esc(n.acceptedBy)}.` : 'Author acceptance is not recorded.'}</p>` : ''}<p class="muted">Verification labels are inherited from the supplied records; they are not a new independent check.</p></div></details>`;
+  return `<details class="citations"><summary><span class="source-sigil" lang="zh-Hant">如實</span> Sources & provenance <span>${(n.cites || []).length} citation${(n.cites || []).length === 1 ? '' : 's'}</span></summary><div>${(n.cites || []).map(c => `<article>${sourceLink(c)}<p>${esc(c.locator)}</p>${c.checked ? `<small>Check recorded ${esc(c.checked.on)} by ${esc(c.checked.by)}${c.checked.edition ? ` · ${esc(c.checked.edition)}` : ''}</small>` : '<small>No source check recorded.</small>'}</article>`).join('') || '<p>No citations recorded for this entry.</p>'}${n.basis ? `<p>Recorded basis: ${esc(label(n.basis.type))} · ${sourceLink(n.basis)}</p>` : ''}${n.drafted ? `<p>Drafted by ${esc(graph.byId.get(n.drafted)?.title || n.drafted)}. ${n.acceptedBy ? `Accepted by ${esc(graph.byId.get(n.acceptedBy.who)?.title || n.acceptedBy.who)} on ${esc(n.acceptedBy.on)}.` : 'Author acceptance is not recorded.'}</p>` : ''}<p class="muted">Verification labels are inherited from the supplied records; they are not a new independent check.</p></div></details>`;
 }
 function workCard(n, i = 0) {
   const realm = realmFor(n.id), chamber = data.chambers.find(c => c.work === n.id);
@@ -67,7 +79,7 @@ function realmPage(id) {
   const r = realms.find(r => r.id === id);
   if (!r) return missing();
   const works = realmWorks(r, current);
-  main.innerHTML = `<section class="page realm-page" style="--realm:${r.color}"><a class="breadcrumb" href="#/">The cosmos <span>/</span> ${r.numeral} · ${r.title}</a><div class="realm-heading"><div><p class="eyebrow">CONSTELLATION ${r.numeral} · ${works.length} ${works.length === 1 ? 'WORK' : 'WORKS'}</p><h1>${r.title}<em>${r.subtitle}</em></h1><p>${r.description}</p></div><div class="realm-emblem" aria-hidden="true"><canvas id="realm-galaxy" data-realm="${r.id}"></canvas><span>${r.symbol}</span></div></div><div class="realm-system-list">${works.map(n => `<a class="realm-system-entry" href="${href(n.id)}"><span aria-hidden="true">⊙</span><span><strong>${esc(title(n))}</strong><small>${current.nodes.filter(child => child.parent === n.id).length} contained records · enter system</small></span><span aria-hidden="true">↗</span></a>`).join('') || (r.id === 'ariela' ? empty('Ariela is open.', 'No works yet. A place for art of all kinds, waiting to be filled.') : empty('The doorway is quiet.', 'Turn on the Record layer to see its works.'))}</div><nav class="realm-neighbors" aria-label="Other realms">${realms.filter(other => other !== r).map(other => `<a href="#/realm/${other.id}"><small>${other.numeral}</small> ${other.title} <span>↗</span></a>`).join('')}</nav></section>`;
+  main.innerHTML = `<section class="page realm-page" style="--realm:${r.color}"><a class="breadcrumb" href="#/">The cosmos <span>/</span> ${r.numeral} · ${r.title}</a><div class="realm-heading"><div><p class="eyebrow">CONSTELLATION ${r.numeral} · ${works.length} ${works.length === 1 ? 'WORK' : 'WORKS'}</p><h1>${r.title}<em>${r.subtitle}</em></h1><p>${r.description}</p></div><div class="realm-emblem" aria-hidden="true"><canvas id="realm-galaxy" data-realm="${r.id}"></canvas><span>${r.symbol}</span></div></div><div class="realm-system-list">${works.map(n => `<a class="realm-system-entry" href="${href(n.id)}"><span aria-hidden="true">⊙</span><span><strong>${esc(title(n))}</strong><small>${current.nodes.filter(child => child.parent === n.id).length} contained records · enter system</small></span><span aria-hidden="true">↗</span></a>`).join('') || (r.id === 'ariela' ? empty('Ariela is open.', 'No works yet. A place for art of all kinds, waiting to be filled.') : empty('The doorway is quiet.', 'Turn on the Record layer to see its works.'))}</div>${r.id === 'language' ? `<a class="button tongue-door" href="#/tongues"><span lang="zh-Hant" aria-hidden="true">言</span> Language · the tongues ↗</a>` : ''}<nav class="realm-neighbors" aria-label="Other realms">${realms.filter(other => other !== r).map(other => `<a href="#/realm/${other.id}"><small>${other.numeral}</small> ${other.title} <span>↗</span></a>`).join('')}</nav></section>`;
   drawRealm($('#realm-galaxy'), r.id);
 }
 function empty(heading, message) { return `<div class="empty"><h2>${esc(heading)}</h2><p>${esc(message)}</p></div>`; }
@@ -77,7 +89,7 @@ function recordBody(n) {
 }
 function relationCard(r) {
   const from = graph.byId.get(r.from), to = graph.byId.get(r.to);
-  return `<article class="relation-card" id="${esc(r.id)}"><p class="eyebrow">${esc(label(r.family))} <span>·</span> ${esc(relTier(r))}</p><h3><a href="${href(from.id)}">${esc(title(from))}</a> <span aria-hidden="true">⟷</span> <a href="${href(to.id)}">${esc(title(to))}</a></h3><p>${esc(r.note || label(r.subtype))}</p>${r.caveat ? `<div class="scope"><span class="eyebrow">CAVEAT</span><p>${esc(r.caveat)}</p></div>` : ''}${meta(r)}${citations(r)}</article>`;
+  return `<article class="relation-card" id="${esc(r.id)}">${registerChip(relationRegister(r))}<p class="eyebrow">${esc(label(r.family))} <span>·</span> ${esc(relTier(r))}</p><h3><a href="${href(from.id)}">${esc(title(from))}</a> <span aria-label="to">→</span> <a href="${href(to.id)}">${esc(title(to))}</a></h3><p>${esc(r.note || label(r.subtype))}</p>${r.caveat ? `<div class="scope"><span class="eyebrow">CAVEAT</span><p>${esc(r.caveat)}</p></div>` : ''}${meta(r)}${citations(r)}</article>`;
 }
 function nodePage(id) {
   const n = current.nodes.find(n => n.id === id);
@@ -88,25 +100,21 @@ function nodePage(id) {
   const relations = current.relations.filter(x => x.from === id || x.to === id);
   const date = nodeDate(graph, id);
   const displayDate = date ? date.date.slice(0, date.precision === 'year' ? 4 : date.precision === 'month' ? 7 : 10) : null;
-  main.innerHTML = `<article class="page chamber-page" style="--realm:${r.color}"><a class="breadcrumb" href="${parent ? href(parent.id) : '#/chambers'}">${parent ? esc(title(parent)) : 'The chambers'} <span>/</span> ${esc(label(n.kind))}</a><div class="chamber-heading"><div><p class="eyebrow">${esc(r.title)} ${chamber ? `· ${esc(chamber.grammar)} CHAMBER` : ''}</p><h1>${esc(title(n))}</h1>${meta(n)}<p class="date-note">${date ? `${esc(displayDate)}${date.derived ? ' · derived from earliest dated child' : ` · ${esc(date.precision)} precision`}` : 'Date not established'}</p></div><div class="chamber-seal">${ornament(chamber?.grammar, r.color)}</div></div>${n.epigraph ? `<blockquote>${esc(n.epigraph.text)}<cite>${sourceLink(n.epigraph)} · ${esc(n.epigraph.locator)}</cite></blockquote>` : ''}<div class="chamber-content"><section class="primary-record" aria-label="Work record">${recordBody(n)}${n.canonicalUrl ? `<a class="button" href="${esc(safeUrl(n.canonicalUrl))}" target="_blank" rel="noopener noreferrer">Visit the original work <span>↗</span></a>` : ''}</section><aside class="chamber-note"><span class="eyebrow">WITHIN THIS CHAMBER</span><p>${children.length} records<br>${relations.length} direct ${relations.length === 1 ? 'thread' : 'threads'}</p><span class="little-rule"></span><p>${chamber?.depth === 'planned' ? 'A doorway into the existing records. The deeper chamber remains planned.' : 'A place in the palace; the original work remains its own world.'}</p></aside></div>${children.length ? `<section class="chamber-records ${esc(chamber?.grammar || '')}"><div class="section-heading"><p class="eyebrow">EXPLORE WITHIN</p><h2>${chamber?.grammar === 'triad' ? 'Record. Register. Tale.' : chamber?.grammar === 'nested' ? 'Within the question.' : 'The collected threads.'}</h2></div><div class="child-grid">${children.map((child, i) => `<article class="child-record"><p class="eyebrow">${esc(child.role || child.kind)} · ${String(i + 1).padStart(2, '0')}</p><h3><a href="${href(child.id)}">${esc(child.title)} ↗</a></h3>${meta(child)}${recordBody(child)}</article>`).join('')}</div></section>` : ''}${relations.length ? `<section class="threads"><div class="section-heading"><p class="eyebrow">FOLLOW A THREAD</p><h2>Held in relation.</h2><p>A connection is an invitation to read, never a proof.</p></div>${relations.map(relationCard).join('')}</section>` : ''}<div class="endnote"><a href="#/chambers">← Back to the chambers</a></div></article>`;
+  main.innerHTML = `<article class="page chamber-page" style="--realm:${r.color}"><a class="breadcrumb" href="${parent ? href(parent.id) : '#/chambers'}">${parent ? esc(title(parent)) : 'The chambers'} <span>/</span> ${esc(label(n.kind))}</a><div class="chamber-heading"><div><p class="eyebrow">${n.kind === 'motif' ? 'IV · MYTH · LORE OF THE GROVES' : `${esc(r.title)} ${chamber ? `· ${esc(chamber.grammar)} CHAMBER` : ''}`}</p><h1>${n.glyph ? `<span class="lore-glyph" lang="zh-Hant" title="${esc(n.glyph.gloss)}">${esc(n.glyph.text)}</span> ` : ''}${esc(title(n))}</h1>${meta(n)}<p class="date-note">${date ? `${esc(displayDate)}${date.derived ? ' · derived from earliest dated child' : ` · ${esc(date.precision)} precision`}` : 'Date not established'}</p></div><div class="chamber-seal">${ornament(chamber?.grammar, r.color)}</div></div>${projectDoor(current, n.id)}${n.epigraph ? `<blockquote>${esc(n.epigraph.text)}<cite>${sourceLink(n.epigraph)} · ${esc(n.epigraph.locator)}</cite></blockquote>` : ''}${n.kind === 'motif' ? lorePanel(n) : ''}<div class="chamber-content"><section class="primary-record" aria-label="Work record">${recordBody(n)}</section><aside class="chamber-note"><span class="eyebrow">WITHIN THIS CHAMBER</span><p>${children.length} records<br>${relations.length} direct ${relations.length === 1 ? 'thread' : 'threads'}</p><span class="little-rule"></span><p>${n.kind === 'motif' ? 'A piece of lore. It hangs on the myth plane, above the groves it echoes.' : chamber?.depth === 'planned' ? 'A doorway into the existing records. The deeper chamber remains planned.' : 'A place in the palace; the original work remains its own world.'}</p></aside></div>${children.length ? `<section class="chamber-records ${esc(chamber?.grammar || '')}"><div class="section-heading"><p class="eyebrow">EXPLORE WITHIN</p><h2>${chamber?.grammar === 'triad' ? 'Record. Register. Tale.' : chamber?.grammar === 'nested' ? 'Within the question.' : 'The collected threads.'}</h2></div><div class="child-grid">${children.map((child, i) => `<article class="child-record"><p class="eyebrow">${esc(child.role || child.kind)} · ${String(i + 1).padStart(2, '0')}</p><h3><a href="${href(child.id)}">${esc(child.title)} ↗</a></h3>${meta(child)}${recordBody(child)}</article>`).join('')}</div></section>` : ''}${relations.length ? `<section class="threads"><div class="section-heading"><p class="eyebrow">FOLLOW A THREAD</p><h2>Held in relation.</h2><p>A connection is an invitation to read, never a proof.</p></div>${relations.map(relationCard).join('')}</section>` : ''}<div class="endnote"><a href="#/chambers">← Back to the chambers</a></div></article>`;
 }
-function reading() {
-  main.innerHTML = `<section class="page reading-page"><div class="page-heading"><p class="eyebrow"><span lang="zh-Hant">如實</span> · THE RECORD, IN THE OPEN</p><h1>Every thread,<br><em>in the open.</em></h1><p>The same palace, in words. Every visible record and relationship is here.</p></div><div class="reading-toolbar"><label class="sr-only" for="index-query">Filter the index</label><input id="index-query" type="search" placeholder="Filter works, ideas, people, relations…" value="${esc(query)}"><span id="index-count" class="eyebrow" role="status"></span></div><div id="reading-entries"></div></section>`;
-  $('#index-query').addEventListener('input', e => { query = e.target.value; renderIndex(); });
-  renderIndex();
+function glyphReadings(g) {
+  if (!g?.readings) return '';
+  return `<p class="glyph-readings" translate="no">${g.readings['zh-Hans'] ? `<span lang="zh-Hans">${esc(g.readings['zh-Hans'])}</span>` : ''}${g.readings.ja ? `<span lang="ja">${esc(g.readings.ja)}</span>` : ''}</p>`;
 }
-function matches(n, q) { return `${n.title || ''} ${n.summary || ''} ${n.kind || ''} ${n.system || ''} ${n.scope || ''} ${n.note || ''} ${n.id}`.toLowerCase().includes(q); }
-function renderIndex() {
-  const q = query.toLowerCase().trim();
-  const nodes = current.nodes.filter(n => matches(n, q));
-  const relations = current.relations.filter(r => !q || `${r.family} ${r.note} ${r.caveat} ${graph.byId.get(r.from).title} ${graph.byId.get(r.to).title}`.toLowerCase().includes(q));
-  $('#index-count').textContent = `${nodes.length} records · ${relations.length} relations`;
-  const kinds = [['work', 'Works'], ['artifact', 'Artifacts'], ['finding', 'Findings'], ['method', 'Methods'], ['concept', 'Concepts'], ['question', 'Open questions'], ['contributor', 'People & collaborators'], ['motif', 'Symbols & motifs']];
-  $('#reading-entries').innerHTML = kinds.map(([kind, heading]) => {
-    const group = nodes.filter(n => n.kind === kind);
-    return group.length ? `<section class="index-section"><h2>${heading}<small>${group.length}</small></h2>${group.map(n => `<a class="index-row" href="${href(n.id)}" data-node-id="${esc(n.id)}"><span><strong>${esc(title(n))}</strong><small>${esc(n.system || n.summary || n.scope || label(n.kind))}</small></span><span class="index-status">${esc(label(n.verification))} <span aria-hidden="true">↗</span></span></a>`).join('')}</section>` : '';
-  }).join('') + (relations.length ? `<section class="index-section"><h2>Relationships<small>${relations.length}</small></h2>${relations.map(relationCard).join('')}</section>` : '') + (!nodes.length && !relations.length ? empty('No threads found.', 'Try a different word or turn on more layers.') : '');
+function otherTongues(n) {
+  const words = wordsFor(data.i18n?.glossary, n.id);
+  if (!words.length) return '';
+  return `<div class="lore-tongues"><h3>In other tongues</h3><ul>${words.map(w => `<li><span lang="en" translate="no">${esc(w.en.text)}</span><span class="tongue-forms" translate="no">${tongueLine(w)}</span></li>`).join('')}</ul><a href="#/tongues">Learn with the tongues ↗</a></div>`;
 }
+function lorePanel(n) {
+  return `<section class="lore-panel" aria-label="Lore">${registerChip('imagined')}${glyphReadings(n.glyph)}${Array.isArray(n.lore) ? `<div class="lore-verse">${n.lore.map(line => `<p>${esc(line)}</p>`).join('')}</div>` : ''}<p class="lore-note">Lore belongs to the myth plane. It echoes the records below without supporting them.${n.glyph ? ` Its character, ${esc(n.glyph.text)}, means “${esc(n.glyph.gloss)}”.` : ''}</p>${standingNote(n, graph.byId)}${otherTongues(n)}<a class="button" href="#/strata/${encodeURIComponent(n.id)}">See its echoes on the planes ↗</a></section>`;
+}
+function matches(n, q) { return `${n.title || ''} ${n.title ? tr(n.title) : ''} ${n.summary ? tr(n.summary) : ''} ${n.summary || ''} ${n.kind || ''} ${n.system || ''} ${n.scope || ''} ${n.note || ''} ${(n.lore || []).join(' ')} ${n.glyph?.text || ''} ${n.glyph?.gloss || ''} ${n.id}`.toLowerCase().includes(q); }
 function about() {
   main.innerHTML = `<article class="page about-page"><p class="eyebrow">如實 · 道 · 愛 · 不二</p><h1>A palace of attention.<br><em>A practice of care.</em></h1><p class="lead">An enduring, authored home for Ben Amuwo’s body of work: a cosmos to explore, a record to question, a place to return.</p><div class="philosophy-grid"><section><span class="philosophy-glyph" lang="zh-Hant">如實</span><h2>As it really is.</h2><p>Beauty is not evidence. A record carries its sources; an interpretation carries its caveats. Editorial acceptance and source verification remain separate.</p></section><section><span class="philosophy-glyph" lang="zh-Hant">道</span><h2>A way through.</h2><p>Enter anywhere. Every work is reachable in the reading index, and every original work keeps its own home. Exploration is an invitation, never an obligation.</p></section><section><span class="philosophy-glyph" lang="zh-Hant">愛</span><h2>Honour the hands.</h2><p>Works have authors, communities and predecessors. AI collaborators are named as AI. Specific contributions are recorded only where documented.</p></section><section><span class="philosophy-glyph" lang="zh-Hant">不二</span><h2>Relation, without erasure.</h2><p>The seven realms and the woven sanctuary are an artistic map. Proximity, rings and light imply neither a historical sequence nor an evidential relationship.</p></section></div><section class="about-record"><h2>About this expression</h2><p>The supplied temple drawing guides the original six realms, their colors and the central 不二. Ariela was added at the author’s request as an empty room for art. <a href="https://maitrism.com/" target="_blank" rel="noopener noreferrer">Maitrism · 如實 Rushi ↗</a> inspires the quiet cosmic atmosphere and care with claims.</p><p>The records are inherited from the project’s foundation. Their recorded checks, dates and acceptance states have been preserved, including entries dated 6 December 2026. This design pass does not independently verify those claims. “Maitrādvaita” is used as the working title; the final name and licensing remain the author’s decisions.</p><p>Silence is the default. Still mode stops decorative animation. The palace is self-contained and makes no third-party requests while you explore. The listening room carries the existing Rushi playlist across every chamber, only when you choose to play it.</p><div class="about-links"><a href="#/symbols">≡ Explore the living principles ↗</a><a href="./docs/CANON.md">Read the proposed CANON ↗</a><a href="./data.json" download="maitradvaita-records.json">Download the records ↓</a><a href="./public/artwork/temple-reference.svg">View the supplied drawing ↗</a></div></section><section class="credits"><p class="eyebrow">THE AUTHOR & THE COLLABORATORS</p><h2>Honour all who came before.</h2>${current.nodes.filter(n => n.kind === 'contributor').map(n => `<a href="${href(n.id)}"><span>${esc(n.title)}</span><small>${esc(n.as === 'ai' ? `AI · ${n.system}` : label(n.as))}</small></a>`).join('') || '<p>Turn on Record to see contributor entries.</p>'}</section></article>`;
 }
@@ -129,21 +137,78 @@ main.addEventListener('click', event => {
 });
 function render({ focus = false } = {}) {
   if (!graph) return;
+  const previousSystems = systemsView?.capture();
+  cosmosView?.destroy(); cosmosView = null;
+  ambientView?.destroy(); ambientView = null;
+  strataView?.destroy(); strataView = null;
+  systemsView?.destroy(); systemsView = null;
   current = view(graph, { layers });
   document.body.classList.toggle('hide-myth', !layers.has('myth'));
+  document.body.classList.toggle('hide-relation', !layers.has('relation'));
   const parts = location.hash.slice(2).split('/');
   const screen = parts[0] || 'cosmos';
+  const withinSystems = previousSystems && ['systems', 'chambers'].includes(screen);
   let id; try { id = decodeURIComponent(parts[1] || ''); } catch { id = ''; }
   document.body.dataset.screen = screen;
-  if (screen === 'cosmos') cosmos(); else if (screen === 'chambers' || screen === 'systems') main.innerHTML = projectSystems(current); else if (screen === 'realm') realmPage(id); else if (screen === 'node') nodePage(id); else if (screen === 'reading') reading(); else if (screen === 'about') about(); else if (screen === 'symbols') symbols(); else if (screen === 'strata') { main.innerHTML = strataPage(current, layers); mountStrata(current, layers, { still, go: h => { location.hash = h; }, focus: id }); } else missing();
+  if (screen === 'cosmos') cosmos(); else if (screen === 'chambers' || screen === 'systems') main.innerHTML = systemsPage(current, id, { containment: layers.has('relation') }); else if (screen === 'realm') realmPage(id); else if (screen === 'node') nodePage(id); else if (screen === 'reading') main.innerHTML = readingPage(); else if (screen === 'about') about(); else if (screen === 'symbols') symbols(); else if (screen === 'strata') main.innerHTML = strataPage(current, layers, { sources: data.sources }); else if (screen === 'tongues') main.innerHTML = tonguesPage(data.i18n?.glossary, current, languages(), { lens: learningLens(), current: language().code }); else missing();
+  if (language().code !== 'en') main.insertAdjacentHTML('afterbegin', draftNote());
   syncWorkspace(current, screen, id, { containment: layers.has('relation') });
+  if (['systems', 'chambers'].includes(screen)) systemsView = mountSystems({ previous: previousSystems });
+  if (screen === 'reading') mountReading(current, { relationCard });
+  if (screen === 'strata') strataView = mountStrata(current, layers, { still:still || reduced.matches, go: h => { location.hash = h; }, focus: id });
   document.querySelectorAll('[data-view]').forEach(a => {
     const active = a.dataset.view === (['node', 'realm', 'systems'].includes(screen) ? 'chambers' : screen);
     if (active) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
   });
   document.title = `${main.querySelector('h1')?.innerText.replace(/\s+/g, ' ') || 'The mind palace'} · Maitrādvaita`;
-  if (focus) { main.focus({ preventScroll: true }); scrollTo(0, 0); }
-  $('#announcement').textContent = `${main.querySelector('h1')?.innerText.replace(/\s+/g, ' ') || 'Palace view'}.`;
+  if (focus) {
+    if (withinSystems) {
+      const link = [...main.querySelectorAll('.system-selector a, .realm-ribbon a')].find(a => a.getAttribute('href') === previousSystems.focus);
+      (link || main).focus({ preventScroll:true });
+    } else { main.focus({ preventScroll: true }); scrollTo(0, 0); }
+  }
+  $('#announcement').textContent = `${main.querySelector('h1')?.innerText.replace(/\s+/g, ' ').trim().replace(/[.。]$/, '') || 'Palace view'}.`;
+  motion.enter({ animate:!withinSystems });
+  ambientView = mountAmbient(main);
+  cosmosView = mountCosmosOrbit(main);
+}
+// Every translated view says what it is: a draft, with the English one choice away.
+function draftNote() {
+  const l = language();
+  return `<aside class="i18n-note" role="note"><details><summary><strong>This page is a draft translation.</strong></summary><p><span>Drafted by Baracus and not yet reviewed by a native speaker. English stays the record.</span>${l.review === 'priority' ? ' <span>Yorùbá is first in line for native review.</span>' : ''} <span>Record titles, summaries and quotations stay in their original language.</span></p><a href="#/tongues">Learn with the tongues</a></details><button type="button" class="text-button" data-lang="en">Read in English</button></aside>`;
+}
+function mountLanguages() {
+  const list = languages(), select = $('#lang-select'), lens = $('#lens-select');
+  if (list.length < 2) return;
+  select.innerHTML = list.map(l => `<option value="${esc(l.code)}" lang="${esc(l.lang)}">${esc(l.name)}${l.status === 'draft' ? ' †' : ''}</option>`).join('');
+  $('.lang-controls').hidden = false;
+  const sync = () => {
+    select.value = language().code; lens.value = learningLens();
+    lens.hidden = language().code === 'en';
+    document.querySelectorAll('.tongue-lenses [data-lens]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lens === learningLens())));
+  };
+  let shown = language().code;
+  onLanguageChange(l => { sync(); if (l.code !== shown) { shown = l.code; render(); } });
+  select.addEventListener('change', () => setLanguage(select.value));
+  lens.addEventListener('change', () => setLens(lens.value));
+  document.addEventListener('click', e => {
+    const languageButton = e.target.closest('.tongue-languages [data-language]');
+    if (languageButton) {
+      const code = languageButton.dataset.language;
+      setLanguage(code);
+      document.querySelector(`.tongue-languages [data-language="${code}"]`)?.focus({ preventScroll: true });
+    }
+    const lensButton = e.target.closest('.tongue-lenses [data-lens]');
+    if (lensButton) setLens(lensButton.dataset.lens);
+    const langButton = e.target.closest('.i18n-note [data-lang]');
+    if (langButton) { setLanguage(langButton.dataset.lang); select.focus(); }
+  });
+  sync();
+  // The translated dock can wrap. Reserve its measured height on every route.
+  const dock = $('.wayfinder');
+  new ResizeObserver(() => document.documentElement.style.setProperty('--dock-height', `${dock.getBoundingClientRect().height}px`)).observe(dock);
+  // The first render precedes dictionary setup; English needs the full registry too.
+  render();
 }
 function closeLayers() { $('#layers-panel').hidden = true; $('#layers-open').setAttribute('aria-expanded', 'false'); }
 $('#layers-open').addEventListener('click', () => { const open = $('#layers-panel').hidden; $('#layers-panel').hidden = !open; $('#layers-open').setAttribute('aria-expanded', String(open)); });
@@ -169,7 +234,10 @@ $('#search-input').addEventListener('input', searchResults);
 $('#search-results').addEventListener('click', e => { if (e.target.closest('a')) dialog.close(); });
 dialog.addEventListener('click', e => { if (e.target === dialog) { const r = dialog.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dialog.close(); } });
 document.addEventListener('keydown', e => {
-  if (e.key === '/' && !e.metaKey && !e.ctrlKey && !e.altKey && !['INPUT', 'TEXTAREA'].includes(e.target.tagName) && !e.target.isContentEditable) { e.preventDefault(); openSearch(); }
+  // A native search input may consume Escape just to clear its value. Close the
+  // palace dialog deterministically, including when a query has been entered.
+  if (e.key === 'Escape' && dialog.open) { e.preventDefault(); dialog.close(); $('#search-open').focus(); return; }
+  if (e.key === '/' && !e.metaKey && !e.ctrlKey && !e.altKey && !['INPUT', 'TEXTAREA', 'SELECT', 'BUTTON'].includes(e.target.tagName) && !e.target.isContentEditable) { e.preventDefault(); openSearch(); }
   if (e.key === 'Escape' && !$('#layers-panel').hidden) { closeLayers(); $('#layers-open').focus(); }
 });
 window.addEventListener('hashchange', () => { const changed = lastHash !== location.hash; lastHash = location.hash; closeLayers(); render({ focus: changed }); });
@@ -177,6 +245,7 @@ try {
   const response = await fetch(new URL('../../data.json', import.meta.url));
   if (!response.ok) throw new Error('The records could not be loaded.');
   data = await response.json(); mountSoundtrack(data.music || { tracks: [] }); graph = buildGraph(data); lastHash = location.hash; render();
+  mountI18n(data.i18n); mountLanguages();
 } catch (error) {
   main.innerHTML = `<section class="page">${empty('The palace is not ready to open.', 'Run npm run build, then npm run preview to serve the complete local site.')}<p>${esc(error.message)}</p><a href="./docs/CANON.md">Read the CANON document ↗</a></section>`;
 }

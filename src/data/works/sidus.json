@@ -31,7 +31,24 @@
       "verification": "source",
       "drafted": "baracus",
       "asOf": "2026-12-06",
-      "reviewedAt": "2026-12-06"
+      "reviewedAt": "2026-12-06",
+      "resources": [
+        {
+          "title": "E0-A: an informative-but-unused control",
+          "url": "https://sidus.quest/#/results/e0-a",
+          "source": "benamuwo-com"
+        },
+        {
+          "title": "E0-B: what does the message represent?",
+          "url": "https://sidus.quest/research/e0-b",
+          "source": "benamuwo-com"
+        },
+        {
+          "title": "E1: several useful monitors, one finite budget",
+          "url": "https://sidus.quest/research/e1",
+          "source": "benamuwo-com"
+        }
+      ]
     },
     {
       "id": "sidus-e0a",
@@ -69,7 +86,12 @@
       "verification": "source",
       "drafted": "baracus",
       "asOf": "2026-12-06",
-      "reviewedAt": "2026-12-06"
+      "reviewedAt": "2026-12-06",
+      "canonicalUrl": "https://sidus.quest/#/results/e0-a",
+      "canonicalSource": {
+        "source": "benamuwo-com",
+        "locator": "Featured Research / E0-A results"
+      }
     },
     {
       "id": "sidus-e0b",
@@ -97,7 +119,12 @@
       "verification": "source",
       "drafted": "baracus",
       "asOf": "2026-12-06",
-      "reviewedAt": "2026-12-06"
+      "reviewedAt": "2026-12-06",
+      "canonicalUrl": "https://sidus.quest/research/e0-b",
+      "canonicalSource": {
+        "source": "benamuwo-com",
+        "locator": "Featured Research / E0-B results"
+      }
     },
     {
       "id": "sidus-e1",
@@ -125,7 +152,12 @@
       "verification": "source",
       "drafted": "baracus",
       "asOf": "2026-12-06",
-      "reviewedAt": "2026-12-06"
+      "reviewedAt": "2026-12-06",
+      "canonicalUrl": "https://sidus.quest/research/e1",
+      "canonicalSource": {
+        "source": "benamuwo-com",
+        "locator": "Featured Research / E1 findings & paper"
+      }
     }
   ]
 }

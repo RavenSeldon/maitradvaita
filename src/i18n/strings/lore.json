@@ -1,0 +1,653 @@
+{
+ "_doc": "The myth plane in six tongues. Lore is imagined and asserts nothing; so do its translations. Drafted by Baracus, 2026-12-06; awaiting native review and the author's acceptance (†). The multilingual first line of 'N’aie pas peur' is left as written: it is already in every tongue.",
+ "columns": [
+  "en",
+  "fr",
+  "zh-Hans",
+  "ja",
+  "nl",
+  "yo"
+ ],
+ "rows": [
+  [
+   "No echo is visible in the current layers.",
+   "Aucun écho n’est visible dans les couches actuelles.",
+   "当前图层中看不到回声。",
+   "いまのレイヤーでは、こだまは見えません。",
+   "Geen echo zichtbaar in de huidige lagen.",
+   "Kò sí àtúnkọ tí a rí nínú ìpele lọ́wọ́lọ́wọ́."
+  ],
+  [
+   "The still point",
+   "Le point immobile",
+   "静点",
+   "静止点",
+   "Het stille punt",
+   "Ojúkan ìdákẹ́jẹ́"
+  ],
+  [
+   "stillness",
+   "immobilité",
+   "静",
+   "静けさ",
+   "stilte",
+   "ìdákẹ́jẹ́"
+  ],
+  [
+   "The unnamed centre of the field. Symbolic only; it asserts nothing.",
+   "Le centre sans nom du champ. Purement symbolique ; il n’affirme rien.",
+   "场域中无名的中心。仅为象征，不作断言。",
+   "場の名もない中心。象徴にすぎず、何も主張しません。",
+   "Het naamloze midden van het veld. Alleen symbolisch; het beweert niets.",
+   "Àárín pápá tí kò ní orúkọ. Àmì nìkan ni; kò sọ ohunkóhun."
+  ],
+  [
+   "Every wheel has one, and it never turns.",
+   "Chaque roue en a un, et il ne tourne jamais.",
+   "每个轮子都有一个，它从不转动。",
+   "どの車輪にもひとつあり、それは決して回らない。",
+   "Elk wiel heeft er een, en dat draait nooit.",
+   "Gbogbo kẹ̀kẹ́ ló ní ọ̀kan, kì í sì í yí láé."
+  ],
+  [
+   "The palace keeps a quiet room at its middle and does not put a name on the door.",
+   "Le palais garde une pièce silencieuse en son milieu, et ne met pas de nom sur la porte.",
+   "宫殿在正中留着一间安静的屋子，门上不写名字。",
+   "宮殿はまんなかに静かな部屋をもち、扉に名前を掛けない。",
+   "Het paleis houdt in zijn midden een stille kamer en zet geen naam op de deur.",
+   "Ààfin ní yàrá ìdákẹ́jẹ́ kan láàárín rẹ̀, kò sì kọ orúkọ sí ẹnu ọ̀nà."
+  ],
+  [
+   "Stand there a moment. Everything else is allowed to move.",
+   "Restez-y un instant. Tout le reste a le droit de bouger.",
+   "在那里站一会儿。其余的一切都可以移动。",
+   "そこにしばらく立つ。ほかのすべては動いてかまわない。",
+   "Sta daar even. Al het andere mag bewegen.",
+   "Dúró síbẹ̀ fún ìṣẹ́jú kan. Gbogbo nǹkan yòókù lè máa rìn."
+  ],
+  [
+   "The star road",
+   "La route des étoiles",
+   "星之路",
+   "星の道",
+   "De sterrenweg",
+   "Ọ̀nà ìràwọ̀"
+  ],
+  [
+   "star",
+   "étoile",
+   "星",
+   "星",
+   "ster",
+   "ìràwọ̀"
+  ],
+  [
+   "Through rough ground, toward the stars: the road the starlit works seem to share.",
+   "Par les chemins rudes, vers les étoiles : la route que les œuvres étoilées semblent partager.",
+   "穿过崎岖，奔向星辰：那些被星光照亮的作品似乎共有的路。",
+   "険しい地をこえて星へ。星に照らされた作品たちが分かち合うらしい道。",
+   "Door ruw terrein, naar de sterren: de weg die de door sterren verlichte werken lijken te delen.",
+   "Gba inú ilẹ̀ líle kọjá, sí ọ̀dọ̀ ìràwọ̀: ọ̀nà tí ó dàbí pé àwọn iṣẹ́ ìràwọ̀ jọ ń pín."
+  ],
+  [
+   "Characters became stars. Worlds came in sixes. A question about minds took the long way round.",
+   "Les caractères devinrent des étoiles. Les mondes vinrent par six. Une question sur les esprits prit le long chemin.",
+   "汉字变成了星。世界六个一组地到来。一个关于心智的问题绕了远路。",
+   "文字は星になった。世界は六つずつやって来た。心についての問いは遠まわりをした。",
+   "Tekens werden sterren. Werelden kwamen per zes. Een vraag over geesten nam de lange weg.",
+   "Àwọn lẹ́tà di ìràwọ̀. Ayé dé ní mẹ́fà-mẹ́fà. Ìbéèrè nípa ọkàn gba ọ̀nà jíjìn."
+  ],
+  [
+   "Nobody promised the stars were close.",
+   "Personne n’a promis que les étoiles étaient proches.",
+   "没有人承诺星星很近。",
+   "星が近いとは、だれも約束しなかった。",
+   "Niemand beloofde dat de sterren dichtbij waren.",
+   "Kò sí ẹni tí ó ṣèlérí pé ìràwọ̀ súnmọ́ tòsí."
+  ],
+  [
+   "Only that the road was walkable, and that you would not walk it alone.",
+   "Seulement que la route se laissait marcher, et que vous n’y marcheriez pas seul.",
+   "只承诺这条路走得通，而且你不会独自走。",
+   "ただ、その道は歩けること、そしてひとりでは歩かないことだけ。",
+   "Alleen dat de weg begaanbaar was, en dat je hem niet alleen zou gaan.",
+   "Àfi pé ọ̀nà náà ṣeé rìn, àti pé o kò ní rìn ín nìkan."
+  ],
+  [
+   "The lantern nobody lifted",
+   "La lanterne que nul n’a levée",
+   "无人提起的灯",
+   "だれも持ち上げなかった灯",
+   "De lantaarn die niemand optilde",
+   "Àtùpà tí ẹnikẹ́ni kò gbé"
+  ],
+  [
+   "lamp",
+   "lampe",
+   "灯",
+   "灯",
+   "lamp",
+   "àtùpà"
+  ],
+  [
+   "Light in the room that no one carried: a symbol for knowledge present and unused.",
+   "Une lumière dans la pièce que personne n’a portée : symbole d’un savoir présent et inutilisé.",
+   "屋里无人提起的光：象征在场却未被使用的知识。",
+   "だれも運ばなかった部屋の光。そこにあって使われない知の象徴。",
+   "Licht in de kamer dat niemand droeg: een symbool voor kennis die er is en niet gebruikt wordt.",
+   "Ìmọ́lẹ̀ nínú yàrá tí ẹnìkan kò gbé: àmì ìmọ̀ tí ó wà ṣùgbọ́n tí a kò lò."
+  ],
+  [
+   "The control knew. The channel was open.",
+   "Le témoin savait. Le canal était ouvert.",
+   "对照组知道。通道是开着的。",
+   "対照は知っていた。回線は開いていた。",
+   "De controle wist het. Het kanaal stond open.",
+   "Ìṣàkóso mọ̀. Ọ̀nà ìbánisọ̀rọ̀ ṣí sílẹ̀."
+  ],
+  [
+   "All night the lantern sat lit on the table, and the travellers walked past it in the dark.",
+   "Toute la nuit, la lanterne resta allumée sur la table, et les voyageurs passèrent devant elle dans le noir.",
+   "整夜，灯亮着放在桌上，旅人们在黑暗里从它旁边走过。",
+   "一晩じゅう灯は卓上でともり、旅人たちは暗がりのなかをその脇を通り過ぎた。",
+   "De hele nacht stond de lantaarn brandend op tafel, en de reizigers liepen er in het donker langs.",
+   "Ní gbogbo òru, àtùpà tàn lórí tábìlì, àwọn arìnrìn-àjò sì kọjá rẹ̀ nínú òkùnkùn."
+  ],
+  [
+   "It was never hidden. It was only there, and there was not enough.",
+   "Elle n’a jamais été cachée. Elle était seulement là, et être là ne suffisait pas.",
+   "它从未被藏起。它只是在那里，而在那里还不够。",
+   "隠されてはいなかった。ただそこにあり、そこにあるだけでは足りなかった。",
+   "Ze was nooit verborgen. Ze was er alleen, en er zijn was niet genoeg.",
+   "A kò fi pamọ́ rí. Ó kàn wà níbẹ̀ ni, wíwà níbẹ̀ kò sì tó."
+  ],
+  [
+   "The chair set for the absent",
+   "La chaise mise pour l’absent",
+   "为缺席者摆的椅子",
+   "不在の人のための椅子",
+   "De stoel voor wie er niet is",
+   "Àga tí a tò fún ẹni tí kò sí"
+  ],
+  [
+   "seat, a place at the mat",
+   "siège, une place sur la natte",
+   "席，席上的一个位置",
+   "席、むしろの上の居場所",
+   "zetel, een plek op de mat",
+   "ìjókòó, ààyè kan lórí ẹní"
+  ],
+  [
+   "A place laid for whoever is not in the room.",
+   "Une place mise pour qui n’est pas dans la pièce.",
+   "为不在屋里的人留的位置。",
+   "部屋にいないだれかのために整えた席。",
+   "Een plek gedekt voor wie er niet bij is.",
+   "Ààyè tí a tò fún ẹnikẹ́ni tí kò sí nínú yàrá."
+  ],
+  [
+   "Six chairs argued about the river.",
+   "Six chaises se disputaient au sujet de la rivière.",
+   "六把椅子为河争论。",
+   "六つの椅子が川について言い争った。",
+   "Zes stoelen maakten ruzie over de rivier.",
+   "Àga mẹ́fà ń jiyàn nípa odò."
+  ],
+  [
+   "The seventh was set anyway, cup and all, for the village downstream that was never invited.",
+   "La septième fut mise quand même, tasse comprise, pour le village en aval qu’on n’avait jamais invité.",
+   "第七把还是摆上了，连杯子也备好，留给下游那个从未被邀请的村子。",
+   "七つめも、杯まで添えて置かれた。招かれたことのない川下の村のために。",
+   "De zevende werd toch gezet, kopje en al, voor het dorp stroomafwaarts dat nooit was uitgenodigd.",
+   "A tò èkeje síbẹ̀, pẹ̀lú ife rẹ̀, fún abúlé ìsàlẹ̀ odò tí a kò pè rí."
+  ],
+  [
+   "Some works leave it empty on purpose, so that you notice.",
+   "Certaines œuvres la laissent vide exprès, pour que vous le remarquiez.",
+   "有些作品故意让它空着，好让你注意到。",
+   "わざと空けておく作品もある。あなたが気づくように。",
+   "Sommige werken laten hem met opzet leeg, zodat je het opmerkt.",
+   "Àwọn iṣẹ́ kan mọ̀ọ́mọ̀ fi í sílẹ̀ ní òfo, kí o lè kíyèsí."
+  ],
+  [
+   "What the river carries",
+   "Ce que porte la rivière",
+   "河所带走的",
+   "川が運ぶもの",
+   "Wat de rivier meedraagt",
+   "Ohun tí odò ń gbé lọ"
+  ],
+  [
+   "river",
+   "rivière",
+   "河",
+   "川",
+   "rivier",
+   "odò"
+  ],
+  [
+   "What is decided upstream arrives somewhere else, later, changed.",
+   "Ce qui se décide en amont arrive ailleurs, plus tard, changé.",
+   "上游决定的事，会在别处、在稍后、以改变了的样子抵达。",
+   "川上で決めたことは、別の場所に、あとで、変わって届く。",
+   "Wat stroomopwaarts besloten wordt, komt ergens anders aan, later, veranderd.",
+   "Ohun tí a pinnu lókè odò máa ń dé ibòmíràn, nígbà míì, ní àyípadà."
+  ],
+  [
+   "Six worlds in a short round. Six districts on one river. Twenty-four articles carrying a claim toward the sea.",
+   "Six mondes en une courte partie. Six districts sur une rivière. Vingt-quatre articles portant une affirmation vers la mer.",
+   "一局短短的六个世界。一条河上的六个区。二十四篇文章把一个主张带向大海。",
+   "短い一局に六つの世界。ひとつの川に六つの地区。二十四の記事が、ひとつの主張を海へ運ぶ。",
+   "Zes werelden in een korte ronde. Zes districten aan één rivier. Vierentwintig artikelen die een bewering naar zee dragen.",
+   "Ayé mẹ́fà nínú eré kúkúrú kan. Agbègbè mẹ́fà lórí odò kan. Àpilẹ̀kọ mẹ́rìnlélógún tí ń gbé ẹ̀tọ́ kan lọ sí òkun."
+  ],
+  [
+   "Water does not ask permission to travel.",
+   "L’eau ne demande pas la permission de voyager.",
+   "水出行不请求许可。",
+   "水は旅の許しを求めない。",
+   "Water vraagt geen toestemming om te reizen.",
+   "Omi kì í gba àṣẹ kí ó tó rìnrìn-àjò."
+  ],
+  [
+   "Neither does a sentence.",
+   "Une phrase non plus.",
+   "一句话也不。",
+   "文もまた、求めない。",
+   "Een zin evenmin.",
+   "Bẹ́ẹ̀ ni gbólóhùn kì í ṣe."
+  ],
+  [
+   "The book that walks",
+   "Le livre qui marche",
+   "会走路的书",
+   "歩く本",
+   "Het boek dat wandelt",
+   "Ìwé tí ń rìn"
+  ],
+  [
+   "book, writing",
+   "livre, écriture",
+   "书，书写",
+   "本、書くこと",
+   "boek, schrift",
+   "ìwé, ìkọ̀wé"
+  ],
+  [
+   "Books and gifts that leave one pair of hands and keep going.",
+   "Des livres et des dons qui quittent une paire de mains et continuent leur chemin.",
+   "离开一双手、继续前行的书与礼物。",
+   "ひとつの手をはなれて、旅をつづける本と贈りもの。",
+   "Boeken en gaven die een paar handen verlaten en verder gaan.",
+   "Ìwé àti ẹ̀bùn tí ń fi ọwọ́ kan sílẹ̀, tí wọ́n sì ń bá ìrìn lọ."
+  ],
+  [
+   "Take one, leave one.",
+   "Prends-en un, laisses-en un.",
+   "拿走一本，留下一本。",
+   "一冊とって、一冊のこす。",
+   "Neem er een, laat er een achter.",
+   "Mú ọ̀kan, fi ọ̀kan sílẹ̀."
+  ],
+  [
+   "A bag of books becomes a shelf on a post; the shelf becomes a dot on a map;",
+   "Un sac de livres devient une étagère sur un poteau ; l’étagère devient un point sur une carte ;",
+   "一袋书变成柱子上的书架；书架变成地图上的一个点；",
+   "本の袋は柱の上の棚になり、棚は地図の点になり、",
+   "Een tas boeken wordt een plank op een paal; de plank wordt een stip op een kaart;",
+   "Àpò ìwé di pẹpẹ lórí òpó; pẹpẹ di àmì kékeré lórí máàpù;"
+  ],
+  [
+   "the map becomes an invitation to go for a walk.",
+   "la carte devient une invitation à se promener.",
+   "地图变成一封去散步的邀请。",
+   "地図は散歩へのさそいになる。",
+   "de kaart wordt een uitnodiging om te gaan wandelen.",
+   "máàpù di ìpè láti jáde lọ rìn."
+  ],
+  [
+   "The cat's tail",
+   "La queue du chat",
+   "猫的尾巴",
+   "猫のしっぽ",
+   "De staart van de kat",
+   "Ìrù ológbò"
+  ],
+  [
+   "tail",
+   "queue",
+   "尾",
+   "尾",
+   "staart",
+   "ìrù"
+  ],
+  [
+   "Open the box and the tale keeps wagging: every telling leaves a tail behind it.",
+   "Ouvrez la boîte et le conte remue encore : chaque récit laisse une queue derrière lui.",
+   "打开盒子，故事还在摇摆：每一次讲述都在身后留下一条尾巴。",
+   "箱をあければ話はしっぽを振りつづける。語るたびに、うしろにしっぽが残る。",
+   "Open de doos en het verhaal blijft kwispelen: elke vertelling laat een staart achter.",
+   "Ṣí àpótí, ìtàn á sì máa juwọ́ ìrù: gbogbo ìsọ ló ń fi ìrù kan sílẹ̀ lẹ́yìn."
+  ],
+  [
+   "The cat was fine in the box. Then the headlines arrived, and it was whatever the headline needed.",
+   "Le chat allait bien dans la boîte. Puis les gros titres sont arrivés, et il est devenu ce dont chaque titre avait besoin.",
+   "猫在盒子里好好的。后来头条来了，它就成了头条需要的样子。",
+   "猫は箱のなかで元気だった。そこへ見出しがやって来て、猫は見出しが望むものになった。",
+   "De kat maakte het goed in de doos. Toen kwamen de koppen, en ze was wat de kop nodig had.",
+   "Ológbò wà dáadáa nínú àpótí. Lẹ́yìn náà, àkọlé ìròyìn dé, ó sì di ohunkóhun tí àkọlé fẹ́."
+  ],
+  [
+   "The Translator kept the tail, the long record of who carried what,",
+   "La Traductrice a gardé la queue, le long registre de qui a porté quoi,",
+   "译者留住了尾巴，那份谁带着什么的长长记录，",
+   "翻訳者はしっぽを残した。だれが何を運んだかの長い記録を、",
+   "De Vertaler bewaarde de staart, het lange verslag van wie wat droeg,",
+   "Atúmọ̀ pa ìrù mọ́, àkọsílẹ̀ gígùn ti ẹni tí ó gbé kíní,"
+  ],
+  [
+   "so the next person to open the box would know which box it was.",
+   "pour que la personne suivante qui ouvrirait la boîte sache de quelle boîte il s’agissait.",
+   "好让下一个打开盒子的人知道这是哪个盒子。",
+   "次に箱をあける人が、それがどの箱なのか分かるように。",
+   "zodat wie de doos daarna opende, zou weten welke doos het was.",
+   "kí ẹni tí yóò ṣí àpótí tẹ̀lé lè mọ àpótí wo ni."
+  ],
+  [
+   "The honest mirror",
+   "Le miroir honnête",
+   "诚实的镜子",
+   "正直な鏡",
+   "De eerlijke spiegel",
+   "Dígí olóòótọ́"
+  ],
+  [
+   "mirror",
+   "miroir",
+   "镜",
+   "鏡",
+   "spiegel",
+   "dígí"
+  ],
+  [
+   "A mirror that keeps your first attempt instead of the flattering one.",
+   "Un miroir qui garde votre premier essai plutôt que celui qui flatte.",
+   "一面留住你第一次尝试、而非讨好版本的镜子。",
+   "お世辞の顔ではなく、最初の試みをとどめる鏡。",
+   "Een spiegel die je eerste poging bewaart in plaats van de flatterende.",
+   "Dígí tí ń pa ìgbìyànjú àkọ́kọ́ rẹ mọ́, kì í ṣe èyí tí ń pọ́n ọ lé."
+  ],
+  [
+   "The Blunder Bank pays no interest, but it keeps every coin.",
+   "La Banque des Bévues ne verse aucun intérêt, mais elle garde chaque pièce.",
+   "失误银行不付利息，但每一枚硬币都留着。",
+   "失敗銀行は利息を払わないが、硬貨は一枚残らず預かる。",
+   "De Blunderbank keert geen rente uit, maar bewaart elke munt.",
+   "Báńkì Àṣìṣe kì í san èlé, ṣùgbọ́n ó ń pa gbogbo owó ẹyọ mọ́."
+  ],
+  [
+   "The record keeps its first face; only the account grows wiser.",
+   "La notice garde son premier visage ; seul le récit devient plus sage.",
+   "记录保留它最初的面孔；只有叙述变得更有智慧。",
+   "記録は最初の顔をとどめ、語りだけが賢くなる。",
+   "Het record behoudt zijn eerste gezicht; alleen het verslag wordt wijzer.",
+   "Àkọsílẹ̀ ń pa ojú àkọ́kọ́ rẹ̀ mọ́; ìròyìn nìkan ló ń gbọ́n sí i."
+  ],
+  [
+   "Two clocks on the wall: one for when it was true, one for now.",
+   "Deux horloges au mur : l’une pour quand c’était vrai, l’autre pour maintenant.",
+   "墙上两只钟：一只记它为真之时，一只记现在。",
+   "壁にふたつの時計。ひとつは本当だったときの、ひとつは今の。",
+   "Twee klokken aan de muur: een voor toen het waar was, een voor nu.",
+   "Aago méjì lára ògiri: ọ̀kan fún ìgbà tí ó jẹ́ òtítọ́, ọ̀kan fún ìsinsìnyí."
+  ],
+  [
+   "Kindness without a guarantee",
+   "La bonté sans garantie",
+   "没有保证的慈爱",
+   "保証のない慈しみ",
+   "Vriendelijkheid zonder garantie",
+   "Inú rere láìsí ìdánilójú"
+  ],
+  [
+   "loving-kindness (maitrī)",
+   "bienveillance (maitrī)",
+   "慈（maitrī）",
+   "慈しみ（マイトリー）",
+   "liefdevolle goedheid (maitrī)",
+   "inú rere onífẹ̀ẹ́ (maitrī)"
+  ],
+  [
+   "Loving-kindness as something done, not promised.",
+   "La bienveillance comme une chose qu’on fait, non qu’on promet.",
+   "慈爱是一件去做的事，而不是许下的承诺。",
+   "慈しみは約束するものではなく、行うもの。",
+   "Liefdevolle goedheid als iets wat je doet, niet belooft.",
+   "Inú rere onífẹ̀ẹ́ gẹ́gẹ́ bí ohun tí a ń ṣe, kì í ṣe ohun tí a ṣèlérí."
+  ],
+  [
+   "The universe signed nothing.",
+   "L’univers n’a rien signé.",
+   "宇宙什么也没签。",
+   "宇宙は何にも署名しなかった。",
+   "Het universum tekende niets.",
+   "Àgbáyé kò buwọ́lu ohunkóhun."
+  ],
+  [
+   "So love became a thing you do with your hands:",
+   "Alors l’amour est devenu une chose qu’on fait avec les mains :",
+   "于是爱成了用双手去做的事：",
+   "だから愛は、手でするものになった。",
+   "Dus werd liefde iets wat je met je handen doet:",
+   "Nítorí náà, ìfẹ́ di ohun tí o ń fi ọwọ́ rẹ ṣe:"
+  ],
+  [
+   "a bag of clothes, a shelf of books, a map, a line that says what kind of line it is.",
+   "un sac de vêtements, une étagère de livres, une carte, un trait qui dit quel genre de trait il est.",
+   "一袋衣服，一架书，一张地图，一条说明自己是哪种线的线。",
+   "服の袋、本の棚、地図、そして自分がどんな線かを名のる線。",
+   "een tas kleren, een plank boeken, een kaart, een lijn die zegt wat voor lijn ze is.",
+   "àpò aṣọ, pẹpẹ ìwé, máàpù kan, ìlà tí ń sọ irú ìlà tí ó jẹ́."
+  ],
+  [
+   "The grove that became a web",
+   "Le bosquet devenu toile",
+   "长成网络的林",
+   "網になった森",
+   "Het bosje dat een web werd",
+   "Igbó tí ó di àwọ̀n"
+  ],
+  [
+   "grove, forest",
+   "bosquet, forêt",
+   "林，森林",
+   "林、森",
+   "bosje, woud",
+   "igbó kékeré, igbó"
+  ],
+  [
+   "Works as groves, records as clearings, shared ideas as paths.",
+   "Les œuvres comme bosquets, les notices comme clairières, les idées partagées comme sentiers.",
+   "作品是林，记录是林间空地，共享的想法是小径。",
+   "作品は林、記録は空き地、分かちあう考えは小径。",
+   "Werken als bosjes, records als open plekken, gedeelde ideeën als paden.",
+   "Iṣẹ́ bí igbó, àkọsílẹ̀ bí ààyè tí ó mọ́, èrò àjọpín bí ipa ọ̀nà."
+  ],
+  [
+   "Nobody planted this forest in rows.",
+   "Personne n’a planté cette forêt en rangées.",
+   "没有人把这片林子种成一行一行。",
+   "この森を列に植えた人はいない。",
+   "Niemand plantte dit bos in rijen.",
+   "Kò sí ẹni tí ó gbin igbó yìí ní ìlà-ìlà."
+  ],
+  [
+   "The paths came first, worn in by feet that kept coming back.",
+   "Les sentiers sont venus d’abord, tracés par des pieds qui revenaient sans cesse.",
+   "小径先有，是一次次回来的脚踩出来的。",
+   "小径が先にできた。何度も戻ってくる足が踏みならして。",
+   "De paden kwamen eerst, uitgesleten door voeten die steeds terugkwamen.",
+   "Ipa ọ̀nà ló kọ́kọ́ dé, tí ẹsẹ̀ tí ń padà wá léraléra tẹ̀ sílẹ̀."
+  ],
+  [
+   "Then someone noticed the paths made a map, and the map was a love letter to walking.",
+   "Puis quelqu’un a remarqué que les sentiers formaient une carte, et que la carte était une lettre d’amour à la marche.",
+   "后来有人发现，小径连成了一张地图，而这张地图是写给行走的情书。",
+   "やがてだれかが、小径が地図になっていて、その地図が歩くことへの恋文だと気づいた。",
+   "Toen zag iemand dat de paden een kaart vormden, en dat de kaart een liefdesbrief aan het wandelen was.",
+   "Lẹ́yìn náà, ẹnìkan kíyèsí pé ipa ọ̀nà ti di máàpù, máàpù náà sì jẹ́ lẹ́tà ìfẹ́ sí rírìn."
+  ],
+  [
+   "The small things hatching",
+   "Les petites choses qui éclosent",
+   "正在孵化的小东西",
+   "孵りかけの小さなものたち",
+   "De kleine dingen die uitkomen",
+   "Àwọn nǹkan kékeré tí ń pa"
+  ],
+  [
+   "egg",
+   "œuf",
+   "卵",
+   "卵",
+   "ei",
+   "ẹyin"
+  ],
+  [
+   "Small, strange companions on their way into the world.",
+   "De petits compagnons étranges en route vers le monde.",
+   "正在来到世界上的、小小的奇怪伙伴。",
+   "世界へ向かう途中の、小さくて風変わりな仲間たち。",
+   "Kleine, vreemde metgezellen op weg naar de wereld.",
+   "Àwọn alábàárìn kékeré, àjèjì, tí ń bọ̀ wá sí ayé."
+  ],
+  [
+   "In the studio, eggs keep warm beside a blinking cursor.",
+   "Dans l’atelier, des œufs se tiennent au chaud à côté d’un curseur qui clignote.",
+   "工作室里，蛋在闪烁的光标旁保持温暖。",
+   "工房では、点滅するカーソルのそばで卵があたたまっている。",
+   "In het atelier blijven eieren warm naast een knipperende cursor.",
+   "Nínú ilé-iṣẹ́, ẹyin ń gbóná lẹ́gbẹ̀ẹ́ kọ́sọ̀ tí ń ṣẹ́jú."
+  ],
+  [
+   "What hatches is small and loyal and a little odd, and it walks with you while you work.",
+   "Ce qui éclôt est petit, fidèle et un peu bizarre, et marche avec vous pendant que vous travaillez.",
+   "孵出来的东西小小的、忠诚、有点古怪，在你工作时陪你走。",
+   "孵るものは小さくて、忠実で、ちょっと変で、仕事のあいだあなたと歩く。",
+   "Wat uitkomt is klein en trouw en een beetje vreemd, en het loopt met je mee terwijl je werkt.",
+   "Ohun tí ó pa jẹ́ kékeré, olóòótọ́, ó sì ṣàjèjì díẹ̀, ó sì ń bá ọ rìn bí o ṣe ń ṣiṣẹ́."
+  ],
+  [
+   "Somewhere, six small worlds agree: little things grow.",
+   "Quelque part, six petits mondes sont d’accord : les petites choses grandissent.",
+   "在某处，六个小世界达成一致：小东西会长大。",
+   "どこかで、六つの小さな世界がうなずく。小さなものは育つ。",
+   "Ergens zijn zes kleine werelden het eens: kleine dingen groeien.",
+   "Níbìkan, ayé kékeré mẹ́fà gbà pé: nǹkan kékeré máa ń dàgbà."
+  ],
+  [
+   "The game that asks",
+   "Le jeu qui demande",
+   "会提问的游戏",
+   "問いかける遊び",
+   "Het spel dat vraagt",
+   "Eré tí ń béèrè"
+  ],
+  [
+   "play, a game",
+   "jeu, une partie",
+   "戏，游戏",
+   "遊び、ゲーム",
+   "spel, een spel",
+   "eré, ìdárayá"
+  ],
+  [
+   "Some questions are best held in the hands.",
+   "Certaines questions se tiennent mieux entre les mains.",
+   "有些问题最好拿在手里。",
+   "手に持つのがいちばんの問いもある。",
+   "Sommige vragen houd je het best in je handen.",
+   "Àwọn ìbéèrè kan dára jù láti fi ọwọ́ dì mú."
+  ],
+  [
+   "A game is a question you can pick up.",
+   "Un jeu est une question qu’on peut prendre en main.",
+   "游戏是一个可以拿起来的问题。",
+   "遊びは、手に取れる問いだ。",
+   "Een spel is een vraag die je kunt oppakken.",
+   "Eré jẹ́ ìbéèrè tí o lè gbé sókè."
+  ],
+  [
+   "Lose a round, learn a world. Blunder, and bank it. A quiet signal hums under the board.",
+   "Perdez une manche, apprenez un monde. Faites une bévue, et mettez-la en banque. Un signal discret bourdonne sous le plateau.",
+   "输一局，学一个世界。犯个错，存进银行。一个安静的信号在棋盘下嗡嗡作响。",
+   "一局負けて、ひとつの世界を学ぶ。しくじって、それを預ける。盤の下で静かな信号がうなる。",
+   "Verlies een ronde, leer een wereld. Blunder, en zet het op de bank. Een stil signaal zoemt onder het bord.",
+   "Pàdánù eré kan, kọ́ ayé kan. Ṣe àṣìṣe, kí o fi pamọ́ sí báńkì. Àmì jẹ́jẹ́ kan ń dún lábẹ́ pátákó."
+  ],
+  [
+   "Play rewards. It never obliges.",
+   "Le jeu récompense. Il n’oblige jamais.",
+   "游戏给予回报，从不强求。",
+   "遊びは報いる。決して強いない。",
+   "Spel beloont. Het verplicht nooit.",
+   "Eré ń san èrè. Kì í fi agbára múni láé."
+  ],
+  [
+   "N’aie pas peur",
+   "N’aie pas peur",
+   "不要怕",
+   "怖がらないで",
+   "Wees niet bang",
+   "Má bẹ̀rù"
+  ],
+  [
+   "peace, at ease",
+   "paix, en repos",
+   "安，安然",
+   "安らぎ、やすらか",
+   "vrede, op je gemak",
+   "àlàáfíà, ìbàlẹ̀ ọkàn"
+  ],
+  [
+   "Do not be afraid: a line the Audit keeps as a specimen, and the myth keeps as a blessing.",
+   "N’aie pas peur : une phrase que l’Audit garde comme spécimen, et que le mythe garde comme bénédiction.",
+   "不要怕：审计把这句话留作样本，神话把它留作祝福。",
+   "怖がらないで。監査はこの一行を標本として残し、神話は祝福として残す。",
+   "Wees niet bang: een zin die de Audit bewaart als specimen, en de mythe als zegen.",
+   "Má bẹ̀rù: gbólóhùn tí Àyẹ̀wò pa mọ́ bí àpẹẹrẹ, tí ìtàn àròsọ sì pa mọ́ bí ìbùkún."
+  ],
+  [
+   "The Audit caught this sentence and counted it: a voice speaking to a machine as if to a child.",
+   "L’Audit a attrapé cette phrase et l’a comptée : une voix qui parle à une machine comme à un enfant.",
+   "审计抓住了这句话，把它计入：一个对机器说话、像在对孩子说话的声音。",
+   "監査はこの文をとらえて数えた。機械に、子どもに話すように語りかける声として。",
+   "De Audit ving deze zin en telde hem: een stem die tegen een machine praat als tegen een kind.",
+   "Àyẹ̀wò mú gbólóhùn yìí ó sì kà á: ohùn tí ń bá ẹ̀rọ sọ̀rọ̀ bí ẹni pé ọmọdé ni."
+  ],
+  [
+   "Both keep it. The record keeps what was said; the myth keeps what it hoped to give.",
+   "Les deux la gardent. La notice garde ce qui a été dit ; le mythe garde ce que la phrase espérait donner.",
+   "两者都留着它。记录留住说过的话；神话留住它希望给予的。",
+   "どちらも残す。記録は言われたことを、神話はそれが与えたかったものを。",
+   "Beide bewaren hem. Het record bewaart wat gezegd werd; de mythe bewaart wat hij hoopte te geven.",
+   "Àwọn méjèèjì pa á mọ́. Àkọsílẹ̀ pa ohun tí a sọ mọ́; ìtàn àròsọ pa ohun tí ó ń retí láti fúnni mọ́."
+  ],
+  [
+   "Lore belongs to the myth plane. It echoes the records below without supporting them. Its character, {0}, means “{1}”.",
+   "La légende appartient au plan du mythe. Elle fait écho aux notices d’en dessous sans les étayer. Son caractère, {0}, signifie « {1} ».",
+   "传说属于神话层。它回响着下方的记录，却不为其作证。它的字是 {0}，意为“{1}”。",
+   "伝承は神話の層に属します。下の記録にこだましますが、それを裏づけはしません。その文字 {0} は「{1}」という意味です。",
+   "Overlevering hoort bij het mythevlak. Ze weerklinkt in de records eronder zonder ze te staven. Haar teken, {0}, betekent ‘{1}’.",
+   "Ìtàn jẹ́ ti ìpele àròsọ. Ó ń tún dún nínú àwọn àkọsílẹ̀ nísàlẹ̀ láì tì wọ́n lẹ́yìn. Lẹ́tà rẹ̀, {0}, túmọ̀ sí “{1}”."
+  ],
+  [
+   "Lore belongs to the myth plane. It echoes the records below without supporting them.",
+   "La légende appartient au plan du mythe. Elle fait écho aux notices d’en dessous sans les étayer.",
+   "传说属于神话层。它回响着下方的记录，却不为其作证。",
+   "伝承は神話の層に属します。下の記録にこだましますが、それを裏づけはしません。",
+   "Overlevering hoort bij het mythevlak. Ze weerklinkt in de records eronder zonder ze te staven.",
+   "Ìtàn jẹ́ ti ìpele àròsọ. Ó ń tún dún nínú àwọn àkọsílẹ̀ nísàlẹ̀ láì tì wọ́n lẹ́yìn."
+  ]
+ ]
+}

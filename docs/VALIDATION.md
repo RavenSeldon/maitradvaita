@@ -1,0 +1,107 @@
+> **Latest bounded review: final visual sweep, 2026-12-07 (entry at end).** Earlier implementation and motion descriptions are historical. For the current continuation contract, read [CLAUDE-HANDOFF.md](CLAUDE-HANDOFF.md).
+
+# Implementation validation · 2026-12-06
+
+Scope: local implementation review by Astra / Codex, following Ben's request to validate the machinery beneath the Systems and Reading interface and make connections feel like propagating light. This is a bounded engineering audit, not independent verification of the underlying research or a comprehensive security audit.
+
+## What runs
+
+The palace is static HTML, CSS, native JavaScript modules and JSON, with SVG constellations and a Canvas Planes renderer. Building checks the data contract and copies a self-contained site to `dist/`. There are no runtime package dependencies, live research service, database, authenticated editorial workflow or signed approvals. The displayed verification ledger reflects the stored citation-check metadata.
+
+## Connection light
+
+Systems and record constellations now have a softly coloured halo, a fine luminous core, and brief travelling light packets. Entry and a newly focused or hovered node trigger a finite passage along the relevant edges. Small preview constellations stay static. There is no perpetual connection animation loop.
+
+The Web Animations API drives the packets. A controller cancels active animations on selection changes, Still mode, reduced-motion changes and unmount, and removes listeners on teardown. Settled graphs have no active packet animations. Static glow remains readable in Still mode. The accepted Planes geometry and Reading structure remain intact.
+
+## Defects reproduced and corrected
+
+| Reproduction | Correction |
+|---|---|
+| A record containing itself through a child passed validation and could hang the ancestor walk | Reject containment cycles; guard the graph filter against revisiting ancestors |
+| Two sources could share a key and silently change citation lookup | Enforce unique, stable source keys |
+| An AI contributor could be named as the accepting author | Require a registered author and a valid acceptance date; render the author and date correctly |
+| Impossible dates such as `2026-99-99` passed shape-only checks | Validate actual calendar dates, leap days and declared historical precision |
+| Routing restored implicit containment with Relation hidden | Carry enabled layers into the view and honor them during traversal |
+| Missing route endpoints could produce a trivial route | Require both endpoints to exist in the filtered view |
+| Motif links could connect through a contributor despite the topology contract | Reject non-contribution links touching contributors; default semantic routing also excludes them |
+
+These checks enforce metadata consistency. A person editing the JSON can still change its contents; recording `acceptedBy` is not proof of identity or consent. No acceptance, claim, source date or licence was invented during this work.
+
+## Evidence
+
+- `npm test`: **59 passed, 0 failed**. Seven new regression tests exercise malformed inputs and hidden-layer routing, in addition to the existing contract, graph, audio, Planes and atlas checks.
+- `npm run build`: passes; **34 nodes, 28 relations, 23 sources**.
+- `scripts/check-light-browser.mjs`: Chromium confirms changing dash offsets, finite completion, replay on keyboard focus, immediate Still cancellation, navigation cleanup, reduced-motion suppression, no page errors and no third-party requests during this local motion check.
+- `scripts/check-atlas-browser.mjs`: Systems navigation, keyboard focus, typed paths, empty states and layer isolation; Reading completeness, realm/index parity, search, kind filters, ancestor context and jump navigation; widths **1440, 768, 390 and 320**; opt-in audio continuity and no page errors.
+- `scripts/check-strata-browser.mjs`: Planes keyboard navigation, project focus, directed threads, camera return, layer isolation, idle rendering, the same four widths, audio continuity and active-entrance cancellation by Still.
+
+Browser scripts are optional and use an existing Playwright installation through `PLAYWRIGHT_MODULE=/absolute/path/to/playwright/index.mjs`, with the preview server running. They add no project dependency. `PALACE_URL` can override the default localhost preview.
+
+## Still to validate
+
+- **Content evidence:** 45 claims are labelled source-checked by existing metadata, 17 remain unchecked, and all 62 AI-drafted claims await author acceptance. This session did not independently reopen and verify those sources, their scopes, or external URL freshness. Nine works remain undated; these plus the unchecked ledger produce the existing 10 warnings.
+- **Publication rights:** the decisions documented in `LICENSING.md` and `SOUNDTRACK.md` remain open. Local playback is not a new redistribution grant.
+- **Broader use:** actual-device touch, a screen-reader pass, Safari/Firefox, low-end-device performance and the eventual deployment configuration remain untested by this Chromium suite.
+- **Input boundaries:** this is a checker for authored project JSON, not a complete hostile-input schema parser or authenticated publishing service.
+
+Recovery snapshot: `.checkpoints/pre-light-audit-2026-12-06.tgz`. No deployment or content acceptance was performed.
+
+## Addendum · upper planes (readings and lore) · 2026-12-06 (Baracus / Claude)
+
+- `npm test`: **66 passed, 0 failed** (seven new in `tests/lore.test.js`: lore/glyph confined to myth and shape-checked; every motif drafted, unaccepted and never CANON; every reading caveated; registers derived from layer alone, unaffected by verification or acceptance; lore panel, wander and record echoes honour all 16 layer combinations; deterministic wander cycle; motifs placed apart on the myth plane, deterministic, and finite when they have no echo; chip helpers escape hostile text).
+- `npm run build`: passes; **45 nodes, 67 relations, 24 sources**; 10 warnings unchanged; 112 AI-drafted claims awaiting acceptance (62 before, plus 50 drafted here).
+- Browser (headless Chromium 1248 via a scratch `playwright-core@1.64.0`, not a project dependency): `check-lore-browser.mjs` (new), `check-strata-browser.mjs`, `check-atlas-browser.mjs` and `check-light-browser.mjs` all pass. The new script covers lore/readings rendering, keyboard wander order, a finite echo pulse that rests afterwards, Still cancelling a pulse in flight and starting none, Myth and Interpretation filters removing lore, wander, options and readings, registers on record pages and relation cards, reading search by a lore character, no overflow at 768/390/320, no page errors and no third-party requests.
+- Not established: whether Ben accepts any of the lore or readings; real-device touch, screen readers, Safari/Firefox. Passing tests check structure and labelling, not the truth of any reading.
+
+## Addendum · six tongues · 2026-12-06 (Baracus / Claude)
+
+- `npm test`: **75 passed, 0 failed** (nine new in `tests/i18n.test.js`: the translation contract; every language a draft, Yorùbá first for review, a false "reviewed" rejected; markup, placeholder mismatches, duplicates and dangling glossary links rejected; lookup order (exact, number pattern, template, decoration, " · " segments, sentences, with no space between Japanese sentences); a template cannot swallow a following sentence; every motif title and lore line translated in all five tongues; glossary complete and linked to real records, Tongues page escaping hostile text; deterministic word of the day; N’aie pas peur is myth and counted-not-endorsed).
+- `npm run build`: passes; 46 nodes, 69 relations, 25 sources; languages line reports English (source) + five drafts.
+- Browser: new `scripts/check-i18n-browser.mjs` passes 3 runs in a row: English untouched by default; `?lang=` arrives, persists across routes, shows the draft note; lore translates while record titles stay original and marked English; glosses lens shows the English under phrases; reach lens peeks on pointer and keyboard focus and closes on Escape; Tongues page shows all 24 words and 6 unbuilt galaxy ideas; Yorùbá names its review priority; Read in English restores the page; fr, ja, yo, nl, zh-Hans × 5 routes have no overflow at 390 and 320; no page errors or third-party requests. The strata, atlas, light and lore scripts still pass.
+- Not established: whether any translation is right. All five are machine-drafted; none has had a native reviewer. Screen readers with `lang` switching, Safari/Firefox and real devices are untested.
+
+## Addendum · language refinement · 2026-12-06 (Astra / Codex)
+
+76 unit tests pass; build, i18n, atlas and Planes browser checks pass. The new language-refinement browser check covers six keyboard language choices, retained focus, responsive dock controls at five widths, phone glossary pairing and tooltip cleanup. Reproductions, visual changes and limits are recorded in [LANGUAGE-REVIEW.md](LANGUAGE-REVIEW.md). No language or source claim was certified.
+
+## Addendum · project destinations and final motion · 2026-12-06
+
+80 unit tests pass, including four destination tests: coverage/reserved home, exact child routing, filtered-view and myth isolation/cycle safety, unsafe URLs and unknown-source rejection. Build passes. Project-doors, motion, light, atlas, strata, i18n and language-refinement Chromium scripts pass. The new motion check observes finite completion, route replacement cancellation, immediate Still suppression (including pseudo-elements), OS reduced-motion precedence and audio continuing independently.
+
+The public URL review is recorded in [PROJECT-LINKS.md](PROJECT-LINKS.md); reachability and target identity were checked, not research validity. Search Escape was made deterministic after the new test reproduced a populated native search input consuming the key. Source acceptance, native translation review and non-Chromium/device checks remain open.
+
+## Addendum · spatial Systems transitions · 2026-12-07
+
+80 unit tests and the build pass. New Chromium check `check-system-glide.mjs` passes: side-preview-to-centre movement, inert outgoing copy, stable scroll/header, keyboard focus, browser Back, rapid route replacement, immediate Still/reduced-motion cancellation, resize cancellation, phone layout and route cleanup. Atlas navigation regression also passes. Desktop mid-transition and phone settled screenshots were inspected. These are finite presentation effects; no graph, source, translation or claim state changed. Real-device and non-Chromium motion remain unverified.
+
+## Addendum · ambient motion · 2026-12-07
+
+80 unit tests and build pass. `check-system-glide.mjs`, `check-strata-browser.mjs`, `check-motion-browser.mjs`, `check-light-browser.mjs`, `check-atlas-browser.mjs` and new `check-ambient-browser.mjs` pass in Chromium. The latter verifies perspective keyframes, moving galaxies, bounded repeating packets, real Planes redraw/rotation after entry, pause for pointer and keyboard inspection, manual camera controls, Still/resume, reduced-motion precedence and restoration, offscreen pause, simulated document hiding, route disposal and phone overflow with motion enabled. Systems mid-transition and Planes screenshots were inspected. Planes reduced-motion camera restoration, layer isolation and four responsive widths remain covered by the existing check. Real background-tab behaviour, Safari/Firefox, real devices and sustained low-end performance remain unverified.
+
+### Every-view continuation
+
+80 unit tests/build pass. `check-all-view-motion.mjs`, `check-ambient-browser.mjs` and `check-language-refinement.mjs` pass. The new check observes one persistent sky timeline through all five modes plus record/about routes and a language change; flowing Cosmos lights with unchanged door bounds; stable Reading headings and language button bounds; cancellation of removed Reading emblems during filter/index changes; offscreen pause; Still/reduced-motion suppression; and 390/320 widths with motion enabled. Cosmos and Tongues screenshots were inspected. Existing device/browser limitations above still apply.
+
+### Spatial Cosmos and sky
+
+82 unit tests/build pass. Two new model checks cover finite full-turn perspective and stronger parallax for nearer stars. `check-depth-browser.mjs` passes: actual Cosmos/sky redraws, doorway hover and keyboard pause, record navigation/disposal, Still, OS reduced motion, simulated hiding, and all 24 fifteen-degree orbit poses at 1440/390/320 without overlapping/out-of-bounds doors. The wider-angle audit reproduced a 390px packing failure at 225 degrees; bounded backtracking fixed it. Desktop and phone orbit screenshots were inspected. `check-all-view-motion.mjs` now observes Canvas motion and preserves Reading/Tongues checks. This replaces its earlier assertion that Cosmos targets never move: targets now follow the scene and pause for inspection. Real-device battery/frame cost, prolonged sessions and non-Chromium behaviour remain unverified.
+
+
+## Final visual sweep · 2026-12-07
+
+Scope: presentation and handoff cleanup after Ben approved the atmosphere and motion. Runtime changes are confined to `src/app/refinement.css`: an adaptive one-row desktop dock, readable archive provenance and map legends, 44px record-tab close targets, restrained scrollbars, and a search dialog whose results scroll independently of its heading/query/close control. Search text is 16px; the dialog adapts to short landscape windows. No content, language dictionaries, graph semantics, backend or motion controllers changed.
+
+Inspected desktop and phone renderings of the main modes, the record workspace, philosophy page and search. Added `scripts/check-visual-sweep.mjs` for seven routes at 1440/1280/768/390/320 widths, page overflow and control bounds, the compact English desktop dock, and search at 1280×720, 390×844, 320×480 and 844×390. It exercises long results, empty and matching queries, Escape and restored focus. Passed with no page errors.
+
+Also passed this turn:
+
+- `npm test`: 82 tests; `npm run build`: data contract holds, 10 existing warnings, 115 drafted claims awaiting acceptance.
+- `check-language-refinement.mjs`: all six languages across five widths, keyboard selection and preserved focus, measured dock clearance, paired phone glossary and tooltip cleanup.
+- `check-depth-browser.mjs`: complete-orbit label fitting at 24 poses for desktop/390/320, actual sky/orbit redraws, pointer/keyboard pause, disposal, Still/reduced motion and simulated visibility changes.
+- `check-motion-browser.mjs`: finite transitions, search/panel arrival, Still cancellation including pseudo-elements, cleanup, reduced-motion precedence and audio continuity.
+- `check-atlas-browser.mjs`: Systems navigation/layer isolation, Reading coverage and filtering, Back, empty states, responsive layouts and audio continuity.
+
+Screenshots from this run: `/var/folders/_n/nw97c0hx34g6nh0321386l8c0000gn/T/palace-final-sweep-EWaet3/` (temporary local review evidence). Browser checks use Chromium; real-device touch, Safari/Firefox, screen readers and sustained low-end performance remain unverified. Native-language review is still outstanding.
+
+`CLAUDE-HANDOFF.md` is now a consolidated current-state brief, replacing contradictory chronological addenda. `HANDOFF.md` points to it while retaining history. Recovery before this pass: `.checkpoints/pre-final-visual-sweep-2026-12-07.tgz`. No commit or deployment.

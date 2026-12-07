@@ -1,0 +1,49 @@
+import assert from 'node:assert/strict';
+import {mkdtemp} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+const {chromium}=await import(process.env.PLAYWRIGHT_MODULE||'playwright');
+const browser=await chromium.launch({headless:true});
+const page=await browser.newPage({viewport:{width:1440,height:1000},reducedMotion:'no-preference'});
+const origin=process.env.PALACE_URL||'http://127.0.0.1:4387';
+const shots=await mkdtemp(join(tmpdir(),'palace-depth-'));const errors=[];page.on('pageerror',e=>errors.push(e.message));
+await page.addInitScript(()=>{
+  window.draws={stars:0,'palace-canvas':0};const clear=CanvasRenderingContext2D.prototype.clearRect;
+  CanvasRenderingContext2D.prototype.clearRect=function(...args){if(this.canvas.id in window.draws)window.draws[this.canvas.id]++;return clear.apply(this,args);};
+});
+const counts=()=>page.evaluate(()=>({...window.draws}));
+async function rests(ids){await page.waitForTimeout(150);const before=await counts();await page.waitForTimeout(300);const after=await counts();for(const id of ids)assert.equal(after[id],before[id],id+' rests');}
+try{
+  await page.goto(origin+'/#/');await page.locator('.realm-star').first().waitFor();await page.waitForTimeout(700);
+  const before=await counts();await page.waitForTimeout(400);const after=await counts();
+  assert.ok(after.stars>before.stars&&after['palace-canvas']>before['palace-canvas']);
+  await page.locator('.realm-star').first().hover();await rests(['palace-canvas']);
+  await page.mouse.move(0,0);await page.locator('.realm-star').first().focus();await rests(['palace-canvas']);
+  await page.keyboard.press('Enter');await page.locator('.realm-page').waitFor();await rests(['palace-canvas']);
+  await page.evaluate(()=>location.hash='#/');await page.locator('#palace-canvas').waitFor();
+  await page.locator('#still').click();await rests(['stars','palace-canvas']);
+  // Inspect complete-orbit poses without waiting nine minutes in a browser.
+  await page.evaluate(async()=>{const {createPalaceScene}=await import('/src/app/sky.js');window.sceneCheck=createPalaceScene(document.querySelector('#palace-canvas'));window.sceneCheck.resize();});
+  for(const width of [1440,390,320]){
+    await page.setViewportSize({width,height:1000});await page.waitForTimeout(200);
+    await page.evaluate(()=>window.sceneCheck.resize());
+    for(const [name,angle] of Array.from({length:24},(_,i)=>[`${i*15}deg`,i*Math.PI/12])){
+      await page.evaluate(angle=>window.sceneCheck.draw(angle),angle);
+      const rects=await page.locator('.realm-star').evaluateAll(els=>els.map(el=>{const r=el.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height};}));
+      assert.ok(rects.every(r=>r.x>=-1&&r.x+r.w<=width+1),`${width} ${name} doors stay within viewport: ${JSON.stringify(rects)}`);
+      for(let i=0;i<rects.length;i++)for(let j=i+1;j<rects.length;j++){
+        const a=rects[i],b=rects[j];assert.ok(!(a.x<b.x+b.w-1&&a.x+a.w>b.x+1&&a.y<b.y+b.h-1&&a.y+a.h>b.y+1),`${width} ${name}: doors ${i}/${j} overlap`);
+      }
+      assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
+      if(angle%(Math.PI/2)<.001)await page.screenshot({path:join(shots,`${width}-${name}.png`)});
+    }
+  }
+  await page.evaluate(()=>window.sceneCheck.destroy());
+  await page.evaluate(()=>location.hash='#/tongues');await page.locator('.tongues-page').waitFor();
+  await page.locator('#still').click();const t=await counts();await page.waitForTimeout(300);assert.ok((await counts()).stars>t.stars);
+  await page.evaluate(()=>{Object.defineProperty(document,'hidden',{configurable:true,value:true});document.dispatchEvent(new Event('visibilitychange'));});await rests(['stars','palace-canvas']);
+  await page.evaluate(()=>{delete document.hidden;document.dispatchEvent(new Event('visibilitychange'));});
+  await page.emulateMedia({reducedMotion:'reduce'});await rests(['stars','palace-canvas']);
+  await page.locator('#still').click();await rests(['stars','palace-canvas']);
+  assert.deepEqual(errors,[]);console.log('PASS: true depth orbit and spatial sky, hover/keyboard pause, navigation cleanup, Still, reduced motion, simulated hidden state, complete-orbit viewport bounds at desktop/390/320.');console.log(`Screenshots: ${shots}`);
+}finally{await browser.close();}

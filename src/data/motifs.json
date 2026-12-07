@@ -4,7 +4,401 @@
       "id": "motif-still-point",
       "kind": "motif",
       "title": "The still point",
+      "glyph": {
+        "text": "靜",
+        "gloss": "stillness",
+        "readings": {
+          "zh-Hans": "静 jìng",
+          "ja": "セイ / しず(か)"
+        }
+      },
       "summary": "The unnamed centre of the field. Symbolic only; it asserts nothing.",
+      "lore": [
+        "Every wheel has one, and it never turns.",
+        "The palace keeps a quiet room at its middle and does not put a name on the door.",
+        "Stand there a moment. Everything else is allowed to move."
+      ],
+      "time": {
+        "datePrecision": "unknown"
+      },
+      "cites": [],
+      "status": "WORKING",
+      "verification": "unchecked",
+      "drafted": "baracus",
+      "asOf": "2026-12-06",
+      "reviewedAt": "2026-12-06"
+    },
+    {
+      "id": "motif-star-road",
+      "kind": "motif",
+      "title": "The star road",
+      "glyph": {
+        "text": "星",
+        "gloss": "star",
+        "readings": {
+          "zh-Hans": "星 xīng",
+          "ja": "セイ / ほし"
+        }
+      },
+      "summary": "Through rough ground, toward the stars: the road the starlit works seem to share.",
+      "lore": [
+        "Characters became stars. Worlds came in sixes. A question about minds took the long way round.",
+        "Nobody promised the stars were close.",
+        "Only that the road was walkable, and that you would not walk it alone."
+      ],
+      "epigraph": {
+        "text": "Per aspera ad astra.",
+        "source": "sidus-site",
+        "locator": "masthead"
+      },
+      "time": {
+        "datePrecision": "unknown"
+      },
+      "cites": [],
+      "status": "WORKING",
+      "verification": "unchecked",
+      "drafted": "baracus",
+      "asOf": "2026-12-06",
+      "reviewedAt": "2026-12-06"
+    },
+    {
+      "id": "motif-unlifted-lantern",
+      "kind": "motif",
+      "title": "The lantern nobody lifted",
+      "glyph": {
+        "text": "燈",
+        "gloss": "lamp",
+        "readings": {
+          "zh-Hans": "灯 dēng",
+          "ja": "トウ / ひ"
+        }
+      },
+      "summary": "Light in the room that no one carried: a symbol for knowledge present and unused.",
+      "lore": [
+        "The control knew. The channel was open.",
+        "All night the lantern sat lit on the table, and the travellers walked past it in the dark.",
+        "It was never hidden. It was only there, and there was not enough."
+      ],
+      "epigraph": {
+        "text": "Information alone was not enough.",
+        "source": "benamuwo-com",
+        "locator": "Sīdus"
+      },
+      "time": {
+        "datePrecision": "unknown"
+      },
+      "cites": [],
+      "status": "WORKING",
+      "verification": "unchecked",
+      "drafted": "baracus",
+      "asOf": "2026-12-06",
+      "reviewedAt": "2026-12-06"
+    },
+    {
+      "id": "motif-empty-seat",
+      "kind": "motif",
+      "title": "The chair set for the absent",
+      "glyph": {
+        "text": "席",
+        "gloss": "seat, a place at the mat",
+        "readings": {
+          "zh-Hans": "席 xí",
+          "ja": "セキ"
+        }
+      },
+      "summary": "A place laid for whoever is not in the room.",
+      "lore": [
+        "Six chairs argued about the river.",
+        "The seventh was set anyway, cup and all, for the village downstream that was never invited.",
+        "Some works leave it empty on purpose, so that you notice."
+      ],
+      "epigraph": {
+        "text": "Who protects the party that isn't at the table?",
+        "source": "seventh-seat-site",
+        "locator": "masthead"
+      },
+      "time": {
+        "datePrecision": "unknown"
+      },
+      "cites": [],
+      "status": "WORKING",
+      "verification": "unchecked",
+      "drafted": "baracus",
+      "asOf": "2026-12-06",
+      "reviewedAt": "2026-12-06"
+    },
+    {
+      "id": "motif-river-downstream",
+      "kind": "motif",
+      "title": "What the river carries",
+      "glyph": {
+        "text": "川",
+        "gloss": "river",
+        "readings": {
+          "zh-Hans": "川 chuān",
+          "ja": "セン / かわ"
+        }
+      },
+      "summary": "What is decided upstream arrives somewhere else, later, changed.",
+      "lore": [
+        "Six worlds in a short round. Six districts on one river. Twenty-four articles carrying a claim toward the sea.",
+        "Water does not ask permission to travel.",
+        "Neither does a sentence."
+      ],
+      "epigraph": {
+        "text": "small decisions ripple into shared consequences",
+        "source": "benamuwo-com",
+        "locator": "The Dark Microcosmos"
+      },
+      "time": {
+        "datePrecision": "unknown"
+      },
+      "cites": [],
+      "status": "WORKING",
+      "verification": "unchecked",
+      "drafted": "baracus",
+      "asOf": "2026-12-06",
+      "reviewedAt": "2026-12-06"
+    },
+    {
+      "id": "motif-walking-book",
+      "kind": "motif",
+      "title": "The book that walks",
+      "glyph": {
+        "text": "書",
+        "gloss": "book, writing",
+        "readings": {
+          "zh-Hans": "书 shū",
+          "ja": "ショ / か(く)"
+        }
+      },
+      "summary": "Books and gifts that leave one pair of hands and keep going.",
+      "lore": [
+        "Take one, leave one.",
+        "A bag of books becomes a shelf on a post; the shelf becomes a dot on a map;",
+        "the map becomes an invitation to go for a walk."
+      ],
+      "epigraph": {
+        "text": "Our Community is our Ecology.",
+        "source": "human-site",
+        "locator": "intro"
+      },
+      "time": {
+        "datePrecision": "unknown"
+      },
+      "cites": [],
+      "status": "WORKING",
+      "verification": "unchecked",
+      "drafted": "baracus",
+      "asOf": "2026-12-06",
+      "reviewedAt": "2026-12-06"
+    },
+    {
+      "id": "motif-cats-tail",
+      "kind": "motif",
+      "title": "The cat's tail",
+      "glyph": {
+        "text": "尾",
+        "gloss": "tail",
+        "readings": {
+          "zh-Hans": "尾 wěi",
+          "ja": "ビ / お"
+        }
+      },
+      "summary": "Open the box and the tale keeps wagging: every telling leaves a tail behind it.",
+      "lore": [
+        "The cat was fine in the box. Then the headlines arrived, and it was whatever the headline needed.",
+        "The Translator kept the tail, the long record of who carried what,",
+        "so the next person to open the box would know which box it was."
+      ],
+      "time": {
+        "datePrecision": "unknown"
+      },
+      "cites": [],
+      "status": "WORKING",
+      "verification": "unchecked",
+      "drafted": "baracus",
+      "asOf": "2026-12-06",
+      "reviewedAt": "2026-12-06"
+    },
+    {
+      "id": "motif-honest-mirror",
+      "kind": "motif",
+      "title": "The honest mirror",
+      "glyph": {
+        "text": "鏡",
+        "gloss": "mirror",
+        "readings": {
+          "zh-Hans": "镜 jìng",
+          "ja": "キョウ / かがみ"
+        }
+      },
+      "summary": "A mirror that keeps your first attempt instead of the flattering one.",
+      "lore": [
+        "The Blunder Bank pays no interest, but it keeps every coin.",
+        "The record keeps its first face; only the account grows wiser.",
+        "Two clocks on the wall: one for when it was true, one for now."
+      ],
+      "epigraph": {
+        "text": "Preserve the original response instead of rewriting it as mastery.",
+        "source": "stillpoint-readme",
+        "locator": "README"
+      },
+      "time": {
+        "datePrecision": "unknown"
+      },
+      "cites": [],
+      "status": "WORKING",
+      "verification": "unchecked",
+      "drafted": "baracus",
+      "asOf": "2026-12-06",
+      "reviewedAt": "2026-12-06"
+    },
+    {
+      "id": "motif-unguaranteed-love",
+      "kind": "motif",
+      "title": "Kindness without a guarantee",
+      "glyph": {
+        "text": "慈",
+        "gloss": "loving-kindness (maitrī)",
+        "readings": {
+          "zh-Hans": "慈 cí",
+          "ja": "ジ / いつく(しむ)"
+        }
+      },
+      "summary": "Loving-kindness as something done, not promised.",
+      "lore": [
+        "The universe signed nothing.",
+        "So love became a thing you do with your hands:",
+        "a bag of clothes, a shelf of books, a map, a line that says what kind of line it is."
+      ],
+      "epigraph": {
+        "text": "Love is something contingent beings do in a universe that does not guarantee it.",
+        "source": "neurascape",
+        "locator": "post list"
+      },
+      "time": {
+        "datePrecision": "unknown"
+      },
+      "cites": [],
+      "status": "WORKING",
+      "verification": "unchecked",
+      "drafted": "baracus",
+      "asOf": "2026-12-06",
+      "reviewedAt": "2026-12-06"
+    },
+    {
+      "id": "motif-grove-web",
+      "kind": "motif",
+      "title": "The grove that became a web",
+      "glyph": {
+        "text": "林",
+        "gloss": "grove, forest",
+        "readings": {
+          "zh-Hans": "林 lín",
+          "ja": "リン / はやし"
+        }
+      },
+      "summary": "Works as groves, records as clearings, shared ideas as paths.",
+      "lore": [
+        "Nobody planted this forest in rows.",
+        "The paths came first, worn in by feet that kept coming back.",
+        "Then someone noticed the paths made a map, and the map was a love letter to walking."
+      ],
+      "epigraph": {
+        "text": "Imagine an established forest whose paths and connections are becoming a coherent web.",
+        "source": "author-statement-2026-12-06-planes",
+        "locator": "the planes brief"
+      },
+      "time": {
+        "datePrecision": "unknown"
+      },
+      "cites": [],
+      "status": "WORKING",
+      "verification": "unchecked",
+      "drafted": "baracus",
+      "asOf": "2026-12-06",
+      "reviewedAt": "2026-12-06"
+    },
+    {
+      "id": "motif-small-hatchling",
+      "kind": "motif",
+      "title": "The small things hatching",
+      "glyph": {
+        "text": "卵",
+        "gloss": "egg",
+        "readings": {
+          "zh-Hans": "卵 luǎn",
+          "ja": "ラン / たまご"
+        }
+      },
+      "summary": "Small, strange companions on their way into the world.",
+      "lore": [
+        "In the studio, eggs keep warm beside a blinking cursor.",
+        "What hatches is small and loyal and a little odd, and it walks with you while you work.",
+        "Somewhere, six small worlds agree: little things grow."
+      ],
+      "time": {
+        "datePrecision": "unknown"
+      },
+      "cites": [],
+      "status": "WORKING",
+      "verification": "unchecked",
+      "drafted": "baracus",
+      "asOf": "2026-12-06",
+      "reviewedAt": "2026-12-06"
+    },
+    {
+      "id": "motif-play",
+      "kind": "motif",
+      "title": "The game that asks",
+      "glyph": {
+        "text": "戲",
+        "gloss": "play, a game",
+        "readings": {
+          "zh-Hans": "戏 xì",
+          "ja": "ギ / たわむ(れる)"
+        }
+      },
+      "summary": "Some questions are best held in the hands.",
+      "lore": [
+        "A game is a question you can pick up.",
+        "Lose a round, learn a world. Blunder, and bank it. A quiet signal hums under the board.",
+        "Play rewards. It never obliges."
+      ],
+      "time": {
+        "datePrecision": "unknown"
+      },
+      "cites": [],
+      "status": "WORKING",
+      "verification": "unchecked",
+      "drafted": "baracus",
+      "asOf": "2026-12-06",
+      "reviewedAt": "2026-12-06"
+    },
+    {
+      "id": "motif-fear-not",
+      "kind": "motif",
+      "title": "N’aie pas peur",
+      "glyph": {
+        "text": "安",
+        "gloss": "peace, at ease",
+        "readings": {
+          "zh-Hans": "安 ān",
+          "ja": "アン / やす(らか)"
+        }
+      },
+      "summary": "Do not be afraid: a line the Audit keeps as a specimen, and the myth keeps as a blessing.",
+      "lore": [
+        "N’aie pas peur. 不要怕。怖がらないで。Wees niet bang. Má bẹ̀rù.",
+        "The Audit caught this sentence and counted it: a voice speaking to a machine as if to a child.",
+        "Both keep it. The record keeps what was said; the myth keeps what it hoped to give."
+      ],
+      "epigraph": {
+        "text": "My child, it is I, the Author. N’aie pas peur.",
+        "source": "schrociv-audit-page",
+        "locator": "S4 · Personhood, kinship, mortality, ritual (a quoted prompt)"
+      },
       "time": {
         "datePrecision": "unknown"
       },

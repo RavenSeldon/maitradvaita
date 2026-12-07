@@ -9,6 +9,9 @@
   <link rel="icon" href="./public/artwork/sigil.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./src/app/palace.css">
   <link rel="stylesheet" href="./src/app/workspace.css">
+  <link rel="stylesheet" href="./src/app/atlas.css">
+  <link rel="stylesheet" href="./src/app/tongues.css">
+  <link rel="stylesheet" href="./src/app/refinement.css">
   <script type="module" src="./src/app/app.js"></script>
 </head>
 <body>
@@ -16,7 +19,7 @@
   <canvas id="stars" aria-hidden="true"></canvas>
   <header class="masthead">
     <a class="brand" href="#/" aria-label="Maitrādvaita home"><span class="brand-star" aria-hidden="true">✧</span><span>MAITRĀDVAITA<small>A MIND PALACE · BEN AMUWO</small></span></a>
-    <nav aria-label="Main navigation"><a href="#/systems">Project systems</a><a href="#/about">The philosophy</a><span class="music-controls"><button id="music-toggle" aria-label="Play background music" aria-pressed="false" disabled><span class="music-glyph" aria-hidden="true">♫</span><span id="music-state">Music</span></button><button id="music-open" aria-label="Soundtrack settings" aria-expanded="false" aria-controls="music-panel">⌄</button></span><button id="search-open" aria-label="Search the palace"><span aria-hidden="true">⌕</span><span class="search-label">Search</span><kbd>/</kbd></button></nav>
+    <nav aria-label="Main navigation"><a href="#/systems">Project systems</a><a href="#/about">The philosophy</a><span class="music-controls"><button id="music-toggle" aria-label="Play background music" aria-pressed="false" disabled><span class="music-glyph" aria-hidden="true">♫</span><span id="music-state">Music</span></button><button id="music-open" aria-label="Soundtrack settings" aria-expanded="false" aria-controls="music-panel">⌄</button></span><button id="search-open" aria-label="Search the palace" aria-keyshortcuts="/" aria-haspopup="dialog"><svg class="search-sigil" viewBox="0 0 28 28" aria-hidden="true" fill="none"><circle cx="12" cy="12" r="7.5"/><path d="m17.5 17.5 6 6M12 8v8M8 12h8"/><circle class="search-spark" cx="12" cy="12" r="1.4"/></svg><span class="search-label">Search</span></button></nav>
   </header>
   <div id="workspace-shell">
     <button id="explorer-toggle" aria-expanded="false" aria-controls="project-explorer">☰ Explorer</button>
@@ -26,8 +29,8 @@
   </div>
   <footer class="wayfinder">
     <nav class="footer-motto" aria-label="The living principles"><a href="#/reading" aria-label="如實 — read the record" lang="zh-Hant">如實</a><span>·</span><a href="#/chambers" aria-label="道 — find a way" lang="zh-Hant">道</a><span>·</span><a href="#/about" aria-label="愛 — honour the contributors" lang="zh-Hant">愛</a></nav>
-    <nav class="view-switch" aria-label="Explore the palace"><a href="#/" data-view="cosmos"><span aria-hidden="true">◎</span> Cosmos</a><a href="#/systems" data-view="chambers"><span aria-hidden="true">⋈</span> Systems</a><a href="#/strata" data-view="strata"><span aria-hidden="true">≣</span> Planes</a><a href="#/reading" data-view="reading"><span aria-hidden="true">≡</span> Reading</a></nav>
-    <div class="display-controls"><button id="layers-open" aria-expanded="false" aria-controls="layers-panel">Layers <span aria-hidden="true">◇</span></button><button id="still" aria-pressed="false" title="無為 · depth without friction — pause decorative motion">Still <span lang="zh-Hant">無為</span></button></div>
+    <nav class="view-switch" aria-label="Explore the palace"><a href="#/" data-view="cosmos"><span aria-hidden="true">◎</span> Cosmos</a><a href="#/systems" data-view="chambers"><span aria-hidden="true">⋈</span> Systems</a><a href="#/strata" data-view="strata"><span aria-hidden="true">≣</span> Planes</a><a href="#/reading" data-view="reading"><span aria-hidden="true">≡</span> Reading</a><a href="#/tongues" data-view="tongues"><span aria-hidden="true" lang="zh-Hant">言</span> Tongues</a></nav>
+    <div class="display-controls"><span class="lang-controls" hidden><label class="sr-only" for="lang-select">Language of the palace</label><select id="lang-select" translate="no"></select><label class="sr-only" for="lens-select">Learning lens</label><select id="lens-select"><option value="off">Immersion</option><option value="glosses">Glosses</option><option value="reach">Reach</option></select></span><button id="layers-open" aria-expanded="false" aria-controls="layers-panel">Layers <span aria-hidden="true">◇</span></button><button id="still" aria-pressed="false" title="無為 · depth without friction — pause decorative motion">Still <span lang="zh-Hant">無為</span></button></div>
   </footer>
   <section id="music-panel" class="floating-panel soundtrack-panel" aria-labelledby="soundtrack-heading" hidden>
     <div class="dialog-head"><h2 id="soundtrack-heading">The listening room</h2><button id="music-close" aria-label="Close soundtrack settings">×</button></div>

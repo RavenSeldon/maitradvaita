@@ -26,7 +26,7 @@ manifests/
 | `statusNote` | if OPEN_QUESTION | what is open |
 | `verification` | yes | `source` · `partial` · `unchecked`, derived from `cites` (all, some or none checked) |
 | `drafted` | if AI-drafted | who drafted it, e.g. `"baracus"` |
-| `acceptedBy` | to become CANON if drafted | `{ who, on }`. Changes status only, never verification. |
+| `acceptedBy` | to become CANON if drafted | `{ who, on }`: a registered contributor with `as: author`, and a real calendar day. Records acceptance separately from verification; it is not an authenticated signature. |
 | `asOf` | yes | the date the claim was written to hold |
 | `reviewedAt` | yes | the date it was last examined |
 
@@ -36,10 +36,12 @@ manifests/
 |---|---|
 | `kind` | `work · artifact · finding · method · concept · question · contributor · motif`. Every kind is Record layer except `motif`, which is Myth. |
 | `title`, `summary` | text |
-| `parent` | the containing node (an artifact or finding inside a work); containment is an implicit documentary edge |
+| `parent` | the containing node (an artifact or finding inside a work); containment is an implicit documentary edge. Self-reference and ancestor cycles are rejected. |
 | `canonicalUrl` | **required for works**: the source project stays sovereign |
 | `scope` | **required for findings**: copied from the source, caveats included |
 | `epigraph` | optional `{ text, source, locator }`; shown in the Myth layer |
+| `lore` | optional, **myth nodes only**: 1 to 6 lines (at most 240 characters each) of imaginative text. Rejected on any record node. |
+| `glyph` | optional, **myth nodes only**: `{ text, gloss }`, one or two characters plus what they mean, so a sign is never shown unexplained. |
 | `time` | `{ datePrecision, createdAt?, publishedAt?, supersededAt? }`. Precision is `day` (YYYY-MM-DD), `month` (YYYY-MM), `year` (YYYY), `approximate` or `unknown`. With `unknown`, no dates are given. |
 | `chamber` | the chamber id in `manifests/chambers.json` (works) |
 | contributors | `as`: `author · human · ai · collective · predecessor`. `basis`: `{ type: public_role \| consent \| author_statement, source?, consent?: { on, how } }`. AI contributors need `system`. A human needs `public_role` or `consent`. |
@@ -60,10 +62,12 @@ The rules:
 - Semantic relations never touch a contributor.
 - A documented relation never touches a myth node.
 - There are no duplicate relations.
+- Source registry keys are valid stable IDs and unique.
+- Claim dates, citation check dates and acceptance dates must be real calendar days. Historical dates must also match their declared precision; unknown precision carries no date fields.
 
 ## The graph API (`src/core/graph.js`)
-- `view(g, { layers, date })` is **the** filter. Every surface uses it. It returns `{ nodes, relations, undated }`.
-- `route(view, a, b)` returns the shortest semantic path, its weakest tier, the families it passes through, and `establishes: null` (a route is not a proof).
+- `view(g, { layers, date })` is **the** filter. Every surface uses it. It returns `{ nodes, relations, undated, layers }`, with a copy of the enabled layer set. Invalid containment cycles cannot hang filtering.
+- `route(view, a, b)` returns the shortest semantic path, its weakest tier, the families it passes through, and `establishes: null` (a route is not a proof). Missing endpoints return `null`. Implicit containment respects the Relation layer; semantic routes exclude contributor endpoints, including motif links. Explicit `includeContribution` opts into authorship traversal.
 - `nodeDate(g, id)` returns a node's own date, or its earliest child's date marked `derived: true`.
 
 ## Adding things (no engine change)
@@ -71,3 +75,22 @@ The rules:
 - **A relation:** add it to `relations.json` with a family, subtype, note, citations (or a caveat if it is an interpretation), status and verification.
 - **A track:** put the file in `public/audio/` and add one entry in `manifests/music.json` with its licence.
 - **A contributor:** add an entry in `contributors.json` with a basis. Contributions follow only where a source documents them.
+
+## Languages (`src/i18n/`)
+
+English is the source and the record. Other tongues are drafts until a named native speaker reviews them.
+
+- `locales.json`: `fr`, `zh-Hans`, `ja`, `nl`, `yo`, in that order. `status` is `draft` or `reviewed`; `reviewed` requires `reviewedBy` and `reviewedOn` (YYYY-MM-DD). `drafted` names who drafted it. `review: "priority"` puts a language first in line (Yorùbá).
+- `strings/*.json`: `{ "columns": ["en","fr","zh-Hans","ja","nl","yo"], "rows": [[English, …], …] }`. Keyed by the English wording. `null` or `""` means untranslated: the English shows, marked `lang="en"`. An English key containing `#` is a numeric pattern (`"# records"` → `"{0} notices"`); one containing `{0}` is a template whose captures are themselves looked up (record titles stay as they are). A capture never spans a sentence break. Translations are plain text: markup is rejected.
+- `glossary.json`: `words[]` with `id`, `links` (existing node ids), and `{text, say?}` per column (`say` = pinyin or kana · rōmaji); `galaxy[]` is the unbuilt language-galaxy scaffold `{name, idea}`.
+- Motif glyphs may carry `readings: { "zh-Hans"?: "…", "ja"?: "…" }`.
+- Checked by `src/core/i18n-check.js` during `npm run check`; compiled into `dist/data.json` as `i18n`.
+- Record titles, summaries, quotations and locators are never translated: the original works are sovereign.
+
+## Original-project navigation
+
+- `canonicalUrl` remains the work’s HTTPS home; artifacts and findings may also carry a confirmed specific destination.
+- `canonicalSource: { source, locator }` records where a specific destination was found. The source must exist in the registry. This is navigation provenance, not a citation-check or acceptance upgrade.
+- `resources: [{ title, url, source }]` lists related public resources; HTTPS URLs without credentials and registered sources are required. Duplicate resource URLs are rejected.
+- `canonicalState: "reserved"` is allowed on a work only. Its address stays recorded, but its rendered doorway stays local until a deliberate publication change.
+- `projectDestination(visible, id)` uses only visible nodes. A child’s confirmed address takes priority; otherwise its containing work is used. Contributors, myths, absent records and cycles do not create destinations.

@@ -2056,45 +2056,161 @@ body::before { background: none; }
   .realm-star[data-realm="ariela"] { width: 120px; }
 }
 
-/* The planes (#/strata): the same record, in depth, in the palace's own light. */
-.strata-page { padding: 36px 0 132px; }
-.strata-figure { position: relative; margin: 8px auto 0; max-width: 1280px; }
-#strata-canvas { display: block; width: 100%; height: min(74vh, 760px); min-height: 420px; cursor: grab; touch-action: pan-y; }
-#strata-canvas:focus-visible { outline: 1px solid #d8bf8c55; outline-offset: 4px; border-radius: 12px; }
-.strata-controls { position: absolute; top: 4px; right: 8px; display: flex; gap: 4px; padding: 4px; border: 1px solid var(--line); border-radius: 40px; background: #101014cc; }
-.strata-controls button { min-width: 38px; min-height: 34px; padding: 0 12px; border: 1px solid transparent; border-radius: 30px; background: none; color: #a5a29b; font: 10px var(--sans); letter-spacing: .14em; text-transform: uppercase; cursor: pointer; }
-.strata-controls button:hover, .strata-controls button:focus-visible { color: #e4d4af; border-color: #d8bf8c2e; background: #d3b7770b; }
-.strata-hover { position: absolute; left: 50%; bottom: 46px; transform: translateX(-50%); margin: 0; font: italic 15px var(--serif); color: #e5dbc4; text-shadow: 0 2px 10px #000; white-space: nowrap; }
-.strata-figure figcaption { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 26px; padding: 6px 12px 0; font: 600 9.5px var(--sans); letter-spacing: .2em; text-transform: uppercase; color: #8e8b85; }
-.strata-figure figcaption span::before { content: ""; display: inline-block; width: 18px; height: 1px; margin-right: 9px; vertical-align: middle; background: var(--ink); box-shadow: 0 0 6px var(--ink); }
-.strata-figure figcaption span:first-child::before { background: repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 6px); box-shadow: none; }
-.strata-note { max-width: 620px; margin: 26px auto 0; text-align: center; font: italic 14px var(--serif); color: #a7a29a; }
+/* The observatory: light carries orientation, words carry the detail. */
+.strata-page { padding: 32px clamp(16px, 4vw, 52px) 132px; }
+.strata-way { display: flex; justify-content: center; gap: 14px; margin: 22px 0 30px; font: 10px var(--sans); letter-spacing: .12em; color: #bdb7aa; }
+.strata-way > span:not([aria-current]) { color: #625c50; }
+.strata-way [aria-current] { color: var(--gold); }
+.strata-observatory { display: grid; grid-template-columns: minmax(0, 1fr) 290px; gap: 28px; max-width: 1520px; margin: auto; align-items: start; }
+.strata-figure { position: relative; margin: 0; min-width: 0; }
+.strata-lenses { display: flex; justify-content: center; flex-wrap: wrap; gap: 5px; }
+.strata-lenses button { min-height: 38px; border: 1px solid transparent; border-radius: 24px; padding: 8px 12px; color: #a9a59e; background: transparent; font: 9px var(--sans); letter-spacing: .09em; text-transform: uppercase; cursor: pointer; }
+.strata-lenses button span { margin-right: 4px; color: var(--ink); }
+.strata-lenses button[aria-pressed="true"] { border-color: #b6a48355; color: #efe3c9; background: #d8bf8c0b; }
+.strata-stage { position: relative; }
+#strata-canvas { display: block; width: 100%; height: clamp(400px, calc(100svh - 450px), 660px); cursor: grab; touch-action: pan-y; }
+#strata-canvas:focus-visible { outline: 1px solid #d8bf8c88; outline-offset: -2px; border-radius: 12px; }
+.strata-hover { position: absolute; left: 20px; right: 20px; bottom: 2px; margin: 0; text-align: center; font: italic 15px var(--serif); color: #e5dbc4; text-shadow: 0 2px 10px #000; pointer-events: none; }
+.strata-controls { display: flex; justify-content: center; align-items: center; width: fit-content; max-width: 100%; margin: 0 auto 22px; padding: 3px; border: 1px solid var(--line); border-radius: 40px; background: #101014b3; }
+.strata-controls button { min-width: 38px; min-height: 38px; padding: 0 10px; border: 1px solid transparent; border-radius: 30px; background: none; color: #b9b3a9; font: 11px var(--sans); letter-spacing: .08em; cursor: pointer; }
+.strata-controls button:hover:not(:disabled), .strata-controls button:focus-visible { color: #e4d4af; border-color: #d8bf8c66; background: #d3b7770b; }
+.strata-controls button:disabled { opacity: .3; cursor: default; }
+.strata-controls output { min-width: 38px; text-align: center; font: 10px var(--sans); color: #aca79b; }
+.control-divider { height: 16px; width: 1px; background: var(--line); margin: 0 5px; }
+.strata-figure figcaption { display: flex; flex-wrap: wrap; justify-content: center; gap: 9px 19px; padding: 0 12px; font: 500 8px var(--sans); letter-spacing: .13em; text-transform: uppercase; color: #a5a096; }
+.strata-figure figcaption span::before { content: ""; display: inline-block; width: 15px; height: 1px; margin-right: 7px; vertical-align: middle; background: var(--ink); }
+.strata-figure figcaption .dash-dash::before { background: repeating-linear-gradient(90deg, var(--ink) 0 5px, transparent 5px 9px); }
+.strata-figure figcaption .dash-dot::before { background: repeating-linear-gradient(90deg, var(--ink) 0 1px, transparent 1px 4px); }
+.strata-figure figcaption .dash-faint::before { opacity: .5; }
+.strata-navigator { min-width: 0; border-left: 1px solid #d8bf8c28; padding: 18px 0 10px 24px; background: linear-gradient(90deg, #10101855, transparent); }
+.strata-navigator > .eyebrow { font-size: 9px; margin: 0 0 22px; }
+.strata-navigator > label { display: block; font: 22px var(--serif); color: #e2d9c6; margin-bottom: 12px; }
+.strata-navigator select { width: 100%; min-height: 44px; background: #0a0b10; color: #d9d4c8; border: 1px solid #d8bf8c40; border-radius: 4px; padding: 10px; font: 12px var(--sans); }
+.strata-status { min-height: 30px; margin: 10px 0 16px; color: #9e9b95; font: 10px/1.7 var(--sans); }
+.strata-focus { --realm: var(--gold); overflow-wrap: anywhere; }
+.strata-focus h2 { margin: 0 0 14px; font: 29px/1.18 var(--serif); color: #eee7d9; font-weight: 400; }
+.strata-focus p { color: #b4b0a7; font: 14px/1.65 var(--serif); }
+.strata-invitation > span { display: block; font: 54px var(--serif); color: var(--gold); opacity: .65; margin: 20px 0; }
+.strata-starts { display: grid; gap: 0; margin-top: 22px; }
+.strata-starts button { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; text-align: left; padding: 15px 0; border: 0; border-bottom: 1px solid var(--line); background: none; color: #d8c9ab; font: 16px var(--serif); cursor: pointer; }
+.strata-starts button span { font: 12px var(--sans); }
+.strata-ariela { display: block; margin-top: 28px; color: #c4a6b9; font: 11px/1.5 var(--sans); }
+.strata-selection { border-top: 1px solid var(--realm); padding-top: 18px; }
+.strata-selection .eyebrow { color: var(--realm); font: 9px/1.6 var(--sans); text-transform: uppercase; }
+.strata-enter { display: flex; align-items: center; justify-content: space-between; min-height: 44px; padding: 10px 0; color: #e6d5b1; font: 11px var(--sans); letter-spacing: .08em; }
+.strata-clear { display: block; min-height: 38px; padding: 6px 0; border: 0; background: none; color: #99978f; font: 10px var(--sans); cursor: pointer; }
+.strata-focus h3 { font: 10px/1.6 var(--sans); letter-spacing: .1em; text-transform: uppercase; color: #c7bda9; margin: 24px 0 12px; }
+.strata-focus h3 > span { color: var(--gold); margin-left: 6px; }
+.strata-members { display: flex; flex-wrap: wrap; gap: 6px; }
+.strata-members h3 { flex-basis: 100%; }
+.strata-members button { border: 1px solid #b3a48333; border-radius: 4px; background: #10101877; color: #aaa69d; padding: 9px 10px; font: 11px/1.4 var(--sans); text-align: left; cursor: pointer; }
+.strata-members button[aria-current] { color: #e5d2a8; border-color: #d8bf8c88; }
+.strata-focus ul { list-style: none; padding: 0; margin: 0; }
+.strata-focus li { padding: 13px 0; border-top: 1px solid #b9b1a020; }
+.strata-focus li:focus-within, .strata-focus li:hover { border-color: var(--ink); }
+.strata-focus .thread-kind { color: var(--ink); font: 9px/1.6 var(--sans); margin: 0 0 6px; }
+.thread-endpoints { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 7px; }
+.thread-endpoints button { border: 0; padding: 5px 0; background: none; color: #d4cec0; font: 14px/1.4 var(--serif); text-align: left; cursor: pointer; }
+.thread-endpoints > span { color: #8b8577; font-size: 12px; }
+.strata-focus details summary { color: #a7a197; font: 10px/1.6 var(--sans); cursor: pointer; padding: 10px 0; }
+.strata-focus details p { font-size: 12px; }
+.strata-credits { margin-top: 20px; border-top: 1px solid var(--line); }
+.strata-note { max-width: 650px; margin: 30px auto 0; text-align: center; font: italic 14px/1.6 var(--serif); color: #aaa59a; }
 .strata-words { max-width: 860px; margin: 34px auto 0; border-top: 1px solid var(--line); padding-top: 18px; }
-.strata-words summary { cursor: pointer; text-align: center; font: 600 10px var(--sans); letter-spacing: .22em; text-transform: uppercase; color: var(--gold); }
+.strata-words > summary { cursor: pointer; text-align: center; font: 600 10px var(--sans); letter-spacing: .22em; text-transform: uppercase; color: var(--gold); }
 .strata-words h2 { font: 600 10px var(--sans); letter-spacing: .2em; text-transform: uppercase; margin: 26px 0 8px; color: var(--ink); }
 .strata-words h2 span { font-family: var(--serif); letter-spacing: 0; margin-right: 6px; }
-.strata-words p, .strata-words li { color: var(--muted); font-family: var(--serif); }
+.strata-words p, .strata-words li { color: var(--muted); font-family: var(--serif); line-height: 1.8; }
 .strata-words i { color: #5f5c57; font-style: normal; }
 .strata-words ul { padding-left: 18px; margin: 0; }
-.strata-words small { font-family: var(--sans); color: #77746f; letter-spacing: .06em; }
+.strata-words small { font-family: var(--sans); color: #9d978c; font-size: 10px; }
 .strata-page .endnote { text-align: center; }
-@media (max-width: 640px) { #strata-canvas { height: 122vw; min-height: 0; } .strata-hover { bottom: 70px; font-size: 13px; } .strata-figure figcaption { gap: 6px 14px; } }
-.strata-page { padding-inline: clamp(16px, 4vw, 40px); }
+.strata-page button:focus-visible, .strata-page a:focus-visible, .strata-page select:focus-visible, .strata-page summary:focus-visible { outline: 1px solid #e6d5b1; outline-offset: 4px; }
+@media (min-width: 901px) { .strata-navigator { max-height: max(520px, calc(100svh - 320px)); overflow-y: auto; scrollbar-width: thin; scrollbar-color: #685d49 transparent; padding-right: 10px; } }
+@media (max-width: 900px) {
+  .strata-observatory { grid-template-columns: minmax(0, 1fr); gap: 30px; }
+  #strata-canvas { height: clamp(360px, 80vw, 650px); }
+  .strata-navigator { border-left: 0; border-top: 1px solid #d8bf8c40; padding: 22px 8px 0; width: 100%; max-width: 620px; margin: auto; }
+  .strata-invitation > span { display: none; }
+  .strata-invitation h2 { font-size: 25px; }
+}
 @media (max-width: 520px) {
+  .strata-page { padding-top: 22px; }
+  .strata-lenses { gap: 2px; }
+  .strata-lenses button { padding: 8px; font-size: 8px; min-height: 36px; }
+  .strata-way { gap: 10px; margin: 22px 0; font-size: 9px; }
+  #strata-canvas { height: 112vw; min-height: 330px; }
+  .strata-hover { font-size: 12px; }
+  .strata-figure figcaption { gap: 8px 12px; font-size: 7px; }
   .view-switch { gap: 0; }
   .view-switch a { padding: 8px 10px; gap: 6px; }
   .view-switch a span { font-size: 16px; }
 }
 @media (max-width: 380px) { .view-switch a { font-size: 0; gap: 0; } .view-switch a span { font-size: 18px; } }
-.strata-figure figcaption span.dash-dash::before { background: repeating-linear-gradient(90deg, var(--ink) 0 5px, transparent 5px 9px); }
-.strata-figure figcaption span.dash-dot::before { background: repeating-linear-gradient(90deg, var(--ink) 0 1.5px, transparent 1.5px 5px); box-shadow: none; }
-.strata-figure figcaption span.dash-faint::before { opacity: .5; box-shadow: none; }
-.strata-figure figcaption span:first-child::before { background: var(--ink); box-shadow: 0 0 6px var(--ink); }
-.strata-focus { position: absolute; left: 18px; bottom: 54px; width: min(340px, calc(100% - 36px)); padding: 18px 20px 16px; border: 1px solid var(--line); border-left: 2px solid var(--realm, var(--gold)); border-radius: 4px; background: #0b0c11e6; box-shadow: 0 18px 60px #000a; backdrop-filter: blur(6px); }
-.strata-focus .eyebrow { margin: 0 0 6px; font-size: 9px; color: var(--realm, var(--gold)); }
-.strata-focus h2 { margin: 0 0 8px; font: 22px/1.2 var(--serif); color: #f1eee5; }
-.strata-focus p { margin: 0 0 10px; font: 13.5px/1.55 var(--serif); color: #b9b5ad; }
-.strata-focus .strata-focus-count { font: 600 9.5px var(--sans); letter-spacing: .18em; text-transform: uppercase; color: #8e8b85; }
-.strata-focus a { font: 600 10px var(--sans); letter-spacing: .16em; text-transform: uppercase; color: #e4d4af; }
-.strata-focus button { position: absolute; top: 8px; right: 10px; border: 0; background: none; color: #8e8b85; font-size: 18px; cursor: pointer; }
-@media (max-width: 640px) { .strata-focus { position: relative; left: auto; bottom: auto; width: auto; margin: 10px 4px 0; } }
+
+/* ── The upper planes, read aloud: registers, readings (III) and lore (IV) ── */
+.register { display: inline-flex; align-items: baseline; gap: 5px; margin: 0 0 8px; padding: 3px 8px; border: 1px solid currentColor; border-radius: 999px; font: 600 8.5px/1.4 var(--sans); letter-spacing: .12em; text-transform: uppercase; }
+.register small { font-weight: 400; letter-spacing: .04em; text-transform: none; opacity: .8; font-size: 10px; }
+.register-known { color: #e4ae60; }
+.register-inferred { color: #b7a4ce; border-style: dashed; }
+.register-imagined { color: #c9b6ee; border-style: dotted; }
+.register-authored { color: #cfd6e2; }
+.standing { display: block; color: #a39d92; font: italic 11px/1.6 var(--serif); }
+.lore-glyph { font-family: var(--serif); color: #cdbcf0; margin-right: .35em; font-weight: 400; }
+.strata-wander { display: grid; grid-template-columns: auto 1fr; gap: 0 10px; width: 100%; margin: 14px 0 0; padding: 12px 14px; min-height: 44px; text-align: left; border: 1px dotted #b7a4e888; border-radius: 6px; background: radial-gradient(ellipse at 0 50%, #b7a4e81c, transparent 70%); color: #ddd0f5; font: 14px var(--serif); cursor: pointer; }
+.strata-wander > span { grid-row: span 2; font-size: 18px; color: #c9b6ee; }
+.strata-wander small { color: #a49eb4; font: 10px/1.5 var(--sans); }
+.strata-wander:hover { border-style: solid; }
+.strata-focus .lore-verse p { font-style: italic; color: #d2c8e6; margin: 0 0 4px; font-size: 14px; }
+.strata-focus .lore-standing { display: grid; gap: 4px; justify-items: start; }
+
+.strata-lore { max-width: 1180px; margin: 54px auto 0; padding-top: 36px; border-top: 1px solid var(--line); }
+.strata-lore > header { max-width: 700px; margin: 0 auto 34px; text-align: center; }
+.strata-lore > header h2 { font: 400 clamp(28px, 4vw, 42px)/1.15 var(--serif); color: #eee7d9; margin: 6px 0 14px; }
+.strata-lore > header h2 em { color: #cdbcf0; }
+.strata-lore > header p:not(.eyebrow) { color: #aaa59a; font: 15px/1.7 var(--serif); }
+.strata-lore > header .standing { margin-top: 8px; }
+.lore-columns { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 46px; align-items: start; }
+.lore-columns > section > h3 { font: 600 10px var(--sans); letter-spacing: .2em; text-transform: uppercase; color: #c7bda9; margin: 0 0 16px; }
+.lore-columns > section > h3 span { font: 16px var(--serif); letter-spacing: 0; margin-right: 8px; color: #b7a4ce; }
+.lore-columns > section > h3 small { color: #8f897e; margin-left: 6px; }
+.lore-readings ul { list-style: none; margin: 0; padding: 0; }
+.lore-readings li { padding: 16px 0 18px; border-top: 1px solid #b9b1a020; }
+.lore-readings li:hover, .lore-readings li:focus-within { border-color: var(--ink); }
+.lore-readings .thread-kind { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin: 0 0 4px; color: var(--ink); font: 9px/1.6 var(--sans); }
+.lore-readings .thread-kind .register { margin: 0; }
+.lore-note { color: #bcb6aa; font: 14px/1.65 var(--serif); margin: 6px 0; }
+.lore-caveat { color: #a6a094; font: 12px/1.6 var(--sans); margin: 8px 0 6px; padding-left: 10px; border-left: 1px dashed var(--ink, #b7a4ce); }
+.lore-caveat span { font-weight: 600; letter-spacing: .12em; text-transform: uppercase; font-size: 8.5px; margin-right: 4px; color: var(--ink, #b7a4ce); }
+.lore-grove { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
+.lore-card { position: relative; display: flex; flex-direction: column; padding: 20px 18px 16px; border: 1px solid #b7a4e824; border-radius: 10px; background: radial-gradient(ellipse at 50% -10%, #b7a4e81a, transparent 65%), #0b0b12aa; scroll-margin: 90px; }
+.lore-card:hover, .lore-card:focus-within { border-color: #b7a4e866; }
+.lore-card > .lore-glyph { display: block; font-size: 34px; line-height: 1; margin: 0 0 4px; text-shadow: 0 0 18px #b7a4e855; }
+.lore-gloss { color: #8f88a3; font: 9px var(--sans); letter-spacing: .14em; text-transform: uppercase; }
+.lore-card h4 { font: 400 20px/1.25 var(--serif); color: #eee7d9; margin: 10px 0 6px; }
+.lore-summary { color: #b4aec2; font: 13px/1.6 var(--sans); margin: 0 0 10px; }
+.lore-verse { margin: 4px 0 12px; padding-left: 12px; border-left: 1px dotted #b7a4e866; }
+.lore-verse p { margin: 0 0 4px; color: #d6cdea; font: italic 14px/1.6 var(--serif); }
+.lore-card blockquote { margin: 0 0 12px; color: #c9bfa6; font: 13px/1.55 var(--serif); }
+.lore-card blockquote cite { display: block; margin-top: 4px; color: #8f897e; font: normal 10px/1.5 var(--sans); }
+.lore-card blockquote a { color: #b9a986; }
+.lore-echoes { display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: baseline; margin: auto 0 8px; }
+.lore-echoes > span { color: #8f897e; font: 9px var(--sans); letter-spacing: .12em; text-transform: uppercase; margin-right: 2px; }
+.lore-echoes button, .lore-readings .thread-endpoints button { border: 0; border-bottom: 1px dotted #a69cc066; padding: 6px 0 2px; background: none; color: #d4cec0; font: 13px/1.4 var(--serif); cursor: pointer; min-height: 32px; text-align: left; }
+.lore-echoes button:hover, .lore-readings .thread-endpoints button:hover { color: #fff6e4; border-bottom-style: solid; }
+.lore-light { align-self: flex-start; min-height: 40px; padding: 8px 12px; border: 1px solid #b7a4e855; border-radius: 999px; background: #b7a4e812; color: #ddd0f5; font: 11px var(--sans); letter-spacing: .06em; cursor: pointer; }
+.lore-light:hover { background: #b7a4e826; }
+.lore-card footer { display: grid; gap: 2px; justify-items: start; margin-top: 12px; padding-top: 10px; border-top: 1px solid #b7a4e81a; }
+.lore-card footer .register { margin: 0; }
+.strata-lore button:focus-visible { outline: 1px solid #e6d5b1; outline-offset: 3px; }
+.lore-panel { max-width: 760px; margin: 0 auto 34px; padding: 22px 24px; border: 1px dotted #b7a4e855; border-radius: 10px; background: radial-gradient(ellipse at 50% 0, #b7a4e814, transparent 70%); }
+.lore-panel .button { margin-top: 14px; }
+.relation-card > .register { margin-bottom: 4px; }
+@media (max-width: 900px) {
+  .lore-columns { grid-template-columns: minmax(0, 1fr); gap: 34px; }
+  .strata-lore { margin-top: 40px; padding: 30px 6px 0; }
+}
+@media (max-width: 520px) {
+  .lore-grove { grid-template-columns: minmax(0, 1fr); }
+  .register small { display: none; }
+}

@@ -3,9 +3,19 @@
 
 import { NODE_KINDS, RELATIONS, STATUS, VERIFICATION, DATE_PRECISION, CONTRIBUTOR_AS,
   CONTRIBUTOR_BASIS, SOURCE_KINDS, ID } from './vocab.js';
+import { validateDestinations } from './destinations.js';
 
 const DAY = /^\d{4}-\d{2}-\d{2}$/, MONTH = /^\d{4}-\d{2}$/, YEAR = /^\d{4}$/;
 const PREC = { day: DAY, month: MONTH, year: YEAR, approximate: /^\d{4}(-\d{2}){0,2}$/ };
+const calendarDate = value => {
+  if (typeof value !== 'string' || !/^\d{4}(-\d{2}){0,2}$/.test(value)) return false;
+  const [year, month, day] = value.split('-').map(Number);
+  if (year < 1 || (month !== undefined && (month < 1 || month > 12))) return false;
+  if (day === undefined) return true;
+  const leap = year % 4 === 0 && (year % 100 !== 0 || year % 400 === 0);
+  return day >= 1 && day <= [31, leap ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][month - 1];
+};
+export const validDay = value => DAY.test(value ?? '') && calendarDate(value);
 
 export function validate({ nodes = [], relations = [], sources = [] }) {
   const errors = [], warnings = [];
@@ -15,8 +25,12 @@ export function validate({ nodes = [], relations = [], sources = [] }) {
   const byId = new Map(nodes.map((n) => [n.id, n]));
   const ledger = { source: 0, partial: 0, unchecked: 0 };
 
-  // Sources
+  // A citation key must resolve unambiguously to exactly one source.
+  const sourceKeys = new Set();
   for (const s of sources) {
+    if (!ID.test(s.key ?? '')) E(s.key, 'VI', 'source key must be a stable id');
+    if (sourceKeys.has(s.key)) E(s.key, 'VI', 'duplicate source key');
+    sourceKeys.add(s.key);
     if (!SOURCE_KINDS.includes(s.kind)) E(s.key, 'VI', `unknown source kind "${s.kind}"`);
     if (s.kind === 'dataset' && !s.licence) E(s.key, 'VIII', 'a dataset source must carry a licence');
     if (s.kind !== 'author-statement' && !s.url) E(s.key, 'I', 'source needs a url');
@@ -27,13 +41,14 @@ export function validate({ nodes = [], relations = [], sources = [] }) {
     if (!STATUS.includes(c.status)) E(c.id, 'I', `unknown status "${c.status}"`);
     if (!VERIFICATION.includes(c.verification)) E(c.id, 'I', `unknown verification "${c.verification}"`);
     if (c.status === 'OPEN_QUESTION' && !c.statusNote) E(c.id, 'I', 'an OPEN_QUESTION must say what is open (statusNote)');
-    if (!c.reviewedAt || !DAY.test(c.reviewedAt)) E(c.id, 'VI', 'reviewedAt (YYYY-MM-DD) is required');
+    if (!validDay(c.reviewedAt)) E(c.id, 'VI', 'reviewedAt must be a real calendar date (YYYY-MM-DD)');
+    if (!validDay(c.asOf)) E(c.id, 'VI', 'asOf must be a real calendar date (YYYY-MM-DD)');
     const cites = c.cites ?? [];
     if (needsCites && cites.length === 0) E(c.id, 'I', 'record and documented claims cite at least one registered source');
     for (const ct of cites) {
       if (!src.has(ct.source)) E(c.id, 'I', `cites unregistered source "${ct.source}"`);
       if (!ct.locator) E(c.id, 'I', 'every citation needs a locator');
-      if (ct.checked && !(DAY.test(ct.checked.on ?? '') && ct.checked.by && ct.checked.edition))
+      if (ct.checked && !(validDay(ct.checked.on) && ct.checked.by && ct.checked.edition))
         E(c.id, 'I', 'a checked citation records on (YYYY-MM-DD), by and edition');
     }
     // Verification is derived from the citations, never from acceptance.
@@ -42,8 +57,13 @@ export function validate({ nodes = [], relations = [], sources = [] }) {
     if (c.verification !== expect) E(c.id, 'I', `verification is "${c.verification}" but its citations say "${expect}"`);
     if (VERIFICATION.includes(c.verification)) ledger[c.verification]++;
     // AI-drafted claims never become CANON until the author accepts them; acceptance changes status only.
-    if (c.drafted && c.status === 'CANON' && !(c.acceptedBy?.who && DAY.test(c.acceptedBy?.on ?? '')))
+    if (c.drafted && c.status === 'CANON' && !(c.acceptedBy?.who && validDay(c.acceptedBy?.on)))
       E(c.id, 'I', `drafted by ${c.drafted}: it cannot be CANON until acceptedBy {who, on} is recorded`);
+    if (c.acceptedBy) {
+      const author = byId.get(c.acceptedBy.who);
+      if (author?.kind !== 'contributor' || author.as !== 'author' || !validDay(c.acceptedBy.on))
+        E(c.id, 'I', 'acceptedBy must name a registered author and a real calendar date');
+    }
   };
 
   // Nodes
@@ -54,18 +74,36 @@ export function validate({ nodes = [], relations = [], sources = [] }) {
     if (!layer) { E(nd.id, 'II', `unknown kind "${nd.kind}"`); continue; }
     if (!nd.title) E(nd.id, 'I', 'title is required');
     if (nd.parent && !byId.has(nd.parent)) E(nd.id, 'I', `parent "${nd.parent}" does not exist`);
+    const ancestors = new Set([nd.id]);
+    let parent = nd.parent;
+    while (parent && byId.has(parent)) {
+      if (ancestors.has(parent)) { E(nd.id, 'I', 'containment cycle: a record cannot contain itself through its ancestors'); break; }
+      ancestors.add(parent); parent = byId.get(parent).parent;
+    }
     claim(nd, layer === 'record' && nd.kind !== 'contributor');
     if (nd.kind === 'work' && !nd.canonicalUrl) E(nd.id, 'VIII', 'a work links out to its canonical home (canonicalUrl)');
     if (nd.kind === 'finding' && !nd.scope) E(nd.id, 'I', 'a finding copies its source\'s declared scope (no claim upgrade)');
+    // Lore and glyphs are imaginative text: they belong to the Myth layer only (II).
+    if ((nd.lore !== undefined || nd.glyph !== undefined) && layer !== 'myth')
+      E(nd.id, 'II', 'lore and glyphs belong to myth nodes only; the record carries no lore');
+    if (nd.lore !== undefined && !(Array.isArray(nd.lore) && nd.lore.length >= 1 && nd.lore.length <= 6 &&
+      nd.lore.every(line => typeof line === 'string' && line.trim() && line.length <= 240)))
+      E(nd.id, 'II', 'lore is 1 to 6 non-empty lines of at most 240 characters');
+    if (nd.glyph !== undefined && !(typeof nd.glyph?.text === 'string' && [...nd.glyph.text].length >= 1 &&
+      [...nd.glyph.text].length <= 2 && typeof nd.glyph.gloss === 'string' && nd.glyph.gloss.trim()))
+      E(nd.id, 'II', 'a glyph is { text: one or two characters, gloss: what it means }');
+    if (nd.glyph?.readings !== undefined && !(nd.glyph.readings && typeof nd.glyph.readings === 'object' &&
+      Object.entries(nd.glyph.readings).every(([k, v]) => ['zh-Hans', 'ja'].includes(k) && typeof v === 'string' && v.trim())))
+      E(nd.id, 'II', 'glyph readings are { "zh-Hans"?: "…", "ja"?: "…" } strings');
     if (nd.epigraph && !(nd.epigraph.text && src.has(nd.epigraph.source) && nd.epigraph.locator))
       E(nd.id, 'II', 'an epigraph quotes a registered source with a locator');
     // Time
     const t = nd.time;
     if (!t || !DATE_PRECISION.includes(t.datePrecision)) E(nd.id, 'V', 'time.datePrecision is required');
     else if (t.datePrecision === 'unknown') {
-      if (t.createdAt || t.publishedAt) E(nd.id, 'V', 'an unknown date carries no date: never place it precisely');
+      if (t.createdAt || t.publishedAt || t.supersededAt) E(nd.id, 'V', 'an unknown date carries no date: never place it precisely');
     } else for (const f of ['createdAt', 'publishedAt', 'supersededAt'])
-      if (t[f] && !PREC[t.datePrecision].test(t[f])) E(nd.id, 'V', `${f} "${t[f]}" does not match precision "${t.datePrecision}"`);
+      if (t[f] && (!PREC[t.datePrecision].test(t[f]) || !calendarDate(t[f]))) E(nd.id, 'V', `${f} "${t[f]}" is not a real calendar date matching precision "${t.datePrecision}"`);
     if (t?.datePrecision === 'unknown' && nd.kind === 'work') W(nd.id, 'date unknown: shown as undated in the time lens');
     // People (Article IV)
     if (nd.kind === 'contributor') {
@@ -99,7 +137,7 @@ export function validate({ nodes = [], relations = [], sources = [] }) {
     // Topology: authorship is separate from meaning.
     const touchesContributor = A.kind === 'contributor' || B.kind === 'contributor';
     if (r.family === 'CONTRIBUTION' && A.kind !== 'contributor') E(r.id, 'III', 'CONTRIBUTION runs from a contributor');
-    if (touchesContributor && !['CONTRIBUTION', 'MOTIF'].includes(r.family))
+    if (touchesContributor && r.family !== 'CONTRIBUTION')
       E(r.id, 'III', 'semantic relations never route through a contributor (authorship topology ≠ semantic topology)');
     // Shared methods and concepts are first-class nodes, not pairwise lines.
     if (r.family === 'METHODOLOGICAL' && B.kind !== 'method') E(r.id, 'III', 'METHODOLOGICAL points to a method node');
@@ -112,5 +150,6 @@ export function validate({ nodes = [], relations = [], sources = [] }) {
   for (const nd of nodes) if (nd.kind === 'work' && !relations.some((r) => r.family === 'CONTRIBUTION' && r.to === nd.id))
     W(nd.id, 'no documented contribution yet');
   if (ledger.unchecked) W('ledger', `${ledger.unchecked} claim(s) still unchecked`);
+  errors.push(...validateDestinations({ nodes, relations, sources }));
   return { errors, warnings, ledger };
 }

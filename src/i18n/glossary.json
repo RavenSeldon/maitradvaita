@@ -1,0 +1,644 @@
+{
+ "_doc": "The palace's own words, for growing in six languages. Every entry is drafted by Baracus and unreviewed; Yorùbá first in line for native review. 'say' is a pronunciation aid (pinyin; kana · rōmaji). 'links' point to records or lore that carry the word.",
+ "status": "draft",
+ "drafted": "baracus",
+ "words": [
+  {
+   "id": "truth",
+   "links": [
+    "concept-maitradvaita"
+   ],
+   "en": {
+    "text": "truth, as it is"
+   },
+   "fr": {
+    "text": "vérité, telle qu’elle est"
+   },
+   "zh-Hans": {
+    "text": "如实",
+    "say": "rú shí"
+   },
+   "ja": {
+    "text": "如実（ありのまま）",
+    "say": "にょじつ · nyojitsu"
+   },
+   "nl": {
+    "text": "waarheid, zoals ze is"
+   },
+   "yo": {
+    "text": "òtítọ́"
+   },
+   "note": "如實 is the palace's first sign; 如实 is its simplified form."
+  },
+  {
+   "id": "way",
+   "links": [],
+   "en": {
+    "text": "the way"
+   },
+   "fr": {
+    "text": "la voie"
+   },
+   "zh-Hans": {
+    "text": "道",
+    "say": "dào"
+   },
+   "ja": {
+    "text": "道",
+    "say": "みち · michi"
+   },
+   "nl": {
+    "text": "de weg"
+   },
+   "yo": {
+    "text": "ọ̀nà"
+   }
+  },
+  {
+   "id": "love",
+   "links": [
+    "motif-unguaranteed-love"
+   ],
+   "en": {
+    "text": "love"
+   },
+   "fr": {
+    "text": "l’amour"
+   },
+   "zh-Hans": {
+    "text": "爱",
+    "say": "ài"
+   },
+   "ja": {
+    "text": "愛",
+    "say": "あい · ai"
+   },
+   "nl": {
+    "text": "liefde"
+   },
+   "yo": {
+    "text": "ìfẹ́"
+   }
+  },
+  {
+   "id": "kindness",
+   "links": [
+    "motif-unguaranteed-love"
+   ],
+   "en": {
+    "text": "loving-kindness"
+   },
+   "fr": {
+    "text": "la bienveillance"
+   },
+   "zh-Hans": {
+    "text": "慈",
+    "say": "cí"
+   },
+   "ja": {
+    "text": "慈しみ",
+    "say": "いつくしみ · itsukushimi"
+   },
+   "nl": {
+    "text": "liefdevolle vriendelijkheid"
+   },
+   "yo": {
+    "text": "àánú"
+   }
+  },
+  {
+   "id": "not-two",
+   "links": [
+    "concept-maitradvaita"
+   ],
+   "en": {
+    "text": "not two"
+   },
+   "fr": {
+    "text": "non-deux"
+   },
+   "zh-Hans": {
+    "text": "不二",
+    "say": "bù èr"
+   },
+   "ja": {
+    "text": "不二",
+    "say": "ふに · funi"
+   },
+   "nl": {
+    "text": "niet-twee"
+   },
+   "yo": {
+    "text": "kì í ṣe méjì"
+   }
+  },
+  {
+   "id": "stillness",
+   "links": [
+    "motif-still-point"
+   ],
+   "en": {
+    "text": "stillness"
+   },
+   "fr": {
+    "text": "l’immobilité"
+   },
+   "zh-Hans": {
+    "text": "静",
+    "say": "jìng"
+   },
+   "ja": {
+    "text": "静けさ",
+    "say": "しずけさ · shizukesa"
+   },
+   "nl": {
+    "text": "stilte"
+   },
+   "yo": {
+    "text": "ìdákẹ́jẹ́"
+   }
+  },
+  {
+   "id": "fear-not",
+   "links": [
+    "motif-fear-not"
+   ],
+   "en": {
+    "text": "do not be afraid"
+   },
+   "fr": {
+    "text": "n’aie pas peur"
+   },
+   "zh-Hans": {
+    "text": "不要怕",
+    "say": "bú yào pà"
+   },
+   "ja": {
+    "text": "怖がらないで",
+    "say": "こわがらないで · kowagaranaide"
+   },
+   "nl": {
+    "text": "wees niet bang"
+   },
+   "yo": {
+    "text": "má bẹ̀rù"
+   }
+  },
+  {
+   "id": "star",
+   "links": [
+    "motif-star-road"
+   ],
+   "en": {
+    "text": "star"
+   },
+   "fr": {
+    "text": "étoile"
+   },
+   "zh-Hans": {
+    "text": "星星",
+    "say": "xīng xing"
+   },
+   "ja": {
+    "text": "星",
+    "say": "ほし · hoshi"
+   },
+   "nl": {
+    "text": "ster"
+   },
+   "yo": {
+    "text": "ìràwọ̀"
+   }
+  },
+  {
+   "id": "lamp",
+   "links": [
+    "motif-unlifted-lantern"
+   ],
+   "en": {
+    "text": "lamp"
+   },
+   "fr": {
+    "text": "lampe"
+   },
+   "zh-Hans": {
+    "text": "灯",
+    "say": "dēng"
+   },
+   "ja": {
+    "text": "灯り",
+    "say": "あかり · akari"
+   },
+   "nl": {
+    "text": "lamp"
+   },
+   "yo": {
+    "text": "àtùpà"
+   }
+  },
+  {
+   "id": "seat",
+   "links": [
+    "motif-empty-seat"
+   ],
+   "en": {
+    "text": "seat"
+   },
+   "fr": {
+    "text": "siège"
+   },
+   "zh-Hans": {
+    "text": "座位",
+    "say": "zuò wèi"
+   },
+   "ja": {
+    "text": "席",
+    "say": "せき · seki"
+   },
+   "nl": {
+    "text": "zetel"
+   },
+   "yo": {
+    "text": "àga"
+   }
+  },
+  {
+   "id": "river",
+   "links": [
+    "motif-river-downstream"
+   ],
+   "en": {
+    "text": "river"
+   },
+   "fr": {
+    "text": "rivière"
+   },
+   "zh-Hans": {
+    "text": "河",
+    "say": "hé"
+   },
+   "ja": {
+    "text": "川",
+    "say": "かわ · kawa"
+   },
+   "nl": {
+    "text": "rivier"
+   },
+   "yo": {
+    "text": "odò"
+   }
+  },
+  {
+   "id": "book",
+   "links": [
+    "motif-walking-book"
+   ],
+   "en": {
+    "text": "book"
+   },
+   "fr": {
+    "text": "livre"
+   },
+   "zh-Hans": {
+    "text": "书",
+    "say": "shū"
+   },
+   "ja": {
+    "text": "本",
+    "say": "ほん · hon"
+   },
+   "nl": {
+    "text": "boek"
+   },
+   "yo": {
+    "text": "ìwé"
+   }
+  },
+  {
+   "id": "tail",
+   "links": [
+    "motif-cats-tail"
+   ],
+   "en": {
+    "text": "tail"
+   },
+   "fr": {
+    "text": "queue"
+   },
+   "zh-Hans": {
+    "text": "尾巴",
+    "say": "wěi ba"
+   },
+   "ja": {
+    "text": "しっぽ",
+    "say": "しっぽ · shippo"
+   },
+   "nl": {
+    "text": "staart"
+   },
+   "yo": {
+    "text": "ìrù"
+   }
+  },
+  {
+   "id": "mirror",
+   "links": [
+    "motif-honest-mirror"
+   ],
+   "en": {
+    "text": "mirror"
+   },
+   "fr": {
+    "text": "miroir"
+   },
+   "zh-Hans": {
+    "text": "镜子",
+    "say": "jìng zi"
+   },
+   "ja": {
+    "text": "鏡",
+    "say": "かがみ · kagami"
+   },
+   "nl": {
+    "text": "spiegel"
+   },
+   "yo": {
+    "text": "dígí"
+   }
+  },
+  {
+   "id": "forest",
+   "links": [
+    "motif-grove-web"
+   ],
+   "en": {
+    "text": "forest, grove"
+   },
+   "fr": {
+    "text": "forêt, bosquet"
+   },
+   "zh-Hans": {
+    "text": "树林",
+    "say": "shù lín"
+   },
+   "ja": {
+    "text": "林",
+    "say": "はやし · hayashi"
+   },
+   "nl": {
+    "text": "bos"
+   },
+   "yo": {
+    "text": "igbó"
+   }
+  },
+  {
+   "id": "path",
+   "links": [
+    "motif-grove-web"
+   ],
+   "en": {
+    "text": "path"
+   },
+   "fr": {
+    "text": "sentier"
+   },
+   "zh-Hans": {
+    "text": "小路",
+    "say": "xiǎo lù"
+   },
+   "ja": {
+    "text": "小道",
+    "say": "こみち · komichi"
+   },
+   "nl": {
+    "text": "pad"
+   },
+   "yo": {
+    "text": "ipa ọ̀nà"
+   }
+  },
+  {
+   "id": "egg",
+   "links": [
+    "motif-small-hatchling"
+   ],
+   "en": {
+    "text": "egg"
+   },
+   "fr": {
+    "text": "œuf"
+   },
+   "zh-Hans": {
+    "text": "蛋",
+    "say": "dàn"
+   },
+   "ja": {
+    "text": "卵",
+    "say": "たまご · tamago"
+   },
+   "nl": {
+    "text": "ei"
+   },
+   "yo": {
+    "text": "ẹyin"
+   }
+  },
+  {
+   "id": "play",
+   "links": [
+    "motif-play"
+   ],
+   "en": {
+    "text": "play"
+   },
+   "fr": {
+    "text": "jeu"
+   },
+   "zh-Hans": {
+    "text": "游戏",
+    "say": "yóu xì"
+   },
+   "ja": {
+    "text": "遊び",
+    "say": "あそび · asobi"
+   },
+   "nl": {
+    "text": "spel"
+   },
+   "yo": {
+    "text": "eré"
+   }
+  },
+  {
+   "id": "light",
+   "links": [],
+   "en": {
+    "text": "light"
+   },
+   "fr": {
+    "text": "lumière"
+   },
+   "zh-Hans": {
+    "text": "光",
+    "say": "guāng"
+   },
+   "ja": {
+    "text": "光",
+    "say": "ひかり · hikari"
+   },
+   "nl": {
+    "text": "licht"
+   },
+   "yo": {
+    "text": "ìmọ́lẹ̀"
+   }
+  },
+  {
+   "id": "record",
+   "links": [],
+   "en": {
+    "text": "record"
+   },
+   "fr": {
+    "text": "trace écrite"
+   },
+   "zh-Hans": {
+    "text": "记录",
+    "say": "jì lù"
+   },
+   "ja": {
+    "text": "記録",
+    "say": "きろく · kiroku"
+   },
+   "nl": {
+    "text": "verslag"
+   },
+   "yo": {
+    "text": "àkọsílẹ̀"
+   }
+  },
+  {
+   "id": "question",
+   "links": [],
+   "en": {
+    "text": "question"
+   },
+   "fr": {
+    "text": "question"
+   },
+   "zh-Hans": {
+    "text": "问题",
+    "say": "wèn tí"
+   },
+   "ja": {
+    "text": "問い",
+    "say": "とい · toi"
+   },
+   "nl": {
+    "text": "vraag"
+   },
+   "yo": {
+    "text": "ìbéèrè"
+   }
+  },
+  {
+   "id": "language",
+   "links": [],
+   "en": {
+    "text": "language"
+   },
+   "fr": {
+    "text": "langue"
+   },
+   "zh-Hans": {
+    "text": "语言",
+    "say": "yǔ yán"
+   },
+   "ja": {
+    "text": "言葉",
+    "say": "ことば · kotoba"
+   },
+   "nl": {
+    "text": "taal"
+   },
+   "yo": {
+    "text": "èdè"
+   }
+  },
+  {
+   "id": "effort",
+   "links": [],
+   "en": {
+    "text": "diligent effort (vīrya)"
+   },
+   "fr": {
+    "text": "effort persévérant"
+   },
+   "zh-Hans": {
+    "text": "精进",
+    "say": "jīng jìn"
+   },
+   "ja": {
+    "text": "精進",
+    "say": "しょうじん · shōjin"
+   },
+   "nl": {
+    "text": "volharding"
+   },
+   "yo": {
+    "text": "ìtẹramọ́ṣẹ́"
+   }
+  },
+  {
+   "id": "home",
+   "links": [],
+   "en": {
+    "text": "home"
+   },
+   "fr": {
+    "text": "foyer"
+   },
+   "zh-Hans": {
+    "text": "家",
+    "say": "jiā"
+   },
+   "ja": {
+    "text": "家",
+    "say": "いえ · ie"
+   },
+   "nl": {
+    "text": "thuis"
+   },
+   "yo": {
+    "text": "ilé"
+   }
+  }
+ ],
+ "galaxy": [
+  {
+   "name": "The echo walk, in a tongue",
+   "idea": "Wander the lore with its verse in the language you are learning. The English waits behind each line and appears only when you ask for it."
+  },
+  {
+   "name": "Character roots",
+   "idea": "Each motif’s glyph opens into its forms: traditional, simplified and Japanese, with pinyin and kana. 燈 becomes 灯 in two of the three; the palace would show why, from cited dictionaries only."
+  },
+  {
+   "name": "The tone garden",
+   "idea": "Yorùbá tone marks drawn as a melody of low, mid and high, so the ear learns what the accents carry. Waits for a native reviewer before anything is built."
+  },
+  {
+   "name": "The proverb room",
+   "idea": "Òwe, spreekwoorden, proverbes, 成语 and ことわざ that Ben chooses, each with its source and a plain translation. None invented, none paraphrased as if quoted."
+  },
+  {
+   "name": "Fading glosses",
+   "idea": "Glosses grow quieter on phrases you have already met, remembered only on this device and never shown as a number."
+  },
+  {
+   "name": "Speak it back",
+   "idea": "Hear a glossary word in the browser’s own voices, where the device has them. Nothing is recorded, uploaded or graded."
+  }
+ ]
+}

@@ -1,0 +1,957 @@
+{
+ "_doc": "Longer prose: the philosophy, the signs, the realms, the registers and the language galaxy. Drafted by Baracus, 2026-12-06; not reviewed. Sourced quotations, locators and record titles are deliberately absent: they stay in their original language.",
+ "columns": [
+  "en",
+  "fr",
+  "zh-Hans",
+  "ja",
+  "nl",
+  "yo"
+ ],
+ "rows": [
+  [
+   "# RECORDS",
+   "{0} NOTICES",
+   "{0} 条记录",
+   "{0} 件の記録",
+   "{0} RECORDS",
+   "ÀKỌSÍLẸ̀ {0}"
+  ],
+  [
+   "# RECORD",
+   "{0} NOTICE",
+   "{0} 条记录",
+   "{0} 件の記録",
+   "{0} RECORD",
+   "ÀKỌSÍLẸ̀ {0}"
+  ],
+  [
+   "methodological",
+   "méthodologique",
+   "方法上的",
+   "方法論的",
+   "methodologisch",
+   "ti ọ̀nà-iṣẹ́"
+  ],
+  [
+   "uses method",
+   "utilise la méthode",
+   "使用方法",
+   "方法を用いる",
+   "gebruikt methode",
+   "ń lo ọ̀nà-iṣẹ́"
+  ],
+  [
+   "structural analogy",
+   "analogie structurelle",
+   "结构类比",
+   "構造的類比",
+   "structurele analogie",
+   "àfiwé ìgbékalẹ̀"
+  ],
+  [
+   "cross domain parallel",
+   "parallèle entre domaines",
+   "跨领域的平行",
+   "分野をまたぐ並行",
+   "parallel tussen domeinen",
+   "ìjọra láàárín ẹ̀ka"
+  ],
+  [
+   "comparable pattern",
+   "motif comparable",
+   "可比的模式",
+   "比較できるパターン",
+   "vergelijkbaar patroon",
+   "àpẹẹrẹ tí ó jọra"
+  ],
+  [
+   "contains",
+   "contient",
+   "包含",
+   "含む",
+   "bevat",
+   "ní nínú"
+  ],
+  [
+   "original interpretation",
+   "interprétation originale",
+   "原创诠释",
+   "独自の解釈",
+   "oorspronkelijke interpretatie",
+   "ìtumọ̀ àtilẹ̀wá"
+  ],
+  [
+   "philosophical reading",
+   "lecture philosophique",
+   "哲学解读",
+   "哲学的な読み",
+   "filosofische lezing",
+   "ìkàsí ìmọ̀-ọgbọ́n"
+  ],
+  [
+   "proposed synthesis",
+   "synthèse proposée",
+   "拟议的综合",
+   "提案された総合",
+   "voorgestelde synthese",
+   "àkópọ̀ tí a dábàá"
+  ],
+  [
+   "documentary",
+   "documentaire",
+   "文献的",
+   "文書上の",
+   "documentair",
+   "ti àkọsílẹ̀"
+  ],
+  [
+   "names concept",
+   "nomme un concept",
+   "命名概念",
+   "概念を名指す",
+   "benoemt begrip",
+   "ń dárúkọ èrò"
+  ],
+  [
+   "comparative",
+   "comparatif",
+   "比较的",
+   "比較的",
+   "vergelijkend",
+   "àfiwé"
+  ],
+  [
+   "proposed",
+   "proposé",
+   "拟议",
+   "提案",
+   "voorgesteld",
+   "a dábàá"
+  ],
+  [
+   "mythic",
+   "mythique",
+   "神话的",
+   "神話的",
+   "mythisch",
+   "ti àròsọ"
+  ],
+  [
+   "symbolic echo",
+   "écho symbolique",
+   "象征的回声",
+   "象徴的なこだま",
+   "symbolische echo",
+   "àtúnkọ àmì"
+  ],
+  [
+   "qualifies",
+   "nuance",
+   "限定",
+   "限定する",
+   "nuanceert",
+   "ń ṣàlàyé ààlà"
+  ],
+  [
+   "authorship",
+   "paternité",
+   "作者身份",
+   "著者性",
+   "auteurschap",
+   "òǹkọ̀wé"
+  ],
+  [
+   "authored",
+   "écrit",
+   "撰写",
+   "執筆",
+   "geschreven",
+   "kọ"
+  ],
+  [
+   "developed",
+   "développé",
+   "开发",
+   "開発",
+   "ontwikkeld",
+   "ṣe àgbékalẹ̀"
+  ],
+  [
+   "contributed",
+   "contribué",
+   "贡献",
+   "貢献",
+   "bijgedragen",
+   "kópa"
+  ],
+  [
+   "unchecked",
+   "non vérifié",
+   "未核对",
+   "未確認",
+   "niet gecontroleerd",
+   "a kò tíì ṣàyẹ̀wò"
+  ],
+  [
+   "author",
+   "auteur",
+   "作者",
+   "著者",
+   "auteur",
+   "òǹkọ̀wé"
+  ],
+  [
+   "collective",
+   "collectif",
+   "集体",
+   "集団",
+   "collectief",
+   "àpapọ̀"
+  ],
+  [
+   "Timeline",
+   "Chronologie",
+   "时间线",
+   "年表",
+   "Tijdlijn",
+   "Ìlà àkókò"
+  ],
+  [
+   "artist not recorded",
+   "artiste non enregistré",
+   "未记录艺术家",
+   "アーティスト未記録",
+   "artiest niet vastgelegd",
+   "a kò kọ orúkọ olórin sílẹ̀"
+  ],
+  [
+   "Rushi soundtrack",
+   "Bande sonore de Rushi",
+   "如实配乐",
+   "Rushiのサウンドトラック",
+   "Soundtrack van Rushi",
+   "Orin Rushi"
+  ],
+  [
+   "THE TONGUES",
+   "LES LANGUES",
+   "诸语",
+   "言の葉",
+   "DE TONGEN",
+   "ÀWỌN ÈDÈ"
+  ],
+  [
+   "Enter stillness",
+   "Entrer dans l’immobilité",
+   "进入静止",
+   "静けさに入る",
+   "Betreed de stilte",
+   "Wọ inú ìdákẹ́jẹ́"
+  ],
+  [
+   "Shared records & contributors",
+   "Notices partagées et contributeurs",
+   "共享记录与贡献者",
+   "共有された記録と貢献者",
+   "Gedeelde records en bijdragers",
+   "Àkọsílẹ̀ àjọpín àti olùkópa"
+  ],
+  [
+   "An open room.",
+   "Une salle ouverte.",
+   "一间开放的屋子。",
+   "開かれた部屋。",
+   "Een open kamer.",
+   "Yàrá ṣíṣí kan."
+  ],
+  [
+   "Art yet to arrive.",
+   "L’art encore à venir.",
+   "艺术尚未到来。",
+   "まだ来ない芸術。",
+   "Kunst die nog moet komen.",
+   "Ọnà tí kò tíì dé."
+  ],
+  [
+   "HELD ACROSS THE REALMS",
+   "TENU À TRAVERS LES ROYAUMES",
+   "贯穿诸领域",
+   "領域をこえて保たれる",
+   "GEDRAGEN DOOR DE RIJKEN",
+   "TÍ A DÌ MÚ KÁÀKIRI ÀWỌN ÌJỌBA"
+  ],
+  [
+   "Methods, meanings",
+   "Méthodes, sens",
+   "方法、意义",
+   "方法、意味",
+   "Methoden, betekenissen",
+   "Ọ̀nà-iṣẹ́, ìtumọ̀"
+  ],
+  [
+   "& the hands behind them.",
+   "et les mains derrière eux.",
+   "以及背后的双手。",
+   "そしてその背後の手。",
+   "en de handen erachter.",
+   "àti ọwọ́ tí ó wà lẹ́yìn wọn."
+  ],
+  [
+   "Compound readings",
+   "Lectures composées",
+   "复合解读",
+   "複合的な読み",
+   "Samengestelde lezingen",
+   "Ìkàsí àkópọ̀"
+  ],
+  [
+   "The collected threads.",
+   "Les fils rassemblés.",
+   "汇集的线。",
+   "集められた糸。",
+   "De verzamelde draden.",
+   "Àwọn okùn tí a kó jọ."
+  ],
+  [
+   "Choose a project in the explorer or map. Its records open as tabs; backlinks keep the surrounding context close.",
+   "Choisissez un projet dans l’explorateur ou la carte. Ses notices s’ouvrent en onglets ; les rétroliens gardent le contexte à portée.",
+   "在浏览栏或地图中选择一个项目。它的记录以标签打开；反向链接让周围的上下文近在手边。",
+   "エクスプローラーか地図でプロジェクトを選ぶ。記録はタブで開き、被リンクがまわりの文脈を近くに保ちます。",
+   "Kies een project in de verkenner of op de kaart. De records openen als tabbladen; terugverwijzingen houden de context dichtbij.",
+   "Yan iṣẹ́ kan nínú aṣàwárí tàbí máàpù. Àwọn àkọsílẹ̀ rẹ̀ yóò ṣí bí táàbù; ìsopọ̀ ẹ̀yìn ń pa àyíká mọ́ nítòsí."
+  ],
+  [
+   "Ariela remains an empty room for art. Nothing has been added to its record.",
+   "Ariela reste une salle vide pour l’art. Rien n’a été ajouté à sa notice.",
+   "Ariela 仍是一间空着的艺术之室。它的记录中尚未添加任何东西。",
+   "Arielaは芸術のための空の部屋のままです。記録にはまだ何も加えられていません。",
+   "Ariela blijft een lege kamer voor kunst. Er is niets aan haar record toegevoegd.",
+   "Ariela ṣì jẹ́ yàrá òfo fún ọnà. A kò tíì fi ohunkóhun kún àkọsílẹ̀ rẹ̀."
+  ],
+  [
+   "A doorway into the existing records. The deeper chamber remains planned.",
+   "Une porte vers les notices existantes. La chambre plus profonde reste à venir.",
+   "通往现有记录的一道门。更深的室仍在计划中。",
+   "既存の記録への戸口。より深い部屋はまだ計画中です。",
+   "Een deur naar de bestaande records. De diepere kamer staat nog op de planning.",
+   "Ìlẹ̀kùn sí àwọn àkọsílẹ̀ tí ó wà. Yàrá jíjìn jù ṣì wà nínú ètò."
+  ],
+  [
+   "marks a claim drafted by an AI collaborator that Ben has not yet accepted.",
+   "signale une affirmation rédigée par un collaborateur IA que Ben n’a pas encore acceptée.",
+   "标记由 AI 合作者起草、Ben 尚未接受的主张。",
+   "AI協力者が下書きし、Benがまだ承認していない主張を示します。",
+   "markeert een bewering opgesteld door een AI-medewerker die Ben nog niet heeft aanvaard.",
+   "ń sàmì sí ẹ̀tọ́ tí alábàáṣiṣẹ́ AI kọ tí Ben kò tíì tẹ́wọ́gbà."
+  ],
+  [
+   "Drafted by Baracus; awaiting the author's acceptance",
+   "Rédigé par Baracus ; en attente de l’acceptation de l’auteur",
+   "由 Baracus 起草；等待作者接受",
+   "Baracusによる下書き。著者の承認待ち",
+   "Opgesteld door Baracus; wacht op aanvaarding door de auteur",
+   "Baracus ló kọ ọ́; ó ń dúró de ìtẹ́wọ́gbà òǹkọ̀wé"
+  ],
+  [
+   "Works are groves, records are clearings, shared ideas are paths. Above them, readings compare and lore imagines. A reading is inferred and carries its caveat. Lore asserts nothing about the record.",
+   "Les œuvres sont des bosquets, les notices des clairières, les idées partagées des sentiers. Au-dessus, les lectures comparent et la légende imagine. Une lecture est inférée et porte sa réserve. La légende n’affirme rien sur la notice.",
+   "作品是林，记录是林间空地，共享的想法是小径。在它们之上，解读作比较，传说作想象。解读是推断，带着它的保留意见。传说对记录不作任何断言。",
+   "作品は林、記録は空き地、分かちあう考えは小径。その上で、読みは比べ、伝承は想像する。読みは推論であり、但し書きを伴う。伝承は記録について何も主張しない。",
+   "Werken zijn bosjes, records open plekken, gedeelde ideeën paden. Daarboven vergelijken lezingen en verbeeldt de overlevering. Een lezing is afgeleid en draagt haar kanttekening. Overlevering beweert niets over het record.",
+   "Iṣẹ́ jẹ́ igbó, àkọsílẹ̀ jẹ́ ààyè tí ó mọ́, èrò àjọpín jẹ́ ipa ọ̀nà. Lókè wọn, ìkàsí ń ṣe àfiwé, ìtàn sì ń ronú àròsọ. Ìkàsí jẹ́ àfojúbù, ó sì gbé ìkìlọ̀ rẹ̀. Ìtàn kò sọ ohunkóhun nípa àkọsílẹ̀."
+  ],
+  [
+   "A palace of attention.",
+   "Un palais de l’attention.",
+   "一座专注的宫殿。",
+   "注意の宮殿。",
+   "Een paleis van aandacht.",
+   "Ààfin àfiyèsí."
+  ],
+  [
+   "A practice of care.",
+   "Une pratique du soin.",
+   "一种关怀的修习。",
+   "ケアの実践。",
+   "Een beoefening van zorg.",
+   "Ìṣe ìtọ́jú."
+  ],
+  [
+   "An enduring, authored home for Ben Amuwo’s body of work: a cosmos to explore, a record to question, a place to return.",
+   "Une demeure durable et signée pour l’ensemble de l’œuvre de Ben Amuwo : un cosmos à explorer, une notice à interroger, un lieu où revenir.",
+   "Ben Amuwo 全部作品的一个持久、有作者署名的家：可探索的宇宙，可质询的记录，可回归的地方。",
+   "Ben Amuwoの仕事全体のための、長く続く、著者のある家。探索する宇宙、問いかける記録、帰ってくる場所。",
+   "Een blijvend, geauteurd thuis voor het werk van Ben Amuwo: een kosmos om te verkennen, een record om te bevragen, een plek om naar terug te keren.",
+   "Ilé pípẹ́, tí ó ní òǹkọ̀wé, fún gbogbo iṣẹ́ Ben Amuwo: àgbáyé láti ṣàwárí, àkọsílẹ̀ láti bèèrè lọ́wọ́, ibi láti padà sí."
+  ],
+  [
+   "As it really is.",
+   "Tel que c’est vraiment.",
+   "如其实然。",
+   "ありのままに。",
+   "Zoals het werkelijk is.",
+   "Bí ó ṣe rí gan-an."
+  ],
+  [
+   "Beauty is not evidence. A record carries its sources; an interpretation carries its caveats. Editorial acceptance and source verification remain separate.",
+   "La beauté n’est pas une preuve. Une notice porte ses sources ; une interprétation porte ses réserves. L’acceptation éditoriale et la vérification des sources restent distinctes.",
+   "美不是证据。记录带着它的来源；诠释带着它的保留意见。编辑上的接受与来源核对彼此分开。",
+   "美しさは証拠ではありません。記録は出典を、解釈は但し書きを伴います。編集上の承認と出典の確認は別のものです。",
+   "Schoonheid is geen bewijs. Een record draagt zijn bronnen; een interpretatie draagt haar kanttekeningen. Redactionele aanvaarding en broncontrole blijven gescheiden.",
+   "Ẹwà kì í ṣe ẹ̀rí. Àkọsílẹ̀ gbé orísun rẹ̀; ìtumọ̀ gbé ìkìlọ̀ rẹ̀. Ìtẹ́wọ́gbà olóòtú àti àyẹ̀wò orísun yàtọ̀ síra."
+  ],
+  [
+   "A way through.",
+   "Un passage.",
+   "一条通途。",
+   "通り抜ける道。",
+   "Een weg erdoorheen.",
+   "Ọ̀nà kan láti gbà kọjá."
+  ],
+  [
+   "Enter anywhere. Every work is reachable in the reading index, and every original work keeps its own home. Exploration is an invitation, never an obligation.",
+   "Entrez par où vous voulez. Chaque œuvre est accessible dans l’index de lecture, et chaque œuvre originale garde sa propre demeure. L’exploration est une invitation, jamais une obligation.",
+   "从任何地方进入。每部作品都可在阅读索引中找到，每部原作都保有自己的家。探索是邀请，从不是义务。",
+   "どこからでも入れます。どの作品も読書索引から届き、どの原作も自分の家を保ちます。探索は招待であり、義務ではありません。",
+   "Ga overal binnen. Elk werk is te vinden in de leesindex, en elk oorspronkelijk werk houdt zijn eigen thuis. Verkennen is een uitnodiging, nooit een plicht.",
+   "Wọlé láti ibikíbi. A lè dé gbogbo iṣẹ́ nínú atọ́ka kíkà, gbogbo iṣẹ́ àtilẹ̀wá sì ní ilé tirẹ̀. Ìṣàwárí jẹ́ ìpè, kì í ṣe ọ̀ranyàn."
+  ],
+  [
+   "Honour the hands.",
+   "Honorer les mains.",
+   "敬重那些手。",
+   "手に敬意を。",
+   "Eer de handen.",
+   "Bọ̀wọ̀ fún ọwọ́."
+  ],
+  [
+   "Works have authors, communities and predecessors. AI collaborators are named as AI. Specific contributions are recorded only where documented.",
+   "Les œuvres ont des auteurs, des communautés et des prédécesseurs. Les collaborateurs IA sont nommés comme IA. Les contributions précises ne sont enregistrées que là où elles sont documentées.",
+   "作品有作者、社群与前人。AI 合作者被标明为 AI。具体贡献只在有据可查之处记录。",
+   "作品には著者、共同体、先人がいます。AI協力者はAIとして名指されます。具体的な貢献は記録がある場合にのみ記されます。",
+   "Werken hebben auteurs, gemeenschappen en voorgangers. AI-medewerkers worden als AI benoemd. Specifieke bijdragen worden alleen vastgelegd waar ze gedocumenteerd zijn.",
+   "Iṣẹ́ ní òǹkọ̀wé, àwùjọ àti àwọn tí ó ṣáájú. A dárúkọ alábàáṣiṣẹ́ AI gẹ́gẹ́ bí AI. A kọ ìkópa pàtó sílẹ̀ níbi tí ẹ̀rí bá wà nìkan."
+  ],
+  [
+   "Relation, without erasure.",
+   "La relation, sans effacement.",
+   "关系，而不抹除。",
+   "消さずに、関係を。",
+   "Relatie, zonder uitwissing.",
+   "Ìbáṣepọ̀, láìpa ẹnikẹ́ni rẹ́."
+  ],
+  [
+   "The seven realms and the woven sanctuary are an artistic map. Proximity, rings and light imply neither a historical sequence nor an evidential relationship.",
+   "Les sept royaumes et le sanctuaire tissé sont une carte artistique. La proximité, les anneaux et la lumière n’impliquent ni une séquence historique ni un lien de preuve.",
+   "七个领域与编织的圣所是一幅艺术地图。远近、环与光既不意味着历史顺序，也不意味着证据关系。",
+   "七つの領域と織られた聖域は芸術的な地図です。近さや輪や光は、歴史的な順序も証拠の関係も意味しません。",
+   "De zeven rijken en het geweven heiligdom zijn een artistieke kaart. Nabijheid, ringen en licht impliceren geen historische volgorde en geen bewijsrelatie.",
+   "Ìjọba méje àti ibi mímọ́ tí a hun jẹ́ máàpù ọnà. Ìsúnmọ́ra, òrùka àti ìmọ́lẹ̀ kò túmọ̀ sí ìtẹ̀léra ìtàn tàbí ìbáṣepọ̀ ẹ̀rí."
+  ],
+  [
+   "About this expression",
+   "À propos de cette expression",
+   "关于这一表达",
+   "この表現について",
+   "Over deze uitdrukking",
+   "Nípa ìfihàn yìí"
+  ],
+  [
+   "inspires the quiet cosmic atmosphere and care with claims.",
+   "inspire l’atmosphère cosmique et paisible, et le soin apporté aux affirmations.",
+   "启发了宁静的宇宙氛围，以及对待主张的审慎。",
+   "静かな宇宙の雰囲気と、主張への慎重さに着想を与えています。",
+   "inspireert de stille kosmische sfeer en de zorg voor beweringen.",
+   "ló fún wa ní àyíká àgbáyé jẹ́jẹ́ àti ìṣọ́ra nínú ẹ̀tọ́."
+  ],
+  [
+   "THE AUTHOR & THE COLLABORATORS",
+   "L’AUTEUR ET LES COLLABORATEURS",
+   "作者与合作者",
+   "著者と協力者たち",
+   "DE AUTEUR EN DE MEDEWERKERS",
+   "ÒǸKỌ̀WÉ ÀTI ÀWỌN ALÁBÀÁṢIṢẸ́"
+  ],
+  [
+   "Honour all who came before.",
+   "Honorer tous ceux qui sont venus avant.",
+   "敬重所有先行者。",
+   "先に来たすべての人に敬意を。",
+   "Eer allen die voorgingen.",
+   "Bọ̀wọ̀ fún gbogbo àwọn tí ó ṣáájú."
+  ],
+  [
+   "SIGNS THAT DO SOMETHING",
+   "DES SIGNES QUI AGISSENT",
+   "有所作为的符号",
+   "はたらく記号",
+   "TEKENS DIE IETS DOEN",
+   "ÀMÌ TÍ Ń ṢE NǸKAN"
+  ],
+  [
+   "The form carries",
+   "La forme porte",
+   "形式承载着",
+   "形が運ぶのは",
+   "De vorm draagt",
+   "Ìrísí gbé"
+  ],
+  [
+   "the commitment.",
+   "l’engagement.",
+   "承诺。",
+   "約束。",
+   "de toewijding.",
+   "ìlérí náà."
+  ],
+  [
+   "These signs belong to the way the palace is read, inhabited and cared for. Their uses here are distinguished from historical or linguistic claims.",
+   "Ces signes appartiennent à la manière dont le palais est lu, habité et soigné. Leurs usages ici se distinguent de toute affirmation historique ou linguistique.",
+   "这些符号属于宫殿被阅读、居住与照料的方式。它们在此的用法与历史或语言学上的主张有别。",
+   "これらの記号は、宮殿が読まれ、住まわれ、手入れされる仕方に属します。ここでの用法は、歴史的・言語学的な主張とは区別されます。",
+   "Deze tekens horen bij de manier waarop het paleis gelezen, bewoond en verzorgd wordt. Hun gebruik hier staat los van historische of taalkundige beweringen.",
+   "Àwọn àmì yìí jẹ́ ti ọ̀nà tí a ń gbà ka ààfin, gbé inú rẹ̀ àti tọ́jú rẹ̀. Ìlò wọn níbí yàtọ̀ sí ẹ̀tọ́ ìtàn tàbí ti èdè."
+  ],
+  [
+   "Let the record speak.",
+   "Laisser parler la notice.",
+   "让记录说话。",
+   "記録に語らせる。",
+   "Laat het record spreken.",
+   "Jẹ́ kí àkọsílẹ̀ sọ̀rọ̀."
+  ],
+  [
+   "A beautiful sky cannot verify a claim. Sources, scopes, uncertainty and acceptance remain distinct in every reading. The mark appears at the point where a record opens into its provenance.",
+   "Un beau ciel ne peut vérifier une affirmation. Sources, portées, incertitude et acceptation restent distinctes dans chaque lecture. Le signe apparaît là où une notice s’ouvre sur sa provenance.",
+   "美丽的天空无法证实一个主张。来源、范围、不确定性与接受在每次阅读中都彼此分明。这个标记出现在记录向其出处敞开之处。",
+   "美しい空は主張を確かめられません。出典、範囲、不確かさ、承認は、どの読みでも区別されます。この印は、記録が来歴へ開くところに現れます。",
+   "Een mooie hemel kan geen bewering controleren. Bronnen, reikwijdte, onzekerheid en aanvaarding blijven in elke lezing gescheiden. Het teken verschijnt waar een record zich opent naar zijn herkomst.",
+   "Ojú ọ̀run tí ó lẹ́wà kò lè fìdí ẹ̀tọ́ múlẹ̀. Orísun, ààlà, àìdánilójú àti ìtẹ́wọ́gbà ṣì yàtọ̀ síra nínú gbogbo ìkàsí. Àmì náà ń farahàn níbi tí àkọsílẹ̀ ti ṣí sí orísun rẹ̀."
+  ],
+  [
+   "Depth without friction.",
+   "La profondeur sans friction.",
+   "深而无阻。",
+   "摩擦のない深さ。",
+   "Diepte zonder wrijving.",
+   "Ìjìnlẹ̀ láìsí ìdíwọ́."
+  ],
+  [
+   "Nothing must move for the palace to be complete. Still mode rests the decoration; reading stays available. Sound begins only with your choice. Here, restraint is part of the architecture.",
+   "Rien n’a besoin de bouger pour que le palais soit complet. Le mode immobile met le décor au repos ; la lecture reste disponible. Le son ne commence que par votre choix. Ici, la retenue fait partie de l’architecture.",
+   "宫殿无需任何移动便已完整。静止模式让装饰休息，阅读依然可用。声音只在你选择时开始。在这里，克制是建筑的一部分。",
+   "宮殿が完全であるために、何も動く必要はありません。静止モードは装飾を休ませ、読むことはそのまま。音はあなたが選んだときだけ始まります。ここでは、控えめさも建築の一部です。",
+   "Niets hoeft te bewegen om het paleis compleet te maken. De stille stand laat de versiering rusten; lezen blijft mogelijk. Geluid begint alleen als jij kiest. Hier hoort ingetogenheid bij de architectuur.",
+   "Kò sí ohun tí ó gbọ́dọ̀ rìn kí ààfin tó pé. Ìpò ìdákẹ́jẹ́ ń jẹ́ kí ọ̀ṣọ́ sinmi; kíkà ṣì wà. Ohùn ń bẹ̀rẹ̀ nígbà tí o bá yàn nìkan. Níbí, ìkóra-ẹni-níjàánu jẹ́ apá kan ìkọ́lé."
+  ],
+  [
+   "Stillness is on",
+   "L’immobilité est activée",
+   "静止已开启",
+   "静止しています",
+   "Stilte staat aan",
+   "Ìdákẹ́jẹ́ ti tàn"
+  ],
+  [
+   "What holds across every view.",
+   "Ce qui tient à travers chaque vue.",
+   "在每一种视图中都成立的。",
+   "どの表示でも保たれるもの。",
+   "Wat standhoudt in elke weergave.",
+   "Ohun tí ó dúró ṣinṣin nínú gbogbo ìwòye."
+  ],
+  [
+   "Three strokes, one commitment: the same record survives every change of view. Here ≡ marks continuity of the underlying record. This is an editorial use of the sign, not a mathematical identity between traditions or a claim of ancient symbolism.",
+   "Trois traits, un engagement : la même notice survit à chaque changement de vue. Ici, ≡ marque la continuité de la notice sous-jacente. C’est un usage éditorial du signe, non une identité mathématique entre traditions ni une prétention à un symbolisme ancien.",
+   "三笔，一个承诺：同一份记录在每次视图变化中都得以保存。这里的 ≡ 标记底层记录的连续。这是对该符号的编辑性使用，不是传统之间的数学同一，也不是对古老象征的主张。",
+   "三つの線、ひとつの約束。表示がどう変わっても、同じ記録が残る。ここでの ≡ は下にある記録の連続を示します。これは記号の編集上の使い方であり、伝統どうしの数学的同一性でも、古い象徴の主張でもありません。",
+   "Drie strepen, één toewijding: hetzelfde record overleeft elke wisseling van weergave. Hier markeert ≡ de continuïteit van het onderliggende record. Dit is een redactioneel gebruik van het teken, geen wiskundige identiteit tussen tradities en geen claim van oude symboliek.",
+   "Ìlà mẹ́ta, ìlérí kan: àkọsílẹ̀ kan náà ń wà láàyè nínú gbogbo àyípadà ìwòye. Níbí, ≡ ń sàmì sí ìtẹ̀síwájú àkọsílẹ̀ ìsàlẹ̀. Ìlò olóòtú àmì náà ni èyí, kì í ṣe ìdọ́gba ìṣirò láàárín àṣà tàbí ẹ̀tọ́ àmì àtijọ́."
+  ],
+  [
+   "The central sanctuary holds distinct worlds together without making their claims interchangeable. A path between works does not establish a new proposition. Differences and caveats survive the journey.",
+   "Le sanctuaire central tient ensemble des mondes distincts sans rendre leurs affirmations interchangeables. Un chemin entre des œuvres n’établit pas une nouvelle proposition. Les différences et les réserves survivent au voyage.",
+   "中央的圣所把不同的世界聚在一起，却不让它们的主张可以互换。作品之间的小径并不确立新的命题。差异与保留意见在旅途中得以保存。",
+   "中央の聖域は、別々の世界をひとつに抱きながら、その主張を取り替えのきくものにはしません。作品のあいだの道は新しい命題を立てません。違いと但し書きは旅をこえて残ります。",
+   "Het centrale heiligdom houdt verschillende werelden bijeen zonder hun beweringen inwisselbaar te maken. Een pad tussen werken vestigt geen nieuwe stelling. Verschillen en kanttekeningen overleven de reis.",
+   "Ibi mímọ́ àárín di ayé tí ó yàtọ̀ síra mú pọ̀ láì sọ ẹ̀tọ́ wọn di ohun tí a lè pààrọ̀. Ọ̀nà láàárín iṣẹ́ kò fìdí àbá tuntun múlẹ̀. Ìyàtọ̀ àti ìkìlọ̀ ń la ìrìn àjò já."
+  ],
+  [
+   "Care has a provenance.",
+   "Le soin a une provenance.",
+   "关怀有其出处。",
+   "ケアには来歴がある。",
+   "Zorg heeft een herkomst.",
+   "Ìtọ́jú ní orísun."
+  ],
+  [
+   "A way, not a compulsory route.",
+   "Une voie, non un parcours obligé.",
+   "一条道，而非必经之路。",
+   "強いられた経路ではなく、ひとつの道。",
+   "Een weg, geen verplichte route.",
+   "Ọ̀nà kan, kì í ṣe ọ̀nà tí a fi agbára mú."
+  ],
+  [
+   "Seven doors offer different beginnings. None is a rank or a test. Move between a work, its sources and its relationships, or go directly to the complete index.",
+   "Sept portes offrent des commencements différents. Aucune n’est un rang ni une épreuve. Passez d’une œuvre à ses sources et à ses relations, ou allez directement à l’index complet.",
+   "七道门提供不同的开始。没有一道是等级或考验。在作品、来源与关系之间移动，或直接前往完整索引。",
+   "七つの扉が別々の始まりを差しだします。どれも順位でも試験でもありません。作品とその出典と関係のあいだを行き来するか、完全な索引へ直接どうぞ。",
+   "Zeven deuren bieden verschillende beginpunten. Geen ervan is een rang of een test. Beweeg tussen een werk, zijn bronnen en zijn relaties, of ga direct naar de volledige index.",
+   "Ìlẹ̀kùn méje ń fúnni ní ìbẹ̀rẹ̀ tí ó yàtọ̀. Kò sí èyí tí ó jẹ́ ipò tàbí ìdánwò. Rìn láàárín iṣẹ́ kan, orísun rẹ̀ àti ìbáṣepọ̀ rẹ̀, tàbí lọ tààrà sí atọ́ka pípé."
+  ],
+  [
+   "Leave the horizon open.",
+   "Laisser l’horizon ouvert.",
+   "让地平线敞开。",
+   "地平線を開いたままに。",
+   "Laat de horizon open.",
+   "Fi ojú ọ̀run sílẹ̀ ní ṣíṣí."
+  ],
+  [
+   "The palace can grow while its earlier records remain legible. This sign marks an open horizon, not infinite knowledge, an eternal biography or a date assigned to the unknown.",
+   "Le palais peut grandir tandis que ses notices antérieures restent lisibles. Ce signe marque un horizon ouvert, non un savoir infini, une biographie éternelle ou une date attribuée à l’inconnu.",
+   "宫殿可以生长，而早先的记录依然可读。这个符号标记开放的地平线，而不是无限的知识、永恒的传记，或强加给未知的日期。",
+   "宮殿は育ちつづけ、以前の記録も読めるままです。この記号が示すのは開かれた地平線であり、無限の知でも、永遠の伝記でも、未知に与えた日付でもありません。",
+   "Het paleis kan groeien terwijl zijn eerdere records leesbaar blijven. Dit teken markeert een open horizon, geen oneindige kennis, geen eeuwige biografie en geen datum voor het onbekende.",
+   "Ààfin lè dàgbà nígbà tí àwọn àkọsílẹ̀ àtijọ́ rẹ̀ ṣì ṣeé kà. Àmì yìí ń tọ́ka sí ojú ọ̀run ṣíṣí, kì í ṣe ìmọ̀ àìnípẹ̀kun, ìtàn ìgbésí ayé ayérayé, tàbí ọjọ́ tí a fún ohun àìmọ̀."
+  ],
+  [
+   "The author’s stated emphasis",
+   "L’accent déclaré par l’auteur",
+   "作者声明的重心",
+   "著者が述べた強調",
+   "De door de auteur genoemde nadruk",
+   "Ìtẹnumọ́ tí òǹkọ̀wé sọ"
+  ],
+  [
+   "Keep truth answerable.",
+   "Garder la vérité responsable.",
+   "让真理可被追问。",
+   "真理を問い返せるものに。",
+   "Houd waarheid aanspreekbaar.",
+   "Jẹ́ kí òtítọ́ ṣeé bèèrè lọ́wọ́."
+  ],
+  [
+   "Here the word returns us to a practical commitment: distinguish evidence, doubt and creation. It accompanies 如實 without asserting that their linguistic or philosophical histories are identical.",
+   "Ici, le mot nous ramène à un engagement pratique : distinguer la preuve, le doute et la création. Il accompagne 如實 sans prétendre que leurs histoires linguistiques ou philosophiques sont identiques.",
+   "在这里，这个词把我们带回一个实践的承诺：区分证据、怀疑与创造。它与如實相伴，而不断言二者的语言史或哲学史相同。",
+   "ここでこの語は、実践的な約束へ私たちを戻します。証拠と疑いと創造を区別すること。如實に寄り添いますが、両者の言語史や哲学史が同じだとは主張しません。",
+   "Hier brengt het woord ons terug bij een praktische toewijding: onderscheid bewijs, twijfel en schepping. Het vergezelt 如實 zonder te beweren dat hun taalkundige of filosofische geschiedenissen gelijk zijn.",
+   "Níbí, ọ̀rọ̀ náà dá wa padà sí ìlérí ìṣe: ya ẹ̀rí, iyèméjì àti ìṣẹ̀dá sọ́tọ̀. Ó ń bá 如實 rìn láì sọ pé ìtàn èdè tàbí ìmọ̀-ọgbọ́n wọn jẹ́ ọ̀kan náà."
+  ],
+  [
+   "The galaxy-like light is an artistic treatment of a Lorenz attractor and procedural stellar clusters. It is neither a telescope image nor evidence for a cosmological or spiritual claim.",
+   "La lumière en forme de galaxie est un traitement artistique d’un attracteur de Lorenz et d’amas stellaires procéduraux. Ce n’est ni une image de télescope ni une preuve d’une affirmation cosmologique ou spirituelle.",
+   "那银河般的光，是对洛伦兹吸引子与程序生成星团的艺术处理。它既不是望远镜图像，也不是任何宇宙学或灵性主张的证据。",
+   "銀河のような光は、ローレンツ・アトラクタと手続き的な星団を芸術的に扱ったものです。望遠鏡の画像でも、宇宙論的・霊的な主張の証拠でもありません。",
+   "Het sterrenstelselachtige licht is een artistieke bewerking van een Lorenz-attractor en procedurele sterrenhopen. Het is geen telescoopbeeld en geen bewijs voor een kosmologische of spirituele bewering.",
+   "Ìmọ́lẹ̀ tí ó dàbí ìràwọ̀ gbogbo jẹ́ iṣẹ́ ọnà lórí Lorenz attractor àti àkójọ ìràwọ̀ tí kọ̀ǹpútà ṣe. Kì í ṣe àwòrán awò-ìwòràwọ̀, bẹ́ẹ̀ ni kì í ṣe ẹ̀rí fún ẹ̀tọ́ àgbáyé tàbí ti ẹ̀mí."
+  ],
+  [
+   "evidence",
+   "preuve",
+   "证据",
+   "証拠",
+   "bewijs",
+   "ẹ̀rí"
+  ],
+  [
+   "interaction",
+   "interaction",
+   "交互",
+   "相互作用",
+   "interactie",
+   "ìbáṣepọ̀"
+  ],
+  [
+   "connection",
+   "lien",
+   "联系",
+   "つながり",
+   "verband",
+   "ìsopọ̀"
+  ],
+  [
+   "credit",
+   "crédit",
+   "署名",
+   "功績",
+   "erkenning",
+   "ìyìn"
+  ],
+  [
+   "invariant",
+   "invariant",
+   "不变量",
+   "不変量",
+   "invariant",
+   "aláìyípadà"
+  ],
+  [
+   "unfinishedness",
+   "inachèvement",
+   "未完成",
+   "未完",
+   "onvoltooidheid",
+   "àìparí"
+  ],
+  [
+   "A proposed house mark",
+   "Une marque maison proposée",
+   "拟议的家徽",
+   "提案中の家紋",
+   "Een voorgesteld huismerk",
+   "Àmì ilé tí a dábàá"
+  ],
+  [
+   "Editorial navigation",
+   "Navigation éditoriale",
+   "编辑导航",
+   "編集上の案内",
+   "Redactionele navigatie",
+   "Ìtọ́sọ́nà olóòtú"
+  ],
+  [
+   "informed by CANON VII",
+   "inspirée par le CANON VII",
+   "依据正典第七条",
+   "正典 VII に基づく",
+   "geïnformeerd door CANON VII",
+   "tí ÌLÀNÀ VII tọ́ sọ́nà"
+  ],
+  [
+   "Editorial motif",
+   "Motif éditorial",
+   "编辑母题",
+   "編集上のモチーフ",
+   "Redactioneel motief",
+   "Àmì-ìtàn olóòtú"
+  ],
+  [
+   "Characters become constellations. Meaning unfolds through the histories, translations and relationships of words.",
+   "Les caractères deviennent des constellations. Le sens se déploie à travers les histoires, les traductions et les relations des mots.",
+   "汉字化为星座。意义在词语的历史、翻译与关系中展开。",
+   "文字は星座になる。意味は、言葉の歴史と翻訳と関係を通して開かれていく。",
+   "Tekens worden sterrenbeelden. Betekenis ontvouwt zich door de geschiedenissen, vertalingen en verbanden van woorden.",
+   "Lẹ́tà di ìràwọ̀. Ìtumọ̀ ń ṣípayá nípasẹ̀ ìtàn, ìtúmọ̀ àti ìbáṣepọ̀ ọ̀rọ̀."
+  ],
+  [
+   "A library, a gift, a community. Small acts of care make a world more inhabitable.",
+   "Une bibliothèque, un don, une communauté. De petits gestes de soin rendent un monde plus habitable.",
+   "一座图书馆，一份礼物，一个社群。细小的关怀让世界更宜居。",
+   "図書館、贈りもの、共同体。小さなケアが世界を住みやすくする。",
+   "Een bibliotheek, een gave, een gemeenschap. Kleine daden van zorg maken een wereld bewoonbaarder.",
+   "Ilé-ìkàwé, ẹ̀bùn, àwùjọ. Ìṣe ìtọ́jú kékeré ń mú ayé dára láti gbé."
+  ],
+  [
+   "Studios, companions and imagined worlds. A room for things that have not finished becoming.",
+   "Des ateliers, des compagnons et des mondes imaginés. Une salle pour ce qui n’a pas fini de devenir.",
+   "工作室、伙伴与想象的世界。一间留给尚未完成生成之物的屋子。",
+   "工房、仲間、想像の世界。まだなりきっていないもののための部屋。",
+   "Ateliers, metgezellen en verbeelde werelden. Een kamer voor dingen die nog niet klaar zijn met worden.",
+   "Ilé-iṣẹ́, alábàárìn àti ayé àròsọ. Yàrá fún àwọn nǹkan tí kò tíì parí dídà."
+  ],
+  [
+   "Writing, fragments and traces of attention. A place to return to what has been thought, felt and made.",
+   "L’écriture, des fragments et des traces d’attention. Un lieu pour revenir à ce qui a été pensé, ressenti et fait.",
+   "书写、碎片与专注的痕迹。一个回到曾经所想、所感、所作之处的地方。",
+   "書くこと、断片、注意の痕跡。考え、感じ、作ったものへ帰る場所。",
+   "Schrijven, fragmenten en sporen van aandacht. Een plek om terug te keren naar wat gedacht, gevoeld en gemaakt is.",
+   "Ìkọ̀wé, àjákù àti àmì àfiyèsí. Ibi láti padà sí ohun tí a ti rò, tí a ti nímọ̀lára, tí a sì ti ṣe."
+  ],
+  [
+   "Attention takes a form. A game, a structure, a returning: thought becomes something we can inhabit.",
+   "L’attention prend forme. Un jeu, une structure, un retour : la pensée devient un lieu habitable.",
+   "专注成形。一场游戏、一个结构、一次回归：思想成为我们能够居住的东西。",
+   "注意が形をとる。遊び、構造、帰還。思考は住めるものになる。",
+   "Aandacht krijgt vorm. Een spel, een structuur, een terugkeer: denken wordt iets waarin we kunnen wonen.",
+   "Àfiyèsí gbé ìrísí wọ̀. Eré kan, ìgbékalẹ̀ kan, ìpadàbọ̀ kan: èrò di ohun tí a lè gbé inú rẹ̀."
+  ],
+  [
+   "The echo walk, in a tongue",
+   "La promenade des échos, dans une langue",
+   "在一种语言里漫游回声",
+   "ある言葉で歩く、こだまの散歩",
+   "De echowandeling, in een tong",
+   "Ìrìn àtúnkọ, ní èdè kan"
+  ],
+  [
+   "Wander the lore with its verse in the language you are learning. The English waits behind each line and appears only when you ask for it.",
+   "Parcourez la légende avec ses vers dans la langue que vous apprenez. L’anglais attend derrière chaque ligne et n’apparaît que si vous le demandez.",
+   "用你正在学习的语言漫游传说的诗行。英文在每一行后面等待，只在你请求时出现。",
+   "学んでいる言語で、伝承の詩行をさまよう。英語はそれぞれの行のうしろで待ち、頼んだときだけ現れます。",
+   "Dwaal door de overlevering met haar verzen in de taal die je leert. Het Engels wacht achter elke regel en verschijnt alleen als je erom vraagt.",
+   "Rìn kiri nínú ìtàn pẹ̀lú ẹsẹ rẹ̀ ní èdè tí o ń kọ́. Gẹ̀ẹ́sì ń dúró lẹ́yìn ìlà kọ̀ọ̀kan, yóò sì farahàn nígbà tí o bá béèrè nìkan."
+  ],
+  [
+   "Character roots",
+   "Racines des caractères",
+   "字根",
+   "文字の根",
+   "Wortels van tekens",
+   "Gbòǹgbò lẹ́tà"
+  ],
+  [
+   "Each motif’s glyph opens into its forms: traditional, simplified and Japanese, with pinyin and kana. 燈 becomes 灯 in two of the three; the palace would show why, from cited dictionaries only.",
+   "Le glyphe de chaque motif s’ouvre sur ses formes : traditionnelle, simplifiée et japonaise, avec pinyin et kana. 燈 devient 灯 dans deux des trois ; le palais montrerait pourquoi, à partir de dictionnaires cités uniquement.",
+   "每个母题的字展开为它的各种字形：繁体、简体与日文，附拼音与假名。燈在三者中的两者里写作灯；宫殿只依据有出处的词典说明原因。",
+   "各モチーフの文字が、その形へひらく。繁体字・簡体字・日本の字体に、ピンインと仮名を添えて。燈は三つのうち二つで灯になる。その理由は、出典のある辞書だけをもとに示す。",
+   "Het teken van elk motief opent zich in zijn vormen: traditioneel, vereenvoudigd en Japans, met pinyin en kana. 燈 wordt 灯 in twee van de drie; het paleis zou laten zien waarom, alleen uit geciteerde woordenboeken.",
+   "Lẹ́tà àmì-ìtàn kọ̀ọ̀kan ń ṣí sí ìrísí rẹ̀: ti àtijọ́, ti a mú rọrùn àti ti Japan, pẹ̀lú pinyin àti kana. 燈 di 灯 nínú méjì nínú mẹ́ta; ààfin yóò fi ìdí rẹ̀ hàn láti inú ìwé-atúmọ̀ tí a tọ́ka sí nìkan."
+  ],
+  [
+   "The tone garden",
+   "Le jardin des tons",
+   "声调花园",
+   "声調の庭",
+   "De toontuin",
+   "Ọgbà ohùn"
+  ],
+  [
+   "Yorùbá tone marks drawn as a melody of low, mid and high, so the ear learns what the accents carry. Waits for a native reviewer before anything is built.",
+   "Les tons du yoruba dessinés comme une mélodie de bas, moyen et haut, pour que l’oreille apprenne ce que portent les accents. Attend une relecture native avant toute construction.",
+   "把约鲁巴语的声调符号画成低、中、高的旋律，让耳朵学会重音所承载的。建造之前，先等待母语审校者。",
+   "ヨルバ語の声調記号を、低・中・高の旋律として描き、耳がアクセントの運ぶものを覚えるように。何かを作る前に、母語の校閲者を待ちます。",
+   "Yorùbá-toontekens getekend als een melodie van laag, midden en hoog, zodat het oor leert wat de accenten dragen. Wacht op een moedertaalcontrole voordat er iets gebouwd wordt.",
+   "Àmì ohùn Yorùbá tí a yà bí orin ohùn ìsàlẹ̀, àárín àti òkè, kí etí lè kọ́ ohun tí àmì ń gbé. Ó ń dúró de olùyẹ̀wò abínibí kí a tó kọ́ ohunkóhun."
+  ],
+  [
+   "The proverb room",
+   "La salle des proverbes",
+   "谚语之室",
+   "ことわざの部屋",
+   "De spreekwoordenkamer",
+   "Yàrá òwe"
+  ],
+  [
+   "Òwe, spreekwoorden, proverbes, 成语 and ことわざ that Ben chooses, each with its source and a plain translation. None invented, none paraphrased as if quoted.",
+   "Òwe, spreekwoorden, proverbes, 成语 et ことわざ choisis par Ben, chacun avec sa source et une traduction simple. Aucun inventé, aucun paraphrasé comme s’il était cité.",
+   "由 Ben 挑选的 òwe、spreekwoorden、proverbes、成语与ことわざ，每一条都附来源与平实的翻译。不杜撰，也不把转述当作引文。",
+   "Benが選ぶòwe、spreekwoorden、proverbes、成语、そしてことわざ。それぞれに出典と素直な訳を添えて。創作せず、引用のように言い換えることもしない。",
+   "Òwe, spreekwoorden, proverbes, 成语 en ことわざ die Ben kiest, elk met bron en een eenvoudige vertaling. Geen verzonnen, geen geparafraseerd alsof het een citaat is.",
+   "Òwe, spreekwoorden, proverbes, 成语 àti ことわざ tí Ben yàn, ọ̀kọ̀ọ̀kan pẹ̀lú orísun rẹ̀ àti ìtúmọ̀ tí ó rọrùn. Kò sí èyí tí a hùmọ̀, kò sí èyí tí a tún sọ bí ẹni pé a fà á yọ."
+  ],
+  [
+   "Fading glosses",
+   "Gloses qui s’effacent",
+   "渐隐的注释",
+   "薄れていくルビ",
+   "Vervagende glossen",
+   "Àlàyé tí ń rọ̀"
+  ],
+  [
+   "Glosses grow quieter on phrases you have already met, remembered only on this device and never shown as a number.",
+   "Les gloses se font plus discrètes sur les phrases déjà rencontrées, mémorisées seulement sur cet appareil et jamais affichées comme un nombre.",
+   "你已遇见过的短语，注释会渐渐安静；只记在这台设备上，从不显示为数字。",
+   "すでに出会った言葉では、ルビが静かになる。この端末にだけ記憶され、数字として示されることはない。",
+   "Glossen worden stiller bij zinnen die je al tegenkwam, alleen onthouden op dit apparaat en nooit als getal getoond.",
+   "Àlàyé ń dákẹ́ díẹ̀díẹ̀ lórí gbólóhùn tí o ti pàdé, a ń rántí rẹ̀ lórí ẹ̀rọ yìí nìkan, a kò sì fi hàn bí nọ́ńbà láé."
+  ],
+  [
+   "Speak it back",
+   "Le redire",
+   "说回来",
+   "声に出して返す",
+   "Zeg het terug",
+   "Sọ ọ́ padà"
+  ],
+  [
+   "Hear a glossary word in the browser’s own voices, where the device has them. Nothing is recorded, uploaded or graded.",
+   "Entendre un mot du glossaire avec les voix du navigateur, quand l’appareil en a. Rien n’est enregistré, envoyé ni noté.",
+   "在设备具备的情况下，用浏览器自带的声音听一个词。不录音、不上传、不评分。",
+   "端末にあれば、ブラウザ自身の声で用語を聞く。録音も、送信も、採点もしない。",
+   "Hoor een woord uit de woordenlijst in de eigen stemmen van de browser, als het apparaat die heeft. Er wordt niets opgenomen, geüpload of beoordeeld.",
+   "Gbọ́ ọ̀rọ̀ inú àkójọ ní ohùn aṣàwákiri fúnra rẹ̀, níbi tí ẹ̀rọ bá ní wọn. A kò gba ohùn sílẹ̀, a kò fi ránṣẹ́, a kò sì fún un ní máàkì."
+  ],
+  [
+   "Every thread rises to where it belongs.",
+   "Chaque fil s’élève jusqu’à sa place.",
+   "每一条线都升到它所属之处。",
+   "どの糸も、その居場所まで昇っていく。",
+   "Elke draad stijgt naar waar hij hoort.",
+   "Gbogbo okùn ń gòkè sí ibi tí ó yẹ."
+  ],
+  [
+   "Each work, a world.",
+   "Chaque œuvre, un monde.",
+   "每部作品，一个世界。",
+   "作品ごとに、ひとつの世界。",
+   "Elk werk, een wereld.",
+   "Iṣẹ́ kọ̀ọ̀kan, ayé kan."
+  ],
+  [
+   "The form carries the commitment.",
+   "La forme porte l’engagement.",
+   "形式承载着承诺。",
+   "形が約束を運ぶ。",
+   "De vorm draagt de toewijding.",
+   "Ìrísí gbé ìlérí náà."
+  ],
+  [
+   "Where the forest begins to dream.",
+   "Là où la forêt commence à rêver.",
+   "在森林开始做梦的地方。",
+   "森が夢を見はじめるところ。",
+   "Waar het bos begint te dromen.",
+   "Níbi tí igbó ti bẹ̀rẹ̀ sí í lá àlá."
+  ],
+  [
+   "Relation without erasure.",
+   "La relation sans effacement.",
+   "关系而不抹除。",
+   "消さずに関係を。",
+   "Relatie zonder uitwissing.",
+   "Ìbáṣepọ̀ láìpa ẹnikẹ́ni rẹ́."
+  ],
+  [
+   "LORE OF THE GROVES",
+   "LÉGENDES DES BOSQUETS",
+   "林地的传说",
+   "森の伝承",
+   "OVERLEVERING VAN DE BOSJES",
+   "ÌTÀN ÀWỌN IGBÓ"
+  ],
+  [
+   "MYTH",
+   "MYTHE",
+   "神话",
+   "神話",
+   "MYTHE",
+   "ÀRÒSỌ"
+  ],
+  [
+   "A PIECE OF LORE",
+   "UNE LÉGENDE",
+   "一段传说",
+   "ひとつの伝承",
+   "EEN STUK OVERLEVERING",
+   "ÌTÀN KAN"
+  ],
+  [
+   "AI",
+   "IA",
+   "AI",
+   "AI",
+   "AI",
+   "AI"
+  ],
+  [
+   "Care is expressed through accurate credit, the preservation of each work’s own home, and attention to the people who made it possible. AI collaborators are identified as AI; no contribution is invented to make the pattern prettier.",
+   "Le soin s’exprime par un crédit exact, la préservation de la demeure propre à chaque œuvre, et l’attention aux personnes qui l’ont rendue possible. Les collaborateurs IA sont identifiés comme IA ; aucune contribution n’est inventée pour embellir le motif.",
+   "关怀体现在准确的署名、对每部作品自己的家的保存，以及对促成它的人们的关注。AI 合作者被标明为 AI；不为让图案更好看而杜撰任何贡献。",
+   "ケアは、正確な功績の表示、それぞれの作品の家を守ること、それを可能にした人々への注意として表れます。AI協力者はAIと明示し、模様を美しくするために貢献を作り出すことはしません。",
+   "Zorg blijkt uit nauwkeurige erkenning, het behoud van het eigen thuis van elk werk, en aandacht voor de mensen die het mogelijk maakten. AI-medewerkers worden als AI benoemd; geen bijdrage wordt verzonnen om het patroon mooier te maken.",
+   "Ìtọ́jú ń farahàn nínú ìyìn tí ó péye, pípa ilé iṣẹ́ kọ̀ọ̀kan mọ́, àti àfiyèsí sí àwọn tí ó mú un ṣeéṣe. A dá alábàáṣiṣẹ́ AI mọ̀ gẹ́gẹ́ bí AI; a kò hùmọ̀ ìkópa kankan láti mú àpẹẹrẹ lẹ́wà sí i."
+  ],
+  [
+   "Silence is the default. Still mode stops decorative animation. The palace is self-contained and makes no third-party requests while you explore. The listening room carries the existing Rushi playlist across every chamber, only when you choose to play it.",
+   "Le silence est la règle. Le mode immobile arrête l’animation décorative. Le palais est autonome et n’envoie aucune requête à des tiers pendant votre exploration. La salle d’écoute porte la liste de lecture de Rushi à travers chaque chambre, seulement si vous choisissez de la jouer.",
+   "默认是寂静。静止模式会停止装饰性动画。宫殿自成一体，你探索时不向任何第三方发出请求。聆听之室会把现有的如实播放列表带到每一个室，但只在你选择播放时。",
+   "既定は静けさです。静止モードは装飾的な動きを止めます。宮殿は自己完結しており、探索中に第三者へのリクエストを行いません。聴く部屋は、あなたが再生を選んだときだけ、既存のRushiのプレイリストをどの部屋にも運びます。",
+   "Stilte is de standaard. De stille stand stopt decoratieve animatie. Het paleis is op zichzelf staand en doet geen verzoeken aan derden terwijl je verkent. De luisterkamer draagt de bestaande Rushi-afspeellijst door elke kamer, alleen als jij kiest om te spelen.",
+   "Ìdákẹ́jẹ́ ni àṣà. Ìpò ìdákẹ́jẹ́ ń dá ìṣípòpadà ọ̀ṣọ́ dúró. Ààfin dá dúró fúnra rẹ̀, kò sì béèrè nǹkan lọ́wọ́ ẹnikẹ́ta nígbà tí o bá ń ṣàwárí. Yàrá ìgbọ́ràn ń gbé àkójọ orin Rushi káàkiri gbogbo yàrá, kìkì nígbà tí o bá yàn láti ṣe é."
+  ]
+ ]
+}

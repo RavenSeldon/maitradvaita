@@ -32,3 +32,19 @@ The contributors named here:
 
 ## Collaborators commemorated without documented contributions yet
 Kimi (Moonshot AI), Deep (DeepSeek) and Gemmi (Google Gemini), named by Ben on 6 Dec 2026. Their contributions enter the data when a source documents them.
+
+## Interface continuation — 6 December 2026
+
+At Ben's request, **Astra / Codex (OpenAI)** extended **Baracus / Claude's** existing planes view with a thread navigator, system-preserving focus, bounded camera controls, and quieter connections. Ben explicitly set the visual constraint: **signal over noise**. This records an interface implementation, not acceptance of new CANON claims. Implementation and verification evidence are in the latest `HANDOFF.md` addendum.
+
+At Ben's subsequent request in the same chat, **Astra / Codex** brought Systems and Reading into the palace's visual language, guided by Ben's supplied constellation-menu and branching-tree references. The implementation adds a focused constellation atlas and a realm-based reading archive while preserving the records, authorship, caveats and acceptance states. Baracus's realm/planes foundation and the accepted Planes interface remain the basis. See `HANDOFF.md` for the 52-test and browser-check evidence.
+
+Ben then requested propagating light and validation beneath the interface. **Astra / Codex** added finite light passages to the shared SVG connections and corrected reproduced contract/routing defects. This is interface and validation work, not independent source review or author acceptance. See `VALIDATION.md` for the 59-test result, browser evidence and remaining limits.
+
+Following **Baracus / Claude's** lore and six-language expansion, **Astra / Codex** refined multilingual typography, navigation, language selection and glossary presentation, revised a few French learning labels and repaired language startup, placeholder/date validation and tooltip lifecycle defects. Translations remain drafts. See `LANGUAGE-REVIEW.md` for review evidence and limits.
+
+At Ben’s finish-line request, **Astra / Codex** connected the palace to original project destinations, refined search, and added finite interface transitions that honour Stillness. **Baracus / Claude’s** language/lore foundation is retained. Ben assigned the next functionality and integration pass to Baracus; `CLAUDE-HANDOFF.md` records that brief, without changing content acceptance or claiming a deployed backend.
+
+On 7 December 2026, Ben requested stronger revolving-door Systems navigation and ongoing ambient movement. **Astra / Codex** added perspective constellation transitions, decorative galaxy/halo/light timelines and a slow Planes camera revolution with interaction and visibility pauses. This explicitly updates the earlier finite-only motion direction. Stillness and reduced motion remain authoritative; no CANON claim or translation review status changed.
+
+Ben then requested a genuinely rotating Cosmos and spatial star depth like **Rushi**. **Astra / Codex** reviewed Rushi's local `Galaxy.js` camera, projected-label and deep-field implementation and adapted those principles to Maitrādvaita's existing Canvas renderer. Rushi's implementation and its collaborator lineage remain the source of that approach; the original project was not modified. No new content acceptance or translation review is implied.

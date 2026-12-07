@@ -1,0 +1,133 @@
+{
+  "checkedOn": "2026-12-06",
+  "checkedBy": "Astra / Codex",
+  "scope": "HTTP reachability, redirects and returned page titles only; not research verification or author acceptance. Sīdus E0-A was additionally opened in Chromium and rendered its result headings.",
+  "observations": [
+    {
+      "url": "https://maitradvaita.com/",
+      "status": 200,
+      "final": "https://maitradvaita-com.l.ink/",
+      "title": "A Brand New Domain!"
+    },
+    {
+      "url": "https://maitrism.com/",
+      "status": 200,
+      "final": "https://maitrism.com/",
+      "title": "Maitrism · 如實 Rushi — Chinese Characters as a Navigable Cosmos"
+    },
+    {
+      "url": "https://ravenseldon.github.io/Rushi/",
+      "status": 200,
+      "final": "https://maitrism.com/",
+      "title": "Maitrism · 如實 Rushi — Chinese Characters as a Navigable Cosmos"
+    },
+    {
+      "url": "https://sidus.quest/#/results/e0-a",
+      "status": 200,
+      "final": "https://sidus.quest/#/results/e0-a",
+      "title": "Sīdus — Towards Metarepresentational Ecology"
+    },
+    {
+      "url": "https://sidus.quest/research/e0-b",
+      "status": 200,
+      "final": "https://sidus.quest/research/e0-b",
+      "title": "What Does a Monitoring Signal Represent? — Sīdus E0-B | Ben Amuwo"
+    },
+    {
+      "url": "https://sidus.quest/research/e1",
+      "status": 200,
+      "final": "https://sidus.quest/research/e1",
+      "title": "Several Useful Monitors, One Finite Budget — Sīdus E1 RC4 | Ben Amuwo"
+    },
+    {
+      "url": "https://benamuwo.me/schrodingers_civ/atlas/",
+      "status": 200,
+      "final": "https://benamuwo.me/schrodingers_civ/atlas/",
+      "title": "Claim Transmission Atlas — Schrödinger’s Civilization"
+    },
+    {
+      "url": "https://benamuwo.me/schrodingers_civ/audit/",
+      "status": 200,
+      "final": "https://benamuwo.me/schrodingers_civ/audit/",
+      "title": "Who is speaking when a Worker speaks? — Schrödinger’s Civilization"
+    },
+    {
+      "url": "https://benamuwo.me/schrodingers_civ/tale/",
+      "status": 200,
+      "final": "https://benamuwo.me/schrodingers_civ/tale/",
+      "title": "The Translator’s Tale; or, Schrödinger’s Cat’s Tail — Schrödinger’s Civilization"
+    },
+    {
+      "url": "https://benamuwo.me/seventh-seat/paper/",
+      "status": 200,
+      "final": "https://benamuwo.me/seventh-seat/paper/",
+      "title": "The Seventh Seat — The paper"
+    },
+    {
+      "url": "https://ravenseldon.github.io/stillpoint-chess/",
+      "status": 200,
+      "final": "https://ravenseldon.github.io/stillpoint-chess/",
+      "title": "Stillpoint: First Light"
+    },
+    {
+      "url": "https://bookworm.guide/",
+      "status": 200,
+      "final": "https://bookworm.guide/",
+      "title": "Bookworm: Little Library Finder"
+    },
+    {
+      "url": "https://benamuwo.me/microcosmos",
+      "status": 200,
+      "final": "https://benamuwo.me/microcosmos/",
+      "title": "The Dark Microcosmos"
+    },
+    {
+      "url": "https://sidus.quest/",
+      "status": 200,
+      "final": "https://sidus.quest/",
+      "title": "Sīdus — Towards Metarepresentational Ecology"
+    },
+    {
+      "url": "https://benamuwo.me/quiet-signal/",
+      "status": 200,
+      "final": "https://benamuwo.me/quiet-signal/",
+      "title": "The Quiet Signal — a playable experiment"
+    },
+    {
+      "url": "https://hatchery.world/",
+      "status": 200,
+      "final": "https://www.hatchery.world/",
+      "title": "The Hatchery · Field Guide, Volumes I–IV"
+    },
+    {
+      "url": "https://benamuwo.me/",
+      "status": 200,
+      "final": "https://benamuwo.me/",
+      "title": "Home - Ben Amuwo's Neurascape"
+    },
+    {
+      "url": "https://benamuwo.me/schrodingers_civ/",
+      "status": 200,
+      "final": "https://benamuwo.me/schrodingers_civ/",
+      "title": "Schrödinger’s Civilization — Schrödinger’s Civilization"
+    },
+    {
+      "url": "https://humanproject.vercel.app/",
+      "status": 200,
+      "final": "https://humanproject.vercel.app/",
+      "title": "The HUMA-N Project Donation Drive Scrapbook"
+    },
+    {
+      "url": "https://benamuwo.me/first-notice/",
+      "status": 200,
+      "final": "https://benamuwo.me/first-notice/",
+      "title": "First Notice"
+    },
+    {
+      "url": "https://benamuwo.me/seventh-seat/",
+      "status": 200,
+      "final": "https://benamuwo.me/seventh-seat/",
+      "title": "The Seventh Seat · Observatory"
+    }
+  ]
+}
