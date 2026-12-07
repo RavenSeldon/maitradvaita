@@ -18,7 +18,7 @@ test('manifests: every work has a chamber entry; music is opt-in and self-hosted
 
 test('Article IV: every AI collaborator is named as AI, with its system', () => {
   const ai = data.nodes.filter((n) => n.kind === 'contributor' && n.as === 'ai');
-  assert.deepEqual(ai.map((n) => n.id).sort(), ['baracus', 'deep', 'gemmi', 'kimi', 'sol-astra']);
+  assert.deepEqual(ai.map((n) => n.id).sort(), ['baracus', 'deep', 'gemmi', 'kimi', 'sol-astra', 'workers-federation']);
   for (const n of ai) assert.ok(n.system);
 });
 

@@ -140,6 +140,38 @@
       "drafted": "baracus",
       "asOf": "2026-12-06",
       "reviewedAt": "2026-12-06"
+    },
+    {
+      "id": "workers-federation",
+      "kind": "contributor",
+      "as": "ai",
+      "title": "The Workers’ Federation",
+      "system": "Language-model instances in temporary work roles; the Atlas paper does not name the models",
+      "summary": "The AI research colleagues credited in the Atlas paper’s author contributions.",
+      "basis": {
+        "type": "public_role",
+        "source": "schrociv-atlas-paper"
+      },
+      "time": {
+        "datePrecision": "unknown"
+      },
+      "cites": [
+        {
+          "source": "schrociv-atlas-paper",
+          "locator": "Author Contributions",
+          "checked": {
+            "on": "2026-12-07",
+            "by": "baracus",
+            "edition": "https://benamuwo.me/schrodingers_civ/atlas/paper/",
+            "note": "The Workers’ Federation (AI research colleagues) materially assisted"
+          }
+        }
+      ],
+      "status": "WORKING",
+      "verification": "source",
+      "drafted": "baracus",
+      "asOf": "2026-12-07",
+      "reviewedAt": "2026-12-07"
     }
   ]
 }

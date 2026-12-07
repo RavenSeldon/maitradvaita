@@ -97,6 +97,58 @@
       "drafted": "baracus",
       "asOf": "2026-12-06",
       "reviewedAt": "2026-12-06"
+    },
+    {
+      "id": "concept-minded-language",
+      "kind": "concept",
+      "title": "Minded language",
+      "summary": "Vocabulary that ascribes mind, will, character or personhood to computational systems.",
+      "time": {
+        "datePrecision": "unknown"
+      },
+      "cites": [
+        {
+          "source": "schrociv-audit-paper",
+          "locator": "Abstract",
+          "checked": {
+            "on": "2026-12-07",
+            "by": "baracus",
+            "edition": "https://benamuwo.me/schrodingers_civ/audit/paper/",
+            "note": "vocabulary that ascribes mind, will, character or personhood to computational systems"
+          }
+        }
+      ],
+      "status": "WORKING",
+      "verification": "source",
+      "drafted": "baracus",
+      "asOf": "2026-12-07",
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "id": "method-subject-relation-gate",
+      "kind": "method",
+      "title": "Subject-relation gate",
+      "summary": "A word counts only when it is predicated of the agents, models or system described. Technical homonyms such as “worker node” or “grace window” are set aside.",
+      "time": {
+        "datePrecision": "unknown"
+      },
+      "cites": [
+        {
+          "source": "schrociv-audit-paper",
+          "locator": "§2 Background and §3.3",
+          "checked": {
+            "on": "2026-12-07",
+            "by": "baracus",
+            "edition": "https://benamuwo.me/schrodingers_civ/audit/paper/",
+            "note": "a hit qualifies only when the lexeme is predicated of the agents, models or system being described"
+          }
+        }
+      ],
+      "status": "WORKING",
+      "verification": "source",
+      "drafted": "baracus",
+      "asOf": "2026-12-07",
+      "reviewedAt": "2026-12-07"
     }
   ]
 }

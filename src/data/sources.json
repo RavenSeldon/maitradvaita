@@ -149,6 +149,42 @@
       "title": "Schrödinger's Civilization — Minded-Language Audit (project page)",
       "url": "https://benamuwo.me/schrodingers_civ/audit/",
       "kind": "project-page"
+    },
+    {
+      "key": "schrociv-atlas-paper",
+      "title": "Schrödinger's Civilization — How Faithfully Did the Press Transmit the Record? (Atlas paper, derived reading edition)",
+      "url": "https://benamuwo.me/schrodingers_civ/atlas/paper/",
+      "kind": "paper"
+    },
+    {
+      "key": "schrociv-atlas-explorer",
+      "title": "Schrödinger's Civilization — Claim Transmission Atlas explorer",
+      "url": "https://benamuwo.me/schrodingers_civ/atlas/",
+      "kind": "project-page"
+    },
+    {
+      "key": "schrociv-audit-paper",
+      "title": "Schrödinger's Civilization — Who is speaking when a Worker speaks? (Audit paper, derived reading edition)",
+      "url": "https://benamuwo.me/schrodingers_civ/audit/paper/",
+      "kind": "paper"
+    },
+    {
+      "key": "schrociv-tale-index",
+      "title": "Schrödinger's Civilization — The Translator's Tale, chapter index",
+      "url": "https://benamuwo.me/schrodingers_civ/tale/",
+      "kind": "project-page"
+    },
+    {
+      "key": "schrociv-tale-prologue",
+      "title": "Schrödinger's Civilization — The Translator's Tale, Prologue: Before the Constellations",
+      "url": "https://benamuwo.me/schrodingers_civ/tale/prologue/",
+      "kind": "project-page"
+    },
+    {
+      "key": "schrociv-web-repo",
+      "title": "SchroCivWeb (publication site repository)",
+      "url": "https://github.com/RavenSeldon/SchroCivWeb",
+      "kind": "repository"
     }
   ]
 }

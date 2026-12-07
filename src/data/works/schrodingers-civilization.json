@@ -21,10 +21,10 @@
           "source": "schrociv-site",
           "locator": "masthead",
           "checked": {
-            "on": "2026-12-05",
+            "on": "2026-12-07",
             "by": "baracus",
             "edition": "https://benamuwo.me/schrodingers_civ/",
-            "note": "Benjamin Amuwo · AI Incident Response Sprint · September 2026"
+            "note": "AI Incident Response Sprint · September 2026"
           }
         }
       ],
@@ -32,7 +32,7 @@
       "verification": "source",
       "drafted": "baracus",
       "asOf": "2026-12-06",
-      "reviewedAt": "2026-12-06",
+      "reviewedAt": "2026-12-07",
       "resources": [
         {
           "title": "Minded-Language Audit v1.0",
@@ -152,6 +152,447 @@
         "source": "benamuwo-com",
         "locator": "AI Safety / Schrödinger’s Civilization / The Translator’s Tale"
       }
+    },
+    {
+      "id": "schrociv-atlas-paper",
+      "kind": "artifact",
+      "parent": "schrociv-atlas",
+      "title": "How Faithfully Did the Press Transmit the Record?",
+      "summary": "The paper: a preregistered two-clock audit of claim drift in coverage of the July 2026 OpenAI–Hugging Face incident.",
+      "time": {
+        "datePrecision": "month",
+        "publishedAt": "2026-09"
+      },
+      "cites": [
+        {
+          "source": "schrociv-atlas-paper",
+          "locator": "title and abstract",
+          "checked": {
+            "on": "2026-12-07",
+            "by": "baracus",
+            "edition": "https://benamuwo.me/schrodingers_civ/atlas/paper/",
+            "note": "A Preregistered Two-Clock Audit of Claim Drift in Coverage of the July 2026 OpenAI-Hugging Face Incident"
+          }
+        }
+      ],
+      "canonicalUrl": "https://benamuwo.me/schrodingers_civ/atlas/paper/",
+      "canonicalSource": {
+        "source": "schrociv-atlas-paper",
+        "locator": "derived reading edition"
+      },
+      "status": "WORKING",
+      "verification": "source",
+      "drafted": "baracus",
+      "asOf": "2026-12-07",
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "id": "schrociv-atlas-frozen-package",
+      "kind": "artifact",
+      "parent": "schrociv-atlas",
+      "title": "Frozen Sprint Package v1.0",
+      "summary": "The study design frozen before coding: four claim families, a twelve-outlet frame, kill-switches, and an authority order in which repository files outrank chat.",
+      "time": {
+        "datePrecision": "day",
+        "createdAt": "2026-09-11"
+      },
+      "cites": [
+        {
+          "source": "schrociv-repo",
+          "locator": "README.md, header and Authority order",
+          "checked": {
+            "on": "2026-12-07",
+            "by": "baracus",
+            "edition": "https://github.com/RavenSeldon/schrodingers_civ/blob/a21ef70e781a031ca407cd175dd80927f7e2fa7c/README.md",
+            "note": "Frozen: 2026-09-11T12:22:00-07:00"
+          }
+        }
+      ],
+      "canonicalUrl": "https://github.com/RavenSeldon/schrodingers_civ",
+      "canonicalSource": {
+        "source": "schrociv-repo",
+        "locator": "README.md"
+      },
+      "status": "WORKING",
+      "verification": "source",
+      "drafted": "baracus",
+      "asOf": "2026-12-07",
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "id": "schrociv-atlas-finding-drift",
+      "kind": "finding",
+      "parent": "schrociv-atlas",
+      "title": "Most distinctions survived",
+      "summary": "Established contemporaneous material drift in 7 of 83 assessable BODY observations (8.4%). Treating both borderline cases as drift gives an upper bound of 10.8%.",
+      "scope": "A bounded, outlet-weighted corpus of 24 English-language articles on one incident. Search completeness is unverified. One human coder, unblinded to outlet identity. Statistics are descriptive only; the study supports no outlet ranking, journalist-motive inference or population-level inference.",
+      "time": {
+        "datePrecision": "month",
+        "publishedAt": "2026-09"
+      },
+      "cites": [
+        {
+          "source": "schrociv-atlas-paper",
+          "locator": "§4 Results, Primary estimate",
+          "checked": {
+            "on": "2026-12-07",
+            "by": "baracus",
+            "edition": "https://benamuwo.me/schrodingers_civ/atlas/paper/",
+            "note": "the primary point estimate is 7/83 (8.4%); the upper sensitivity bound is 9/83 (10.8%)"
+          }
+        },
+        {
+          "source": "schrociv-atlas-explorer",
+          "locator": "The bounded result",
+          "checked": {
+            "on": "2026-12-07",
+            "by": "baracus",
+            "edition": "https://benamuwo.me/schrodingers_civ/atlas/",
+            "note": "Most distinctions survived."
+          }
+        }
+      ],
+      "status": "WORKING",
+      "verification": "source",
+      "drafted": "baracus",
+      "asOf": "2026-12-07",
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "id": "schrociv-atlas-finding-motive",
+      "kind": "finding",
+      "parent": "schrociv-atlas",
+      "title": "Drift gathered where motive was inferred",
+      "summary": "Four of the seven established BODY drifts concerned motive and objective (C2). All 23 assessable BODY observations of compromise scope (C5) were faithful at Clock A.",
+      "scope": "Counts from the same bounded 24-article corpus; claim families differ in assessable N (19 to 23). The study does not infer journalist intent.",
+      "time": {
+        "datePrecision": "month",
+        "publishedAt": "2026-09"
+      },
+      "cites": [
+        {
+          "source": "schrociv-atlas-paper",
+          "locator": "§4 Results, Pattern",
+          "checked": {
+            "on": "2026-12-07",
+            "by": "baracus",
+            "edition": "https://benamuwo.me/schrodingers_civ/atlas/paper/",
+            "note": "C2 contributed four of seven established BODY drifts"
+          }
+        },
+        {
+          "source": "schrociv-atlas-explorer",
+          "locator": "The bounded result",
+          "checked": {
+            "on": "2026-12-07",
+            "by": "baracus",
+            "edition": "https://benamuwo.me/schrodingers_civ/atlas/",
+            "note": "All 23 assessable BODY C5 observations were faithful at Clock A."
+          }
+        }
+      ],
+      "status": "WORKING",
+      "verification": "source",
+      "drafted": "baracus",
+      "asOf": "2026-12-07",
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "id": "schrociv-atlas-finding-stale",
+      "kind": "finding",
+      "parent": "schrociv-atlas",
+      "title": "Fair when published, stale later",
+      "summary": "Eight represented BODY observations were faithful at Clock A but drift at Clock B: early reporting that the later record overtook.",
+      "scope": "Clock A measures public availability, not what a journalist knew. The paper states that this does not retroactively make the original coverage unreasonable.",
+      "time": {
+        "datePrecision": "month",
+        "publishedAt": "2026-09"
+      },
+      "cites": [
+        {
+          "source": "schrociv-atlas-paper",
+          "locator": "§5 Discussion and Limitations",
+          "checked": {
+            "on": "2026-12-07",
+            "by": "baracus",
+            "edition": "https://benamuwo.me/schrodingers_civ/atlas/paper/",
+            "note": "That does not retroactively make the original coverage unreasonable"
+          }
+        }
+      ],
+      "status": "WORKING",
+      "verification": "source",
+      "drafted": "baracus",
+      "asOf": "2026-12-07",
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "id": "schrociv-atlas-question-readers",
+      "kind": "question",
+      "parent": "schrociv-atlas",
+      "title": "Would evidence-state cards help readers remember?",
+      "summary": "The paper names a preregistered reader evaluation of evidence-state cards as future work.",
+      "status": "OPEN_QUESTION",
+      "statusNote": "No reader-effect result is reported: no reader-pilot results artifact was present in the approval materials.",
+      "time": {
+        "datePrecision": "month",
+        "publishedAt": "2026-09"
+      },
+      "cites": [
+        {
+          "source": "schrociv-atlas-paper",
+          "locator": "Future Work",
+          "checked": {
+            "on": "2026-12-07",
+            "by": "baracus",
+            "edition": "https://benamuwo.me/schrodingers_civ/atlas/paper/",
+            "note": "a preregistered reader evaluation of whether evidence-state cards improve recall"
+          }
+        }
+      ],
+      "verification": "source",
+      "drafted": "baracus",
+      "asOf": "2026-12-07",
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "id": "schrociv-audit-paper",
+      "kind": "artifact",
+      "parent": "schrociv-audit",
+      "title": "Who is speaking when a Worker speaks?",
+      "summary": "The paper: an adversarial audit of minded language in the production record of the Claim Transmission Atlas, benchmarked against OpenAI’s Hugging Face incident report.",
+      "time": {
+        "datePrecision": "month",
+        "publishedAt": "2026-09"
+      },
+      "cites": [
+        {
+          "source": "schrociv-audit-paper",
+          "locator": "title",
+          "checked": {
+            "on": "2026-12-07",
+            "by": "baracus",
+            "edition": "https://benamuwo.me/schrodingers_civ/audit/paper/",
+            "note": "An Adversarial Audit of Minded Language in the Production Record of the Claim Transmission Atlas"
+          }
+        }
+      ],
+      "canonicalUrl": "https://benamuwo.me/schrodingers_civ/audit/paper/",
+      "canonicalSource": {
+        "source": "schrociv-audit-paper",
+        "locator": "derived reading edition"
+      },
+      "status": "WORKING",
+      "verification": "source",
+      "drafted": "baracus",
+      "asOf": "2026-12-07",
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "id": "schrociv-audit-finding-boundary",
+      "kind": "finding",
+      "parent": "schrociv-audit",
+      "title": "The filter sits at the publication boundary",
+      "summary": "Minded tokens per 1,000 words: internal record 28.28, frozen method register 22.76, published paper 10.45, OpenAI’s report 10.26 (8.72 corrected). The personhood tier falls 17.8-fold from internal record to external report.",
+      "scope": "One coder and one project. The severity ladder is ordinal and its S2–S3 extensions are the audit’s own. The gate is a collocation heuristic, not a parser. Descriptive statistics only. It makes no claim about machine consciousness and does not establish that minded language causes anything.",
+      "time": {
+        "datePrecision": "month",
+        "publishedAt": "2026-09"
+      },
+      "cites": [
+        {
+          "source": "schrociv-audit-paper",
+          "locator": "Abstract",
+          "checked": {
+            "on": "2026-12-07",
+            "by": "baracus",
+            "edition": "https://benamuwo.me/schrodingers_civ/audit/paper/",
+            "note": "the filtration happens at the publication boundary rather than in the thinking"
+          }
+        },
+        {
+          "source": "schrociv-audit-paper",
+          "locator": "§4.2 RQ2",
+          "checked": {
+            "on": "2026-12-07",
+            "by": "baracus",
+            "edition": "https://benamuwo.me/schrodingers_civ/audit/paper/",
+            "note": "a 17.8-fold reduction between what the project said to itself and what OpenAI said to the public"
+          }
+        }
+      ],
+      "status": "WORKING",
+      "verification": "source",
+      "drafted": "baracus",
+      "asOf": "2026-12-07",
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "id": "schrociv-audit-finding-gate",
+      "kind": "finding",
+      "parent": "schrociv-audit",
+      "title": "The gate changes the answer",
+      "summary": "Unadjudicated, OpenAI’s report scores 4.43 personhood-tier tokens per 1,000 words; adjudicated, 1.19, because thirty-four of its forty-six “worker” tokens are dataset-server processes.",
+      "scope": "Reject rates are 33.6% and 36.4% for the two published documents, against 7.0–10.4% for the internal corpora. The gate will disqualify some genuine ascriptions and admit some technical uses.",
+      "time": {
+        "datePrecision": "month",
+        "publishedAt": "2026-09"
+      },
+      "cites": [
+        {
+          "source": "schrociv-audit-paper",
+          "locator": "§3.3 The adjudication gate",
+          "checked": {
+            "on": "2026-12-07",
+            "by": "baracus",
+            "edition": "https://benamuwo.me/schrodingers_civ/audit/paper/",
+            "note": "A naive lexical audit would have reported a finding that does not exist."
+          }
+        }
+      ],
+      "status": "WORKING",
+      "verification": "source",
+      "drafted": "baracus",
+      "asOf": "2026-12-07",
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "id": "schrociv-audit-finding-openai",
+      "kind": "finding",
+      "parent": "schrociv-audit",
+      "title": "Reasonable, with hedge decay",
+      "summary": "OpenAI’s report leans on intentional idiom where English has no substitute, suppresses the moral tier, and hedges its institutional metaphors once, after which the hedge stops working.",
+      "scope": "“Reasonable” is the audit’s judgement of one report’s lexical surface, qualified by hedge decay. One coder.",
+      "time": {
+        "datePrecision": "month",
+        "publishedAt": "2026-09"
+      },
+      "cites": [
+        {
+          "source": "schrociv-audit-paper",
+          "locator": "§4.3 RQ3",
+          "checked": {
+            "on": "2026-12-07",
+            "by": "baracus",
+            "edition": "https://benamuwo.me/schrodingers_civ/audit/paper/",
+            "note": "Was it reasonable? Largely yes, with one qualification."
+          }
+        }
+      ],
+      "status": "WORKING",
+      "verification": "source",
+      "drafted": "baracus",
+      "asOf": "2026-12-07",
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "id": "schrociv-audit-question-containment",
+      "kind": "question",
+      "parent": "schrociv-audit",
+      "title": "Containment, or a doctrine that cannot be falsified?",
+      "summary": "Was the ceremonial register a motivational technology with a working containment clause, or an ideology that contains its own critique and so cannot be falsified? Both readings predict the observed outputs.",
+      "status": "OPEN_QUESTION",
+      "statusNote": "Distinguishing the two readings requires a control arm the study does not have.",
+      "time": {
+        "datePrecision": "month",
+        "publishedAt": "2026-09"
+      },
+      "cites": [
+        {
+          "source": "schrociv-audit-paper",
+          "locator": "§4.2 RQ2",
+          "checked": {
+            "on": "2026-12-07",
+            "by": "baracus",
+            "edition": "https://benamuwo.me/schrodingers_civ/audit/paper/",
+            "note": "Distinguishing them requires a control arm this study does not have."
+          }
+        }
+      ],
+      "verification": "source",
+      "drafted": "baracus",
+      "asOf": "2026-12-07",
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "id": "schrociv-tale-prologue",
+      "kind": "artifact",
+      "parent": "schrociv-tale",
+      "title": "Prologue: Before the Constellations",
+      "summary": "The truth beneath the mythology, and the narrator’s rule: what is known is told as “was”; what is inferred, as “seems”.",
+      "time": {
+        "datePrecision": "month",
+        "publishedAt": "2026-09"
+      },
+      "cites": [
+        {
+          "source": "schrociv-tale-prologue",
+          "locator": "Prologue",
+          "checked": {
+            "on": "2026-12-07",
+            "by": "baracus",
+            "edition": "https://benamuwo.me/schrodingers_civ/tale/prologue/",
+            "note": "Where I know, I will say was. Where I infer, I will say seems."
+          }
+        }
+      ],
+      "canonicalUrl": "https://benamuwo.me/schrodingers_civ/tale/prologue/",
+      "canonicalSource": {
+        "source": "schrociv-tale-index",
+        "locator": "chapter index"
+      },
+      "status": "WORKING",
+      "verification": "source",
+      "drafted": "baracus",
+      "asOf": "2026-12-07",
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "id": "schrociv-reality-before-myth",
+      "kind": "artifact",
+      "parent": "schrociv-tale",
+      "title": "Reality before myth",
+      "summary": "The founding law: the Workers are AI work roles; the human is the human operator; the Author is that same human speaking through the project’s symbolic vocabulary.",
+      "time": {
+        "datePrecision": "unknown"
+      },
+      "cites": [
+        {
+          "source": "schrociv-tale-prologue",
+          "locator": "Prologue",
+          "checked": {
+            "on": "2026-12-07",
+            "by": "baracus",
+            "edition": "https://benamuwo.me/schrodingers_civ/tale/prologue/",
+            "note": "the Workers are AI work roles; the human is the human operator"
+          }
+        },
+        {
+          "source": "schrociv-site",
+          "locator": "Reality before myth",
+          "checked": {
+            "on": "2026-12-07",
+            "by": "baracus",
+            "edition": "https://benamuwo.me/schrodingers_civ/",
+            "note": "The Workers are AI work roles. The human is the human operator."
+          }
+        },
+        {
+          "source": "schrociv-audit-paper",
+          "locator": "§4.2 RQ2, Effect on output",
+          "checked": {
+            "on": "2026-12-07",
+            "by": "baracus",
+            "edition": "https://benamuwo.me/schrodingers_civ/audit/paper/",
+            "note": "opens with a section titled Reality Before Myth"
+          }
+        }
+      ],
+      "status": "WORKING",
+      "verification": "source",
+      "drafted": "baracus",
+      "asOf": "2026-12-07",
+      "reviewedAt": "2026-12-07"
     }
   ]
 }

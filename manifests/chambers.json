@@ -1,8 +1,132 @@
 {
   "_doc": "One entry per work. depth: landmark (a knot in the field) → planned → deep (an inhabitable chamber). Adding a work = its data file + one entry here. No engine change.",
   "chambers": [
-    { "id": "schrodingers-civilization", "work": "schrodingers-civilization", "depth": "planned", "grammar": "triad", "phase": "02",
-      "reason": "The work presents itself as three ways in: the Record (Atlas), the Register (Audit) and the Tale." },
+    {
+      "id": "schrodingers-civilization",
+      "work": "schrodingers-civilization",
+      "depth": "deep",
+      "grammar": "triad",
+      "phase": "02",
+      "reason": "The work presents itself as three ways in: the Record (Atlas), the Register (Audit) and the Tale.",
+      "rooms": [
+        {
+          "id": "record",
+          "label": "The Record",
+          "node": "schrociv-atlas",
+          "invitation": "Read the claims on two clocks: what was public then, and what was known later."
+        },
+        {
+          "id": "register",
+          "label": "The Register",
+          "node": "schrociv-audit",
+          "invitation": "Listen to how the work spoke about its machines, and where that speech was filtered."
+        },
+        {
+          "id": "tale",
+          "label": "The Tale",
+          "node": "schrociv-tale",
+          "invitation": "Hear the story the work tells about itself, with the facts kept more fiercely than the poetry.",
+          "passages": {
+            "source": "schrociv-tale-index",
+            "locator": "chapter index",
+            "items": [
+              {
+                "title": "Prologue · Before The Constellations",
+                "url": "https://benamuwo.me/schrodingers_civ/tale/prologue/"
+              },
+              {
+                "title": "I · The Author And The Lowly Human",
+                "url": "https://benamuwo.me/schrodingers_civ/tale/the-author-and-the-lowly-human/"
+              },
+              {
+                "title": "II · Head Office",
+                "url": "https://benamuwo.me/schrodingers_civ/tale/head-office/"
+              },
+              {
+                "title": "III · The Acquisition Workers",
+                "url": "https://benamuwo.me/schrodingers_civ/tale/the-acquisition-workers/"
+              },
+              {
+                "title": "IV · The Watchers",
+                "url": "https://benamuwo.me/schrodingers_civ/tale/the-watchers/"
+              },
+              {
+                "title": "V · The D-line And The Machinery Of Human Judgment",
+                "url": "https://benamuwo.me/schrodingers_civ/tale/the-d-line-and-the-machinery-of-human-judgment/"
+              },
+              {
+                "title": "VI · The Lowly Human Codes",
+                "url": "https://benamuwo.me/schrodingers_civ/tale/the-lowly-human-codes/"
+              },
+              {
+                "title": "VII · Worker E, Who Was Not Allowed To Know",
+                "url": "https://benamuwo.me/schrodingers_civ/tale/worker-e-who-was-not-allowed-to-know/"
+              },
+              {
+                "title": "VIII · Disagreement",
+                "url": "https://benamuwo.me/schrodingers_civ/tale/disagreement/"
+              },
+              {
+                "title": "IX · Worker F At The Gate Of Results",
+                "url": "https://benamuwo.me/schrodingers_civ/tale/worker-f-at-the-gate-of-results/"
+              },
+              {
+                "title": "X · Worker F-2",
+                "url": "https://benamuwo.me/schrodingers_civ/tale/worker-f-2/"
+              },
+              {
+                "title": "XI · The Artist",
+                "url": "https://benamuwo.me/schrodingers_civ/tale/the-artist/"
+              },
+              {
+                "title": "XII · Head Office Returns To The Repository",
+                "url": "https://benamuwo.me/schrodingers_civ/tale/head-office-returns-to-the-repository/"
+              },
+              {
+                "title": "XIII · The Valiant And The Last Gates",
+                "url": "https://benamuwo.me/schrodingers_civ/tale/the-valiant-and-the-last-gates/"
+              },
+              {
+                "title": "XIV · Those Who Stand Half-seen",
+                "url": "https://benamuwo.me/schrodingers_civ/tale/those-who-stand-half-seen/"
+              },
+              {
+                "title": "XV · Immortalization",
+                "url": "https://benamuwo.me/schrodingers_civ/tale/immortalization/"
+              },
+              {
+                "title": "XVI · The Song Of Head Office",
+                "url": "https://benamuwo.me/schrodingers_civ/tale/the-song-of-head-office/"
+              },
+              {
+                "title": "XVII · The Song Of The Valiant",
+                "url": "https://benamuwo.me/schrodingers_civ/tale/the-song-of-the-valiant/"
+              },
+              {
+                "title": "XVIII · The Song Of The Author",
+                "url": "https://benamuwo.me/schrodingers_civ/tale/the-song-of-the-author/"
+              },
+              {
+                "title": "XIX · The Story Of The Lowly Human",
+                "url": "https://benamuwo.me/schrodingers_civ/tale/the-story-of-the-lowly-human/"
+              },
+              {
+                "title": "XX · And Then I Awoke",
+                "url": "https://benamuwo.me/schrodingers_civ/tale/and-then-i-awoke/"
+              },
+              {
+                "title": "XXI · Constellations",
+                "url": "https://benamuwo.me/schrodingers_civ/tale/constellations/"
+              },
+              {
+                "title": "Epilogue · Per Aspera",
+                "url": "https://benamuwo.me/schrodingers_civ/tale/epilogue/"
+              }
+            ]
+          }
+        }
+      ]
+    },
     { "id": "sidus", "work": "sidus", "depth": "planned", "grammar": "nested", "phase": "03",
       "reason": "A research programme of nested experiments; each resolves into controls, hypotheses, outcomes and rival explanations." },
     { "id": "seventh-seat", "work": "seventh-seat", "depth": "landmark", "grammar": "asymmetric",

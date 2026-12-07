@@ -1213,6 +1213,196 @@
       "drafted": "baracus",
       "asOf": "2026-12-06",
       "reviewedAt": "2026-12-06"
+    },
+    {
+      "id": "tale-documents-atlas",
+      "family": "DOCUMENTARY",
+      "subtype": "documents",
+      "from": "schrociv-tale",
+      "to": "schrociv-atlas",
+      "note": "The Tale is a history of the Claim Transmission Atlas, and of the people who carried it.",
+      "cites": [
+        {
+          "source": "schrociv-tale-index",
+          "locator": "subtitle",
+          "checked": {
+            "on": "2026-12-07",
+            "by": "baracus",
+            "edition": "https://benamuwo.me/schrodingers_civ/tale/",
+            "note": "A History of the Claim Transmission Atlas, and of the People Who Carried It"
+          }
+        }
+      ],
+      "status": "WORKING",
+      "verification": "source",
+      "drafted": "baracus",
+      "asOf": "2026-12-07",
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "id": "audit-discusses-atlas",
+      "family": "DOCUMENTARY",
+      "subtype": "discusses",
+      "from": "schrociv-audit",
+      "to": "schrociv-atlas",
+      "note": "The Audit turns the Atlas’s deferred minded-language instrument, D-023, on the Atlas’s own production record.",
+      "cites": [
+        {
+          "source": "schrociv-audit-paper",
+          "locator": "Abstract",
+          "checked": {
+            "on": "2026-12-07",
+            "by": "baracus",
+            "edition": "https://benamuwo.me/schrodingers_civ/audit/paper/",
+            "note": "the sidecar specified but never executed in Claim Transmission Atlas v1.0"
+          }
+        }
+      ],
+      "status": "WORKING",
+      "verification": "source",
+      "drafted": "baracus",
+      "asOf": "2026-12-07",
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "id": "audit-discusses-reality-before-myth",
+      "family": "DOCUMENTARY",
+      "subtype": "discusses",
+      "from": "schrociv-audit",
+      "to": "schrociv-reality-before-myth",
+      "note": "The Audit reads the containment clause as something a purely lexical count would have missed.",
+      "cites": [
+        {
+          "source": "schrociv-audit-paper",
+          "locator": "§4.2 RQ2, Effect on output",
+          "checked": {
+            "on": "2026-12-07",
+            "by": "baracus",
+            "edition": "https://benamuwo.me/schrodingers_civ/audit/paper/",
+            "note": "what a purely lexical audit would have missed, is that the ritual register arrived with an explicit containment clause"
+          }
+        }
+      ],
+      "status": "WORKING",
+      "verification": "source",
+      "drafted": "baracus",
+      "asOf": "2026-12-07",
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "id": "audit-openai-discusses-atlas-motive",
+      "family": "DOCUMENTARY",
+      "subtype": "discusses",
+      "from": "schrociv-audit-finding-openai",
+      "to": "schrociv-atlas-finding-motive",
+      "note": "The Audit ties OpenAI’s suppressed moral tier to the Atlas finding that press drift concentrated on motive.",
+      "cites": [
+        {
+          "source": "schrociv-audit-paper",
+          "locator": "§4.3 RQ3",
+          "checked": {
+            "on": "2026-12-07",
+            "by": "baracus",
+            "edition": "https://benamuwo.me/schrodingers_civ/audit/paper/",
+            "note": "since motive was where press drift concentrated"
+          }
+        }
+      ],
+      "status": "WORKING",
+      "verification": "source",
+      "drafted": "baracus",
+      "asOf": "2026-12-07",
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "id": "audit-names-minded-language",
+      "family": "DOCUMENTARY",
+      "subtype": "names_concept",
+      "from": "schrociv-audit",
+      "to": "concept-minded-language",
+      "note": "The Audit defines minded language and measures it in four tiers.",
+      "cites": [
+        {
+          "source": "schrociv-audit-paper",
+          "locator": "Abstract",
+          "checked": {
+            "on": "2026-12-07",
+            "by": "baracus",
+            "edition": "https://benamuwo.me/schrodingers_civ/audit/paper/",
+            "note": "We audit minded language"
+          }
+        }
+      ],
+      "status": "WORKING",
+      "verification": "source",
+      "drafted": "baracus",
+      "asOf": "2026-12-07",
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "id": "audit-uses-subject-relation-gate",
+      "family": "METHODOLOGICAL",
+      "subtype": "uses_method",
+      "from": "schrociv-audit",
+      "to": "method-subject-relation-gate",
+      "note": "Every candidate hit passes the subject-relation gate before it is counted.",
+      "cites": [
+        {
+          "source": "schrociv-audit-paper",
+          "locator": "Abstract",
+          "checked": {
+            "on": "2026-12-07",
+            "by": "baracus",
+            "edition": "https://benamuwo.me/schrodingers_civ/audit/paper/",
+            "note": "All candidate hits pass an adjudication gate implementing D-023’s subject-relation rule"
+          }
+        }
+      ],
+      "status": "WORKING",
+      "verification": "source",
+      "drafted": "baracus",
+      "asOf": "2026-12-07",
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "id": "workers-federation-contributed-atlas",
+      "family": "CONTRIBUTION",
+      "subtype": "contributed",
+      "from": "workers-federation",
+      "to": "schrociv-atlas",
+      "note": "Acquisition support, tooling, blind-model coding, analysis engineering, visualization, quality assurance, verification and drafting. The human researcher is responsible for the submitted claims.",
+      "cites": [
+        {
+          "source": "schrociv-atlas-paper",
+          "locator": "Author Contributions",
+          "checked": {
+            "on": "2026-12-07",
+            "by": "baracus",
+            "edition": "https://benamuwo.me/schrodingers_civ/atlas/paper/",
+            "note": "The human researcher is responsible for the submitted claims."
+          }
+        }
+      ],
+      "status": "WORKING",
+      "verification": "source",
+      "drafted": "baracus",
+      "asOf": "2026-12-07",
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "id": "tale-prologue-boundary-reading",
+      "family": "ORIGINAL_INTERPRETATION",
+      "subtype": "philosophical_reading",
+      "from": "schrociv-tale-prologue",
+      "to": "schrociv-audit-finding-boundary",
+      "note": "The Tale keeps its boundary inside the telling: “was” for what is known, “seems” for what is inferred. The Audit found the project kept its boundary at publication. Read together, the Tale is a third place where the line is drawn.",
+      "caveat": "Proposed by Baracus and awaiting Ben’s acceptance. The Audit measured the production record, the method register and the paper; it did not study the Tale’s prose, and no finding about the Tale follows from it.",
+      "cites": [],
+      "verification": "unchecked",
+      "status": "WORKING",
+      "drafted": "baracus",
+      "asOf": "2026-12-07",
+      "reviewedAt": "2026-12-07"
     }
   ]
 }
