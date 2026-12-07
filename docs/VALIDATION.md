@@ -126,3 +126,6 @@ Schrödinger's Civilization takes its site's lavender accent (`#d0bce9`), panel 
 
 ## 2026-12-07 · Room to breathe
 Ben made this a binding vow: every map gives its labels space. The shared stage is now 760×520, and rows are sized to their labels. Branches pass behind labels through a soft knockout. A new test measures all 44 local maps: no labels crowd each other, no label sits on another star, and nothing leaves the stage. 95 tests and 6 browser checks pass. Systems, workspace and chamber maps were checked at 1440, 390 and 320 px.
+
+## 2026-12-07 · Cosmic navigation
+The header, bottom dock, tabs and explorer now share the constellations' language: fading filaments instead of ruled lines, a glass orbit for the five views, view glyphs drawn like small constellations, and one star under the current view. Motion is limited to hover and focus. Touch targets stay at 44 px. 95 tests pass, and 14 browser checks pass at widths from 1440 down to 320 px, including dock clearance and language widths.

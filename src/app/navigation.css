@@ -1,0 +1,89 @@
+/* The palace's frame, in the constellation's own language: hairline filaments
+   that fade at their ends, a glass orbit for the views, a single star beneath
+   where you are. Hover and focus only; nothing loops. */
+:root {
+  --filament: linear-gradient(90deg, transparent, #d8bf8c4d 22%, #b7a4e83d 62%, transparent);
+  --orbit-glass: #090b10d9;
+  --orbit-edge: linear-gradient(100deg, #d8bf8c4a, #b7a4e833 42%, #8fb8e22e 68%, #d8bf8c4a);
+  --star-core: #fff0cc;
+}
+
+/* The header: a filament instead of a ruled line. */
+.masthead, .workspace-active .masthead { border-bottom: 0; }
+.masthead::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--filament); pointer-events: none; }
+.workspace-active .masthead { background: linear-gradient(180deg, #030405f2, #050609e6); backdrop-filter: blur(14px); }
+.masthead nav > a { position: relative; color: #b9b5ad; letter-spacing: .03em; }
+.masthead nav > a::after { content: ''; position: absolute; left: 10%; right: 10%; bottom: 8px; height: 1px; background: linear-gradient(90deg, transparent, #d8bf8c, transparent); opacity: 0; transform: scaleX(.4); transition: opacity .3s, transform .3s; }
+.masthead nav > a:is(:hover, :focus-visible)::after { opacity: .8; transform: none; }
+.masthead nav > a:is(:hover, :focus-visible) { color: #f3e8cf; }
+.brand-star { text-shadow: 0 0 18px #d8bf8c55; }
+
+/* Search and music share the orbit's glass edge. */
+#search-open, .music-controls { border: 1px solid transparent; border-radius: 999px; background: linear-gradient(var(--orbit-glass), var(--orbit-glass)) padding-box, var(--orbit-edge) border-box; }
+#search-open:is(:hover, :focus-visible) { background: radial-gradient(circle at 24px 50%, #d8bf8c1c, transparent 70%) padding-box, linear-gradient(100deg, #d8bf8c99, #b7a4e866) border-box; box-shadow: 0 0 22px #d8bf8c14; }
+.music-controls { display: inline-flex; align-items: center; padding: 0 4px 0 8px; }
+.music-controls button { border: 0; background: transparent; }
+.masthead nav .music-controls { border-left: 1px solid transparent; }
+
+/* The dock: no bar, only space fading into the page, a filament and a glass orbit. */
+.wayfinder, .workspace-active .wayfinder { border-top: 0; backdrop-filter: none; background: linear-gradient(0deg, #030406f7 0%, #030406e6 52%, #03040600 100%); }
+.wayfinder::before { content: ''; position: absolute; left: 6%; right: 6%; top: 10px; height: 1px; background: var(--filament); opacity: .55; pointer-events: none; }
+.view-switch, .workspace-active .view-switch {
+  padding: 5px; gap: 2px; border: 1px solid transparent; border-radius: 999px;
+  background: linear-gradient(var(--orbit-glass), var(--orbit-glass)) padding-box, var(--orbit-edge) border-box;
+  backdrop-filter: blur(16px) saturate(1.15); box-shadow: 0 14px 44px #000b, inset 0 1px 0 #ffffff08;
+}
+.view-switch a, .workspace-active .view-switch a { position: relative; border: 0; border-radius: 999px; padding: 9px 17px; gap: 9px; color: #a8a9b0; letter-spacing: .03em; }
+.view-switch a:hover { color: #f3e8cf; background: radial-gradient(ellipse at 50% 120%, #d8bf8c1a, transparent 72%); }
+.view-switch a[aria-current] { color: #f6e9c9; background: radial-gradient(ellipse at 50% 115%, #d8bf8c33, transparent 70%), #d8bf8c08; box-shadow: inset 0 0 0 1px #d8bf8c2e; }
+/* Where you are: one star and its flare, as on the maps. */
+.view-switch a[aria-current]::before { content: ''; position: absolute; left: 50%; bottom: 3px; width: 26px; height: 1px; transform: translateX(-50%); background: linear-gradient(90deg, transparent, #fff0cc99, transparent); }
+.view-switch a[aria-current]::after { content: ''; position: absolute; left: 50%; bottom: 2px; width: 3px; height: 3px; border-radius: 50%; transform: translateX(-50%); background: var(--star-core); box-shadow: 0 0 6px 1px #d8bf8c; }
+.view-switch a > span[lang] { font-size: 17px; line-height: 1; }
+.nav-glyph { width: 19px; height: 19px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; opacity: .85; }
+.nav-glyph .nav-spark { fill: currentColor; stroke: none; }
+.view-switch a[aria-current] .nav-glyph { opacity: 1; color: #f0d9a4; filter: drop-shadow(0 0 4px #d8bf8c88); }
+.view-switch a[aria-current] .nav-glyph .nav-spark { fill: var(--star-core); }
+
+/* The principles and the display controls: quiet glass, the same edge. */
+.footer-motto, .workspace-active .footer-motto { color: #cbbd99; letter-spacing: .14em; }
+.footer-motto > span { color: transparent; width: 3px; height: 3px; border-radius: 50%; background: #d8bf8c66; font-size: 0; align-self: center; }
+.footer-motto a:is(:hover, :focus-visible) { color: #f3e8cf; text-shadow: 0 0 12px #d8bf8c66; }
+.lang-controls select, .display-controls button { border: 1px solid #ffffff14; border-radius: 999px; background-color: #090b10b3; backdrop-filter: blur(12px); }
+.display-controls button { padding: 8px 14px; min-height: 44px; color: #b3b1aa; }
+.display-controls button:is(:hover, :focus-visible), .lang-controls select:is(:hover, :focus-visible) { border-color: #d8bf8c55; color: #f3e8cf; }
+.display-controls button[aria-pressed="true"], .display-controls button[aria-expanded="true"] { border-color: #d8bf8c66; color: #f0dfb6; box-shadow: inset 0 0 12px #d8bf8c14; }
+
+/* Tabs: a filament crowns the open record. */
+.workspace-active #workspace-tabs { background: #07090dcc; backdrop-filter: blur(12px); border-bottom: 0; box-shadow: inset 0 -1px 0 #bcb8ac14; }
+.overview-tab, .workspace-tab { position: relative; border-right: 0; }
+.overview-tab + .workspace-tab::before, .workspace-tab + .workspace-tab::before { content: ''; position: absolute; left: 0; top: 30%; bottom: 30%; width: 1px; background: #bcb8ac1f; }
+.workspace-tab.active, .overview-tab.active { background: linear-gradient(180deg, #d8bf8c12, transparent 80%); box-shadow: none; color: #efe2c3; }
+.workspace-tab.active::after, .overview-tab.active::after { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: linear-gradient(90deg, transparent, #f0d9a4 30%, #b7a4e8aa 75%, transparent); box-shadow: 0 0 8px #d8bf8c66; }
+
+/* The explorer: a lit thread beside where you stand, not a box around it. */
+.explorer-project a:hover, .explorer-project a[aria-current] { background: linear-gradient(90deg, #d8bf8c17, transparent 85%); }
+.explorer-project a[aria-current] { color: #f1e3c0; box-shadow: inset 1px 0 0 #e9cf96; }
+.explorer-project a[aria-current]::before { content: ''; display: inline-block; width: 4px; height: 4px; margin: 0 8px 1px -12px; border-radius: 50%; background: var(--star-core); box-shadow: 0 0 6px #d8bf8c; vertical-align: middle; }
+.explorer-project a.with-sigil[aria-current]::before { display: none; }
+.explorer-home { border-radius: 999px; padding-inline: 8px; margin-inline: -8px; }
+.explorer-home:is(:hover, :focus-visible) { color: #f3e8cf; background: radial-gradient(ellipse at 0 50%, #d8bf8c14, transparent 70%); }
+.pane-heading { position: relative; padding-bottom: 12px; }
+.pane-heading::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--filament); opacity: .7; }
+
+/* Small screens: the orbit spans the width; each view is an icon over its name. */
+@media (max-width: 520px) {
+  .wayfinder::before { left: 4%; right: 4%; top: 4px; }
+  .view-switch, .workspace-active .view-switch { width: 100%; padding: 4px; border: 1px solid transparent; border-radius: 22px; background: linear-gradient(var(--orbit-glass), var(--orbit-glass)) padding-box, var(--orbit-edge) border-box; overflow: visible; }
+  .view-switch a, .workspace-active .view-switch a { flex: 1 1 0; min-width: 0; flex-direction: column; justify-content: center; gap: 4px; padding: 7px 2px 9px; border-radius: 17px; font-size: 10.5px; min-height: 54px; }
+  .nav-glyph { width: 18px; height: 18px; }
+  .display-controls button { padding: 4px 8px; min-height: 44px; }
+  .lang-controls select { min-height: 44px; }
+}
+@media (max-width: 380px) { .view-switch a .nav-glyph { width: 19px; height: 19px; } }
+
+@media (prefers-reduced-motion: reduce) { .masthead nav > a::after { transition: none; } }
+body.still .masthead nav > a::after { transition: none; }
+.explorer-home { gap: 9px; }
+.explorer-home .nav-glyph { width: 16px; height: 16px; color: #cdb88a; }
+@media (max-width: 380px) { .display-controls button { padding: 4px 5px; } .lang-controls #lang-select { max-width: 96px; } .lang-controls #lens-select { max-width: 80px; } }

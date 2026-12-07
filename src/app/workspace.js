@@ -1,5 +1,6 @@
 import { projectDoor } from './project-doors.js';
 import { sigilIcon } from './project-sigils.js';
+import { NAV_GLYPHS } from './nav-glyphs.js';
 import { constellationSVG, mountConstellation } from './constellation.js';
 import { realms, realmWorks } from './realms.js';
 import { contextFor, localSystem, projectFor } from './workspace-model.js';
@@ -56,10 +57,10 @@ export function syncWorkspace(visible, screen, id, { containment = true, chamber
   renderTabs(visible);
   const explorer = document.getElementById('project-explorer');
   const opened = new Set([...explorer.querySelectorAll('details[open]')].map(d => d.dataset.realm));
-  explorer.innerHTML = `<div class="pane-heading">EXPLORER <span>≡</span></div><a class="explorer-home" href="#/">◎ Galaxy overview</a><a class="explorer-home" href="#/systems">⊙ Project systems</a><a class="explorer-home" href="#/strata">≣ Four planes</a>${realms.map(r => {
+  explorer.innerHTML = `<div class="pane-heading">EXPLORER <span>≡</span></div><a class="explorer-home" href="#/">${NAV_GLYPHS.cosmos} Galaxy overview</a><a class="explorer-home" href="#/systems">${NAV_GLYPHS.systems} Project systems</a><a class="explorer-home" href="#/strata">${NAV_GLYPHS.planes} Four planes</a>${realms.map(r => {
     const works = realmWorks(r, visible);
     return `<details data-realm="${r.id}" ${opened.has(r.id) || works.some(n => n.id === root?.id) || r.id === id ? 'open' : ''}><summary><span style="color:${r.color}">${r.symbol}</span> ${r.title}<small>${works.length}</small></summary>${works.map(n => `<div class="explorer-project"><a class="with-sigil" href="${link(n.id)}" ${id === n.id ? 'aria-current="page"' : ''}>${sigilIcon(n.id)}${esc(name(n))}</a>${chambers.some(c => c.work === n.id && c.depth === 'deep') ? `<a class="explorer-child explorer-chamber" href="#/chamber/${encodeURIComponent(n.id)}">Walk the chamber</a>` : ''}${(n.id === root?.id ? visible.nodes.filter(child => child.parent === n.id) : []).map(child => `<a class="explorer-child" href="${link(child.id)}" ${id === child.id ? 'aria-current="page"' : ''}>${esc(name(child))}</a>`).join('')}</div>`).join('') || (r.id === 'ariela' ? '<a class="empty-room-link" href="#/realm/ariela">Open empty art room ↗</a>' : '<p class="context-empty">No visible projects.</p>')}</details>`;
-  }).join('')}<a class="explorer-home" href="https://benamuwo.com/" target="_blank" rel="noopener noreferrer"><span translate="no">benamuwo.com</span> ↗</a><a class="explorer-home" href="#/reading">≡ Complete reading index</a><a class="explorer-home" href="#/symbols">如實 · Living principles</a>`;
+  }).join('')}<a class="explorer-home" href="https://benamuwo.com/" target="_blank" rel="noopener noreferrer"><span translate="no">benamuwo.com</span> ↗</a><a class="explorer-home" href="#/reading">${NAV_GLYPHS.reading} Complete reading index</a><a class="explorer-home" href="#/symbols">如實 · Living principles</a>`;
   const context = document.getElementById('record-context');
   const selected = byId.get(id);
   if (screen === 'node' && selected) {
