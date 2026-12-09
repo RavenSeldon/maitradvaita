@@ -146,6 +146,7 @@ export function mountCouncil(visible, id) {
       const pic = root.querySelector('.council-picture'); pic.classList.remove('flash-pass', 'flash-fail'); void pic.offsetWidth; pic.classList.add(step.beats[0]?.kind === 'pass' ? 'flash-pass' : 'flash-fail');
       const earned = step.beats.filter(b => b.kind === 'level').map(b => (c.levels || []).find(l => l.id === b.level)).filter(Boolean);
       tone(earned.length ? 'level' : step.beats[0]?.kind === 'pass' ? 'pass' : 'fail');
+      if (!document.body.classList.contains('still') && !matchMedia('(prefers-reduced-motion: reduce)').matches) { try { navigator.vibrate?.(earned.length ? [20, 60, 20, 60, 60] : step.beats[0]?.kind === 'pass' ? 18 : [40, 40, 40]); } catch { /* optional */ } } // † a felt pass, fall or level-up on phones
       queue.push(...earned); if (!pic.querySelector('.council-reveal')) showNext();
       if (!root.querySelector('.council-reveal')) root.querySelector('.council-choices button')?.focus({ preventScroll: true }); toBottom();
       const gained = step.beats.filter(b => b.kind === 'gain').map(b => c.thoughts[b.thought].name);

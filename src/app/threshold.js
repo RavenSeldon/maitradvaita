@@ -33,7 +33,7 @@ const DOOR_SVG = `<svg viewBox="0 0 160 210" class="threshold-door" aria-hidden=
 function html() {
   return `<div class="threshold" role="dialog" aria-modal="true" aria-labelledby="threshold-title" lang="en" translate="no"><div class="threshold-card" data-step="knock"><span class="threshold-bloom" aria-hidden="true"></span>
   <span class="threshold-hud tl" aria-hidden="true"></span><span class="threshold-hud tr" aria-hidden="true"></span><span class="threshold-hud bl" aria-hidden="true"></span><span class="threshold-hud br" aria-hidden="true"></span>
-  <p class="threshold-kicker"><span lang="yo">Ẹ káàbọ̀</span> · a first visit · from the Author †</p>
+  <p class="threshold-kicker"><span lang="yo">Ẹ káàbọ̀</span><span class="threshold-kicker-rest"><i aria-hidden="true">· </i>a first visit · from the Author †</span></p>
   <div class="threshold-knock">
     ${DOOR_SVG}
     <h2 id="threshold-title">A door. <em>Closed.</em></h2>
@@ -84,6 +84,8 @@ export function openThreshold({ force = false } = {}) {
   root.addEventListener('click', e => {
     if (e.target.closest('[data-knock]')) {
       card.dataset.step = 'knocked';
+      // Three raps you can feel, on phones that allow it (Baracus †). Once, never with reduced motion or Still.
+      if (!document.body.classList.contains('still') && !matchMedia('(prefers-reduced-motion: reduce)').matches) { try { navigator.vibrate?.([14, 70, 14, 70, 36]); } catch { /* optional */ } }
       const answer = () => { root.querySelector('.threshold-knock').hidden = true; root.querySelector('.threshold-answer').hidden = false; root.setAttribute('aria-labelledby', 'threshold-answer-title'); buttons()[0].focus({ preventScroll: true }); };
       const quick = document.body.classList.contains('still') || matchMedia('(prefers-reduced-motion: reduce)').matches;
       if (quick) answer(); else setTimeout(answer, 1500);

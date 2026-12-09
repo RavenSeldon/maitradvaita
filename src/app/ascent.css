@@ -95,3 +95,53 @@ body::before { background:
 .expansion-blank span { font-family: var(--hud); font-weight: 700; color: var(--seal); opacity: .7; }
 @media (max-width: 680px) { .page .empty, .realm-page:has([data-realm]) .empty { padding: 150px 0 24px; } .empty::before { top: 20px; } .empty h2 { font-size: 28px; overflow-wrap: anywhere; } }
 .realm-page:has(.ariela-light) { overflow-x: clip; }
+
+/* Phone first, more (Baracus, 2026-12-09 †). Desktop rules above are untouched; everything here is phone-only.
+   One strong thing per screen, the action under the thumb, nothing hidden behind the dock. */
+@media (max-width: 560px) {
+  /* The knock fills the phone like a door fills a frame; Knock sits in the thumb's reach. */
+  .threshold { padding: 0; place-items: stretch; }
+  .threshold-card { width: 100%; min-height: 100svh; border-width: 0; padding: 22px 22px calc(26px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; }
+  .threshold-card[data-step="knock"], .threshold-card[data-step="knocked"]:has(.threshold-answer[hidden]) { justify-content: space-between; }
+  .threshold-knock { flex: 1; align-content: space-evenly; gap: 2px; padding: 0; }
+  .threshold-kicker { margin-bottom: 4px; }
+  .threshold-kicker-rest i { display: none; }
+  .threshold-knock h2 { font-size: clamp(38px, 12.5vw, 54px); margin: 4px 0 6px; }
+  .threshold-lede { font-size: 16px; line-height: 1.5; margin-bottom: 12px; }
+  .threshold-door { width: clamp(108px, 34vw, 150px); height: auto; aspect-ratio: 160 / 210; }
+  .threshold-primary { width: 100%; justify-content: center; min-height: 60px; margin-top: 10px; font-size: 15px; }
+  .threshold-quiet { width: 100%; min-height: 48px; }
+  .threshold-hud { width: 14px; height: 14px; }
+  .threshold-doors button { min-height: 72px; padding: 12px 14px; }
+  .threshold-doors button:active { border-color: var(--aura-rose); background: rgba(233,185,206,.08); }
+  .threshold-primary:active { transform: scale(.98); }
+  /* The cosmos: the centre is the door. Its label moves inside the ring so nothing collides with the realms. */
+  .sanctum-name { display: none; }
+  .sanctum-enter { position: static; margin-top: 2px; padding: 0; border: 0; background: none; font-size: 8px; letter-spacing: .18em; color: var(--aura-rose); box-shadow: none; }
+  .sanctum:active { transform: translate(-50%, -50%) scale(.97); }
+  .realm-star:active .star-orb { filter: drop-shadow(0 0 16px var(--realm)); }
+  .threshold-return { font-size: 13.5px; }
+  /* The Council: wheel, words and choices on one screen; the choices land under the thumb. */
+  .council { margin: 1.4rem -6px; padding: 16px 14px; }
+  .council-heading h2 { font-size: clamp(30px, 10vw, 40px); }
+  .council-heading > p:last-child { font-size: 15px; margin-bottom: 16px; }
+  .council-picture { min-height: 0; padding: 14px 0 34px; }
+  .council-wheel-slot { width: min(64vw, 250px); }
+  .council-script { padding: 14px 12px 10px; }
+  .council-log { min-height: 0; max-height: 42svh; font-size: 16px; line-height: 1.55; }
+  .council-choices { position: sticky; bottom: 138px; z-index: 2; background: var(--c-panel); margin: 10px -12px 0; padding: 10px 12px; box-shadow: 0 -18px 24px -12px rgba(0,0,0,.8); }
+  .council-choices button { min-height: 56px; padding: 10px 12px; border-color: var(--c-line); }
+  .council-choices button:active { background: #1b1c24; box-shadow: inset 3px 0 0 var(--c); }
+  .council-footer button { min-height: 48px; flex: 1 1 auto; }
+}
+@media (max-width: 360px) {
+  .threshold-lede { font-size: 15px; }
+  .threshold-stance span { font-size: 8.5px; letter-spacing: .1em; }
+  .threshold-knock h2 { font-size: 36px; }
+}
+@media (prefers-reduced-motion: reduce) and (max-width: 560px) { .threshold-primary:active, .sanctum:active { transform: none; } }
+@media (max-width: 360px) {
+  .cosmos-intro > p:not(.eyebrow):not(.threshold-return) { font-size: 15px; }
+  .threshold-return { font-size: 12.5px; }
+  .cosmos-intro h1 { margin: 8px 0 6px; }
+}
