@@ -272,10 +272,27 @@ body::before { background:
   .threshold-card h2 em { text-shadow: none; filter: drop-shadow(0 1px 2px #000) drop-shadow(0 0 12px rgba(3,4,11,.9)); }
   .threshold-card .threshold-stance span { background-color: rgba(5,6,15,.82); }
   .threshold-door { filter: drop-shadow(0 0 18px rgba(3,4,11,.9)); }
+  /* Once the door opens there is reading to do, so the glass darkens and the city steps back (†). */
+  .threshold-card:has(.threshold-answer:not([hidden])) { background: linear-gradient(180deg, rgba(3,4,11,.72) 0%, rgba(3,4,11,.84) 28%, rgba(3,4,11,.9) 100%) !important; }
+  .threshold-doors button { background: linear-gradient(120deg, rgba(6,7,18,.9) 30%, rgba(14,22,40,.88) 100%); }
   .skyline-horizon { height: 30svh; }
 }
 @media (prefers-reduced-motion: reduce) { .skyline { transition: none; } }
 .still .skyline { transition: none; }
+/* The knock wakes the city (Baracus, 2026-12-09 †): the awake twin is revealed by one wave of rose and gold, out from
+   the knocker (or up from the street, for those who walk past). One --wake length drives both the reveal and the ring,
+   so they cannot drift apart. Without @property it simply jumps awake. Under Still or reduced motion: no ring, a cut. */
+@property --wake { syntax: '<length>'; inherits: true; initial-value: 0px; }
+.skyline-frame { --wake: 0px; }
+.skyline-frame.woke { --wake: var(--reach, 160vmax); transition: --wake 1.9s cubic-bezier(.35,.35,.3,1); }
+.skyline-awake { clip-path: circle(var(--wake) at var(--wx, 50%) var(--wy, 50%)); }
+.skyline-wave { position: absolute; inset: 0; pointer-events: none; opacity: 0;
+  background: radial-gradient(circle at var(--wx, 50%) var(--wy, 50%), transparent calc(var(--wake) - 90px), rgba(233,185,206,.14) calc(var(--wake) - 30px), rgba(242,196,109,.5) calc(var(--wake) - 4px), rgba(255,246,216,.95) var(--wake), rgba(255,246,216,0) calc(var(--wake) + 6px)); }
+.skyline-frame.woke .skyline-wave { animation: skyline-wave 1.9s ease-in 1 both; }
+@keyframes skyline-wave { 0%, 70% { opacity: 1; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .skyline-frame.woke { transition: none; } .skyline-wave { display: none; } }
+.still .skyline-frame.woke { transition: none; }
+.still .skyline-wave { display: none; }
 /* The street, for those who walk past the knock (Baracus, 2026-12-09 †): the city takes the screen, tempered by the aura. */
 .threshold.on-street .threshold-card { background: linear-gradient(180deg, rgba(5,6,15,.82), rgba(5,6,15,.5) 70%, rgba(5,6,15,.2)) !important; border-color: rgba(255,42,109,.45); box-shadow: 0 0 22px rgba(255,42,109,.25), 0 0 44px rgba(247,239,106,.10); }
 /* Walking past pushes the camera into the city once; under Still or reduced motion it simply cuts. */

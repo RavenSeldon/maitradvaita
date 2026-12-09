@@ -6,6 +6,9 @@
 // Cyberpunk 2077 and Afrofuturist cinema are the bar it aims at, never the source: no studio's names, glyphs, signs
 // or silhouettes are used. It is seeded, so the city is the same city every visit. It is drawn once (again only if
 // the window is resized), and nothing in it loops.
+// The city is painted twice, asleep and awake (†). Both paints draw the same random numbers in the same order, so it
+// is one city; awake, more windows burn in the aura's rose and gold, and the crown throws a wider beam. A knock sends
+// one wave out from the door that wakes the city as it passes.
 
 const SIGNS = ['如實', 'VĪRYA', '不二', 'Ẹ KÁÀBỌ̀', '道', '愛', 'AD ASTRA', 'OPEN 24/7', '☸', 'WORKING †'];
 const NEON = ['#7ef9ff', '#ff2a6d', '#f7ef6a', '#e9b9ce', '#9ef0c4', '#e0452f', '#b18cff'];
@@ -13,7 +16,7 @@ const RGB = { cyan: '126,249,255', magenta: '255,42,109', gold: '242,196,109', v
 
 function rng(seed) { let s = seed >>> 0; return () => { s = (s + 0x6D2B79F5) >>> 0; let t = s; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
 
-export function paintSkyline(canvas, { seed = 7, horizon = .72, signs = true, spire = null, weather = true } = {}) {
+export function paintSkyline(canvas, { seed = 7, horizon = .72, signs = true, spire = null, weather = true, awake = false } = {}) {
   const dpr = Math.min(2, window.devicePixelRatio || 1), W = canvas.clientWidth, H = canvas.clientHeight;
   if (!W || !H) return;
   canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
@@ -29,6 +32,11 @@ export function paintSkyline(canvas, { seed = 7, horizon = .72, signs = true, sp
   const haze = g.createRadialGradient(W * .5, y0, 10, W * .5, y0, Math.max(W, H) * .75);
   haze.addColorStop(0, 'rgba(255,42,109,.34)'); haze.addColorStop(.35, 'rgba(247,239,106,.07)'); haze.addColorStop(1, 'rgba(0,0,0,0)');
   g.fillStyle = haze; g.fillRect(0, 0, W, y0);
+  if (awake) {
+    const ax = sx ?? W * .5, aura = g.createRadialGradient(ax, y0 * .85, 10, ax, y0 * .85, Math.max(W, H) * .6);
+    aura.addColorStop(0, 'rgba(233,185,206,.26)'); aura.addColorStop(.4, 'rgba(242,196,109,.09)'); aura.addColorStop(1, 'rgba(0,0,0,0)');
+    g.fillStyle = aura; g.fillRect(0, 0, W, y0);
+  }
   // Cloud banks, lit from below by the city.
   for (let i = 0; i < 6; i++) {
     const cx = R() * W, cy = y0 * (.22 + R() * .4), rx = W * (.22 + R() * .3), ry = 14 + R() * 34, col = R() < .55 ? RGB.magenta : RGB.violet;
@@ -47,7 +55,8 @@ export function paintSkyline(canvas, { seed = 7, horizon = .72, signs = true, sp
   g.save(); g.globalCompositeOperation = 'lighter';
   for (let i = 0; i < (phone ? 3 : 5); i++) {
     const x = W * (.08 + R() * .84), a = -Math.PI / 2 + (R() - .5) * 1.1;
-    beam(x, y0 - 20, a, H * (.7 + R() * .4), 26 + R() * 40, R() < .5 ? RGB.cyan : R() < .5 ? RGB.violet : RGB.rose, .10 + R() * .06);
+    const len = H * (.7 + R() * .4), spread = 26 + R() * 40, col = R() < .5 ? RGB.cyan : R() < .5 ? (awake ? RGB.gold : RGB.violet) : RGB.rose;
+    beam(x, y0 - 20, a, len, spread, col, (.10 + R() * .06) * (awake ? 1.5 : 1));
   }
   g.restore();
 
@@ -64,7 +73,7 @@ export function paintSkyline(canvas, { seed = 7, horizon = .72, signs = true, sp
   };
 
   const crown = (cx, top, r, col, hero) => {
-    g.save(); g.shadowColor = col; g.shadowBlur = hero ? 18 : 8; g.strokeStyle = col; g.lineWidth = hero ? 1.8 : 1;
+    g.save(); g.shadowColor = col; g.shadowBlur = (hero ? 18 : 8) * (awake ? 1.6 : 1); g.strokeStyle = col; g.lineWidth = hero ? 1.8 : 1;
     g.beginPath(); g.ellipse(cx, top - 2, r, r * .32, 0, 0, Math.PI * 2); g.stroke();
     if (hero) for (let k = 0; k < 8; k++) { const a = k * Math.PI / 4; g.beginPath(); g.moveTo(cx, top - 2); g.lineTo(cx + Math.cos(a) * r * .9, top - 2 + Math.sin(a) * r * .29); g.stroke(); }
     g.beginPath(); g.moveTo(cx, top - 2); g.lineTo(cx, top - 14 - R() * 22); g.stroke();
@@ -83,8 +92,13 @@ export function paintSkyline(canvas, { seed = 7, horizon = .72, signs = true, sp
       // a lit edge on one side, as if neon were burning in the street below
       g.fillStyle = `rgba(${R() < .5 ? RGB.magenta : RGB.cyan},${L.hero ? .22 : .1})`; g.fillRect(x + w - 1.2, top, 1.2, h);
       if (L.cloth) { g.save(); g.globalAlpha = L.hero ? .5 : .28; g.fillStyle = clothFill; g.fillRect(x + 3, top + 6, w - 6, h - 6); g.restore(); }
-      for (let wy = top + 8; wy < y0 - 4; wy += 7) for (let wx = x + 4; wx < x + w - 4; wx += 6) if (R() < L.win) {
-        g.fillStyle = R() < .7 ? 'rgba(126,249,255,.75)' : R() < .5 ? 'rgba(247,239,106,.8)' : 'rgba(233,185,206,.8)'; g.fillRect(wx, wy, 2, 3);
+      // Three draws per window, lit or not, so the asleep and awake paints stay one city.
+      for (let wy = top + 8; wy < y0 - 4; wy += 7) for (let wx = x + 4; wx < x + w - 4; wx += 6) {
+        const r1 = R(), r2 = R(), r3 = R();
+        if (r1 < L.win) g.fillStyle = r2 < .7 ? 'rgba(126,249,255,.75)' : r3 < .5 ? 'rgba(247,239,106,.8)' : 'rgba(233,185,206,.8)';
+        else if (awake && r1 < L.win * 2.2) g.fillStyle = r2 < .55 ? 'rgba(242,196,109,.9)' : 'rgba(233,185,206,.9)';
+        else continue;
+        g.fillRect(wx, wy, 2, 3);
       }
       if (L.hero || R() < .25) crown(x + w / 2, top, Math.min(w * .42, 22), NEON[Math.floor(R() * NEON.length)], L.hero);
       if (L.hero) out.push({ x, w, top });
@@ -126,10 +140,11 @@ export function paintSkyline(canvas, { seed = 7, horizon = .72, signs = true, sp
       const vg = g.createLinearGradient(0, vy, 0, vy + len); vg.addColorStop(0, `rgba(${RGB.gold},.55)`); vg.addColorStop(1, `rgba(${RGB.gold},0)`);
       g.fillStyle = vg; g.fillRect(x - .5, vy + Math.abs(k) * .3, 1, len);
     }
-    beam(sx, top - 14, -Math.PI / 2, top + 30, phone ? 7 : 11, RGB.gold, .5);
-    beam(sx, top - 14, -Math.PI / 2, top + 30, 2, '255,246,216', .7);
+    beam(sx, top - 14, -Math.PI / 2, top + 30, (phone ? 7 : 11) * (awake ? 2 : 1), RGB.gold, awake ? .72 : .5);
+    beam(sx, top - 14, -Math.PI / 2, top + 30, awake ? 3.5 : 2, '255,246,216', awake ? .9 : .7);
+    if (awake) beam(sx, top - 14, -Math.PI / 2, top + 30, (phone ? 22 : 34), RGB.rose, .16);
     g.restore();
-    g.save(); g.shadowColor = '#f2c46d'; g.shadowBlur = 16; g.strokeStyle = 'rgba(242,196,109,.95)'; g.lineWidth = 1.6;
+    g.save(); g.shadowColor = '#f2c46d'; g.shadowBlur = awake ? 28 : 16; g.strokeStyle = 'rgba(242,196,109,.95)'; g.lineWidth = awake ? 2.2 : 1.6;
     const hr = bw * .62, hy = top + hgt * .05;
     g.beginPath(); g.ellipse(sx, hy, hr, hr * .22, -.08, 0, Math.PI * 2); g.stroke();
     g.fillStyle = '#fff3c9';
@@ -163,7 +178,7 @@ export function paintSkyline(canvas, { seed = 7, horizon = .72, signs = true, sp
       if (sy + chars.length * size * 1.15 > y0 - 10) return;
       g.save(); g.fillStyle = 'rgba(5,6,15,.85)'; g.fillRect(gx - 3, sy - size, size + 6, chars.length * size * 1.15 + 8);
       g.strokeStyle = col; g.lineWidth = 1; g.shadowColor = col; g.shadowBlur = 10; g.strokeRect(gx - 3, sy - size, size + 6, chars.length * size * 1.15 + 8);
-      g.font = `700 ${size}px ${hud}`; g.textAlign = 'center'; g.fillStyle = col; g.shadowBlur = 14;
+      g.font = `700 ${size}px ${hud}`; g.textAlign = 'center'; g.fillStyle = col; g.shadowBlur = awake ? 22 : 14;
       chars.forEach((ch, k) => g.fillText(ch, gx + size / 2, sy + k * size * 1.15 + 2));
       g.restore();
     });
@@ -192,7 +207,7 @@ export function paintSkyline(canvas, { seed = 7, horizon = .72, signs = true, sp
     bg.putImageData(d, 0, 0);
     let src = b;
     if (canFilter) { const b2 = document.createElement('canvas'); b2.width = bw; b2.height = bh; const g2 = b2.getContext('2d'); g2.filter = 'blur(2px)'; g2.drawImage(b, 0, 0); src = b2; }
-    g.save(); g.globalCompositeOperation = 'lighter'; g.globalAlpha = .7; g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high';
+    g.save(); g.globalCompositeOperation = 'lighter'; g.globalAlpha = awake ? .95 : .7; g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high';
     g.drawImage(src, 0, 0, bw, bh, 0, 0, W, y0); g.restore();
   }
 
@@ -228,18 +243,37 @@ export function paintSkyline(canvas, { seed = 7, horizon = .72, signs = true, sp
   }
 }
 
-// Mount a skyline canvas into a host element, paint it once, repaint only on resize.
+// Mount a skyline canvas into a host element, paint it once, repaint only on resize. With frame and wake, the city
+// also gets its awake twin and a wave, and the returned handle can wake it: once, from a point on the screen.
 export function mountSkyline(host, opts = {}) {
-  if (!host || host.querySelector(':scope > .skyline, :scope > .skyline-frame')) return;
-  const canvas = document.createElement('canvas'); canvas.className = `skyline ${opts.className || ''}`; canvas.setAttribute('aria-hidden', 'true');
+  if (!host || host.querySelector(':scope > .skyline, :scope > .skyline-frame')) return null;
+  const make = cls => { const c = document.createElement('canvas'); c.className = `skyline ${cls}`.trim(); c.setAttribute('aria-hidden', 'true'); return c; };
+  const canvas = make(opts.className || '');
+  let frame = null, awake = null, awakePainted = false;
   // A frame clips the canvas, so the city can lean in close without spilling past the screen.
-  if (opts.frame) { const frame = document.createElement('div'); frame.className = 'skyline-frame'; frame.setAttribute('aria-hidden', 'true'); frame.append(canvas); host.prepend(frame); }
-  else host.prepend(canvas);
-  const paint = () => paintSkyline(canvas, opts);
+  if (opts.frame) {
+    frame = document.createElement('div'); frame.className = 'skyline-frame'; frame.setAttribute('aria-hidden', 'true'); frame.append(canvas);
+    if (opts.wake) { awake = make(`${opts.className || ''} skyline-awake`); const wave = document.createElement('i'); wave.className = 'skyline-wave'; frame.append(awake, wave); }
+    host.prepend(frame);
+  } else host.prepend(canvas);
+  const paintAwake = () => { if (!awake) return; paintSkyline(awake, { ...opts, awake: true }); awakePainted = true; awake.classList.add('lit'); };
+  const paint = () => { paintSkyline(canvas, opts); if (awakePainted) paintAwake(); };
   const fonts = document.fonts?.load ? Promise.race([document.fonts.load('700 14px "Space Mono"'), new Promise(r => setTimeout(r, 600))]) : Promise.resolve();
-  fonts.then(() => requestAnimationFrame(() => { paint(); canvas.classList.add('lit'); }));
+  fonts.then(() => requestAnimationFrame(() => { paint(); canvas.classList.add('lit'); if (awake) setTimeout(() => { if (!awakePainted && awake.isConnected) paintAwake(); }, 160); }));
   let t; const onResize = () => { clearTimeout(t); t = setTimeout(paint, 200); };
   window.addEventListener('resize', onResize, { passive: true });
   const gone = new MutationObserver(() => { if (!canvas.isConnected) { window.removeEventListener('resize', onResize); gone.disconnect(); } });
   gone.observe(document.body, { childList: true, subtree: true });
+  return {
+    wake(x = '50%', y = '50%') {
+      if (!frame || !awake || frame.classList.contains('woke')) return;
+      if (!awakePainted) paintAwake();
+      const W = frame.clientWidth, H = frame.clientHeight;
+      const px = typeof x === 'number' ? x : W * parseFloat(x) / 100, py = typeof y === 'number' ? y : H * parseFloat(y) / 100;
+      frame.style.setProperty('--wx', `${Math.round(px)}px`); frame.style.setProperty('--wy', `${Math.round(py)}px`);
+      // The wave travels exactly as far as the farthest corner, so it crosses the whole screen at an even pace.
+      frame.style.setProperty('--reach', `${Math.round(Math.max(Math.hypot(px, py), Math.hypot(W - px, py), Math.hypot(px, H - py), Math.hypot(W - px, H - py)) + 12)}px`);
+      void frame.offsetWidth; frame.classList.add('woke');
+    },
+  };
 }

@@ -86,14 +86,14 @@ function nightWatch() {
 export function openThreshold({ force = false } = {}) {
   markAura();
   nightWatch();
-  mountSkyline(document.querySelector('.cosmos-page'), { seed: 17, horizon: .7, className: 'skyline-horizon', weather: false });
+  mountSkyline(document.querySelector('.cosmos-page'), { seed: 17, horizon: .7, className: 'skyline-horizon', weather: false, awake: true });
   if (!force && welcomed()) { greetReturn(); return; }
   if (document.querySelector('.threshold')) return;
   const before = document.activeElement;
   document.body.insertAdjacentHTML('beforeend', html());
   document.body.classList.add('threshold-open');
   const root = document.querySelector('.threshold'), card = root.querySelector('.threshold-card');
-  mountSkyline(root, { seed: 7, horizon: .74, className: 'skyline-knock', frame: true, spire: W => W < 560 ? .8 : (3 + Math.min(720, W - 48) / W) / 4 });
+  const city = mountSkyline(root, { seed: 7, horizon: .74, className: 'skyline-knock', frame: true, wake: true, spire: W => W < 560 ? .8 : (3 + Math.min(720, W - 48) / W) / 4 });
   const close = (door = null) => {
     set(KEY, 'yes'); if (door) set(FOR, door.id);
     root.remove(); document.body.classList.remove('threshold-open');
@@ -112,6 +112,9 @@ export function openThreshold({ force = false } = {}) {
     if (e.target.closest('[data-knock]')) {
       if (card.dataset.step === 'knocked') return;
       card.dataset.step = 'knocked';
+      // The knock wakes the city (Baracus †): one wave of rose and gold, out from the knocker, once.
+      const door = root.querySelector('svg.threshold-door')?.getBoundingClientRect();
+      city?.wake(door?.width ? door.left + door.width / 2 : '50%', door?.width ? door.top + door.height * 122 / 210 : '40%');
       // Three raps you can feel, on phones that allow it (Baracus †). Once, never with reduced motion or Still.
       if (!document.body.classList.contains('still') && !matchMedia('(prefers-reduced-motion: reduce)').matches) { try { navigator.vibrate?.([14, 70, 14, 70, 36]); } catch { /* optional */ } }
       const answer = () => { root.querySelector('.threshold-knock').hidden = true; root.querySelector('.threshold-answer').hidden = false; root.setAttribute('aria-labelledby', 'threshold-answer-title'); buttons()[0].focus({ preventScroll: true }); };
@@ -124,6 +127,7 @@ export function openThreshold({ force = false } = {}) {
     // Walking past is not leaving: the street opens, tempered by the same light (Baracus †).
     if (e.target.closest('[data-threshold-wander]')) {
       card.dataset.step = 'street'; root.classList.add('on-street');
+      city?.wake('50%', '100%'); // walking past, the city wakes from the street up (†)
       root.querySelector('.threshold-knock').hidden = true; root.querySelector('.threshold-street').hidden = false;
       root.setAttribute('aria-labelledby', 'threshold-street-title'); buttons()[0].focus({ preventScroll: true });
       return;
