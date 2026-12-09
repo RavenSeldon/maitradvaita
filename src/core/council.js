@@ -37,6 +37,14 @@ export function validateCouncil(node) {
     }
   }
   if (c.turnLines !== undefined && !beat({ lines: c.turnLines })) fail('turn lines must be valid voice lines');
+  const levels = new Set();
+  for (const l of c.levels || []) {
+    if (!id(l?.id) || levels.has(l.id) || !text(l.name, 80) || !text(l.gloss, 240)) fail('level-ups need unique IDs, names and glosses');
+    levels.add(l?.id);
+    const w = l?.when || {};
+    if (!(w.fall === true || w.door === true || thoughts.has(w.thought))) fail(`level ${l?.id} needs a fall, a door or a known thought`);
+  }
+  for (const s of c.scenes) for (const ch of s.choices || []) if (ch.unlockedBy !== undefined && !levels.has(ch.unlockedBy)) fail(`choice ${s.id}/${ch.id} names an unknown level`);
   for (const r of c.combine || []) if (!Array.isArray(r.needs) || !r.needs.every(t => thoughts.has(t)) || !thoughts.has(r.gives) || !beat(r)) fail('combine rules need known thoughts and valid lines');
   return errors;
 }
@@ -63,12 +71,14 @@ export function councilState(c, stored = {}) {
   const fell = Array.isArray(s.fell) ? [...new Set(s.fell.filter(v => typeof v === 'string' && v.length < 80))] : [];
   const age = Number.isInteger(s.age) && s.age >= YOUNG && s.age <= 200 ? s.age : YOUNG;
   const debt = Number.isInteger(s.debt) && s.debt >= 0 && s.debt < 100 ? s.debt : 0;
-  return { scene, carried, turns, visits, fell, age, debt };
+  const known = new Set((c.levels || []).map(l => l.id));
+  const levels = Array.isArray(s.levels) ? [...new Set(s.levels.filter(l => known.has(l)))] : [];
+  return { scene, carried, turns, visits, fell, age, debt, levels };
 }
 
 export function visibleChoices(c, state) {
   const scene = c.scenes.find(s => s.id === state.scene);
-  return scene.choices.filter(ch => (ch.appearsAfterTurns || 0) <= state.turns && (ch.appearsWith || []).every(t => state.carried.includes(t)));
+  return scene.choices.filter(ch => (ch.unlockedBy && (state.levels || []).includes(ch.unlockedBy)) || ((ch.appearsAfterTurns || 0) <= state.turns && (ch.appearsWith || []).every(t => state.carried.includes(t))));
 }
 
 // One deterministic step. Returns the new state and the beats to tell, in order.
@@ -93,6 +103,14 @@ export function councilStep(c, state, choiceId) {
     beats.push(...r.lines.map(l => ({ kind: 'line', ...l }))); next.carried.push(r.gives); beats.push({ kind: 'gain', thought: r.gives });
   }
   if (out.href) beats.push({ kind: 'door', href: out.href });
+  next.levels = [...(state.levels || [])];
+  for (const l of c.levels || []) {
+    if (next.levels.includes(l.id)) continue;
+    const w = l.when;
+    if ((w.fall && !passed) || (w.door && out.href) || (w.thought && next.carried.includes(w.thought)) || (w.thought && beats.some(b => b.kind === 'gain' && b.thought === w.thought))) {
+      next.levels.push(l.id); beats.push({ kind: 'level', level: l.id });
+    }
+  }
   const go = out.go || state.scene, scene = c.scenes.find(s => s.id === go);
   const opening = next.visits.includes(go) && scene.again ? scene.again : scene.first;
   if (!next.visits.includes(go)) next.visits.push(go);

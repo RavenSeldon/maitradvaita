@@ -953,7 +953,8 @@
                     }
                   ],
                   "go": "claim"
-                }
+                },
+                "unlockedBy": "rise"
               },
               {
                 "id": "tenth",
@@ -973,6 +974,10 @@
                     {
                       "voice": "luffy",
                       "text": "Nirvana?! Is there food?"
+                    },
+                    {
+                      "voice": "lucifer",
+                      "text": "Lightbringer's errand, kid. I'll carry one light to Ariela. She stays empty. She just won't be dark."
                     }
                   ],
                   "clears": true,
@@ -1138,6 +1143,40 @@
                 }
               }
             ]
+          }
+        ],
+        "levels": [
+          {
+            "id": "rise",
+            "name": "Rise",
+            "gloss": "You know how to get up. Kṣitigarbha's stairs are open to you from the start, every time.",
+            "when": {
+              "fall": true
+            }
+          },
+          {
+            "id": "golden-path",
+            "name": "The golden path",
+            "gloss": "Curiosity and wisdom nodded together once. They remember you.",
+            "when": {
+              "thought": "golden"
+            }
+          },
+          {
+            "id": "seventh-chair",
+            "name": "The seventh chair",
+            "gloss": "You set a place for whoever isn't here. The chair stays set.",
+            "when": {
+              "thought": "water-owed"
+            }
+          },
+          {
+            "id": "lightbringer",
+            "name": "Lightbringer",
+            "gloss": "Lucifer carried one light from the tenth door into Ariela. The room is still empty. It is no longer dark.",
+            "when": {
+              "door": true
+            }
           }
         ]
       }

@@ -113,3 +113,18 @@ test('each fall costs more years than the last, mastery eases them, and the tent
   assert.equal(s.age, YOUNG); assert.equal(s.debt, 0);
   assert.equal(councilState(c, { age: -5, debt: 'x' }).age, YOUNG);
 });
+
+test('level-ups are earned once, kept through Begin again, and unlock the stairs from the start', () => {
+  let s = councilOpening(c, councilState(c)).state;
+  assert.ok(!ids(s).includes('stairs'));
+  let r = councilStep(c, s, 'kick'); s = r.state;
+  assert.ok(s.levels.includes('rise')); assert.ok(r.beats.some(b => b.kind === 'level' && b.level === 'rise'));
+  assert.equal(councilStep(c, s, 'pocket').beats.filter(b => b.kind === 'level').length, 0, 'earned only once');
+  const fresh = councilState(c, { levels: s.levels });
+  assert.equal(fresh.age, 20); assert.deepEqual(fresh.carried, []);
+  assert.ok(ids(fresh).includes('stairs'), 'Rise opens the stairs on a fresh run');
+  assert.deepEqual(councilState(c, { levels: ['god-mode', 'rise', 'rise'] }).levels, ['rise']);
+  s = { ...councilOpening(c, councilState(c)).state, turns: 3 };
+  r = councilStep(c, s, 'tenth');
+  assert.ok(r.state.levels.includes('lightbringer'));
+});

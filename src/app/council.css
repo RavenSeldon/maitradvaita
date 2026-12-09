@@ -88,3 +88,16 @@
 .council-age { font-weight: 400; color: var(--c-ink); letter-spacing: .14em; }
 .council-mark.age { color: #c9c6cf; }
 @media (prefers-reduced-motion: reduce) { .council-door .frost { transition: none; } }
+/* Level-ups (after Sifu's permanent unlocks) and the one light in Ariela. */
+.council-level { display: flex; gap: 12px; align-items: baseline; padding: 8px 12px; border: 1px solid var(--c-gold); color: var(--c-ink); font: italic 17px/1.3 Georgia, serif; box-shadow: 0 0 22px rgba(225,190,131,.18); }
+.council-level span { font: 700 11px/1 var(--c-mono); font-style: normal; letter-spacing: .14em; text-transform: uppercase; color: var(--c-gold); }
+.council-levels-h { margin-top: 20px !important; }
+.council-levels li { border-left-color: var(--c-line) !important; }
+.council-levels li strong { color: var(--c-muted); }
+.council-levels li.on { border-left-color: var(--c-gold) !important; }
+.council-levels li.on strong { color: var(--c-gold); }
+.ariela-light { display: grid; justify-items: center; gap: 12px; margin: 28px auto 0; max-width: 440px; text-align: center; }
+.ariela-light svg { width: 120px; height: 120px; }
+.ariela-light .halo { fill: none; stroke: color-mix(in srgb, var(--realm) 50%, transparent); }
+.ariela-light path { fill: #f7ef6a; filter: drop-shadow(0 0 10px #f7ef6a) drop-shadow(0 0 22px var(--realm)); }
+.ariela-light figcaption { font-family: var(--serif); font-style: italic; color: var(--muted); line-height: 1.6; }

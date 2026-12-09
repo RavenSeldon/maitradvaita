@@ -26,6 +26,7 @@ function beatHTML(b, c) {
   if (b.kind === 'card') return `<p class="council-card"><span>${esc(b.text)}</span></p>`;
   if (b.kind === 'turn') return '<p class="council-mark turn">The wheel turns.</p>';
   if (b.kind === 'age') return `<p class="council-mark age">You rise again, older${b.changed ? `. Your reflection in the glass: ${esc(b.stage)}` : ''}.</p>`;
+  if (b.kind === 'level') { const l = (c.levels || []).find(x => x.id === b.level); return l ? `<p class="council-level"><span>Level up</span>${esc(l.name)}</p>` : ''; }
   if (b.kind === 'eased') return '<p class="council-mark gain">Mastered where you once fell. The years weigh a little less.</p>';
   if (b.kind === 'cleared') return '<p class="council-mark">Everything you carried is set down. You leave young again. The wheel remembers.</p>';
   if (b.kind === 'gain') return `<p class="council-mark gain">Thought gained · ${esc(c.thoughts[b.thought].name)}</p>`;
@@ -41,6 +42,7 @@ const plain = (b, c) => {
   if (b.kind === 'turn') return '[The wheel turns.]';
   if (b.kind === 'age') return `[You rise again, older${b.changed ? `: ${b.stage}` : ''}.]`;
   if (b.kind === 'eased') return '[Mastered where you once fell.]';
+  if (b.kind === 'level') return `[LEVEL UP · ${(c.levels || []).find(x => x.id === b.level)?.name || ''}]`;
   if (b.kind === 'cleared') return '[Everything carried is set down.]';
   if (b.kind === 'gain') return `[Thought gained · ${c.thoughts[b.thought].name}]`;
   if (b.kind === 'door') return '[The tenth door opens onto Nirvana.]';
@@ -59,10 +61,12 @@ export function mountCouncil(visible, id) {
   const key = `palace-council-v1-${id}`, lifetime = new AbortController();
   let saved = remembered.get(id);
   if (!saved) { try { saved = JSON.parse(sessionStorage.getItem(key) || 'null'); } catch { /* optional */ } }
-  let state = councilState(c, saved?.state), log = Array.isArray(saved?.log) ? saved.log.filter(b => b && typeof b === 'object').slice(-200) : [];
+  const LEVELS = 'palace-council-levels-v1';
+  const keptLevels = () => { try { return JSON.parse(localStorage.getItem(LEVELS) || '[]'); } catch { return []; } };
+  let state = councilState(c, { ...(saved?.state || {}), levels: [...new Set([...(saved?.state?.levels || []), ...keptLevels()])] }), log = Array.isArray(saved?.log) ? saved.log.filter(b => b && typeof b === 'object').slice(-200) : [];
   if (!log.length) { const o = councilOpening(c, state); state = o.state; log = o.beats; }
-  const save = () => { const v = { state, log }; remembered.set(id, v); try { sessionStorage.setItem(key, JSON.stringify(v)); } catch { /* session memory remains */ } };
-  const KINDS = new Set(['line', 'pass', 'fail', 'card', 'turn', 'age', 'eased', 'cleared', 'gain', 'door', 'you']);
+  const save = () => { try { localStorage.setItem(LEVELS, JSON.stringify(state.levels)); } catch { /* optional */ } const v = { state, log }; remembered.set(id, v); try { sessionStorage.setItem(key, JSON.stringify(v)); } catch { /* session memory remains */ } };
+  const KINDS = new Set(['level', 'line', 'pass', 'fail', 'card', 'turn', 'age', 'eased', 'cleared', 'gain', 'door', 'you']);
   const safe = b => KINDS.has(b.kind) && (b.kind !== 'age' || ['young', 'in your prime', 'greying', 'grey', 'old', 'ancient'].includes(b.stage)) && (!b.voice || c.voices.some(v => v.id === b.voice)) && (b.kind !== 'gain' || Object.hasOwn(c.thoughts, b.thought)) && (b.kind !== 'door' || /^#\/node\/[a-z0-9-]+$/.test(b.href));
   const toBottom = () => requestAnimationFrame(() => { const l = root.querySelector('.council-log'); if (l) l.scrollTop = l.scrollHeight; });
   function render() {
@@ -76,7 +80,7 @@ export function mountCouncil(visible, id) {
     const stage = reflection(state.age ?? YOUNG); root.querySelector('.council-age').textContent = stage;
     root.querySelector('.council-picture').style.setProperty('--age', String(Math.min(1, ((state.age ?? YOUNG) - YOUNG) / 55)));
     root.querySelector('.council-turns').textContent = state.turns ? `${'●'.repeat(Math.min(((state.turns - 1) % SPOKES) + 1, SPOKES))}${'○'.repeat(SPOKES - Math.min(((state.turns - 1) % SPOKES) + 1, SPOKES))}` : '○○○○○○○○';
-    root.querySelector('.council-cabinet').innerHTML = `<h3>Thoughts you carry</h3>${state.carried.length ? `<ul>${state.carried.map(t => `<li><strong>${esc(c.thoughts[t].name)}</strong><span>${esc(c.thoughts[t].gloss)}</span></li>`).join('')}</ul>` : '<p class="council-empty">Nothing yet. Fail at something; it is how thoughts arrive here.</p>'}<details class="council-cast"><summary>The council · ${c.voices.length} voices</summary><ul>${c.voices.map(v => `<li><strong style="color:${v.colour}">${esc(v.name)}</strong><span>${esc(v.role)}</span></li>`).join('')}</ul></details>`;
+    root.querySelector('.council-cabinet').innerHTML = `<h3>Thoughts you carry</h3>${state.carried.length ? `<ul>${state.carried.map(t => `<li><strong>${esc(c.thoughts[t].name)}</strong><span>${esc(c.thoughts[t].gloss)}</span></li>`).join('')}</ul>` : '<p class="council-empty">Nothing yet. Fail at something; it is how thoughts arrive here.</p>'}${(c.levels || []).length ? `<h3 class="council-levels-h">Level-ups · kept forever</h3><ul class="council-levels">${c.levels.map(l => { const on = (state.levels || []).includes(l.id); return `<li class="${on ? 'on' : ''}"><strong>${on ? esc(l.name) : '◇ Not yet'}</strong><span>${on ? esc(l.gloss) : ''}</span></li>`; }).join('')}</ul>` : ''}<details class="council-cast"><summary>The council · ${c.voices.length} voices</summary><ul>${c.voices.map(v => `<li><strong style="color:${v.colour}">${esc(v.name)}</strong><span>${esc(v.role)}</span></li>`).join('')}</ul></details>`;
   }
   root.addEventListener('click', async event => {
     const button = event.target.closest('button'); if (!button) return;
@@ -89,7 +93,7 @@ export function mountCouncil(visible, id) {
       const gained = step.beats.filter(b => b.kind === 'gain').map(b => c.thoughts[b.thought].name);
       document.querySelector('#announcement').textContent = `${step.beats[0]?.kind === 'pass' ? 'Check passed.' : 'Check failed. The wheel turns.'}${gained.length ? ` Thought gained: ${gained.join(', ')}.` : ''}`;
     } else if (button.hasAttribute('data-council-reset')) {
-      state = councilState(c, {}); const o = councilOpening(c, state); state = o.state; log = o.beats; save(); render(); toBottom();
+      state = councilState(c, { levels: state.levels }); const o = councilOpening(c, state); state = o.state; log = o.beats; save(); render(); toBottom();
     } else if (button.hasAttribute('data-council-copy')) {
       const note = root.querySelector('.council-note');
       try { await navigator.clipboard.writeText(log.filter(safe).map(b => plain(b, c)).join('\n')); note.textContent = 'Your supercut is on the clipboard.'; }
@@ -98,4 +102,12 @@ export function mountCouncil(visible, id) {
   }, { signal: lifetime.signal });
   render(); toBottom();
   return { destroy() { lifetime.abort(); } };
+}
+
+// Ariela stays empty of works. A visitor who reached the tenth door sees one light there, in their own browser only.
+export function arielaLight() {
+  let levels = [];
+  try { levels = JSON.parse(localStorage.getItem('palace-council-levels-v1') || '[]'); } catch { /* optional */ }
+  if (!Array.isArray(levels) || !levels.includes('lightbringer')) return '';
+  return `<figure class="ariela-light" aria-label="A light you carried here"><svg viewBox="0 0 120 120" aria-hidden="true" focusable="false"><circle cx="60" cy="60" r="40" class="halo"/><path d="M60 26 66 54 94 60 66 66 60 94 54 66 26 60 54 54Z"/></svg><figcaption>One light, carried here by Lucifer from the tenth door, because you went round the wheel. The room is still empty. It is no longer dark.</figcaption></figure>`;
 }
