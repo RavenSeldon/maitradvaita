@@ -85,3 +85,14 @@ test('the expansions page gathers Nirvana and keeps XI empty', async () => {
   const without = expansionsPage(view(graph, { layers: new Set(['record']) }), helpers);
   assert.ok(!without.includes('#/node/motif-'), 'myth rooms never leak without the myth layer');
 });
+
+test('the spice overflows from the Seventh Seat into the council, and stays myth', () => {
+  const spice = data.nodes.find(n => n.id === 'motif-water-owed');
+  assert.equal(spice.kind, 'motif'); assert.equal(spice.status, 'WORKING');
+  assert.ok(data.relations.some(r => r.from === spice.id && r.to === 'seventh-seat' && r.family === 'MOTIF'));
+  let s = councilOpening(c, councilState(c)).state;
+  s = councilStep(c, s, 'kick').state; s = councilStep(c, s, 'stairs').state;
+  assert.equal(s.scene, 'claim'); assert.ok(ids(s).includes('chair'));
+  const r = councilStep(c, s, 'chair');
+  assert.equal(r.beats[0].kind, 'pass'); assert.ok(r.state.carried.includes('water-owed')); assert.equal(r.state.scene, 'claim');
+});

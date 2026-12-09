@@ -80,3 +80,4 @@
 .expansion .realm-heading p:last-child { color: var(--muted); max-width: 62ch; }
 .expansion-blank { display: grid; place-items: center; min-height: 220px; margin-top: 18px; border: 1px dashed color-mix(in srgb, var(--realm) 55%, transparent); }
 .expansion-blank span { font-family: var(--serif); font-size: 44px; color: color-mix(in srgb, var(--realm) 50%, transparent); letter-spacing: .1em; }
+.expansion-nickname { font-family: var(--serif); font-style: italic; color: var(--muted); }

@@ -460,6 +460,27 @@
       "url": "https://www.youtube.com/watch?v=qEOqKQxWtP4",
       "kind": "reference",
       "note": "YouTube title, channel and description inspected 2026-12-08. Auto-generated English transcript sampled from 0:00 through approximately 6:04 of the 23:37 video; not a full audiovisual review. No transcript text is reproduced in the encounter."
+    },
+    {
+      "key": "author-statement-2026-12-09-spice",
+      "title": "Ben Amuwo · \"A lil spice\" brief, 9 December 2026",
+      "url": null,
+      "kind": "author-statement",
+      "note": "Request to add spice that overflows, centred on the Seventh Seat (\"= #ME\"), drawing on Dune, jihad, the Instagram export and the future free, legal anime game. The identification of the author with the Seventh Seat is the author's own framing, not a claim about the research."
+    },
+    {
+      "key": "spice-dune-novel",
+      "title": "Wikipedia · Dune (novel)",
+      "url": "https://en.wikipedia.org/wiki/Dune_(novel)",
+      "kind": "reference",
+      "note": "Opened 2026-12-09. Secondary reference for the Butlerian Jihad, Arrakis's water and spice, Paul's foreseen jihad and Herbert's \"beware of heroes\"."
+    },
+    {
+      "key": "spice-jihad",
+      "title": "Wikipedia · Jihad",
+      "url": "https://en.wikipedia.org/wiki/Jihad",
+      "kind": "reference",
+      "note": "Opened 2026-12-09. Secondary reference: literal sense 'striving, struggling'; the greater (inner) and lesser (outer) jihad; the hadith behind the distinction is graded weak by Ibn Hajar and is absent from the authoritative collections."
     }
   ]
 }

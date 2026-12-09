@@ -7,7 +7,8 @@ export const expansions = Object.freeze([
     description: 'The tenth expansion. A room after hours and a council at a door, on the myth plane. Play rewards; it never obliges.',
     rooms: ['motif-nirvana', 'motif-council-threshold'] },
   { numeral: 'XI', id: 'blank-space', title: 'Blank space', subtitle: 'Reserved', color: '#8d8f9c', symbol: '□',
-    description: 'Kept empty on purpose. An original game will be built here one day, its own world and legally its own. Nothing has been made yet.',
+    description: 'Kept empty on purpose. A free, original anime crime-world game will be built here one day, its own world and legally its own. Nothing has been made yet.',
+    nickname: 'Working nickname: GTA2077. The finished game will carry a name of its own.',
     rooms: [] },
 ]);
 
@@ -19,6 +20,6 @@ export function expansionsPage(visible, { href, title }) {
       ? (rooms.length ? `<div class="realm-system-list">${rooms.map(n => `<a class="realm-system-entry" href="${href(n.id)}"><span aria-hidden="true">${esc(x.symbol)}</span><span><strong>${esc(title(n))}</strong><small>${esc(n.summary || '')}</small></span><span aria-hidden="true">↗</span></a>`).join('')}</div>`
         : '<div class="empty"><h2>Out of sight.</h2><p>Turn on the Myth layer to enter.</p></div>')
       : '<div class="expansion-blank" role="img" aria-label="An empty, reserved space"><span>XI</span></div>';
-    return `<article class="expansion" id="expansion-${esc(x.id)}" style="--realm:${x.color}"><div class="realm-heading"><div><p class="eyebrow">EXPANSION ${esc(x.numeral)}</p><h2>${esc(x.title)} <em>${esc(x.subtitle)}</em></h2><p>${esc(x.description)}</p></div></div>${body}</article>`;
+    return `<article class="expansion" id="expansion-${esc(x.id)}" style="--realm:${x.color}"><div class="realm-heading"><div><p class="eyebrow">EXPANSION ${esc(x.numeral)}</p><h2>${esc(x.title)} <em>${esc(x.subtitle)}</em></h2><p>${esc(x.description)}</p>${x.nickname ? `<p class="expansion-nickname">${esc(x.nickname)}</p>` : ''}</div></div>${body}</article>`;
   }).join('')}</section>`;
 }

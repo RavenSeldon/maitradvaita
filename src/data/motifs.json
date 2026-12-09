@@ -712,6 +712,18 @@
             "name": "Yujiro Hanma",
             "role": "Baki. The Ogre, for whom strength is the only argument.",
             "colour": "#ff7a45"
+          },
+          {
+            "id": "seventh",
+            "name": "The Seventh Seat",
+            "role": "The party that isn't at the table. Downstream of every decision.",
+            "colour": "#ee7f86"
+          },
+          {
+            "id": "leto",
+            "name": "Leto II",
+            "role": "Dune. The God Emperor, who walked the golden path so no one else had to.",
+            "colour": "#e8a04c"
           }
         ],
         "thoughts": {
@@ -738,6 +750,10 @@
           "golden": {
             "name": "Curiosity tempered with wisdom",
             "gloss": "The golden path. Both voices nodded at once; it had never happened before."
+          },
+          "water-owed": {
+            "name": "The water owed",
+            "gloss": "The seventh seat is owed its share whether or not it can ask."
           }
         },
         "turnLines": [
@@ -772,6 +788,10 @@
               },
               {
                 "text": "For a moment you hold every thread and pull none of them."
+              },
+              {
+                "voice": "leto",
+                "text": "Gold is a generous name for it. Mostly the path is long."
               }
             ]
           }
@@ -979,6 +999,10 @@
                 {
                   "voice": "lucifer",
                   "text": "Two sides of one coin, kid. I bring the light. You decide what it's for."
+                },
+                {
+                  "voice": "seventh",
+                  "text": "…"
                 }
               ]
             },
@@ -1007,6 +1031,28 @@
                   ],
                   "gain": "as-it-is",
                   "go": "door"
+                }
+              },
+              {
+                "id": "chair",
+                "voice": "seventh",
+                "check": "set the seventh chair",
+                "label": "Pull out a chair for whoever isn't here.",
+                "pass": {
+                  "lines": [
+                    {
+                      "text": "You pull out the seventh chair. Nobody sits. The sentence on the lectern reads differently with an empty chair beside it."
+                    },
+                    {
+                      "voice": "seventh",
+                      "text": "Downstream, someone exhales."
+                    },
+                    {
+                      "voice": "leto",
+                      "text": "Every hero is a seat taken from someone. Remember whose."
+                    }
+                  ],
+                  "gain": "water-owed"
                 }
               },
               {
@@ -1090,6 +1136,71 @@
           }
         ]
       }
+    },
+    {
+      "id": "motif-water-owed",
+      "kind": "motif",
+      "title": "The water owed",
+      "glyph": {
+        "text": "沙",
+        "gloss": "sand",
+        "readings": {
+          "zh-Hans": "沙 shā",
+          "ja": "サ / すな"
+        }
+      },
+      "summary": "The spice, read through the Seventh Seat: whatever a world cannot live without, and the debt it owes downstream. Dune, jihad as striving, and Vīrya, held side by side.",
+      "lore": [
+        "From this lens the spice is water wearing a crown: that is to say, whatever a world cannot live without becomes the thing it is governed by.",
+        "Six seats drink first. The seventh sits downstream, and downstream is where every debt is finally collected.",
+        "Jihad, first of all, is a verb: to strive. The greater struggle, the tradition says, is the one against one’s own appetite.",
+        "Vīrya is the same effort in another tongue: vigour that must begin with the self, because it may not end there.",
+        "Herbert folded a warning into the desert: beware of heroes. I keep it on the seventh chair, where a hero would like to sit.",
+        "The river does not know it is a metaphor. The village downstream was never asked whether it wanted to be one."
+      ],
+      "epigraph": {
+        "text": "Follow the water, the evidence and what the districts actually did.",
+        "source": "seventh-seat-site",
+        "locator": "masthead"
+      },
+      "time": {
+        "datePrecision": "day",
+        "createdAt": "2026-12-09"
+      },
+      "cites": [
+        {
+          "source": "author-statement-2026-12-09-spice",
+          "locator": "Seventh Seat = #ME; Dune; jihad; a lil spice that overflows."
+        }
+      ],
+      "resources": [
+        {
+          "title": "The Seventh Seat",
+          "url": "https://benamuwo.me/seventh-seat/",
+          "source": "seventh-seat-site",
+          "group": "The seat",
+          "note": "Six districts, one river, a seventh community downstream with no seat at the table. The research claims stay on that site, unchanged."
+        },
+        {
+          "title": "Dune (novel)",
+          "url": "https://en.wikipedia.org/wiki/Dune_(novel)",
+          "source": "spice-dune-novel",
+          "group": "The desert",
+          "note": "Arrakis is the only source of the spice; Herbert framed its water scarcity as a metaphor for oil and other scarce resources. The Butlerian Jihad, a prehistory war on thinking machines, is why the book has no computers. Paul foresees a holy war in his name and cannot stop it; Herbert's counsel was \"beware of heroes\"."
+        },
+        {
+          "title": "Jihad",
+          "url": "https://en.wikipedia.org/wiki/Jihad",
+          "source": "spice-jihad",
+          "group": "The striving",
+          "note": "Literally \"striving\" or \"struggling\". The greater jihad is the inner struggle against one's own passions; the lesser is outward, by pen, tongue or sword. The hadith behind the distinction is graded weak and is absent from the authoritative collections, so the pairing here is a reading, not a ruling. Herbert's desert borrows the vocabulary; it does not represent Islam."
+        }
+      ],
+      "status": "WORKING",
+      "verification": "unchecked",
+      "drafted": "baracus",
+      "asOf": "2026-12-09",
+      "reviewedAt": "2026-12-09"
     },
     {
       "id": "motif-black-dialectics",

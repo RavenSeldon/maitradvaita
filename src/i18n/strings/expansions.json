@@ -1,17 +1,109 @@
 {
   "_doc": "Baracus, 2026-12-09. The expansions page (X Nirvana, XI reserved). Machine drafts, not native-reviewed; Yorùbá needs priority review. Nirvana stays Nirvana in every tongue.",
-  "columns": ["en", "fr", "zh-Hans", "ja", "nl", "yo"],
+  "columns": [
+    "en",
+    "fr",
+    "zh-Hans",
+    "ja",
+    "nl",
+    "yo"
+  ],
   "rows": [
-    ["Expansions X · XI", "Expansions X · XI", "扩展 X · XI", "拡張 X · XI", "Uitbreidingen X · XI", "Àwọn Ìfẹ̀sí X · XI"],
-    ["The expansions", "Les expansions", "扩展", "拡張", "De uitbreidingen", "Àwọn Ìfẹ̀sí"],
-    ["The expansions.", "Les expansions.", "扩展。", "拡張。", "De uitbreidingen.", "Àwọn Ìfẹ̀sí."],
-    ["Room left to grow.", "De la place pour grandir.", "留给生长的空间。", "育つための余白。", "Ruimte om te groeien.", "Àyè sílẹ̀ láti dàgbà."],
-    ["BEYOND THE SEVEN REALMS", "AU-DELÀ DES SEPT ROYAUMES", "七界之外", "七つの領域の彼方", "VOORBIJ DE ZEVEN RIJKEN", "KỌJÁ ÌJỌBA MÉJE"],
-    ["Spaces the author added after the realms. They live on the myth plane and assert nothing.", "Des espaces que l’auteur a ajoutés après les royaumes. Ils vivent sur le plan du mythe et n’affirment rien.", "作者在诸界之后加入的空间。它们位于神话平面，不作任何断言。", "作者が領域の後に加えた空間。神話の平面にあり、何も主張しない。", "Ruimtes die de auteur na de rijken toevoegde. Ze leven op het mythevlak en beweren niets.", "Àwọn àyè tí òǹkọ̀wé fi kún un lẹ́yìn àwọn ìjọba. Wọ́n ń gbé lórí ìpele àlọ́, wọn kò sì sọ nǹkankan gẹ́gẹ́ bí òtítọ́."],
-    ["Curiosity tempered with wisdom", "La curiosité tempérée par la sagesse", "以智慧调和的好奇", "知恵で鍛えた好奇心", "Nieuwsgierigheid, getemperd door wijsheid", "Ìfẹ́-láti-mọ̀ tí ọgbọ́n ṣàkóso"],
-    ["Blank space", "Espace vierge", "留白", "余白", "Lege ruimte", "Àyè òfìfo"],
-    ["Reserved", "Réservé", "保留", "予約済み", "Gereserveerd", "A ti fi pamọ́"],
-    ["The tenth expansion. A room after hours and a council at a door, on the myth plane. Play rewards; it never obliges.", "La dixième expansion. Une salle après la fermeture et un conseil devant une porte, sur le plan du mythe. Le jeu récompense ; il n’oblige jamais.", "第十个扩展。神话平面上，一间打烊后的房间，一扇门前的议会。游戏给予回报，从不强迫。", "十番目の拡張。神話の平面に、閉館後の部屋と扉の前の評議会。遊びは報いるが、強いはしない。", "De tiende uitbreiding. Een kamer na sluitingstijd en een raad bij een deur, op het mythevlak. Spel beloont; het verplicht nooit.", "Ìfẹ̀sí kẹwàá. Yàrá kan lẹ́yìn àkókò iṣẹ́ àti ìgbìmọ̀ kan ní ẹnu ọ̀nà, lórí ìpele àlọ́. Eré ń san èrè; kì í fipá mú."],
-    ["Kept empty on purpose. An original game will be built here one day, its own world and legally its own. Nothing has been made yet.", "Laissé vide exprès. Un jeu original sera construit ici un jour, un monde à lui et légalement à lui. Rien n’a encore été fait.", "刻意留空。将来这里会建造一款原创游戏，有自己的世界，在法律上也完全属于自己。目前尚未动工。", "わざと空けてある。いつかここに独自のゲームが作られる。独自の世界で、法的にも独自のもの。まだ何も作られていない。", "Met opzet leeg gelaten. Hier wordt ooit een origineel spel gebouwd, een eigen wereld en juridisch van zichzelf. Er is nog niets gemaakt.", "A fi sílẹ̀ ní òfìfo mọ̀ọ́mọ̀. A ó kọ́ eré tuntun kan síbí lọ́jọ́ kan, ayé tirẹ̀, tí òfin sì mọ̀ pé tirẹ̀ ni. Kò sí ohun tí a tíì ṣe."]
+    [
+      "Expansions X · XI",
+      "Expansions X · XI",
+      "扩展 X · XI",
+      "拡張 X · XI",
+      "Uitbreidingen X · XI",
+      "Àwọn Ìfẹ̀sí X · XI"
+    ],
+    [
+      "The expansions",
+      "Les expansions",
+      "扩展",
+      "拡張",
+      "De uitbreidingen",
+      "Àwọn Ìfẹ̀sí"
+    ],
+    [
+      "The expansions.",
+      "Les expansions.",
+      "扩展。",
+      "拡張。",
+      "De uitbreidingen.",
+      "Àwọn Ìfẹ̀sí."
+    ],
+    [
+      "Room left to grow.",
+      "De la place pour grandir.",
+      "留给生长的空间。",
+      "育つための余白。",
+      "Ruimte om te groeien.",
+      "Àyè sílẹ̀ láti dàgbà."
+    ],
+    [
+      "BEYOND THE SEVEN REALMS",
+      "AU-DELÀ DES SEPT ROYAUMES",
+      "七界之外",
+      "七つの領域の彼方",
+      "VOORBIJ DE ZEVEN RIJKEN",
+      "KỌJÁ ÌJỌBA MÉJE"
+    ],
+    [
+      "Spaces the author added after the realms. They live on the myth plane and assert nothing.",
+      "Des espaces que l’auteur a ajoutés après les royaumes. Ils vivent sur le plan du mythe et n’affirment rien.",
+      "作者在诸界之后加入的空间。它们位于神话平面，不作任何断言。",
+      "作者が領域の後に加えた空間。神話の平面にあり、何も主張しない。",
+      "Ruimtes die de auteur na de rijken toevoegde. Ze leven op het mythevlak en beweren niets.",
+      "Àwọn àyè tí òǹkọ̀wé fi kún un lẹ́yìn àwọn ìjọba. Wọ́n ń gbé lórí ìpele àlọ́, wọn kò sì sọ nǹkankan gẹ́gẹ́ bí òtítọ́."
+    ],
+    [
+      "Curiosity tempered with wisdom",
+      "La curiosité tempérée par la sagesse",
+      "以智慧调和的好奇",
+      "知恵で鍛えた好奇心",
+      "Nieuwsgierigheid, getemperd door wijsheid",
+      "Ìfẹ́-láti-mọ̀ tí ọgbọ́n ṣàkóso"
+    ],
+    [
+      "Blank space",
+      "Espace vierge",
+      "留白",
+      "余白",
+      "Lege ruimte",
+      "Àyè òfìfo"
+    ],
+    [
+      "Reserved",
+      "Réservé",
+      "保留",
+      "予約済み",
+      "Gereserveerd",
+      "A ti fi pamọ́"
+    ],
+    [
+      "The tenth expansion. A room after hours and a council at a door, on the myth plane. Play rewards; it never obliges.",
+      "La dixième expansion. Une salle après la fermeture et un conseil devant une porte, sur le plan du mythe. Le jeu récompense ; il n’oblige jamais.",
+      "第十个扩展。神话平面上，一间打烊后的房间，一扇门前的议会。游戏给予回报，从不强迫。",
+      "十番目の拡張。神話の平面に、閉館後の部屋と扉の前の評議会。遊びは報いるが、強いはしない。",
+      "De tiende uitbreiding. Een kamer na sluitingstijd en een raad bij een deur, op het mythevlak. Spel beloont; het verplicht nooit.",
+      "Ìfẹ̀sí kẹwàá. Yàrá kan lẹ́yìn àkókò iṣẹ́ àti ìgbìmọ̀ kan ní ẹnu ọ̀nà, lórí ìpele àlọ́. Eré ń san èrè; kì í fipá mú."
+    ],
+    [
+      "Kept empty on purpose. A free, original anime crime-world game will be built here one day, its own world and legally its own. Nothing has been made yet.",
+      "Laissé vide exprès. Un jeu d’animé original et gratuit, dans un monde du crime, sera construit ici un jour : un monde à lui, et légalement à lui. Rien n’a encore été fait.",
+      "刻意留空。将来这里会建造一款免费的原创动漫犯罪世界游戏，有自己的世界，在法律上也完全属于自己。目前尚未动工。",
+      "わざと空けてある。いつかここに、無料でオリジナルのアニメ調クライム・ワールドのゲームが作られる。独自の世界で、法的にも独自のもの。まだ何も作られていない。",
+      "Met opzet leeg gelaten. Hier wordt ooit een gratis, origineel anime-misdaadwereldspel gebouwd, een eigen wereld en juridisch van zichzelf. Er is nog niets gemaakt.",
+      "A fi sílẹ̀ ní òfìfo mọ̀ọ́mọ̀. A ó kọ́ eré anime tuntun, ọ̀fẹ́, nípa ayé ìwà ọ̀daràn síbí lọ́jọ́ kan, ayé tirẹ̀, tí òfin sì mọ̀ pé tirẹ̀ ni. Kò sí ohun tí a tíì ṣe."
+    ],
+    [
+      "Working nickname: GTA2077. The finished game will carry a name of its own.",
+      "Surnom de travail : GTA2077. Le jeu achevé portera un nom bien à lui.",
+      "暂用昵称：GTA2077。完成后的游戏会有自己的名字。",
+      "仮の呼び名：GTA2077。完成したゲームには独自の名前がつく。",
+      "Werkbijnaam: GTA2077. Het voltooide spel krijgt een eigen naam.",
+      "Orúkọ ìnagijẹ fún iṣẹ́: GTA2077. Eré tí a bá parí yóò ní orúkọ tirẹ̀."
+    ]
   ]
 }

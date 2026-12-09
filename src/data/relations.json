@@ -1615,6 +1615,48 @@
       "drafted": "baracus",
       "asOf": "2026-12-08",
       "reviewedAt": "2026-12-08"
+    },
+    {
+      "id": "water-owed-seventh-seat",
+      "family": "MOTIF",
+      "subtype": "symbolic_echo",
+      "from": "motif-water-owed",
+      "to": "seventh-seat",
+      "note": "The spice of the Seventh Seat: water owed downstream.",
+      "cites": [],
+      "status": "WORKING",
+      "verification": "unchecked",
+      "drafted": "baracus",
+      "asOf": "2026-12-09",
+      "reviewedAt": "2026-12-09"
+    },
+    {
+      "id": "water-owed-empty-seat",
+      "family": "MOTIF",
+      "subtype": "symbolic_echo",
+      "from": "motif-water-owed",
+      "to": "motif-empty-seat",
+      "note": "The chair set for the absent, seen from the desert.",
+      "cites": [],
+      "status": "WORKING",
+      "verification": "unchecked",
+      "drafted": "baracus",
+      "asOf": "2026-12-09",
+      "reviewedAt": "2026-12-09"
+    },
+    {
+      "id": "water-owed-river-downstream",
+      "family": "MOTIF",
+      "subtype": "symbolic_echo",
+      "from": "motif-water-owed",
+      "to": "motif-river-downstream",
+      "note": "What the river carries, and what it owes.",
+      "cites": [],
+      "status": "WORKING",
+      "verification": "unchecked",
+      "drafted": "baracus",
+      "asOf": "2026-12-09",
+      "reviewedAt": "2026-12-09"
     }
   ]
 }
