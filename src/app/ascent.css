@@ -3,6 +3,15 @@
    gold and Ariela's rose, a vermilion seal, heavy capitals against italic serif, and HUD type for wayfinding.
    It is only a stylesheet: no other file is edited, every chamber keeps the look of its own project, nothing
    moves on its own, and reduced motion and Still are respected. Delete this file and the palace is as it was. */
+/* The real voices of Ben's own sites, vendored so the palace stays self-contained (SIL OFL 1.1; licences in
+   public/fonts). Space Mono is benamuwo.com's voice; Megrim is the Neurascape's (benamuwo.me). † */
+@font-face { font-family: "Space Mono"; font-style: normal; font-weight: 400; font-display: swap; src: url("../../public/fonts/spacemono-400-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Space Mono"; font-style: normal; font-weight: 400; font-display: swap; src: url("../../public/fonts/spacemono-400-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Space Mono"; font-style: normal; font-weight: 700; font-display: swap; src: url("../../public/fonts/spacemono-700-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Space Mono"; font-style: normal; font-weight: 700; font-display: swap; src: url("../../public/fonts/spacemono-700-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Megrim"; font-style: normal; font-weight: 400; font-display: swap; src: url("../../public/fonts/megrim-400-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Megrim"; font-style: normal; font-weight: 400; font-display: swap; src: url("../../public/fonts/megrim-400-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+
 :root { --seal: #e0452f; --indigo: #0d1330; --indigo-line: rgba(93,115,196,.38); --hud: "Space Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
   --aura-rose: #e9b9ce; --aura-gold: #f7ef6a; --aura: linear-gradient(100deg, var(--aura-gold), var(--aura-rose) 70%); }
 
@@ -209,3 +218,35 @@ body::before { background:
   .council-reveal button { width: 100%; min-height: 56px; }
   .council-reveal-hud { width: 18px; height: 18px; }
 }
+
+
+/* Cosmic xièxie: the aura of Ben's own sites, with a Phantom Liberty edge (Baracus, 2026-12-09 †).
+   From the Neurascape: glass that glows cyan with a breath of yellow at its rim, and Megrim in lavender for the
+   names of worlds. From benamuwo.com: Space Mono, now really loaded. From the spy-thriller register (inspiration
+   only): clipped corners on every status chip, like a dossier tab. Nothing here moves on its own. */
+:root { --neuro-cyan: rgba(126,249,255,.3); --neuro-gold: rgba(243,249,157,.15); --neuro-line: rgba(127,249,255,.22); --lav: #c4b5e2;
+  --cut: polygon(0 0, calc(100% - 7px) 0, 100% 7px, 100% 100%, 7px 100%, 0 calc(100% - 7px)); }
+/* Names of worlds in the Neurascape's own face */
+.realm-title { font-family: "Megrim", var(--serif); font-size: 23px; letter-spacing: .04em; color: color-mix(in srgb, var(--realm, var(--lav)) 45%, var(--lav));
+  text-shadow: 0 0 14px color-mix(in srgb, var(--realm, var(--lav)) 45%, transparent), 0 2px 10px #000; }
+.realm-star:hover .realm-title, .realm-star:focus-visible .realm-title { color: #fff; text-shadow: 0 0 18px var(--neuro-cyan), 0 0 36px var(--neuro-gold); }
+.threshold-doors strong, .council-cabinet li strong { font-family: "Megrim", var(--serif); font-style: normal; letter-spacing: .03em; }
+.threshold-doors strong { font-size: 22px; color: var(--lav); }
+/* Neurascape glass */
+.threshold-card { box-shadow: 0 0 18px var(--neuro-cyan), 0 0 36px var(--neuro-gold), inset 1px 1px 0 rgba(255,255,255,.05), 0 30px 120px rgba(0,0,0,.6); border-color: var(--neuro-line); }
+.threshold-doors button { border-radius: 14px; border-color: rgba(127,249,255,.13); background: linear-gradient(120deg, rgba(5,5,24,.3) 30%, rgba(126,249,255,.06) 100%); box-shadow: inset 1px 1px 0 rgba(255,255,255,.05); }
+.threshold-doors button:hover, .threshold-doors button:focus-visible { box-shadow: 0 0 18px var(--neuro-cyan), 0 0 36px var(--neuro-gold); }
+
+.realm-system-entry { border-radius: 16px; transition: box-shadow .3s, background .3s; }
+.realm-system-entry:hover, .realm-system-entry:focus-visible { background: linear-gradient(120deg, rgba(5,5,24,.3) 30%, rgba(126,249,255,.07) 100%); box-shadow: 0 8px 48px rgba(126,249,255,.08), inset 1px 1px 0 rgba(255,255,255,.05); }
+
+.view-switch { box-shadow: 0 0 18px rgba(126,249,255,.16), 0 0 36px rgba(243,249,157,.08), inset 1px 1px 0 rgba(255,255,255,.05) !important; border-color: var(--neuro-line) !important; }
+.sanctum { box-shadow: 0 0 0 5px rgba(5,6,15,.9), 0 0 0 6px var(--neuro-line), 0 0 28px var(--neuro-cyan), 0 0 70px var(--neuro-gold), inset 0 0 40px rgba(247,239,106,.06); }
+.ariela-aura .council, .council { box-shadow: 0 0 18px rgba(126,249,255,.12), 0 0 36px rgba(243,249,157,.06); }
+/* Dossier tabs: every status chip gets a clipped corner */
+.threshold-stance span, .council-reveal-stance span, .field-note a, .sanctum-enter, .threshold-primary, .council-level, .council-exit a { clip-path: var(--cut); }
+.threshold-primary { border-radius: 0; }
+.field-note a { border-color: var(--neuro-line); }
+.field-note a:hover, .field-note a:focus-visible { box-shadow: inset 0 0 18px rgba(126,249,255,.15); }
+@media (max-width: 560px) { .realm-title { font-size: 21px; } .threshold-doors strong { font-size: 20px; } .sanctum-enter { clip-path: none; } }
+.threshold-doors button::before, .realm-system-entry::after { left: 0; top: 14px; bottom: 14px; width: 3px; border-radius: 0 3px 3px 0; }
