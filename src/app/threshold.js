@@ -1,3 +1,4 @@
+import { mountSkyline } from './skyline.js';
 // The Threshold (Baracus, 2026-12-09 †). A first visit knocks; the door answers why to enter,
 // asks one question, and places you where the answer lives. The palace remembers the answer:
 // the cosmos greets you by it next time, and the Council's first words change. No loop, no tracking:
@@ -17,6 +18,9 @@ export const DOORS = [
     back: 'You came to play. The council has been arguing about you since you left.', backHref: '#/node/motif-council-threshold', backLabel: 'Back to the wheel ↗' },
   { id: 'wander', href: null, mark: '✧', title: 'Just to wander', line: 'Stay in the cosmos. Every galaxy is a door, and the centre, 不二, opens all of them.',
     back: 'You came to wander. Good. The cosmos turned a little while you were away; nothing else moved.', backHref: null, backLabel: '' },
+  // The long way (Baracus, 2026-12-09 †): not offered as a door; it is where walking past the knock leads.
+  { id: 'strive', hidden: true, href: '#/node/motif-council-threshold', mark: '☸', title: 'The long way', line: 'Walked past the door; took the street and the climb instead.',
+    back: 'You came the long way. The wheel kept your place, and the road is still uphill.', backHref: '#/node/motif-council-threshold', backLabel: 'Back to the climb ↗' },
 ];
 export const cameFor = () => { const v = get(FOR); return DOORS.some(d => d.id === v) ? v : null; };
 
@@ -47,8 +51,18 @@ function html() {
     <p class="threshold-lede">I’m Ben Amuwo: researcher, writer, solo developer, and this is my mind palace, that is to say my research, my care work, my play and the myths that hold them together, laid out as a cosmos you can walk through.</p>
     <p class="threshold-lede">Enter because nothing in here is finished: a question nobody has answered yet, a story that grew its own language, a wheel you only learn by falling off it. Nothing here will flatter you. Every claim carries its source; every myth is marked as one. And the palace will remember what you came for.</p>
     <p class="threshold-ask">So: what did you come for?</p>
-    <div class="threshold-doors">${DOORS.map((d, i) => `<button type="button" data-threshold="${i}"><span class="threshold-mark" aria-hidden="true">${d.mark}</span><span><strong>${d.title}</strong><small>${d.line}</small></span><span aria-hidden="true">↗</span></button>`).join('')}</div>
+    <div class="threshold-doors">${DOORS.map((d, i) => d.hidden ? '' : `<button type="button" data-threshold="${i}"><span class="threshold-mark" aria-hidden="true">${d.mark}</span><span><strong>${d.title}</strong><small>${d.line}</small></span><span aria-hidden="true">↗</span></button>`).join('')}</div>
     <p class="threshold-foot"><button type="button" class="threshold-astra" data-astra title="Make a wish">Per Aspera, Ad Astra.</button><span class="threshold-star" aria-hidden="true"></span> <span>You can knock again under “How to enter”.</span></p>
+  </div>
+  <div class="threshold-street" hidden>
+    <p class="threshold-kicker">No knock · the long way †</p>
+    <h2 id="threshold-street-title">You walked past. <em>The city didn’t.</em></h2>
+    <p class="threshold-lede">Nobody is owed a door, so here is the street instead. The whole palace is still open to you; it is only uphill, and the climb is the point.</p>
+    <p class="threshold-lede threshold-gloss">This palace keeps an old word for that climb: <i>jihād</i>, which means striving. It reads it as the striving a person does on themself first. That reading leans on a hadith scholars grade weak, and the palace says so in <a href="#/node/motif-water-owed">The water owed</a>.</p>
+    <p class="threshold-stance" aria-hidden="true"><span>Stance · walking</span><span>Age · young</span><span>Road · uphill</span></p>
+    <button type="button" class="threshold-primary" data-threshold-strive><span class="threshold-wheel" aria-hidden="true">☸</span> Strive</button>
+    <button type="button" class="threshold-quiet" data-threshold-turn>Turn back and knock</button>
+    <button type="button" class="threshold-quiet" data-threshold-drift>Just let me wander</button>
   </div>
 </div></div>`;
 }
@@ -71,12 +85,14 @@ function nightWatch() {
 export function openThreshold({ force = false } = {}) {
   markAura();
   nightWatch();
+  mountSkyline(document.querySelector('.cosmos-page'), { seed: 17, horizon: .7, className: 'skyline-horizon', weather: false });
   if (!force && welcomed()) { greetReturn(); return; }
   if (document.querySelector('.threshold')) return;
   const before = document.activeElement;
   document.body.insertAdjacentHTML('beforeend', html());
   document.body.classList.add('threshold-open');
   const root = document.querySelector('.threshold'), card = root.querySelector('.threshold-card');
+  mountSkyline(root, { seed: 7, horizon: .74, className: 'skyline-knock', frame: true, spire: W => W < 560 ? .8 : (3 + Math.min(720, W - 48) / W) / 4 });
   const close = (door = null) => {
     set(KEY, 'yes'); if (door) set(FOR, door.id);
     root.remove(); document.body.classList.remove('threshold-open');
@@ -104,7 +120,22 @@ export function openThreshold({ force = false } = {}) {
       if (quick) answer(); else { lede.textContent = 'Knock, knock.'; setTimeout(() => { lede.textContent = 'Knock, knock. Who’s there?'; }, 700); setTimeout(answer, 1900); }
       return;
     }
-    if (e.target.closest('[data-threshold-wander]')) return close(DOORS[3]);
+    // Walking past is not leaving: the street opens, tempered by the same light (Baracus †).
+    if (e.target.closest('[data-threshold-wander]')) {
+      card.dataset.step = 'street'; root.classList.add('on-street');
+      root.querySelector('.threshold-knock').hidden = true; root.querySelector('.threshold-street').hidden = false;
+      root.setAttribute('aria-labelledby', 'threshold-street-title'); buttons()[0].focus({ preventScroll: true });
+      return;
+    }
+    if (e.target.closest('[data-threshold-turn]')) {
+      card.dataset.step = 'knock'; root.classList.remove('on-street');
+      root.querySelector('.threshold-street').hidden = true; root.querySelector('.threshold-knock').hidden = false;
+      root.setAttribute('aria-labelledby', 'threshold-title'); root.querySelector('.threshold-primary[data-knock]')?.focus({ preventScroll: true });
+      return;
+    }
+    if (e.target.closest('[data-threshold-strive]')) return close(DOORS.find(d => d.id === 'strive'));
+    if (e.target.closest('[data-threshold-drift]')) return close(DOORS[3]);
+    if (e.target.closest('a[href^="#/"]')) { set(KEY, 'yes'); root.remove(); document.body.classList.remove('threshold-open'); document.removeEventListener('keydown', keys, true); return; }
     const b = e.target.closest('[data-threshold]');
     if (b) return close(DOORS[+b.dataset.threshold]);
     if (e.target === root) close(DOORS[3]);

@@ -11,6 +11,7 @@ const ARRIVAL = {
   story: { voice: 'chrollo', text: 'You came for a story. Then I will read you first.' },
   play: { voice: 'laplace', text: 'You came to play. I predicted that. I predict everything; it is exhausting.' },
   wander: { voice: 'luffy', text: 'You came to wander?! Best reason there is!' },
+  strive: { voice: 'netero', text: 'You came the long way. Good. Gratitude first, then the strike; every day, for years. †' },
 };
 const withArrival = (beats, c) => { const a = ARRIVAL[cameFor()]; if (!a || !c.voices.some(v => v.id === a.voice)) return beats; const i = beats[0]?.kind === 'card' ? 1 : 0; return [...beats.slice(0, i), { kind: 'line', ...a }, ...beats.slice(i)]; };
 
