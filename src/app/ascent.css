@@ -436,22 +436,23 @@ body::before { background:
   .council { padding: 14px 10px; margin-inline: 0; }
   .field-note a { padding: 0 9px; font-size: 8.5px; }
 }
-/* Galactic Einstein portal strictly inside the Threshold doorway arch (Gemmi, 2026-12-09 †).
-   Zero background, card, or Council overrides; revealed only when the door opens. */
-.threshold-door .er-bridge { opacity: 0; transition: opacity .65s ease .35s; }
-[data-step="knocked"] .threshold-door .er-bridge { opacity: 1; }
-.threshold-door .er-stars circle { fill: #fffdf6; opacity: .78; }
-.threshold-door .er-stars circle:nth-child(even) { fill: #b8f5ff; opacity: .65; }
-.threshold-door .er-lens-glow { opacity: .9; transform-box: view-box; transform-origin: 80px 122px; }
-.threshold-door .er-lens-arc { fill: none; stroke: #fff7e2; stroke-width: 1.5; stroke-linecap: round; filter: drop-shadow(0 0 5px rgba(242,216,155,.85)); }
-.threshold-door .er-lens-arc.bot { stroke: #9df6ff; stroke-width: 1.25; filter: drop-shadow(0 0 5px rgba(107,244,255,.8)); }
+/* Galactic Einstein–Rosen Gate strictly inside the Threshold doorway arch (Gemmi, 2026-12-09 †).
+   Preserves the starry night sky and translucent glass untouched: the Einstein ring peeks through
+   the eight-spoked wheel before you knock, and opens into the full galactic gate when the leaf swings. */
+.threshold-door .er-bridge { opacity: 1; }
+.threshold-door .knocker .rim { fill: rgba(5,7,18,.26); }
+.threshold-door .leaf { transition-delay: .35s; }
+.threshold-door .er-stars circle { fill: #fffdf6; opacity: .82; }
+.threshold-door .er-stars circle:nth-child(even) { fill: #bfefff; opacity: .65; }
+.threshold-door .er-portal-core { transform-box: view-box; transform-origin: 80px 122px; transform: scale(.92); transition: transform .95s cubic-bezier(.15,.85,.25,1) .35s; }
+[data-step="knocked"] .threshold-door .er-portal-core { transform: scale(1.04); }
+.threshold-door .er-lens-arc { fill: none; stroke: #fff6df; stroke-width: 1.6; stroke-linecap: round; opacity: .95; }
+.threshold-door .er-lens-arc.bot { stroke: #a6f2ff; stroke-width: 1.2; opacity: .78; }
 .threshold-door .er-horizon { fill: #020308; }
-.threshold-door .er-photon-ring { fill: none; stroke: #fffdf5; stroke-width: 1.1; opacity: .92; filter: drop-shadow(0 0 4px #ffd98a) drop-shadow(0 0 9px rgba(107,244,255,.7)); }
-.threshold-door .er-disk-back { fill: none; stroke: url(#er-disk-grad); stroke-width: 4.5; opacity: .34; filter: blur(1.4px); }
-.threshold-door .er-disk-front { fill: none; stroke: url(#er-disk-grad); stroke-width: 3.4; stroke-linecap: round; filter: drop-shadow(0 0 6px rgba(242,216,155,.75)); }
-.threshold-door .er-disk-core { fill: none; stroke: #ffffff; stroke-width: 1.15; stroke-linecap: round; opacity: .95; }
-[data-step="knocked"] .threshold-door .er-lens-glow { animation: er-lens-flare 1.1s cubic-bezier(.15,.85,.25,1) .35s 1 both; }
-@keyframes er-lens-flare { 0% { opacity: .2; transform: scale(.55); } 45% { opacity: 1; transform: scale(1.06); } 100% { opacity: .92; transform: scale(1); } }
-@media (prefers-reduced-motion: reduce) { .threshold-door .er-bridge { transition: none; } [data-step="knocked"] .threshold-door .er-lens-glow { animation: none; } }
-.still .threshold-door .er-bridge { transition: none; }
-.still [data-step="knocked"] .threshold-door .er-lens-glow { animation: none; }
+.threshold-door .er-photon-ring { fill: none; stroke: #fffdf5; stroke-width: 1.15; opacity: .95; }
+.threshold-door .er-disk-halo { fill: none; stroke: url(#er-disk-beam); stroke-width: 7; opacity: .34; }
+.threshold-door .er-disk-back { fill: none; stroke: url(#er-disk-beam); stroke-width: 2.3; opacity: .6; }
+.threshold-door .er-disk-front { fill: none; stroke: url(#er-disk-beam); stroke-width: 3.3; stroke-linecap: round; }
+.threshold-door .er-disk-core { fill: none; stroke: #ffffff; stroke-width: 1.2; stroke-linecap: round; opacity: .95; }
+@media (prefers-reduced-motion: reduce) { .threshold-door .er-portal-core, .threshold-door .leaf { transition: none; transform: none; } }
+.still .threshold-door .er-portal-core, .still .threshold-door .leaf { transition: none; transform: none; }
