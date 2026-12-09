@@ -1,3 +1,5 @@
+> **9 December 2026:** use [CONTINUATION-PROMPT.md](CONTINUATION-PROMPT.md) for the reusable handoff. Current checkout includes both Codex’s after-hours encounter and Baracus’s Council/level-up/Ariela-light work. Fresh verification: **119 tests and build pass**, 76 nodes / 92 relations / 75 sources. Latest browser inspection in this chat was blocked by an automatic approval-review usage-limit failure; do not treat earlier browser results as verification of the latest UI. Preserve newer collaborator work when older instructions differ.
+
 > **Latest continuation, 8 December 2026:** reading-place memory and Saved places are implemented; Ben then requested **Nirvana**, their “tenth expansion.” It is live locally at `#/node/motif-nirvana`, with six drafted lore lines, three reference groups and 30 attributed external doors. See the new top entry in `HANDOFF.md`. **103 unit tests and build pass; journey, atlas and Nirvana browser checks pass.** Current data: 74 nodes / 87 relations / 68 sources; 161 claims awaiting acceptance. Earlier counts below are historical. No commit or deployment was made.
 
 # Baracus · current implementation handoff

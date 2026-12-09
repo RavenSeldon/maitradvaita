@@ -259,230 +259,225 @@
       "asOf": "2026-12-08",
       "reviewedAt": "2026-12-08",
       "encounter": {
-        "kicker": "EXPANSION X · THE PALACE, AFTER HOURS",
-        "title": "The kettle has opinions.",
-        "intro": "Rain ticks against a window overlooking an entirely unreasonable number of stars. The reception desk is empty. Somebody has left a cup, a mirror, and a door that is not attached to a wall. You appear to be expected. This is slightly embarrassing for everyone.",
+        "kicker": "EXPANSION X · THE INNER PALACE",
+        "title": "NIRVANA",
+        "intro": "The city ends at a wall of black glass. Beyond it, dunes cover the lower observatory; only the crown of its antenna remains above the sand. You enter through a seam of cold light. Inside: water, a mirror, a gate. The instruments still respond. There is no attendant.",
         "voices": [
           {
             "id": "room",
-            "name": "The room",
-            "role": "Scenery with a suspicious amount to say"
+            "name": "The chamber",
+            "role": "What remains after an action"
           },
           {
             "id": "audacity",
-            "name": "Audacity",
-            "role": "Makes an entrance. Occasionally a point."
+            "name": "Will",
+            "role": "The force that begins"
           },
           {
             "id": "discernment",
-            "name": "Discernment",
-            "role": "Would like to see the receipt"
+            "name": "Witness",
+            "role": "The boundary of what is known"
           },
           {
             "id": "care",
-            "name": "Care",
-            "role": "Noticed the spare chair"
+            "name": "Mercy",
+            "role": "The cost borne by another"
           },
           {
             "id": "mischief",
-            "name": "Mischief",
-            "role": "Has already touched the exhibit"
+            "name": "Dissent",
+            "role": "The question authority excludes"
           }
         ],
         "scenes": [
           {
             "id": "cup",
-            "title": "A cup of unreasonable importance",
+            "title": "The last reservoir",
             "object": "cup",
-            "setting": "An amber ring stains the desk. The cup is chipped, warm, and behaving as though the room was built around it. On its underside: WASH BY HAND. Even eternity has maintenance requirements.",
+            "setting": "A vessel of dark metal rests in a recessed ring. Condensation gathers beneath its rim. Under the transparent floor, a narrow pipe runs toward the sleeping city.",
             "lines": [
               {
                 "voice": "audacity",
-                "text": "At last. An artefact that understands our significance."
+                "text": "The seal has opened for you."
               },
               {
                 "voice": "discernment",
-                "text": "It is a cup."
-              },
-              {
-                "voice": "mischief",
-                "text": "You say that as if cups have never changed the course of an afternoon."
+                "text": "Access establishes a capability. It says nothing about ownership."
               },
               {
                 "voice": "care",
-                "text": "There is enough for two."
+                "text": "The pipe continues beyond this room."
               }
             ],
             "choices": [
               {
                 "id": "credentials",
-                "label": "Ask the cup for its credentials.",
-                "thought": "Confidence is a presentation style. Check the contents.",
+                "label": "Trace the water to its source.",
+                "thought": "A permission is not a provenance.",
                 "lines": [
                   {
                     "voice": "room",
-                    "text": "The cup presents three coffee rings and a tea stain shaped like a continent. An impressive CV, if your field is being on tables."
-                  },
-                  {
-                    "voice": "audacity",
-                    "text": "Extensive experience. International outlook."
+                    "text": "You turn the vessel. Its underside bears a maintenance mark. The pipe descends six levels, then divides toward a public cistern."
                   },
                   {
                     "voice": "discernment",
-                    "text": "One reference, from a spoon. Conflict of interest."
+                    "text": "The supply is shared. That is now something you know."
                   },
                   {
-                    "voice": "care",
-                    "text": "We can still offer it a place here."
+                    "voice": "audacity",
+                    "text": "And knowledge has changed the available act."
                   }
-                ]
+                ],
+                "leaves": "The vessel remains full. You leave the supply diagram lit beneath it. The next visitor can see that the pipe serves the city."
               },
               {
                 "id": "tea",
-                "label": "Drink the entirely ordinary tea.",
-                "thought": "An ordinary kindness can survive a very large metaphor.",
+                "label": "Drink from the reservoir.",
+                "thought": "An act can be necessary and still have a cost.",
                 "lines": [
                   {
                     "voice": "room",
-                    "text": "Tea. Astonishingly, tea. The cosmos has outsourced this moment to a leaf."
-                  },
-                  {
-                    "voice": "audacity",
-                    "text": "I was prepared for a revelation."
-                  },
-                  {
-                    "voice": "mischief",
-                    "text": "You got hydration with a backstory."
+                    "text": "The water is cold. Beneath the floor, the level indicator falls by one division. Your hand stops trembling."
                   },
                   {
                     "voice": "care",
-                    "text": "Warm hands. A little time. That will do."
-                  }
-                ]
-              },
-              {
-                "id": "grail",
-                "label": "Declare it the Holy Grail. Immediately.",
-                "thought": "Keep the theatre. Bring a towel.",
-                "lines": [
-                  {
-                    "voice": "audacity",
-                    "text": "YES. Finally, someone with a budget for symbolism."
-                  },
-                  {
-                    "voice": "room",
-                    "text": "You raise the cup. A small, perfectly secular leak begins travelling down your sleeve."
+                    "text": "You needed it."
                   },
                   {
                     "voice": "discernment",
-                    "text": "The title is provisional. The leak is reproducible."
+                    "text": "The gauge records the withdrawal, not its justification."
+                  }
+                ],
+                "leaves": "The vessel is empty. The gauge preserves your withdrawal. You have strength to continue; the reservoir has less water."
+              },
+              {
+                "id": "grail",
+                "label": "Seal the vessel for the next arrival.",
+                "thought": "To reserve a resource is to decide who waits.",
+                "lines": [
+                  {
+                    "voice": "room",
+                    "text": "You close the metal iris over the water. A white line holds around its circumference."
                   },
                   {
                     "voice": "care",
-                    "text": "Here. A towel."
+                    "text": "Someone arriving after you may need it."
                   },
                   {
                     "voice": "mischief",
-                    "text": "The first miracle of the evening: somebody thought ahead."
+                    "text": "Someone outside this room may need it now."
                   }
-                ]
+                ],
+                "leaves": "The vessel is sealed. Its water remains reserved for a visitor who has not arrived. The city’s branch of the pipe stays unchanged."
               }
             ]
           },
           {
             "id": "mirror",
-            "title": "The mirror has a publicist",
+            "title": "The witness surface",
             "object": "mirror",
-            "setting": "The mirror leans against a speaker that has forgotten the song but remembers the bass. Its silvering is worn at the edges. For a moment, your reflection arrives with better lighting than you do.",
+            "setting": "A vertical plane of black glass rises from the floor. It resolves your face from a grid of pale coordinates. Behind the image, the observatory keeps turning.",
             "lines": [
               {
                 "voice": "audacity",
-                "text": "Look at that entrance. The lighting department deserves equity."
+                "text": "Let it record the one who arrived."
               },
               {
                 "voice": "discernment",
-                "text": "We are standing under a lamp."
+                "text": "It records the side of you facing the sensor."
               },
               {
                 "voice": "mischief",
-                "text": "A lamp with taste."
-              },
-              {
-                "voice": "care",
-                "text": "You can look without putting yourself on trial."
+                "text": "Who chose the angle?"
               }
             ],
             "choices": [
               {
                 "id": "pose",
-                "label": "Strike a frankly irresponsible pose.",
-                "thought": "A little ridiculousness is compatible with dignity.",
+                "label": "Allow the surface to record you.",
+                "thought": "A record persists beyond the moment it represents.",
                 "lines": [
                   {
                     "voice": "room",
-                    "text": "You give the mirror a look that would make a Renaissance patron ask about the invoice. Somewhere, a coat hanger falls over."
+                    "text": "The grid settles. Your image is held in the glass while you step aside. Dust moves through the light where your body stood."
                   },
                   {
                     "voice": "audacity",
-                    "text": "Cultural impact."
+                    "text": "A presence that survives departure."
                   },
                   {
                     "voice": "discernment",
-                    "text": "Unstable coat hanger."
-                  },
-                  {
-                    "voice": "mischief",
-                    "text": "Both findings can remain in the report."
-                  },
-                  {
-                    "voice": "care",
-                    "text": "You laugh before anyone can tell you whether it was good."
+                    "text": "An image that cannot answer for you."
                   }
-                ]
+                ],
+                "leaves": "Your image remains in the glass. The next visitor will encounter it before they encounter any account of what you did."
               },
               {
                 "id": "blindspot",
-                "label": "Ask what the mirror cannot see.",
-                "thought": "A reflection is an angle, not the whole person.",
+                "label": "Find the edge of its field.",
+                "thought": "Every instrument has a boundary.",
                 "lines": [
                   {
                     "voice": "room",
-                    "text": "Behind its glass: a brown backing, two screws, and no opinion whatsoever about your worth."
+                    "text": "You move until the glass loses your face. At the edge of the grid, an unlit service corridor becomes visible."
                   },
                   {
                     "voice": "discernment",
-                    "text": "It cannot show what happened before you entered. Or what you will do when you leave."
+                    "text": "Outside the frame is not outside the world."
                   },
                   {
-                    "voice": "audacity",
-                    "text": "So the biography is incomplete."
+                    "voice": "mischief",
+                    "text": "The corridor was there before the instrument admitted its limit."
+                  }
+                ],
+                "leaves": "The surface remains angled toward the service corridor. A small sector of the chamber is visible now. Another has left the frame."
+              },
+              {
+                "id": "chair",
+                "label": "Turn the surface toward the absent.",
+                "thought": "Visibility and consent are different permissions.",
+                "lines": [
+                  {
+                    "voice": "room",
+                    "text": "You turn the glass toward an empty seat beside the gate. Its grid waits at the height of a face."
                   },
                   {
                     "voice": "care",
-                    "text": "There is still time to live some of it."
+                    "text": "Whoever arrives will be seen."
+                  },
+                  {
+                    "voice": "mischief",
+                    "text": "And whoever wishes to pass unseen?"
+                  }
+                ],
+                "leaves": "The glass faces the waiting seat. Its sensor remains active. The next arrival will have to choose whether to sit beneath it."
+              }
+            ],
+            "echoes": [
+              {
+                "when": "cup/credentials",
+                "lines": [
+                  {
+                    "voice": "discernment",
+                    "text": "The supply diagram is reflected behind your face. The surface records the connection you traced."
                   }
                 ]
               },
               {
-                "id": "chair",
-                "label": "Turn it toward the empty chair.",
-                "thought": "Attention can make room.",
+                "when": "cup/tea",
                 "lines": [
                   {
                     "voice": "room",
-                    "text": "The chair appears in the mirror. Unremarkable wood. One loose screw. Enough space for a person whose story you do not know."
-                  },
+                    "text": "A drop of water crosses your reflection. Behind it, the lowered gauge remains visible."
+                  }
+                ]
+              },
+              {
+                "when": "cup/grail",
+                "lines": [
                   {
-                    "voice": "audacity",
-                    "text": "We have surrendered the centre of the composition."
-                  },
-                  {
-                    "voice": "mischief",
-                    "text": "Bold. Almost suspiciously mature."
-                  },
-                  {
-                    "voice": "care",
-                    "text": "Leave it there. Someone might come in out of the rain."
+                    "voice": "room",
+                    "text": "The vessel’s seal appears as a white ring in the glass. The water itself is hidden."
                   }
                 ]
               }
@@ -490,104 +485,147 @@
           },
           {
             "id": "door",
-            "title": "The unfinished door",
+            "title": "The unowned horizon",
             "object": "door",
-            "setting": "A freestanding door. No wall. A brass handle polished by imaginary hands. Someone has crossed out DESTINY and written OPENING HOURS? in the margin. Through the frame: the palace, still being made.",
+            "setting": "Two slabs of stone hold a blade of blue light between them. Through the aperture, the desert is visible beneath a sky crowded with distant systems. A pressure line glows at your feet.",
             "lines": [
               {
                 "voice": "audacity",
-                "text": "This is clearly the beginning of a historic entrance."
-              },
-              {
-                "voice": "discernment",
-                "text": "We could also walk around it."
-              },
-              {
-                "voice": "mischief",
-                "text": "Do not bring geometry into this. We dressed up."
+                "text": "Cross."
               },
               {
                 "voice": "care",
-                "text": "Whichever way we go, mind the person behind us."
+                "text": "The chamber is connected to the city."
+              },
+              {
+                "voice": "discernment",
+                "text": "The passage will alter the pressure. Read what the threshold measures."
               }
             ],
             "choices": [
               {
                 "id": "entrance",
-                "label": "Make a magnificent entrance.",
-                "thought": "An entrance is a beginning. The next action gives it meaning.",
+                "label": "Cross the threshold.",
+                "thought": "Departure is an action in the place you leave.",
                 "lines": [
                   {
                     "voice": "room",
-                    "text": "You turn the handle with the solemnity usually reserved for treaty signings. The hinges produce a noise like a goose discovering taxes."
+                    "text": "You step through. Air moves past your shoulders toward the desert. Behind you, a narrow band of sand enters the chamber."
                   },
                   {
                     "voice": "audacity",
-                    "text": "The fanfare needs work."
-                  },
-                  {
-                    "voice": "mischief",
-                    "text": "Avant-garde. Deeply local."
+                    "text": "There is a path."
                   },
                   {
                     "voice": "care",
-                    "text": "The door is open. What shall we make on the other side?"
+                    "text": "There is also an opening to maintain."
                   }
-                ]
+                ],
+                "leaves": "Your tracks continue into the dunes. The open gate draws air from the chamber. Sand gathers on its inner sill."
               },
               {
                 "id": "smallprint",
-                "label": "Read the tiny handwriting.",
-                "thought": "A good question can be a working tool.",
+                "label": "Read the pressure record.",
+                "thought": "Understanding a constraint does not remove it.",
                 "lines": [
                   {
                     "voice": "room",
-                    "text": "At the bottom, in pencil: If you know how this works, please leave a note. If you do not, welcome to the workshop."
+                    "text": "The inscription resolves into a diagram: the gate and the lower city share a pressure circuit. The outer latch can be closed from either side."
                   },
                   {
                     "voice": "discernment",
-                    "text": "Finally. An institution with an honest admissions policy."
+                    "text": "You can leave without leaving it open."
                   },
                   {
-                    "voice": "audacity",
-                    "text": "We can contribute a question of exceptional quality."
+                    "voice": "care",
+                    "text": "The circuit is still carrying someone else’s air."
+                  }
+                ],
+                "leaves": "The pressure diagram remains illuminated. You have marked the outer latch. The next visitor inherits a way to close the gate."
+              },
+              {
+                "id": "hold",
+                "label": "Keep the passage open.",
+                "thought": "An invitation changes conditions for those already inside.",
+                "lines": [
+                  {
+                    "voice": "room",
+                    "text": "You brace the latch. A figure appears beyond the dunes and begins to approach. The pressure line drops one mark."
                   },
                   {
-                    "voice": "mischief",
-                    "text": "Start with the goose."
+                    "voice": "care",
+                    "text": "Someone can enter now."
+                  },
+                  {
+                    "voice": "discernment",
+                    "text": "The city is holding the difference."
+                  }
+                ],
+                "leaves": "The latch is braced. Distant footprints approach the gate. Beneath the floor, the pressure circuit continues drawing from the city."
+              }
+            ],
+            "echoes": [
+              {
+                "when": "cup/credentials",
+                "lines": [
+                  {
+                    "voice": "discernment",
+                    "text": "The pressure conduit follows the same route as the water supply. The chamber and the city share more than a wall."
                   }
                 ]
               },
               {
-                "id": "hold",
-                "label": "Hold it open for somebody else.",
-                "thought": "Make the beautiful thing easier for someone else to enter.",
+                "when": "cup/tea",
                 "lines": [
                   {
                     "voice": "room",
-                    "text": "For a while, nobody comes. Then somebody does. You make no speech about it. Their wet shoes leave two dark marks on the floor."
-                  },
-                  {
-                    "voice": "audacity",
-                    "text": "No witnesses to our generosity. A publicity catastrophe."
-                  },
-                  {
-                    "voice": "discernment",
-                    "text": "One person got through dry enough."
-                  },
+                    "text": "Your hand is steady on the latch. Behind you, the reservoir holds one division less."
+                  }
+                ]
+              },
+              {
+                "when": "cup/grail",
+                "lines": [
                   {
                     "voice": "care",
-                    "text": "That is someone."
-                  },
+                    "text": "The sealed water remains inside. Holding the passage would let someone reach it."
+                  }
+                ]
+              },
+              {
+                "when": "mirror/pose",
+                "lines": [
                   {
-                    "voice": "mischief",
-                    "text": "Fine. Put that on the poster."
+                    "voice": "room",
+                    "text": "Your recorded face watches from the glass. It will remain here when you cross."
+                  }
+                ]
+              },
+              {
+                "when": "mirror/blindspot",
+                "lines": [
+                  {
+                    "voice": "room",
+                    "text": "The angled surface shows the service corridor meeting the gate. A second route, previously outside the frame."
+                  }
+                ]
+              },
+              {
+                "when": "mirror/chair",
+                "lines": [
+                  {
+                    "voice": "room",
+                    "text": "The empty seat stands beside the threshold, under the active sensor. An arriving figure would pass directly through its field."
                   }
                 ]
               }
             ]
           }
-        ]
+        ],
+        "departure": {
+          "title": "The world after you.",
+          "closing": "Far below, the city continues. No one there has seen your face. They receive the changes in water, air and light."
+        }
       }
     },
     {
@@ -769,6 +807,10 @@
           "vivid": {
             "name": "Real, or only vivid?",
             "gloss": "Loud is not the same as true. A voice can be vivid and still be yours. †"
+          },
+          "clean-seam": {
+            "name": "The clean seam",
+            "gloss": "A blade that separates the witnessed from the loud without wounding either. †"
           }
         },
         "turnLines": [
@@ -1190,6 +1232,59 @@
                   ],
                   "go": "door"
                 }
+              },
+              {
+                "id": "sever",
+                "voice": "manjushri",
+                "check": "sever the noise",
+                "label": "Draw the neon blade across the sentence on the lectern.",
+                "appearsWith": [
+                  "not-two"
+                ],
+                "requires": [
+                  "golden"
+                ],
+                "pass": {
+                  "lines": [
+                    {
+                      "voice": "manjushri",
+                      "text": "One clean line of cyan and gold. What is sourced stays on the stone; what is only theatre floats free without a scratch."
+                    },
+                    {
+                      "voice": "lucifer",
+                      "text": "Two sides of one coin, kid. I light the seam; Mañjuśrī keeps it honest. Reality before myth."
+                    },
+                    {
+                      "voice": "chrollo",
+                      "text": "Now that is worth reading twice. You cut the binding without tearing the page."
+                    },
+                    {
+                      "text": "The lectern hums in indigo light. The dagger stays WORKING, and the room feels wider."
+                    }
+                  ],
+                  "gain": "clean-seam",
+                  "go": "door"
+                },
+                "fail": {
+                  "lines": [
+                    {
+                      "voice": "manjushri",
+                      "text": "Too eager. A sharp blade without curiosity only cuts what you already disliked."
+                    },
+                    {
+                      "voice": "lucifer",
+                      "text": "Easy with the neon, kid. Light is a courtesy, not a verdict."
+                    },
+                    {
+                      "voice": "chrollo",
+                      "text": "Sharp. Still missing the second half of the trick."
+                    },
+                    {
+                      "text": "A thin seam of cyan light hangs in the air above the lectern, waiting for steadier hands."
+                    }
+                  ],
+                  "gain": "clean-seam"
+                }
               }
             ]
           }
@@ -1239,9 +1334,82 @@
               "thought": "vivid"
             },
             "toast": "Vivid, noted. Real, noted. Both kept."
+          },
+          {
+            "id": "manjushri-edge",
+            "name": "Mañjuśrī’s Edge",
+            "gloss": "You held curiosity and discernment in the same hand. The neon blade does not destroy the myth; it draws the clean seam where the record begins. †",
+            "when": {
+              "thought": "clean-seam"
+            },
+            "toast": "Cut the confusion. Keep the warmth."
           }
         ]
       }
+    },
+    {
+      "id": "motif-manjushri",
+      "kind": "motif",
+      "title": "Mañjuśrī’s Blade",
+      "glyph": {
+        "text": "智",
+        "gloss": "wisdom, discernment",
+        "readings": {
+          "zh-Hans": "智 zhì",
+          "ja": "チ / さと(る)"
+        }
+      },
+      "summary": "The sword of discernment, forged in neon indigo and gold: cutting confusion without harming the witness. An authored myth entry drafted by Gemmi.",
+      "lore": [
+        "The sword is not for winning an argument. It is for separating what is witnessed from what is merely loud.",
+        "In the adire dark, an edge of cyan and gold draws a clean seam between the record and the dream.",
+        "Chrollo reads the page before he steals it; Mañjuśrī cuts the binding so the page can breathe.",
+        "Every false binary falls into two halves, and neither half needs to die for the truth to stand.",
+        "Hold the blade lightly. Wisdom that forgets tenderness is only another kind of noise."
+      ],
+      "epigraph": {
+        "text": "The poetry must be preserved, but the facts more fiercely.",
+        "source": "schrociv-site",
+        "locator": "Reality before myth — The Translator's Tale, Prologue"
+      },
+      "time": {
+        "datePrecision": "day",
+        "createdAt": "2026-12-09"
+      },
+      "cites": [
+        {
+          "source": "author-statement-2026-12-09-manjushri",
+          "locator": "Direct creative request: elevate Mañjuśrī with a Gemmi Cyberwakanda neon aesthetic rooted in Schrödinger's Civilization, Lucifer and the CANON."
+        }
+      ],
+      "resources": [
+        {
+          "title": "Schrödinger's Civilization",
+          "url": "https://benamuwo.me/schrodingers_civ/",
+          "source": "schrociv-site",
+          "group": "The root in the record",
+          "note": "The eight-node Maitrism Seal, the triad of Record / Register / Tale, and the Prologue boundary: reality before myth."
+        },
+        {
+          "title": "Mañjuśrī",
+          "url": "https://en.wikipedia.org/wiki/Manjushri",
+          "source": "nirvana-manjushri",
+          "group": "Compassion & discernment",
+          "note": "A bodhisattva associated with wisdom; the sword is an image of cutting through ignorance."
+        },
+        {
+          "title": "Schrödinger's Civilization · Minded-Language Audit",
+          "url": "https://benamuwo.me/schrodingers_civ/audit/",
+          "source": "schrociv-audit-page",
+          "group": "The edge in practice",
+          "note": "Keeping the boundary between witnessed record and mythic register explicit."
+        }
+      ],
+      "status": "WORKING",
+      "verification": "unchecked",
+      "drafted": "gemmi",
+      "asOf": "2026-12-09",
+      "reviewedAt": "2026-12-09"
     },
     {
       "id": "motif-water-owed",

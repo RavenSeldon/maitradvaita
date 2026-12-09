@@ -134,3 +134,24 @@ test('every level-up has a reveal line, and the page stays silent until asked', 
   const html = councilPage({ nodes: [node] }, node.id);
   assert.ok(html.includes('data-council-sound aria-pressed="false"'), 'sound starts off');
 });
+
+test('Mañjuśrī’s Blade is WORKING myth drafted by Gemmi and unlocks Mañjuśrī’s Edge in the Council', () => {
+  const blade = data.nodes.find(n => n.id === 'motif-manjushri');
+  assert.ok(blade, 'motif-manjushri exists');
+  assert.equal(blade.kind, 'motif');
+  assert.equal(blade.status, 'WORKING');
+  assert.equal(blade.drafted, 'gemmi');
+  assert.ok(data.relations.some(r => r.from === 'motif-manjushri' && r.to === 'motif-council-threshold' && r.family === 'MOTIF'));
+  let s = councilOpening(c, councilState(c)).state;
+  s = councilStep(c, s, 'cut').state;
+  s = councilStep(c, s, 'predict').state;
+  s = councilStep(c, s, 'cut').state;
+  assert.equal(s.scene, 'claim');
+  assert.ok(ids(s).includes('sever'), 'Mañjuśrī’s neon blade choice appears once not-two is carried');
+  const r = councilStep(c, s, 'sever');
+  assert.equal(r.beats[0].kind, 'pass');
+  assert.ok(r.state.carried.includes('clean-seam'));
+  assert.ok(r.state.levels.includes('manjushri-edge'));
+  assert.ok(r.beats.some(b => b.kind === 'level' && b.level === 'manjushri-edge'));
+  assert.equal(r.state.scene, 'door');
+});

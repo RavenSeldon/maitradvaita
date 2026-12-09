@@ -1657,6 +1657,62 @@
       "drafted": "baracus",
       "asOf": "2026-12-09",
       "reviewedAt": "2026-12-09"
+    },
+    {
+      "id": "manjushri-council",
+      "family": "MOTIF",
+      "subtype": "symbolic_echo",
+      "from": "motif-manjushri",
+      "to": "motif-council-threshold",
+      "note": "Mañjuśrī holds the first blade at the Council's door and tests the lectern inside.",
+      "cites": [],
+      "status": "WORKING",
+      "verification": "unchecked",
+      "drafted": "gemmi",
+      "asOf": "2026-12-09",
+      "reviewedAt": "2026-12-09"
+    },
+    {
+      "id": "manjushri-honest-mirror",
+      "family": "MOTIF",
+      "subtype": "symbolic_echo",
+      "from": "motif-manjushri",
+      "to": "motif-honest-mirror",
+      "note": "Discernment and the honest mirror: keeping the record clean without flattering the viewer.",
+      "cites": [],
+      "status": "WORKING",
+      "verification": "unchecked",
+      "drafted": "gemmi",
+      "asOf": "2026-12-09",
+      "reviewedAt": "2026-12-09"
+    },
+    {
+      "id": "manjushri-rushi",
+      "family": "MOTIF",
+      "subtype": "symbolic_echo",
+      "from": "motif-manjushri",
+      "to": "rushi",
+      "note": "如實 — seeing a thing as it is, echoed by the traditional emblem of wisdom's sword.",
+      "cites": [],
+      "status": "WORKING",
+      "verification": "unchecked",
+      "drafted": "gemmi",
+      "asOf": "2026-12-09",
+      "reviewedAt": "2026-12-09"
+    },
+    {
+      "id": "manjushri-schrodingers-civilization",
+      "family": "MOTIF",
+      "subtype": "symbolic_echo",
+      "from": "motif-manjushri",
+      "to": "schrodingers-civilization",
+      "note": "Rooted in the eight-node Maitrism Seal and the Prologue's boundary: reality before myth.",
+      "cites": [],
+      "status": "WORKING",
+      "verification": "unchecked",
+      "drafted": "gemmi",
+      "asOf": "2026-12-09",
+      "reviewedAt": "2026-12-09"
     }
   ]
 }

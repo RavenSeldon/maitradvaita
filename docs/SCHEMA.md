@@ -103,3 +103,10 @@ English is the source and the record. Other tongues are drafts until a named nat
 ## Grouped creative references (8 December 2026)
 
 Existing `resources` may also carry `group` (non-empty text, at most 80 characters) and `note` (non-empty text, at most 600 characters). These fields describe navigation and its reading limits, not claim verification. `loreReferences(visible, id, sources)` renders them only for a motif present in the active graph view, grouped in keyboard-operable disclosures. Text is escaped, safe HTTPS URLs and registered source IDs are required, and removal of Myth removes the entire reference surface. Existing project resources continue to use their original renderer.
+
+
+## Authored Encounters
+
+A motif may carry an `encounter` object with a bounded title, kicker, introduction, voice definitions and 1–8 scenes. Each scene has a unique ID, one of the original cup/mirror/door SVG objects, bounded setting text, valid speaker lines and 2–5 choices. Choices carry unique IDs, outcome lines and a short pocketable thought. `src/core/encounters.js` validates these fields and rejects encounters on Record-layer nodes. `encounterFor` resolves only a motif in the active filtered view; state sanitation retains only defined scenes, choices and thoughts. This is original fiction, not an assessment of the reader or a change to claim acceptance.
+
+Optional encounter consequences: a scene may carry `echoes: [{ when: "scene/choice", lines }]`, referencing a different scene’s existing choice. Each choice may carry bounded `leaves` prose. An optional `departure: { title, closing }` requires `leaves` on every choice. The departure appears only after every scene has a valid selection; consequences are derived from sanitized selections rather than saved text.

@@ -142,3 +142,14 @@ Before Nirvana, 100 unit tests and the build passed. The journey browser check e
 103 unit tests pass and the build succeeds: 74 nodes, 87 relations, 68 sources, 551 phrases. The ten pre-existing warnings remain; 161 drafted claims await acceptance. New tests cover all 16 layer combinations, safe/escaped reference rendering, and bounded resource text metadata. The new Nirvana browser check passes for 30 doors, three disclosures, keyboard operation, saved-place return, hidden myth, six languages, search and 1440/390/320 widths, with no page errors or unexpected network requests. Desktop and narrow screenshots were visually inspected at `/var/folders/_n/nw97c0hx34g6nh0321386l8c0000gn/T/maitradvaita-nirvana-C0X7Us`. Browser screenshots can include the existing sticky dock/tab overlays; these are not exported art assets.
 
 Reference check limits are stored in `sources.json` and the handoff. VIZ’s latest listing was 1201 (6 Dec), checked 8 Dec 2026; the chapter itself was unavailable. Fandom sources could not be opened. Wikipedia and BDK descriptions are secondary/reference reading, not verification of spiritual claims or a complete review of primary literature. No translations were promoted to native-reviewed.
+
+
+## 2026-12-09 · Current Checkout And After-Hours Limits
+
+Fresh check after discovering newer collaborator commits: **119 unit tests pass; production build succeeds; git diff --check is clean**. Graph: 76 nodes / 92 relations / 75 sources; 578 interface phrases; ten existing warnings and 168 unaccepted claims.
+
+The after-hours module’s five new unit tests cover all nine authored outcomes, all 16 layer combinations, stale state sanitization, invalid encounter data and escaped source-language rendering. These do not prove browser event wiring, visual fit, focus behaviour or persistence across real navigation. Automatic browser approval review rejected the localhost inspection because of a usage-limit/review failure. The attempted inspection did not execute, and no bypass was attempted. The earlier 103-test Nirvana browser evidence must not be used as a pass for this revision.
+
+Documentation now identifies the current Council and Ariela-light code as newer than the old empty-room descriptions. No sibling implementation was replaced to satisfy stale prose.
+
+9 December 2026, night-desk consequence pass: 123/123 tests and build pass; all 27 combinations checked, with replacement/reset, invalid references and layer-aware Council arrival. Current browser verification remains blocked as described above; no visual or interaction pass claimed for this increment.

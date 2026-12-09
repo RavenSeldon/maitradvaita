@@ -24,3 +24,8 @@ Append only. Newest last. Each entry gives the date, what was wrong, what change
 ## 2026-12-08 · Optional reference navigation metadata
 
 Added bounded optional `group` and `note` text to the existing resources contract so the author-requested Nirvana expansion can distinguish Buddhist, fictional and philosophical reading doors and disclose access limits. This is an additive navigation-schema extension. No existing ID, source check, claim meaning or editorial acceptance was changed. The new lore and its symbolic echoes remain WORKING and unaccepted.
+
+
+## 2026-12-09 · Encounter Contract And Handoff Reconciliation
+
+Documented the additive `encounter` contract for original interactive fiction on myth nodes. Existing record meanings and acceptance remain unchanged. Corrected the continuation guidance to account for newer Council, level-up and Ariela-light work instead of treating older empty-room prose as current. Updated counts from a fresh test/build run and explicitly separated prior browser passes from the latest blocked browser inspection.

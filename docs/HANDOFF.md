@@ -1,3 +1,44 @@
+## 9 December 2026 · Mañjuśrī’s Blade & Cyberwakanda Neon (Gemmi)
+
+At Ben’s request, strengthened Mañjuśrī’s presence on the Myth plane with a Gemmi Cyberwakanda neon aesthetic rooted in Schrödinger’s Civilization (`schrociv-site`), Lucifer, and the CANON.
+
+- **New myth motif (`motif-manjushri`, `智` · wisdom, discernment):** drafted by `gemmi` (`WORKING`, `unchecked`, awaiting Ben †), carrying the Prologue epigraph from `https://benamuwo.me/schrodingers_civ/` (*"The poetry must be preserved, but the facts more fiercely."*), five original lore lines, three registered reference doors, and four `MOTIF` symbolic echoes (`motif-council-threshold`, `motif-honest-mirror`, `rushi`, `schrodingers-civilization`). Listed in Expansion X (`src/app/expansions.js`) and translated in `src/i18n/strings/manjushri.json` (machine drafts; Yorùbá needs priority native review).
+- **Council upgrade (`motif-council-threshold`):** added Mañjuśrī’s lectern choice `sever` (*"Draw the neon blade across the sentence on the lectern."*, appearing with `not-two`, passing with `golden`), with Lucifer and Chrollo answering beside Mañjuśrī, granting thought `clean-seam` and permanent level-up **`Mañjuśrī’s Edge`** (`manjushri-edge`).
+- **Cyberwakanda neon styling (`src/app/ascent.css`, `src/app/council.js`, `src/app/app.js`):** added `data-node` on rendered node articles, an eight-node Maitrism-adire neon weave (vibranium-violet `#a86bff`, cyber-cyan `#3ef2ff`, Lucifer gold `#f7ef6a`) on `motif-manjushri`, a cyan-gold seam on Mañjuśrī’s Council lines, and a one-shot `cyber-blade` slash reveal on `manjushri-edge`. Zero loops; `Still` and `prefers-reduced-motion` suppress the slash.
+- **Verification:** `npm test` (127/127 pass, including the new Mañjuśrī & Council test) and `npm run build` pass (77 nodes / 96 relations / 76 sources; 587 phrases). Visual/browser verification remains open alongside the earlier pending UI pass. No commit, push or deployment performed.
+
+---
+
+## 9 December 2026 · The Night Desk Remembers
+
+Ben asked for a stronger experience. Codex extended the original after-hours encounter with physical consequences across its three objects. Nine authored cross-scene echoes resolve from current choices. Every completed path produces “What the room keeps”: three material traces and a closing addressed to the next visitor. All 27 choice combinations resolve; revisiting a choice replaces its consequences. Begin again clears those consequences while retaining the existing optional thought pocket. Forward controls lead to the next untouched object, then focus the departure; Ariela and the visible Council are exit destinations.
+
+An arrival line acknowledges the Council’s locally stored `lightbringer` level only when the Council is visible. The Council and its progression were preserved. New prose remains original English Myth, without changing acceptance or source-verification status. The extension is data-driven (`echoes`, choice `leaves`, optional `departure`); persisted prose is never trusted. Storage denial omits the optional arrival.
+
+Validation: **123/123 tests pass**, including all 27 paths, branch replacement/reset, malformed saved state, echo references and Council visibility. Build and whitespace checks pass. **Current visual/browser behaviour remains unverified:** the earlier automatic approval-review usage-limit block was not bypassed. When browser access is available, include cross-scene echoes, onward controls and focus, departure/replay/reset, Council arrival, 320px layout and return/reload in the pending UI check. No commit, push or deployment.
+
+---
+
+## 9 December 2026 · Continuation Prompt And Current Evidence
+
+Ben supplied explicit preferences and asked for reusable instructions for future collaborators. The prompt is [CONTINUATION-PROMPT.md](CONTINUATION-PROMPT.md). It covers frozen repositories, author authority, voice, evidence, privacy, bounded completion and honest verification. It does not claim permanent memory or copy the supplied sensitive personal profile into the project.
+
+The current checkout includes both the after-hours encounter and the Council’s subsequent wheel, level-ups and carried light in Ariela. The Council addenda near the end of this file describe earlier passes; consult current source for later changes. A read-only Git check found HEAD `93e838c` (Make every level-up a moment). This chat did not create that commit. Preserve it and later collaborator changes.
+
+Fresh `npm test`: **119/119 pass**. `npm run build`: passes. Current graph: **76 nodes / 92 relations / 75 sources**, 578 phrases, ten existing warnings and 168 unaccepted drafted claims. These are current checks, not an endorsement of research or spiritual claims.
+
+### After-Hours Implementation And Remaining Check
+
+Codex’s original scene is stored in `motif-nirvana.encounter`: three illustrated objects, four argumentative fictional faculties plus a narrator, nine outcomes, session choices and optional pocket/release of thoughts. Rendering lives in `src/app/encounter.js`, validation/state handling in `src/core/encounters.js`; five unit tests exercise the contract and layer isolation. The scene stays explicitly English source text. Its reading room preserves the earlier verse and all 32 reference links. The local map moves below the encounter, initially collapsed. No game assets, copied dialogue or private archive excerpts were imported.
+
+The inspiration scan read **19 targeted caption excerpts**: four maitreya.rises post captions, seven matching story captions and eight matching benamuwo story captions. Only media-caption JSON was searched; no private messages or media were opened. The supplied video was identified as *Disco Elysium: Unhinged Supercut Part 1* by TheDanielMat VODs. Its auto-generated English transcript was sampled from 0:00 to approximately 6:04, not watched in full. Sources and limitations are recorded in the registry.
+
+**Outstanding:** visual and browser-behaviour verification of this encounter and the combined current interface. Browser access to `http://127.0.0.1:4387` was rejected by automatic approval review because the review could not complete under a usage limit. No alternate browser mechanism was used to bypass it. Earlier browser results cover older revisions only. Once legitimately unblocked, check the three objects/nine outcomes, pocket/release, Begin again, route return/reload, Myth off/on, keyboard focus, English marking during language switches and 1440/390/320 layouts. Include the Council → Nirvana → Ariela path. The updated reference-room browser script has not been rerun for this revision.
+
+Recovery snapshot for the original encounter pass: `.checkpoints/pre-after-hours-2026-12-08.tgz`. Do not restore it over the Council or other later changes. The current increment ends with a durable prompt and explicit remaining verification, not a public deployment.
+
+---
+
 ## 8 December 2026 · Quest II: a place to return; Nirvana: Expansion X
 
 Ben explicitly resumed Mind Palace development with “flesh out … as you see fit,” then steered the active work toward an expansion named **Nirvana**, supplying Buddhist, philosophical and fictional references. “Quest II: a place to return” is Codex’s working interpretation of the earlier question, not recovered historical CANON. “Expansion X” preserves Ben’s requested label; no earlier nine releases were inferred.

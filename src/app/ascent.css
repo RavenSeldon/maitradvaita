@@ -295,3 +295,67 @@ body::before { background:
 .threshold-street .threshold-stance span:first-child { border-color: #ff2a6d; color: #ffb0c6; }
 .threshold-street .threshold-primary { border-color: #ff2a6d; box-shadow: 0 0 0 4px rgba(13,19,48,.9), 0 0 0 5px rgba(255,42,109,.5), 0 0 40px rgba(255,42,109,.25); }
 @media (max-width: 560px) { .threshold-card[data-step="street"] { justify-content: space-between; } .threshold-street { flex: 1; align-content: space-evenly; } .threshold-street h2 { font-size: clamp(32px, 10.5vw, 46px); } }
+
+/* Mañjuśrī · Cyberwakanda Neon (Gemmi, 2026-12-09 †).
+   Afrofuturist adire-circuit indigo meets vibranium-violet, cyber-cyan and solar-gold.
+   All effects stay static at rest or play once on reveal; Still mode and reduced motion remain authoritative. */
+:root { --cw-cyan: #3ef2ff; --cw-violet: #a86bff; --cw-gold: #ffd966; --cw-indigo: #0a0f2c; }
+
+/* Mañjuśrī's voice in the Council carries a crisp cyan-gold blade seam */
+.council-line.voice-manjushri { padding-left: 12px; border-left: 2px solid var(--cw-cyan); background: linear-gradient(90deg, rgba(62,242,255,.08), rgba(168,107,255,.04) 45%, transparent 85%); }
+.council-line.voice-manjushri strong { text-shadow: 0 0 12px rgba(255,217,102,.55), 0 0 22px rgba(62,242,255,.35); }
+.council-choices button[data-council-choice="sever"]:hover,
+.council-choices button[data-council-choice="sever"]:focus-visible { border-color: var(--cw-cyan); box-shadow: inset 3px 0 0 var(--cw-cyan), 0 0 22px rgba(168,107,255,.22); }
+
+/* Mañjuśrī's Edge level-up reveal: Wakandan-indigo & vibranium-violet field with a single neon blade slash */
+.council-reveal.cyber-blade {
+  background:
+    radial-gradient(circle at 50% 42%, rgba(168,107,255,.34), rgba(10,15,44,.95) 56%, rgba(3,4,10,.99)),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cg fill='none' stroke='%233ef2ff' stroke-opacity='.22'%3E%3Cpolygon points='24,4 44,24 24,44 4,24'/%3E%3Ccircle cx='24' cy='24' r='6' stroke='%23ffd966' stroke-opacity='.35'/%3E%3C/g%3E%3C/svg%3E") !important;
+}
+.council-reveal.cyber-blade::after {
+  content: ''; position: absolute; inset: -20%; pointer-events: none; z-index: 0; opacity: 0;
+  background: linear-gradient(125deg, transparent 46%, rgba(62,242,255,.0) 48%, rgba(62,242,255,.85) 50%, rgba(255,217,102,.95) 50.6%, rgba(168,107,255,.0) 53%, transparent 55%);
+  animation: cyber-blade-slash .95s cubic-bezier(.15,.85,.25,1) .12s 1 both;
+}
+@keyframes cyber-blade-slash {
+  0% { opacity: 0; transform: translate(-35%, -35%) scale(.85); }
+  22% { opacity: 1; }
+  100% { opacity: 0; transform: translate(35%, 35%) scale(1.1); }
+}
+.council-reveal.cyber-blade .council-reveal-hud { border-color: var(--cw-cyan); box-shadow: 0 0 12px rgba(62,242,255,.45); }
+.council-reveal.cyber-blade .council-reveal-name { text-shadow: 0 0 26px rgba(62,242,255,.55), 0 0 46px rgba(168,107,255,.45); }
+.council-reveal.cyber-blade .council-reveal-name em,
+.council-reveal.cyber-blade .council-reveal-kicker,
+.council-reveal.cyber-blade .council-reveal-toast { color: var(--cw-cyan); }
+.council-reveal.cyber-blade button { border-color: var(--cw-cyan); box-shadow: 0 0 18px rgba(62,242,255,.22); }
+
+/* Dedicated Mañjuśrī's Blade motif shrine (#/node/motif-manjushri):
+   eight-node Maitrism-adire neon weave rooted in schrodingers_civ, rimmed in Lucifer's lightbringer gold (#f7ef6a) */
+.chamber-page[data-node="motif-manjushri"] .chamber-heading {
+  position: relative; padding: clamp(18px, 3vw, 28px);
+  border: 1px solid rgba(62,242,255,.34);
+  background:
+    radial-gradient(ellipse 68% 72% at 88% 18%, rgba(168,107,255,.24), transparent 62%),
+    radial-gradient(ellipse 52% 60% at 14% 92%, rgba(62,242,255,.16), transparent 60%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cg fill='none' stroke='%233ef2ff' stroke-opacity='.14'%3E%3Ccircle cx='32' cy='32' r='22'/%3E%3Cpolygon points='32,8 56,32 32,56 8,32'/%3E%3C/g%3E%3Cg fill='%23f7ef6a' fill-opacity='.34'%3E%3Ccircle cx='32' cy='10' r='1.4'/%3E%3Ccircle cx='54' cy='32' r='1.4'/%3E%3Ccircle cx='32' cy='54' r='1.4'/%3E%3Ccircle cx='10' cy='32' r='1.4'/%3E%3Ccircle cx='47.5' cy='16.5' r='1.1'/%3E%3Ccircle cx='47.5' cy='47.5' r='1.1'/%3E%3Ccircle cx='16.5' cy='47.5' r='1.1'/%3E%3Ccircle cx='16.5' cy='16.5' r='1.1'/%3E%3C/g%3E%3C/svg%3E"),
+    linear-gradient(135deg, rgba(10,15,44,.94), rgba(7,8,18,.96));
+  box-shadow: 0 0 28px rgba(62,242,255,.14), 0 0 54px rgba(168,107,255,.12), inset 0 0 0 1px rgba(247,239,106,.22);
+}
+.chamber-page[data-node="motif-manjushri"] .lore-glyph {
+  color: var(--cw-gold);
+  text-shadow: 0 0 14px rgba(255,217,102,.55), 0 0 30px rgba(62,242,255,.45);
+}
+.chamber-page[data-node="motif-manjushri"] .lore-panel {
+  border-left: 2px solid var(--cw-cyan);
+  background: linear-gradient(120deg, rgba(10,15,44,.72), rgba(168,107,255,.08) 55%, rgba(62,242,255,.06));
+  box-shadow: inset 1px 0 0 rgba(255,217,102,.35), 0 0 32px rgba(62,242,255,.08);
+}
+.chamber-page[data-node="motif-manjushri"] .lore-verse p:first-child { color: var(--cw-gold); }
+.chamber-page[data-node="motif-manjushri"] .button { border-color: var(--cw-cyan); color: var(--cw-cyan); }
+.chamber-page[data-node="motif-manjushri"] .button:hover,
+.chamber-page[data-node="motif-manjushri"] .button:focus-visible { box-shadow: 0 0 20px rgba(62,242,255,.28), inset 0 0 14px rgba(168,107,255,.22); }
+
+@media (prefers-reduced-motion: reduce) { .council-reveal.cyber-blade::after { animation: none !important; display: none; } }
+.still .council-reveal.cyber-blade::after { animation: none !important; display: none; }
+

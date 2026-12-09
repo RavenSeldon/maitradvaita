@@ -1,0 +1,77 @@
+{
+  "_doc": "Gemmi, 2026-12-09. Mañjuśrī’s Blade motif. Machine drafts, not native-reviewed; Yorùbá needs priority review.",
+  "columns": [
+    "en",
+    "fr",
+    "zh-Hans",
+    "ja",
+    "nl",
+    "yo"
+  ],
+  "rows": [
+    [
+      "Mañjuśrī’s Blade",
+      "La lame de Mañjuśrī",
+      "文殊之剑",
+      "文殊の剣",
+      "Het lemmet van Mañjuśrī",
+      "Idà Mañjuśrī"
+    ],
+    [
+      "wisdom, discernment",
+      "sagesse, discernement",
+      "智慧，明辨",
+      "智慧、見極め",
+      "wijsheid, onderscheidingsvermogen",
+      "ọgbọ́n, ìyàtọ̀-mímọ̀"
+    ],
+    [
+      "The sword of discernment, forged in neon indigo and gold: cutting confusion without harming the witness. An authored myth entry drafted by Gemmi.",
+      "L’épée du discernement, forgée d’indigo néon et d’or : trancher la confusion sans blesser le témoin. Une entrée mythique rédigée par Gemmi.",
+      "以霓虹靛蓝与金锻造的明辨之剑：斩断迷惑，而不伤及见证者。由 Gemmi 起草的神话层条目。",
+      "ネオンの藍と金で鍛えた見極めの剣。証人を傷つけず、迷いだけを断つ。Gemmi が起草した神話層の記述。",
+      "Het zwaard van onderscheidingsvermogen, gesmeed in neon-indigo en goud: verwarring doorsnijden zonder de getuige te schaden. Een mythe-invoer opgesteld door Gemmi.",
+      "Idà ìyàtọ̀-mímọ̀ tí a fi aró-búlúù mọ̀nàmọ́ná àti wúrà rọ: láti gé ìdàrúdàpọ̀ láìṣe ìpalára fún ẹlẹ́rìí. Àkọsílẹ̀ ìtàn-àròsọ tí Gemmi kọ."
+    ],
+    [
+      "The sword is not for winning an argument. It is for separating what is witnessed from what is merely loud.",
+      "L’épée ne sert pas à gagner une dispute. Elle sépare ce qui est attesté de ce qui fait seulement du bruit.",
+      "剑不是用来赢得争论的。它是用来把亲眼所见与仅仅喧哗的东西分开的。",
+      "剣は議論に勝つためのものではない。見届けられたことと、ただ声が大きいだけのことを分けるためのものだ。",
+      "Het zwaard dient niet om een discussie te winnen. Het scheidt wat gezien is van wat enkel luid klinkt.",
+      "Idà kì í ṣe fún ṣíṣẹ́gun àríyànjiyàn. Ó wà fún yíya ohun tí a rí sọ́tọ̀ kúrò lára ohun tí ó kàn ń pariwo."
+    ],
+    [
+      "In the adire dark, an edge of cyan and gold draws a clean seam between the record and the dream.",
+      "Dans le sombre adire, un fil de cyan et d’or trace une couture nette entre l’archive et le rêve.",
+      "在阿迪雷染布般的暗夜里，一道青金色的锋刃在记录与梦境之间划出清晰的接缝。",
+      "アディレの深い藍の闇に、青と金の刃先が記録と夢のあいだへ澄んだ継ぎ目を引く。",
+      "In het donker van adire trekt een rand van cyaan en goud een zuivere naad tussen het verslag en de droom.",
+      "Nínú òkùnkùn aṣọ àdìrẹ, etí búlúù-ìmọ́lẹ̀ àti wúrà fa ìlà mímọ́ láàárín àkọsílẹ̀ àti àlá."
+    ],
+    [
+      "Chrollo reads the page before he steals it; Mañjuśrī cuts the binding so the page can breathe.",
+      "Chrollo lit la page avant de la voler ; Mañjuśrī tranche la reliure pour que la page respire.",
+      "库洛洛在偷走书页之前先读完它；文殊则斩开装订，好让书页得以呼吸。",
+      "クロロは奪う前にその頁を読む。文殊は頁が息をできるように綴じ糸を断つ。",
+      "Chrollo leest de bladzijde voordat hij haar steelt; Mañjuśrī snijdt de band door zodat zij kan ademen.",
+      "Chrollo kọ́kọ́ ka ojú-ewé náà kí ó tó jí i; Mañjuśrī gé okùn ìdìpọ̀ rẹ̀ kí ojú-ewé náà lè mí."
+    ],
+    [
+      "Every false binary falls into two halves, and neither half needs to die for the truth to stand.",
+      "Chaque fausse binarité se sépare en deux moitiés, et aucune n’a besoin de mourir pour que la vérité tienne debout.",
+      "每一个虚假的二元对立都会一分为二，而哪一半都不必死去，真实才能站立。",
+      "誤った二項対立は二つに分かれるが、真実が立つためにどちらの半分も死ぬ必要はない。",
+      "Elke valse tweedeling valt in twee helften, en geen van beide hoeft te sterven om de waarheid te laten staan.",
+      "Gbogbo ìpínyà èké ń pín sí méjì, kò sì sí ìdajì kankan tí ó ní láti kú kí òtítọ́ tó dúró."
+    ],
+    [
+      "Hold the blade lightly. Wisdom that forgets tenderness is only another kind of noise.",
+      "Tiens la lame avec légèreté. Une sagesse qui oublie la tendresse n’est qu’une autre forme de bruit.",
+      "轻握剑柄。忘记温柔的智慧，不过是另一种喧嚣。",
+      "刃は軽く握れ。優しさを忘れた智慧は、別の種類の雑音にすぎない。",
+      "Houd het lemmet licht vast. Wijsheid die tederheid vergeet is slechts een andere vorm van ruis.",
+      "Di idà náà mú pẹ̀lẹ́pẹ̀lẹ́. Ọgbọ́n tí ó gbàgbé ìfẹ́-onínúure kàn jẹ́ irú ariwo mìíràn ni."
+    ]
+  ]
+}

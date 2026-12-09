@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { loadData } from '../src/core/load.js';
 import { buildGraph, view } from '../src/core/graph.js';
-import { validateEncounter, encounterFor, encounterState } from '../src/core/encounters.js';
+import { validateEncounter, encounterFor, encounterState, encounterConsequences, encounterArrival } from '../src/core/encounters.js';
 import { encounterPage } from '../src/app/encounter.js';
 const data = loadData(), graph = buildGraph(data), node = data.nodes.find(n => n.id === 'motif-nirvana');
 test('after-hours scene choices are complete, replayable authored fiction with no scores or random gates', () => {
@@ -44,4 +44,43 @@ test('the vignette shell escapes text and keeps its original language explicit',
   assert.ok(html.includes('&lt;img')); assert.ok(!html.includes('<img'));
   assert.ok(html.includes('lang="en" translate="no"'));
   assert.equal((html.match(/data-scene=/g) || []).length, 3);
+});
+
+test('all 27 paths finish with exactly their selected traces and upstream echoes', () => {
+  const e = node.encounter, [cup, mirror, door] = e.scenes;
+  for (const a of cup.choices) for (const b of mirror.choices) for (const c of door.choices) {
+    const result = encounterConsequences(e, { scene: door.id, choices: { cup: a.id, mirror: b.id, door: c.id } });
+    assert.equal(result.complete, true);
+    assert.deepEqual(result.traces.map(t => t.text), [a.leaves, b.leaves, c.leaves]);
+    assert.deepEqual(result.echoes, door.echoes.filter(x => [a.id, b.id].some(id => x.when.endsWith('/' + id))).flatMap(x => x.lines));
+  }
+});
+
+test('replaying and resetting replace consequences without carrying stale prose', () => {
+  const e = node.encounter;
+  const first = { scene: 'door', choices: { cup: 'grail', mirror: 'pose', door: 'entrance' } };
+  const before = encounterConsequences(e, first);
+  const after = encounterConsequences(e, { ...first, choices: { ...first.choices, cup: 'tea' } });
+  assert.notEqual(before.traces[0].text, after.traces[0].text);
+  assert.ok(!after.echoes.some(l => /Grail/.test(l.text)));
+  assert.deepEqual(after.traces.slice(1), before.traces.slice(1));
+  const reset = encounterConsequences(e, { pocket: ['cup/grail'], traces: before.traces });
+  assert.equal(reset.complete, false); assert.deepEqual(reset.traces, []); assert.deepEqual(reset.echoes, []);
+  assert.equal(encounterConsequences(e, { choices: { cup: 'fake', mirror: 'pose', door: 'hold' } }).complete, false);
+});
+
+test('echo references and ending prose are validated instead of accepting dangling branches', () => {
+  const bad = structuredClone(node);
+  bad.encounter.scenes[1].echoes[0].when = 'cup/fake';
+  assert.ok(validateEncounter(bad).some(e => e.includes('echoes')));
+  bad.encounter.scenes[1].echoes[0].when = 'mirror/pose';
+  assert.ok(validateEncounter(bad).some(e => e.includes('echoes')));
+  delete bad.encounter.scenes[0].choices[0].leaves;
+  assert.ok(validateEncounter(bad).some(e => e.includes('traces')));
+});
+
+test('Council arrival requires its visible authored level and tolerates broken storage', () => {
+  assert.equal(encounterArrival({ nodes: data.nodes }, ['lightbringer']), true);
+  for (const levels of [null, {}, 'lightbringer', ['rise'], []]) assert.equal(encounterArrival({ nodes: data.nodes }, levels), false);
+  assert.equal(encounterArrival({ nodes: [] }, ['lightbringer']), false);
 });

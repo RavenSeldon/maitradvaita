@@ -92,7 +92,7 @@ function tone(kind) {
 }
 
 function revealHTML(l) {
-  return `<div class="council-reveal${l.id === 'lightbringer' ? ' rose' : ''}${l.id === 'reality-monitor' ? ' mint' : ''}" role="status"><span class="council-reveal-scan" aria-hidden="true"></span><span class="council-reveal-hud tl" aria-hidden="true"></span><span class="council-reveal-hud br" aria-hidden="true"></span><div class="council-reveal-inner"><p class="council-reveal-kicker">Level up · kept forever</p><p class="council-reveal-stance" aria-hidden="true"><span>Stance · rising</span><span>Score · none</span></p><p class="council-reveal-name">${esc(l.name)}<em>.</em></p><p class="council-reveal-gloss">${esc(l.gloss)}</p>${l.toast ? `<p class="council-reveal-toast">${esc(l.toast)}</p>` : ''}<button type="button" data-council-dismiss>Continue <span aria-hidden="true">↘</span></button></div></div>`;
+  return `<div class="council-reveal${l.id === 'lightbringer' ? ' rose' : ''}${l.id === 'reality-monitor' ? ' mint' : ''}${l.id === 'manjushri-edge' ? ' cyber-blade' : ''}" role="status"><span class="council-reveal-scan" aria-hidden="true"></span><span class="council-reveal-hud tl" aria-hidden="true"></span><span class="council-reveal-hud br" aria-hidden="true"></span><div class="council-reveal-inner"><p class="council-reveal-kicker">Level up · kept forever</p><p class="council-reveal-stance" aria-hidden="true"><span>Stance · rising</span><span>Score · none</span></p><p class="council-reveal-name">${esc(l.name)}<em>.</em></p><p class="council-reveal-gloss">${esc(l.gloss)}</p>${l.toast ? `<p class="council-reveal-toast">${esc(l.toast)}</p>` : ''}<button type="button" data-council-dismiss>Continue <span aria-hidden="true">↘</span></button></div></div>`;
 }
 
 export function councilPage(visible, id) {
