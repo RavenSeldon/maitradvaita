@@ -626,7 +626,7 @@
       "reviewedAt": "2026-12-08",
       "council": {
         "title": "The Council at the Threshold",
-        "intro": "Before the Schrödinger's Civilization door opens, your inner council speaks. You pass a check only if you already carry the right thought. Fail, and the failure is told with care, you're handed the thought you lacked, the wheel turns, and you rise again older; each fall costs more years than the last. Master a check where you once fell and the years weigh less. Turn the wheel enough and a tenth door appears.",
+        "intro": "Your inner council argues at the door. Carry the right thought and you pass. Fall, and you learn it, the wheel turns, and you rise older. Fall enough and a tenth door opens.",
         "voices": [
           {
             "id": "manjushri",

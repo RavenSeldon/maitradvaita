@@ -5,7 +5,7 @@ import { esc } from './constellation.js';
 export const expansions = Object.freeze([
   { numeral: 'X', id: 'nirvana', title: 'Nirvana', subtitle: 'Curiosity tempered with wisdom', color: '#f3d58a', symbol: '☸',
     description: 'The tenth expansion. A room after hours and a council at a door, on the myth plane. Play rewards; it never obliges.',
-    rooms: ['motif-nirvana', 'motif-council-threshold'] },
+    rooms: ['motif-council-threshold', 'motif-nirvana'] },
   { numeral: 'XI', id: 'blank-space', title: 'Blank space', subtitle: 'Reserved', color: '#8d8f9c', symbol: '□',
     description: 'Kept empty on purpose. A free, original anime crime-world game will be built here one day, its own world and legally its own. Nothing has been made yet.',
     nickname: 'Working nickname: GTA2077. The finished game will carry a name of its own.',
