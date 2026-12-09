@@ -75,3 +75,23 @@ body::before { background:
 }
 @media (prefers-reduced-motion: reduce) { .realm-system-entry::after, .realm-neighbors a::after, .field-note a { transition: none; } }
 .still .realm-system-entry::after, .still .realm-neighbors a::after, .still .field-note a { transition: none; }
+
+/* Pass 2, room by room (Baracus, 2026-12-09 †). */
+/* An empty room is a closed door, not a blank: the same arch as the knock, drawn in the room's own colour. */
+.page .empty, .realm-page:has([data-realm]) .empty { position: relative; padding: 40px 0 34px 120px; min-height: 160px; }
+.empty::before { content: ''; position: absolute; left: 0; top: 28px; width: 84px; height: 118px; opacity: .85;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 84 118'%3E%3Cpath d='M4 116V36Q42-4 80 36v80' fill='none' stroke='%23d8bf8c' stroke-width='1.4'/%3E%3Cpath d='M14 116V40Q42 10 70 40v76Z' fill='%230d1330' stroke='%233b4f9a'/%3E%3Ccircle cx='42' cy='72' r='8' fill='none' stroke='%23d8bf8c' stroke-width='1.2'/%3E%3Ccircle cx='42' cy='72' r='2' fill='%23d8bf8c'/%3E%3Cpath d='M0 116h84' stroke='%23d8bf8c' stroke-width='1.4'/%3E%3C/svg%3E") center / contain no-repeat;
+  filter: drop-shadow(0 0 18px color-mix(in srgb, var(--realm, #d8bf8c) 30%, transparent)); }
+.empty h2 { font-family: var(--sans); font-weight: 800; text-transform: uppercase; letter-spacing: -.035em; }
+.empty p::before { content: 'Status · waiting'; display: block; margin-bottom: 8px; font: 700 10px/1 var(--hud); letter-spacing: .18em; text-transform: uppercase; color: var(--seal); }
+.ariela-light { margin-top: 8px; }
+/* The tenth-door arrival in Nirvana reads as a stance line too. */
+.nirvana-arrival { border-color: rgba(233,185,206,.5); background: linear-gradient(90deg, rgba(13,19,48,.7), transparent 80%); box-shadow: inset 3px 0 0 var(--seal); }
+.nirvana-arrival .council-reveal-kicker::before { content: '☸ '; color: var(--seal); }
+/* Numbered cards (tongues, principles): numerals in HUD type, the seal on the one you stand on. */
+.tongues-page :is(small, .tongue-index, .number), .signs-page .eyebrow { font-family: var(--hud); }
+.expansion h2 { font-family: var(--sans); font-weight: 800; text-transform: uppercase; letter-spacing: -.035em; }
+.expansion h2 em { font-family: var(--serif); font-weight: 400; font-style: italic; text-transform: none; letter-spacing: -.01em; }
+.expansion-blank span { font-family: var(--hud); font-weight: 700; color: var(--seal); opacity: .7; }
+@media (max-width: 680px) { .page .empty, .realm-page:has([data-realm]) .empty { padding: 150px 0 24px; } .empty::before { top: 20px; } .empty h2 { font-size: 28px; overflow-wrap: anywhere; } }
+.realm-page:has(.ariela-light) { overflow-x: clip; }
