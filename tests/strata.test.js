@@ -41,7 +41,10 @@ test('placement is deterministic', () => {
 test('a child focus preserves its system and separates semantic threads from contributions', () => {
   const v = view(graph), focus = strataFocus(v, 'sidus-e1');
   assert.equal(focus.root.id, 'sidus');
-  assert.deepEqual([...focus.members].sort(), ['sidus', 'sidus-e0a', 'sidus-e0b', 'sidus-e1']);
+  // The system is the whole grove: the work and every record nested beneath it, chamber clearings included.
+  const rootOf = id => { let n = graph.byId.get(id); while (n.parent) n = graph.byId.get(n.parent); return n.id; };
+  assert.deepEqual([...focus.members].sort(), v.nodes.filter(n => rootOf(n.id) === 'sidus').map(n => n.id).sort());
+  assert.ok(['sidus-e0a', 'sidus-e0b', 'sidus-e1', 'sidus-e1-paper'].every(id => focus.members.has(id)));
   assert.ok(focus.relations.some(r => r.to === 'method-preregistration'));
   assert.ok(focus.relations.every(r => r.family !== 'CONTRIBUTION'));
   assert.ok(focus.contributions.every(r => r.family === 'CONTRIBUTION'));

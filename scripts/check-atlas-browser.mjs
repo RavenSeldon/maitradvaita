@@ -6,8 +6,9 @@ import { tmpdir } from 'node:os';
 import { loadData } from '../src/core/load.js';
 import { buildGraph, view } from '../src/core/graph.js';
 import { localSystem } from '../src/app/workspace-model.js';
+import { foldSystem } from '../src/app/atlas-model.js';
 // Expected counts come from the data, so adding a record never breaks the check.
-const expected = (() => { const v = view(buildGraph(loadData())); return { nodes: v.nodes.length, relations: v.relations.length, sidus: localSystem(v, 'sidus').nodes.length }; })();
+const expected = (() => { const v = view(buildGraph(loadData())), sidus = localSystem(v, 'sidus'); return { nodes: v.nodes.length, relations: v.relations.length, sidus: foldSystem(sidus, 'sidus').nodes.length, sidusAll: sidus.nodes.length }; })();
 const { chromium } = await import(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const origin = process.env.PALACE_URL || 'http://127.0.0.1:4387';
 const screenshots = await mkdtemp(join(tmpdir(), 'maitradvaita-atlas-'));
@@ -20,6 +21,7 @@ try {
   await open('systems/sidus');
   assert.equal(await page.locator('.system-description h2').textContent(), 'Sīdus');
   assert.equal(await page.locator('.system-focus-map .constellation-node').count(), expected.sidus);
+  assert.equal(await page.locator('.system-word-map li').count(), expected.sidusAll);
   const star = page.locator('.system-focus-map [data-constellation-node="sidus-e1"]');
   await star.focus(); assert.ok(await page.locator('.system-focus-map .constellation-edge.is-lit').count() > 0);
   await page.keyboard.press('Enter'); await page.locator('.local-system').waitFor();

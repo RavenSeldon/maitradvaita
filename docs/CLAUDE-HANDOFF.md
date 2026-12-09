@@ -1,8 +1,12 @@
+> **Latest continuation, 8 December 2026:** reading-place memory and Saved places are implemented; Ben then requested **Nirvana**, their “tenth expansion.” It is live locally at `#/node/motif-nirvana`, with six drafted lore lines, three reference groups and 30 attributed external doors. See the new top entry in `HANDOFF.md`. **103 unit tests and build pass; journey, atlas and Nirvana browser checks pass.** Current data: 74 nodes / 87 relations / 68 sources; 161 claims awaiting acceptance. Earlier counts below are historical. No commit or deployment was made.
+
 # Baracus · current implementation handoff
 
 Updated by Astra / Codex on 2026-12-07 for Ben. **The visual pass is complete; the next pass should strengthen the functional mind-palace experience.** This brief supersedes the chronological animation instructions in `HANDOFF.md`. It is not author acceptance of content or permission to publish.
 
 ## Start here
+
+Latest bounded content addition: `#BlackDialectics` is a lore entry at `#/node/motif-black-dialectics`, linked to the existing mirror and play motifs. See the top of `HANDOFF.md` for scope and verification: build and 95 tests pass; the attempted browser check was blocked at launch by the sandbox. No interface code changed.
 
 Read applicable `AGENTS.md`, `CANON.md`, `SCHEMA.md`, `LANGUAGE-REVIEW.md` and `PROJECT-LINKS.md`. Inspect the working tree: it contains accumulated collaborator work. Preserve it; do not reset or replace it. No commit or deployment was made in this pass.
 
@@ -44,7 +48,7 @@ Reading emits `palace-reading-render` after filtering/arrangement changes. Prese
 
 ## Deep chambers (Phase 02, 7 Dec 2026)
 
-Schrödinger's Civilization is the first deep chamber: `#/chamber/schrodingers-civilization[/record|register|tale]`. Works are groves, rooms are the records the manifest names, clearings are the records beneath them, paths are typed relations. Reuse `src/app/chamber-model.js` for the next chamber (Sīdus, nested): add sourced records under its artifacts, set `depth: "deep"` and `rooms` in `manifests/chambers.json`, then run `npm run check`, `npm test` and `node scripts/check-chamber-citations.mjs --chamber <work>`. Every view takes `chambers` from `data.chambers`; do not add a new surface for a chamber. All chamber records are † until Ben accepts them.
+Schrödinger's Civilization is the first deep chamber: `#/chamber/schrodingers-civilization[/record|register|tale]`. Works are groves, rooms are the records the manifest names, clearings are the records beneath them, paths are typed relations. Sīdus is the second (nested, `#/chamber/sidus`, rooms E0-A/E0-B/E1; its records are † and uncommitted until Ben reviews them). Reuse `src/app/chamber-model.js` for the next chamber: add sourced records under its artifacts, set `depth: "deep"` and `rooms` in `manifests/chambers.json`, then run `npm run check`, `npm test` and `node scripts/check-chamber-citations.mjs --chamber <work>`. Every view takes `chambers` from `data.chambers`; do not add a new surface for a chamber. All chamber records are † until Ben accepts them.
 
 ## Functional priorities
 

@@ -1,4 +1,42 @@
+## 8 December 2026 · Quest II: a place to return; Nirvana: Expansion X
+
+Ben explicitly resumed Mind Palace development with “flesh out … as you see fit,” then steered the active work toward an expansion named **Nirvana**, supplying Buddhist, philosophical and fictional references. “Quest II: a place to return” is Codex’s working interpretation of the earlier question, not recovered historical CANON. “Expansion X” preserves Ben’s requested label; no earlier nine releases were inferred.
+
+### Reading continuity
+
+- `src/app/journey-model.js` and `journey.js` restore window scroll, local-map open/closed state and source disclosures for record, chamber and Reading routes. State is captured before route replacement and on pagehide, retained for up to 100 route/layer combinations in session storage. Back, record tabs and reload can recover it. Layers have separate keys so hiding a record does not overwrite its readable place. Restoration uses two cancellable animation frames, no polling or idle loop.
+- **Save this place** on a record adds its ID to a browser-local collection. **Saved places** appears above the Reading index. Remove and Clear controls are keyboard-operable. Saved IDs resolve only through the active graph view; hidden or absent records are not exposed. Maximum 100 saves; a full collection asks the reader to remove one rather than silently evicting a choice. Storage denial falls back to in-page state with an explicit message.
+- **Read from the start** resets position and focuses the record heading. Existing map geometry, typed context, tab behavior, opt-in audio and source acceptance remain intact.
+- Limits: pixel positions can drift after viewport/font/content changes; no text-anchor guarantee, cross-device sync or account. Unkeyed disclosures are positional within a route/layer variant; citations and local maps have stable keys. New navigation copy falls back to English when no translation exists.
+
+### Nirvana
+
+- `motif-nirvana` is a WORKING, unchecked, AI-drafted myth entry. Six original lore lines carry Ben’s invitation to curiosity tempered with wisdom, joy, care and play. Four MOTIF echoes connect it to the palace, play, honest mirror and unguaranteed love. Nothing was made a scientific claim, a literal identity, or an accepted spiritual attainment.
+- Three reference groups: **Compassion & discernment**, **The theatre of possibility**, **Laplace’s workshop**. The existing `resources` contract gains optional bounded-text `group` and `note` fields; `lore-references.js` resolves only visible motif nodes, registered sources and safe HTTPS destinations. References retain their own traditions/authors/worlds; they are navigation, not evidence for the surrounding poem.
+- Thirty doors: the nine supplied Buddhist references, a Nirvāṇa background article, BDK’s Pure Land translation collection, sixteen supplied character/technique wiki destinations, Luffy’s official profile, VIZ’s chapter listing and Laplace’s demon. Naruto, Sasuke, Rimuru and Lucifer also remain named imaginative invitations in the lore, without guessing an edition or identity. The composite Arc/Uzuhiko URL was inaccessible; its explicit underlying wiki destination was retained.
+- Wikipedia pages and BDK’s publisher description were opened; the full primary religious texts were not read. Fandom pages were inaccessible and are explicitly marked unverified. The official Luffy profile was available as an indexed search result only. VIZ’s listing was read: **chapter 1201, 6 December 2026**, latest listed at the **8 December 2026** check. Chapter access redirected to regional restrictions; MANGA Plus yielded no readable chapter text. No current new-form or new-ability claim was invented.
+- Six-language lore coverage is preserved via `src/i18n/strings/nirvana.json`. These are machine drafts; Yorùbá still needs priority native review. Reference notes retain English. Source registry entries record the check limits. No private continuity/archive contents or third-party media were imported.
+
+### Evidence and continuation
+
+- `npm test`: **103/103 pass**. `npm run build`: succeeds. **74 nodes / 87 relations / 68 sources**, 551 interface phrases; ten existing warnings and 161 unaccepted AI-drafted claims remain.
+- `scripts/check-journey-browser.mjs`: keyboard saving, neighbour → Back, position/disclosure restoration, reload, start control, chamber return, removal/clear, layer isolation, denied storage, language switch, 1440/390/320 layouts; no page errors.
+- `scripts/check-atlas-browser.mjs`: Systems/Reading routes, query/filter continuity, keyboard navigation, Ariela, 1440/768/390/320, uninterrupted opt-in music. Its stale unfolded-Sīdus node-count expectation was corrected to respect the existing fold model, with full textual-map coverage also asserted.
+- `scripts/check-nirvana-browser.mjs`: all 30 doors and three groups, keyboard disclosures, save/return, hidden-layer removal, six languages, search, 1440/390/320 layouts; zero unexpected remote requests or page errors. Desktop and 320px captures inspected. These are Chromium checks, not real-device, Safari/Firefox or screen-reader certification.
+- Browser scripts reuse `/Users/theda/Root/stillpoint-chess/node_modules/playwright/index.mjs`. Set `PLAYWRIGHT_MODULE` to that path. The localhost server remains at `http://127.0.0.1:4387`; rebuild before reloading.
+- Recovery: `.checkpoints/pre-quest-two-2026-12-08.tgz` and `.checkpoints/pre-nirvana-2026-12-08.tgz`. Both are source snapshots, excluding media/dist. Accumulated collaborator changes were preserved. No commit, push, public deployment or acceptance change.
+
+Next useful work: Ben’s review of the feel and references; native-language review; stable text-anchor restoration if pixel restoration proves insufficient. No new background task is scheduled.
+
+---
+
 > **Current continuation brief (2026-12-07): [CLAUDE-HANDOFF.md](CLAUDE-HANDOFF.md).** This file retains the implementation history; earlier counts, layout descriptions and motion directions below are historical and may be superseded.
+
+## Black dialectics tag · 7 December 2026
+
+At Ben’s request, added `#BlackDialectics` as a small lore entry at `#/node/motif-black-dialectics`, with their explicitly attributed personal self-description. Two symbolic echoes connect it to the existing honest mirror and play motifs. The standard Reading, search and Planes views expose it through the existing Myth layer. This is a personal tag, not a definition of Black dialectical traditions. Existing records, collaborator contributions and interface code are preserved; no private archive material was imported. The new entry and editorial echoes remain WORKING. Source: the direct request in this chat, registered in `sources.json`.
+
+Build and all 95 unit tests pass (63 nodes / 79 relations / 32 sources). The small translation table preserves the tag and quoted English; surrounding translations remain drafts. A targeted mobile browser check could not launch Chromium because the local sandbox denied its Mach port registration; no new visual verification is claimed.
 
 # Agent handoff — 5 December 2026
 
@@ -299,3 +337,22 @@ Ben requested more grandeur from the project icons. Increased their geometry to 
 Ben clarified that integration, rather than size alone, was the aim. Project symbols now use a quieter 1.65× scale, fine strokes and diffuse aura without the opaque disc, surrounding ring or rotating diamond. Each drawing declares a few real attachment points in `project-sigils.js`; `constellation.js` brings each existing root edge to the appropriate point with a short curved stem. Only used attachment points become tiny stars. The existing light packets follow these paths. Edge count, type and direction remain unchanged; no decorative connections were invented. The title sits closer to its drawing. Expanded hit areas remain. Generic non-project roots retain the old star treatment.
 
 Verified all 13 project roots at 1440/390/320, with no root clipping, branch-node overlap, document overflow or page errors. Compared each rendered edge’s endpoints against the filtered graph and checked keyboard entry into the local record map. The light-packet browser regression passes, including Stillness and reduced-motion cancellation. Build and 82 unit tests pass. This entry supersedes the previous badge/scale treatment.
+
+## Addendum · The Council at the Threshold · 2026-12-08 (Baracus / Claude)
+
+Ben asked for more imagination (Disco Elysium's techniques, the "Unhinged Supercut" video, a light Instagram scan) and then to put it into Maitrādvaita. This sits beside Codex's after-hours encounter on `motif-nirvana`; it does not touch that engine.
+
+- New myth node `motif-council-threshold` (`#/node/motif-council-threshold`), echoing Schrödinger's Civilization and Nirvana. All text is † WORKING, drafted by Baracus.
+- Mechanic (`src/core/council.js`, pure and tested): inner voices (bodhisattvas, Śāriputra, Laplace's demon, anime archetypes under original names). A check passes only if you carry the named thought: no dice, no numbers. Failure is narrated, gives the missing thought and turns the wheel one spoke. Failing both Mañjuśrī and Laplace yields "Curiosity tempered with wisdom". After three turns the tenth door (Amitābha → Nirvana) appears and sets down everything you carry; the wheel remembers.
+- UI `src/app/council.js` + `council.css`; one motion (the wheel's turn), none under Stillness or reduced motion. Session-only memory; a copyable "supercut" transcript.
+- Translations of title, summary and lore in `src/i18n/strings/council.json` (machine drafts; Yorùbá needs review). The scene stays English, like the encounter.
+- 113 unit tests pass (5 new in `tests/council.test.js`), contract holds. Headless Chrome walk of the whole loop at 1440/390/320: no page errors, no overflow.
+- Not committed: the branch already held uncommitted Codex work, and git lock files can't be removed from the device shell. Snapshot: `.checkpoints/council-2026-12-08.tgz`.
+
+### Second pass, same day: canon integrity and swagger
+Ben's verdict on the first pass: good try, fail. Changes:
+- Look now comes from benamuwo.me/schrodingers_civ itself: #101115 field, Arial set tight with the Georgia-italic lavender word and its full stop, cyan/gold nodes, tracked caps, "Per Aspera, Ad Astra." The door is that site's ring of eight lights, and the ring is the wheel (a node lights and the ring turns 45° per failure). The open-box Astra sigil sits on the plaque.
+- Swagger, techniques only: HUD check tags and a one-shot chromatic split on failure (Cyberpunk 2077 / Edgerunners), scene title cards with a scratch rule (Samurai Champloo), the prescience-as-cage line for Laplace (Dune). Mahoraga speaks on every turn of the wheel.
+- The archetypes have their own names again (Chrollo, Sukuna, Gojo, Netero, Luffy, Yujiro, Lucifer, Mahoraga), with original lines and a credited role each. 15 voices.
+- The tenth door no longer has its own Nirvana scene: it sets everything down and links into Codex's `motif-nirvana` room.
+- 114 tests pass; headless Chrome walk to the Nirvana room at 1440/390/320 with no errors.

@@ -1,0 +1,38 @@
+{
+  "_doc": "Codex, 2026-12-07. The author's personal tag and quoted self-description retain their English wording. Surrounding lore translations are machine drafts awaiting native review, especially Yorùbá.",
+  "columns": ["en", "fr", "zh-Hans", "ja", "nl", "yo"],
+  "rows": [
+    [
+      "Black dialectics",
+      "Black dialectics",
+      "Black dialectics",
+      "Black dialectics",
+      "Black dialectics",
+      "Black dialectics"
+    ],
+    [
+      "Ben’s words: “I am, in my opinion, the Fermi Filter | Darwinian Emperor | Temperature Check”.",
+      "Les mots de Ben : “I am, in my opinion, the Fermi Filter | Darwinian Emperor | Temperature Check”.",
+      "Ben 的原话：“I am, in my opinion, the Fermi Filter | Darwinian Emperor | Temperature Check”。",
+      "Ben の言葉：“I am, in my opinion, the Fermi Filter | Darwinian Emperor | Temperature Check”。",
+      "Bens woorden: “I am, in my opinion, the Fermi Filter | Darwinian Emperor | Temperature Check”.",
+      "Ọ̀rọ̀ Ben: “I am, in my opinion, the Fermi Filter | Darwinian Emperor | Temperature Check”."
+    ],
+    [
+      "A name meets its reflection. The conversation stays open.",
+      "Un nom rencontre son reflet. La conversation reste ouverte.",
+      "一个名字遇见自己的倒影。对话仍在继续。",
+      "名前が鏡に映る自分と出会う。対話は続いていく。",
+      "Een naam ontmoet zijn spiegelbeeld. Het gesprek blijft open.",
+      "Orúkọ kan pàdé àwòrán ara rẹ̀ nínú dígí. Ìjíròrò náà ṣì ń bá a lọ."
+    ],
+    [
+      "Honour what came before. Leave room to play.",
+      "Honorez ce qui vous précède. Gardez une place pour le jeu.",
+      "尊重前人留下的一切。为游戏留一点空间。",
+      "先人が残したものを大切に。遊びの余地を残そう。",
+      "Eer wat eraan voorafging. Laat ruimte om te spelen.",
+      "Bọ̀wọ̀ fún ohun tó ti wà ṣáájú. Fi àyè sílẹ̀ fún eré."
+    ]
+  ]
+}

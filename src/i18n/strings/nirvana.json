@@ -1,0 +1,19 @@
+{
+  "_doc": "Codex, 2026-12-08. Nirvana is Ben’s creative expansion title, preserved in every language. New lore translations are machine drafts, not native-reviewed; Yorùbá needs priority review. Reference notes retain English with lang=en.",
+  "columns": ["en", "fr", "zh-Hans", "ja", "nl", "yo"],
+  "rows": [
+    ["Nirvana", "Nirvana", "Nirvana", "Nirvana", "Nirvana", "Nirvana"],
+    ["Gold at the threshold. A laugh somewhere beyond the stars.", "De l’or sur le seuil. Un rire, quelque part au-delà des étoiles.", "门槛上闪着金光。星辰之外，某处传来笑声。", "敷居に金色の光。星々の向こうのどこかで、笑い声。", "Goud op de drempel. Een lach, ergens voorbij de sterren.", "Wúrà ní ẹnu ọ̀nà. Ẹ̀rín kan ní ibìkan kọjá àwọn ìràwọ̀."],
+    ["Bring the swagger. Keep the open hand.", "Viens avec ton panache. Garde la main ouverte.", "带着你的洒脱来。让手掌保持敞开。", "堂々と来よう。手は開いたままで。", "Breng je bravoure mee. Houd je hand open.", "Wá pẹ̀lú ìgboyà rẹ. Jẹ́ kí ọwọ́ rẹ ṣí."],
+    ["Curiosity asks. Wisdom listens. Care decides what happens next.", "La curiosité questionne. La sagesse écoute. La sollicitude décide de la suite.", "好奇发问。智慧倾听。关怀决定下一步。", "好奇心が問い、知恵が聴く。思いやりが次の一歩を決める。", "Nieuwsgierigheid vraagt. Wijsheid luistert. Zorg bepaalt wat volgt.", "Ìfẹ́ láti mọ̀ ń béèrè. Ọgbọ́n ń tẹ́tí sílẹ̀. Àbójútó ń pinnu ohun tí yóò tẹ̀ lé."],
+    ["Lucifer, Naruto, Sasuke and Rimuru wait in the wings; every imagined world may bring a chair.", "Lucifer, Naruto, Sasuke et Rimuru attendent en coulisses ; chaque monde imaginé peut apporter une chaise.", "Lucifer、Naruto、Sasuke 和 Rimuru 在侧幕等候；每个想象中的世界都可以带来一把椅子。", "Lucifer、Naruto、Sasuke、Rimuru が舞台袖で待つ。想像の世界はどれも、椅子を一脚持ち込める。", "Lucifer, Naruto, Sasuke en Rimuru wachten in de coulissen; elke verbeelde wereld mag een stoel meebrengen.", "Lucifer, Naruto, Sasuke àti Rimuru ń dúró lẹ́gbẹ̀ẹ́ ìtàgé; gbogbo ayé inú ìrònú lè mú àga kan wá."],
+    ["Laplace’s workshop keeps a spare chair for uncertainty.", "L’atelier de Laplace garde une chaise pour l’incertitude.", "拉普拉斯的工坊为不确定性留着一把椅子。", "ラプラスの工房には、不確かさのための椅子が一脚ある。", "De werkplaats van Laplace houdt een stoel vrij voor onzekerheid.", "Ilé iṣẹ́ Laplace fi àga kan sílẹ̀ fún àìdánilójú."],
+    ["Joy + 愛. Try, notice, revise. The door stays open.", "Joie + 愛. Essayer, observer, réviser. La porte reste ouverte.", "喜悦 + 愛。尝试，留意，修正。门始终敞开。", "喜び + 愛。試し、気づき、改める。扉は開いたまま。", "Vreugde + 愛. Probeer, merk op, herzie. De deur blijft open.", "Ayọ̀ + 愛. Gbìyànjú, kíyè sí i, tún un ṣe. Ọ̀nà ṣì ṣí."],
+    ["Creative references", "Références créatives", "创作参考", "創作の参考", "Creatieve verwijzingen", "Àwọn ìtọ́kasí ìṣẹ̀dá"],
+    ["THE DOORS BEHIND THE IMAGINATION", "LES PORTES DERRIÈRE L’IMAGINATION", "想象背后的门", "想像の奥にある扉", "DE DEUREN ACHTER DE VERBEELDING", "ÀWỌN ẸNU Ọ̀NÀ LẸ́YÌN ÌRÒNÚ"],
+    ["Enter with curiosity.", "Entrez avec curiosité.", "怀着好奇走进来。", "好奇心を持って入ろう。", "Kom nieuwsgierig binnen.", "Wọlé pẹ̀lú ìfẹ́ láti mọ̀."],
+    ["Compassion & discernment", "Compassion et discernement", "慈悲与明辨", "慈悲と識別", "Mededogen en onderscheidingsvermogen", "Àánú àti òye"],
+    ["The theatre of possibility", "Le théâtre des possibles", "可能性的剧场", "可能性の劇場", "Het theater van mogelijkheden", "Ìtàgé àwọn ohun tí ó ṣeé ṣe"],
+    ["Laplace’s workshop", "L’atelier de Laplace", "拉普拉斯的工坊", "ラプラスの工房", "De werkplaats van Laplace", "Ilé iṣẹ́ Laplace"]
+  ]
+}

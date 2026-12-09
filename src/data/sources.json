@@ -1,6 +1,13 @@
 {
   "sources": [
     {
+      "key": "author-statement-2026-12-07-black-dialectics",
+      "title": "Ben Amuwo, 7 Dec 2026: personal self-description and Black dialectics tag for the Mind Palace",
+      "url": null,
+      "kind": "author-statement",
+      "note": "Direct chat request. The quoted self-description is explicitly framed by Ben as an opinion they welcome others seeing. Black dialectics is used here as Ben’s personal tag, not as a definition of an intellectual tradition or an empirical finding."
+    },
+    {
       "key": "benamuwo-com",
       "title": "Ben Amuwo — Research, Community, and Humane Futures",
       "url": "https://benamuwo.com/",
@@ -185,6 +192,274 @@
       "title": "SchroCivWeb (publication site repository)",
       "url": "https://github.com/RavenSeldon/SchroCivWeb",
       "kind": "repository"
+    },
+    {
+      "key": "sidus-brief",
+      "title": "Sīdus — Monitoring Under Scarcity research brief",
+      "url": "https://sidus.quest/research",
+      "kind": "record"
+    },
+    {
+      "key": "sidus-e0b-page",
+      "title": "Sīdus E0-B research record",
+      "url": "https://sidus.quest/research/e0-b/",
+      "kind": "record"
+    },
+    {
+      "key": "sidus-e0b-zenodo",
+      "title": "Sīdus E0-B research record (Zenodo)",
+      "url": "https://doi.org/10.5281/zenodo.23252262",
+      "kind": "record"
+    },
+    {
+      "key": "sidus-e1-page",
+      "title": "Sīdus E1 RC4 working research record",
+      "url": "https://sidus.quest/research/e1/",
+      "kind": "record"
+    },
+    {
+      "key": "sidus-e1-zenodo",
+      "title": "Sīdus E1 RC4 working paper v0.2 (Zenodo)",
+      "url": "https://doi.org/10.5281/zenodo.24025391",
+      "kind": "paper"
+    },
+    {
+      "key": "nirvana-avalokitesvara",
+      "title": "Wikipedia · Avalokiteśvara",
+      "url": "https://en.wikipedia.org/wiki/Avalokite%C5%9Bvara",
+      "kind": "reference",
+      "note": "Opened 2026-12-08. Secondary reference; this navigation note is not a review of the article’s cited literature."
+    },
+    {
+      "key": "nirvana-manjushri",
+      "title": "Wikipedia · Mañjuśrī",
+      "url": "https://en.wikipedia.org/wiki/Manjushri",
+      "kind": "reference",
+      "note": "Opened 2026-12-08. Secondary reference; this navigation note is not a review of the article’s cited literature."
+    },
+    {
+      "key": "nirvana-buddha",
+      "title": "Wikipedia · The Buddha",
+      "url": "https://en.wikipedia.org/wiki/The_Buddha",
+      "kind": "reference",
+      "note": "Opened 2026-12-08. Secondary reference; this navigation note is not a review of the article’s cited literature."
+    },
+    {
+      "key": "nirvana-ksitigarbha",
+      "title": "Wikipedia · Kṣitigarbha",
+      "url": "https://en.wikipedia.org/wiki/K%E1%B9%A3itigarbha",
+      "kind": "reference",
+      "note": "Opened 2026-12-08. Secondary reference; this navigation note is not a review of the article’s cited literature."
+    },
+    {
+      "key": "nirvana-samantabhadra",
+      "title": "Wikipedia · Samantabhadra · bodhisattva",
+      "url": "https://en.wikipedia.org/wiki/Samantabhadra_(Bodhisattva)",
+      "kind": "reference",
+      "note": "Opened 2026-12-08. Secondary reference; this navigation note is not a review of the article’s cited literature."
+    },
+    {
+      "key": "nirvana-sariputra",
+      "title": "Wikipedia · Śāriputra",
+      "url": "https://en.wikipedia.org/wiki/%C5%9A%C4%81riputra",
+      "kind": "reference",
+      "note": "Opened 2026-12-08. Secondary reference; this navigation note is not a review of the article’s cited literature."
+    },
+    {
+      "key": "nirvana-maitreya",
+      "title": "Wikipedia · Maitreya",
+      "url": "https://en.wikipedia.org/wiki/Maitreya",
+      "kind": "reference",
+      "note": "Opened 2026-12-08. Secondary reference; this navigation note is not a review of the article’s cited literature."
+    },
+    {
+      "key": "nirvana-amitabha",
+      "title": "Wikipedia · Amitābha",
+      "url": "https://en.wikipedia.org/wiki/Amit%C4%81bha",
+      "kind": "reference",
+      "note": "Opened 2026-12-08. Secondary reference; this navigation note is not a review of the article’s cited literature."
+    },
+    {
+      "key": "nirvana-amitayus-sutra",
+      "title": "Wikipedia · The Amitāyus Sūtra",
+      "url": "https://en.wikipedia.org/wiki/The_Amit%C4%81yus_Sutra",
+      "kind": "reference",
+      "note": "Opened 2026-12-08. Secondary reference; this navigation note is not a review of the article’s cited literature."
+    },
+    {
+      "key": "nirvana-nirvana-buddhism",
+      "title": "Wikipedia · Nirvāṇa in Buddhist traditions",
+      "url": "https://en.wikipedia.org/wiki/Nirvana_(Buddhism)",
+      "kind": "reference",
+      "note": "Opened 2026-12-08. Secondary reference; this navigation note is not a review of the article’s cited literature."
+    },
+    {
+      "key": "nirvana-pure-land-translation",
+      "title": "BDK America · The Three Pure Land Sutras",
+      "url": "https://www.bdkamerica.org/product/the-three-pure-land-sutras/",
+      "kind": "reference",
+      "note": "Publisher description and publication information read on 2026-12-08; the complete translated volume was not read."
+    },
+    {
+      "key": "nirvana-tserriednich",
+      "title": "Hunter × Hunter community wiki · Tserriednich Hui Guo Rou",
+      "url": "https://hunterxhunter.fandom.com/wiki/Tserriednich_Hui_Guo_Rou",
+      "kind": "reference",
+      "note": "Author-supplied reference. Open attempted 2026-12-08; content unavailable. No character abilities or latest plot claims were verified."
+    },
+    {
+      "key": "nirvana-chrollo",
+      "title": "Hunter × Hunter community wiki · Chrollo Lucilfer",
+      "url": "https://hunterxhunter.fandom.com/wiki/Chrollo_Lucilfer",
+      "kind": "reference",
+      "note": "Author-supplied reference. Open attempted 2026-12-08; content unavailable. No character abilities or latest plot claims were verified."
+    },
+    {
+      "key": "nirvana-yujiro",
+      "title": "Baki community wiki · Yūjirō Hanma",
+      "url": "https://baki.fandom.com/wiki/Yuujirou_Hanma",
+      "kind": "reference",
+      "note": "Author-supplied reference. Open attempted 2026-12-08; content unavailable. No character abilities or latest plot claims were verified."
+    },
+    {
+      "key": "nirvana-sukuna",
+      "title": "Jujutsu Kaisen community wiki · Sukuna",
+      "url": "https://jujutsu-kaisen.fandom.com/wiki/Sukuna",
+      "kind": "reference",
+      "note": "Author-supplied reference. Open attempted 2026-12-08; content unavailable. No character abilities or latest plot claims were verified."
+    },
+    {
+      "key": "nirvana-mahoraga",
+      "title": "Jujutsu Kaisen community wiki · Mahoraga",
+      "url": "https://jujutsu-kaisen.fandom.com/wiki/Eight-Handled_Sword_Divergent_Sila_Divine_General_Mahoraga",
+      "kind": "reference",
+      "note": "Author-supplied reference. Open attempted 2026-12-08; content unavailable. No character abilities or latest plot claims were verified."
+    },
+    {
+      "key": "nirvana-gojo",
+      "title": "Jujutsu Kaisen community wiki · Satoru Gojo",
+      "url": "https://jujutsu-kaisen.fandom.com/wiki/Satoru_Gojo",
+      "kind": "reference",
+      "note": "Author-supplied reference. Open attempted 2026-12-08; content unavailable. No character abilities or latest plot claims were verified."
+    },
+    {
+      "key": "nirvana-hisoka",
+      "title": "Hunter × Hunter community wiki · Hisoka Morow",
+      "url": "https://hunterxhunter.fandom.com/wiki/Hisoka_Morow",
+      "kind": "reference",
+      "note": "Author-supplied reference. Open attempted 2026-12-08; content unavailable. No character abilities or latest plot claims were verified."
+    },
+    {
+      "key": "nirvana-ging",
+      "title": "Hunter × Hunter community wiki · Ging Freecss",
+      "url": "https://hunterxhunter.fandom.com/wiki/Ging_Freecss",
+      "kind": "reference",
+      "note": "Author-supplied reference. Open attempted 2026-12-08; content unavailable. No character abilities or latest plot claims were verified."
+    },
+    {
+      "key": "nirvana-beyond",
+      "title": "Hunter × Hunter community wiki · Beyond Netero",
+      "url": "https://hunterxhunter.fandom.com/wiki/Beyond_Netero",
+      "kind": "reference",
+      "note": "Author-supplied reference. Open attempted 2026-12-08; content unavailable. No character abilities or latest plot claims were verified."
+    },
+    {
+      "key": "nirvana-kurapika",
+      "title": "Hunter × Hunter community wiki · Kurapika",
+      "url": "https://hunterxhunter.fandom.com/wiki/Kurapika",
+      "kind": "reference",
+      "note": "Author-supplied reference. Open attempted 2026-12-08; content unavailable. No character abilities or latest plot claims were verified."
+    },
+    {
+      "key": "nirvana-chihiro",
+      "title": "Kagurabachi community wiki · Chihiro Rokuhira",
+      "url": "https://kagurabachi.fandom.com/wiki/Chihiro_Rokuhira",
+      "kind": "reference",
+      "note": "Author-supplied reference. Open attempted 2026-12-08; content unavailable. No character abilities or latest plot claims were verified."
+    },
+    {
+      "key": "nirvana-soga",
+      "title": "Kagurabachi community wiki · Akemura Soga",
+      "url": "https://kagurabachi.fandom.com/wiki/Akemura_Soga",
+      "kind": "reference",
+      "note": "Author-supplied reference. Open attempted 2026-12-08; content unavailable. No character abilities or latest plot claims were verified."
+    },
+    {
+      "key": "nirvana-sora",
+      "title": "Choujin X community wiki · Sora Siruha",
+      "url": "https://choujin-x.fandom.com/wiki/Sora_Siruha",
+      "kind": "reference",
+      "note": "Author-supplied reference. Open attempted 2026-12-08; content unavailable. No character abilities or latest plot claims were verified."
+    },
+    {
+      "key": "nirvana-queem",
+      "title": "Choujin X community wiki · Queem McMann",
+      "url": "https://choujin-x.fandom.com/wiki/Queem_McMann",
+      "kind": "reference",
+      "note": "Author-supplied reference. Open attempted 2026-12-08; content unavailable. No character abilities or latest plot claims were verified."
+    },
+    {
+      "key": "nirvana-tokio",
+      "title": "Choujin X community wiki · Tokio Kurohara",
+      "url": "https://choujin-x.fandom.com/wiki/Tokio_Kurohara",
+      "kind": "reference",
+      "note": "Author-supplied reference. Open attempted 2026-12-08; content unavailable. No character abilities or latest plot claims were verified."
+    },
+    {
+      "key": "nirvana-uzuhiko",
+      "title": "Naruto / Boruto community wiki · Rasengan: Uzuhiko",
+      "url": "https://naruto.fandom.com/wiki/Rasengan:_%22Uzuhiko%22",
+      "kind": "reference",
+      "note": "Author-supplied reference. Open attempted 2026-12-08; content unavailable. No character abilities or latest plot claims were verified."
+    },
+    {
+      "key": "nirvana-luffy",
+      "title": "ONE PIECE.com · Monkey D. Luffy",
+      "url": "https://one-piece.com/character/luffy/index.html",
+      "kind": "reference",
+      "note": "Official indexed search result inspected 2026-12-08; direct page open failed. This is not a latest-chapter plot review."
+    },
+    {
+      "key": "nirvana-luffy-latest",
+      "title": "VIZ / Shonen Jump · One Piece by Eiichiro Oda",
+      "url": "https://www.viz.com/shonenjump/chapters/one-piece",
+      "kind": "reference",
+      "note": "Chapter index read 2026-12-08: latest entry December 6, 2026, Ch. 1201. Opening the reader returned a regional-access page. MANGA Plus returned no readable chapter text."
+    },
+    {
+      "key": "nirvana-laplace",
+      "title": "Wikipedia · Laplace’s demon",
+      "url": "https://en.wikipedia.org/wiki/Laplace%27s_demon",
+      "kind": "reference",
+      "note": "Lead, English translation and limitations sections read 2026-12-08. The workshop invitation is editorial; it asserts no actual all-knowing observer."
+    },
+    {
+      "key": "author-statement-2026-12-08-nirvana",
+      "title": "Ben Amuwo · Nirvana expansion brief, 8 December 2026",
+      "url": null,
+      "kind": "author-statement",
+      "note": "Direct request to name the tenth expansion Nirvana, with Buddhist, philosophical and fictional references; curiosity tempered with wisdom, joy, love and play. Expansion X is the author’s creative label, not a reconstructed release count. The composite Arc/Uzuhiko URL was inaccessible; its explicit underlying wiki destination is retained. Lucifer, Naruto, Sasuke, Rimuru and the broader toon-verse are named creative invitations without a specified edition. No literal identity or spiritual attainment is established by this brief."
+    },
+    {
+      "key": "author-statement-2026-12-08-after-hours",
+      "title": "Ben Amuwo · strengthen Nirvana’s inspiration and imagination, 8 December 2026",
+      "url": null,
+      "kind": "author-statement",
+      "note": "Direct request to use Disco Elysium, a supplied YouTube supercut and a light targeted Instagram scan. Nineteen matching caption excerpts were read locally across the two supplied account exports. The original scene draws on broad cadence and themes; no private archive text, media or sensitive biography was imported."
+    },
+    {
+      "key": "nirvana-disco-elysium",
+      "title": "Disco Elysium · Wikipedia, gameplay overview",
+      "url": "https://en.wikipedia.org/wiki/Disco_Elysium",
+      "kind": "reference",
+      "note": "Gameplay overview read 2026-12-08: dialogue trees, personified skills and Thought Cabinet. Credits identify ZA/UM, Robert Kurvitz and the wider team. Used as design inspiration, not copied characters or dialogue."
+    },
+    {
+      "key": "nirvana-disco-supercut",
+      "title": "TheDanielMat VODs · Disco Elysium: Unhinged Supercut Part 1",
+      "url": "https://www.youtube.com/watch?v=qEOqKQxWtP4",
+      "kind": "reference",
+      "note": "YouTube title, channel and description inspected 2026-12-08. Auto-generated English transcript sampled from 0:00 through approximately 6:04 of the 23:37 video; not a full audiovisual review. No transcript text is reproduced in the encounter."
     }
   ]
 }

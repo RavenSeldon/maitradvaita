@@ -4,6 +4,8 @@
 import { NODE_KINDS, RELATIONS, STATUS, VERIFICATION, DATE_PRECISION, CONTRIBUTOR_AS,
   CONTRIBUTOR_BASIS, SOURCE_KINDS, ID } from './vocab.js';
 import { validateDestinations } from './destinations.js';
+import { validateEncounter } from './encounters.js';
+import { validateCouncil } from './council.js';
 
 const DAY = /^\d{4}-\d{2}-\d{2}$/, MONTH = /^\d{4}-\d{2}$/, YEAR = /^\d{4}$/;
 const PREC = { day: DAY, month: MONTH, year: YEAR, approximate: /^\d{4}(-\d{2}){0,2}$/ };
@@ -81,6 +83,8 @@ export function validate({ nodes = [], relations = [], sources = [] }) {
       ancestors.add(parent); parent = byId.get(parent).parent;
     }
     claim(nd, layer === 'record' && nd.kind !== 'contributor');
+    for (const error of validateEncounter(nd)) E(nd.id, 'II', error);
+    for (const error of validateCouncil(nd)) E(nd.id, 'II', error);
     if (nd.kind === 'work' && !nd.canonicalUrl) E(nd.id, 'VIII', 'a work links out to its canonical home (canonicalUrl)');
     if (nd.kind === 'finding' && !nd.scope) E(nd.id, 'I', 'a finding copies its source\'s declared scope (no claim upgrade)');
     // Lore and glyphs are imaginative text: they belong to the Myth layer only (II).

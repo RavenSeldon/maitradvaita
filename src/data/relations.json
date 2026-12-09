@@ -1,6 +1,34 @@
 {
   "relations": [
     {
+      "id": "black-dialectics-mirror",
+      "family": "MOTIF",
+      "subtype": "symbolic_echo",
+      "from": "motif-black-dialectics",
+      "to": "motif-honest-mirror",
+      "note": "Self-description in conversation with its reflection.",
+      "cites": [],
+      "status": "WORKING",
+      "verification": "unchecked",
+      "drafted": "sol-astra",
+      "asOf": "2026-12-07",
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "id": "black-dialectics-play",
+      "family": "MOTIF",
+      "subtype": "symbolic_echo",
+      "from": "motif-black-dialectics",
+      "to": "motif-play",
+      "note": "The author’s invitation to hold a personal name with play and an open question.",
+      "cites": [],
+      "status": "WORKING",
+      "verification": "unchecked",
+      "drafted": "sol-astra",
+      "asOf": "2026-12-07",
+      "reviewedAt": "2026-12-07"
+    },
+    {
       "id": "ben-authored-schrodingers-civilization",
       "family": "CONTRIBUTION",
       "subtype": "authored",
@@ -1403,6 +1431,190 @@
       "drafted": "baracus",
       "asOf": "2026-12-07",
       "reviewedAt": "2026-12-07"
+    },
+    {
+      "id": "e1-paper-cites-e0a-record",
+      "family": "DOCUMENTARY",
+      "subtype": "cites",
+      "from": "sidus-e1-paper",
+      "to": "sidus-e0a-archive",
+      "note": "The E1 working paper's record cites the E0-A record.",
+      "cites": [
+        {
+          "source": "sidus-e1-zenodo",
+          "locator": "Related works · Cites",
+          "checked": {
+            "on": "2026-12-07",
+            "by": "baracus",
+            "edition": "https://zenodo.org/records/24025391",
+            "note": "10.5281/zenodo.22661563"
+          }
+        }
+      ],
+      "status": "WORKING",
+      "verification": "source",
+      "drafted": "baracus",
+      "asOf": "2026-12-07",
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "id": "e1-paper-cites-e0b-record",
+      "family": "DOCUMENTARY",
+      "subtype": "cites",
+      "from": "sidus-e1-paper",
+      "to": "sidus-e0b-record",
+      "note": "The E1 working paper's record cites the E0-B record.",
+      "cites": [
+        {
+          "source": "sidus-e1-zenodo",
+          "locator": "Related works · Cites",
+          "checked": {
+            "on": "2026-12-07",
+            "by": "baracus",
+            "edition": "https://zenodo.org/records/24025391",
+            "note": "10.5281/zenodo.23252262"
+          }
+        }
+      ],
+      "status": "WORKING",
+      "verification": "source",
+      "drafted": "baracus",
+      "asOf": "2026-12-07",
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "id": "e0b-record-cites-e0a-record",
+      "family": "DOCUMENTARY",
+      "subtype": "cites",
+      "from": "sidus-e0b-record",
+      "to": "sidus-e0a-archive",
+      "note": "The E0-B record references the E0-A record and builds on its validation.",
+      "cites": [
+        {
+          "source": "sidus-e0b-zenodo",
+          "locator": "Related works · References",
+          "checked": {
+            "on": "2026-12-07",
+            "by": "baracus",
+            "edition": "https://zenodo.org/records/23252262",
+            "note": "10.5281/zenodo.22661563"
+          }
+        }
+      ],
+      "status": "WORKING",
+      "verification": "source",
+      "drafted": "baracus",
+      "asOf": "2026-12-07",
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "id": "e0b-record-discusses-e1",
+      "family": "DOCUMENTARY",
+      "subtype": "discusses",
+      "from": "sidus-e0b-record",
+      "to": "sidus-e1",
+      "note": "E0-B's record names E1 as the next step, and says E0-B was never a gate on it.",
+      "cites": [
+        {
+          "source": "sidus-e0b-page",
+          "locator": "Next",
+          "checked": {
+            "on": "2026-12-07",
+            "by": "baracus",
+            "edition": "https://sidus.quest/research/e0-b/",
+            "note": "E0-B was never a gate on E1."
+          }
+        }
+      ],
+      "status": "WORKING",
+      "verification": "source",
+      "drafted": "baracus",
+      "asOf": "2026-12-07",
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "id": "nirvana-palace",
+      "family": "MOTIF",
+      "subtype": "symbolic_echo",
+      "from": "motif-nirvana",
+      "to": "maitradvaita",
+      "note": "A new imaginative room in the palace, named Nirvana by Ben.",
+      "cites": [],
+      "status": "WORKING",
+      "verification": "unchecked",
+      "drafted": "sol-astra",
+      "asOf": "2026-12-08",
+      "reviewedAt": "2026-12-08"
+    },
+    {
+      "id": "nirvana-play",
+      "family": "MOTIF",
+      "subtype": "symbolic_echo",
+      "from": "motif-nirvana",
+      "to": "motif-play",
+      "note": "Joy and experimentation as an editorial echo.",
+      "cites": [],
+      "status": "WORKING",
+      "verification": "unchecked",
+      "drafted": "sol-astra",
+      "asOf": "2026-12-08",
+      "reviewedAt": "2026-12-08"
+    },
+    {
+      "id": "nirvana-mirror",
+      "family": "MOTIF",
+      "subtype": "symbolic_echo",
+      "from": "motif-nirvana",
+      "to": "motif-honest-mirror",
+      "note": "Curiosity stays answerable to what can be checked.",
+      "cites": [],
+      "status": "WORKING",
+      "verification": "unchecked",
+      "drafted": "sol-astra",
+      "asOf": "2026-12-08",
+      "reviewedAt": "2026-12-08"
+    },
+    {
+      "id": "nirvana-care",
+      "family": "MOTIF",
+      "subtype": "symbolic_echo",
+      "from": "motif-nirvana",
+      "to": "motif-unguaranteed-love",
+      "note": "The open hand: care without a promise of certainty.",
+      "cites": [],
+      "status": "WORKING",
+      "verification": "unchecked",
+      "drafted": "sol-astra",
+      "asOf": "2026-12-08",
+      "reviewedAt": "2026-12-08"
+    },
+    {
+      "id": "council-threshold-schrodingers-civilization",
+      "family": "MOTIF",
+      "subtype": "symbolic_echo",
+      "from": "motif-council-threshold",
+      "to": "schrodingers-civilization",
+      "note": "The council stands at this chamber's door.",
+      "cites": [],
+      "status": "WORKING",
+      "verification": "unchecked",
+      "drafted": "baracus",
+      "asOf": "2026-12-08",
+      "reviewedAt": "2026-12-08"
+    },
+    {
+      "id": "council-threshold-nirvana",
+      "family": "MOTIF",
+      "subtype": "symbolic_echo",
+      "from": "motif-council-threshold",
+      "to": "motif-nirvana",
+      "note": "The tenth door of the council opens onto Nirvana.",
+      "cites": [],
+      "status": "WORKING",
+      "verification": "unchecked",
+      "drafted": "baracus",
+      "asOf": "2026-12-08",
+      "reviewedAt": "2026-12-08"
     }
   ]
 }

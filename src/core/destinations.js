@@ -40,6 +40,7 @@ export function validateDestinations({ nodes, sources }) {
     for (const r of n.resources || []) {
       const url = safeProjectUrl(r?.url);
       if (!url || typeof r.title !== 'string' || !r.title.trim() || !registry.has(r.source)) errors.push(`${n.id}: resource needs a title, safe HTTPS URL and registered source`);
+      for (const field of ['group', 'note']) if (r?.[field] !== undefined && (typeof r[field] !== 'string' || !r[field].trim() || r[field].length > (field === 'group' ? 80 : 600))) errors.push(`${n.id}: resource ${field} must be non-empty text within its length limit`);
       if (urls.has(url)) errors.push(`${n.id}: duplicate resource destination`);
       urls.add(url);
     }

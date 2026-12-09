@@ -136,8 +136,43 @@
         }
       ]
     },
-    { "id": "sidus", "work": "sidus", "depth": "planned", "grammar": "nested", "phase": "03",
-      "reason": "A research programme of nested experiments; each resolves into controls, hypotheses, outcomes and rival explanations." },
+    {
+      "id": "sidus",
+      "work": "sidus",
+      "depth": "deep",
+      "grammar": "nested",
+      "phase": "03",
+      "reason": "A research programme of nested experiments; each resolves into controls, hypotheses, outcomes and rival explanations.",
+      "theme": {
+        "source": "sidus-site",
+        "locator": "assets/styles.css: :root tokens (--gold, --bg2, --dim), .hero-kicker:before (commit 93bb551)",
+        "accent": "#c9a451",
+        "panel": "#0b0b09",
+        "line": "#66552f",
+        "motifs": ["chapter-rule"],
+        "note": "Gold on near-black, with gold hairlines that end in small open circles: an archival register. Its Iowan Old Style and Inter stay behind; the palace type carries the words."
+      },
+      "rooms": [
+        {
+          "id": "e0a",
+          "label": "E0-A · Use",
+          "node": "sidus-e0a",
+          "invitation": "Watch a channel carry the answer and go unused: availability and use come apart."
+        },
+        {
+          "id": "e0b",
+          "label": "E0-B · Meaning",
+          "node": "sidus-e0b",
+          "invitation": "Ask what a working monitor is about, and keep the answers the evidence cannot yet tell apart."
+        },
+        {
+          "id": "e1",
+          "label": "E1 · One Budget",
+          "node": "sidus-e1",
+          "invitation": "Share one budget among several useful monitors, and read the open question beside the confirmed result."
+        }
+      ]
+    },
     { "id": "seventh-seat", "work": "seventh-seat", "depth": "landmark", "grammar": "asymmetric",
       "reason": "Six represented districts and one absent community occupy structurally different positions." },
     { "id": "rushi", "work": "rushi", "depth": "landmark", "grammar": "gateway",

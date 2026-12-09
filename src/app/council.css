@@ -1,0 +1,82 @@
+/* The Council at the Threshold, in Schrödinger's Civilization's own language:
+   #101115 field, Arial set tight, Georgia italic in lavender with its full stop, cyan and gold nodes,
+   tracked caps, the ring of eight lights. Swagger from elsewhere: HUD check tags and a one-shot
+   chromatic split on failure (Night City), scene title cards with a scratch rule (Champloo). */
+.council { --c-bg:#101115; --c-panel:#15161c; --c-ink:#f1f0ed; --c-muted:#b0b1bb; --c-line:#383941; --c-lav:#d0bce9; --c-cyan:#51dbea; --c-gold:#e1be83; --c-mono:"Space Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  margin: 2.5rem 0; padding: clamp(20px, 3.4vw, 40px); background: var(--c-bg); color: var(--c-ink); border: 1px solid var(--c-line); font-family: Arial, Helvetica, sans-serif; }
+.council-eyebrow { font: 400 11px/1.4 Arial, Helvetica, sans-serif; letter-spacing: .16em; text-transform: uppercase; color: var(--c-muted); margin: 0 0 14px; }
+.council-heading h2 { font: 400 clamp(34px, 5.2vw, 60px)/1.02 Arial, Helvetica, sans-serif; letter-spacing: -.055em; margin: 0 0 16px; color: var(--c-ink); text-wrap: balance; }
+.council-heading h2 em, .council-plaque em { font-family: Georgia, 'Times New Roman', serif; font-style: italic; color: var(--c-lav); letter-spacing: -.06em; }
+.council-heading > p:last-child { color: var(--c-muted); max-width: 64ch; margin: 0 0 28px; font-size: 17px; line-height: 1.6; }
+.council-stage { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) minmax(0, .78fr); gap: 20px; align-items: stretch; }
+.council-picture { position: relative; margin: 0; min-height: 420px; background: #000; border: 1px solid var(--c-line); display: grid; place-items: center; overflow: hidden;
+  background-image: repeating-linear-gradient(0deg, rgba(255,255,255,.018) 0 1px, transparent 1px 3px); }
+.council-wheel-slot { width: min(100%, 380px); aspect-ratio: 1; }
+.council-door { width: 100%; height: 100%; display: block; }
+.council-door .ring { transform-origin: 200px 200px; transition: transform 1.1s cubic-bezier(.3,.7,.2,1); }
+.council-door .orbit { fill: none; stroke: var(--c-lav); stroke-width: 1.2; opacity: .75; }
+.council-door .orbit.faint { opacity: .28; stroke-width: 1; }
+.council-door .spoke { stroke: var(--c-lav); stroke-width: 1; opacity: .12; }
+.council-door .spoke.lit { stroke: var(--c-gold); opacity: .8; }
+.council-door .node { fill: #000; stroke: var(--c); stroke-width: 1.6; }
+.council-door .node.lit { fill: var(--c); filter: drop-shadow(0 0 6px var(--c)); }
+.council-door .glass { fill: url(#council-glass); stroke: var(--c-lav); stroke-opacity: .55; }
+.council-door .glass-edge { fill: none; stroke: var(--c-ink); stroke-opacity: .25; }
+.council-door .tick { stroke: var(--c-muted); stroke-opacity: .5; }
+.council-plaque { position: absolute; left: 50%; top: 50%; transform: translate(-50%, 8%); display: grid; justify-items: center; gap: 4px; text-align: center; font-size: 12px; line-height: 1.05; letter-spacing: -.02em; color: var(--c-ink); pointer-events: none; }
+.council-sigil { width: 34px; height: 34px; fill: none; stroke: var(--c-gold); stroke-width: 1.3; filter: drop-shadow(0 0 5px rgba(225,190,131,.6)); }
+.council-picture figcaption { position: absolute; left: 14px; right: 14px; bottom: 12px; display: flex; justify-content: space-between; gap: 12px; font: 400 10px/1.3 Arial, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--c-muted); }
+.council-turns { color: var(--c-gold); letter-spacing: .2em; }
+.council-picture.flash-fail { animation: council-split .55s steps(5, end) 1; }
+.council-picture.flash-pass .council-wheel-slot { animation: council-bloom .9s ease-out 1; }
+@keyframes council-split { 0% { box-shadow: inset 0 0 0 1px #ff3b5c; filter: none; } 20% { filter: drop-shadow(5px 0 0 rgba(255,59,92,.75)) drop-shadow(-5px 0 0 rgba(81,219,234,.75)); transform: translateX(-3px); } 40% { transform: translateX(3px) skewX(-2deg); } 60% { filter: drop-shadow(2px 0 0 rgba(255,59,92,.6)) drop-shadow(-2px 0 0 rgba(81,219,234,.6)); transform: none; } 100% { filter: none; box-shadow: none; } }
+@keyframes council-bloom { 0% { filter: drop-shadow(0 0 0 rgba(225,190,131,0)); } 35% { filter: drop-shadow(0 0 22px rgba(225,190,131,.7)); } 100% { filter: drop-shadow(0 0 0 rgba(225,190,131,0)); } }
+.council-script { display: flex; flex-direction: column; min-height: 420px; max-height: 760px; padding: 18px 20px 14px; background: var(--c-panel); border: 1px solid var(--c-line); }
+.council-log { flex: 1; min-height: 280px; overflow-y: auto; padding-right: 8px; font: 400 17px/1.6 Georgia, 'Times New Roman', serif; }
+.council-log p { margin: 0 0 .85rem; }
+.council-line strong { font: 700 12px/1 Arial, sans-serif; letter-spacing: .12em; text-transform: uppercase; margin-right: .5em; }
+.council-narration { font-style: italic; color: #dcdad4; }
+.council-check { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: baseline; font: 700 12px/1.4 var(--c-mono); letter-spacing: .06em; text-transform: uppercase; }
+.council-check .hud { color: var(--c); }
+.council-check.fail .verdict { color: #ff3b5c; text-shadow: 1.5px 0 rgba(81,219,234,.7), -1.5px 0 rgba(255,59,92,.7); }
+.council-check.pass .verdict { color: var(--c-gold); }
+.council-card { display: flex; align-items: center; gap: 12px; margin: 1.2rem 0 .9rem !important; font: 400 11px/1 Arial, sans-serif; letter-spacing: .2em; text-transform: uppercase; color: var(--c-muted); }
+.council-card::before, .council-card::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--c-line) 20%, var(--c-lav) 50%, var(--c-line) 80%, transparent); }
+.council-mark, .council-you { font: 400 12px/1.4 var(--c-mono); color: var(--c-muted); }
+.council-mark.turn { color: var(--c-lav); }
+.council-mark.gain { color: var(--c-gold); }
+.council-you { color: var(--c-ink); opacity: .7; }
+.council-you::before { content: '› '; color: var(--c-cyan); }
+.council-exit a { display: inline-flex; gap: 10px; align-items: center; min-height: 44px; padding: 0 18px; border: 1px solid var(--c-gold); color: var(--c-gold); font: 400 14px Arial, sans-serif; letter-spacing: .08em; text-transform: uppercase; text-decoration: none; box-shadow: 0 0 24px rgba(243,213,138,.25); }
+.council-choices { display: grid; gap: 4px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--c-line); }
+.council-choices button, .council-footer button { font: 400 16px/1.35 Arial, sans-serif; color: var(--c-ink); background: transparent; border: 1px solid transparent; min-height: 44px; padding: 8px 12px; text-align: left; cursor: pointer; }
+.council-choices button span { display: block; font: 700 11px/1.5 var(--c-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--c); }
+.council-choices button:hover, .council-choices button:focus-visible { background: #1b1c24; border-color: var(--c-line); box-shadow: inset 2px 0 0 var(--c); }
+.council button:focus-visible, .council a:focus-visible, .council summary:focus-visible { outline: 2px solid var(--c-cyan); outline-offset: 2px; }
+.council-cabinet { padding: 18px; border: 1px solid var(--c-line); background: var(--c-bg); }
+.council-cabinet h3 { font: 400 11px Arial, sans-serif; letter-spacing: .16em; text-transform: uppercase; margin: 0 0 14px; color: var(--c-muted); }
+.council-cabinet ul { list-style: none; margin: 0; padding: 0; }
+.council-cabinet > ul > li { border-left: 1px solid var(--c-gold); padding: 2px 0 2px 12px; margin-bottom: 14px; }
+.council-cabinet li strong { display: block; font: 400 17px/1.25 Georgia, serif; font-style: italic; color: var(--c-ink); }
+.council-cabinet li span, .council-empty { font-size: 14px; line-height: 1.5; color: var(--c-muted); }
+.council-cast { margin-top: 18px; border-top: 1px solid var(--c-line); padding-top: 12px; }
+.council-cast summary { cursor: pointer; min-height: 32px; font: 400 11px Arial, sans-serif; letter-spacing: .16em; text-transform: uppercase; color: var(--c-muted); }
+.council-cast li { margin: 10px 0 0; }
+.council-cast li strong { font: 700 11px/1.4 Arial, sans-serif; letter-spacing: .1em; text-transform: uppercase; font-style: normal; }
+.council-footer { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--c-line); }
+.council-footer button { border-color: var(--c-line); font-size: 14px; }
+.council-note { font-size: 13px; color: var(--c-muted); }
+.council-motto { margin-left: auto; font: italic 400 15px Georgia, serif; color: var(--c-ink); }
+@media (max-width: 1100px) { .council-stage { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .council-cabinet { grid-column: 1 / -1; } }
+@media (max-width: 680px) { .council-stage { grid-template-columns: minmax(0, 1fr); } .council-picture { min-height: 300px; } .council-script { max-height: none; } .council-log { max-height: 440px; } .council-motto { margin-left: 0; } }
+@media (prefers-reduced-motion: reduce) { .council-door .ring { transition: none; } .council-picture.flash-fail, .council-picture.flash-pass .council-wheel-slot { animation: none; } }
+.still .council-door .ring { transition: none; }
+.still .council-picture.flash-fail, .still .council-picture.flash-pass .council-wheel-slot { animation: none; }
+
+/* The expansions page: native realm-page language; XI is a deliberately empty frame. */
+.expansion { margin-top: clamp(32px, 5vw, 64px); }
+.expansion h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(28px, 4vw, 42px); line-height: 1.1; margin: .2rem 0 .6rem; color: var(--realm); }
+.expansion h2 em { color: var(--ivory); font-size: .6em; display: block; margin-top: .3rem; }
+.expansion .realm-heading p:last-child { color: var(--muted); max-width: 62ch; }
+.expansion-blank { display: grid; place-items: center; min-height: 220px; margin-top: 18px; border: 1px dashed color-mix(in srgb, var(--realm) 55%, transparent); }
+.expansion-blank span { font-family: var(--serif); font-size: 44px; color: color-mix(in srgb, var(--realm) 50%, transparent); letter-spacing: .1em; }

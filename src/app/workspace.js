@@ -16,7 +16,7 @@ function save() { try { sessionStorage.setItem('palace-open-notes', JSON.stringi
 export function systemMap(visible, id, containment) {
   const system = localSystem(visible, id, { containment });
   if (!system.root) return '';
-  return `<details class="local-system" open><summary><span>◎ ${esc(name(system.root))}</span><small>${system.nodes.length} visible records · local system</small></summary><div class="local-constellation">${constellationSVG(system, { selected: id })}</div><div class="map-key"><a class="planes-link" href="#/systems/${encodeURIComponent(system.root.id)}">◎ Explore this constellation ↗</a><a class="planes-link" href="#/strata/${encodeURIComponent(id)}">≣ Explore this system in the planes ↗</a><span>— Documented</span><span>┄ Interpretation</span><span>·· Contains</span><small>Positions are illustrative. Authorship appears in the context pane.</small></div></details>`;
+  return `<details class="local-system" data-place="local-system" open><summary><span>◎ ${esc(name(system.root))}</span><small>${system.nodes.length} visible records · local system</small></summary><div class="local-constellation">${constellationSVG(system, { selected: id })}</div><div class="map-key"><a class="planes-link" href="#/systems/${encodeURIComponent(system.root.id)}">◎ Explore this constellation ↗</a><a class="planes-link" href="#/strata/${encodeURIComponent(id)}">≣ Explore this system in the planes ↗</a><span>— Documented</span><span>┄ Interpretation</span><span>·· Contains</span><small>Positions are illustrative. Authorship appears in the context pane.</small></div></details>`;
 }
 function contextLinks(items, direction, byId) {
   return items.map(r => {
@@ -67,7 +67,8 @@ export function syncWorkspace(visible, screen, id, { containment = true, chamber
     const links = contextFor(visible, id);
     context.innerHTML = `<div class="pane-heading">CONTEXT <span>如實</span></div><p class="context-title">${esc(name(selected))}</p><p class="context-kind">${esc(selected.kind)} · ${esc(human(selected.status))}</p>${projectDoor(visible, selected.id, { compact: true })}<h2>Backlinks <small>${links.incoming.length}</small></h2>${contextLinks(links.incoming, 'incoming', byId)}<h2>Outgoing <small>${links.outgoing.length}</small></h2>${contextLinks(links.outgoing, 'outgoing', byId)}<h2>Contains <small>${links.children.length}</small></h2>${links.children.map(n => `<a class="context-link" href="${link(n.id)}">${esc(name(n))}</a>`).join('') || '<p class="context-empty">No child records.</p>'}<p class="context-note">Links retain their type. Authorship does not establish a semantic connection.</p>`;
     const map = document.createElement('div'); map.className = 'workspace-map'; map.innerHTML = systemMap(visible, id, containment);
-    document.getElementById('main').prepend(map);
+    if (selected.encounter) { map.querySelector('details').open = false; document.getElementById('main').append(map); }
+    else document.getElementById('main').prepend(map);
     mapView = mountConstellation(map);
   } else {
     context.innerHTML = `<div class="pane-heading">ORIENTATION <span>∞</span></div><h2>You are in the palace.</h2><p class="context-note">Choose a project in the explorer or map. Its records open as tabs; backlinks keep the surrounding context close.</p><h2>Three scales</h2><ol class="scale-list"><li>Galaxy · the whole palace</li><li>System · one project</li><li>Record · a source or idea</li></ol><p class="context-note">Ariela remains an empty room for art. Nothing has been added to its record.</p><a class="context-link" href="#/realm/ariela">Enter Ariela ↗</a>`;

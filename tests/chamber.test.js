@@ -21,7 +21,7 @@ test('Schrödinger’s Civilization is a deep triad: Record, Register, Tale', ()
   assert.deepEqual(schro.rooms.map(r => [r.id, r.node]), [['record', 'schrociv-atlas'], ['register', 'schrociv-audit'], ['tale', 'schrociv-tale']]);
   assert.equal(schro.rooms[2].passages.items.length, 23);
   for (const p of schro.rooms[2].passages.items) assert.match(p.url, /^https:\/\/benamuwo\.me\/schrodingers_civ\/tale\/[a-z0-9-]+\/$/);
-  assert.equal(deepChamber(chambers, 'sidus'), null, 'Sīdus is still planned, not deep');
+  assert.equal(deepChamber(chambers, 'seventh-seat'), null, 'a landmark is not deep');
 });
 
 test('the manifest rejects rooms outside the work, nested rooms, extra triad rooms and unsafe passages', () => {
@@ -32,7 +32,7 @@ test('the manifest rejects rooms outside the work, nested rooms, extra triad roo
   assert.ok(errs([...schro.rooms.slice(0, 2), { id: 'deep', label: 'X', node: 'schrociv-atlas-finding-drift' }]).length, 'a room nested in a room');
   assert.ok(errs([...schro.rooms, { id: 'four', label: 'X', node: 'schrociv-tale-prologue' }]).length, 'a triad of four');
   assert.ok(errs([...schro.rooms.slice(0, 2), { ...schro.rooms[2], passages: { ...schro.rooms[2].passages, items: [{ title: 'x', url: 'http://example.com/' }] } }]).length, 'plain HTTP');
-  assert.ok(validateManifests(data, { chambers: { chambers: chambers.map(c => c.id === 'sidus' ? { ...c, rooms: [] } : c) } }).errors.length, 'rooms on a planned chamber');
+  assert.ok(validateManifests(data, { chambers: { chambers: chambers.map(c => c.id === 'seventh-seat' ? { ...c, rooms: [] } : c) } }).errors.length, 'rooms on a landmark');
 });
 
 test('every room is complete: a door home, sourced clearings, at least one path to another room', () => {
@@ -50,6 +50,34 @@ test('every room is complete: a door home, sourced clearings, at least one path 
     }
   }
   assert.ok(m.rooms[0].clearings.some(n => n.kind === 'finding') && m.rooms[1].clearings.some(n => n.kind === 'finding'));
+});
+
+test('Sīdus is a deep nested chamber: E0-A, E0-B and E1, each sourced and joined by its own citations', () => {
+  const sidus = deepChamber(chambers, 'sidus');
+  assert.ok(sidus);
+  assert.equal(sidus.grammar, 'nested');
+  assert.deepEqual(sidus.rooms.map(r => [r.id, r.node]), [['e0a', 'sidus-e0a'], ['e0b', 'sidus-e0b'], ['e1', 'sidus-e1']]);
+  assert.deepEqual(validateManifests(data, { chambers: { chambers } }).errors, []);
+  const m = chamberModel(visible(), sidus);
+  assert.deepEqual(m.unplaced, [], 'every record in the grove stands in a room');
+  for (const room of m.rooms) {
+    assert.ok(room.node.canonicalUrl, `${room.id} has its own door`);
+    assert.ok(room.clearings.length >= 2, `${room.id} holds clearings`);
+    assert.ok(room.paths.rooms.length >= 1, `${room.id} leads to another room`);
+    assert.ok(room.clearings.some(n => n.kind === 'finding'), `${room.id} holds a finding`);
+    assert.ok(room.clearings.some(n => n.kind === 'question'), `${room.id} keeps what it leaves open`);
+    for (const n of room.clearings) {
+      assert.ok(n.cites.length && n.cites.every(c => c.checked && /^https:\/\//.test(c.checked.edition)), `${n.id} is checked against a public edition`);
+      if (n.kind === 'finding') assert.ok(n.scope, `${n.id} carries its declared scope`);
+      if (n.kind === 'question') { assert.equal(n.status, 'OPEN_QUESTION'); assert.ok(n.statusNote); }
+      assert.equal(n.acceptedBy, undefined, `${n.id} stays † until Ben accepts it`);
+      for (const f of ['createdAt', 'publishedAt']) if (n.time?.[f]) assert.match(n.time[f], /^2026-(09|10|11)/, `${n.id} ${f} comes from the programme's own record`);
+    }
+  }
+  // The later records cite the earlier ones; nothing routes through the author.
+  const cites = m.between.flatMap(b => b.relations).filter(r => r.subtype === 'cites').map(r => r.id).sort();
+  assert.deepEqual(cites, ['e0b-record-cites-e0a-record', 'e1-paper-cites-e0a-record', 'e1-paper-cites-e0b-record']);
+  assert.ok(m.between.flatMap(b => b.relations).every(r => r.family !== 'CONTRIBUTION'));
 });
 
 test('AI-drafted chamber records stay † with no acceptance, and no dates were invented', () => {

@@ -1,6 +1,1123 @@
 {
   "nodes": [
     {
+      "id": "motif-nirvana",
+      "kind": "motif",
+      "title": "Nirvana",
+      "summary": "Expansion X · Ben’s invitation to curiosity tempered with wisdom, joy + 愛, and a little cosmic theatre. An authored imaginative room with references to explore.",
+      "lore": [
+        "Gold at the threshold. A laugh somewhere beyond the stars.",
+        "Bring the swagger. Keep the open hand.",
+        "Curiosity asks. Wisdom listens. Care decides what happens next.",
+        "Lucifer, Naruto, Sasuke and Rimuru wait in the wings; every imagined world may bring a chair.",
+        "Laplace’s workshop keeps a spare chair for uncertainty.",
+        "Joy + 愛. Try, notice, revise. The door stays open."
+      ],
+      "time": {
+        "datePrecision": "day",
+        "createdAt": "2026-12-08"
+      },
+      "cites": [
+        {
+          "source": "author-statement-2026-12-08-nirvana",
+          "locator": "Direct creative request: name the tenth expansion Nirvana; curiosity tempered with wisdom; supplied references."
+        },
+        {
+          "source": "author-statement-2026-12-08-after-hours",
+          "locator": "Request to strengthen inspiration and imagination using Disco Elysium, the supplied supercut and a light targeted Instagram scan."
+        }
+      ],
+      "resources": [
+        {
+          "title": "Avalokiteśvara",
+          "url": "https://en.wikipedia.org/wiki/Avalokite%C5%9Bvara",
+          "source": "nirvana-avalokitesvara",
+          "group": "Compassion & discernment",
+          "note": "A bodhisattva associated with compassion in Mahāyāna Buddhist traditions."
+        },
+        {
+          "title": "Mañjuśrī",
+          "url": "https://en.wikipedia.org/wiki/Manjushri",
+          "source": "nirvana-manjushri",
+          "group": "Compassion & discernment",
+          "note": "A bodhisattva associated with wisdom; the sword is an image of cutting through ignorance."
+        },
+        {
+          "title": "The Buddha",
+          "url": "https://en.wikipedia.org/wiki/The_Buddha",
+          "source": "nirvana-buddha",
+          "group": "Compassion & discernment",
+          "note": "Siddhārtha Gautama, the teacher at the origin of Buddhism. Historical study and religious accounts have different scopes."
+        },
+        {
+          "title": "Kṣitigarbha",
+          "url": "https://en.wikipedia.org/wiki/K%E1%B9%A3itigarbha",
+          "source": "nirvana-ksitigarbha",
+          "group": "Compassion & discernment",
+          "note": "Buddhist traditions associate this bodhisattva with vows to help beings in suffering, including beings in hell realms."
+        },
+        {
+          "title": "Samantabhadra · bodhisattva",
+          "url": "https://en.wikipedia.org/wiki/Samantabhadra_(Bodhisattva)",
+          "source": "nirvana-samantabhadra",
+          "group": "Compassion & discernment",
+          "note": "The bodhisattva of practice and vows. This reference is to the bodhisattva, distinct from the same-named primordial Buddha in some traditions."
+        },
+        {
+          "title": "Śāriputra",
+          "url": "https://en.wikipedia.org/wiki/%C5%9A%C4%81riputra",
+          "source": "nirvana-sariputra",
+          "group": "Compassion & discernment",
+          "note": "A principal disciple of the Buddha, traditionally renowned for wisdom."
+        },
+        {
+          "title": "Maitreya",
+          "url": "https://en.wikipedia.org/wiki/Maitreya",
+          "source": "nirvana-maitreya",
+          "group": "Compassion & discernment",
+          "note": "The future Buddha in Buddhist traditions. The reference concerns the traditional figure."
+        },
+        {
+          "title": "Amitābha",
+          "url": "https://en.wikipedia.org/wiki/Amit%C4%81bha",
+          "source": "nirvana-amitabha",
+          "group": "Compassion & discernment",
+          "note": "A Buddha central to Pure Land traditions, associated with Sukhāvatī."
+        },
+        {
+          "title": "The Amitāyus Sūtra",
+          "url": "https://en.wikipedia.org/wiki/The_Amit%C4%81yus_Sutra",
+          "source": "nirvana-amitayus-sutra",
+          "group": "Compassion & discernment",
+          "note": "The Larger Sukhāvatīvyūha Sūtra, also called the Sutra of Infinite Life. The separate Contemplation and Smaller sūtras also appear in Pure Land collections."
+        },
+        {
+          "title": "Nirvāṇa in Buddhist traditions",
+          "url": "https://en.wikipedia.org/wiki/Nirvana_(Buddhism)",
+          "source": "nirvana-nirvana-buddhism",
+          "group": "Compassion & discernment",
+          "note": "Buddhist accounts concern liberation from suffering and the ending of greed, aversion and ignorance. Nirvana is also Ben’s chosen title for this creative expansion."
+        },
+        {
+          "title": "The Three Pure Land Sutras · English translation",
+          "url": "https://www.bdkamerica.org/product/the-three-pure-land-sutras/",
+          "source": "nirvana-pure-land-translation",
+          "group": "Compassion & discernment",
+          "note": "BDK’s collection names the Larger, Contemplation and Smaller sūtras. Translation credited to Hisao Inagaki with Harold Stewart. A free PDF is linked on the publisher’s page."
+        },
+        {
+          "title": "Tserriednich Hui Guo Rou",
+          "url": "https://hunterxhunter.fandom.com/wiki/Tserriednich_Hui_Guo_Rou",
+          "source": "nirvana-tserriednich",
+          "group": "The theatre of possibility",
+          "note": "Hunter × Hunter · reference selected by Ben. Community-wiki content was inaccessible during the 8 December 2026 check."
+        },
+        {
+          "title": "Chrollo Lucilfer",
+          "url": "https://hunterxhunter.fandom.com/wiki/Chrollo_Lucilfer",
+          "source": "nirvana-chrollo",
+          "group": "The theatre of possibility",
+          "note": "Hunter × Hunter · reference selected by Ben. Community-wiki content was inaccessible during the 8 December 2026 check."
+        },
+        {
+          "title": "Yūjirō Hanma",
+          "url": "https://baki.fandom.com/wiki/Yuujirou_Hanma",
+          "source": "nirvana-yujiro",
+          "group": "The theatre of possibility",
+          "note": "Baki · reference selected by Ben. Community-wiki content was inaccessible during the 8 December 2026 check."
+        },
+        {
+          "title": "Sukuna",
+          "url": "https://jujutsu-kaisen.fandom.com/wiki/Sukuna",
+          "source": "nirvana-sukuna",
+          "group": "The theatre of possibility",
+          "note": "Jujutsu Kaisen · reference selected by Ben. Community-wiki content was inaccessible during the 8 December 2026 check."
+        },
+        {
+          "title": "Mahoraga",
+          "url": "https://jujutsu-kaisen.fandom.com/wiki/Eight-Handled_Sword_Divergent_Sila_Divine_General_Mahoraga",
+          "source": "nirvana-mahoraga",
+          "group": "The theatre of possibility",
+          "note": "Jujutsu Kaisen · reference selected by Ben. Community-wiki content was inaccessible during the 8 December 2026 check."
+        },
+        {
+          "title": "Satoru Gojo",
+          "url": "https://jujutsu-kaisen.fandom.com/wiki/Satoru_Gojo",
+          "source": "nirvana-gojo",
+          "group": "The theatre of possibility",
+          "note": "Jujutsu Kaisen · reference selected by Ben. Community-wiki content was inaccessible during the 8 December 2026 check."
+        },
+        {
+          "title": "Hisoka Morow",
+          "url": "https://hunterxhunter.fandom.com/wiki/Hisoka_Morow",
+          "source": "nirvana-hisoka",
+          "group": "The theatre of possibility",
+          "note": "Hunter × Hunter · reference selected by Ben. Community-wiki content was inaccessible during the 8 December 2026 check."
+        },
+        {
+          "title": "Ging Freecss",
+          "url": "https://hunterxhunter.fandom.com/wiki/Ging_Freecss",
+          "source": "nirvana-ging",
+          "group": "The theatre of possibility",
+          "note": "Hunter × Hunter · reference selected by Ben. Community-wiki content was inaccessible during the 8 December 2026 check."
+        },
+        {
+          "title": "Beyond Netero",
+          "url": "https://hunterxhunter.fandom.com/wiki/Beyond_Netero",
+          "source": "nirvana-beyond",
+          "group": "The theatre of possibility",
+          "note": "Hunter × Hunter · reference selected by Ben. Community-wiki content was inaccessible during the 8 December 2026 check."
+        },
+        {
+          "title": "Kurapika",
+          "url": "https://hunterxhunter.fandom.com/wiki/Kurapika",
+          "source": "nirvana-kurapika",
+          "group": "The theatre of possibility",
+          "note": "Hunter × Hunter · reference selected by Ben. Community-wiki content was inaccessible during the 8 December 2026 check."
+        },
+        {
+          "title": "Chihiro Rokuhira",
+          "url": "https://kagurabachi.fandom.com/wiki/Chihiro_Rokuhira",
+          "source": "nirvana-chihiro",
+          "group": "The theatre of possibility",
+          "note": "Kagurabachi · reference selected by Ben. Community-wiki content was inaccessible during the 8 December 2026 check."
+        },
+        {
+          "title": "Akemura Soga",
+          "url": "https://kagurabachi.fandom.com/wiki/Akemura_Soga",
+          "source": "nirvana-soga",
+          "group": "The theatre of possibility",
+          "note": "Kagurabachi · reference selected by Ben. Community-wiki content was inaccessible during the 8 December 2026 check."
+        },
+        {
+          "title": "Sora Siruha",
+          "url": "https://choujin-x.fandom.com/wiki/Sora_Siruha",
+          "source": "nirvana-sora",
+          "group": "The theatre of possibility",
+          "note": "Choujin X · reference selected by Ben. Community-wiki content was inaccessible during the 8 December 2026 check."
+        },
+        {
+          "title": "Queem McMann",
+          "url": "https://choujin-x.fandom.com/wiki/Queem_McMann",
+          "source": "nirvana-queem",
+          "group": "The theatre of possibility",
+          "note": "Choujin X · reference selected by Ben. Community-wiki content was inaccessible during the 8 December 2026 check."
+        },
+        {
+          "title": "Tokio Kurohara",
+          "url": "https://choujin-x.fandom.com/wiki/Tokio_Kurohara",
+          "source": "nirvana-tokio",
+          "group": "The theatre of possibility",
+          "note": "Choujin X · reference selected by Ben. Community-wiki content was inaccessible during the 8 December 2026 check."
+        },
+        {
+          "title": "Rasengan: Uzuhiko",
+          "url": "https://naruto.fandom.com/wiki/Rasengan:_%22Uzuhiko%22",
+          "source": "nirvana-uzuhiko",
+          "group": "The theatre of possibility",
+          "note": "Naruto / Boruto · reference selected by Ben. Community-wiki content was inaccessible during the 8 December 2026 check."
+        },
+        {
+          "title": "Monkey D. Luffy · official character profile",
+          "url": "https://one-piece.com/character/luffy/index.html",
+          "source": "nirvana-luffy",
+          "group": "The theatre of possibility",
+          "note": "One Piece · Eiichiro Oda. The official search listing identifies Luffy and the Nika-model fruit. Full profile access was unavailable during this check."
+        },
+        {
+          "title": "One Piece · latest verified chapter listing",
+          "url": "https://www.viz.com/shonenjump/chapters/one-piece",
+          "source": "nirvana-luffy-latest",
+          "group": "The theatre of possibility",
+          "note": "Checked 8 December 2026: VIZ lists chapter 1201, dated 6 December 2026, as its latest chapter. Chapter content was not accessible; no new form or ability is asserted here."
+        },
+        {
+          "title": "Laplace’s demon",
+          "url": "https://en.wikipedia.org/wiki/Laplace%27s_demon",
+          "source": "nirvana-laplace",
+          "group": "Laplace’s workshop",
+          "note": "A thought experiment about prediction given complete information and classical laws. The workshop asks what remains unknown, and what would change an answer."
+        },
+        {
+          "title": "Disco Elysium · dialogue, skills and the Thought Cabinet",
+          "url": "https://en.wikipedia.org/wiki/Disco_Elysium",
+          "source": "nirvana-disco-elysium",
+          "group": "The theatre of possibility",
+          "note": "Design inspiration: dialogue as action, competing fictional faculties, and consequences worth reading. The encounter’s characters, prose and drawings are original."
+        },
+        {
+          "title": "Disco Elysium: Unhinged Supercut Part 1",
+          "url": "https://www.youtube.com/watch?v=qEOqKQxWtP4",
+          "source": "nirvana-disco-supercut",
+          "group": "The theatre of possibility",
+          "note": "TheDanielMat VODs. A sampled auto-generated transcript informed the comic timing and willingness to try an absurd choice. No audio, footage or dialogue is reused."
+        }
+      ],
+      "status": "WORKING",
+      "verification": "unchecked",
+      "drafted": "sol-astra",
+      "asOf": "2026-12-08",
+      "reviewedAt": "2026-12-08",
+      "encounter": {
+        "kicker": "EXPANSION X · THE PALACE, AFTER HOURS",
+        "title": "The kettle has opinions.",
+        "intro": "Rain ticks against a window overlooking an entirely unreasonable number of stars. The reception desk is empty. Somebody has left a cup, a mirror, and a door that is not attached to a wall. You appear to be expected. This is slightly embarrassing for everyone.",
+        "voices": [
+          {
+            "id": "room",
+            "name": "The room",
+            "role": "Scenery with a suspicious amount to say"
+          },
+          {
+            "id": "audacity",
+            "name": "Audacity",
+            "role": "Makes an entrance. Occasionally a point."
+          },
+          {
+            "id": "discernment",
+            "name": "Discernment",
+            "role": "Would like to see the receipt"
+          },
+          {
+            "id": "care",
+            "name": "Care",
+            "role": "Noticed the spare chair"
+          },
+          {
+            "id": "mischief",
+            "name": "Mischief",
+            "role": "Has already touched the exhibit"
+          }
+        ],
+        "scenes": [
+          {
+            "id": "cup",
+            "title": "A cup of unreasonable importance",
+            "object": "cup",
+            "setting": "An amber ring stains the desk. The cup is chipped, warm, and behaving as though the room was built around it. On its underside: WASH BY HAND. Even eternity has maintenance requirements.",
+            "lines": [
+              {
+                "voice": "audacity",
+                "text": "At last. An artefact that understands our significance."
+              },
+              {
+                "voice": "discernment",
+                "text": "It is a cup."
+              },
+              {
+                "voice": "mischief",
+                "text": "You say that as if cups have never changed the course of an afternoon."
+              },
+              {
+                "voice": "care",
+                "text": "There is enough for two."
+              }
+            ],
+            "choices": [
+              {
+                "id": "credentials",
+                "label": "Ask the cup for its credentials.",
+                "thought": "Confidence is a presentation style. Check the contents.",
+                "lines": [
+                  {
+                    "voice": "room",
+                    "text": "The cup presents three coffee rings and a tea stain shaped like a continent. An impressive CV, if your field is being on tables."
+                  },
+                  {
+                    "voice": "audacity",
+                    "text": "Extensive experience. International outlook."
+                  },
+                  {
+                    "voice": "discernment",
+                    "text": "One reference, from a spoon. Conflict of interest."
+                  },
+                  {
+                    "voice": "care",
+                    "text": "We can still offer it a place here."
+                  }
+                ]
+              },
+              {
+                "id": "tea",
+                "label": "Drink the entirely ordinary tea.",
+                "thought": "An ordinary kindness can survive a very large metaphor.",
+                "lines": [
+                  {
+                    "voice": "room",
+                    "text": "Tea. Astonishingly, tea. The cosmos has outsourced this moment to a leaf."
+                  },
+                  {
+                    "voice": "audacity",
+                    "text": "I was prepared for a revelation."
+                  },
+                  {
+                    "voice": "mischief",
+                    "text": "You got hydration with a backstory."
+                  },
+                  {
+                    "voice": "care",
+                    "text": "Warm hands. A little time. That will do."
+                  }
+                ]
+              },
+              {
+                "id": "grail",
+                "label": "Declare it the Holy Grail. Immediately.",
+                "thought": "Keep the theatre. Bring a towel.",
+                "lines": [
+                  {
+                    "voice": "audacity",
+                    "text": "YES. Finally, someone with a budget for symbolism."
+                  },
+                  {
+                    "voice": "room",
+                    "text": "You raise the cup. A small, perfectly secular leak begins travelling down your sleeve."
+                  },
+                  {
+                    "voice": "discernment",
+                    "text": "The title is provisional. The leak is reproducible."
+                  },
+                  {
+                    "voice": "care",
+                    "text": "Here. A towel."
+                  },
+                  {
+                    "voice": "mischief",
+                    "text": "The first miracle of the evening: somebody thought ahead."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "mirror",
+            "title": "The mirror has a publicist",
+            "object": "mirror",
+            "setting": "The mirror leans against a speaker that has forgotten the song but remembers the bass. Its silvering is worn at the edges. For a moment, your reflection arrives with better lighting than you do.",
+            "lines": [
+              {
+                "voice": "audacity",
+                "text": "Look at that entrance. The lighting department deserves equity."
+              },
+              {
+                "voice": "discernment",
+                "text": "We are standing under a lamp."
+              },
+              {
+                "voice": "mischief",
+                "text": "A lamp with taste."
+              },
+              {
+                "voice": "care",
+                "text": "You can look without putting yourself on trial."
+              }
+            ],
+            "choices": [
+              {
+                "id": "pose",
+                "label": "Strike a frankly irresponsible pose.",
+                "thought": "A little ridiculousness is compatible with dignity.",
+                "lines": [
+                  {
+                    "voice": "room",
+                    "text": "You give the mirror a look that would make a Renaissance patron ask about the invoice. Somewhere, a coat hanger falls over."
+                  },
+                  {
+                    "voice": "audacity",
+                    "text": "Cultural impact."
+                  },
+                  {
+                    "voice": "discernment",
+                    "text": "Unstable coat hanger."
+                  },
+                  {
+                    "voice": "mischief",
+                    "text": "Both findings can remain in the report."
+                  },
+                  {
+                    "voice": "care",
+                    "text": "You laugh before anyone can tell you whether it was good."
+                  }
+                ]
+              },
+              {
+                "id": "blindspot",
+                "label": "Ask what the mirror cannot see.",
+                "thought": "A reflection is an angle, not the whole person.",
+                "lines": [
+                  {
+                    "voice": "room",
+                    "text": "Behind its glass: a brown backing, two screws, and no opinion whatsoever about your worth."
+                  },
+                  {
+                    "voice": "discernment",
+                    "text": "It cannot show what happened before you entered. Or what you will do when you leave."
+                  },
+                  {
+                    "voice": "audacity",
+                    "text": "So the biography is incomplete."
+                  },
+                  {
+                    "voice": "care",
+                    "text": "There is still time to live some of it."
+                  }
+                ]
+              },
+              {
+                "id": "chair",
+                "label": "Turn it toward the empty chair.",
+                "thought": "Attention can make room.",
+                "lines": [
+                  {
+                    "voice": "room",
+                    "text": "The chair appears in the mirror. Unremarkable wood. One loose screw. Enough space for a person whose story you do not know."
+                  },
+                  {
+                    "voice": "audacity",
+                    "text": "We have surrendered the centre of the composition."
+                  },
+                  {
+                    "voice": "mischief",
+                    "text": "Bold. Almost suspiciously mature."
+                  },
+                  {
+                    "voice": "care",
+                    "text": "Leave it there. Someone might come in out of the rain."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "door",
+            "title": "The unfinished door",
+            "object": "door",
+            "setting": "A freestanding door. No wall. A brass handle polished by imaginary hands. Someone has crossed out DESTINY and written OPENING HOURS? in the margin. Through the frame: the palace, still being made.",
+            "lines": [
+              {
+                "voice": "audacity",
+                "text": "This is clearly the beginning of a historic entrance."
+              },
+              {
+                "voice": "discernment",
+                "text": "We could also walk around it."
+              },
+              {
+                "voice": "mischief",
+                "text": "Do not bring geometry into this. We dressed up."
+              },
+              {
+                "voice": "care",
+                "text": "Whichever way we go, mind the person behind us."
+              }
+            ],
+            "choices": [
+              {
+                "id": "entrance",
+                "label": "Make a magnificent entrance.",
+                "thought": "An entrance is a beginning. The next action gives it meaning.",
+                "lines": [
+                  {
+                    "voice": "room",
+                    "text": "You turn the handle with the solemnity usually reserved for treaty signings. The hinges produce a noise like a goose discovering taxes."
+                  },
+                  {
+                    "voice": "audacity",
+                    "text": "The fanfare needs work."
+                  },
+                  {
+                    "voice": "mischief",
+                    "text": "Avant-garde. Deeply local."
+                  },
+                  {
+                    "voice": "care",
+                    "text": "The door is open. What shall we make on the other side?"
+                  }
+                ]
+              },
+              {
+                "id": "smallprint",
+                "label": "Read the tiny handwriting.",
+                "thought": "A good question can be a working tool.",
+                "lines": [
+                  {
+                    "voice": "room",
+                    "text": "At the bottom, in pencil: If you know how this works, please leave a note. If you do not, welcome to the workshop."
+                  },
+                  {
+                    "voice": "discernment",
+                    "text": "Finally. An institution with an honest admissions policy."
+                  },
+                  {
+                    "voice": "audacity",
+                    "text": "We can contribute a question of exceptional quality."
+                  },
+                  {
+                    "voice": "mischief",
+                    "text": "Start with the goose."
+                  }
+                ]
+              },
+              {
+                "id": "hold",
+                "label": "Hold it open for somebody else.",
+                "thought": "Make the beautiful thing easier for someone else to enter.",
+                "lines": [
+                  {
+                    "voice": "room",
+                    "text": "For a while, nobody comes. Then somebody does. You make no speech about it. Their wet shoes leave two dark marks on the floor."
+                  },
+                  {
+                    "voice": "audacity",
+                    "text": "No witnesses to our generosity. A publicity catastrophe."
+                  },
+                  {
+                    "voice": "discernment",
+                    "text": "One person got through dry enough."
+                  },
+                  {
+                    "voice": "care",
+                    "text": "That is someone."
+                  },
+                  {
+                    "voice": "mischief",
+                    "text": "Fine. Put that on the poster."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "motif-council-threshold",
+      "kind": "motif",
+      "title": "The Council at the Threshold",
+      "summary": "Expansion X · a playable door at Schrödinger's Civilization. Your inner council argues before you enter; you pass a check by what you carry, every failure turns the wheel, and the tenth door opens onto Nirvana.",
+      "lore": [
+        "No dice. No numbers. Only what you carry.",
+        "Failing is where the best sentences live.",
+        "The tenth door appears to those who have gone round enough."
+      ],
+      "time": {
+        "datePrecision": "day",
+        "createdAt": "2026-12-08"
+      },
+      "cites": [
+        {
+          "source": "author-statement-2026-12-08-after-hours",
+          "locator": "Request to strengthen inspiration and imagination using Disco Elysium, the supplied supercut and a light targeted Instagram scan."
+        },
+        {
+          "source": "author-statement-2026-12-08-nirvana",
+          "locator": "Name the tenth expansion Nirvana; #ERROR = saṃsāra; the golden path is curiosity tempered with wisdom."
+        }
+      ],
+      "status": "WORKING",
+      "verification": "unchecked",
+      "drafted": "baracus",
+      "asOf": "2026-12-08",
+      "reviewedAt": "2026-12-08",
+      "council": {
+        "title": "The Council at the Threshold",
+        "intro": "Before the Schrödinger's Civilization door opens, your inner council speaks. You pass a check only if you already carry the right thought. Fail, and the failure is told with care, you're handed the thought you lacked, and the wheel turns one spoke. Turn it enough and a tenth door appears.",
+        "voices": [
+          {
+            "id": "manjushri",
+            "name": "Mañjuśrī",
+            "role": "Bodhisattva of wisdom. The sword that cuts confusion.",
+            "colour": "#e1be83"
+          },
+          {
+            "id": "avalokiteshvara",
+            "name": "Avalokiteśvara",
+            "role": "Bodhisattva of compassion. The one who hears.",
+            "colour": "#51dbea"
+          },
+          {
+            "id": "ksitigarbha",
+            "name": "Kṣitigarbha",
+            "role": "Bodhisattva of the vow to the lowest places.",
+            "colour": "#c9a27a"
+          },
+          {
+            "id": "samantabhadra",
+            "name": "Samantabhadra",
+            "role": "Bodhisattva of practice. A vow done with the hands.",
+            "colour": "#a8d08d"
+          },
+          {
+            "id": "amitabha",
+            "name": "Amitābha",
+            "role": "Buddha of infinite light. Keeper of the tenth door.",
+            "colour": "#f3d58a"
+          },
+          {
+            "id": "sariputra",
+            "name": "Śāriputra",
+            "role": "The disciple who asks for the footnote.",
+            "colour": "#9fb3e8"
+          },
+          {
+            "id": "laplace",
+            "name": "Laplace's demon",
+            "role": "Curiosity. Would know every atom, if minds held still.",
+            "colour": "#d0bce9"
+          },
+          {
+            "id": "lucifer",
+            "name": "Lucifer",
+            "role": "The Lightbringer. Two sides of one coin.",
+            "colour": "#f7ef6a"
+          },
+          {
+            "id": "chrollo",
+            "name": "Chrollo Lucilfer",
+            "role": "Hunter × Hunter. Reads first, steals second.",
+            "colour": "#c3bfd6"
+          },
+          {
+            "id": "sukuna",
+            "name": "Ryōmen Sukuna",
+            "role": "Jujutsu Kaisen. The King of Curses, and his appetite.",
+            "colour": "#ff3b5c"
+          },
+          {
+            "id": "gojo",
+            "name": "Satoru Gojo",
+            "role": "Jujutsu Kaisen. The strongest, and the infinity he keeps.",
+            "colour": "#7fd8ff"
+          },
+          {
+            "id": "netero",
+            "name": "Isaac Netero",
+            "role": "Hunter × Hunter. A hundred-handed Kannon, a prayer before the strike.",
+            "colour": "#f0e2b6"
+          },
+          {
+            "id": "luffy",
+            "name": "Monkey D. Luffy",
+            "role": "One Piece. Nika's laugh; joy that refuses gravity.",
+            "colour": "#ffb13b"
+          },
+          {
+            "id": "mahoraga",
+            "name": "Mahoraga",
+            "role": "One of the eight legions. Its wheel turns each time it adapts.",
+            "colour": "#b6b6c8"
+          },
+          {
+            "id": "yujiro",
+            "name": "Yujiro Hanma",
+            "role": "Baki. The Ogre, for whom strength is the only argument.",
+            "colour": "#ff7a45"
+          }
+        ],
+        "thoughts": {
+          "not-two": {
+            "name": "不二 · Not two",
+            "gloss": "Alive and dead is not a riddle to solve. It's a description to keep."
+          },
+          "attention": {
+            "name": "Attention is currency",
+            "gloss": "Discernment is priceless. Your own caption, handed back."
+          },
+          "as-it-is": {
+            "name": "如實 · As it is",
+            "gloss": "A claim is what it is until someone who can accept it does."
+          },
+          "guest": {
+            "name": "The demon is a guest",
+            "gloss": "Laplace can stay for dinner. He doesn't sign the lease."
+          },
+          "glass-records": {
+            "name": "The glass records",
+            "gloss": "Force leaves evidence. So does care."
+          },
+          "golden": {
+            "name": "Curiosity tempered with wisdom",
+            "gloss": "The golden path. Both voices nodded at once; it had never happened before."
+          }
+        },
+        "turnLines": [
+          {
+            "voice": "mahoraga",
+            "text": "⟳ One spoke. Adapting."
+          },
+          {
+            "voice": "mahoraga",
+            "text": "⟳ Adapted. Again."
+          },
+          {
+            "voice": "mahoraga",
+            "text": "⟳ The wheel has seen this before. So have you."
+          }
+        ],
+        "combine": [
+          {
+            "needs": [
+              "not-two",
+              "guest"
+            ],
+            "gives": "golden",
+            "lines": [
+              {
+                "voice": "manjushri",
+                "text": "Curious, then. But cut first."
+              },
+              {
+                "voice": "laplace",
+                "text": "Wise, then. But look first."
+              },
+              {
+                "text": "For a moment you hold every thread and pull none of them."
+              }
+            ]
+          }
+        ],
+        "scenes": [
+          {
+            "id": "door",
+            "card": "01 · The door",
+            "first": {
+              "lines": [
+                {
+                  "text": "Cold glass inside a ring of eight lights. Behind it, a civilization alive and dead at once until someone reads it. On the plaque, an open box."
+                },
+                {
+                  "voice": "laplace",
+                  "text": "I already know which option you'll pick. I'm letting you pick it. Call it manners."
+                },
+                {
+                  "voice": "avalokiteshvara",
+                  "text": "Someone inside is waiting to be heard. Not observed. Heard."
+                },
+                {
+                  "voice": "chrollo",
+                  "text": "Beautiful door. I'll read it first. Then I'll take it. The order matters."
+                },
+                {
+                  "voice": "gojo",
+                  "text": "Relax. There's an infinity between you and that handle. I'm the only one here who finds that funny."
+                }
+              ]
+            },
+            "again": {
+              "lines": [
+                {
+                  "text": "The ring. The glass. The open box."
+                },
+                {
+                  "voice": "luffy",
+                  "text": "Back again?! Good, I was getting hungry. The door's the same. You're not. That's the whole joke!"
+                }
+              ]
+            },
+            "choices": [
+              {
+                "id": "cut",
+                "voice": "manjushri",
+                "check": "cut the question in two",
+                "label": "Ask the door: alive or dead?",
+                "requires": [
+                  "not-two"
+                ],
+                "pass": {
+                  "lines": [
+                    {
+                      "voice": "manjushri",
+                      "text": "One stroke. The question falls in two halves, and both are still breathing."
+                    },
+                    {
+                      "text": "The glass clears. You step inside."
+                    }
+                  ],
+                  "go": "claim"
+                },
+                "fail": {
+                  "lines": [
+                    {
+                      "voice": "manjushri",
+                      "text": "You asked the box to choose for you. My sword doesn't cut for people who want to be told."
+                    },
+                    {
+                      "text": "The door stays shut. You notice you were holding your breath, as if that would help."
+                    }
+                  ],
+                  "gain": "not-two"
+                }
+              },
+              {
+                "id": "pocket",
+                "voice": "chrollo",
+                "check": "take the plaque",
+                "label": "Pocket the plaque. Nobody's looking.",
+                "fail": {
+                  "lines": [
+                    {
+                      "voice": "chrollo",
+                      "text": "Mine."
+                    },
+                    {
+                      "text": "Your hand closes on the plaque and finds nothing. It was never brass. It was a claim, and claims belong to whoever can source them."
+                    },
+                    {
+                      "voice": "sariputra",
+                      "text": "You now hold nothing, which is at least accurate."
+                    }
+                  ],
+                  "gain": "attention"
+                }
+              },
+              {
+                "id": "predict",
+                "voice": "laplace",
+                "check": "predict the door",
+                "label": "Compute exactly when the door will open.",
+                "fail": {
+                  "lines": [
+                    {
+                      "voice": "laplace",
+                      "text": "Every atom of the hinge, every eddy of the draught. It opens in... it opened. From the inside. Someone changed their mind."
+                    },
+                    {
+                      "voice": "laplace",
+                      "text": "I saw every future at once. Turns out that's a cage, not a window."
+                    }
+                  ],
+                  "gain": "guest"
+                }
+              },
+              {
+                "id": "kick",
+                "voice": "yujiro",
+                "check": "kick it in",
+                "label": "Kick the door in. Strength is an argument.",
+                "fail": {
+                  "lines": [
+                    {
+                      "voice": "yujiro",
+                      "text": "Strength is the only argument."
+                    },
+                    {
+                      "text": "The glass doesn't break. It records. Your bootprint is now part of the public record, cited twice."
+                    },
+                    {
+                      "voice": "gojo",
+                      "text": "Ten out of ten for commitment. The door's still winning."
+                    }
+                  ],
+                  "gain": "glass-records"
+                }
+              },
+              {
+                "id": "stairs",
+                "voice": "ksitigarbha",
+                "check": "take the service stairs",
+                "label": "Go down to the door nobody uses.",
+                "appearsAfterTurns": 1,
+                "pass": {
+                  "lines": [
+                    {
+                      "voice": "ksitigarbha",
+                      "text": "Good. You came down here because you fell. This is the only door I keep, and I keep it open until the last one is through."
+                    },
+                    {
+                      "text": "Narrow stairs, warm air, a kettle someone left on. You come up inside."
+                    }
+                  ],
+                  "go": "claim"
+                }
+              },
+              {
+                "id": "tenth",
+                "voice": "amitabha",
+                "check": "the tenth door",
+                "label": "A door that wasn't there before. It's made of light.",
+                "appearsAfterTurns": 3,
+                "pass": {
+                  "lines": [
+                    {
+                      "voice": "amitabha",
+                      "text": "Infinite light, and not one chair. Set it all down."
+                    },
+                    {
+                      "text": "Every thought you carried sets itself down. None of them were heavy. You only thought they were."
+                    },
+                    {
+                      "voice": "luffy",
+                      "text": "Nirvana?! Is there food?"
+                    }
+                  ],
+                  "clears": true,
+                  "href": "#/node/motif-nirvana"
+                }
+              }
+            ]
+          },
+          {
+            "id": "claim",
+            "card": "02 · The lectern",
+            "first": {
+              "lines": [
+                {
+                  "text": "One room, one lectern, one sentence on it in someone else's handwriting. Beside it, a small dagger: WORKING."
+                },
+                {
+                  "voice": "sariputra",
+                  "text": "Form is emptiness, and a claim without a source is mostly form. Where's the footnote?"
+                },
+                {
+                  "voice": "sukuna",
+                  "text": "Swallow it whole. Kings don't footnote."
+                },
+                {
+                  "voice": "samantabhadra",
+                  "text": "A vow is real only when it's practised. Mark it, and do the work."
+                },
+                {
+                  "voice": "lucifer",
+                  "text": "Two sides of one coin, kid. I bring the light. You decide what it's for."
+                }
+              ]
+            },
+            "again": {
+              "lines": [
+                {
+                  "text": "The lectern. The sentence. The dagger, patient as ever."
+                }
+              ]
+            },
+            "choices": [
+              {
+                "id": "leave",
+                "voice": "samantabhadra",
+                "check": "leave it WORKING",
+                "label": "Leave the dagger where it is.",
+                "pass": {
+                  "lines": [
+                    {
+                      "voice": "samantabhadra",
+                      "text": "Good. It isn't your hand to raise. Ben accepts or refuses; you only carried it here."
+                    },
+                    {
+                      "text": "Outside, the ring of lights brightens a little, the way lights do when nobody's watching them."
+                    }
+                  ],
+                  "gain": "as-it-is",
+                  "go": "door"
+                }
+              },
+              {
+                "id": "swallow",
+                "voice": "sukuna",
+                "check": "declare it CANON",
+                "label": "Strike the dagger out. Make it true.",
+                "fail": {
+                  "lines": [
+                    {
+                      "voice": "sukuna",
+                      "text": "Delicious."
+                    },
+                    {
+                      "text": "It tastes of nothing. Unaccepted claims always do. Somewhere in the rafters a pen writes your name in CORRECTIONS.md, kindly, in pencil."
+                    }
+                  ],
+                  "gain": "as-it-is"
+                }
+              },
+              {
+                "id": "light",
+                "voice": "lucifer",
+                "check": "hold it to the light",
+                "label": "Hold the sentence up to the lamp.",
+                "requires": [
+                  "attention"
+                ],
+                "pass": {
+                  "lines": [
+                    {
+                      "voice": "lucifer",
+                      "text": "See? Straight through to the source it doesn't have."
+                    },
+                    {
+                      "voice": "lucifer",
+                      "text": "Light isn't a verdict. It's a courtesy."
+                    }
+                  ],
+                  "go": "door"
+                },
+                "fail": {
+                  "lines": [
+                    {
+                      "text": "You hold it to the light and see only your own reflection."
+                    },
+                    {
+                      "voice": "lucifer",
+                      "text": "Look at the thing, not at you looking."
+                    }
+                  ],
+                  "gain": "attention"
+                }
+              },
+              {
+                "id": "bow",
+                "voice": "netero",
+                "check": "pray before you strike",
+                "label": "Bow to the claim before you judge it.",
+                "appearsWith": [
+                  "as-it-is"
+                ],
+                "pass": {
+                  "lines": [
+                    {
+                      "voice": "netero",
+                      "text": "Before every strike, I pray. One hand for every time I was wrong. Count yours."
+                    },
+                    {
+                      "text": "You count. You have enough hands. That's the surprise."
+                    },
+                    {
+                      "voice": "avalokiteshvara",
+                      "text": "There. Now you heard it."
+                    }
+                  ],
+                  "go": "door"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "motif-black-dialectics",
+      "kind": "motif",
+      "title": "Black dialectics",
+      "summary": "#BlackDialectics · Ben’s personal tag for self-description, reflection and play.",
+      "lore": [
+        "Ben’s words: “I am, in my opinion, the Fermi Filter | Darwinian Emperor | Temperature Check”.",
+        "A name meets its reflection. The conversation stays open.",
+        "Honour what came before. Leave room to play."
+      ],
+      "time": {
+        "datePrecision": "day",
+        "createdAt": "2026-12-07"
+      },
+      "cites": [
+        {
+          "source": "author-statement-2026-12-07-black-dialectics",
+          "locator": "self-description and request to add the tag to the Mind Palace"
+        }
+      ],
+      "status": "WORKING",
+      "verification": "unchecked",
+      "drafted": "sol-astra",
+      "asOf": "2026-12-07",
+      "reviewedAt": "2026-12-07"
+    },
+    {
       "id": "motif-still-point",
       "kind": "motif",
       "title": "The still point",

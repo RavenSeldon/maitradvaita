@@ -158,6 +158,321 @@
         "source": "benamuwo-com",
         "locator": "Featured Research / E1 findings & paper"
       }
+    },
+    {
+      "id": "sidus-e0a-archive",
+      "kind": "artifact",
+      "parent": "sidus-e0a",
+      "title": "Monitoring Under Scarcity: Distinguishing Information Availability from Causal Use",
+      "summary": "The archived E0-A record: a completed measurement-validation study and a proposed Master's-scale extension, with its reproducibility archive.",
+      "time": {
+        "datePrecision": "day",
+        "publishedAt": "2026-09-08"
+      },
+      "cites": [
+        {
+          "source": "sidus-e0a-record",
+          "locator": "Zenodo record description",
+          "checked": {
+            "on": "2026-12-07",
+            "by": "baracus",
+            "edition": "https://zenodo.org/records/22661564",
+            "note": "a completed computational measurement-validation study (E0-A)"
+          }
+        }
+      ],
+      "canonicalUrl": "https://doi.org/10.5281/zenodo.22661563",
+      "canonicalSource": {
+        "source": "sidus-e0a-record",
+        "locator": "Zenodo record"
+      },
+      "status": "WORKING",
+      "verification": "source",
+      "drafted": "baracus",
+      "asOf": "2026-12-07",
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "id": "sidus-e0a-separates",
+      "kind": "finding",
+      "parent": "sidus-e0a",
+      "title": "Availability and causal use come apart",
+      "summary": "Across known ground-truth cases, the protocol tells the information a channel carries from the information a system uses.",
+      "scope": "Known ground-truth cases in a finite task where every reported quantity is computed by exact enumeration, reliably across training initializations; the brief lists metarepresentation, realistic architectures and biological cognition as not established.",
+      "time": {
+        "datePrecision": "unknown"
+      },
+      "cites": [
+        {
+          "source": "sidus-brief",
+          "locator": "Established",
+          "checked": {
+            "on": "2026-12-07",
+            "by": "baracus",
+            "edition": "https://sidus.quest/research",
+            "note": "The protocol separates information availability from causal use across known ground-truth cases, reliably across training initializations."
+          }
+        },
+        {
+          "source": "sidus-e0a-record",
+          "locator": "Zenodo record description",
+          "checked": {
+            "on": "2026-12-07",
+            "by": "baracus",
+            "edition": "https://zenodo.org/records/22661564",
+            "note": "a finite ground-truth task in which all reported quantities can be computed by exact enumeration"
+          }
+        }
+      ],
+      "status": "WORKING",
+      "verification": "source",
+      "drafted": "baracus",
+      "asOf": "2026-12-07",
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "id": "sidus-e0a-question-limits",
+      "kind": "question",
+      "parent": "sidus-e0a",
+      "title": "What E0-A does not establish",
+      "summary": "The brief names four things the result does not show.",
+      "status": "OPEN_QUESTION",
+      "statusNote": "Not established: metarepresentation, generality to realistic architectures, an ecology of interacting channels, and any claim about biological cognition.",
+      "time": {
+        "datePrecision": "unknown"
+      },
+      "cites": [
+        {
+          "source": "sidus-brief",
+          "locator": "Not established",
+          "checked": {
+            "on": "2026-12-07",
+            "by": "baracus",
+            "edition": "https://sidus.quest/research",
+            "note": "Metarepresentation; generality to realistic architectures; an ecology of interacting channels; or any claim about biological cognition."
+          }
+        }
+      ],
+      "verification": "source",
+      "drafted": "baracus",
+      "asOf": "2026-12-07",
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "id": "sidus-e0b-record",
+      "kind": "artifact",
+      "parent": "sidus-e0b",
+      "title": "What Does a Monitoring Signal Represent?",
+      "summary": "The E0-B research record: definition-indexed discrimination of correctness monitoring, action value, process representation and redescription, with its paper and archive.",
+      "time": {
+        "datePrecision": "day",
+        "publishedAt": "2026-10-09"
+      },
+      "cites": [
+        {
+          "source": "sidus-e0b-page",
+          "locator": "masthead",
+          "checked": {
+            "on": "2026-12-07",
+            "by": "baracus",
+            "edition": "https://sidus.quest/research/e0-b/",
+            "note": "Definition-indexed discrimination of correctness monitoring, action value, process representation, and redescription"
+          }
+        },
+        {
+          "source": "sidus-e0b-zenodo",
+          "locator": "Zenodo record description",
+          "checked": {
+            "on": "2026-12-07",
+            "by": "baracus",
+            "edition": "https://zenodo.org/records/23252262",
+            "note": "following an earlier validation of hidden information, transmission, and causal use in E0-A"
+          }
+        }
+      ],
+      "canonicalUrl": "https://doi.org/10.5281/zenodo.23252262",
+      "canonicalSource": {
+        "source": "sidus-e0b-zenodo",
+        "locator": "Zenodo record"
+      },
+      "status": "WORKING",
+      "verification": "source",
+      "drafted": "baracus",
+      "asOf": "2026-12-07",
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "id": "sidus-e0b-correctness",
+      "kind": "finding",
+      "parent": "sidus-e0b",
+      "title": "Correctness monitoring, at the functional level",
+      "summary": "A trained system met a specified functional correctness-monitoring profile; reward-only training of the same architecture did not.",
+      "scope": "One exactly specified synthetic environment; confirmed as seed-level means under thresholds frozen before the reserved seeds ran (14 of 20 seeds individually for H1).",
+      "time": {
+        "datePrecision": "unknown"
+      },
+      "cites": [
+        {
+          "source": "sidus-e0b-page",
+          "locator": "Established",
+          "checked": {
+            "on": "2026-12-07",
+            "by": "baracus",
+            "edition": "https://sidus.quest/research/e0-b/",
+            "note": "A trained system can satisfy a specified functional correctness-monitoring profile; the registered reward-only scalar generally did not under the tested procedure."
+          }
+        }
+      ],
+      "status": "WORKING",
+      "verification": "source",
+      "drafted": "baracus",
+      "asOf": "2026-12-07",
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "id": "sidus-e0b-question-redescription",
+      "kind": "question",
+      "parent": "sidus-e0b",
+      "title": "Redescription, or a useful feature?",
+      "summary": "The accessibility gain is real, but matched feature engineering reproduces it.",
+      "status": "OPEN_QUESTION",
+      "statusNote": "Inconclusive: representational redescription remains non-identified in the tested fixture.",
+      "time": {
+        "datePrecision": "unknown"
+      },
+      "cites": [
+        {
+          "source": "sidus-e0b-page",
+          "locator": "RR · redescription",
+          "checked": {
+            "on": "2026-12-07",
+            "by": "baracus",
+            "edition": "https://sidus.quest/research/e0-b/",
+            "note": "The accessibility gain is real, but matched feature engineering reproduces it, and the procedure-coupling clause depends on which admissible consumer is frozen."
+          }
+        }
+      ],
+      "verification": "source",
+      "drafted": "baracus",
+      "asOf": "2026-12-07",
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "id": "sidus-e0b-question-process",
+      "kind": "question",
+      "parent": "sidus-e0b",
+      "title": "A process, or a per-cell tracker?",
+      "summary": "In the registered mapping family, a per-cell tracker matches the structured model.",
+      "status": "OPEN_QUESTION",
+      "statusNote": "Inconclusive: process representation remains non-identified in U1.",
+      "time": {
+        "datePrecision": "unknown"
+      },
+      "cites": [
+        {
+          "source": "sidus-e0b-page",
+          "locator": "Process",
+          "checked": {
+            "on": "2026-12-07",
+            "by": "baracus",
+            "edition": "https://sidus.quest/research/e0-b/",
+            "note": "so a per-cell tracker matches the structured model."
+          }
+        }
+      ],
+      "verification": "source",
+      "drafted": "baracus",
+      "asOf": "2026-12-07",
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "id": "sidus-e1-paper",
+      "kind": "artifact",
+      "parent": "sidus-e1",
+      "title": "Computational Neural Processing: Scarcity, allocation, and total reliance under a shared rate budget",
+      "summary": "The E1 RC4 working paper (v0.2) with selected analytic evidence: a public working paper, not a peer-reviewed or independently replicated result.",
+      "time": {
+        "datePrecision": "day",
+        "publishedAt": "2026-11-07"
+      },
+      "cites": [
+        {
+          "source": "sidus-e1-zenodo",
+          "locator": "Zenodo record description",
+          "checked": {
+            "on": "2026-12-07",
+            "by": "baracus",
+            "edition": "https://zenodo.org/records/24025391",
+            "note": "This is a public working paper, not a peer-reviewed or independently replicated result."
+          }
+        }
+      ],
+      "canonicalUrl": "https://doi.org/10.5281/zenodo.24025391",
+      "canonicalSource": {
+        "source": "sidus-e1-zenodo",
+        "locator": "Zenodo record"
+      },
+      "status": "WORKING",
+      "verification": "source",
+      "drafted": "baracus",
+      "asOf": "2026-12-07",
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "id": "sidus-e1-confirmed",
+      "kind": "finding",
+      "parent": "sidus-e1",
+      "title": "All four registered claim families confirmed",
+      "summary": "Scarcity, displacement, total reliance and allocation prediction were each confirmed, and the archived decision reproduces from the assembled data.",
+      "scope": "The declared synthetic fixture; every primary mean includes all 501 seeds; independent human review and experimental replication remain pending.",
+      "time": {
+        "datePrecision": "unknown"
+      },
+      "cites": [
+        {
+          "source": "sidus-e1-page",
+          "locator": "Recorded RC4 disposition",
+          "checked": {
+            "on": "2026-12-07",
+            "by": "baracus",
+            "edition": "https://sidus.quest/research/e1/",
+            "note": "All four registered claim families confirmed."
+          }
+        }
+      ],
+      "status": "WORKING",
+      "verification": "source",
+      "drafted": "baracus",
+      "asOf": "2026-12-07",
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "id": "sidus-e1-question-interruption",
+      "kind": "question",
+      "parent": "sidus-e1",
+      "title": "What happened during the 22 October interruption?",
+      "summary": "A retained record reports an environment-distribution verification refusal at 20:43 and a driver restart at 20:54, Vancouver time.",
+      "status": "OPEN_QUESTION",
+      "statusNote": "The cause and remediation remain unresolved; the report claims neither uninterrupted execution nor fully verified recovery.",
+      "time": {
+        "datePrecision": "unknown"
+      },
+      "cites": [
+        {
+          "source": "sidus-e1-page",
+          "locator": "Open provenance",
+          "checked": {
+            "on": "2026-12-07",
+            "by": "baracus",
+            "edition": "https://sidus.quest/research/e1/",
+            "note": "the cause and remediation of that interruption remain unresolved."
+          }
+        }
+      ],
+      "verification": "source",
+      "drafted": "baracus",
+      "asOf": "2026-12-07",
+      "reviewedAt": "2026-12-07"
     }
   ]
 }

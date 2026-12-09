@@ -20,3 +20,7 @@ Append only. Newest last. Each entry gives the date, what was wrong, what change
 
 ## 2026-12-07
 15. **A citation note that was not verbatim.** The Schrödinger's Civilization masthead check recorded “Benjamin Amuwo · AI Incident Response Sprint · September 2026”. The page sets the name and the event in separate elements with no separator between them, so the joined string never appears on it. The note now records the verbatim text, “AI Incident Response Sprint · September 2026”, re-checked on 7 Dec 2026; the name is already checked separately on the authorship relation. The claim, its status and its acceptance state are unchanged. *Found by Baracus with the new `scripts/check-chamber-citations.mjs`, which re-reads every checked citation in a deep chamber against its live edition.*
+
+## 2026-12-08 · Optional reference navigation metadata
+
+Added bounded optional `group` and `note` text to the existing resources contract so the author-requested Nirvana expansion can distinguish Buddhist, fictional and philosophical reading doors and disclose access limits. This is an additive navigation-schema extension. No existing ID, source check, claim meaning or editorial acceptance was changed. The new lore and its symbolic echoes remain WORKING and unaccepted.

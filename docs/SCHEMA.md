@@ -99,3 +99,7 @@ English is the source and the record. Other tongues are drafts until a named nat
 - `resources: [{ title, url, source }]` lists related public resources; HTTPS URLs without credentials and registered sources are required. Duplicate resource URLs are rejected.
 - `canonicalState: "reserved"` is allowed on a work only. Its address stays recorded, but its rendered doorway stays local until a deliberate publication change.
 - `projectDestination(visible, id)` uses only visible nodes. A child’s confirmed address takes priority; otherwise its containing work is used. Contributors, myths, absent records and cycles do not create destinations.
+
+## Grouped creative references (8 December 2026)
+
+Existing `resources` may also carry `group` (non-empty text, at most 80 characters) and `note` (non-empty text, at most 600 characters). These fields describe navigation and its reading limits, not claim verification. `loreReferences(visible, id, sources)` renders them only for a motif present in the active graph view, grouped in keyboard-operable disclosures. Text is escaped, safe HTTPS URLs and registered source IDs are required, and removal of Myth removes the entire reference surface. Existing project resources continue to use their original renderer.
