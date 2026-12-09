@@ -1,0 +1,77 @@
+/* The Ascent (Baracus, 2026-12-09 †). Ben: "level everything" to the bar of the knock. One layer over the whole
+   palace, in the knock's register: adire-style indigo cloth at the edges (after Yoruba resist-dye, drawn fresh),
+   gold and Ariela's rose, a vermilion seal, heavy capitals against italic serif, and HUD type for wayfinding.
+   It is only a stylesheet: no other file is edited, every chamber keeps the look of its own project, nothing
+   moves on its own, and reduced motion and Still are respected. Delete this file and the palace is as it was. */
+:root { --seal: #e0452f; --indigo: #0d1330; --indigo-line: rgba(93,115,196,.38); --hud: "Space Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --aura-rose: #e9b9ce; --aura-gold: #f7ef6a; --aura: linear-gradient(100deg, var(--aura-gold), var(--aura-rose) 70%); }
+
+/* Atmosphere: the cloth shows only at the edges of the night; the centre stays dark for the work. */
+body::before { background:
+  radial-gradient(ellipse 75% 65% at 50% 45%, #000 35%, transparent 100%),
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cg fill='none' stroke='%233b4f9a' stroke-opacity='.28'%3E%3Ccircle cx='28' cy='28' r='15'/%3E%3Ccircle cx='28' cy='28' r='7'/%3E%3Cpath d='M0 0l10 10M56 0L46 10M0 56l10-10M56 56L46 46'/%3E%3C/g%3E%3Ccircle cx='28' cy='28' r='1.6' fill='%235d73c4' fill-opacity='.4'/%3E%3C/svg%3E"),
+  radial-gradient(ellipse at 50% 120%, #141b3f, #000 62%);
+  background-size: auto, 56px 56px, auto; }
+
+/* Type: capitals that stand their ground, italic serif that answers. Not inside a chamber or the Council,
+   which wear their own project's language. */
+:where(.page, .systems-page, .strata-page, .archive-page, .cosmos-page):not(.chamber-page, .chamber-deep) h1 {
+  font-family: var(--sans); font-weight: 800; text-transform: uppercase; letter-spacing: -.045em; line-height: .98; }
+:where(.page, .systems-page, .strata-page, .archive-page, .cosmos-page):not(.chamber-page, .chamber-deep) h1 em {
+  text-shadow: none;
+  font-family: var(--serif); font-weight: 400; font-style: italic; text-transform: none; letter-spacing: -.02em;
+  background: linear-gradient(100deg, var(--aura-gold), var(--realm, var(--aura-rose)) 75%); -webkit-background-clip: text; background-clip: text; color: transparent; padding: 0 .1em .08em 0; }
+.realm-heading h1 { text-shadow: 0 0 40px color-mix(in srgb, var(--realm, #d8bf8c) 25%, transparent); }
+.realm-heading h1 em { margin-top: 10px; font-size: 30px; }
+.cosmos-intro h1 { font-size: clamp(28px, 3.6vw, 52px); line-height: 1; margin: 14px 0 10px; }
+.cosmos-intro h1 em { color: transparent; }
+
+/* HUD wayfinding: eyebrows, breadcrumbs, counts and coordinates read like a fighter's status line. */
+.eyebrow:not(.chamber-deep *), .realm-count, .field-coordinate, .sanctum-name, .threshold-return span { font-family: var(--hud); font-weight: 700; }
+.eyebrow:not(.chamber-deep *) { letter-spacing: .2em; }
+:where(.page, .systems-page, .strata-page, .archive-page):not(.chamber-deep) > .breadcrumb { font: 700 11px/1 var(--hud); letter-spacing: .14em; text-transform: uppercase; color: #aab6e8; }
+:where(.page, .systems-page, .strata-page, .archive-page):not(.chamber-deep) > .breadcrumb::before { content: '☸'; color: var(--seal); margin-right: 10px; font-family: var(--sans); }
+.realm-count { font-size: 8px; letter-spacing: .18em; }
+
+/* The centre, 不二: the wheel's hub, rimmed in gold and rose. */
+.sanctum { border-color: rgba(216,191,140,.6); box-shadow: 0 0 0 5px rgba(5,6,15,.9), 0 0 0 6px var(--indigo-line), 0 0 90px rgba(233,185,206,.10), inset 0 0 40px rgba(247,239,106,.06); }
+.sanctum-glyph { background: linear-gradient(180deg, #f6ecd0, var(--aura-rose)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.sanctum-enter { font: 700 9px/1 var(--hud); letter-spacing: .2em; text-transform: uppercase; color: var(--ivory); border: 1px solid rgba(216,191,140,.55); border-radius: 0; background: #05060fdd; padding: 9px 12px; }
+.sanctum:hover .sanctum-enter, .sanctum:focus-visible .sanctum-enter { border-color: var(--aura-rose); box-shadow: 0 0 24px rgba(233,185,206,.25); }
+
+/* The line under the cosmos: links become chips you can actually hit. */
+.cosmos-caption p { font-size: 15px; }
+.field-note { font: 700 9px/1 var(--hud); letter-spacing: .14em; text-transform: uppercase; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; padding: 0 16px; }
+.field-note span { padding: 0; color: var(--seal); }
+.field-note a { display: inline-flex; align-items: center; min-height: 32px; padding: 0 10px; border: 1px solid var(--indigo-line); text-decoration: none; color: #c9d0ef; background: rgba(13,19,48,.55); transition: border-color .25s, color .25s; }
+.field-note a:hover, .field-note a:focus-visible { border-color: var(--aura-rose); color: var(--ivory); }
+
+/* Doors into works: a seal-red edge rises when you square up to one. */
+.realm-system-entry, .realm-neighbors a, .button, .text-button { position: relative; }
+.realm-system-entry::after, .realm-neighbors a::after { content: ''; position: absolute; left: -1px; top: -1px; bottom: -1px; width: 3px; background: var(--seal); transform: scaleY(0); transform-origin: top; transition: transform .3s cubic-bezier(.3,.7,.2,1); pointer-events: none; }
+.realm-system-entry:hover::after, .realm-system-entry:focus-visible::after, .realm-neighbors a:hover::after, .realm-neighbors a:focus-visible::after { transform: none; }
+.realm-neighbors small { font-family: var(--hud); font-weight: 700; color: var(--seal); }
+:where(.page):not(.chamber-deep) .button { font-family: var(--hud); font-weight: 700; letter-spacing: .14em; text-transform: uppercase; font-size: 11px; border-radius: 0; }
+
+/* Panels get the knock's corner brackets: realm emblems and the empty-room card. */
+.realm-emblem { position: relative; }
+.realm-emblem::after { content: ''; position: absolute; inset: -6px; pointer-events: none;
+  background: linear-gradient(var(--gold), var(--gold)) top left / 14px 2px no-repeat, linear-gradient(var(--gold), var(--gold)) top left / 2px 14px no-repeat,
+    linear-gradient(var(--gold), var(--gold)) bottom right / 14px 2px no-repeat, linear-gradient(var(--gold), var(--gold)) bottom right / 2px 14px no-repeat; opacity: .8; }
+
+/* The Council keeps Schrödinger's Civilization's language; it gains only the stance line and the seal. */
+.council-eyebrow::before { content: '☸ '; color: var(--seal); }
+.council-footer button:hover, .council-footer button:focus-visible { border-color: var(--seal); }
+
+/* Focus, everywhere: gold, never lost. */
+:where(a, button, summary, select, input):focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+@media (max-width: 680px) {
+  .threshold-return { padding: 0 18px; }
+  .cosmos-intro h1 { font-size: clamp(22px, 6.4vw, 30px); padding: 0 14px; }
+  .sanctum-enter { padding: 7px 9px; font-size: 8px; letter-spacing: .14em; }
+  .realm-heading h1 em { font-size: 22px; }
+  .field-note { gap: 6px; font-size: 8.5px; }
+}
+@media (prefers-reduced-motion: reduce) { .realm-system-entry::after, .realm-neighbors a::after, .field-note a { transition: none; } }
+.still .realm-system-entry::after, .still .realm-neighbors a::after, .still .field-note a { transition: none; }
