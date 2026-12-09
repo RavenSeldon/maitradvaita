@@ -3,6 +3,16 @@
 import { councilFor, councilState, councilStep, councilOpening, visibleChoices, reflection, YOUNG } from '../core/council.js';
 import { esc } from './constellation.js';
 import { sigilIcon } from './project-sigils.js';
+import { cameFor } from './threshold.js';
+
+// The Council's first words depend on what you told the door you came for (†).
+const ARRIVAL = {
+  work: { voice: 'sariputra', text: 'You came for the work. Good: in here every claim has a footnote or a dagger.' },
+  story: { voice: 'chrollo', text: 'You came for a story. Then I will read you first.' },
+  play: { voice: 'laplace', text: 'You came to play. I predicted that. I predict everything; it is exhausting.' },
+  wander: { voice: 'luffy', text: 'You came to wander?! Best reason there is!' },
+};
+const withArrival = (beats, c) => { const a = ARRIVAL[cameFor()]; if (!a || !c.voices.some(v => v.id === a.voice)) return beats; const i = beats[0]?.kind === 'card' ? 1 : 0; return [...beats.slice(0, i), { kind: 'line', ...a }, ...beats.slice(i)]; };
 
 const remembered = new Map();
 const SPOKES = 8;
@@ -98,7 +108,7 @@ export function mountCouncil(visible, id) {
   const LEVELS = 'palace-council-levels-v1';
   const keptLevels = () => { try { return JSON.parse(localStorage.getItem(LEVELS) || '[]'); } catch { return []; } };
   let state = councilState(c, { ...(saved?.state || {}), levels: [...new Set([...(saved?.state?.levels || []), ...keptLevels()])] }), log = Array.isArray(saved?.log) ? saved.log.filter(b => b && typeof b === 'object').slice(-200) : [];
-  if (!log.length) { const o = councilOpening(c, state); state = o.state; log = o.beats; }
+  if (!log.length) { const o = councilOpening(c, state); state = o.state; log = withArrival(o.beats, c); }
   const save = () => { try { localStorage.setItem(LEVELS, JSON.stringify(state.levels)); } catch { /* optional */ } const v = { state, log }; remembered.set(id, v); try { sessionStorage.setItem(key, JSON.stringify(v)); } catch { /* session memory remains */ } };
   const KINDS = new Set(['level', 'line', 'pass', 'fail', 'card', 'turn', 'age', 'eased', 'cleared', 'gain', 'door', 'you']);
   const safe = b => KINDS.has(b.kind) && (b.kind !== 'age' || ['young', 'in your prime', 'greying', 'grey', 'old', 'ancient'].includes(b.stage)) && (!b.voice || c.voices.some(v => v.id === b.voice)) && (b.kind !== 'gain' || Object.hasOwn(c.thoughts, b.thought)) && (b.kind !== 'door' || /^#\/node\/[a-z0-9-]+$/.test(b.href));
@@ -145,7 +155,7 @@ export function mountCouncil(visible, id) {
       try { localStorage.setItem(SOUND, soundOn() ? 'off' : 'on'); } catch { /* optional */ }
       syncSound(); tone('pass');
     } else if (button.hasAttribute('data-council-reset')) {
-      state = councilState(c, { levels: state.levels }); const o = councilOpening(c, state); state = o.state; log = o.beats; save(); render(); toBottom();
+      state = councilState(c, { levels: state.levels }); const o = councilOpening(c, state); state = o.state; log = withArrival(o.beats, c); save(); render(); toBottom();
     } else if (button.hasAttribute('data-council-copy')) {
       const note = root.querySelector('.council-note');
       try { await navigator.clipboard.writeText(log.filter(safe).map(b => plain(b, c)).join('\n')); note.textContent = 'Your supercut is on the clipboard.'; }
