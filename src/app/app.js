@@ -20,7 +20,7 @@ import { projectFor } from './workspace-model.js';
 import { mountJourney } from './journey.js';
 import { loreReferences } from './lore-references.js';
 import { encounterPage, mountEncounter } from './encounter.js';
-import { councilPage, mountCouncil, arielaLight } from './council.js';
+import { councilPage, mountCouncil, arielaLight, nirvanaArrival } from './council.js';
 import { expansionsPage } from './expansions.js';
 import { encounterFor } from '../core/encounters.js';
 mountWorkspace();
@@ -209,6 +209,7 @@ function render({ focus = false } = {}) {
   if (screen === 'chamber') chamberFigure = mountChamber(room);
   if (screen === 'node') encounterView = mountEncounter(current, id);
   if (screen === 'node') councilView = mountCouncil(current, id);
+  if (screen === 'node' && id === 'motif-nirvana') main.querySelector('.chamber-page > .breadcrumb')?.insertAdjacentHTML('afterend', nirvanaArrival());
   journey.restore(current, screen, id, layers);
   $('#announcement').textContent = `${main.querySelector('h1')?.innerText.replace(/\s+/g, ' ').trim().replace(/[.。]$/, '') || 'Palace view'}.`;
   motion.enter({ animate:!withinSystems });

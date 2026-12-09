@@ -129,3 +129,12 @@
 .council-picture.leveling .council-plaque { opacity: 0; }
 .council-script { max-height: none; }
 .council-log { max-height: 460px; }
+/* Arrival in Nirvana through the tenth door: greeted once, then the room is Codex's own again. */
+.nirvana-arrival { margin: 4px 0 18px; padding: 10px 16px; border: 1px solid #e1be83; background: radial-gradient(circle at 0 0, rgba(247,239,106,.12), transparent 60%); animation: council-reveal-in .9s cubic-bezier(.2,.8,.2,1) both; }
+.nirvana-arrival p { margin: 0; font-family: var(--serif); font-size: 16px; line-height: 1.6; }
+.nirvana-arrival .council-reveal-kicker { margin-right: 10px; }
+.nirvana-arrival .council-reveal-kicker { font: 700 11px/1 "Space Mono", ui-monospace, monospace; letter-spacing: .22em; text-transform: uppercase; color: #e1be83; }
+.nirvana-arrival a, .ariela-light figcaption a { color: #f7ef6a; }
+.ariela-light figcaption a { display: inline-block; margin-top: 10px; min-height: 44px; line-height: 44px; font-style: normal; }
+@media (prefers-reduced-motion: reduce) { .nirvana-arrival { animation: none; } }
+.still .nirvana-arrival { animation: none; }

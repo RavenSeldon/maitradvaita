@@ -30,7 +30,7 @@ function beatHTML(b, c) {
   if (b.kind === 'eased') return '<p class="council-mark gain">Mastered where you once fell. The years weigh a little less.</p>';
   if (b.kind === 'cleared') return '<p class="council-mark">Everything you carried is set down. You leave young again. The wheel remembers.</p>';
   if (b.kind === 'gain') return `<p class="council-mark gain">Thought gained · ${esc(c.thoughts[b.thought].name)}</p>`;
-  if (b.kind === 'door') return `<p class="council-exit"><a href="${esc(b.href)}">Enter Nirvana <span aria-hidden="true">↗</span></a></p>`;
+  if (b.kind === 'door') return `<p class="council-exit"><a href="${esc(b.href)}" data-council-through>Enter Nirvana <span aria-hidden="true">↗</span></a></p>`;
   if (b.kind === 'you') return `<p class="council-you">${esc(b.text)}</p>`;
   return '';
 }
@@ -50,6 +50,15 @@ const plain = (b, c) => {
   return '';
 };
 
+
+const THROUGH = 'palace-came-through-tenth-v1';
+
+// Whoever comes through the tenth door is greeted once, on arrival in Nirvana.
+export function nirvanaArrival() {
+  let through = false; try { through = sessionStorage.getItem(THROUGH) === 'yes'; sessionStorage.removeItem(THROUGH); } catch { /* optional */ }
+  if (!through) return '';
+  return `<aside class="nirvana-arrival" lang="en" translate="no"><p><span class="council-reveal-kicker">Through the tenth door †</span> Nothing in your hands; the wheel still remembers. Lucifer has gone ahead with one light. <a href="#/realm/ariela">Follow it to Ariela ↗</a></p></aside>`;
+}
 
 // Sound is opt-in: silence is the palace's default. Synthesized on the spot, no files, nothing loops.
 const SOUND = 'palace-council-sound-v1';
@@ -117,6 +126,7 @@ export function mountCouncil(visible, id) {
   }
   const syncSound = () => { const b = root.querySelector('[data-council-sound]'); const on = soundOn(); b.setAttribute('aria-pressed', String(on)); b.textContent = on ? 'Sound ●' : 'Sound ○'; };
   root.addEventListener('click', async event => {
+    if (event.target.closest('[data-council-through]')) { try { sessionStorage.setItem(THROUGH, 'yes'); } catch { /* optional */ } return; }
     const button = event.target.closest('button'); if (!button) return;
     if (button.dataset.councilChoice) {
       const ch = visibleChoices(c, state).find(x => x.id === button.dataset.councilChoice); if (!ch) return;
@@ -152,5 +162,5 @@ export function arielaLight() {
   try { levels = JSON.parse(localStorage.getItem('palace-council-levels-v1') || '[]'); } catch { /* optional */ }
   if (!Array.isArray(levels) || !levels.includes('lightbringer')) return '';
   let first = false; try { first = localStorage.getItem('palace-ariela-light-seen-v1') !== 'yes'; localStorage.setItem('palace-ariela-light-seen-v1', 'yes'); } catch { /* optional */ }
-  return `<figure class="ariela-light${first ? ' arriving' : ''}" aria-label="A light you carried here"><svg viewBox="0 0 120 120" aria-hidden="true" focusable="false"><circle cx="60" cy="60" r="40" class="halo"/><path d="M60 26 66 54 94 60 66 66 60 94 54 66 26 60 54 54Z"/></svg><figcaption>One light, carried here by Lucifer from the tenth door because you went round the wheel. The room is still empty of works. It is no longer dark.</figcaption></figure>`;
+  return `<figure class="ariela-light${first ? ' arriving' : ''}" aria-label="A light you carried here"><svg viewBox="0 0 120 120" aria-hidden="true" focusable="false"><circle cx="60" cy="60" r="40" class="halo"/><path d="M60 26 66 54 94 60 66 66 60 94 54 66 26 60 54 54Z"/></svg><figcaption>One light, carried here by Lucifer from the tenth door because you went round the wheel. The room is still empty of works. It is no longer dark.<br><a href="#/node/motif-council-threshold">The wheel is still there. Go round again ↗</a></figcaption></figure>`;
 }
