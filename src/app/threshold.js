@@ -28,7 +28,7 @@ export function markAura() { const lit = auraLit(); document.body.classList.togg
 
 // The door (Baracus, 2026-12-09 †): an original carved threshold. Its leaf wears an adire-style indigo pattern
 // (after Yoruba resist-dyed cloth; drawn fresh here, not copied), its knocker is the eight-spoked wheel.
-const DOOR_SVG = `<svg viewBox="0 0 160 210" class="threshold-door" aria-hidden="true" focusable="false"><defs><pattern id="th-adire" width="20" height="20" patternUnits="userSpaceOnUse"><rect width="20" height="20" fill="#0d1330"/><circle cx="10" cy="10" r="6" fill="none" stroke="#3b4f9a" stroke-width="1"/><circle cx="10" cy="10" r="2.6" fill="none" stroke="#5d73c4" stroke-width=".8"/><circle cx="10" cy="10" r=".9" fill="#8fa2e6"/><path d="M0 0h3M17 0h3M0 20h3M17 20h3M0 0v3M20 0v3M0 17v3M20 17v3" stroke="#3b4f9a" stroke-width=".8"/></pattern><linearGradient id="th-light" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7ef6a" stop-opacity=".75"/><stop offset=".6" stop-color="#e9b9ce" stop-opacity=".35"/><stop offset="1" stop-color="#e9b9ce" stop-opacity="0"/></linearGradient></defs><g class="light"><path d="M36 206 80 70 124 206Z" fill="url(#th-light)"/></g><path d="M14 206V66Q80-6 146 66v140" class="frame"/><path d="M22 206V70Q80 6 138 70v136" class="frame inner"/><path d="M14 66l-8 4M146 66l8 4M80 6v-6" class="frame tick"/><g class="leaf"><path d="M34 206V76Q80 28 126 76v130Z" fill="url(#th-adire)" class="leaf-face"/><path d="M34 206V76Q80 28 126 76v130" class="leaf-edge"/><g class="knocker"><circle cx="80" cy="122" r="17" class="rim"/><g class="spokes"><path d="M80 122 L95.00 122.00"/><path d="M80 122 L90.61 132.61"/><path d="M80 122 L80.00 137.00"/><path d="M80 122 L69.39 132.61"/><path d="M80 122 L65.00 122.00"/><path d="M80 122 L69.39 111.39"/><path d="M80 122 L80.00 107.00"/><path d="M80 122 L90.61 111.39"/></g><circle cx="80" cy="122" r="4" class="hub"/></g></g><circle cx="80" cy="122" r="17" class="shock"/><circle cx="80" cy="122" r="17" class="shock two"/><path d="M2 206h156" class="sill"/></svg>`;
+const DOOR_SVG = `<svg viewBox="0 0 160 210" class="threshold-door" data-knock aria-hidden="true" focusable="false"><defs><pattern id="th-adire" width="20" height="20" patternUnits="userSpaceOnUse"><rect width="20" height="20" fill="#0d1330"/><circle cx="10" cy="10" r="6" fill="none" stroke="#3b4f9a" stroke-width="1"/><circle cx="10" cy="10" r="2.6" fill="none" stroke="#5d73c4" stroke-width=".8"/><circle cx="10" cy="10" r=".9" fill="#8fa2e6"/><path d="M0 0h3M17 0h3M0 20h3M17 20h3M0 0v3M20 0v3M0 17v3M20 17v3" stroke="#3b4f9a" stroke-width=".8"/></pattern><linearGradient id="th-light" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7ef6a" stop-opacity=".75"/><stop offset=".6" stop-color="#e9b9ce" stop-opacity=".35"/><stop offset="1" stop-color="#e9b9ce" stop-opacity="0"/></linearGradient></defs><g class="light"><path d="M36 206 80 70 124 206Z" fill="url(#th-light)"/></g><path d="M14 206V66Q80-6 146 66v140" class="frame"/><path d="M22 206V70Q80 6 138 70v136" class="frame inner"/><path d="M14 66l-8 4M146 66l8 4M80 6v-6" class="frame tick"/><g class="leaf"><path d="M34 206V76Q80 28 126 76v130Z" fill="url(#th-adire)" class="leaf-face"/><path d="M34 206V76Q80 28 126 76v130" class="leaf-edge"/><g class="knocker"><circle cx="80" cy="122" r="17" class="rim"/><g class="spokes"><path d="M80 122 L95.00 122.00"/><path d="M80 122 L90.61 132.61"/><path d="M80 122 L80.00 137.00"/><path d="M80 122 L69.39 132.61"/><path d="M80 122 L65.00 122.00"/><path d="M80 122 L69.39 111.39"/><path d="M80 122 L80.00 107.00"/><path d="M80 122 L90.61 111.39"/></g><circle cx="80" cy="122" r="4" class="hub"/></g></g><circle cx="80" cy="122" r="17" class="shock"/><circle cx="80" cy="122" r="17" class="shock two"/><path d="M2 206h156" class="sill"/></svg>`;
 
 function html() {
   return `<div class="threshold" role="dialog" aria-modal="true" aria-labelledby="threshold-title" lang="en" translate="no"><div class="threshold-card" data-step="knock"><span class="threshold-bloom" aria-hidden="true"></span>
@@ -37,7 +37,7 @@ function html() {
   <div class="threshold-knock">
     ${DOOR_SVG}
     <h2 id="threshold-title">A door. <em>Closed.</em></h2>
-    <p class="threshold-lede">Someone is home. Nobody comes to the door for free.</p>
+    <p class="threshold-lede" aria-live="polite">Someone is home. Nobody comes to the door for free.</p>
     <p class="threshold-stance" aria-hidden="true"><span>Stance · open palm</span><span>Age · young</span><span>Falls · none yet</span></p>
     <button type="button" class="threshold-primary" data-knock><span class="threshold-wheel" aria-hidden="true">☸</span> Knock</button>
     <button type="button" class="threshold-quiet" data-threshold-wander>Walk past it</button>
@@ -48,7 +48,7 @@ function html() {
     <p class="threshold-lede">Enter because nothing in here is finished: a question nobody has answered yet, a story that grew its own language, a wheel you only learn by falling off it. Nothing here will flatter you. Every claim carries its source; every myth is marked as one. And the palace will remember what you came for.</p>
     <p class="threshold-ask">So: what did you come for?</p>
     <div class="threshold-doors">${DOORS.map((d, i) => `<button type="button" data-threshold="${i}"><span class="threshold-mark" aria-hidden="true">${d.mark}</span><span><strong>${d.title}</strong><small>${d.line}</small></span><span aria-hidden="true">↗</span></button>`).join('')}</div>
-    <p class="threshold-foot">Per Aspera, Ad Astra. <span>You can knock again under “How to enter”.</span></p>
+    <p class="threshold-foot"><button type="button" class="threshold-astra" data-astra title="Make a wish">Per Aspera, Ad Astra.</button><span class="threshold-star" aria-hidden="true"></span> <span>You can knock again under “How to enter”.</span></p>
   </div>
 </div></div>`;
 }
@@ -82,13 +82,17 @@ export function openThreshold({ force = false } = {}) {
   }
   document.addEventListener('keydown', keys, true);
   root.addEventListener('click', e => {
+    if (e.target.closest('[data-astra]')) { shootingStar(root); return; }
     if (e.target.closest('[data-knock]')) {
+      if (card.dataset.step === 'knocked') return;
       card.dataset.step = 'knocked';
       // Three raps you can feel, on phones that allow it (Baracus †). Once, never with reduced motion or Still.
       if (!document.body.classList.contains('still') && !matchMedia('(prefers-reduced-motion: reduce)').matches) { try { navigator.vibrate?.([14, 70, 14, 70, 36]); } catch { /* optional */ } }
       const answer = () => { root.querySelector('.threshold-knock').hidden = true; root.querySelector('.threshold-answer').hidden = false; root.setAttribute('aria-labelledby', 'threshold-answer-title'); buttons()[0].focus({ preventScroll: true }); };
       const quick = document.body.classList.contains('still') || matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (quick) answer(); else setTimeout(answer, 1500);
+      // The joke tells itself while the door opens (Baracus †): knock, knock; who's there; you are.
+      const lede = root.querySelector('.threshold-knock .threshold-lede');
+      if (quick) answer(); else { lede.textContent = 'Knock, knock.'; setTimeout(() => { lede.textContent = 'Knock, knock. Who’s there?'; }, 700); setTimeout(answer, 1900); }
       return;
     }
     if (e.target.closest('[data-threshold-wander]')) return close(DOORS[3]);
@@ -98,3 +102,21 @@ export function openThreshold({ force = false } = {}) {
   });
   buttons()[0].focus({ preventScroll: true });
 }
+
+// Whimsy, ad astra (Baracus, 2026-12-09 †). Each plays once per touch and then is gone: no loop, nothing when
+// motion is reduced or the palace is Still.
+const calm = () => document.body.classList.contains('still') || matchMedia('(prefers-reduced-motion: reduce)').matches;
+function shootingStar(root) {
+  const star = root.querySelector('.threshold-star'); if (!star || calm()) return;
+  star.classList.remove('flying'); void star.offsetWidth; star.classList.add('flying');
+  try { navigator.vibrate?.(10); } catch { /* optional */ }
+}
+// Stardust where a finger lands on the cosmos or the door: seven motes, gone in under a second.
+function stardust(e) {
+  if (e.pointerType === 'mouse' || calm() || !e.target.closest?.('.cosmos-page, .threshold, .realm-page')) return;
+  const burst = document.createElement('span'); burst.className = 'stardust'; burst.setAttribute('aria-hidden', 'true');
+  burst.style.left = `${e.clientX}px`; burst.style.top = `${e.clientY}px`;
+  burst.innerHTML = Array.from({ length: 7 }, (_, i) => `<i style="--a:${i * 51 + Math.round(Math.random() * 20)}deg;--d:${22 + Math.round(Math.random() * 18)}px"></i>`).join('');
+  document.body.append(burst); setTimeout(() => burst.remove(), 900);
+}
+if (typeof document !== 'undefined' && !globalThis.__palaceStardust) { globalThis.__palaceStardust = true; document.addEventListener('pointerdown', stardust, { passive: true }); }
