@@ -519,4 +519,319 @@ body::before { background:
 .still [data-step="knocked"] .threshold-door .er-bolt { animation: none !important; }
 .still [data-step="knocked"] .threshold-door .er-bolt { display: none; }
 
+/* Cosmic Elysium × Phantom Liberty · Digital Hell Swagger Pass (Gemmi, 2026-12-09 †).
+   Original CSS craft inspired by tactical spy-thriller HUD geometry (chamfered obsidian dossiers,
+   blackwall crimson #ff2a4b, electric cyan #3ef2ff, burnished amber) fused with painterly editorial
+   dialogue rhythm (warm parchment ink, impasto ambient washes, dramatic skill-check ribbons).
+   Zero idle loops (Article VII); Still mode and prefers-reduced-motion remain authoritative. */
+:root {
+  --pl-red: #ff2a4b;
+  --pl-red-dim: rgba(255,42,75,.34);
+  --pl-amber: #f3c95b;
+  --pl-obsidian: #06070d;
+  --de-paper: #efe9dc;
+  --de-ochre: #d9a760;
+  --pl-dossier: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 18px 100%, 0 calc(100% - 18px));
+}
+
+/* Sleek Phantom Liberty Threshold Dossier */
+.threshold-card {
+  background:
+    repeating-linear-gradient(0deg, rgba(255,255,255,.016) 0 1px, transparent 1px 3px),
+    radial-gradient(ellipse 80% 45% at 50% 0%, rgba(255,42,75,.11), transparent 62%),
+    radial-gradient(ellipse 65% 55% at 50% 100%, rgba(62,242,255,.07), transparent 65%),
+    linear-gradient(180deg, rgba(8,9,18,.95), rgba(4,5,11,.97));
+  border-color: rgba(255,42,75,.32);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.08),
+    inset 3px 0 0 var(--pl-red),
+    0 0 24px rgba(255,42,75,.16),
+    0 0 44px rgba(62,242,255,.12),
+    0 32px 120px rgba(0,0,0,.78);
+}
+@media (min-width: 561px) {
+  .threshold-card { clip-path: var(--pl-dossier); }
+}
+.threshold-card[data-step="knocked"] {
+  border-color: rgba(62,242,255,.55);
+  box-shadow:
+    inset 0 1px 0 rgba(62,242,255,.28),
+    inset 3px 0 0 var(--cw-cyan),
+    0 0 34px rgba(62,242,255,.26),
+    0 0 60px rgba(255,42,75,.22),
+    0 32px 120px rgba(0,0,0,.82);
+}
+.threshold-hud { border-color: var(--pl-red); opacity: .9; }
+.threshold-hud.tr, .threshold-hud.bl { border-color: var(--cw-cyan); }
+.threshold-kicker { letter-spacing: .22em; font-size: 10.5px; color: #d7def7; }
+.threshold-knock h2 {
+  letter-spacing: -.055em;
+  text-shadow: 0 2px 24px rgba(0,0,0,.9), 1.5px 0 rgba(255,42,75,.28), -1.5px 0 rgba(62,242,255,.24);
+}
+.threshold-knock h2 em {
+  background: linear-gradient(96deg, var(--pl-amber), var(--de-paper) 45%, var(--pl-red) 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.threshold-lede { color: var(--de-paper); }
+.threshold-stance span {
+  background: rgba(8,10,20,.82);
+  border-color: rgba(255,255,255,.14);
+  color: #c7d2f2;
+  letter-spacing: .16em;
+}
+.threshold-stance span:first-child { border-color: var(--pl-red); color: #ff8ea1; }
+
+/* Sharpened Einstein–Rosen Portal reticle + one-shot Blackwall/Killua chromatic crack */
+.threshold-door .er-reticle {
+  fill: none; stroke: var(--pl-red); stroke-width: 1.1; opacity: .65;
+  transition: stroke .35s ease, opacity .35s ease;
+}
+.threshold-door[data-knock]:hover .er-reticle,
+.threshold-door[data-knock]:focus-visible .er-reticle { stroke: var(--cw-cyan); opacity: 1; }
+[data-step="knocked"] .threshold-door .er-reticle { stroke: var(--cw-cyan); opacity: 1; }
+[data-step="knocked"] .threshold-door .er-ring.r1 { stroke: var(--pl-red); }
+[data-step="knocked"] .threshold-door .er-singularity {
+  fill: #ffffff; stroke: var(--pl-red);
+  filter: drop-shadow(0 0 7px var(--cw-cyan)) drop-shadow(0 0 14px var(--pl-red));
+}
+[data-step="knocked"] .threshold-door {
+  animation: threshold-raps .6s steps(1, end) 1, er-door-glitch .52s steps(4, end) .08s 1;
+}
+@keyframes er-door-glitch {
+  0% { filter: drop-shadow(3px 0 0 rgba(255,42,75,.85)) drop-shadow(-3px 0 0 rgba(62,242,255,.85)); }
+  50% { filter: drop-shadow(-2px 0 0 rgba(255,42,75,.65)) drop-shadow(2px 0 0 rgba(62,242,255,.75)); }
+  100% { filter: none; }
+}
+
+/* Sleek Tactical Trigger & Door Choices */
+.threshold-primary {
+  background: linear-gradient(135deg, rgba(255,42,75,.18), rgba(10,12,24,.94) 48%, rgba(62,242,255,.12));
+  border-color: var(--pl-red);
+  color: var(--de-paper);
+  box-shadow: 0 0 0 3px rgba(6,7,13,.92), 0 0 0 4px rgba(255,42,75,.38), 0 12px 34px rgba(255,42,75,.18);
+  transition: border-color .25s ease, box-shadow .25s ease, background .25s ease;
+}
+.threshold-primary:hover, .threshold-primary:focus-visible {
+  border-color: var(--cw-cyan);
+  background: linear-gradient(135deg, rgba(62,242,255,.18), rgba(10,12,24,.94) 50%, rgba(255,42,75,.16));
+  box-shadow: 0 0 0 3px rgba(6,7,13,.92), 0 0 0 4px rgba(62,242,255,.6), 0 0 36px rgba(62,242,255,.26);
+}
+.threshold-doors button {
+  border-radius: 6px;
+  background: linear-gradient(105deg, rgba(10,12,22,.86), rgba(6,7,14,.92));
+  border-color: rgba(255,255,255,.11);
+  transition: border-color .22s ease, box-shadow .22s ease, background .22s ease;
+}
+.threshold-doors button::before { background: linear-gradient(180deg, var(--pl-red), var(--cw-cyan)); }
+.threshold-doors button:hover, .threshold-doors button:focus-visible {
+  border-color: rgba(62,242,255,.45);
+  background: linear-gradient(105deg, rgba(255,42,75,.09), rgba(10,13,26,.94) 55%, rgba(62,242,255,.08));
+  box-shadow: 0 6px 26px rgba(0,0,0,.45), 0 0 22px rgba(62,242,255,.14);
+}
+.threshold-doors strong { color: var(--de-paper); }
+
+/* Cosmic Elysium · Council Dialogue Ribbon & Thought Cabinet */
+.council {
+  background:
+    radial-gradient(ellipse 60% 40% at 15% 0%, rgba(255,42,75,.08), transparent 60%),
+    radial-gradient(ellipse 55% 45% at 88% 100%, rgba(62,242,255,.06), transparent 60%),
+    #0a0b11;
+  border-color: rgba(255,255,255,.12);
+  box-shadow: inset 0 2px 0 rgba(255,42,75,.55), 0 24px 70px rgba(0,0,0,.6);
+}
+.council-picture {
+  background:
+    radial-gradient(circle at 38% 34%, rgba(255,42,75,.16), transparent 52%),
+    radial-gradient(circle at 68% 68%, rgba(62,242,255,.11), transparent 55%),
+    radial-gradient(circle at 50% 50%, rgba(217,167,96,.09), #05060b 72%),
+    repeating-linear-gradient(0deg, rgba(255,255,255,.018) 0 1px, transparent 1px 3px);
+  border-color: rgba(255,255,255,.11);
+}
+.council-script {
+  background: linear-gradient(180deg, #0e1018, #090a10);
+  border-color: rgba(255,255,255,.11);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.05);
+}
+.council-log { color: var(--de-paper); }
+.council-line {
+  padding: 2px 0 2px 12px;
+  border-left: 2px solid color-mix(in srgb, var(--c, var(--de-ochre)) 62%, transparent);
+}
+.council-line strong {
+  letter-spacing: .16em;
+  text-shadow: 0 0 10px color-mix(in srgb, var(--c, var(--de-ochre)) 35%, transparent);
+}
+.council-narration {
+  color: #e6dfd1;
+  padding-left: 10px;
+  border-left: 1px solid rgba(217,167,96,.28);
+}
+.council-check {
+  padding: 7px 11px;
+  background: rgba(6,7,13,.88);
+  border: 1px solid rgba(255,255,255,.12);
+  clip-path: var(--cut);
+}
+.council-check.fail {
+  border-color: rgba(255,42,75,.55);
+  box-shadow: inset 3px 0 0 var(--pl-red), 0 0 18px rgba(255,42,75,.14);
+}
+.council-check.pass {
+  border-color: rgba(243,201,91,.55);
+  box-shadow: inset 3px 0 0 var(--pl-amber), 0 0 18px rgba(243,201,91,.14);
+}
+.council-choices button {
+  border-radius: 4px;
+  border-color: rgba(255,255,255,.08);
+  background: rgba(14,16,25,.68);
+  transition: background .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+.council-choices button:hover, .council-choices button:focus-visible {
+  background: linear-gradient(90deg, color-mix(in srgb, var(--c, var(--cw-cyan)) 14%, #11131e), #11131e 72%);
+  border-color: color-mix(in srgb, var(--c, var(--cw-cyan)) 48%, transparent);
+  box-shadow: inset 3px 0 0 var(--c, var(--cw-cyan));
+}
+.council-cabinet {
+  background: linear-gradient(180deg, #0d0f17, #08090f);
+  border-color: rgba(255,255,255,.11);
+}
+.council-cabinet h3 {
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(255,42,75,.28);
+  color: #cfd6f0;
+  font-family: var(--hud);
+  font-weight: 700;
+}
+.council-cabinet > ul > li { border-left-width: 2px; border-left-color: rgba(217,167,96,.6); }
+.council-levels li.on { border-left-color: var(--cw-cyan) !important; }
+.council-levels li.on strong { color: var(--pl-amber); text-shadow: 0 0 12px rgba(243,201,91,.28); }
+
+/* Respect Still mode and reduced motion everywhere in the new layer */
+@media (prefers-reduced-motion: reduce) {
+  [data-step="knocked"] .threshold-door { animation: none !important; }
+  .threshold-door .er-reticle, .threshold-primary, .threshold-doors button, .council-choices button { transition: none; }
+}
+.still [data-step="knocked"] .threshold-door { animation: none !important; }
+.still .threshold-door .er-reticle, .still .threshold-primary, .still .threshold-doors button, .still .council-choices button { transition: none; }
+
+/* Dual-Sided Haute-Couture Cosmic & Galactic Einstein Portal (Gemmi, 2026-12-09 †).
+   "See both sides": warm pearl-gold & rose velvet on one edge, cool astral-cyan & obsidian grit on the other.
+   The Threshold door opens onto a gravitationally lensed Einstein ring and tilted galactic accretion disk.
+   Zero idle loops (Article VII); Still mode and prefers-reduced-motion remain authoritative. */
+:root {
+  --pearl: #f5efe3;
+  --champagne: #f2d89b;
+  --astral: #6bf4ff;
+  --velvet-rose: #e9b9ce;
+}
+
+/* Threshold Card: sleek obsidian-velvet dossier with dual-sided pearl/astral rim instead of harsh red-alert */
+.threshold-card {
+  background:
+    repeating-linear-gradient(0deg, rgba(255,255,255,.012) 0 1px, transparent 1px 4px),
+    radial-gradient(ellipse 68% 55% at 14% 18%, rgba(242,216,155,.10), transparent 62%),
+    radial-gradient(ellipse 68% 55% at 86% 82%, rgba(107,244,255,.10), transparent 62%),
+    linear-gradient(155deg, rgba(9,10,19,.95), rgba(4,5,11,.97));
+  border-color: rgba(245,239,227,.18);
+  box-shadow:
+    inset 1px 0 0 rgba(242,216,155,.32),
+    inset -1px 0 0 rgba(107,244,255,.32),
+    inset 0 1px 0 rgba(255,255,255,.08),
+    -14px 0 42px rgba(233,185,206,.09),
+    14px 0 42px rgba(107,244,255,.10),
+    0 34px 120px rgba(0,0,0,.82);
+}
+.threshold-card[data-step="knocked"] {
+  border-color: rgba(242,216,155,.45);
+  box-shadow:
+    inset 1px 0 0 rgba(242,216,155,.55),
+    inset -1px 0 0 rgba(107,244,255,.55),
+    -18px 0 54px rgba(233,185,206,.18),
+    18px 0 54px rgba(107,244,255,.22),
+    0 34px 120px rgba(0,0,0,.86);
+}
+.threshold-hud.tl, .threshold-hud.bl { border-color: var(--champagne); opacity: .88; }
+.threshold-hud.tr, .threshold-hud.br { border-color: var(--astral); opacity: .88; }
+.threshold-knock h2 {
+  color: var(--pearl);
+  letter-spacing: -.045em;
+  text-shadow: 0 2px 26px rgba(0,0,0,.85);
+}
+.threshold-knock h2 em {
+  background: linear-gradient(95deg, var(--champagne), var(--velvet-rose) 48%, var(--astral) 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.threshold-lede { color: #e9e3d7; }
+.threshold-stance span {
+  background: rgba(8,10,19,.8);
+  border-color: rgba(245,239,227,.16);
+  color: #d6dcf4;
+}
+.threshold-stance span:first-child { border-color: rgba(242,216,155,.5); color: var(--champagne); }
+.threshold-stance span:last-child { border-color: rgba(107,244,255,.42); color: #b7f8ff; }
+
+/* Galactic Einstein Portal SVG styling */
+.threshold-door .frame { stroke: url(#er-dual); stroke-width: 1.5; }
+.threshold-door .frame.inner { stroke: rgba(245,239,227,.28); stroke-width: .9; }
+.threshold-door .sill { stroke: url(#er-dual); stroke-width: 1.4; }
+.threshold-door .er-outer-ring { stroke: url(#er-dual); stroke-opacity: .38; stroke-dasharray: 3 8; }
+.threshold-door .er-reticle { stroke: rgba(245,239,227,.45); stroke-width: .95; }
+.threshold-door .er-node.warm { fill: var(--champagne); filter: drop-shadow(0 0 4px rgba(242,216,155,.7)); }
+.threshold-door .er-node.cool { fill: var(--astral); filter: drop-shadow(0 0 4px rgba(107,244,255,.75)); }
+.threshold-door .er-stars circle { fill: #fffdf6; opacity: .78; }
+.threshold-door .er-stars circle:nth-child(even) { fill: #b8f5ff; opacity: .65; }
+.threshold-door .er-geodesics path { stroke: rgba(233,185,206,.34); stroke-width: .75; }
+.threshold-door .er-lens-glow { opacity: .88; transform-box: view-box; transform-origin: 80px 122px; }
+.threshold-door .er-lens-arc { fill: none; stroke: #fff7e2; stroke-width: 1.5; stroke-linecap: round; filter: drop-shadow(0 0 5px rgba(242,216,155,.85)); }
+.threshold-door .er-lens-arc.bot { stroke: #9df6ff; stroke-width: 1.25; filter: drop-shadow(0 0 5px rgba(107,244,255,.8)); }
+.threshold-door .er-horizon { fill: #020308; }
+.threshold-door .er-photon-ring {
+  fill: none; stroke: #fffdf5; stroke-width: 1.1; opacity: .92;
+  filter: drop-shadow(0 0 4px #ffd98a) drop-shadow(0 0 9px rgba(107,244,255,.7));
+}
+.threshold-door .er-disk-back { fill: none; stroke: url(#er-disk-grad); stroke-width: 4.5; opacity: .34; filter: blur(1.4px); }
+.threshold-door .er-disk-front { fill: none; stroke: url(#er-disk-grad); stroke-width: 3.4; stroke-linecap: round; filter: drop-shadow(0 0 6px rgba(242,216,155,.75)); }
+.threshold-door .er-disk-core { fill: none; stroke: #ffffff; stroke-width: 1.15; stroke-linecap: round; opacity: .95; }
+.threshold-door .er-bolt { stroke-width: 1.35; stroke: #dffcff; }
+
+/* One-shot galactic ignition on knock */
+[data-step="knocked"] .threshold-door .er-outer-ring { stroke-opacity: .88; }
+[data-step="knocked"] .threshold-door .er-lens-glow { animation: er-lens-flare 1.15s cubic-bezier(.15,.85,.25,1) .35s 1 both; }
+[data-step="knocked"] .threshold-door .er-disk-front { animation: er-disk-ignite .95s cubic-bezier(.15,.85,.25,1) .42s 1 both; }
+[data-step="knocked"] .threshold-door .frame { filter: drop-shadow(0 0 10px rgba(242,216,155,.45)) drop-shadow(0 0 16px rgba(107,244,255,.35)); }
+@keyframes er-lens-flare {
+  0% { opacity: .2; transform: scale(.55); }
+  45% { opacity: 1; transform: scale(1.08); }
+  100% { opacity: .95; transform: scale(1); }
+}
+@keyframes er-disk-ignite {
+  0% { opacity: 0; stroke-width: 1; }
+  50% { opacity: 1; stroke-width: 4.2; }
+  100% { opacity: .96; stroke-width: 3.4; }
+}
+
+/* Poised luxury Knock button: champagne-gold left, astral-cyan right */
+.threshold-primary {
+  background: linear-gradient(115deg, rgba(242,216,155,.16), rgba(9,10,19,.94) 50%, rgba(107,244,255,.14));
+  border-color: rgba(242,216,155,.65);
+  color: var(--pearl);
+  box-shadow: 0 0 0 3px rgba(6,7,13,.92), 0 0 0 4px rgba(242,216,155,.28), 0 12px 36px rgba(0,0,0,.55);
+}
+.threshold-primary:hover, .threshold-primary:focus-visible {
+  border-color: var(--astral);
+  background: linear-gradient(115deg, rgba(107,244,255,.16), rgba(9,10,19,.94) 50%, rgba(233,185,206,.16));
+  box-shadow: 0 0 0 3px rgba(6,7,13,.92), 0 0 0 4px rgba(107,244,255,.55), 0 0 38px rgba(107,244,255,.22);
+}
+.threshold-doors button::before { background: linear-gradient(180deg, var(--champagne), var(--velvet-rose) 50%, var(--astral)); }
+
+/* Still & reduced-motion guarantees */
+@media (prefers-reduced-motion: reduce) {
+  [data-step="knocked"] .threshold-door .er-lens-glow,
+  [data-step="knocked"] .threshold-door .er-disk-front { animation: none !important; }
+}
+.still [data-step="knocked"] .threshold-door .er-lens-glow,
+.still [data-step="knocked"] .threshold-door .er-disk-front { animation: none !important; }
+
+
+
 
