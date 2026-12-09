@@ -1,3 +1,13 @@
+## 9 December 2026 · After Hours, Nonchalant (Codex)
+
+Ben requested a further musical-mood-inspired visual update, then clarified “NONCHALANTQUEEN” and “not two.” This pass uses original copy and art direction: quieter serif typography, pearl/rose/dusk accents, reduced ornamental glow, and the existing black moving sky. No artist lyrics, music, artwork, voice or claims of affiliation were added.
+
+The entrance now says “The night is yours”; the cosmos says “Entire worlds. No rush.” A visible **Open the portal** link near the cosmos heading makes the entrance accessible to returning visitors. The new **Stay a little** section is an editorial route list to the existing Council, Nirvana and Ariela. `after-hours.js` resolves myth rooms only through the active view and hides the list when Myth is off; Ariela remains empty. The geometry, portal, progression, source records, acceptance and opt-in soundtrack are preserved.
+
+Validation: 128 unit tests (new coverage across all 16 layer combinations), build and whitespace check pass. Portal regression and seven-route/five-width presentation sweep pass. Chromium and WebKit phone checks pass keyboard entry into all three rooms, Back, Myth off/on, direct portal reopening and no horizontal overflow, autoplay or page errors. Desktop/390/320 screenshots inspected. Publish by fast-forwarding `main` and the palace branch together; Pages deploys `main` only.
+
+---
+
 ## 9 December 2026 · The Other Side: portal and living night sky (Codex)
 
 Ben explicitly requested repairing maitradvaita.com, an Einstein–Rosen-inspired front portal with “FEIN vamping” atmosphere, and a full-dark moving starfield throughout. Started from clean commit `78ef2cd`; preserved the graph, Council progression, Mañjuśrī, after-hours encounter, project routes, audio and collaborators.

@@ -41,12 +41,12 @@ function html() {
   <div class="threshold-knock">
     <div class="portal-copy">
       <p class="portal-eyebrow">THE MIND PALACE / BEN AMUWO</p>
-      <h2 id="threshold-title">Beyond<br>the <em>known.</em></h2>
-      <p class="threshold-lede" aria-live="polite">A fold in the night. Research, myth and play on the other side.</p>
+      <h2 id="threshold-title">The night<br>is <em>yours.</em></h2>
+      <p class="threshold-lede" aria-live="polite">Research, care and a little play. Come through. Take your time.</p>
       <div class="portal-actions"><button type="button" class="threshold-primary" data-knock>Open the portal <span aria-hidden="true">↗</span></button><button type="button" class="threshold-quiet" data-threshold-wander>Take the long way</button></div>
       <p class="portal-signature"><span lang="zh-Hant">如實 · 道 · 愛 · 不二</span><span>TRUTH. THE WAY. LOVE. NOT TWO.</span></p>
     </div>
-    <div class="portal-stage">${PORTAL}<div class="portal-coordinate" aria-hidden="true"><span>01 / EINSTEIN–ROSEN</span><span>∞ / THE OTHER SIDE</span></div><p class="portal-caption">AFTER HOURS <span>·</span> FEIN VAMPING †</p></div>
+    <div class="portal-stage">${PORTAL}<div class="portal-coordinate" aria-hidden="true"><span>01 / EINSTEIN–ROSEN</span><span>∞ / THE OTHER SIDE</span></div><p class="portal-caption">AFTER HOURS <span>·</span> NO RUSH. NOT TWO. †</p></div>
   </div>
   <div class="threshold-answer" hidden>
     <h2 id="threshold-answer-title">You’re through. <em>Choose your orbit.</em></h2>
@@ -149,7 +149,7 @@ export function openThreshold({ force = false } = {}) {
     if (e.target.closest('[data-threshold-turn]')) {
       card.dataset.step = 'knock'; root.classList.remove('on-street');
       root.querySelector('.threshold-street').hidden = true; root.querySelector('.threshold-knock').hidden = false;
-      root.querySelector('.threshold-knock .threshold-lede').textContent = 'A fold in the night. Research, myth and play on the other side.';
+      root.querySelector('.threshold-knock .threshold-lede').textContent = 'Research, care and a little play. Come through. Take your time.';
       root.scrollTop = 0; root.setAttribute('aria-labelledby', 'threshold-title'); root.querySelector('.threshold-primary[data-knock]')?.focus({ preventScroll: true });
       return;
     }
