@@ -1,5 +1,5 @@
 # Publish the Mind Palace to GitHub Pages at maitradvaita.com.
-# Runs on every push to the palace branch, or by hand from the Actions tab.
+# Builds on the palace branch; only main may publish under the Pages environment policy.
 name: Publish the palace
 
 on:
@@ -13,7 +13,7 @@ permissions:
   id-token: write
 
 concurrency:
-  group: pages
+  group: pages-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -33,6 +33,7 @@ jobs:
           path: dist
 
   deploy:
+    if: github.ref == 'refs/heads/main'
     needs: build
     runs-on: ubuntu-latest
     environment:
