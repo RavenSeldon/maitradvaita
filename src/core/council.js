@@ -24,7 +24,7 @@ export function validateCouncil(node) {
     if (!id(s?.id)) fail('council scene IDs must be valid');
     if (s.card !== undefined && !text(s.card, 60)) fail(`scene ${s.id} has an invalid title card`);
     if (!beat(s?.first) || (s.again !== undefined && !beat(s.again))) fail(`scene ${s?.id} needs valid opening lines`);
-    if (!Array.isArray(s?.choices) || s.choices.length < 1 || s.choices.length > 6) { fail(`scene ${s?.id} needs 1 to 6 choices`); continue; }
+    if (!Array.isArray(s?.choices) || s.choices.length < 1 || s.choices.length > 8) { fail(`scene ${s?.id} needs 1 to 8 choices`); continue; }
     const seen = new Set();
     for (const ch of s.choices) {
       if (!id(ch?.id) || seen.has(ch.id) || !voices.has(ch.voice) || !text(ch.check, 80) || !text(ch.label, 180)) fail(`choice ${s.id}/${ch?.id} needs an ID, voice, check and label`);

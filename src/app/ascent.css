@@ -168,3 +168,44 @@ body::before { background:
 /* The night watch (Baracus, 2026-12-09 †). */
 .threshold-night { margin: 8px auto 0; max-width: 60ch; padding: 0 18px; font: italic 14px/1.5 var(--serif); color: #aab6e8; }
 .threshold-night span { color: var(--aura-rose); font-style: normal; margin-right: 6px; }
+
+/* The level-up, Afrofuturist cyber (Baracus, 2026-12-09 †): adire-style indigo under the glow, HUD corners, a stance
+   line that proudly reads "Score · none", one scan of light down the stage and one chromatic split on the name.
+   It plays once per level-up and is still under reduced motion. Original work; no studio's marks or glyphs. */
+.council-reveal { isolation: isolate; overflow-x: hidden; overflow-y: auto; place-items: safe center;
+  background:
+    radial-gradient(circle at 50% 46%, rgba(60,52,20,.92), rgba(9,11,26,.95) 62%, rgba(3,4,10,.98)),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cg fill='none' stroke='%233b4f9a' stroke-opacity='.5'%3E%3Ccircle cx='20' cy='20' r='11'/%3E%3Ccircle cx='20' cy='20' r='5'/%3E%3C/g%3E%3Ccircle cx='20' cy='20' r='1.4' fill='%235d73c4'/%3E%3C/svg%3E") !important;
+  background-blend-mode: normal; }
+.council-reveal.rose { background: radial-gradient(circle at 50% 46%, rgba(120,70,90,.92), rgba(30,20,40,.95) 60%, rgba(3,4,10,.98)), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cg fill='none' stroke='%233b4f9a' stroke-opacity='.5'%3E%3Ccircle cx='20' cy='20' r='11'/%3E%3Ccircle cx='20' cy='20' r='5'/%3E%3C/g%3E%3C/svg%3E") !important; }
+.council-reveal.mint { background: radial-gradient(circle at 50% 46%, rgba(30,90,70,.9), rgba(9,16,26,.95) 60%, rgba(3,4,10,.98)), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cg fill='none' stroke='%233b4f9a' stroke-opacity='.5'%3E%3Ccircle cx='20' cy='20' r='11'/%3E%3Ccircle cx='20' cy='20' r='5'/%3E%3C/g%3E%3C/svg%3E") !important; }
+.council-reveal.mint .council-reveal-name em, .council-reveal.mint .council-reveal-kicker, .council-reveal.mint .council-reveal-toast { color: #9ef0c4; }
+.council-reveal.mint button { border-color: #9ef0c4; }
+.council-reveal-hud { position: absolute; width: 22px; height: 22px; border: 0 solid var(--gold); pointer-events: none; }
+.council-reveal-hud.tl { top: 12px; left: 12px; border-width: 2px 0 0 2px; }
+.council-reveal-hud.br { bottom: 12px; right: 12px; border-width: 0 2px 2px 0; }
+.council-reveal-kicker::before { content: '☸ '; color: var(--seal); }
+.council-reveal-name { font-weight: 800 !important; text-transform: uppercase; letter-spacing: -.05em; }
+.council-reveal-name em { font-weight: 400; text-transform: none; }
+.council-reveal-stance { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 0 0 14px; }
+.council-reveal-stance span { padding: 4px 8px; border: 1px solid rgba(93,115,196,.5); background: rgba(13,19,48,.7); font: 700 9.5px/1 var(--hud); letter-spacing: .14em; text-transform: uppercase; color: #aab6e8; }
+.council-reveal-stance span:nth-child(2) { border-color: var(--seal); color: #ffb4a6; }
+.council-reveal-scan { position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0;
+  background: linear-gradient(180deg, transparent 0, rgba(247,239,106,.14) 18%, rgba(233,185,206,.5) 24%, transparent 25%) 0 0 / 100% 400% no-repeat; }
+.council-reveal:not(.still *) .council-reveal-scan { animation: council-scan 1.3s cubic-bezier(.3,.6,.2,1) .15s 1 both; }
+@keyframes council-scan { 0% { opacity: 1; background-position: 0 0; } 85% { opacity: 1; } 100% { opacity: 0; background-position: 0 100%; } }
+.council-reveal .council-reveal-name { animation: council-name-split .6s steps(4, end) .35s 1 both; }
+@keyframes council-name-split { 0% { text-shadow: 4px 0 rgba(224,69,47,.85), -4px 0 rgba(81,219,234,.85); } 60% { text-shadow: 1.5px 0 rgba(224,69,47,.6), -1.5px 0 rgba(81,219,234,.6); } 100% { text-shadow: 0 0 28px rgba(247,239,106,.35); } }
+@media (prefers-reduced-motion: reduce) { .council-reveal-scan, .council-reveal .council-reveal-name { animation: none !important; } }
+.still .council-reveal-scan, .still .council-reveal .council-reveal-name { animation: none !important; }
+@container (max-width: 300px) { .council-reveal-stance span { font-size: 8px; padding: 3px 5px; letter-spacing: .1em; } .council-reveal-gloss { font-size: 14.5px; } }
+/* On a phone the level-up takes the whole screen, once: the moment deserves it, and the button stays in reach. */
+@media (max-width: 560px) {
+  .council-picture { container-type: normal; }
+  .council .council-picture .council-reveal { background-color: #04050c !important; }
+  .council-reveal { position: fixed; inset: 0; z-index: 1002; padding: 28px 22px calc(28px + env(safe-area-inset-bottom)); }
+  .council-reveal-inner { max-width: 34ch; }
+  .council-reveal-name { font-size: clamp(40px, 13vw, 56px) !important; }
+  .council-reveal button { width: 100%; min-height: 56px; }
+  .council-reveal-hud { width: 18px; height: 18px; }
+}

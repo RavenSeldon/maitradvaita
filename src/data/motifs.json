@@ -729,6 +729,12 @@
             "name": "Leto II",
             "role": "Dune. The God Emperor, who walked the golden path so no one else had to.",
             "colour": "#e8a04c"
+          },
+          {
+            "id": "monitor",
+            "name": "The Reality Monitor",
+            "role": "After Hakwan Lau's perceptual reality monitoring: not a voice but a stamp, that is to say the check that tags a signal as the world, now, or as only vivid. †",
+            "colour": "#9ef0c4"
           }
         ],
         "thoughts": {
@@ -759,6 +765,10 @@
           "water-owed": {
             "name": "The water owed",
             "gloss": "The seventh seat is owed its share whether or not it can ask."
+          },
+          "vivid": {
+            "name": "Real, or only vivid?",
+            "gloss": "Loud is not the same as true. A voice can be vivid and still be yours. †"
           }
         },
         "turnLines": [
@@ -955,6 +965,45 @@
                   "go": "claim"
                 },
                 "unlockedBy": "rise"
+              },
+              {
+                "id": "monitor",
+                "voice": "monitor",
+                "check": "test the signal",
+                "label": "Ask which of these voices is actually the door.",
+                "appearsAfterTurns": 1,
+                "requires": [
+                  "attention"
+                ],
+                "pass": {
+                  "lines": [
+                    {
+                      "voice": "monitor",
+                      "text": "Door: real, now. Laplace: vivid. Gojo: vivid, and enjoying it. Sukuna: loud, which is not a reading."
+                    },
+                    {
+                      "text": "Every voice keeps talking. You only stop mistaking the loudest one for the hinge. The glass clears."
+                    }
+                  ],
+                  "gain": "vivid",
+                  "go": "claim"
+                },
+                "fail": {
+                  "lines": [
+                    {
+                      "voice": "monitor",
+                      "text": "Stamped: VIVID. All of them. Including the one that sounds like you."
+                    },
+                    {
+                      "text": "The door feels nearer every time a voice gets louder. It hasn't moved. Your pulse has."
+                    },
+                    {
+                      "voice": "chrollo",
+                      "text": "Reading isn't believing. That's the whole trick."
+                    }
+                  ],
+                  "gain": "vivid"
+                }
               },
               {
                 "id": "tenth",
@@ -1181,6 +1230,15 @@
               "door": true
             },
             "toast": "Go and look. She won't say thank you. She's a room."
+          },
+          {
+            "id": "reality-monitor",
+            "name": "Reality Monitor",
+            "gloss": "Inside, every voice is vivid; outside, the floor is real and it hits back. You learned to stamp the difference, that is to say to tell a signal of the world from a signal of yourself. The voices stay. You stop obeying the loudest. †",
+            "when": {
+              "thought": "vivid"
+            },
+            "toast": "Vivid, noted. Real, noted. Both kept."
           }
         ]
       }
