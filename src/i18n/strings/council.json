@@ -1,11 +1,61 @@
 {
   "_doc": "Baracus, 2026-12-08. The Council at the Threshold. Machine drafts, not native-reviewed; Yorùbá needs priority review. The playable scene itself stays English (lang=en, translate=no), like the after-hours encounter.",
-  "columns": ["en", "fr", "zh-Hans", "ja", "nl", "yo"],
+  "columns": [
+    "en",
+    "fr",
+    "zh-Hans",
+    "ja",
+    "nl",
+    "yo"
+  ],
   "rows": [
-    ["The Council at the Threshold", "Le Conseil au seuil", "门槛前的议会", "敷居の評議会", "De raad op de drempel", "Ìgbìmọ̀ ní Ẹnu Ọ̀nà"],
-    ["Expansion X · a playable door. Inner voices argue before you enter; you pass a check by what you carry, and every failure turns the wheel and teaches you a thought.", "Expansion X · une porte jouable. Des voix intérieures débattent avant que tu entres ; tu réussis une épreuve grâce à ce que tu portes, et chaque échec fait tourner la roue et t’apprend une pensée.", "第十扩展 · 一扇可以游玩的门。你进门之前，内心的声音先争论起来；能否通过考验取决于你带着什么，每一次失败都会转动法轮，并教给你一个念头。", "拡張X · 遊べる扉。入る前に内なる声たちが言い争う。試練に通るかどうかは何を携えているかで決まり、失敗するたびに輪が回り、ひとつの想いを授かる。", "Uitbreiding X · een speelbare deur. Innerlijke stemmen twisten voordat je binnengaat; je slaagt voor een proef door wat je bij je draagt, en elke mislukking draait het wiel en leert je een gedachte.", "Ìfẹ̀sí X · ilẹ̀kùn tí a lè ṣeré. Àwọn ohùn inú ń jiyàn kí o tó wọlé; ohun tí o gbé ló ń jẹ́ kí o yege, gbogbo ìkùnà sì ń yí kẹ̀kẹ́, ó sì ń kọ́ ọ ní èrò kan."],
-    ["No dice. No numbers. Only what you carry.", "Pas de dés. Pas de chiffres. Seulement ce que tu portes.", "没有骰子。没有数字。只有你所携带的。", "サイコロも数字もない。あるのは携えているものだけ。", "Geen dobbelstenen. Geen getallen. Alleen wat je draagt.", "Kò sí ọmọ ayò. Kò sí nọ́ńbà. Ohun tí o gbé nìkan."],
-    ["Failing is where the best sentences live.", "C’est dans l’échec que vivent les plus belles phrases.", "最好的句子住在失败里。", "最良の文は、失敗の中に住んでいる。", "In het falen wonen de mooiste zinnen.", "Inú ìkùnà ni àwọn gbólóhùn tó dára jù ń gbé."],
-    ["The tenth door appears to those who have gone round enough.", "La dixième porte apparaît à qui a assez tourné.", "第十扇门，只向转够了圈的人显现。", "十番目の扉は、十分に巡った者の前に現れる。", "De tiende deur verschijnt voor wie vaak genoeg is rondgegaan.", "Ilẹ̀kùn kẹwàá ń hàn fún àwọn tí wọ́n ti yípo tó."]
+    [
+      "The Council at the Threshold",
+      "Le Conseil au seuil",
+      "门槛前的议会",
+      "敷居の評議会",
+      "De raad op de drempel",
+      "Ìgbìmọ̀ ní Ẹnu Ọ̀nà"
+    ],
+    [
+      "Expansion X · a playable door. Inner voices argue before you enter; you pass a check by what you carry, and every failure turns the wheel and teaches you a thought.",
+      "Expansion X · une porte jouable. Des voix intérieures débattent avant que tu entres ; tu réussis une épreuve grâce à ce que tu portes, et chaque échec fait tourner la roue et t’apprend une pensée.",
+      "第十扩展 · 一扇可以游玩的门。你进门之前，内心的声音先争论起来；能否通过考验取决于你带着什么，每一次失败都会转动法轮，并教给你一个念头。",
+      "拡張X · 遊べる扉。入る前に内なる声たちが言い争う。試練に通るかどうかは何を携えているかで決まり、失敗するたびに輪が回り、ひとつの想いを授かる。",
+      "Uitbreiding X · een speelbare deur. Innerlijke stemmen twisten voordat je binnengaat; je slaagt voor een proef door wat je bij je draagt, en elke mislukking draait het wiel en leert je een gedachte.",
+      "Ìfẹ̀sí X · ilẹ̀kùn tí a lè ṣeré. Àwọn ohùn inú ń jiyàn kí o tó wọlé; ohun tí o gbé ló ń jẹ́ kí o yege, gbogbo ìkùnà sì ń yí kẹ̀kẹ́, ó sì ń kọ́ ọ ní èrò kan."
+    ],
+    [
+      "No dice. No numbers. Only what you carry.",
+      "Pas de dés. Pas de chiffres. Seulement ce que tu portes.",
+      "没有骰子。没有数字。只有你所携带的。",
+      "サイコロも数字もない。あるのは携えているものだけ。",
+      "Geen dobbelstenen. Geen getallen. Alleen wat je draagt.",
+      "Kò sí ọmọ ayò. Kò sí nọ́ńbà. Ohun tí o gbé nìkan."
+    ],
+    [
+      "Failing is where the best sentences live.",
+      "C’est dans l’échec que vivent les plus belles phrases.",
+      "最好的句子住在失败里。",
+      "最良の文は、失敗の中に住んでいる。",
+      "In het falen wonen de mooiste zinnen.",
+      "Inú ìkùnà ni àwọn gbólóhùn tó dára jù ń gbé."
+    ],
+    [
+      "The tenth door appears to those who have gone round enough.",
+      "La dixième porte apparaît à qui a assez tourné.",
+      "第十扇门，只向转够了圈的人显现。",
+      "十番目の扉は、十分に巡った者の前に現れる。",
+      "De tiende deur verschijnt voor wie vaak genoeg is rondgegaan.",
+      "Ilẹ̀kùn kẹwàá ń hàn fún àwọn tí wọ́n ti yípo tó."
+    ],
+    [
+      "Every fall costs years. Nothing you learned is lost.",
+      "Chaque chute coûte des années. Rien de ce que tu as appris n’est perdu.",
+      "每一次跌倒都要付出岁月。学到的一切都不会失去。",
+      "転ぶたびに歳月を払う。学んだことは何ひとつ失われない。",
+      "Elke val kost jaren. Niets van wat je leerde gaat verloren.",
+      "Gbogbo ìṣubú ń gba ọdún. Kò sí ohun tí o kọ́ tí yóò sọnù."
+    ]
   ]
 }

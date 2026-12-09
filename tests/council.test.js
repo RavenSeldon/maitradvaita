@@ -96,3 +96,20 @@ test('the spice overflows from the Seventh Seat into the council, and stays myth
   const r = councilStep(c, s, 'chair');
   assert.equal(r.beats[0].kind, 'pass'); assert.ok(r.state.carried.includes('water-owed')); assert.equal(r.state.scene, 'claim');
 });
+
+test('each fall costs more years than the last, mastery eases them, and the tenth door makes you young', async () => {
+  const { reflection, YOUNG } = await import('../src/core/council.js');
+  let s = councilOpening(c, councilState(c)).state;
+  assert.equal(s.age, YOUNG); assert.equal(reflection(s.age), 'young');
+  s = councilStep(c, s, 'kick').state; assert.equal(s.age, YOUNG + 1);
+  s = councilStep(c, s, 'pocket').state; assert.equal(s.age, YOUNG + 3);
+  let r = councilStep(c, s, 'cut'); s = r.state; assert.equal(s.age, YOUNG + 6, 'the third fall costs three years');
+  assert.ok(r.beats.some(b => b.kind === 'age'));
+  assert.ok(s.carried.includes('not-two'), 'mastery is kept');
+  r = councilStep(c, s, 'cut'); s = r.state;
+  assert.equal(r.beats[0].kind, 'pass'); assert.ok(r.beats.some(b => b.kind === 'eased')); assert.equal(s.debt, 2);
+  assert.ok(!JSON.stringify(r.beats).match(/"age":\s*\d/), 'beats never carry the number');
+  s = councilStep(c, councilStep(c, s, 'leave').state, 'tenth').state;
+  assert.equal(s.age, YOUNG); assert.equal(s.debt, 0);
+  assert.equal(councilState(c, { age: -5, debt: 'x' }).age, YOUNG);
+});

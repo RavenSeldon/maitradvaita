@@ -81,3 +81,10 @@
 .expansion-blank { display: grid; place-items: center; min-height: 220px; margin-top: 18px; border: 1px dashed color-mix(in srgb, var(--realm) 55%, transparent); }
 .expansion-blank span { font-family: var(--serif); font-size: 44px; color: color-mix(in srgb, var(--realm) 50%, transparent); letter-spacing: .1em; }
 .expansion-nickname { font-family: var(--serif); font-style: italic; color: var(--muted); }
+/* Age, after Sifu's loop: the reflection greys and the glass frosts. Shown in words, never numbers. */
+.council-picture { --age: 0; }
+.council-door .reflection { fill: none; stroke: color-mix(in srgb, var(--c-lav), #f1f0ed calc(var(--age) * 100%)); stroke-width: 1.4; opacity: calc(.35 + var(--age) * .45); }
+.council-door .frost { fill: #f1f0ed; opacity: calc(var(--age) * .22); pointer-events: none; transition: opacity 1.1s ease; }
+.council-age { font-weight: 400; color: var(--c-ink); letter-spacing: .14em; }
+.council-mark.age { color: #c9c6cf; }
+@media (prefers-reduced-motion: reduce) { .council-door .frost { transition: none; } }

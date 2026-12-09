@@ -41,6 +41,13 @@ export function validateCouncil(node) {
   return errors;
 }
 
+// After Sifu's loop: each fall costs years, and each fall costs more than the last.
+// Passing a check you once fell at eases the debt by one. Mastery (thoughts) is kept.
+// The age is never shown as a number: only as the reflection in the glass.
+export const YOUNG = 20;
+export const STAGES = [[0, 'young'], [30, 'in your prime'], [40, 'greying'], [50, 'grey'], [60, 'old'], [70, 'ancient']];
+export function reflection(age) { return STAGES.filter(([from]) => age >= from).pop()[1]; }
+
 export function councilFor(visible, nodeId) {
   const node = visible.nodes.find(n => n.id === nodeId && n.kind === 'motif');
   return node && node.council && !validateCouncil(node).length ? node.council : null;
@@ -54,7 +61,9 @@ export function councilState(c, stored = {}) {
   const turns = Number.isInteger(s.turns) && s.turns >= 0 && s.turns < 1000 ? s.turns : 0;
   const visits = Array.isArray(s.visits) ? [...new Set(s.visits.filter(v => c.scenes.some(x => x.id === v)))] : [];
   const fell = Array.isArray(s.fell) ? [...new Set(s.fell.filter(v => typeof v === 'string' && v.length < 80))] : [];
-  return { scene, carried, turns, visits, fell };
+  const age = Number.isInteger(s.age) && s.age >= YOUNG && s.age <= 200 ? s.age : YOUNG;
+  const debt = Number.isInteger(s.debt) && s.debt >= 0 && s.debt < 100 ? s.debt : 0;
+  return { scene, carried, turns, visits, fell, age, debt };
 }
 
 export function visibleChoices(c, state) {
@@ -69,13 +78,16 @@ export function councilStep(c, state, choiceId) {
   const key = `${state.scene}/${ch.id}`;
   const passed = (ch.requires || []).every(t => state.carried.includes(t)) && !!ch.pass && !(ch.failsFirst && !state.fell.includes(key));
   const out = passed ? ch.pass : ch.fail;
-  const next = { ...state, carried: [...state.carried], visits: [...state.visits], fell: [...state.fell] };
+  const next = { ...state, carried: [...state.carried], visits: [...state.visits], fell: [...state.fell], age: state.age ?? YOUNG, debt: state.debt ?? 0 };
   const beats = [{ kind: passed ? 'pass' : 'fail', check: ch.check, voice: ch.voice }, ...out.lines.map(l => ({ kind: 'line', ...l }))];
   if (!passed) {
     next.turns += 1; if (!next.fell.includes(key)) next.fell.push(key); beats.push({ kind: 'turn' });
+    const before = reflection(next.age); next.debt += 1; next.age += next.debt;
+    beats.push({ kind: 'age', stage: reflection(next.age), changed: reflection(next.age) !== before });
     if (c.turnLines?.length) beats.push({ kind: 'line', ...c.turnLines[(next.turns - 1) % c.turnLines.length] });
   }
-  if (out.clears) { next.carried = []; beats.push({ kind: 'cleared' }); }
+  if (passed && state.fell.includes(key) && next.debt > 0) { next.debt -= 1; beats.push({ kind: 'eased' }); }
+  if (out.clears) { next.carried = []; next.age = YOUNG; next.debt = 0; beats.push({ kind: 'cleared' }); }
   if (out.gain && !next.carried.includes(out.gain)) { next.carried.push(out.gain); beats.push({ kind: 'gain', thought: out.gain }); }
   for (const r of c.combine || []) if (r.needs.every(t => next.carried.includes(t)) && !next.carried.includes(r.gives)) {
     beats.push(...r.lines.map(l => ({ kind: 'line', ...l }))); next.carried.push(r.gives); beats.push({ kind: 'gain', thought: r.gives });

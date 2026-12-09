@@ -1,6 +1,6 @@
 // The Council at the Threshold (Baracus, 2026-12-08). Myth layer only; nothing here edits a claim.
 // One purposeful motion: the wheel turns a spoke on failure. No loop runs.
-import { councilFor, councilState, councilStep, councilOpening, visibleChoices } from '../core/council.js';
+import { councilFor, councilState, councilStep, councilOpening, visibleChoices, reflection, YOUNG } from '../core/council.js';
 import { esc } from './constellation.js';
 import { sigilIcon } from './project-sigils.js';
 
@@ -16,7 +16,7 @@ function door(turns) {
     const a = -Math.PI / 2 + i * Math.PI / 4, x = (200 + Math.cos(a) * 150).toFixed(1), y = (200 + Math.sin(a) * 150).toFixed(1);
     return `<line x1="200" y1="200" x2="${x}" y2="${y}" class="spoke${i < lit ? ' lit' : ''}"/><circle cx="${x}" cy="${y}" r="${i < lit ? 9 : 6}" class="node${i < lit ? ' lit' : ''}" style="--c:${c}"/>`;
   }).join('');
-  return `<svg viewBox="0 0 400 400" class="council-door" aria-hidden="true" focusable="false"><defs><radialGradient id="council-halo"><stop offset="0" stop-color="#d0bce9" stop-opacity=".28"/><stop offset=".6" stop-color="#51dbea" stop-opacity=".06"/><stop offset="1" stop-color="#101115" stop-opacity="0"/></radialGradient><linearGradient id="council-glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d0bce9" stop-opacity=".32"/><stop offset="1" stop-color="#51dbea" stop-opacity=".08"/></linearGradient></defs><circle cx="200" cy="200" r="196" fill="url(#council-halo)"/><g class="ring" style="transform:rotate(${turns * 45}deg)"><circle cx="200" cy="200" r="150" class="orbit"/><circle cx="200" cy="200" r="168" class="orbit faint"/><ellipse cx="200" cy="200" rx="150" ry="62" class="orbit faint"/><ellipse cx="200" cy="200" rx="62" ry="150" class="orbit faint"/>${nodes}</g><rect x="150" y="112" width="100" height="176" rx="3" class="glass"/><path d="M150 112l50 30 50-30" class="glass-edge"/><path d="M200 18v24M200 358v24M18 200h24M358 200h24" class="tick"/></svg>`;
+  return `<svg viewBox="0 0 400 400" class="council-door" aria-hidden="true" focusable="false"><defs><radialGradient id="council-halo"><stop offset="0" stop-color="#d0bce9" stop-opacity=".28"/><stop offset=".6" stop-color="#51dbea" stop-opacity=".06"/><stop offset="1" stop-color="#101115" stop-opacity="0"/></radialGradient><linearGradient id="council-glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d0bce9" stop-opacity=".32"/><stop offset="1" stop-color="#51dbea" stop-opacity=".08"/></linearGradient></defs><circle cx="200" cy="200" r="196" fill="url(#council-halo)"/><g class="ring" style="transform:rotate(${turns * 45}deg)"><circle cx="200" cy="200" r="150" class="orbit"/><circle cx="200" cy="200" r="168" class="orbit faint"/><ellipse cx="200" cy="200" rx="150" ry="62" class="orbit faint"/><ellipse cx="200" cy="200" rx="62" ry="150" class="orbit faint"/>${nodes}</g><rect x="150" y="112" width="100" height="176" rx="3" class="glass"/><g class="reflection"><circle cx="200" cy="196" r="15"/><path d="M168 262q2-34 32-38 30 4 32 38"/></g><rect x="150" y="112" width="100" height="176" rx="3" class="frost"/><path d="M150 112l50 30 50-30" class="glass-edge"/><path d="M200 18v24M200 358v24M18 200h24M358 200h24" class="tick"/></svg>`;
 }
 
 function beatHTML(b, c) {
@@ -25,7 +25,9 @@ function beatHTML(b, c) {
   if (b.kind === 'pass' || b.kind === 'fail') return `<p class="council-check ${b.kind}"><span class="hud" style="--c:${v.colour}">[ ${esc(v.name)} · ${esc(b.check)} ]</span><span class="verdict">${b.kind === 'pass' ? 'Passed' : 'Failed'}</span></p>`;
   if (b.kind === 'card') return `<p class="council-card"><span>${esc(b.text)}</span></p>`;
   if (b.kind === 'turn') return '<p class="council-mark turn">The wheel turns.</p>';
-  if (b.kind === 'cleared') return '<p class="council-mark">Everything you carried is set down. The wheel remembers.</p>';
+  if (b.kind === 'age') return `<p class="council-mark age">You rise again, older${b.changed ? `. Your reflection in the glass: ${esc(b.stage)}` : ''}.</p>`;
+  if (b.kind === 'eased') return '<p class="council-mark gain">Mastered where you once fell. The years weigh a little less.</p>';
+  if (b.kind === 'cleared') return '<p class="council-mark">Everything you carried is set down. You leave young again. The wheel remembers.</p>';
   if (b.kind === 'gain') return `<p class="council-mark gain">Thought gained · ${esc(c.thoughts[b.thought].name)}</p>`;
   if (b.kind === 'door') return `<p class="council-exit"><a href="${esc(b.href)}">Enter Nirvana <span aria-hidden="true">↗</span></a></p>`;
   if (b.kind === 'you') return `<p class="council-you">${esc(b.text)}</p>`;
@@ -37,6 +39,8 @@ const plain = (b, c) => {
   if (b.kind === 'pass' || b.kind === 'fail') return `[ ${v.name} · ${b.check} ] ${b.kind === 'pass' ? 'PASSED' : 'FAILED'}`;
   if (b.kind === 'card') return `— ${b.text} —`;
   if (b.kind === 'turn') return '[The wheel turns.]';
+  if (b.kind === 'age') return `[You rise again, older${b.changed ? `: ${b.stage}` : ''}.]`;
+  if (b.kind === 'eased') return '[Mastered where you once fell.]';
   if (b.kind === 'cleared') return '[Everything carried is set down.]';
   if (b.kind === 'gain') return `[Thought gained · ${c.thoughts[b.thought].name}]`;
   if (b.kind === 'door') return '[The tenth door opens onto Nirvana.]';
@@ -46,7 +50,7 @@ const plain = (b, c) => {
 
 export function councilPage(visible, id) {
   const c = councilFor(visible, id); if (!c) return '';
-  return `<section class="council" data-council="${esc(id)}" aria-label="${esc(c.title)}" lang="en" translate="no"><header class="council-heading"><p class="council-eyebrow">Expansion X · Nirvana · a playable door · †</p><h2>The Council at the <em>Threshold.</em></h2><p>${esc(c.intro)}</p></header><div class="council-stage"><figure class="council-picture"><div class="council-wheel-slot"></div><div class="council-plaque">${sigilIcon('schrodingers-civilization', 'council-sigil')}<span>Schrödinger’s<br><em>Civilization.</em></span></div><figcaption><span>The record / the register / the tale</span><span class="council-turns"></span></figcaption></figure><div class="council-script"><div class="council-log" aria-live="polite"></div><div class="council-choices" role="group" aria-label="What do you do?"></div></div><aside class="council-cabinet" aria-label="Thoughts you carry"></aside></div><footer class="council-footer"><button type="button" data-council-copy>Copy my supercut <span aria-hidden="true">↘</span></button><button type="button" data-council-reset>Begin again</button><span class="council-note" role="status"></span><span class="council-motto">Per Aspera, Ad Astra.</span></footer></section>`;
+  return `<section class="council" data-council="${esc(id)}" aria-label="${esc(c.title)}" lang="en" translate="no"><header class="council-heading"><p class="council-eyebrow">Expansion X · Nirvana · a playable door · †</p><h2>The Council at the <em>Threshold.</em></h2><p>${esc(c.intro)}</p></header><div class="council-stage"><figure class="council-picture"><div class="council-wheel-slot"></div><div class="council-plaque">${sigilIcon('schrodingers-civilization', 'council-sigil')}<span>Schrödinger’s<br><em>Civilization.</em></span></div><figcaption><span>Reflection · <b class="council-age"></b></span><span class="council-turns"></span></figcaption></figure><div class="council-script"><div class="council-log" aria-live="polite"></div><div class="council-choices" role="group" aria-label="What do you do?"></div></div><aside class="council-cabinet" aria-label="Thoughts you carry"></aside></div><footer class="council-footer"><button type="button" data-council-copy>Copy my supercut <span aria-hidden="true">↘</span></button><button type="button" data-council-reset>Begin again</button><span class="council-note" role="status"></span><span class="council-motto">Per Aspera, Ad Astra.</span></footer></section>`;
 }
 
 export function mountCouncil(visible, id) {
@@ -58,7 +62,8 @@ export function mountCouncil(visible, id) {
   let state = councilState(c, saved?.state), log = Array.isArray(saved?.log) ? saved.log.filter(b => b && typeof b === 'object').slice(-200) : [];
   if (!log.length) { const o = councilOpening(c, state); state = o.state; log = o.beats; }
   const save = () => { const v = { state, log }; remembered.set(id, v); try { sessionStorage.setItem(key, JSON.stringify(v)); } catch { /* session memory remains */ } };
-  const safe = b => (!b.voice || c.voices.some(v => v.id === b.voice)) && (b.kind !== 'gain' || Object.hasOwn(c.thoughts, b.thought)) && (b.kind !== 'door' || /^#\/node\/[a-z0-9-]+$/.test(b.href));
+  const KINDS = new Set(['line', 'pass', 'fail', 'card', 'turn', 'age', 'eased', 'cleared', 'gain', 'door', 'you']);
+  const safe = b => KINDS.has(b.kind) && (b.kind !== 'age' || ['young', 'in your prime', 'greying', 'grey', 'old', 'ancient'].includes(b.stage)) && (!b.voice || c.voices.some(v => v.id === b.voice)) && (b.kind !== 'gain' || Object.hasOwn(c.thoughts, b.thought)) && (b.kind !== 'door' || /^#\/node\/[a-z0-9-]+$/.test(b.href));
   const toBottom = () => requestAnimationFrame(() => { const l = root.querySelector('.council-log'); if (l) l.scrollTop = l.scrollHeight; });
   function render() {
     const logEl = root.querySelector('.council-log');
@@ -68,6 +73,8 @@ export function mountCouncil(visible, id) {
       return `<button type="button" data-council-choice="${esc(ch.id)}" style="--c:${v.colour}"><span>[ ${esc(v.name)} · ${esc(ch.check)} ]</span>${esc(ch.label)}</button>`;
     }).join('');
     root.querySelector('.council-wheel-slot').innerHTML = door(state.turns);
+    const stage = reflection(state.age ?? YOUNG); root.querySelector('.council-age').textContent = stage;
+    root.querySelector('.council-picture').style.setProperty('--age', String(Math.min(1, ((state.age ?? YOUNG) - YOUNG) / 55)));
     root.querySelector('.council-turns').textContent = state.turns ? `${'●'.repeat(Math.min(((state.turns - 1) % SPOKES) + 1, SPOKES))}${'○'.repeat(SPOKES - Math.min(((state.turns - 1) % SPOKES) + 1, SPOKES))}` : '○○○○○○○○';
     root.querySelector('.council-cabinet').innerHTML = `<h3>Thoughts you carry</h3>${state.carried.length ? `<ul>${state.carried.map(t => `<li><strong>${esc(c.thoughts[t].name)}</strong><span>${esc(c.thoughts[t].gloss)}</span></li>`).join('')}</ul>` : '<p class="council-empty">Nothing yet. Fail at something; it is how thoughts arrive here.</p>'}<details class="council-cast"><summary>The council · ${c.voices.length} voices</summary><ul>${c.voices.map(v => `<li><strong style="color:${v.colour}">${esc(v.name)}</strong><span>${esc(v.role)}</span></li>`).join('')}</ul></details>`;
   }

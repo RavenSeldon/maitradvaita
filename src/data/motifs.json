@@ -598,6 +598,7 @@
       "lore": [
         "No dice. No numbers. Only what you carry.",
         "Failing is where the best sentences live.",
+        "Every fall costs years. Nothing you learned is lost.",
         "The tenth door appears to those who have gone round enough."
       ],
       "time": {
@@ -612,6 +613,10 @@
         {
           "source": "author-statement-2026-12-08-nirvana",
           "locator": "Name the tenth expansion Nirvana; #ERROR = saṃsāra; the golden path is curiosity tempered with wisdom."
+        },
+        {
+          "source": "author-statement-2026-12-09-transcendental",
+          "locator": "Disco Elysium (Steam app 632470) and Sifu, offered as a hint toward a Fermi solution."
         }
       ],
       "status": "WORKING",
@@ -621,7 +626,7 @@
       "reviewedAt": "2026-12-08",
       "council": {
         "title": "The Council at the Threshold",
-        "intro": "Before the Schrödinger's Civilization door opens, your inner council speaks. You pass a check only if you already carry the right thought. Fail, and the failure is told with care, you're handed the thought you lacked, and the wheel turns one spoke. Turn it enough and a tenth door appears.",
+        "intro": "Before the Schrödinger's Civilization door opens, your inner council speaks. You pass a check only if you already carry the right thought. Fail, and the failure is told with care, you're handed the thought you lacked, the wheel turns, and you rise again older; each fall costs more years than the last. Master a check where you once fell and the years weigh less. Turn the wheel enough and a tenth door appears.",
         "voices": [
           {
             "id": "manjushri",
