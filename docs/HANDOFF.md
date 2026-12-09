@@ -1,3 +1,17 @@
+## 9 December 2026 · The Other Side: portal and living night sky (Codex)
+
+Ben explicitly requested repairing maitradvaita.com, an Einstein–Rosen-inspired front portal with “FEIN vamping” atmosphere, and a full-dark moving starfield throughout. Started from clean commit `78ef2cd`; preserved the graph, Council progression, Mañjuśrī, after-hours encounter, project routes, audio and collaborators.
+
+- Replaced the tiny carved-door SVG with an original seeded Canvas portal: luminous dust, an accretion disk crossing a dark throat, a galaxy beyond, and eight interrupted bearings echoing the wheel. `portal.js` paints only on size changes; `portal.css` provides one 1.45-second crossing. This is imaginative architecture, not a physics simulation. No external imagery, runtime service, new dependency or music was added.
+- Recomposed the entrance with a large readable title, direct portal action, the existing long-way street, and four existing destinations. English interface prose remains drafted; no source or acceptance state changed. Kept optional local welcome/preference memory and existing return greetings. Returning visitors can reopen through **How to enter**.
+- Removed the repeating global pattern. True black, a visible persistent depth starfield, and a slightly faster drift now carry across entrance/interior. Body isolation keeps the negative-z canvas above the black body paint. Decorative stars now remain when Myth records are hidden, at Ben’s explicit request; content filtering remains unchanged. Stillness, OS reduced motion and hidden-tab pauses remain authoritative.
+- Repaired modal lifetime: background inertness, links included in the keyboard trap, timer cancellation on close/route change/street detour, immediate completion when motion is reduced, heading/scroll reset for each step, and portal ResizeObserver disposal. The city is painted lazily only for the street path; its existing cosmos horizon remains.
+- **Verification:** 127 unit tests; build; syntax/whitespace checks. New `scripts/check-portal-browser.mjs` covers five viewports (1440, 1280, 768, 390, 320), every destination, street/return, keyboard containment, Escape during crossing, route-change cancellation, denied storage, motion reduction, dark backdrop, continuing stars and Myth independence. No page errors or unexpected remote requests. Existing interior visual sweep (seven routes × five widths, search/focus) and depth-motion/orbit checks pass. Both now explicitly seed returning-visitor state; the portal check owns first-visit coverage. WebKit 390px smoke passed entrance → reduced-motion crossing → Council, with no overflow/errors. Chromium and WebKit screenshots inspected; not real-device or screen-reader certification.
+
+Publication is handled through the existing GitHub Pages workflow on `palace/cosmic-navigation`; verify the workflow and live assets before reporting deployment complete. This entry does not itself establish deployment success.
+
+---
+
 ## 9 December 2026 · Mañjuśrī’s Blade & Cyberwakanda Neon (Gemmi)
 
 At Ben’s request, strengthened Mañjuśrī’s presence on the Myth plane with a Gemmi Cyberwakanda neon aesthetic rooted in Schrödinger’s Civilization (`schrociv-site`), Lucifer, and the CANON.

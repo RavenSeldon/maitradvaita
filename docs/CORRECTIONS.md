@@ -29,3 +29,7 @@ Added bounded optional `group` and `note` text to the existing resources contrac
 ## 2026-12-09 · Encounter Contract And Handoff Reconciliation
 
 Documented the additive `encounter` contract for original interactive fiction on myth nodes. Existing record meanings and acceptance remain unchanged. Corrected the continuation guidance to account for newer Council, level-up and Ariela-light work instead of treating older empty-room prose as current. Updated counts from a fresh test/build run and explicitly separated prior browser passes from the latest blocked browser inspection.
+
+## 2026-12-09 · Portal, Modal Lifetime And Night Sky
+
+At Ben’s explicit request, replaced the layered tiny-door presentation with a large galactic portal and removed the global repeating pattern. Fixed delayed entrance callbacks surviving closure, incomplete keyboard containment, and visual interference from underlying content during entrance fades. Stars now remain as independent decoration when Myth records are hidden; no hidden record is recovered. Source content, stable IDs, claim meanings, verification and acceptance are unchanged.

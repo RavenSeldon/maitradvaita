@@ -5,6 +5,8 @@ import {join} from 'node:path';
 const {chromium}=await import(process.env.PLAYWRIGHT_MODULE||'playwright');
 const browser=await chromium.launch({headless:true});
 const page=await browser.newPage({viewport:{width:1440,height:1000},reducedMotion:'no-preference'});
+// These checks exercise the interior; first-visit behavior is covered by check-portal-browser.
+await page.addInitScript(() => localStorage.setItem('palace-welcomed-v1', 'yes'));
 const origin=process.env.PALACE_URL||'http://127.0.0.1:4387';
 const shots=await mkdtemp(join(tmpdir(),'palace-depth-'));const errors=[];page.on('pageerror',e=>errors.push(e.message));
 await page.addInitScript(()=>{

@@ -8,6 +8,8 @@ const origin = process.env.PALACE_URL || 'http://127.0.0.1:4387';
 const shots = await mkdtemp(join(tmpdir(), 'palace-final-sweep-'));
 const browser = await chromium.launch({ headless:true });
 const page = await browser.newPage({ reducedMotion:'reduce' });
+// These checks exercise the interior; first-visit behavior is covered by check-portal-browser.
+await page.addInitScript(() => localStorage.setItem('palace-welcomed-v1', 'yes'));
 const errors = [];
 page.on('pageerror', e => errors.push(e.message));
 const routes = ['', 'systems/sidus', 'strata', 'reading', 'tongues', 'node/sidus-e1', 'about'];

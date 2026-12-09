@@ -1,0 +1,93 @@
+/* The other side · Codex, 9 Dec 2026. One night sky, one portal, one crossing.
+   Scoped to the entrance so each interior keeps its own project language. */
+html, body { background-color: #000; }
+body { isolation: isolate; }
+#stars { opacity: .8; }
+body::before { background: none; }
+body.threshold-open > :not(#stars):not(.threshold):not(.stardust):not(script):not(style) { visibility: hidden; }
+body.threshold-open #stars { z-index: 999; opacity: .8; }
+.threshold.threshold-portal {
+  background: transparent !important; backdrop-filter: none; -webkit-backdrop-filter: none;
+  align-items: safe center; padding: clamp(20px, 4vw, 64px); overflow-x: hidden; isolation: isolate;
+}
+.threshold-portal::before { display: none; }
+.threshold-portal .threshold-card {
+  width: min(1240px, 100%); min-height: 0; padding: 26px 0; border: 0;
+  background: transparent !important; box-shadow: none; overflow: visible;
+  backdrop-filter: none; -webkit-backdrop-filter: none;
+}
+.threshold-portal .threshold-hud, .threshold-portal .threshold-bloom { display: none; }
+.threshold-portal .threshold-kicker { align-items: center; gap: 10px; margin-bottom: 24px; font-size: 10px; color: #b6afa5; letter-spacing: .15em; }
+.threshold-portal .threshold-kicker span[lang="yo"] { color: #e6c692; }
+.threshold-portal .threshold-knock { display: grid; grid-template-columns: .9fr 1.1fr; align-items: center; text-align: left; gap: 0; padding: 0; }
+.threshold-portal [hidden] { display: none !important; }
+.portal-copy { z-index: 2; min-width: 0; padding: 16px 0; }
+.portal-eyebrow { color: #b5a4c8; font: 10px/1.6 var(--hud); letter-spacing: .19em; margin: 0 0 30px; }
+.threshold-portal .threshold-knock h2 { font-size: clamp(54px, 7.5vw, 104px); line-height: .94; letter-spacing: -.065em; margin: 0 0 28px; text-shadow: none; }
+.threshold-portal .threshold-knock h2 em { display: inline; font-size: 1.1em; background: linear-gradient(110deg,#ead3a9 12%,#ecc1d6 65%,#b5b5fa); -webkit-background-clip: text; background-clip: text; }
+.threshold-portal .threshold-knock .threshold-lede { max-width: 29ch; font: 18px/1.65 var(--serif); color: #bebac8; min-height: 3.3em; margin: 0 0 30px; text-shadow: none; }
+.portal-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+.threshold-portal .threshold-primary { margin: 0; padding: 0 24px; min-height: 55px; font: 700 11px/1.4 var(--hud); letter-spacing: .12em; background: #e7d5b4; color: #121016; border-color: #e7d5b4; box-shadow: none; clip-path: none; }
+.threshold-portal .threshold-primary span { font-size: 22px; margin-left: 12px; }
+.threshold-portal .threshold-primary:hover { background: #f6e7cc; box-shadow: 0 0 34px #dfba7b26; }
+.threshold-portal .threshold-quiet { padding: 0 8px; color: #b1acbc; font-size: 12px; min-height: 48px; }
+.portal-signature { display: grid; gap: 10px; margin: 50px 0 0; color: #c7b08d; }
+.portal-signature > span:first-child { font: 17px/1.5 var(--serif); letter-spacing: .24em; }
+.portal-signature > span:last-child { color: #817d8e; font: 8px/1.6 var(--hud); letter-spacing: .16em; }
+.portal-stage { position: relative; width: 110%; margin: 0 -5%; align-self: center; }
+.portal-mouth { position: relative; display: block; width: 100%; aspect-ratio: 1; padding: 0; border: 0; border-radius: 50%; background: none; color: #efdfcd; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.portal-art { display: block; width: 100%; height: 100%; transition: transform 1.45s cubic-bezier(.6,0,.3,1), opacity 1.45s ease; }
+.portal-centre { position: absolute; left: 50%; top: 48.75%; transform: translate(-50%,-50%); font: 28px/1.4 var(--serif); letter-spacing: .2em; text-shadow: 0 0 12px #000, 0 2px 4px #000; }
+.portal-centre > span { display: block; margin-top: 7px; text-align: center; font: 7px/1.4 var(--hud); letter-spacing: .3em; }
+.portal-mouth:focus-visible { outline: 1px solid #e8cb98; outline-offset: -42px; }
+.portal-coordinate { display: flex; justify-content: space-between; margin: -42px 12% 0; color: #a59cae; font: 8px/1.6 var(--hud); letter-spacing: .1em; }
+.portal-caption { margin: 22px 0 0; text-align: center; color: #d1b79e; font: 9px/1.6 var(--hud); letter-spacing: .25em; }
+.portal-caption span { color: #b4c9f2; margin: 0 8px; }
+.threshold-portal [data-step="knocked"] .portal-art { transform: scale(2.4); opacity: 0; }
+.threshold-portal [data-step="knocked"] .portal-centre { opacity: 0; transition: opacity .4s; }
+.threshold-portal [data-step="knocked"] .portal-coordinate { opacity: 0; }
+.threshold-portal .threshold-answer, .threshold-portal .threshold-street {
+  max-width: 760px; margin-inline: auto; padding: clamp(20px, 3vw, 40px);
+  background: rgba(4,4,9,.95); border: 1px solid #b8a17b38;
+}
+.threshold-portal .threshold-answer h2 { font-size: clamp(32px, 4.5vw, 54px); }
+.threshold-portal .threshold-answer .threshold-lede { font-size: 17px; line-height: 1.6; }
+.portal-answer-note { font: 13px/1.65 var(--sans); color: #b1a9bd; margin: 0 0 26px; }
+.threshold-portal .threshold-doors { grid-template-columns: 1fr 1fr; gap: 12px; }
+.threshold-portal .threshold-doors button { min-height: 140px; grid-template-columns: 24px 1fr; align-items: start; gap: 12px; border: 1px solid #b0b7d530; border-radius: 0; background: #0b0b15; padding: 20px 16px; box-shadow: none; }
+.threshold-portal .threshold-doors button > span:last-child { display: none; }
+.threshold-portal .threshold-doors small { font-size: 13px; color: #aaa6b8; }
+.threshold-portal .threshold-doors strong { font-family: var(--serif); font-size: 23px; color: #edddc5; }
+.threshold-portal .threshold-doors button:hover { background: #141322; border-color: #e3c79b80; }
+.threshold-portal .skyline-frame { opacity: 0; z-index: 0; pointer-events: none; }
+.threshold-portal.on-street .skyline-frame { opacity: .65; mask-image: linear-gradient(transparent 20%,#000 75%); }
+.threshold-portal .threshold-street .threshold-primary { width: auto; }
+@media (max-width: 760px) {
+  .threshold.threshold-portal { padding: 24px; place-items: start center; }
+  .threshold-portal .threshold-card { padding: 0; }
+  .threshold-portal .threshold-kicker { margin: 0 0 24px; font-size: 8px; gap: 4px; }
+  .threshold-portal .threshold-kicker-rest { letter-spacing: .08em; }
+  .threshold-portal .threshold-knock { display: flex; flex-direction: column; align-items: stretch; }
+  .portal-copy { display: contents; }
+  .portal-eyebrow { order: 0; font-size: 8px; margin: 0 0 14px; }
+  .threshold-portal .threshold-knock h2 { order: 1; font-size: clamp(48px, 12vw, 74px); margin: 0; }
+  .threshold-portal .threshold-knock h2 br { display: block; }
+  .portal-stage { order: 2; width: min(100%, 510px); margin: -12px auto 10px; align-self: center; }
+  .portal-mouth { margin-inline: 0; }
+  .portal-coordinate { margin-inline: 0; margin-top: -12px; font-size: 6.5px; }
+  .portal-caption { font-size: 7px; margin: 13px 0 0; }
+  .threshold-portal .threshold-knock .threshold-lede { order: 3; font-size: 16px; min-height: 0; max-width: 32ch; margin: 12px 0 20px; }
+  .portal-actions { order: 4; gap: 8px; }
+  .threshold-portal .threshold-primary { width: auto; flex: 1 1 auto; font-size: 10px; min-height: 52px; padding: 0 15px; }
+  .threshold-portal .threshold-quiet { width: auto; flex: 1 1 auto; font-size: 11px; }
+  .portal-signature { order: 5; margin-top: 26px; gap: 4px; }
+  .portal-signature > span:first-child { font-size: 14px; }
+  .portal-signature > span:last-child { font-size: 7px; }
+  .threshold-portal .threshold-answer, .threshold-portal .threshold-street { padding: 22px 16px; }
+  .threshold-portal .threshold-doors { grid-template-columns: 1fr; }
+  .threshold-portal .threshold-doors button { min-height: 100px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .threshold-portal *, .threshold-portal *::before, .threshold-portal *::after { animation: none !important; transition: none !important; }
+}
+.still .threshold-portal *, .still .threshold-portal *::before, .still .threshold-portal *::after { animation: none !important; transition: none !important; }

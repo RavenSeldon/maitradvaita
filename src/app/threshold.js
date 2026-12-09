@@ -1,4 +1,5 @@
 import { mountSkyline } from './skyline.js';
+import { mountPortal } from './portal.js';
 // The Threshold (Baracus, 2026-12-09 †). A first visit knocks; the door answers why to enter,
 // asks one question, and places you where the answer lives. The palace remembers the answer:
 // the cosmos greets you by it next time, and the Council's first words change. No loop, no tracking:
@@ -30,28 +31,27 @@ export const cameFor = () => { const v = get(FOR); return DOORS.some(d => d.id =
 export const auraLit = () => { try { const l = JSON.parse(localStorage.getItem('palace-council-levels-v1') || '[]'); return Array.isArray(l) && l.includes('lightbringer'); } catch { return false; } };
 export function markAura() { const lit = auraLit(); document.body.classList.toggle('ariela-aura', lit); return lit; }
 
-// The door (Baracus, 2026-12-09 †; Galactic Portal Einstein Edition — Cyberwakanda hyper-neon inside the arch by Gemmi, 2026-12-09 †):
-// an original carved threshold whose adire-indigo leaf and eight-spoked wheel open onto a midnight-black
-// starry galactic portal with a hyper-fluorescent Einstein ring, tilted accretion disk, and subtle Wakandan
-// geometric harmonics clipped strictly inside the doorway arch (zero clutter outside the frame).
-const DOOR_SVG = `<svg viewBox="0 0 160 210" class="threshold-door" data-knock aria-hidden="true" focusable="false"><defs><pattern id="th-adire" width="20" height="20" patternUnits="userSpaceOnUse"><rect width="20" height="20" fill="#0d1330"/><circle cx="10" cy="10" r="6" fill="none" stroke="#3b4f9a" stroke-width="1"/><circle cx="10" cy="10" r="2.6" fill="none" stroke="#5d73c4" stroke-width=".8"/><circle cx="10" cy="10" r=".9" fill="#8fa2e6"/><path d="M0 0h3M17 0h3M0 20h3M17 20h3M0 0v3M20 0v3M0 17v3M20 17v3" stroke="#3b4f9a" stroke-width=".8"/></pattern><linearGradient id="th-light" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#00f5ff" stop-opacity=".68"/><stop offset=".42" stop-color="#b84dff" stop-opacity=".38"/><stop offset=".78" stop-color="#ffe14d" stop-opacity=".2"/><stop offset="1" stop-color="#010206" stop-opacity="0"/></linearGradient><radialGradient id="er-void" cx="50%" cy="54%" r="64%"><stop offset="0%" stop-color="#0b0520"/><stop offset="42%" stop-color="#040410"/><stop offset="100%" stop-color="#010206"/></radialGradient><radialGradient id="er-corona" cx="50%" cy="50%" r="50%"><stop offset="34%" stop-color="#000" stop-opacity="0"/><stop offset="48%" stop-color="#ffffff" stop-opacity="1"/><stop offset="58%" stop-color="#00f5ff" stop-opacity=".95"/><stop offset="72%" stop-color="#b84dff" stop-opacity=".78"/><stop offset="86%" stop-color="#ff2df0" stop-opacity=".42"/><stop offset="100%" stop-color="#010206" stop-opacity="0"/></radialGradient><linearGradient id="er-disk-beam" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#b84dff" stop-opacity=".1"/><stop offset="18%" stop-color="#00f5ff" stop-opacity="1"/><stop offset="42%" stop-color="#ffffff" stop-opacity="1"/><stop offset="60%" stop-color="#ffe14d" stop-opacity="1"/><stop offset="82%" stop-color="#ff2df0" stop-opacity=".92"/><stop offset="100%" stop-color="#b84dff" stop-opacity="0"/></linearGradient><filter id="er-glow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="2.8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><clipPath id="er-arch-clip"><path d="M34 206V76Q80 28 126 76v130Z"/></clipPath><mask id="leaf-oculus"><rect width="160" height="210" fill="#fff"/><circle cx="80" cy="122" r="16.5" fill="#000"/></mask></defs><g class="er-bridge" clip-path="url(#er-arch-clip)"><rect x="30" y="30" width="100" height="178" fill="url(#er-void)"/><g class="er-stars"><circle cx="44" cy="60" r=".9"/><circle cx="116" cy="64" r="1.1"/><circle cx="60" cy="70" r=".7"/><circle cx="98" cy="74" r=".9"/><circle cx="80" cy="48" r="1.2"/><circle cx="40" cy="92" r=".8"/><circle cx="120" cy="88" r=".8"/><circle cx="52" cy="96" r=".6"/><circle cx="108" cy="100" r=".7"/><circle cx="42" cy="144" r=".9"/><circle cx="118" cy="140" r=".8"/><circle cx="50" cy="166" r="1.1"/><circle cx="110" cy="168" r="1"/><circle cx="64" cy="184" r=".8"/><circle cx="96" cy="188" r="1.1"/><circle cx="80" cy="196" r=".8"/><circle cx="70" cy="58" r=".6"/><circle cx="90" cy="60" r=".7"/><circle cx="46" cy="188" r=".7"/><circle cx="114" cy="190" r=".8"/></g><g class="er-portal-core"><polygon points="80,82 118,122 80,162 42,122" class="er-wakanda-diamond"/><circle cx="80" cy="122" r="38" fill="url(#er-corona)" class="er-corona"/><g transform="rotate(-15 80 122)" filter="url(#er-glow)"><ellipse cx="80" cy="122" rx="46" ry="10.5" class="er-disk-halo"/><ellipse cx="80" cy="122" rx="43" ry="8.4" class="er-disk-back"/></g><path d="M54 121A26 26 0 0 1 106 121" class="er-lens-arc top" filter="url(#er-glow)"/><path d="M58 124A22 22 0 0 0 102 124" class="er-lens-arc bot" filter="url(#er-glow)"/><circle cx="80" cy="122" r="15.2" class="er-horizon"/><circle cx="80" cy="122" r="16.2" class="er-photon-ring" filter="url(#er-glow)"/><g transform="rotate(-15 80 122)"><path d="M37 122A43 8.4 0 0 0 123 122" class="er-disk-front" filter="url(#er-glow)"/><path d="M44 122.6A36 5.6 0 0 0 112 122.6" class="er-disk-core"/></g></g></g><g class="light"><path d="M36 206 80 70 124 206Z" fill="url(#th-light)"/></g><path d="M14 206V66Q80-6 146 66v140" class="frame"/><path d="M22 206V70Q80 6 138 70v136" class="frame inner"/><path d="M14 66l-8 4M146 66l8 4M80 6v-6" class="frame tick"/><g class="leaf"><path d="M34 206V76Q80 28 126 76v130Z" fill="url(#th-adire)" mask="url(#leaf-oculus)" class="leaf-face"/><path d="M34 206V76Q80 28 126 76v130" class="leaf-edge"/><g class="knocker"><circle cx="80" cy="122" r="17" class="rim"/><g class="spokes"><path d="M80 122 L95.00 122.00"/><path d="M80 122 L90.61 132.61"/><path d="M80 122 L80.00 137.00"/><path d="M80 122 L69.39 132.61"/><path d="M80 122 L65.00 122.00"/><path d="M80 122 L69.39 111.39"/><path d="M80 122 L80.00 107.00"/><path d="M80 122 L90.61 111.39"/></g><circle cx="80" cy="122" r="4" class="hub"/></g></g><circle cx="80" cy="122" r="17" class="shock"/><circle cx="80" cy="122" r="17" class="shock two"/><path d="M2 206h156" class="sill"/></svg>`;
+// The original knock and choices remain; the doorway is now an inhabitable visual stage.
+const PORTAL = `<button type="button" class="portal-mouth" data-knock aria-label="Open the galactic portal"><canvas class="portal-art" aria-hidden="true"></canvas><span class="portal-centre" aria-hidden="true">不二<span>NOT TWO</span></span></button>`;
 
 function html() {
-  return `<div class="threshold" role="dialog" aria-modal="true" aria-labelledby="threshold-title" lang="en" translate="no"><div class="threshold-card" data-step="knock"><span class="threshold-bloom" aria-hidden="true"></span>
+  return `<div class="threshold threshold-portal" role="dialog" aria-modal="true" aria-labelledby="threshold-title" lang="en" translate="no"><div class="threshold-card" data-step="knock"><span class="threshold-bloom" aria-hidden="true"></span>
   <span class="threshold-hud tl" aria-hidden="true"></span><span class="threshold-hud tr" aria-hidden="true"></span><span class="threshold-hud bl" aria-hidden="true"></span><span class="threshold-hud br" aria-hidden="true"></span>
   <p class="threshold-kicker"><span lang="yo">Ẹ káàbọ̀</span><span class="threshold-kicker-rest"><i aria-hidden="true">· </i>a first visit · from the Author †</span></p>
   <div class="threshold-knock">
-    ${DOOR_SVG}
-    <h2 id="threshold-title">A door. <em>Closed.</em></h2>
-    <p class="threshold-lede" aria-live="polite">Someone is home. Nobody comes to the door for free.</p>
-    <p class="threshold-stance" aria-hidden="true"><span>Stance · open palm</span><span>Age · young</span><span>Falls · none yet</span></p>
-    <button type="button" class="threshold-primary" data-knock><span class="threshold-wheel" aria-hidden="true">☸</span> Knock</button>
-    <button type="button" class="threshold-quiet" data-threshold-wander>Walk past it</button>
+    <div class="portal-copy">
+      <p class="portal-eyebrow">THE MIND PALACE / BEN AMUWO</p>
+      <h2 id="threshold-title">Beyond<br>the <em>known.</em></h2>
+      <p class="threshold-lede" aria-live="polite">A fold in the night. Research, myth and play on the other side.</p>
+      <div class="portal-actions"><button type="button" class="threshold-primary" data-knock>Open the portal <span aria-hidden="true">↗</span></button><button type="button" class="threshold-quiet" data-threshold-wander>Take the long way</button></div>
+      <p class="portal-signature"><span lang="zh-Hant">如實 · 道 · 愛 · 不二</span><span>TRUTH. THE WAY. LOVE. NOT TWO.</span></p>
+    </div>
+    <div class="portal-stage">${PORTAL}<div class="portal-coordinate" aria-hidden="true"><span>01 / EINSTEIN–ROSEN</span><span>∞ / THE OTHER SIDE</span></div><p class="portal-caption">AFTER HOURS <span>·</span> FEIN VAMPING †</p></div>
   </div>
   <div class="threshold-answer" hidden>
-    <h2 id="threshold-answer-title">Why should you enter? <em>Because you knocked.</em></h2>
-    <p class="threshold-lede">I’m Ben Amuwo: researcher, writer, solo developer, and this is my mind palace, that is to say my research, my care work, my play and the myths that hold them together, laid out as a cosmos you can walk through.</p>
-    <p class="threshold-lede">Enter because nothing in here is finished: a question nobody has answered yet, a story that grew its own language, a wheel you only learn by falling off it. Nothing here will flatter you. Every claim carries its source; every myth is marked as one. And the palace will remember what you came for.</p>
+    <h2 id="threshold-answer-title">You’re through. <em>Choose your orbit.</em></h2>
+    <p class="threshold-lede">I’m Ben Amuwo. This is my mind palace: research, writing, care and play, connected as a cosmos you can explore.</p>
+    <p class="portal-answer-note">Follow a source. Enter a story. Argue with the Council. Your place is kept in this browser.</p>
     <p class="threshold-ask">So: what did you come for?</p>
     <div class="threshold-doors">${DOORS.map((d, i) => d.hidden ? '' : `<button type="button" data-threshold="${i}"><span class="threshold-mark" aria-hidden="true">${d.mark}</span><span><strong>${d.title}</strong><small>${d.line}</small></span><span aria-hidden="true">↗</span></button>`).join('')}</div>
     <p class="threshold-foot"><button type="button" class="threshold-astra" data-astra title="Make a wish">Per Aspera, Ad Astra.</button><span class="threshold-star" aria-hidden="true"></span> <span>You can knock again under “How to enter”.</span></p>
@@ -94,15 +94,23 @@ export function openThreshold({ force = false } = {}) {
   document.body.insertAdjacentHTML('beforeend', html());
   document.body.classList.add('threshold-open');
   const root = document.querySelector('.threshold'), card = root.querySelector('.threshold-card');
-  const city = mountSkyline(root, { seed: 7, horizon: .74, className: 'skyline-knock', frame: true, wake: true, spire: W => W < 560 ? .8 : (3 + Math.min(720, W - 48) / W) / 4 });
+  const portal = mountPortal(root.querySelector('.portal-art'));
+  const lifetime = new AbortController(), timers = new Set();
+  const later = (fn, ms) => { const id = setTimeout(() => { timers.delete(id); if (root.isConnected) fn(); }, ms); timers.add(id); };
+  const background = [...document.body.children].filter(el => el !== root && !['SCRIPT', 'STYLE'].includes(el.tagName));
+  const inertBefore = background.map(el => el.inert);
+  background.forEach(el => { el.inert = true; });
+  const cleanup = () => { timers.forEach(clearTimeout); timers.clear(); portal.destroy(); lifetime.abort(); background.forEach((el, i) => { el.inert = inertBefore[i]; }); };
+  let city;
+  const streetCity = () => city ||= mountSkyline(root, { seed: 7, horizon: .74, className: 'skyline-knock', frame: true, wake: true, spire: W => W < 560 ? .8 : (3 + Math.min(720, W - 48) / W) / 4 });
   const close = (door = null) => {
     set(KEY, 'yes'); if (door) set(FOR, door.id);
-    root.remove(); document.body.classList.remove('threshold-open');
+    cleanup(); root.remove(); document.body.classList.remove('threshold-open');
     document.removeEventListener('keydown', keys, true);
     if (door?.href) location.hash = door.href;
-    else { greetReturn(); (before?.focus ? before : document.querySelector('.sanctum'))?.focus?.({ preventScroll: true }); }
+    else { greetReturn(); (before?.isConnected && before !== document.body ? before : document.querySelector('.sanctum'))?.focus?.({ preventScroll: true }); }
   };
-  const buttons = () => [...root.querySelectorAll('button')].filter(b => !b.closest('[hidden]'));
+  const buttons = () => [...root.querySelectorAll('button, a[href]')].filter(b => !b.closest('[hidden]') && !b.disabled);
   function keys(e) {
     if (e.key === 'Escape') { e.preventDefault(); close(DOORS[3]); }
     if (e.key === 'Tab') { const b = buttons(), i = b.indexOf(document.activeElement); if (e.shiftKey && i <= 0) { e.preventDefault(); b.at(-1).focus(); } else if (!e.shiftKey && i === b.length - 1) { e.preventDefault(); b[0].focus(); } }
@@ -114,38 +122,45 @@ export function openThreshold({ force = false } = {}) {
       if (card.dataset.step === 'knocked') return;
       card.dataset.step = 'knocked';
       // The knock wakes the city (Baracus †): one wave of rose and gold, out from the knocker, once.
-      const door = root.querySelector('svg.threshold-door')?.getBoundingClientRect();
-      city?.wake(door?.width ? door.left + door.width / 2 : '50%', door?.width ? door.top + door.height * 122 / 210 : '40%');
+      const door = root.querySelector('.portal-mouth')?.getBoundingClientRect();
+      city?.wake(door?.width ? door.left + door.width / 2 : '50%', door?.width ? door.top + door.height / 2 : '40%');
       // Three raps you can feel, on phones that allow it (Baracus †). Once, never with reduced motion or Still.
       if (!document.body.classList.contains('still') && !matchMedia('(prefers-reduced-motion: reduce)').matches) { try { navigator.vibrate?.([14, 70, 14, 70, 36]); } catch { /* optional */ } }
-      const answer = () => { root.querySelector('.threshold-knock').hidden = true; root.querySelector('.threshold-answer').hidden = false; root.setAttribute('aria-labelledby', 'threshold-answer-title'); buttons()[0].focus({ preventScroll: true }); };
+      const answer = () => { if (card.dataset.step !== 'knocked') return; timers.forEach(clearTimeout); timers.clear(); card.dataset.step = 'answer'; portal.destroy(); root.querySelector('.threshold-knock').hidden = true; root.querySelector('.threshold-answer').hidden = false; root.scrollTop = 0; root.setAttribute('aria-labelledby', 'threshold-answer-title'); buttons()[0].focus({ preventScroll: true }); };
       const quick = document.body.classList.contains('still') || matchMedia('(prefers-reduced-motion: reduce)').matches;
-      // The joke tells itself while the door opens (Baracus †): knock, knock; who's there; you are.
       const lede = root.querySelector('.threshold-knock .threshold-lede');
-      if (quick) answer(); else { lede.textContent = 'Knock, knock.'; setTimeout(() => { lede.textContent = 'Knock, knock. Who’s there?'; }, 700); setTimeout(answer, 1900); }
+      const settle = () => { if (document.hidden || document.body.classList.contains('still') || matchMedia('(prefers-reduced-motion: reduce)').matches) answer(); };
+      document.addEventListener('visibilitychange', settle, { signal: lifetime.signal });
+      document.addEventListener('palace-still-change', settle, { signal: lifetime.signal });
+      matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', settle, { signal: lifetime.signal });
+      if (quick) answer(); else { lede.textContent = 'The distance folds. The way opens.'; later(answer, 1500); }
+
       return;
     }
     // Walking past is not leaving: the street opens, tempered by the same light (Baracus †).
     if (e.target.closest('[data-threshold-wander]')) {
+      timers.forEach(clearTimeout); timers.clear();
       card.dataset.step = 'street'; root.classList.add('on-street');
-      city?.wake('50%', '100%'); // walking past, the city wakes from the street up (†)
+      streetCity()?.wake('50%', '100%'); // walking past, the city wakes from the street up (†)
       root.querySelector('.threshold-knock').hidden = true; root.querySelector('.threshold-street').hidden = false;
-      root.setAttribute('aria-labelledby', 'threshold-street-title'); buttons()[0].focus({ preventScroll: true });
+      root.scrollTop = 0; root.setAttribute('aria-labelledby', 'threshold-street-title'); buttons()[0].focus({ preventScroll: true });
       return;
     }
     if (e.target.closest('[data-threshold-turn]')) {
       card.dataset.step = 'knock'; root.classList.remove('on-street');
       root.querySelector('.threshold-street').hidden = true; root.querySelector('.threshold-knock').hidden = false;
-      root.setAttribute('aria-labelledby', 'threshold-title'); root.querySelector('.threshold-primary[data-knock]')?.focus({ preventScroll: true });
+      root.querySelector('.threshold-knock .threshold-lede').textContent = 'A fold in the night. Research, myth and play on the other side.';
+      root.scrollTop = 0; root.setAttribute('aria-labelledby', 'threshold-title'); root.querySelector('.threshold-primary[data-knock]')?.focus({ preventScroll: true });
       return;
     }
     if (e.target.closest('[data-threshold-strive]')) return close(DOORS.find(d => d.id === 'strive'));
     if (e.target.closest('[data-threshold-drift]')) return close(DOORS[3]);
-    if (e.target.closest('a[href^="#/"]')) { set(KEY, 'yes'); root.remove(); document.body.classList.remove('threshold-open'); document.removeEventListener('keydown', keys, true); return; }
+    if (e.target.closest('a[href^="#/"]')) { set(KEY, 'yes'); cleanup(); root.remove(); document.body.classList.remove('threshold-open'); document.removeEventListener('keydown', keys, true); return; }
     const b = e.target.closest('[data-threshold]');
     if (b) return close(DOORS[+b.dataset.threshold]);
     if (e.target === root) close(DOORS[3]);
   });
+  window.addEventListener('hashchange', () => { if (root.isConnected) close(); }, { signal: lifetime.signal });
   buttons()[0].focus({ preventScroll: true });
 }
 

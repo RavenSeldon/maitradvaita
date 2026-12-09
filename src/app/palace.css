@@ -1395,7 +1395,7 @@ dialog::backdrop {
   color:var(--gold);
 }
 
-.without-myth canvas,.without-myth .cosmic-halo,.without-myth .sanctum,.without-myth .pole,.hide-myth #stars {
+.without-myth canvas,.without-myth .cosmic-halo,.without-myth .sanctum,.without-myth .pole {
   visibility:hidden;
 }
 

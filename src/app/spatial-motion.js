@@ -51,7 +51,7 @@ export function mountDepthSky(canvas) {
     ctx.clearRect(0,0,width,height);
     const focal=Math.max(width,height)*.7;
     for(const p of points){
-      const q=projectStar(p,time*.004,time);if(!q)continue;
+      const q=projectStar(p,time*.009,time);if(!q)continue;
       const x=width/2+q.x*focal,y=height/2+q.y*focal;
       if(x< -16||x>width+16||y< -16||y>height+16)continue;
       const size=Math.min(2,p.size*(.6+q.scale*1.8));

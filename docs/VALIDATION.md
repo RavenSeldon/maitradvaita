@@ -153,3 +153,11 @@ The after-hours module’s five new unit tests cover all nine authored outcomes,
 Documentation now identifies the current Council and Ariela-light code as newer than the old empty-room descriptions. No sibling implementation was replaced to satisfy stale prose.
 
 9 December 2026, night-desk consequence pass: 123/123 tests and build pass; all 27 combinations checked, with replacement/reset, invalid references and layer-aware Council arrival. Current browser verification remains blocked as described above; no visual or interaction pass claimed for this increment.
+
+## 2026-12-09 · Portal And Full-Dark Sky
+
+127 unit tests and production build pass (77 nodes, 96 relations, 76 sources, 587 phrases). Ten existing warnings and 173 unaccepted AI-drafted claims remain. No claims were accepted by this design work.
+
+`check-portal-browser.mjs` passes in Chromium: 1440×1000, 1280×720, 768×1024, 390×844, 320×667; no horizontal overflow; top of the scrollable dialog remains reachable; four destinations and return preference; street/turn-back; keyboard trap including links; inert underlying content; Escape and route changes during crossing; reduced-motion completion; denied storage; no autoplay, remote requests or page errors. Stars redraw at the entrance, the body is black without background imagery, and hiding Myth does not hide decorative stars. Screenshots inspected at `/var/folders/_n/nw97c0hx34g6nh0321386l8c0000gn/T/palace-portal-wIbEvd`.
+
+The interior visual sweep passes seven routes at five widths and search/focus checks. The depth test passes orbit separation/bounds, inspection pause, route cleanup, Stillness, OS reduced motion and simulated hidden state. WebKit smoke at 390×844 passes portal rendering, reduced-motion crossing and Council navigation with no overflow/errors; screenshot `/tmp/portal-webkit.png`. These are automated desktop-engine checks, not real iOS/Android or assistive-technology certification.
