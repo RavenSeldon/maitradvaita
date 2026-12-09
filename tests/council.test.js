@@ -128,3 +128,9 @@ test('level-ups are earned once, kept through Begin again, and unlock the stairs
   r = councilStep(c, s, 'tenth');
   assert.ok(r.state.levels.includes('lightbringer'));
 });
+
+test('every level-up has a reveal line, and the page stays silent until asked', async () => {
+  for (const l of c.levels) { assert.ok(l.toast && l.gloss.length > 40, l.id); }
+  const html = councilPage({ nodes: [node] }, node.id);
+  assert.ok(html.includes('data-council-sound aria-pressed="false"'), 'sound starts off');
+});

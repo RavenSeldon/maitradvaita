@@ -39,7 +39,7 @@ export function validateCouncil(node) {
   if (c.turnLines !== undefined && !beat({ lines: c.turnLines })) fail('turn lines must be valid voice lines');
   const levels = new Set();
   for (const l of c.levels || []) {
-    if (!id(l?.id) || levels.has(l.id) || !text(l.name, 80) || !text(l.gloss, 240)) fail('level-ups need unique IDs, names and glosses');
+    if (!id(l?.id) || levels.has(l.id) || !text(l.name, 80) || !text(l.gloss, 240) || (l.toast !== undefined && !text(l.toast, 120))) fail('level-ups need unique IDs, names and glosses');
     levels.add(l?.id);
     const w = l?.when || {};
     if (!(w.fall === true || w.door === true || thoughts.has(w.thought))) fail(`level ${l?.id} needs a fall, a door or a known thought`);

@@ -1149,34 +1149,38 @@
           {
             "id": "rise",
             "name": "Rise",
-            "gloss": "You know how to get up. Kṣitigarbha's stairs are open to you from the start, every time.",
+            "gloss": "You fell, and the floor taught you its shape: that is to say, Kṣitigarbha's stairs now open at the start of every run.",
             "when": {
               "fall": true
-            }
+            },
+            "toast": "The first thing mastery teaches is the floor."
           },
           {
             "id": "golden-path",
             "name": "The golden path",
-            "gloss": "Curiosity and wisdom nodded together once. They remember you.",
+            "gloss": "Curiosity and wisdom nodded at once, a rare consensus between the engine and the brakes. The path does not get shorter. You get steadier.",
             "when": {
               "thought": "golden"
-            }
+            },
+            "toast": "Curious, then wise. Or the other way round. Both, now."
           },
           {
             "id": "seventh-chair",
             "name": "The seventh chair",
-            "gloss": "You set a place for whoever isn't here. The chair stays set.",
+            "gloss": "You set a place for the party not at the table, and it stays set, run after run: an externality, finally priced in.",
             "when": {
               "thought": "water-owed"
-            }
+            },
+            "toast": "Downstream, someone exhales."
           },
           {
             "id": "lightbringer",
             "name": "Lightbringer",
-            "gloss": "Lucifer carried one light from the tenth door into Ariela. The room is still empty. It is no longer dark.",
+            "gloss": "Lucifer, the Lightbringer, carried one light from the tenth door into Ariela. The room stays empty of works. It is no longer dark.",
             "when": {
               "door": true
-            }
+            },
+            "toast": "Go and look. She won't say thank you. She's a room."
           }
         ]
       }

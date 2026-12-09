@@ -101,3 +101,31 @@
 .ariela-light .halo { fill: none; stroke: color-mix(in srgb, var(--realm) 50%, transparent); }
 .ariela-light path { fill: #f7ef6a; filter: drop-shadow(0 0 10px #f7ef6a) drop-shadow(0 0 22px var(--realm)); }
 .ariela-light figcaption { font-family: var(--serif); font-style: italic; color: var(--muted); line-height: 1.6; }
+
+/* The level-up reveal: one full-stage moment, played once, then gone. No loop. */
+.council-reveal { position: absolute; inset: 0; display: grid; place-items: center; padding: 22px; z-index: 2;
+  background: radial-gradient(circle at 50% 46%, rgba(247,239,106,.20), rgba(16,17,21,.88) 58%, rgba(0,0,0,.96));
+  animation: council-reveal-in .7s cubic-bezier(.2,.8,.2,1) both, council-reveal-out .6s ease-in 6.2s forwards; }
+.council-reveal-inner { text-align: center; max-width: 30ch; }
+.council-reveal-kicker { font: 700 11px/1 var(--c-mono); letter-spacing: .22em; text-transform: uppercase; color: var(--c-gold); margin: 0 0 14px; }
+.council-reveal-name { font: 400 clamp(34px, 4.4vw, 52px)/1 Arial, Helvetica, sans-serif; letter-spacing: -.055em; color: var(--c-ink); margin: 0 0 14px; text-shadow: 0 0 28px rgba(247,239,106,.35); }
+.council-reveal-name em { font-family: Georgia, serif; color: var(--c-lav); }
+.council-reveal-gloss { font: italic 16px/1.55 Georgia, serif; color: #dcdad4; margin: 0 0 10px; }
+.council-reveal-toast { font: 400 13px/1.4 var(--c-mono); color: var(--c-gold); margin: 0 0 18px; }
+.council-reveal button { font: 400 13px Arial, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--c-ink); background: transparent; border: 1px solid var(--c-gold); min-height: 44px; padding: 0 18px; cursor: pointer; }
+.council-picture.leveling .council-door .node { fill: var(--c-gold); stroke: var(--c-gold); filter: drop-shadow(0 0 8px #f7ef6a); transition: fill .4s, stroke .4s; }
+.council-picture.leveling .council-door .orbit { stroke: var(--c-gold); opacity: .9; }
+@keyframes council-reveal-in { 0% { opacity: 0; transform: scale(1.06); filter: blur(6px); } 100% { opacity: 1; transform: none; filter: none; } }
+@keyframes council-reveal-out { to { opacity: 0; visibility: hidden; } }
+.council-footer [data-council-sound][aria-pressed="true"] { border-color: var(--c-gold); color: var(--c-gold); }
+.ariela-light.arriving { animation: ariela-arrive 2.4s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes ariela-arrive { 0% { opacity: 0; transform: translateY(-120px) scale(.4); filter: blur(4px); } 70% { opacity: 1; filter: none; } 100% { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .council-reveal, .ariela-light.arriving { animation: none; } }
+.still .council-reveal, .still .ariela-light.arriving { animation: none; }
+/* Legibility fixes for the reveal; the script panel grows with its choices instead of spilling. */
+.council-picture { container-type: inline-size; }
+.council-reveal { background: radial-gradient(circle at 50% 46%, rgba(60,52,20,.94), rgba(16,17,21,.97) 62%, #000); }
+.council-reveal-name { font-size: min(52px, 15cqi); overflow-wrap: anywhere; }
+.council-picture.leveling .council-plaque { opacity: 0; }
+.council-script { max-height: none; }
+.council-log { max-height: 460px; }

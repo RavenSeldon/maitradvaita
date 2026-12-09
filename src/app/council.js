@@ -50,9 +50,34 @@ const plain = (b, c) => {
   return '';
 };
 
+
+// Sound is opt-in: silence is the palace's default. Synthesized on the spot, no files, nothing loops.
+const SOUND = 'palace-council-sound-v1';
+const soundOn = () => { try { return localStorage.getItem(SOUND) === 'on'; } catch { return false; } };
+let audio = null;
+function tone(kind) {
+  if (!soundOn()) return;
+  try {
+    audio ||= new (window.AudioContext || window.webkitAudioContext)();
+    const now = audio.currentTime, out = audio.createGain(); out.gain.value = .16; out.connect(audio.destination);
+    const partials = kind === 'level' ? [[392, 1, 3.2], [587.3, .55, 2.6], [784, .35, 2.2], [1174.7, .18, 1.6]]
+      : kind === 'pass' ? [[523.3, .7, 1.4], [784, .3, 1.1]] : [[98, 1, 1.4], [147, .4, .9]];
+    for (const [f, a, d] of partials) {
+      const o = audio.createOscillator(), g = audio.createGain();
+      o.type = 'sine'; o.frequency.value = f; g.gain.setValueAtTime(0, now);
+      g.gain.linearRampToValueAtTime(a, now + .02); g.gain.exponentialRampToValueAtTime(.0001, now + d);
+      o.connect(g); g.connect(out); o.start(now); o.stop(now + d + .05);
+    }
+  } catch { /* no audio here; the page stays silent */ }
+}
+
+function revealHTML(l) {
+  return `<div class="council-reveal" role="status"><div class="council-reveal-inner"><p class="council-reveal-kicker">Level up · kept forever</p><p class="council-reveal-name">${esc(l.name)}<em>.</em></p><p class="council-reveal-gloss">${esc(l.gloss)}</p>${l.toast ? `<p class="council-reveal-toast">${esc(l.toast)}</p>` : ''}<button type="button" data-council-dismiss>Continue <span aria-hidden="true">↘</span></button></div></div>`;
+}
+
 export function councilPage(visible, id) {
   const c = councilFor(visible, id); if (!c) return '';
-  return `<section class="council" data-council="${esc(id)}" aria-label="${esc(c.title)}" lang="en" translate="no"><header class="council-heading"><p class="council-eyebrow">Expansion X · Nirvana · a playable door · †</p><h2>The Council at the <em>Threshold.</em></h2><p>${esc(c.intro)}</p></header><div class="council-stage"><figure class="council-picture"><div class="council-wheel-slot"></div><div class="council-plaque">${sigilIcon('schrodingers-civilization', 'council-sigil')}<span>Schrödinger’s<br><em>Civilization.</em></span></div><figcaption><span>Reflection · <b class="council-age"></b></span><span class="council-turns"></span></figcaption></figure><div class="council-script"><div class="council-log" aria-live="polite"></div><div class="council-choices" role="group" aria-label="What do you do?"></div></div><aside class="council-cabinet" aria-label="Thoughts you carry"></aside></div><footer class="council-footer"><button type="button" data-council-copy>Copy my supercut <span aria-hidden="true">↘</span></button><button type="button" data-council-reset>Begin again</button><span class="council-note" role="status"></span><span class="council-motto">Per Aspera, Ad Astra.</span></footer></section>`;
+  return `<section class="council" data-council="${esc(id)}" aria-label="${esc(c.title)}" lang="en" translate="no"><header class="council-heading"><p class="council-eyebrow">Expansion X · Nirvana · a playable door · †</p><h2>The Council at the <em>Threshold.</em></h2><p>${esc(c.intro)}</p></header><div class="council-stage"><figure class="council-picture"><div class="council-wheel-slot"></div><div class="council-plaque">${sigilIcon('schrodingers-civilization', 'council-sigil')}<span>Schrödinger’s<br><em>Civilization.</em></span></div><figcaption><span>Reflection · <b class="council-age"></b></span><span class="council-turns"></span></figcaption></figure><div class="council-script"><div class="council-log" aria-live="polite"></div><div class="council-choices" role="group" aria-label="What do you do?"></div></div><aside class="council-cabinet" aria-label="Thoughts you carry"></aside></div><footer class="council-footer"><button type="button" data-council-copy>Copy my supercut <span aria-hidden="true">↘</span></button><button type="button" data-council-reset>Begin again</button><button type="button" data-council-sound aria-pressed="false">Sound ○</button><span class="council-note" role="status"></span><span class="council-motto">Per Aspera, Ad Astra.</span></footer></section>`;
 }
 
 export function mountCouncil(visible, id) {
@@ -82,6 +107,15 @@ export function mountCouncil(visible, id) {
     root.querySelector('.council-turns').textContent = state.turns ? `${'●'.repeat(Math.min(((state.turns - 1) % SPOKES) + 1, SPOKES))}${'○'.repeat(SPOKES - Math.min(((state.turns - 1) % SPOKES) + 1, SPOKES))}` : '○○○○○○○○';
     root.querySelector('.council-cabinet').innerHTML = `<h3>Thoughts you carry</h3>${state.carried.length ? `<ul>${state.carried.map(t => `<li><strong>${esc(c.thoughts[t].name)}</strong><span>${esc(c.thoughts[t].gloss)}</span></li>`).join('')}</ul>` : '<p class="council-empty">Nothing yet. Fail at something; it is how thoughts arrive here.</p>'}${(c.levels || []).length ? `<h3 class="council-levels-h">Level-ups · kept forever</h3><ul class="council-levels">${c.levels.map(l => { const on = (state.levels || []).includes(l.id); return `<li class="${on ? 'on' : ''}"><strong>${on ? esc(l.name) : '◇ Not yet'}</strong><span>${on ? esc(l.gloss) : ''}</span></li>`; }).join('')}</ul>` : ''}<details class="council-cast"><summary>The council · ${c.voices.length} voices</summary><ul>${c.voices.map(v => `<li><strong style="color:${v.colour}">${esc(v.name)}</strong><span>${esc(v.role)}</span></li>`).join('')}</ul></details>`;
   }
+  const queue = [];
+  function showNext() {
+    const pic = root.querySelector('.council-picture'); pic.querySelector('.council-reveal')?.remove();
+    const l = queue.shift(); if (!l) { root.querySelector('.council-choices button')?.focus({ preventScroll: true }); return; }
+    pic.insertAdjacentHTML('beforeend', revealHTML(l)); pic.classList.add('leveling');
+    const b = pic.querySelector('[data-council-dismiss]'); b.focus({ preventScroll: true });
+    pic.querySelector('.council-reveal').addEventListener('animationend', e => { if (e.animationName === 'council-reveal-out') { pic.classList.remove('leveling'); showNext(); } });
+  }
+  const syncSound = () => { const b = root.querySelector('[data-council-sound]'); const on = soundOn(); b.setAttribute('aria-pressed', String(on)); b.textContent = on ? 'Sound ●' : 'Sound ○'; };
   root.addEventListener('click', async event => {
     const button = event.target.closest('button'); if (!button) return;
     if (button.dataset.councilChoice) {
@@ -89,9 +123,17 @@ export function mountCouncil(visible, id) {
       const step = councilStep(c, state, ch.id);
       log = [...log, { kind: 'you', text: ch.label }, ...step.beats].slice(-200); state = step.state; save(); render();
       const pic = root.querySelector('.council-picture'); pic.classList.remove('flash-pass', 'flash-fail'); void pic.offsetWidth; pic.classList.add(step.beats[0]?.kind === 'pass' ? 'flash-pass' : 'flash-fail');
-      root.querySelector('.council-choices button')?.focus({ preventScroll: true }); toBottom();
+      const earned = step.beats.filter(b => b.kind === 'level').map(b => (c.levels || []).find(l => l.id === b.level)).filter(Boolean);
+      tone(earned.length ? 'level' : step.beats[0]?.kind === 'pass' ? 'pass' : 'fail');
+      queue.push(...earned); if (!pic.querySelector('.council-reveal')) showNext();
+      if (!root.querySelector('.council-reveal')) root.querySelector('.council-choices button')?.focus({ preventScroll: true }); toBottom();
       const gained = step.beats.filter(b => b.kind === 'gain').map(b => c.thoughts[b.thought].name);
       document.querySelector('#announcement').textContent = `${step.beats[0]?.kind === 'pass' ? 'Check passed.' : 'Check failed. The wheel turns.'}${gained.length ? ` Thought gained: ${gained.join(', ')}.` : ''}`;
+    } else if (button.hasAttribute('data-council-dismiss')) {
+      root.querySelector('.council-picture').classList.remove('leveling'); showNext();
+    } else if (button.hasAttribute('data-council-sound')) {
+      try { localStorage.setItem(SOUND, soundOn() ? 'off' : 'on'); } catch { /* optional */ }
+      syncSound(); tone('pass');
     } else if (button.hasAttribute('data-council-reset')) {
       state = councilState(c, { levels: state.levels }); const o = councilOpening(c, state); state = o.state; log = o.beats; save(); render(); toBottom();
     } else if (button.hasAttribute('data-council-copy')) {
@@ -100,7 +142,7 @@ export function mountCouncil(visible, id) {
       catch { note.textContent = 'Copying was blocked here.'; }
     }
   }, { signal: lifetime.signal });
-  render(); toBottom();
+  render(); toBottom(); syncSound();
   return { destroy() { lifetime.abort(); } };
 }
 
@@ -109,5 +151,6 @@ export function arielaLight() {
   let levels = [];
   try { levels = JSON.parse(localStorage.getItem('palace-council-levels-v1') || '[]'); } catch { /* optional */ }
   if (!Array.isArray(levels) || !levels.includes('lightbringer')) return '';
-  return `<figure class="ariela-light" aria-label="A light you carried here"><svg viewBox="0 0 120 120" aria-hidden="true" focusable="false"><circle cx="60" cy="60" r="40" class="halo"/><path d="M60 26 66 54 94 60 66 66 60 94 54 66 26 60 54 54Z"/></svg><figcaption>One light, carried here by Lucifer from the tenth door, because you went round the wheel. The room is still empty. It is no longer dark.</figcaption></figure>`;
+  let first = false; try { first = localStorage.getItem('palace-ariela-light-seen-v1') !== 'yes'; localStorage.setItem('palace-ariela-light-seen-v1', 'yes'); } catch { /* optional */ }
+  return `<figure class="ariela-light${first ? ' arriving' : ''}" aria-label="A light you carried here"><svg viewBox="0 0 120 120" aria-hidden="true" focusable="false"><circle cx="60" cy="60" r="40" class="halo"/><path d="M60 26 66 54 94 60 66 66 60 94 54 66 26 60 54 54Z"/></svg><figcaption>One light, carried here by Lucifer from the tenth door because you went round the wheel. The room is still empty of works. It is no longer dark.</figcaption></figure>`;
 }
