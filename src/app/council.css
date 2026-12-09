@@ -187,3 +187,58 @@ body.threshold-open { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) { .threshold-door .leaf, .threshold-door .light { transition: none; } [data-step="knocked"] .threshold-door, .threshold-answer { animation: none; } }
 .still .threshold-door .leaf, .still .threshold-door .light { transition: none; }
 .still [data-step="knocked"] .threshold-door, .still .threshold-answer { animation: none; }
+
+/* Ariela's aura (Baracus, 2026-12-09 †). Rose (#e9b9ce, Ariela's own colour) meets the gold of Lucifer's light.
+   The Threshold always carries a breath of it: light falling out of a door you knocked on. Once Ariela is lit,
+   body.ariela-aura lets the same glow reach the cosmos greeting and the Council. Every move happens once. */
+:root { --aura-rose: #e9b9ce; --aura-gold: #f7ef6a; --aura: linear-gradient(100deg, var(--aura-gold), var(--aura-rose) 70%); }
+.threshold-card { position: relative; isolation: isolate; overflow: hidden; }
+.threshold-bloom { position: absolute; inset: -30% -20% auto; height: 120%; z-index: -1; pointer-events: none; opacity: 0;
+  background: radial-gradient(ellipse 46% 40% at 50% 34%, rgba(247,239,106,.16), rgba(233,185,206,.12) 45%, transparent 72%);
+  transition: opacity 1.6s cubic-bezier(.2,.7,.2,1) .2s; }
+.threshold-card[data-step="knocked"] .threshold-bloom { opacity: 1; }
+.threshold-card:has(.threshold-answer:not([hidden])) .threshold-bloom { opacity: .75; }
+.threshold-card { transition: border-color 1.4s ease, box-shadow 1.4s ease; }
+.threshold-card[data-step="knocked"] { border-color: rgba(233,185,206,.45); box-shadow: 0 30px 120px rgba(0,0,0,.6), 0 0 80px rgba(233,185,206,.10); }
+.threshold-door .light path { fill: rgba(247,239,106,.30); }
+[data-step="knocked"] .threshold-door .light { filter: drop-shadow(0 0 14px rgba(233,185,206,.55)); }
+[data-step="knocked"] .threshold-door .frame { stroke: color-mix(in srgb, var(--gold), var(--aura-rose) 45%); transition: stroke 1.2s ease; }
+.threshold-answer h2 em { background: var(--aura); -webkit-background-clip: text; background-clip: text; color: transparent; font-style: italic; }
+.threshold-doors button:hover, .threshold-doors button:focus-visible { border-color: color-mix(in srgb, var(--gold), var(--aura-rose) 40%); background: linear-gradient(100deg, rgba(247,239,106,.06), rgba(233,185,206,.07)); }
+.threshold-doors button:hover .threshold-mark, .threshold-doors button:focus-visible .threshold-mark { color: var(--aura-rose); text-shadow: 0 0 14px rgba(233,185,206,.6); transition: color .3s, text-shadow .3s; }
+
+/* Once Ariela is lit, the aura spreads. */
+.threshold-aura { font-style: italic; background: var(--aura); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.ariela-aura .threshold-return { background: radial-gradient(ellipse at 50% 0, rgba(233,185,206,.10), transparent 70%); }
+.ariela-aura .threshold-return span { background: var(--aura); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.ariela-aura .council { border-color: rgba(233,185,206,.28); box-shadow: 0 0 0 1px rgba(16,17,21,1), 0 0 90px rgba(233,185,206,.07); }
+.ariela-aura .council-picture { background-image: radial-gradient(circle at 50% 46%, rgba(233,185,206,.2), transparent 58%), repeating-linear-gradient(0deg, rgba(255,255,255,.018) 0 1px, transparent 1px 3px); }
+.ariela-aura .council-door .glass { stroke: var(--aura-rose); stroke-opacity: .7; }
+.ariela-aura .council-heading h2 em { background: linear-gradient(100deg, var(--c-lav), var(--aura-rose)); -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: .06em; }
+.ariela-aura .council-motto { background: var(--aura); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.ariela-aura .council-picture.flash-pass .council-wheel-slot { animation-name: council-bloom-rose; }
+@keyframes council-bloom-rose { 0% { filter: none; } 35% { filter: drop-shadow(0 0 18px rgba(247,239,106,.55)) drop-shadow(0 0 34px rgba(233,185,206,.55)); } 100% { filter: none; } }
+.council-reveal.rose { background: radial-gradient(circle at 50% 46%, rgba(120,70,90,.94), rgba(30,20,28,.97) 60%, #000); }
+.council-reveal.rose .council-reveal-name { text-shadow: 0 0 30px rgba(233,185,206,.55); }
+.council-reveal.rose .council-reveal-name em { color: var(--aura-rose); }
+.council-reveal.rose .council-reveal-kicker, .council-reveal.rose .council-reveal-toast { color: var(--aura-rose); }
+.council-reveal.rose button { border-color: var(--aura-rose); }
+
+.ariela-aura .realm-star[data-realm="ariela"] .star-orb { filter: drop-shadow(0 0 18px rgba(233,185,206,.55)) drop-shadow(0 0 40px rgba(247,239,106,.18)); }
+/* In Ariela itself: the light lands and its aura settles over the empty room, once. */
+.ariela-light { position: relative; isolation: isolate; }
+.ariela-light::before { content: ''; position: absolute; left: 50%; top: 60px; width: 520px; height: 520px; max-width: 120vw; transform: translate(-50%, -50%); z-index: -1; pointer-events: none; border-radius: 50%;
+  background: radial-gradient(circle, rgba(247,239,106,.14), rgba(233,185,206,.14) 34%, rgba(233,185,206,.04) 56%, transparent 70%); }
+.ariela-light.arriving::before { animation: ariela-aura-settle 3.2s cubic-bezier(.2,.7,.2,1) 1.4s both; }
+.ariela-light.arriving::after { content: ''; position: absolute; left: 50%; top: 60px; width: 80px; height: 80px; margin: -40px 0 0 -40px; border-radius: 50%; border: 1px solid var(--aura-rose); pointer-events: none; opacity: 0;
+  animation: ariela-ripple 2.6s cubic-bezier(.2,.7,.2,1) 1.6s 1 both; }
+@keyframes ariela-aura-settle { from { opacity: 0; transform: translate(-50%, -50%) scale(.3); } to { opacity: 1; transform: translate(-50%, -50%) scale(1); } }
+@keyframes ariela-ripple { 0% { opacity: .9; transform: scale(1); } 100% { opacity: 0; transform: scale(5.5); } }
+.ariela-aura-note { display: block; margin-top: 6px; font-size: 14px; background: var(--aura); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+@media (prefers-reduced-motion: reduce) {
+  .threshold-bloom, .threshold-card, [data-step="knocked"] .threshold-door .frame { transition: none; }
+  .ariela-light.arriving::before, .ariela-light.arriving::after, .ariela-aura .council-picture.flash-pass .council-wheel-slot { animation: none; }
+}
+.still .threshold-bloom, .still .threshold-card, .still [data-step="knocked"] .threshold-door .frame { transition: none; }
+.still .ariela-light.arriving::before, .still .ariela-light.arriving::after, .still.ariela-aura .council-picture.flash-pass .council-wheel-slot { animation: none; }

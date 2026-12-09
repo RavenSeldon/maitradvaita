@@ -20,10 +20,16 @@ export const DOORS = [
 ];
 export const cameFor = () => { const v = get(FOR); return DOORS.some(d => d.id === v) ? v : null; };
 
+// Ariela's aura (Baracus, 2026-12-09 †): once Lucifer has carried a light into Ariela (the Lightbringer
+// level-up), a rose-gold glow spreads through the knock, the Threshold, the cosmos greeting and the Council.
+// Ariela still holds no works; the aura is only light, kept in this browser, and it never loops.
+export const auraLit = () => { try { const l = JSON.parse(localStorage.getItem('palace-council-levels-v1') || '[]'); return Array.isArray(l) && l.includes('lightbringer'); } catch { return false; } };
+export function markAura() { const lit = auraLit(); document.body.classList.toggle('ariela-aura', lit); return lit; }
+
 const DOOR_SVG = `<svg viewBox="0 0 120 160" class="threshold-door" aria-hidden="true" focusable="false"><path d="M18 156V38Q60 2 102 38v118" class="frame"/><path d="M28 156V44Q60 16 92 44v112" class="leaf"/><circle cx="82" cy="96" r="3.2" class="knob"/><path d="M8 156h104" class="sill"/><g class="light"><path d="M28 156 60 60 92 156Z"/></g></svg>`;
 
 function html() {
-  return `<div class="threshold" role="dialog" aria-modal="true" aria-labelledby="threshold-title" lang="en" translate="no"><div class="threshold-card" data-step="knock">
+  return `<div class="threshold" role="dialog" aria-modal="true" aria-labelledby="threshold-title" lang="en" translate="no"><div class="threshold-card" data-step="knock"><span class="threshold-bloom" aria-hidden="true"></span>
   <p class="threshold-kicker">A first visit · from the Author †</p>
   <div class="threshold-knock">
     ${DOOR_SVG}
@@ -47,10 +53,11 @@ function html() {
 function greetReturn() {
   const d = DOORS.find(x => x.id === cameFor()), intro = document.querySelector('.cosmos-intro');
   if (!d || !intro || intro.querySelector('.threshold-return')) return;
-  intro.insertAdjacentHTML('beforeend', `<p class="threshold-return" lang="en" translate="no"><span>Welcome back †</span> ${d.back}${d.backHref ? ` <a href="${d.backHref}">${d.backLabel}</a>` : ''}</p>`);
+  intro.insertAdjacentHTML('beforeend', `<p class="threshold-return" lang="en" translate="no"><span>Welcome back †</span> ${d.back}${auraLit() ? ' <em class="threshold-aura">Ariela is lit now; the light reached this far. †</em>' : ''}${d.backHref ? ` <a href="${d.backHref}">${d.backLabel}</a>` : ''}</p>`);
 }
 
 export function openThreshold({ force = false } = {}) {
+  markAura();
   if (!force && welcomed()) { greetReturn(); return; }
   if (document.querySelector('.threshold')) return;
   const before = document.activeElement;

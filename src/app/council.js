@@ -3,7 +3,7 @@
 import { councilFor, councilState, councilStep, councilOpening, visibleChoices, reflection, YOUNG } from '../core/council.js';
 import { esc } from './constellation.js';
 import { sigilIcon } from './project-sigils.js';
-import { cameFor } from './threshold.js';
+import { cameFor, markAura } from './threshold.js';
 
 // The Council's first words depend on what you told the door you came for (†).
 const ARRIVAL = {
@@ -91,7 +91,7 @@ function tone(kind) {
 }
 
 function revealHTML(l) {
-  return `<div class="council-reveal" role="status"><div class="council-reveal-inner"><p class="council-reveal-kicker">Level up · kept forever</p><p class="council-reveal-name">${esc(l.name)}<em>.</em></p><p class="council-reveal-gloss">${esc(l.gloss)}</p>${l.toast ? `<p class="council-reveal-toast">${esc(l.toast)}</p>` : ''}<button type="button" data-council-dismiss>Continue <span aria-hidden="true">↘</span></button></div></div>`;
+  return `<div class="council-reveal${l.id === 'lightbringer' ? ' rose' : ''}" role="status"><div class="council-reveal-inner"><p class="council-reveal-kicker">Level up · kept forever</p><p class="council-reveal-name">${esc(l.name)}<em>.</em></p><p class="council-reveal-gloss">${esc(l.gloss)}</p>${l.toast ? `<p class="council-reveal-toast">${esc(l.toast)}</p>` : ''}<button type="button" data-council-dismiss>Continue <span aria-hidden="true">↘</span></button></div></div>`;
 }
 
 export function councilPage(visible, id) {
@@ -102,6 +102,7 @@ export function councilPage(visible, id) {
 export function mountCouncil(visible, id) {
   const c = councilFor(visible, id), root = document.querySelector('[data-council]');
   if (!c || !root) return null;
+  markAura();
   const key = `palace-council-v1-${id}`, lifetime = new AbortController();
   let saved = remembered.get(id);
   if (!saved) { try { saved = JSON.parse(sessionStorage.getItem(key) || 'null'); } catch { /* optional */ } }
@@ -141,7 +142,7 @@ export function mountCouncil(visible, id) {
     if (button.dataset.councilChoice) {
       const ch = visibleChoices(c, state).find(x => x.id === button.dataset.councilChoice); if (!ch) return;
       const step = councilStep(c, state, ch.id);
-      log = [...log, { kind: 'you', text: ch.label }, ...step.beats].slice(-200); state = step.state; save(); render();
+      log = [...log, { kind: 'you', text: ch.label }, ...step.beats].slice(-200); state = step.state; save(); render(); markAura();
       const pic = root.querySelector('.council-picture'); pic.classList.remove('flash-pass', 'flash-fail'); void pic.offsetWidth; pic.classList.add(step.beats[0]?.kind === 'pass' ? 'flash-pass' : 'flash-fail');
       const earned = step.beats.filter(b => b.kind === 'level').map(b => (c.levels || []).find(l => l.id === b.level)).filter(Boolean);
       tone(earned.length ? 'level' : step.beats[0]?.kind === 'pass' ? 'pass' : 'fail');
@@ -172,5 +173,5 @@ export function arielaLight() {
   try { levels = JSON.parse(localStorage.getItem('palace-council-levels-v1') || '[]'); } catch { /* optional */ }
   if (!Array.isArray(levels) || !levels.includes('lightbringer')) return '';
   let first = false; try { first = localStorage.getItem('palace-ariela-light-seen-v1') !== 'yes'; localStorage.setItem('palace-ariela-light-seen-v1', 'yes'); } catch { /* optional */ }
-  return `<figure class="ariela-light${first ? ' arriving' : ''}" aria-label="A light you carried here"><svg viewBox="0 0 120 120" aria-hidden="true" focusable="false"><circle cx="60" cy="60" r="40" class="halo"/><path d="M60 26 66 54 94 60 66 66 60 94 54 66 26 60 54 54Z"/></svg><figcaption>One light, carried here by Lucifer from the tenth door because you went round the wheel. The room is still empty of works. It is no longer dark.<br><a href="#/node/motif-council-threshold">The wheel is still there. Go round again ↗</a></figcaption></figure>`;
+  return `<figure class="ariela-light${first ? ' arriving' : ''}" aria-label="A light you carried here"><svg viewBox="0 0 120 120" aria-hidden="true" focusable="false"><circle cx="60" cy="60" r="40" class="halo"/><path d="M60 26 66 54 94 60 66 66 60 94 54 66 26 60 54 54Z"/></svg><figcaption>One light, carried here by Lucifer from the tenth door because you went round the wheel. The room is still empty of works. It is no longer dark.<br><a href="#/node/motif-council-threshold">The wheel is still there. Go round again ↗</a><span class="ariela-aura-note">Its aura travels: the door you knocked on and the wheel carry a little of this rose now. †</span></figcaption></figure>`;
 }
