@@ -26,16 +26,20 @@ export const cameFor = () => { const v = get(FOR); return DOORS.some(d => d.id =
 export const auraLit = () => { try { const l = JSON.parse(localStorage.getItem('palace-council-levels-v1') || '[]'); return Array.isArray(l) && l.includes('lightbringer'); } catch { return false; } };
 export function markAura() { const lit = auraLit(); document.body.classList.toggle('ariela-aura', lit); return lit; }
 
-const DOOR_SVG = `<svg viewBox="0 0 120 160" class="threshold-door" aria-hidden="true" focusable="false"><path d="M18 156V38Q60 2 102 38v118" class="frame"/><path d="M28 156V44Q60 16 92 44v112" class="leaf"/><circle cx="82" cy="96" r="3.2" class="knob"/><path d="M8 156h104" class="sill"/><g class="light"><path d="M28 156 60 60 92 156Z"/></g></svg>`;
+// The door (Baracus, 2026-12-09 †): an original carved threshold. Its leaf wears an adire-style indigo pattern
+// (after Yoruba resist-dyed cloth; drawn fresh here, not copied), its knocker is the eight-spoked wheel.
+const DOOR_SVG = `<svg viewBox="0 0 160 210" class="threshold-door" aria-hidden="true" focusable="false"><defs><pattern id="th-adire" width="20" height="20" patternUnits="userSpaceOnUse"><rect width="20" height="20" fill="#0d1330"/><circle cx="10" cy="10" r="6" fill="none" stroke="#3b4f9a" stroke-width="1"/><circle cx="10" cy="10" r="2.6" fill="none" stroke="#5d73c4" stroke-width=".8"/><circle cx="10" cy="10" r=".9" fill="#8fa2e6"/><path d="M0 0h3M17 0h3M0 20h3M17 20h3M0 0v3M20 0v3M0 17v3M20 17v3" stroke="#3b4f9a" stroke-width=".8"/></pattern><linearGradient id="th-light" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7ef6a" stop-opacity=".75"/><stop offset=".6" stop-color="#e9b9ce" stop-opacity=".35"/><stop offset="1" stop-color="#e9b9ce" stop-opacity="0"/></linearGradient></defs><g class="light"><path d="M36 206 80 70 124 206Z" fill="url(#th-light)"/></g><path d="M14 206V66Q80-6 146 66v140" class="frame"/><path d="M22 206V70Q80 6 138 70v136" class="frame inner"/><path d="M14 66l-8 4M146 66l8 4M80 6v-6" class="frame tick"/><g class="leaf"><path d="M34 206V76Q80 28 126 76v130Z" fill="url(#th-adire)" class="leaf-face"/><path d="M34 206V76Q80 28 126 76v130" class="leaf-edge"/><g class="knocker"><circle cx="80" cy="122" r="17" class="rim"/><g class="spokes"><path d="M80 122 L95.00 122.00"/><path d="M80 122 L90.61 132.61"/><path d="M80 122 L80.00 137.00"/><path d="M80 122 L69.39 132.61"/><path d="M80 122 L65.00 122.00"/><path d="M80 122 L69.39 111.39"/><path d="M80 122 L80.00 107.00"/><path d="M80 122 L90.61 111.39"/></g><circle cx="80" cy="122" r="4" class="hub"/></g></g><circle cx="80" cy="122" r="17" class="shock"/><circle cx="80" cy="122" r="17" class="shock two"/><path d="M2 206h156" class="sill"/></svg>`;
 
 function html() {
   return `<div class="threshold" role="dialog" aria-modal="true" aria-labelledby="threshold-title" lang="en" translate="no"><div class="threshold-card" data-step="knock"><span class="threshold-bloom" aria-hidden="true"></span>
-  <p class="threshold-kicker">A first visit · from the Author †</p>
+  <span class="threshold-hud tl" aria-hidden="true"></span><span class="threshold-hud tr" aria-hidden="true"></span><span class="threshold-hud bl" aria-hidden="true"></span><span class="threshold-hud br" aria-hidden="true"></span>
+  <p class="threshold-kicker"><span lang="yo">Ẹ káàbọ̀</span> · a first visit · from the Author †</p>
   <div class="threshold-knock">
     ${DOOR_SVG}
-    <h2 id="threshold-title">A door, <em>closed.</em></h2>
+    <h2 id="threshold-title">A door. <em>Closed.</em></h2>
     <p class="threshold-lede">Someone is home. Nobody comes to the door for free.</p>
-    <button type="button" class="threshold-primary" data-knock>Knock</button>
+    <p class="threshold-stance" aria-hidden="true"><span>Stance · open palm</span><span>Age · young</span><span>Falls · none yet</span></p>
+    <button type="button" class="threshold-primary" data-knock><span class="threshold-wheel" aria-hidden="true">☸</span> Knock</button>
     <button type="button" class="threshold-quiet" data-threshold-wander>Walk past it</button>
   </div>
   <div class="threshold-answer" hidden>
@@ -82,7 +86,7 @@ export function openThreshold({ force = false } = {}) {
       card.dataset.step = 'knocked';
       const answer = () => { root.querySelector('.threshold-knock').hidden = true; root.querySelector('.threshold-answer').hidden = false; root.setAttribute('aria-labelledby', 'threshold-answer-title'); buttons()[0].focus({ preventScroll: true }); };
       const quick = document.body.classList.contains('still') || matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (quick) answer(); else setTimeout(answer, 900);
+      if (quick) answer(); else setTimeout(answer, 1500);
       return;
     }
     if (e.target.closest('[data-threshold-wander]')) return close(DOORS[3]);
