@@ -165,3 +165,6 @@ body::before { background:
 @keyframes stardust { from { opacity: 1; transform: rotate(var(--a)) translateX(0) scale(1); } to { opacity: 0; transform: rotate(var(--a)) translateX(var(--d)) scale(.3); } }
 @media (prefers-reduced-motion: reduce) { .threshold-star.flying, .stardust i { animation: none; display: none; } }
 .still .threshold-star.flying, .still .stardust i { animation: none; display: none; }
+/* The night watch (Baracus, 2026-12-09 †). */
+.threshold-night { margin: 8px auto 0; max-width: 60ch; padding: 0 18px; font: italic 14px/1.5 var(--serif); color: #aab6e8; }
+.threshold-night span { color: var(--aura-rose); font-style: normal; margin-right: 6px; }

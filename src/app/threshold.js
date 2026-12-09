@@ -60,8 +60,17 @@ function greetReturn() {
   intro.insertAdjacentHTML('beforeend', `<p class="threshold-return" lang="en" translate="no"><span>Welcome back †</span> ${d.back}${auraLit() ? ' <em class="threshold-aura">Ariela is lit now; the light reached this far. †</em>' : ''}${d.backHref ? ` <a href="${d.backHref}">${d.backLabel}</a>` : ''}</p>`);
 }
 
+// The night watch (Baracus, 2026-12-09 †): between eleven at night and five in the morning, by the visitor's own
+// clock, the cosmos adds one quiet line under its title. Nothing is stored and nothing moves.
+function nightWatch() {
+  const h = new Date().getHours(), intro = document.querySelector('.cosmos-intro');
+  if (!(h >= 23 || h < 5) || !intro || intro.querySelector('.threshold-night')) return;
+  intro.insertAdjacentHTML('beforeend', '<p class="threshold-night" lang="en" translate="no"><span aria-hidden="true">☾</span> It is late where you are. The palace keeps its own lights; you may rest. It will remember what you came for. †</p>');
+}
+
 export function openThreshold({ force = false } = {}) {
   markAura();
+  nightWatch();
   if (!force && welcomed()) { greetReturn(); return; }
   if (document.querySelector('.threshold')) return;
   const before = document.activeElement;
