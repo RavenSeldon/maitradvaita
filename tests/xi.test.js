@@ -3,6 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { generateCity, reachable, blocked, passable, districtAt, THREADS, DISTRICTS, TILE, N, T } from '../xi/world.js';
 import { projectSigils } from '../src/app/project-sigils.js';
+import { readFileSync, existsSync } from 'node:fs';
 
 const city = generateCity();
 
@@ -80,4 +81,15 @@ test('the street keeps the Dojo’s three vows, by id and name, and every vow na
   for (const v of CITY_VOWS) { assert.ok(v.gainText && v.costText, v.id); }
   for (const v of CITY_VOWS.filter(v => v.id !== 'none')) assert.ok(v.gain < 1 || v.stepRange === 1 || v.heatMul > 1, `${v.id} pays for what it buys`);
   assert.deepEqual(Object.keys(TECHNIQUES).sort(), ['flare', 'swift', 'three']);
+});
+
+test('the 3D city: Persephone page, vendored three.js with its licence, and shared save key', () => {
+  const root = new URL('../xi/', import.meta.url);
+  const page = readFileSync(new URL('3d/index.html', root), 'utf8');
+  const engine = readFileSync(new URL('3d/persephone.js', root), 'utf8');
+  assert.match(page, /persephone\.js/);
+  assert.match(page, /id="nogl"/, '2D fallback when WebGL is missing');
+  assert.ok(existsSync(new URL('vendor/three.min.js', root)) && existsSync(new URL('vendor/LICENSE-three.txt', root)));
+  assert.match(engine, /'xi\.ilu\.save\.v1'/, 'threads held in 3D are held in 2D');
+  assert.match(readFileSync(new URL('../src/app/expansions.js', root), 'utf8'), /\.\/xi\/3d\//, 'Room XI opens the 3D city too');
 });

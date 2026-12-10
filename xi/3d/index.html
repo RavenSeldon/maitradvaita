@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#05050f">
+  <meta name="description" content="Expansion XI of the Maitrādvaita mind palace, in three dimensions: Persephone runs the rooftops of ÌLÚ. Original, free, third person.">
+  <title>XI · Persephone · ÌLÚ in three dimensions</title>
+  <link rel="icon" href="../../public/artwork/sigil.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../xi.css">
+  <link rel="stylesheet" href="./three-d.css">
+  <script type="module" src="./persephone.js"></script>
+</head>
+<body class="three-d">
+  <div id="stage" aria-label="A third-person neon city at night. Persephone, a Black futurist heroine with a rose aura and red-light seams, stands on the Long Street. The adé tower glows gold at the heart of the city." role="img"></div>
+
+  <div id="pad" aria-hidden="true"></div>
+  <div id="look" aria-hidden="true"></div>
+  <div id="ring" aria-hidden="true"><span id="knob"></span></div>
+
+  <header class="hud-top" aria-label="Status">
+    <a class="hud-back" href="../" aria-label="Back to the 2D city">← 2D</a>
+    <div class="hud-district" aria-live="polite"><strong id="district"></strong><span id="district-line"></span></div>
+    <div class="hud-right">
+      <div class="hud-threads" title="Threads held"><span aria-hidden="true">✦</span> <span id="threads-count">0 / 13</span></div>
+      <div id="ase" class="hud-ase" role="meter" aria-label="Àṣẹ" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span>ÀṢẸ</span><i><b></b></i></div>
+      <button id="btn-pause" class="hud-pause" aria-label="Pause">❚❚</button>
+    </div>
+  </header>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <div class="hud-buttons three-buttons">
+    <button id="btn-red" class="btn small red" aria-label="Red light dash">赤光</button>
+    <button id="btn-step" class="btn small" aria-label="Flash step">STEP</button>
+    <button id="btn-jump" class="btn big" aria-label="Jump; again in the air for a sky step">JUMP</button>
+  </div>
+
+  <div id="thread-card" class="thread-card" role="dialog" aria-label="A thread, held"></div>
+  <a id="dojo-door" class="dojo-door" href="../../#/node/motif-stillpoint-dojo"><small>ROOFTOP 01 · AFTER HOURS</small><strong>Stillpoint Dojo</strong><span>Spar on this roof ↗ Three vows, three rounds. The city keeps your place.</span></a>
+  <div id="cutin" class="cutin" aria-live="polite"><div class="cutin-band"><svg class="cutin-face" viewBox="0 0 120 120" aria-hidden="true"><defs><radialGradient id="pf" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#fff3d6"/><stop offset=".5" stop-color="var(--cut, #ff2a3a)"/><stop offset="1" stop-color="#1a0610"/></radialGradient></defs><circle cx="60" cy="60" r="56" fill="url(#pf)" opacity=".4"/><path d="M20 118c4-28 19-42 40-42s36 14 40 42Z" fill="#0d0a14"/><path d="M48 104l12-22 12 22" stroke="#ff2a3a" stroke-width="2.5" fill="none"/><ellipse cx="60" cy="58" rx="22" ry="26" fill="#5b3a26"/><path d="M36 60h48" stroke="#7ef9ff" stroke-width="5" stroke-linecap="round"/><path d="M30 52c-2-20 12-34 30-34s32 14 30 34c-4-10-10-16-14-18 2 6 1 10 1 10-6-8-12-11-17-12-5 1-11 4-17 12 0 0-1-4 1-10-4 2-10 8-14 18Z" fill="#160c08"/><g fill="#e9b9ce"><circle cx="30" cy="54" r="2.4"/><circle cx="36" cy="40" r="2.4"/><circle cx="48" cy="28" r="2.4"/><circle cx="72" cy="28" r="2.4"/><circle cx="84" cy="40" r="2.4"/><circle cx="90" cy="54" r="2.4"/></g><path d="M44 22q16-10 32 0" stroke="#f2c46d" stroke-width="3" fill="none"/><circle cx="38" cy="70" r="2" fill="#f2c46d"/><circle cx="82" cy="70" r="2" fill="#f2c46d"/></svg><div class="cutin-text"><small></small><strong></strong><em></em></div></div></div>
+
+  <section id="title" class="title" aria-labelledby="title-name">
+    <div class="title-inner">
+      <p class="eyebrow">ÌLÚ · EXPANSION XI · THIRD PERSON · FIRST 3D SLICE</p>
+      <h1 id="title-name" class="persephone-name">PERSEPHONE</h1>
+      <p class="title-sub">Crowned CANON by the author. Lineage, in the author’s words: <b>#DADDYGOJOKUNA + #MOMMYMAITREYA</b>, with a dash of Ariela. The same city, now with height: run it, climb it, step through the sky.</p>
+      <button id="begin" class="begin" disabled aria-busy="true">Lighting the city…</button>
+      <p class="hint" id="controls-hint"></p>
+      <p class="fine">Original character, drawn in code. Threads held here are held in the 2D city too. No one gets hurt.</p>
+      <a class="fine-link" href="../">← The 2D city</a> · <a class="fine-link" href="../../#/expansions">The palace</a>
+    </div>
+  </section>
+
+  <section id="pause" class="overlay" hidden aria-labelledby="pause-title">
+    <div class="panel">
+      <p class="eyebrow">PAUSED · 無為</p>
+      <h2 id="pause-title">The city waits.</h2>
+      <button id="resume" class="begin">Back to the rooftops</button>
+      <a class="ghost" href="../">The 2D city</a>
+      <a class="ghost" href="../../#/expansions">Leave for the palace</a>
+      <p class="fine">Keys: WASD move · drag or ←/→ to look · Space jump (again in the air: sky step) · Shift sprint · Q flash step · R red light · F flare when Àṣẹ is full · Esc pause</p>
+    </div>
+  </section>
+
+  <section id="nogl" class="overlay" hidden>
+    <div class="panel"><h2>No 3D here.</h2><p>This device or browser didn’t give the city a WebGL canvas. The 2D city runs everywhere.</p><a class="begin" href="../">Walk the 2D city</a></div>
+  </section>
+</body>
+</html>

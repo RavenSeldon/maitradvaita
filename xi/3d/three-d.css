@@ -1,0 +1,17 @@
+/* ÌLÚ in three dimensions: only what differs from ../xi.css. */
+#stage { position: fixed; inset: 0; }
+#stage canvas { display: block; width: 100%; height: 100%; }
+#pad { width: 50%; }
+#look { position: fixed; right: 0; top: 64px; bottom: 0; width: 50%; z-index: 2; touch-action: none; cursor: grab; }
+#look:active { cursor: grabbing; }
+.three-buttons { grid-template-columns: auto auto; }
+.three-buttons .btn.big { grid-column: 2; grid-row: 1 / span 2; color: #fff3d6; border-color: rgba(233,185,206,.8); }
+.three-buttons #btn-red { grid-column: 1; grid-row: 1; color: #ff5a64; border-color: rgba(255,42,58,.7); font-size: .8rem; }
+.three-buttons #btn-step { grid-column: 1; grid-row: 2; color: var(--cyan); border-color: rgba(126,249,255,.6); }
+.three-buttons #btn-red.ready { box-shadow: 0 0 26px rgba(255,42,58,.8); background: radial-gradient(circle at 40% 35%, rgba(255,42,58,.35), rgba(10,9,30,.8) 70%); }
+.three-buttons #btn-jump.flare { color: #fff3d6; border-color: var(--gold); box-shadow: 0 0 30px rgba(242,196,109,.7); }
+.persephone-name { font-size: clamp(2.4rem, min(12vw, 8.5vh), 4.4rem) !important; letter-spacing: .08em !important; background: linear-gradient(180deg, #fff3d6 5%, #e9b9ce 45%, #ff2a3a 80%, #7ef9ff) !important; -webkit-background-clip: text !important; background-clip: text !important; }
+.title-sub b { color: var(--rose); font-weight: 700; }
+.title { background: radial-gradient(ellipse at 50% 70%, rgba(4,4,12,.1), rgba(4,4,12,.78) 75%); }
+.hud-district { top: calc(3.6rem + var(--safe-t)); }
+@media (max-width: 640px) { .hud-district, body.driving .hud-district { top: calc(3.4rem + var(--safe-t)); } .toast { bottom: calc(8.6rem + var(--safe-b)); } }
