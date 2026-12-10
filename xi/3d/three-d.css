@@ -50,3 +50,9 @@ body.duel .hud-district, body.duel .aura-arts small { visibility: hidden !import
 @media (max-width: 640px) { .hud-duel { height: 2rem; padding: 0 .45rem; font-size: .62rem; } .duel-hud { top: calc(3.1rem + var(--safe-t)); } }
 @media (prefers-reduced-motion: reduce) { .duel-title.on { animation-duration: .01s; } }
 body.duel .trial-door { display: none; }
+
+/* Killua step, continued (Baracus, Dec 10): speed lines and thumb-sized buttons. */
+.speed-lines { position: fixed; inset: 0; z-index: 1; pointer-events: none; opacity: 0; transition: opacity .12s; --sl: #e9b9ce;
+  background: repeating-conic-gradient(from 0deg at 50% 55%, transparent 0deg 3.2deg, color-mix(in srgb, var(--sl) 55%, transparent) 3.4deg 3.6deg, transparent 3.8deg 7deg);
+  -webkit-mask: radial-gradient(ellipse 60% 55% at 50% 55%, transparent 55%, #000 100%); mask: radial-gradient(ellipse 60% 55% at 50% 55%, transparent 55%, #000 100%); }
+@media (pointer: coarse) { .three-buttons .btn.small { width: 58px; height: 58px; } .three-buttons .btn.big { width: 80px; height: 80px; } }

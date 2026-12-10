@@ -73,3 +73,14 @@ Ben: "#CHALLENGE (#NENBATTLE) … help #EMPERORLETO MOG", then "#NOGUNSALLOWED b
 - A loss is "walk it again". A win sets `persephone.emperor` in the shared save; nothing else is written.
 - No guns anywhere; a test fails if one is named.
 - Verified in headless Chrome (software GL) at 390×844 and 1440×900: intro, every attack, laser and red-light hits, all three breaths, win and loss screens, leaving; no page errors. Not verified: a real phone's frame rate, how hard it feels with thumbs, audio by ear.
+
+## Killua step, continued: game feel (Baracus, Dec 10)
+
+Ben: "#CONTINUEKILLUASTEP". Rooftop mode only (`xi/3d/persephone.js`, `three-d.css`):
+- Momentum: run 10.5 m/s, sprint 17, quick to start, a short glide to stop, looser in the air. Her body turns smoothly and leans into turns.
+- Coyote time (0.12 s after leaving a roof) and a jump buffer (0.14 s before landing), so jumps you meant always happen.
+- Vaults: run or jump into a wall you can almost reach and she lifts onto it (1.8 m from the ground, 4.2 m in the air), so roofs flow into roofs.
+- Step chains: step again within 0.45 s to chain; the third step reaches further and fires "THREE STEPS, ONE FLASH · 三歩一閃" (+8 Àṣẹ). A step in the air hovers and gives back one sky-step. The single step still travels exactly 13 m (Codex's check-flash-step passes).
+- Thumbs: a fast flick of the movement stick is a flash step that way. Buttons are bigger on touch screens.
+- Camera: FOV widens with speed, the view leans with her, hard landings and chains shake it a little, speed lines and heel sparks show up at a sprint. Reduced motion turns off the shake, lean and lines.
+- Fixed: a first frame with negative time could turn her velocity into NaN.

@@ -288,7 +288,7 @@ const rain = new THREE.LineSegments(rainGeo, new THREE.LineBasicMaterial({ color
 for (let i = 0; i < RAIN_N; i++) { rainPos[i * 6] = Math.random() * 60 - 30; rainPos[i * 6 + 1] = Math.random() * 40; rainPos[i * 6 + 2] = Math.random() * 60 - 30; }
 
 // ── State and input.
-const me = { x: city.spawn.x * S, y: 0, z: city.spawn.y * S, vy: 0, yaw: -Math.PI / 2, onGround: true, airJumps: 0, speed: 0, step: 0 };
+const me = { x: city.spawn.x * S, y: 0, z: city.spawn.y * S, vy: 0, vx: 0, vz: 0, yaw: -Math.PI / 2, face: -Math.PI / 2, onGround: true, airJumps: 0, speed: 0, step: 0, coyote: 0, jumpBuf: 0, airStep: false, chain: 0, chainT: 0, shake: 0, lean: 0 };
 const cam = { yaw: Math.PI / 2, pitch: .3, dist: innerWidth < innerHeight ? 10 : 8, fov: 62 };
 let clock = 0, running = false, started = false, paused = false, last = 0, ase = 0, flare = 0, stepCd = 0, redCd = 0, hitstop = 0, district = '', toastT = 0, dash = null;
 const projectiles = []; let selectedArt = 0, castCooldown = 0;
@@ -332,7 +332,9 @@ addEventListener('keydown', e => {
 addEventListener('keyup', e => keys.delete(e.key.toLowerCase())); addEventListener('blur', () => keys.clear());
 const pad = $('#pad'), ring = $('#ring'), knob = $('#knob'), lookEl = $('#look');
 pad.addEventListener('pointerdown', e => { if (stick.id !== null) return; stick.id = e.pointerId; stick.ox = e.clientX; stick.oy = e.clientY; pad.setPointerCapture(e.pointerId); ring.style.transform = `translate(${e.clientX - 60}px, ${e.clientY - 60}px)`; ring.classList.add('on'); });
-pad.addEventListener('pointermove', e => { if (e.pointerId !== stick.id) return; let dx = e.clientX - stick.ox, dy = e.clientY - stick.oy; const m = Math.hypot(dx, dy), max = 52; if (m > max) { dx *= max / m; dy *= max / m; } stick.dx = dx / max; stick.dy = dy / max; stick.mag = Math.min(1, m / max); knob.style.transform = `translate(${dx}px, ${dy}px)`; });
+pad.addEventListener('pointermove', e => { if (e.pointerId !== stick.id) return; let dx = e.clientX - stick.ox, dy = e.clientY - stick.oy; const m = Math.hypot(dx, dy), max = 52, now = performance.now();
+  // A fast flick of the thumb is a flash step in that direction.
+  if (m > max * 1.6 && stick.mag < .45 && now - (stick.t0 || 0) < 140) { stick.dx = dx / m; stick.dy = dy / m; stick.mag = 1; flashStep(); } if (m < max * .35) stick.t0 = now; if (m > max) { dx *= max / m; dy *= max / m; } stick.dx = dx / max; stick.dy = dy / max; stick.mag = Math.min(1, m / max); knob.style.transform = `translate(${dx}px, ${dy}px)`; });
 const rel = e => { if (e.pointerId !== stick.id) return; stick.id = null; stick.mag = stick.dx = stick.dy = 0; ring.classList.remove('on'); knob.style.transform = ''; };
 pad.addEventListener('pointerup', rel); pad.addEventListener('pointercancel', rel);
 lookEl.addEventListener('pointerdown', e => { look.id = e.pointerId; look.x = e.clientX; look.y = e.clientY; lookEl.setPointerCapture(e.pointerId); });
@@ -407,7 +409,8 @@ function updateArts(dt) {
 const gainAse = n => { if (flare <= 0) ase = Math.min(100, ase + n); };
 function jump() {
   if (!started || paused) return;
-  if (me.onGround) { me.vy = flare > 0 ? 26 : 21; me.onGround = false; me.airJumps = flare > 0 ? 2 : 1; note(520, .12, 'sine', .04); buzz(8); }
+  if (!me.onGround && me.coyote <= 0 && me.airJumps <= 0) { me.jumpBuf = .14; return; }
+  if (me.onGround || me.coyote > 0) { me.coyote = 0; me.vy = flare > 0 ? 26 : 21; me.onGround = false; me.airJumps = flare > 0 ? 2 : 1; note(520, .12, 'sine', .04); buzz(8); }
   else if (me.airJumps > 0) { me.airJumps--; me.vy = flare > 0 ? 22 : 17; wave(me.x, me.y, me.z, '#7ef9ff', 6); note(780, .14, 'sine', .04); note(1170, .16, 'sine', .03, .05); gainAse(3); buzz(10); }
 }
 function moveDir() {
@@ -420,8 +423,15 @@ function moveDir() {
 function flashStep() {
   if (!started || paused || stepCd > 0) return;
   const d = moveDir() || { x: Math.sin(me.yaw), z: Math.cos(me.yaw) }, L = Math.hypot(d.x, d.z) || 1, dx = d.x / L, dz = d.z / L;
-  me.yaw = Math.atan2(dx, dz); dash = { from: { x: me.x, z: me.z }, t: 0, dur: .11, dx: dx * (flare > 0 ? 19 : 13), dz: dz * (flare > 0 ? 19 : 13), col: '#7ef9ff' };
-  stepCd = flare > 0 ? .15 : .38; note(1320, .07, 'sine', .03); note(1980, .09, 'sine', .02, .03); buzz(8); gainAse(2);
+  // Killua-step rhythm (our own): step again inside the window to chain; the third is a flash.
+  me.chain = me.chainT > 0 ? Math.min(3, me.chain + 1) : 1; me.chainT = 0;
+  const reach = (flare > 0 ? 19 : 13) * (me.chain === 3 ? 1.35 : 1), cols = ['#7ef9ff', '#e9b9ce', '#fff3c4'];
+  me.yaw = me.face = Math.atan2(dx, dz); dash = { from: { x: me.x, z: me.z }, t: 0, dur: .11, dx: dx * reach, dz: dz * reach, col: cols[me.chain - 1], chain: me.chain };
+  if (moveDir()) { me.vx = dx * 17; me.vz = dz * 17; } else me.vx = me.vz = 0; // carry speed out of the step only while steering
+  if (!me.onGround) { me.vy = Math.max(me.vy, 3); if (!me.airStep) { me.airStep = true; me.airJumps = Math.max(me.airJumps, 1); } }
+  stepCd = me.chain < 3 ? .1 : flare > 0 ? .15 : .38; me.shake = Math.max(me.shake, .12 * me.chain);
+  const pitch = [1320, 1568, 1976][me.chain - 1]; note(pitch, .07, 'sine', .03); note(pitch * 1.5, .09, 'sine', .02, .03); buzz(me.chain === 3 ? [10, 20, 30] : 8); gainAse(me.chain === 3 ? 8 : 2);
+  if (me.chain === 3) { wave(me.x + dx * reach, me.y, me.z + dz * reach, '#fff3c4', 12); hitstop = reduced ? 0 : .05; cutIn('KILLUA STEP · 三歩一閃', 'THREE STEPS, ONE FLASH', 'Cyan, rose, gold. Lighter every time.', '#7ef9ff'); }
 }
 function redLight() {
   if (!started || paused || redCd > 0) return;
@@ -461,7 +471,7 @@ function blockedAt(x, z, y) {
   return false;
 }
 function update(dt) {
-  clock += dt; updateArts(dt); stepCd = Math.max(0, stepCd - dt); redCd = Math.max(0, redCd - dt);
+  clock += dt; updateArts(dt); stepCd = Math.max(0, stepCd - dt); me.coyote = Math.max(0, me.coyote - dt); me.jumpBuf = Math.max(0, me.jumpBuf - dt); me.chainT = Math.max(0, me.chainT - dt); me.shake = Math.max(0, me.shake - dt * 1.6); redCd = Math.max(0, redCd - dt);
   if (flare > 0) { flare = Math.max(0, flare - dt); if (!flare) say('', '', 'The flare settles. Àṣẹ fills again with every roof you run.', 2600); }
   if (keys.has('arrowleft')) cam.yaw += dt * 2.2; if (keys.has('arrowright')) cam.yaw -= dt * 2.2;
   // Moving: run, sprint, or the dash in progress.
@@ -469,18 +479,29 @@ function update(dt) {
   if (dash) {
     const k = Math.min(dash.dur - dash.t, dt) / dash.dur; mx = dash.dx * k; mz = dash.dz * k; dash.t += dt;
     if (Math.random() < .7) ghostAt(me.x, me.y, me.z, me.yaw, dash.col);
-    if (dash.t >= dash.dur) { if (dash.from && duel.fighting()) duel.strike(dash.red ? (flare > 0 ? 'redFlare' : 'red') : 'step', dash.from, { x: me.x + mx, z: me.z + mz }); if (dash.red) { const a = dash.red, b = { x: me.x + mx, y: me.y + 1.2, z: me.z + mz }, len = Math.hypot(b.x - a.x, b.y - a.y, b.z - a.z); redLine.position.set((a.x + b.x) / 2, (a.y + b.y) / 2, (a.z + b.z) / 2); redLine.scale.set(1, len, 1); redLine.lookAt(b.x, b.y, b.z); redLine.rotateX(Math.PI / 2); redLine.userData.t = clock; wave(b.x, me.y, b.z, '#ff2a3a', 12); } dash = null; }
+    if (dash.t >= dash.dur) { if (dash.chain) me.chainT = .45; if (dash.from && duel.fighting()) duel.strike(dash.red ? (flare > 0 ? 'redFlare' : 'red') : 'step', dash.from, { x: me.x + mx, z: me.z + mz }); if (dash.red) { const a = dash.red, b = { x: me.x + mx, y: me.y + 1.2, z: me.z + mz }, len = Math.hypot(b.x - a.x, b.y - a.y, b.z - a.z); redLine.position.set((a.x + b.x) / 2, (a.y + b.y) / 2, (a.z + b.z) / 2); redLine.scale.set(1, len, 1); redLine.lookAt(b.x, b.y, b.z); redLine.rotateX(Math.PI / 2); redLine.userData.t = clock; wave(b.x, me.y, b.z, '#ff2a3a', 12); } dash = null; }
   } else {
-    const d = moveDir();
-    if (d) { const sprint = keys.has('shift') || d.mag > .85, sp = (sprint ? 15 : 9) * (flare > 0 ? 1.5 : 1); mx = d.x * sp * dt; mz = d.z * sp * dt; me.yaw = Math.atan2(d.x, d.z); me.speed = sp * d.mag; } else me.speed = 0;
+    // Momentum: quick to start, a short glide to stop, looser in the air.
+    const d = moveDir(), sprint = d && (keys.has('shift') || d.mag > .85), sp = (sprint ? 17 : 10.5) * (flare > 0 ? 1.45 : 1);
+    const tx = d ? d.x * sp : 0, tz = d ? d.z * sp : 0, acc = (me.onGround ? (d ? 70 : 46) : 24) * dt;
+    const ex = tx - me.vx, ez = tz - me.vz, el = Math.hypot(ex, ez); if (el > acc && acc > 0) { me.vx += ex / el * acc; me.vz += ez / el * acc; } else if (acc > 0) { me.vx = tx; me.vz = tz; }
+    mx = me.vx * dt; mz = me.vz * dt; me.speed = Math.hypot(me.vx, me.vz); if (d) me.yaw = Math.atan2(d.x, d.z);
   }
-  const moved = slideMove(me.x, me.z, mx, mz, (x, z) => blockedAt(x, z, me.y)); me.x = moved.x; me.z = moved.y;
+  const moved = slideMove(me.x, me.z, mx, mz, (x, z) => blockedAt(x, z, me.y));
+  // Vault: pushing into a wall you can almost reach lifts you onto it, so roofs flow into roofs.
+  const want = Math.hypot(mx, mz), got = Math.hypot(moved.x - me.x, moved.y - me.z); let vaulted = false;
+  if (want > 1e-3 && got < want * .5 && !dash?.knock) {
+    const ux = mx / want, uz = mz / want, top = hAt(me.x + ux * .8, me.z + uz * .8), rise = top - me.y;
+    if (rise > .45 && rise < (me.onGround ? 1.8 : 4.2) && me.vy < 10 && top < 900) { vaulted = true; me.y = top + .02; me.vy = 4; me.x += ux * .55; me.z += uz * .55; wave(me.x, me.y, me.z, '#e9b9ce', 5); gainAse(3); note(988, .1, 'sine', .03); buzz(6); me.shake = Math.max(me.shake, .1); }
+    else if (!dash) { me.vx *= .3; me.vz *= .3; }
+  }
+  if (!vaulted) { me.x = moved.x; me.z = moved.y; }
   me.x = clamp(me.x, 1, WORLD - 1); me.z = clamp(me.z, 1, WORLD - 1);
   duel.update(dt); laserCd = Math.max(0, laserCd - dt); laserPose = Math.max(0, laserPose - dt);
   // Gravity, roofs and the ground. A flare floats a little.
   me.vy -= (flare > 0 ? 34 : 44) * dt; me.y += me.vy * dt;
   let floor = 0; for (const [ox, oz] of [[0, 0], [R * .6, 0], [-R * .6, 0], [0, R * .6], [0, -R * .6]]) floor = Math.max(floor, Math.min(hAt(me.x + ox, me.z + oz), me.y + .45 + Math.max(0, -me.vy * dt)));
-  if (me.y <= floor) { if (!me.onGround && me.vy < -18) { wave(me.x, floor, me.z, floor > 0 ? '#e9b9ce' : '#7ef9ff', 8); buzz(12); } me.y = floor; me.vy = 0; me.onGround = true; me.airJumps = 0; } else me.onGround = false;
+  if (me.y <= floor) { const landing = !me.onGround; if (landing && me.vy < -18) { wave(me.x, floor, me.z, floor > 0 ? '#e9b9ce' : '#7ef9ff', 8); buzz(12); me.shake = Math.max(me.shake, Math.min(.35, -me.vy * .01)); } me.y = floor; me.vy = 0; me.onGround = true; me.airJumps = 0; me.airStep = false; if (landing && me.jumpBuf > 0) { me.jumpBuf = 0; jump(); } } else { if (me.onGround && me.vy <= 0) me.coyote = .12; me.onGround = false; }
   if (me.onGround && me.y > .5 && me.speed > 0) gainAse(dt * 4);
   me.step += dt * me.speed * 1.1;
   // District, threads, the Dojo.
@@ -537,12 +558,20 @@ function stepCars(dt) {
 }
 
 // ── Drawing.
+// Heel sparks and speed lines: the run should feel as fast as it is.
+const TRAIL_N = 90, trailPos = new Float32Array(TRAIL_N * 3).fill(-99), trailVel = new Float32Array(TRAIL_N * 3), trailLife = new Float32Array(TRAIL_N), trailCol = new Float32Array(TRAIL_N * 3), TRAIL_C = ['#7ef9ff', '#e9b9ce', '#ff2a3a'].map(c => new THREE.Color(c));
+let trailT = 0, trailI = 0;
+const trailGeo = new THREE.BufferGeometry(); trailGeo.setAttribute('position', new THREE.BufferAttribute(trailPos, 3)); trailGeo.setAttribute('color', new THREE.BufferAttribute(trailCol, 3));
+const trail = new THREE.Points(trailGeo, new THREE.PointsMaterial({ size: .35, map: glowTex, vertexColors: true, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false })); trail.frustumCulled = false; scene.add(trail);
+const speedLines = Object.assign(document.createElement('div'), { className: 'speed-lines' }); speedLines.setAttribute('aria-hidden', 'true'); document.body.appendChild(speedLines);
 const camPos = new THREE.Vector3(), target = new THREE.Vector3();
 function animate(dt) {
   const decorationDt = reduced ? 0 : dt, phase = reduced ? 0 : clock;
   sky.position.set(me.x, 0, me.z); sky.rotation.y = phase * .001;
   // Persephone's body: a run that leans, a jump that tucks, locs that trail.
-  P.position.set(me.x, me.y, me.z); body.rotation.y = lerp(body.rotation.y, me.yaw, 1) ; P.rotation.y = 0; body.rotation.y = me.yaw;
+  P.position.set(me.x, me.y, me.z); P.rotation.y = 0;
+  { const turn = Math.atan2(Math.sin(me.yaw - me.face), Math.cos(me.yaw - me.face)); me.face += turn * Math.min(1, dt * 16); me.lean = lerp(me.lean, clamp(-turn * me.speed * .05, -.35, .35), Math.min(1, dt * 8)); }
+  body.rotation.y = me.face; body.rotation.z = me.lean;
   const run = me.speed > 0 && me.onGround, sw = run ? Math.sin(me.step) * .9 : 0;
   legL.rotation.x = me.onGround ? sw : -.7; legR.rotation.x = me.onGround ? -sw : .2;
   armL.rotation.x = me.onGround ? -sw * .8 : -2.2; armR.rotation.x = laserPose > 0 ? -1.5 : me.onGround ? sw * .8 : -2.2;
@@ -581,14 +610,22 @@ function animate(dt) {
   const ox = Math.sin(cam.yaw) * Math.cos(cam.pitch), oy = Math.sin(cam.pitch), oz = Math.cos(cam.yaw) * Math.cos(cam.pitch);
   for (let s = 1; s <= 10; s++) { const k = s / 10 * dist; if (roofAt(target.x + ox * k, target.z + oz * k) > target.y + oy * k - .3) { dist = Math.max(1.6, k - .6); break; } }
   camPos.set(target.x + ox * dist, Math.max(.6, target.y + oy * dist), target.z + oz * dist);
-  camera.position.lerp(camPos, Math.min(1, dt * 10)); camera.lookAt(target);
-  cam.fov = lerp(cam.fov, (camera.aspect < 1 ? 72 : 62) + (dash ? 12 : 0) + (flare > 0 ? 6 : 0), Math.min(1, dt * 6)); camera.fov = cam.fov; camera.updateProjectionMatrix();
+  camera.position.lerp(camPos, Math.min(1, dt * 10));
+  if (me.shake > 0 && !reduced) { const k = me.shake * .6; camera.position.x += (Math.random() - .5) * k; camera.position.y += (Math.random() - .5) * k; }
+  camera.lookAt(target); if (!reduced) camera.rotateZ(me.lean * .25);
+  const fast = clamp((me.speed - 9) / 10, 0, 1);
+  cam.fov = lerp(cam.fov, (camera.aspect < 1 ? 72 : 62) + fast * 9 + (dash ? 14 : 0) + (flare > 0 ? 6 : 0), Math.min(1, dt * 6)); camera.fov = cam.fov; camera.updateProjectionMatrix();
+  speedLines.style.opacity = reduced ? 0 : Math.min(.85, fast * .5 + (dash ? .6 : 0)); speedLines.style.setProperty('--sl', dash?.col || (flare > 0 ? '#f2c46d' : '#e9b9ce'));
+  // Sparks off her heels when she really runs.
+  trailT -= dt; if (me.onGround && fast > .5 && trailT <= 0) { trailT = .035; const i = trailI++ % TRAIL_N, c = TRAIL_C[trailI % 3]; trailPos.set([me.x + (Math.random() - .5) * .4, me.y + .1, me.z + (Math.random() - .5) * .4], i * 3); trailVel.set([(Math.random() - .5) * 3, 2 + Math.random() * 3, (Math.random() - .5) * 3], i * 3); trailLife[i] = .45; trailCol.set([c.r, c.g, c.b], i * 3); }
+  for (let i = 0; i < TRAIL_N; i++) if (trailLife[i] > 0) { trailLife[i] -= dt; trailVel[i * 3 + 1] -= 9 * dt; for (let k = 0; k < 3; k++) trailPos[i * 3 + k] += trailVel[i * 3 + k] * dt; if (trailLife[i] <= 0) trailPos[i * 3 + 1] = -99; }
+  trailGeo.attributes.position.needsUpdate = true; trailGeo.attributes.color.needsUpdate = true;
 }
 function resize() { const w = innerWidth, h = innerHeight; cam.dist = w < h ? 10 : 8; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
 addEventListener('resize', resize); resize();
 function loop(now) {
   if (!running) return;
-  const dt = Math.min(.05, (now - last) / 1000); last = now;
+  const dt = Math.max(0, Math.min(.05, (now - last) / 1000)); last = now;
   if (hitstop > 0) hitstop -= dt; else update(dt);
   animate(hitstop > 0 ? 0 : dt);
   renderer.render(scene, camera);
