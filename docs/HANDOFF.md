@@ -1,3 +1,15 @@
+## 10 December 2026 · After the rain: emotional continuity in ÌLÚ (Codex)
+
+Ben requested a Vancouver awning encounter, warmer optional flirtation, “4D” emotional fidelity and publication. Added `xi/awning/` to both the street and rooftop modes: a nearby café prop, 27 finite story paths, callbacks to earlier choices, subtle illustrated gestures, three equally valid invitations, optional synthesized rain and a quiet moment. Choices last only for the current visit. Original fiction; no city-save or CANON acceptance changes. See [RAIN-AWNING.md](RAIN-AWNING.md).
+
+The dialog freezes the simulation, clears held input, contains focus and restores control on exit. Street attention/driving and rooftop duel/airborne gates prevent using it as a combat escape. Browser testing exposed a negative first-frame interval after resume; the street now clamps it, and both modes cancel pending animation frames on pause. Preserved Baracus’s emperor duel and movement pass through `ff9b9d9` (momentum, vaults, chained steps and camera response).
+
+**187 unit tests pass**, with all 27 paths and their remembered details covered. Build, syntax and whitespace checks pass. Chromium street/roof input isolation, save preservation, opt-in sound, focus/Escape/reset, immediate post-dialog step and entry gates pass. 320/390/768px touch, reduced motion, overhead fallback and WebKit entry/choice/exit pass; phone and tablet screenshots inspected. Software rendering/emulation is not real-device or screen-reader certification. Verify the Pages workflow and live routes before claiming release complete.
+
+[Named integrity briefs](reviews/INTEGRITY-BRIEFS.md) are prepared for Baracus / Claude and Neon / Gemini. Their external chats are not connected here; no direct delivery or independent review is claimed.
+
+---
+
 ## 10 December 2026 · Leto’s Trial (Codex)
 
 The user asked for an aura battle alongside Emperor Leto and explicitly requested publication. Added `/xi/battle/`, linked from both the street and Baracus’s rooftops: a three-wave 3D beacon-defense challenge, Spark/Pulse/Disc casts, flash step, timed parry/reflection, stationary recharge, local vow trade-offs, and an earned Golden Path field strike. Four shields, six beacon shields, a three-minute limit, explicit victory/defeat/retry and pause. No guns, city-save writes or CANON acceptance changes. Original palace fiction; details in [LETO-TRIAL.md](LETO-TRIAL.md).

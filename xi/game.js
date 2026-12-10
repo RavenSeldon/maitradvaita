@@ -19,6 +19,8 @@ import { CITY_VOWS, TECHNIQUES, vowById } from './vows.js';
 import { createThirdPerson } from './third-person.js';
 import { ARTS, launchArt, advanceArts } from './projectiles.js';
 import { traceDash } from './motion.js';
+import { mountAwning } from './awning/encounter.js';
+import { createAwningArt } from './awning/art.js';
 
 const $ = s => document.querySelector(s);
 const canvas = $('#city'), g = canvas.getContext('2d');
@@ -27,7 +29,7 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const coarse = matchMedia('(pointer: coarse)').matches;
 const TAU = Math.PI * 2, clamp = (v, a, b) => Math.max(a, Math.min(b, v)), wrap = a => Math.atan2(Math.sin(a), Math.cos(a));
 const SAVE_KEY = 'xi.ilu.save.v1';
-let thirdPerson = null, view3d = false;
+let thirdPerson = null, view3d = false, awning = null;
 const projectiles = []; let selectedArt = 0, castCooldown = 0;
 const worldInput = (x, y) => view3d ? thirdPerson.move(x, y) : { x, y };
 
@@ -90,7 +92,7 @@ const works = Object.fromEntries(city.threads.map(t => [t.id, { title: t.id.repl
 fetch('../data.json').then(r => r.ok ? r.json() : null).then(d => { for (const n of d?.nodes || []) if (works[n.id]) works[n.id] = { title: n.title, summary: n.summary || '' }; }).catch(() => {});
 
 // ── State.
-let W = 0, H = 0, dpr = 1, running = false, started = false, last = 0, time = 0, frame = 0;
+let W = 0, H = 0, dpr = 1, running = false, started = false, last = 0, time = 0, frame = 0, loopFrame = null;
 const cam = { x: city.spawn.x, y: city.spawn.y, zoom: 1, shake: 0 };
 const player = { x: city.spawn.x, y: city.spawn.y, a: -Math.PI / 2, car: null, step: 0, r: 7 };
 let ase = 0, flare = 0, dashCd = 0, dance = 0, boost = 0, hitstop = 0, impact = 0, speedFx = 0, stillCharge = 0, chain = [], cutinT = 0;
@@ -248,8 +250,8 @@ function renderLedger() {
     ${row(`${threadsHeld.size}/13`, 'threads held', save.golden ? 'And the one on no map.' : threadsHeld.size === 13 ? 'All of them. Now look where none were laid.' : 'Keep walking where I left them.')}
   </ul>`;
 }
-function resume() { if (running) return; running = true; last = performance.now(); if (player.car && STATIONS[radioSet.station].bpm) radioSet.start(); requestAnimationFrame(loop); }
-function pause() { running = false; radioSet.stop(); }
+function resume() { if (running) return; running = true; last = performance.now(); if (player.car && STATIONS[radioSet.station].bpm) radioSet.start(); loopFrame = requestAnimationFrame(loop); }
+function pause() { running = false; cancelAnimationFrame(loopFrame); loopFrame = null; radioSet.stop(); }
 let paused = false;
 function togglePause(force) {
   if (!started) return;
@@ -460,6 +462,7 @@ function inputVector() {
   return { x, y, keyboard: !!(x || y) };
 }
 function update(dt) {
+  awning?.tick();
   time += dt;
   castCooldown = Math.max(0, castCooldown - dt);
   advanceArts(projectiles, dt, drones, (x, y, r) => blocked(city, x, y, r, 'okada'), (d, p) => {
@@ -1160,13 +1163,14 @@ function drawArrow() {
 }
 
 function loop(now) {
+  loopFrame = null;
   if (!running) return;
-  const dt = Math.min(.05, (now - last) / 1000); last = now; frame++;
+  const dt = Math.max(0, Math.min(.05, (now - last) / 1000)); last = now; frame++;
   // If the device is struggling, the bloom goes first; the city stays.
   if (bloomOn && frame > 90) { slowFrames = dt > .024 ? slowFrames + 1 : Math.max(0, slowFrames - 1); if (slowFrames > 90) bloomOn = false; }
   impact = Math.max(0, impact - dt);
   if (hitstop > 0) { hitstop -= dt; draw(); } else { update(dt); draw(); } if (frame % 4 === 0) drawMini();
-  requestAnimationFrame(loop);
+  if (running) loopFrame = requestAnimationFrame(loop);
 }
 
 // Third-person presentation shares the existing simulation, pauses and saved progress.
@@ -1182,7 +1186,7 @@ function toggleView(force) {
   draw();
 }
 try {
-  thirdPerson = createThirdPerson({ canvas: $('#city3d'), city, reduced, coarse, onLost: () => {
+  thirdPerson = createThirdPerson({ canvas: $('#city3d'), city, reduced, coarse, decorate: createAwningArt, onLost: () => {
     toggleView(false); $('#btn-view').disabled = true; const lostRenderer = thirdPerson; thirdPerson = null; lostRenderer?.dispose();
     $('#camera-help').textContent = '3D unavailable · overhead play continues';
   } });
@@ -1209,6 +1213,12 @@ lookPad.addEventListener('wheel', e => { if (view3d) { e.preventDefault(); third
 addEventListener('blur', () => { look = null; stick.id = null; stick.mag = stick.dx = stick.dy = 0; ring.classList.remove('on'); });
 addEventListener('pagehide', e => { if (!e.persisted) thirdPerson?.dispose(); });
 
+awning = mountAwning({
+  getPosition: () => player,
+  available: () => started && !paused && !player.car && heat < 1 && $('#map').hidden && $('#ending').hidden,
+  onOpen: () => { paused = true; pause(); keys.clear(); stick.id = null; stick.mag = stick.dx = stick.dy = 0; ring.classList.remove('on'); look = null; },
+  onClose: () => { paused = false; if (!document.hidden) resume(); },
+});
 // Before you walk in: the city is already lit behind the title, drawn once.
 resize(); cam.zoom = Math.min(W, H) < 560 ? .7 : .9; cam.x = city.tower.x; cam.y = city.tower.y + 260; draw(); drawMini();
 cam.x = player.x; cam.y = player.y;
@@ -1217,7 +1227,7 @@ document.body.classList.toggle('touch', coarse);
 $('#controls-hint').textContent = coarse ? 'Left thumb: move. Right thumb: look. ASK: borrow a ride. STEP: flash step.' : 'WASD move · Drag to look · C recenter · V change view · F cast · 1–3 art · Q flash step · X dance · E borrow a ride · Esc pause';
 $('#begin').textContent = threadsHeld.size ? `Walk back in (${threadsHeld.size}/13 held)` : 'Walk in';
 if (save.ending) $('#title-line').textContent = 'The crown remembers you. The city is still yours to walk.';
-window.__xi = { projectiles, castArt, get selectedArt() { return selectedArt; }, get view3d() { return view3d; }, get renderer3d() { return thirdPerson?.inspect(); }, toggleView, city, player, cars, get heat() { return heat; }, set heat(v) { heat = v; renderWheel(); }, threadsHeld, begin, action, toggleMap, update, draw, get job() { return job; }, save, checkRank, radioSet, set crownHour(v) { crownHour = v; }, set whisperAt(v) { whisperAt = v; }, goldenEnding, togglePause, dash, startDance, get ase() { return ase; }, set ase(v) { ase = v; renderAse(); }, get flare() { return flare; }, technique, shockwave, set stillCharge(v) { stillCharge = v; }, get hitstop() { return hitstop; } };
+window.__xi = { awning, projectiles, castArt, get selectedArt() { return selectedArt; }, get view3d() { return view3d; }, get renderer3d() { return thirdPerson?.inspect(); }, toggleView, city, player, cars, get heat() { return heat; }, set heat(v) { heat = v; renderWheel(); }, threadsHeld, begin, action, toggleMap, update, draw, get job() { return job; }, save, checkRank, radioSet, set crownHour(v) { crownHour = v; }, set whisperAt(v) { whisperAt = v; }, goldenEnding, togglePause, dash, startDance, get ase() { return ase; }, set ase(v) { ase = v; renderAse(); }, get flare() { return flare; }, technique, shockwave, set stillCharge(v) { stillCharge = v; }, get hitstop() { return hitstop; } };
 
 // Enable entry only after the city and its input handlers are ready.
 $('#begin').disabled = false;

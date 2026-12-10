@@ -6,6 +6,8 @@
 // The city is the same seeded city as the 2D game (../world.js), lifted: 1 tile = 4 metres, roofs you can stand on.
 // three.js is vendored as one static file (../vendor/three.min.js, MIT). The loop runs only while you play.
 import * as THREE from '../vendor/three.min.js';
+import { mountAwning } from '../awning/encounter.js';
+import { createAwningArt } from '../awning/art.js';
 import { generateCity, districtAt, DISTRICTS, TILE, N, PITCH, BLOCKS, T } from '../world.js';
 import { ARTS, launchArt, advanceArts } from '../projectiles.js';
 import { slideMove } from '../motion.js';
@@ -36,6 +38,8 @@ renderer.setPixelRatio(Math.min(devicePixelRatio || 1, coarse ? 1.5 : 2));
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 $('#stage').appendChild(renderer.domElement);
 const scene = new THREE.Scene();
+const awningArt = createAwningArt({ scene, THREE, scale: S });
+let awning = null;
 const FOG = new THREE.Color('#0b0720');
 scene.background = new THREE.Color('#010103'); scene.fog = new THREE.FogExp2(FOG, coarse ? .016 : .012);
 const camera = new THREE.PerspectiveCamera(62, 1, .1, 600);
@@ -290,6 +294,7 @@ for (let i = 0; i < RAIN_N; i++) { rainPos[i * 6] = Math.random() * 60 - 30; rai
 // ── State and input.
 const me = { x: city.spawn.x * S, y: 0, z: city.spawn.y * S, vy: 0, vx: 0, vz: 0, yaw: -Math.PI / 2, face: -Math.PI / 2, onGround: true, airJumps: 0, speed: 0, step: 0, coyote: 0, jumpBuf: 0, airStep: false, chain: 0, chainT: 0, shake: 0, lean: 0 };
 const cam = { yaw: Math.PI / 2, pitch: .3, dist: innerWidth < innerHeight ? 10 : 8, fov: 62 };
+let loopFrame = null;
 let clock = 0, running = false, started = false, paused = false, last = 0, ase = 0, flare = 0, stepCd = 0, redCd = 0, hitstop = 0, district = '', toastT = 0, dash = null;
 const projectiles = []; let selectedArt = 0, castCooldown = 0;
 // ── 念戦 · the Nen battle (./emperor.js) and her laser. #NOGUNSALLOWED #LASERSMUST: light only.
@@ -460,9 +465,10 @@ function begin() {
   setTimeout(() => say('Avalokiteśvara', '#51dbea', held.size ? `Persephone. You already hold ${held.size} of 13; the city remembers from the flat side too.` : 'Persephone, on the Long Street. The roofs are low in the market and high at the heart. Jump twice to step on the sky.', 6000), 900);
   resume();
 }
-function resume() { if (running) return; running = true; last = performance.now(); requestAnimationFrame(loop); }
-function togglePause(force) { if (!started) return; paused = force ?? !paused; $('#pause').hidden = !paused; if (paused) running = false; else resume(); }
-document.addEventListener('visibilitychange', () => { if (document.hidden) running = false; else if (started && !paused) resume(); });
+function resume() { if (running) return; running = true; last = performance.now(); loopFrame = requestAnimationFrame(loop); }
+function pause() { running = false; cancelAnimationFrame(loopFrame); loopFrame = null; }
+function togglePause(force) { if (!started) return; paused = force ?? !paused; $('#pause').hidden = !paused; if (paused) pause(); else resume(); }
+document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); else if (started && !paused) resume(); });
 
 // ── Simulation.
 const R = .38;
@@ -471,6 +477,7 @@ function blockedAt(x, z, y) {
   return false;
 }
 function update(dt) {
+  awning?.tick();
   clock += dt; updateArts(dt); stepCd = Math.max(0, stepCd - dt); me.coyote = Math.max(0, me.coyote - dt); me.jumpBuf = Math.max(0, me.jumpBuf - dt); me.chainT = Math.max(0, me.chainT - dt); me.shake = Math.max(0, me.shake - dt * 1.6); redCd = Math.max(0, redCd - dt);
   if (flare > 0) { flare = Math.max(0, flare - dt); if (!flare) say('', '', 'The flare settles. Àṣẹ fills again with every roof you run.', 2600); }
   if (keys.has('arrowleft')) cam.yaw += dt * 2.2; if (keys.has('arrowright')) cam.yaw -= dt * 2.2;
@@ -566,6 +573,7 @@ const trail = new THREE.Points(trailGeo, new THREE.PointsMaterial({ size: .35, m
 const speedLines = Object.assign(document.createElement('div'), { className: 'speed-lines' }); speedLines.setAttribute('aria-hidden', 'true'); document.body.appendChild(speedLines);
 const camPos = new THREE.Vector3(), target = new THREE.Vector3();
 function animate(dt) {
+  awningArt.render();
   const decorationDt = reduced ? 0 : dt, phase = reduced ? 0 : clock;
   sky.position.set(me.x, 0, me.z); sky.rotation.y = phase * .001;
   // Persephone's body: a run that leans, a jump that tucks, locs that trail.
@@ -624,17 +632,24 @@ function animate(dt) {
 function resize() { const w = innerWidth, h = innerHeight; cam.dist = w < h ? 10 : 8; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
 addEventListener('resize', resize); resize();
 function loop(now) {
+  loopFrame = null;
   if (!running) return;
   const dt = Math.max(0, Math.min(.05, (now - last) / 1000)); last = now;
   if (hitstop > 0) hitstop -= dt; else update(dt);
   animate(hitstop > 0 ? 0 : dt);
   renderer.render(scene, camera);
-  requestAnimationFrame(loop);
+  if (running) loopFrame = requestAnimationFrame(loop);
 }
 
+awning = mountAwning({
+  getPosition: () => ({ x: me.x / S, y: me.z / S }),
+  available: () => started && !paused && !duel.active() && me.onGround && me.y < 1,
+  onOpen: () => { paused = true; pause(); keys.clear(); stick.id = null; stick.mag = stick.dx = stick.dy = 0; ring.classList.remove('on'); look.id = null; },
+  onClose: () => { paused = false; if (!document.hidden) resume(); },
+});
 // Before you begin: the city, lit, from a slow angle on the street.
 cam.yaw = 0; me.yaw = Math.PI; cam.pitch = .22; animate(0.016); camera.position.copy(camPos); camera.lookAt(target); renderer.render(scene, camera);
 $('#controls-hint').textContent = coarse ? 'Left thumb: run. Right thumb: look. JUMP twice to step on the sky. STEP: flash step. 赤光: red light (40 Àṣẹ). Full Àṣẹ: JUMP in the air to flare.' : 'WASD run · drag to look · Space jump, again to sky-step · Shift sprint · Q flash step · R red light · F cast · 1–3 art · G flare · Esc pause';
 renderHud();
 $('#begin').disabled = false; $('#begin').removeAttribute('aria-busy'); $('#begin').textContent = held.size ? `Run back in (${held.size}/13 held)` : 'Run in';
-window.__p = { duel, fireLaser, projectiles, castArt, lanterns, me, cam, city, jump, flashStep, redLight, flareUp, begin, set ase(v) { ase = v; renderHud(); }, get ase() { return ase; }, held, togglePause, threadObjs, take };
+window.__p = { awning, duel, fireLaser, projectiles, castArt, lanterns, me, cam, city, jump, flashStep, redLight, flareUp, begin, set ase(v) { ase = v; renderHud(); }, get ase() { return ase; }, held, togglePause, threadObjs, take };
