@@ -19,3 +19,11 @@ Street casts draw attention and temporarily interrupt Wardens; existing vow mult
 Preserved Baracus commit `656693e`, rooftop physics/character/assets and the existing 2D rules. Reused the newer shared library, removed Codex's duplicate r170 copy, linked both routes and replaced an unsupported “Crowned CANON” presentation assertion with descriptive character copy. The author's creative direction is acknowledged; formal records are unchanged.
 
 Checks: `npm test`, `npm run build`, `node scripts/check-city-3d.mjs`, `node scripts/check-aura-projectiles.mjs`. All 168 unit tests pass; both browser scripts pass. Camera and projectile unit tests cover orientation, walls, costs, speed, range, collision tunnelling and distinct targets. Browser checks cover desktop/touch movement, camera, vehicles, pause, saved threads, Dojo stair, both renderers and WebGL failure. Browser emulation/software GL is not a real-phone performance measurement. Publish only after checking the complete shared checkout and Pages result.
+
+## Stronger flash step
+
+Follow-up request: “KILLUASTEPHARDER”. Street step reaches 210 world units (280 during flare), with 0.4 s cooldown (0.13 s during flare), then applies the existing vow multipliers. Stand Your Ground still blocks the ordinary step; Still, then Swift still spends its 50 aura. Seven afterimages mark the path. Every 4 units checks collision, including the longest enhanced step.
+
+Rooftop step travels 13 m in 0.11 s (19 m in flare), with 0.38/0.15 s cooldown. Red Light travels 30 m in 0.16 s and keeps its existing 40-aura cost outside flare. Rooftop movement now substeps every 0.25 m, and the last dash frame uses only its remaining duration. Neither fast movement nor frame timing permits clipping through a wall or excess distance.
+
+Follow-up validation: all 172 unit tests pass; `node scripts/check-flash-step.mjs` verifies exact street/roof distances, the Anchor restriction and Red Light cost in a browser.

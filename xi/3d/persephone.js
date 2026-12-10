@@ -8,6 +8,7 @@
 import * as THREE from '../vendor/three.min.js';
 import { generateCity, districtAt, DISTRICTS, TILE, N, PITCH, BLOCKS, T } from '../world.js';
 import { ARTS, launchArt, advanceArts } from '../projectiles.js';
+import { slideMove } from '../motion.js';
 import { projectSigils } from '../../src/app/project-sigils.js';
 
 const $ = s => document.querySelector(s);
@@ -384,16 +385,16 @@ function moveDir() {
 function flashStep() {
   if (!started || paused || stepCd > 0) return;
   const d = moveDir() || { x: Math.sin(me.yaw), z: Math.cos(me.yaw) }, L = Math.hypot(d.x, d.z) || 1, dx = d.x / L, dz = d.z / L;
-  me.yaw = Math.atan2(dx, dz); dash = { t: 0, dur: .14, dx: dx * (flare > 0 ? 14 : 9), dz: dz * (flare > 0 ? 14 : 9), col: '#7ef9ff' };
-  stepCd = flare > 0 ? .18 : .45; note(1320, .07, 'sine', .03); note(1980, .09, 'sine', .02, .03); buzz(8); gainAse(2);
+  me.yaw = Math.atan2(dx, dz); dash = { t: 0, dur: .11, dx: dx * (flare > 0 ? 19 : 13), dz: dz * (flare > 0 ? 19 : 13), col: '#7ef9ff' };
+  stepCd = flare > 0 ? .15 : .38; note(1320, .07, 'sine', .03); note(1980, .09, 'sine', .02, .03); buzz(8); gainAse(2);
 }
 function redLight() {
   if (!started || paused || redCd > 0) return;
   if (ase < 40 && flare <= 0) { say('', '', '<b style="color:#ff2a3a">赤光</b>Red light needs 40 Àṣẹ. Run the roofs, take the threads.', 2400); return; }
   if (flare <= 0) ase -= 40;
   const d = moveDir() || { x: Math.sin(me.yaw), z: Math.cos(me.yaw) }, L = Math.hypot(d.x, d.z) || 1, dx = d.x / L, dz = d.z / L;
-  me.yaw = Math.atan2(dx, dz); const len = 22;
-  dash = { t: 0, dur: .2, dx: dx * len, dz: dz * len, col: '#ff2a3a', red: { x: me.x, y: me.y + 1.2, z: me.z } };
+  me.yaw = Math.atan2(dx, dz); const len = 30;
+  dash = { t: 0, dur: .16, dx: dx * len, dz: dz * len, col: '#ff2a3a', red: { x: me.x, y: me.y + 1.2, z: me.z } };
   me.vy = Math.max(me.vy, 2); redCd = .9; hitstop = reduced ? 0 : .08;
   cutIn('TECHNIQUE · REDLIGHT', 'RED LIGHT · 赤光', 'A line of red light, drawn in one breath.', '#ff2a3a');
   note(196, .3, 'sawtooth', .03); note(392, .35, 'square', .02, .04); buzz([15, 20, 30]);
@@ -431,14 +432,14 @@ function update(dt) {
   // Moving: run, sprint, or the dash in progress.
   let mx = 0, mz = 0;
   if (dash) {
-    const k = Math.min(1, dt / dash.dur); mx = dash.dx * k; mz = dash.dz * k; dash.t += dt;
+    const k = Math.min(dash.dur - dash.t, dt) / dash.dur; mx = dash.dx * k; mz = dash.dz * k; dash.t += dt;
     if (Math.random() < .7) ghostAt(me.x, me.y, me.z, me.yaw, dash.col);
     if (dash.t >= dash.dur) { if (dash.red) { const a = dash.red, b = { x: me.x + mx, y: me.y + 1.2, z: me.z + mz }, len = Math.hypot(b.x - a.x, b.y - a.y, b.z - a.z); redLine.position.set((a.x + b.x) / 2, (a.y + b.y) / 2, (a.z + b.z) / 2); redLine.scale.set(1, len, 1); redLine.lookAt(b.x, b.y, b.z); redLine.rotateX(Math.PI / 2); redLine.userData.t = clock; wave(b.x, me.y, b.z, '#ff2a3a', 12); } dash = null; }
   } else {
     const d = moveDir();
     if (d) { const sprint = keys.has('shift') || d.mag > .85, sp = (sprint ? 15 : 9) * (flare > 0 ? 1.5 : 1); mx = d.x * sp * dt; mz = d.z * sp * dt; me.yaw = Math.atan2(d.x, d.z); me.speed = sp * d.mag; } else me.speed = 0;
   }
-  if (!blockedAt(me.x + mx, me.z, me.y)) me.x += mx; if (!blockedAt(me.x, me.z + mz, me.y)) me.z += mz;
+  const moved = slideMove(me.x, me.z, mx, mz, (x, z) => blockedAt(x, z, me.y)); me.x = moved.x; me.z = moved.y;
   me.x = clamp(me.x, 1, WORLD - 1); me.z = clamp(me.z, 1, WORLD - 1);
   // Gravity, roofs and the ground. A flare floats a little.
   me.vy -= (flare > 0 ? 34 : 44) * dt; me.y += me.vy * dt;

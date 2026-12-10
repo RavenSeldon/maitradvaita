@@ -18,6 +18,7 @@ import { createRadio, STATIONS } from './sound.js';
 import { CITY_VOWS, TECHNIQUES, vowById } from './vows.js';
 import { createThirdPerson } from './third-person.js';
 import { ARTS, launchArt, advanceArts } from './projectiles.js';
+import { traceDash } from './motion.js';
 
 const $ = s => document.querySelector(s);
 const canvas = $('#city'), g = canvas.getContext('2d');
@@ -342,10 +343,14 @@ function dash() {
   const m = Math.hypot(dx, dy); dx /= m; dy /= m; player.a = Math.atan2(dy, dx);
   // Still, then Swift: stand still with half your Àṣẹ and the next step goes three times as far, and lands.
   const swift = stillCharge >= 1.5 && ase >= 50 && rankOf(score()) >= 2;
-  const dist = (flare > 0 ? 210 : 150) * vow.stepRange * (swift ? 3 : 1);
+  const dist = (flare > 0 ? 280 : 210) * vow.stepRange * (swift ? 3 : 1);
   speedFx = .45;
-  for (let i = 0; i < 12; i++) { const nx = player.x + dx * dist / 12, ny = player.y + dy * dist / 12; if (blocked(city, nx, ny, player.r, 'foot')) break; player.x = nx; player.y = ny; if (i % 3 === 0) ghosts.push({ x: player.x, y: player.y, a: player.a, t: time - (12 - i) * .012 }); }
-  dashCd = (flare > 0 ? .16 : .5) * vow.stepCd; cam.shake = reduced ? 0 : 3; buzz(8);
+  let lastGhost = -1;
+  const end = traceDash(player.x, player.y, dx * dist, dy * dist, (x, y) => blocked(city, x, y, player.r, 'foot'), 4, (x, y, progress) => {
+    const band = Math.floor(progress * 7); if (band !== lastGhost) { lastGhost = band; ghosts.push({ x, y, a: player.a, t: time - (1 - progress) * .18 }); }
+  });
+  player.x = end.x; player.y = end.y;
+  dashCd = (flare > 0 ? .13 : .4) * vow.stepCd; cam.shake = reduced ? 0 : 3; buzz(8);
   if (swift) { ase -= 50; stillCharge = 0; heat = Math.max(0, heat - 1); renderWheel(); technique('swift'); shockwave(player.x, player.y, 220); }
   // Three Steps, One Flash: three steps inside 1.2 seconds, and the third one cracks the air.
   chain = chain.filter(t => time - t < 1.2); chain.push(time);

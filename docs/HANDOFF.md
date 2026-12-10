@@ -1,3 +1,9 @@
+## 10 December 2026 · Stronger flash step (Codex follow-up)
+
+The user requested a harder flash step after the 3D/projectile release. Street reach is now 210/280 units (ordinary/flare), with existing vow multipliers and costs. Rooftop flash step is 13/19 m in 0.11 s; Red Light is 30 m in 0.16 s, retaining 40 aura outside flare. Added sampled movement to prevent wall tunnelling and capped the final dash frame to its remaining duration. **172 unit tests pass**, plus `check-flash-step.mjs`: exact ranges, Anchor restriction and Red Light cost. See [THIRD-PERSON.md](THIRD-PERSON.md).
+
+---
+
 ## 10 December 2026 · Third-person streets, rooftop seam and aura projectiles (Codex + Baracus)
 
 The user requested more 3D and explicitly no guns, with projectiles at different speeds. `/xi/` now defaults to a real third-person street view, with orbit/recenter camera, mobile movement/look, a Black original avatar and crimson lights under moving black starfields. The overhead view remains available, including automatic WebGL failure fallback. Preserved Baracus’s rooftop commit `656693e` at `/xi/3d/`, added reciprocal entry links and consolidated both renderers onto the existing Three.js r187 MIT copy.
