@@ -62,3 +62,14 @@ in XI. Genre and mood borrowed from crime-world games; every name, map, vehicle,
 - No WebGL: `#nogl` sends you to the 2D city. The loop stops on pause and on a hidden tab.
 - Room XI on #/expansions now has a second door, "Run it in 3D · Persephone".
 - Verified: headless Chrome (software GL) at 390×844 and 1440×900, no page errors. Not verified: a real phone's frame rate, audio by ear.
+
+## 念戦 · Nen battle: Persephone against Ọba Ayérayé (Baracus, Dec 10)
+
+Ben: "#CHALLENGE (#NENBATTLE) … help #EMPERORLETO MOG", then "#NOGUNSALLOWED but #LASERSMUST". Codex read the first as fighting *alongside* Leto and built Leto's Trial (`xi/battle/`, see LETO-TRIAL.md). This is the other reading, a duel *against* a Leto-spirited figure, and the two live side by side. The opponent is original: **Ọba Ayérayé, the Long Emperor** (Yoruba *ọba* "king", *ayérayé* "everlasting"), a seated colossus of black robe and gold ribs, a closed gold mask whose eyes open at the second breath, a crown of nine still flames, a halo of turning words (道 愛 如 實 不 二 無 為 空 念 時 忍), and thirteen threads from his hands to the rim of the water and the sky. No book or film design is used.
+
+- `xi/3d/emperor.js` owns the duel; `persephone.js` calls it. Start with **念 DUEL** (or B). The arena is the lagoon's open water.
+- His lasers: *Prescience* (gold pillars where you are about to be), *The Golden Path* (a sweeping beam; in later breaths a second, higher red one turning the other way, so jump one and stay under the other), *The Eye of Years* (a beam from the mask that follows you, slower than a sprint). Three breaths, set by how much of his hold is left.
+- Her answers: LASER (L, 10 Àṣẹ, auto-aimed at him in the duel, at lanterns or ahead outside it), RED LIGHT through the seat, flash steps through him, and the shared Spark/Pulse/Disc arts. Dashing dodges. Three hearts; a hit knocks her back and costs Àṣẹ.
+- A loss is "walk it again". A win sets `persephone.emperor` in the shared save; nothing else is written.
+- No guns anywhere; a test fails if one is named.
+- Verified in headless Chrome (software GL) at 390×844 and 1440×900: intro, every attack, laser and red-light hits, all three breaths, win and loss screens, leaving; no page errors. Not verified: a real phone's frame rate, how hard it feels with thumbs, audio by ear.

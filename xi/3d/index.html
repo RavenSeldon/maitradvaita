@@ -24,6 +24,7 @@
     <div class="hud-right">
       <div class="hud-threads" title="Threads held"><span aria-hidden="true">✦</span> <span id="threads-count">0 / 13</span></div>
       <div id="ase" class="hud-ase" role="meter" aria-label="Àṣẹ" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span>ÀṢẸ</span><i><b></b></i></div>
+      <button id="btn-duel" class="hud-duel" aria-label="Nen battle: call the Long Emperor">念 DUEL</button>
       <button id="btn-pause" class="hud-pause" aria-label="Pause">❚❚</button>
     </div>
   </header>
@@ -33,11 +34,16 @@
   <div class="aura-arts" aria-label="Aura projectiles"><button id="btn-art">1 · SPARK ↻</button><button id="btn-cast">CAST · 12 ÀṢẸ</button><small id="art-cost"></small></div>
 
   <div class="hud-buttons three-buttons">
+    <button id="btn-laser" class="btn small" aria-label="Laser: a line of red light">LASER</button>
     <button id="btn-red" class="btn small red" aria-label="Red light dash">赤光</button>
     <button id="btn-step" class="btn small" aria-label="Flash step">STEP</button>
     <button id="btn-jump" class="btn big" aria-label="Jump; again in the air for a sky step">JUMP</button>
   </div>
 
+  <div id="duel-hud" class="duel-hud" hidden aria-label="Nen battle"><div class="duel-name"><small>THE LONG EMPEROR · HIS HOLD</small><strong>ỌBA AYÉRAYÉ</strong></div><div id="duel-bar" class="duel-bar" aria-hidden="true"><b></b></div><div class="duel-me"><span>PERSEPHONE</span><span id="duel-hearts" class="duel-hearts"></span></div></div>
+  <div id="duel-flash" class="duel-flash" aria-hidden="true"></div>
+  <div id="duel-title" class="duel-title" aria-live="polite"><small>念戦 · NEN BATTLE</small><strong class="red">PERSEPHONE</strong><em>versus</em><strong class="gold">ỌBA AYÉRAYÉ</strong><span>The Long Emperor. He has seen every road you might run. He holds every thread.</span></div>
+  <section id="duel-end" class="overlay" hidden><div class="panel"><small class="eyebrow"></small><h2></h2><p></p><button id="duel-again" class="begin">Again</button> <button id="duel-leave" class="ghost">Back to the roofs</button></div></section>
   <div id="thread-card" class="thread-card" role="dialog" aria-label="A thread, held"></div>
   <a id="dojo-door" class="dojo-door" href="../../#/node/motif-stillpoint-dojo"><small>ROOFTOP 01 · AFTER HOURS</small><strong>Stillpoint Dojo</strong><span>Spar on this roof ↗ Three vows, three rounds. The city keeps your place.</span></a>
   <div id="cutin" class="cutin" aria-live="polite"><div class="cutin-band"><svg class="cutin-face" viewBox="0 0 120 120" aria-hidden="true"><defs><radialGradient id="pf" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#fff3d6"/><stop offset=".5" stop-color="var(--cut, #ff2a3a)"/><stop offset="1" stop-color="#1a0610"/></radialGradient></defs><circle cx="60" cy="60" r="56" fill="url(#pf)" opacity=".4"/><path d="M20 118c4-28 19-42 40-42s36 14 40 42Z" fill="#0d0a14"/><path d="M48 104l12-22 12 22" stroke="#ff2a3a" stroke-width="2.5" fill="none"/><ellipse cx="60" cy="58" rx="22" ry="26" fill="#5b3a26"/><path d="M36 60h48" stroke="#7ef9ff" stroke-width="5" stroke-linecap="round"/><path d="M30 52c-2-20 12-34 30-34s32 14 30 34c-4-10-10-16-14-18 2 6 1 10 1 10-6-8-12-11-17-12-5 1-11 4-17 12 0 0-1-4 1-10-4 2-10 8-14 18Z" fill="#160c08"/><g fill="#e9b9ce"><circle cx="30" cy="54" r="2.4"/><circle cx="36" cy="40" r="2.4"/><circle cx="48" cy="28" r="2.4"/><circle cx="72" cy="28" r="2.4"/><circle cx="84" cy="40" r="2.4"/><circle cx="90" cy="54" r="2.4"/></g><path d="M44 22q16-10 32 0" stroke="#f2c46d" stroke-width="3" fill="none"/><circle cx="38" cy="70" r="2" fill="#f2c46d"/><circle cx="82" cy="70" r="2" fill="#f2c46d"/></svg><div class="cutin-text"><small></small><strong></strong><em></em></div></div></div>

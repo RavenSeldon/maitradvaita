@@ -93,3 +93,14 @@ test('the 3D city: Persephone page, vendored three.js with its licence, and shar
   assert.match(engine, /'xi\.ilu\.save\.v1'/, 'threads held in 3D are held in 2D');
   assert.match(readFileSync(new URL('../src/app/expansions.js', root), 'utf8'), /\.\/xi\/3d\//, 'Room XI opens the 3D city too');
 });
+
+test('the Nen battle is light only: no guns, lasers on both sides, an original opponent', async () => {
+  const root = new URL('../xi/', import.meta.url);
+  const duel = readFileSync(new URL('3d/emperor.js', root), 'utf8'), engine = readFileSync(new URL('3d/persephone.js', root), 'utf8');
+  assert.doesNotMatch(duel + engine, /\b(gun|guns|pistol|rifle|bullet|ammo)\b/i, '#NOGUNSALLOWED');
+  assert.match(engine, /function fireLaser/); assert.match(duel, /eyeOfYears|sweep|prescience/);
+  const { STRIKES, EMPEROR } = await import('../xi/3d/emperor.js');
+  assert.equal(EMPEROR.name, 'ỌBA AYÉRAYÉ');
+  assert.ok(STRIKES.red > STRIKES.laser && STRIKES.laser > 0, 'red light lands harder than a laser');
+  assert.ok(Object.values(STRIKES).every(v => v > 0 && v < .2), 'no single move ends the fight');
+});

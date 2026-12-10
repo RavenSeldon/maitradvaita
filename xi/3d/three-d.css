@@ -4,10 +4,10 @@
 #pad { width: 50%; }
 #look { position: fixed; right: 0; top: 64px; bottom: 0; width: 50%; z-index: 2; touch-action: none; cursor: grab; }
 #look:active { cursor: grabbing; }
-.three-buttons { grid-template-columns: auto auto; }
-.three-buttons .btn.big { grid-column: 2; grid-row: 1 / span 2; color: #fff3d6; border-color: rgba(233,185,206,.8); }
-.three-buttons #btn-red { grid-column: 1; grid-row: 1; color: #ff5a64; border-color: rgba(255,42,58,.7); font-size: .8rem; }
-.three-buttons #btn-step { grid-column: 1; grid-row: 2; color: var(--cyan); border-color: rgba(126,249,255,.6); }
+.three-buttons { grid-template-columns: auto auto auto; }
+.three-buttons .btn.big { grid-column: 3; grid-row: 1 / span 2; color: #fff3d6; border-color: rgba(233,185,206,.8); }
+.three-buttons #btn-red { grid-column: 2; grid-row: 1; color: #ff5a64; border-color: rgba(255,42,58,.7); font-size: .8rem; }
+.three-buttons #btn-step { grid-column: 2; grid-row: 2; color: var(--cyan); border-color: rgba(126,249,255,.6); }
 .three-buttons #btn-red.ready { box-shadow: 0 0 26px rgba(255,42,58,.8); background: radial-gradient(circle at 40% 35%, rgba(255,42,58,.35), rgba(10,9,30,.8) 70%); }
 .three-buttons #btn-jump.flare { color: #fff3d6; border-color: var(--gold); box-shadow: 0 0 30px rgba(242,196,109,.7); }
 .persephone-name { font-size: clamp(2.4rem, min(12vw, 8.5vh), 4.4rem) !important; letter-spacing: .08em !important; background: linear-gradient(180deg, #fff3d6 5%, #e9b9ce 45%, #ff2a3a 80%, #7ef9ff) !important; -webkit-background-clip: text !important; background-clip: text !important; }
@@ -17,3 +17,36 @@
 @media (max-width: 640px) { .hud-district, body.driving .hud-district { top: calc(3.4rem + var(--safe-t)); } .toast { bottom: calc(8.6rem + var(--safe-b)); } }
 
 .trial-door { position: fixed; z-index: 5; top: calc(3.8rem + env(safe-area-inset-top,0px)); left: .7rem; padding: .6rem; border: 1px solid #aa7b45; background: #0b0711db; font: .62rem "Space Mono",monospace; color: #ffd07a; text-decoration: none; }
+/* 念戦 · the Nen battle (Baracus, Dec 10). Gold for him, red light for her. */
+.three-buttons #btn-laser { grid-column: 1; grid-row: 2; color: #ffd2d6; border-color: rgba(255,42,58,.9); background: radial-gradient(circle at 40% 35%, rgba(255,42,58,.4), rgba(10,9,30,.85) 70%); font-size: .58rem; letter-spacing: .04em; }
+.hud-duel { height: 2.2rem; padding: 0 .7rem; border: 1px solid rgba(242,196,109,.75); background: linear-gradient(90deg, rgba(242,196,109,.22), rgba(255,42,58,.18)); color: #fff3d6; font-size: .72rem; font-weight: 700; letter-spacing: .08em; box-shadow: 0 0 18px rgba(242,196,109,.35); }
+body.duel .hud-duel { border-color: rgba(255,255,255,.4); background: rgba(10,9,30,.7); }
+body.duel .hud-district, body.duel .aura-arts small { visibility: hidden !important; }
+.duel-hud[hidden] { display: none; }
+.duel-hud { position: fixed; z-index: 6; left: 50%; top: calc(3.4rem + var(--safe-t)); transform: translateX(-50%); width: min(560px, calc(100% - 1.6rem)); display: grid; gap: .3rem; pointer-events: none; text-align: center; }
+.duel-name small { display: block; font-size: .58rem; letter-spacing: .3em; color: #e7c98e; }
+.duel-name strong { font-family: Megrim, 'Space Mono', monospace; font-size: clamp(1.2rem, 5vw, 1.8rem); letter-spacing: .16em; color: #ffe7ae; text-shadow: 0 0 18px rgba(242,196,109,.9); }
+.duel-bar { height: 9px; border: 1px solid rgba(242,196,109,.8); background: rgba(10,6,2,.7); clip-path: polygon(1% 0, 100% 0, 99% 100%, 0 100%); box-shadow: 0 0 18px rgba(242,196,109,.4); }
+.duel-bar b { display: block; height: 100%; width: 100%; background: linear-gradient(90deg, #fff3d6, #f2c46d 40%, #c98a2a); box-shadow: 0 0 12px #f2c46d; transition: width .25s; }
+.duel-hud[data-phase="3"] .duel-bar b { background: linear-gradient(90deg, #fff3d6, #ff7a4a 40%, #ff2a3a); }
+.duel-me { display: flex; justify-content: center; gap: .6rem; align-items: center; font-size: .62rem; letter-spacing: .28em; color: #ffb3ba; }
+.duel-hearts { display: inline-flex; gap: .3rem; }
+.duel-hearts i { width: 10px; height: 10px; transform: rotate(45deg); border: 1px solid #ff2a3a; }
+.duel-hearts i.on { background: #ff2a3a; box-shadow: 0 0 10px #ff2a3a; }
+.duel-flash { position: fixed; inset: 0; z-index: 8; pointer-events: none; opacity: 0; background: radial-gradient(ellipse at center, transparent 35%, rgba(255,42,58,.55)); }
+.duel-flash.on { animation: duelflash .6s ease-out; }
+@keyframes duelflash { from { opacity: 1; } to { opacity: 0; } }
+.duel-title { position: fixed; inset: 0; z-index: 9; pointer-events: none; display: grid; place-content: center; text-align: center; gap: .2rem; opacity: 0; padding: 1rem; }
+.duel-title.on { animation: dueltitle 3.4s ease both; }
+.duel-title small { font-size: .7rem; letter-spacing: .5em; color: #e7c98e; }
+.duel-title strong { font-family: Megrim, 'Space Mono', monospace; font-size: clamp(2rem, 11vw, 5rem); letter-spacing: .12em; line-height: 1; }
+.duel-title strong.red { color: #ffd6da; text-shadow: 0 0 24px #ff2a3a, 0 0 60px rgba(255,42,58,.6); }
+.duel-title strong.gold { color: #ffe7ae; text-shadow: 0 0 24px #f2c46d, 0 0 60px rgba(242,196,109,.6); }
+.duel-title em { font-family: Georgia, serif; font-style: italic; color: #fff3d6; opacity: .8; }
+.duel-title span { max-width: 32rem; margin: .6rem auto 0; font-size: .78rem; color: #f5e6c8; }
+@keyframes dueltitle { 0% { opacity: 0; transform: scale(1.15); letter-spacing: .4em; } 15%, 75% { opacity: 1; transform: none; } 100% { opacity: 0; transform: scale(.96); } }
+#duel-end .panel small { display: block; margin-bottom: .4rem; color: #e7c98e; letter-spacing: .2em; font-size: .65rem; }
+#duel-end .panel p { font-family: Georgia, serif; font-style: italic; }
+@media (max-width: 640px) { .hud-duel { height: 2rem; padding: 0 .45rem; font-size: .62rem; } .duel-hud { top: calc(3.1rem + var(--safe-t)); } }
+@media (prefers-reduced-motion: reduce) { .duel-title.on { animation-duration: .01s; } }
+body.duel .trial-door { display: none; }

@@ -9,6 +9,7 @@ import * as THREE from '../vendor/three.min.js';
 import { generateCity, districtAt, DISTRICTS, TILE, N, PITCH, BLOCKS, T } from '../world.js';
 import { ARTS, launchArt, advanceArts } from '../projectiles.js';
 import { slideMove } from '../motion.js';
+import { createDuel } from './emperor.js';
 import { projectSigils } from '../../src/app/project-sigils.js';
 
 const $ = s => document.querySelector(s);
@@ -291,11 +292,42 @@ const me = { x: city.spawn.x * S, y: 0, z: city.spawn.y * S, vy: 0, yaw: -Math.P
 const cam = { yaw: Math.PI / 2, pitch: .3, dist: innerWidth < innerHeight ? 10 : 8, fov: 62 };
 let clock = 0, running = false, started = false, paused = false, last = 0, ase = 0, flare = 0, stepCd = 0, redCd = 0, hitstop = 0, district = '', toastT = 0, dash = null;
 const projectiles = []; let selectedArt = 0, castCooldown = 0;
+// ── 念戦 · the Nen battle (./emperor.js) and her laser. #NOGUNSALLOWED #LASERSMUST: light only.
+let laserCd = 0, laserPose = 0;
+const duel = createDuel({ THREE, scene, S, U, N, PITCH, heightAt, glowTex, reduced, coarse, me, $,
+  note: (...a) => note(...a), buzz: ms => buzz(ms), say: (...a) => say(...a), cutIn: (...a) => cutIn(...a), wave: (...a) => wave(...a),
+  gainAse: n => gainAse(n), getAse: () => ase, setAse: v => { ase = v; renderHud(); }, hitstop: t => { if (!reduced) hitstop = Math.max(hitstop, t); },
+  dashing: () => !!dash && !dash.knock, knock: (dx, dz) => { dash = { t: 0, dur: .2, dx: dx * .6, dz: dz * .6, col: '#ff2a3a', knock: true }; },
+  onWin: () => { try { const cur = JSON.parse(localStorage.getItem(SAVE_KEY) || '{}'); localStorage.setItem(SAVE_KEY, JSON.stringify({ ...cur, persephone: { ...(cur.persephone || {}), seen: true, emperor: true } })); } catch {} ase = 100; renderHud(); } });
+const laserMat = (color, opacity) => new THREE.MeshBasicMaterial({ color, transparent: true, opacity, blending: THREE.AdditiveBlending, depthWrite: false });
+const beamGeo = r => { const g = new THREE.CylinderGeometry(r, r, 1, 10, 1, true); g.translate(0, .5, 0); g.rotateX(Math.PI / 2); return g; };
+const laser = new THREE.Group(), laserCore = new THREE.Mesh(beamGeo(.08), laserMat('#fff0f0', 0)), laserGlow = new THREE.Mesh(beamGeo(.38), laserMat('#ff2a3a', 0));
+laser.add(laserCore, laserGlow); laser.userData.t = -9; scene.add(laser);
+const laserHit = glowSprite('#ff2a3a', 5, 0); scene.add(laserHit);
+const angD = (a, b) => Math.atan2(Math.sin(a - b), Math.cos(a - b));
+function fireLaser() {
+  if (!started || paused || laserCd > 0) return;
+  const cost = flare > 0 ? 0 : 10;
+  if (ase < cost) { say('', '', '<b style="color:#ff2a3a">LASER</b>A line of light costs 10 Àṣẹ. Run a roof, sky-step, or hold a thread.', 2200); return; }
+  let to = duel.laserTarget(), lantern = null;
+  if (!to) {
+    let bd = 46; for (const l of lanterns) { const lx = l.x * S, lz = l.y * S, d = Math.hypot(lx - me.x, lz - me.z); if (d < bd && Math.abs(angD(Math.atan2(lx - me.x, lz - me.z), me.yaw)) < .6) { bd = d; lantern = l; } }
+    if (lantern) to = new THREE.Vector3(lantern.x * S, lantern.altitude, lantern.y * S);
+    else { const fx = Math.sin(me.yaw), fz = Math.cos(me.yaw); let k = 1; while (k < 45 && hAt(me.x + fx * k, me.z + fz * k) <= me.y + 1.3) k += .5; to = new THREE.Vector3(me.x + fx * k, me.y + 1.3, me.z + fz * k); }
+  }
+  me.yaw = Math.atan2(to.x - me.x, to.z - me.z); ase -= cost; laserCd = flare > 0 ? .15 : .3; laserPose = .35;
+  const rx = Math.cos(me.yaw), rz = -Math.sin(me.yaw), from = new THREE.Vector3(me.x - rx * .36 + Math.sin(me.yaw) * .5, me.y + 1.45, me.z - rz * .36 + Math.cos(me.yaw) * .5);
+  laser.position.copy(from); laser.lookAt(to); laser.scale.set(1, 1, from.distanceTo(to)); laser.userData.t = clock; laserHit.position.copy(to);
+  wave(to.x, Math.max(0, to.y - 1.2), to.z, '#ff2a3a', 4);
+  if (duel.fighting()) duel.strike(flare > 0 ? 'laserFlare' : 'laser');
+  if (lantern) { lantern.until = clock + 2; lantern.hits++; }
+  note(1760, .1, 'square', .012); note(880, .16, 'sawtooth', .018); buzz(6); renderHud();
+}
 const keys = new Set(), stick = { id: null, ox: 0, oy: 0, dx: 0, dy: 0, mag: 0 }, look = { id: null, x: 0, y: 0 };
 addEventListener('keydown', e => {
   if (!started) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); begin(); } return; }
   const k = e.key.toLowerCase(); keys.add(k); if ([' ', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright'].includes(k)) e.preventDefault(); if (e.repeat) return;
-  if (k === ' ') jump(); if (k === 'q') flashStep(); if (k === 'r') redLight(); if (k === 'f') castArt(); if (k === 'g') flareUp(); if (['1', '2', '3'].includes(k)) { selectedArt = Number(k) - 1; renderHud(); } if (k === 'escape' || k === 'p') togglePause();
+  if (k === ' ') jump(); if (k === 'q') flashStep(); if (k === 'r') redLight(); if (k === 'f') castArt(); if (k === 'g') flareUp(); if (k === 'l') fireLaser(); if (k === 'b') duel.active() ? duel.stop() : duel.start(); if (['1', '2', '3'].includes(k)) { selectedArt = Number(k) - 1; renderHud(); } if (k === 'escape' || k === 'p') togglePause();
 });
 addEventListener('keyup', e => keys.delete(e.key.toLowerCase())); addEventListener('blur', () => keys.clear());
 const pad = $('#pad'), ring = $('#ring'), knob = $('#knob'), lookEl = $('#look');
@@ -311,6 +343,9 @@ const tap = (sel, fn) => $(sel).addEventListener('pointerdown', e => { e.prevent
 tap('#btn-jump', () => (ase >= 100 && flare <= 0 && !me.onGround) ? flareUp() : jump()); tap('#btn-step', () => flashStep()); tap('#btn-red', () => redLight()); tap('#btn-pause', () => togglePause());
 $('#btn-art').addEventListener('click', () => { selectedArt = (selectedArt + 1) % ARTS.length; renderHud(); });
 $('#btn-cast').addEventListener('click', castArt);
+tap('#btn-laser', () => fireLaser());
+$('#btn-duel').addEventListener('click', () => { if (!started) begin(); duel.active() ? duel.stop() : duel.start(); $('#btn-duel').blur(); });
+$('#duel-again').addEventListener('click', () => duel.start()); $('#duel-leave').addEventListener('click', () => duel.stop());
 $('#begin').addEventListener('click', () => begin()); $('#resume').addEventListener('click', () => togglePause(false));
 $('#thread-card').addEventListener('click', () => $('#thread-card').classList.remove('on'));
 
@@ -356,10 +391,10 @@ function castArt() {
 function updateArts(dt) {
   castCooldown = Math.max(0, castCooldown - dt);
   for (const p of projectiles) {
-    advanceArts([p], dt, lanterns.filter(l => l.until <= clock && Math.abs(l.altitude - p.altitude) < 1), (x, z, r) => {
+    advanceArts([p], dt, lanterns.filter(l => l.until <= clock && Math.abs(l.altitude - p.altitude) < 1).concat(duel.fighting() ? [duel.D.target] : []), (x, z, r) => {
       const xx = x * S, zz = z * S, rr = r * S;
       return [[0, 0], [rr, 0], [-rr, 0], [0, rr], [0, -rr]].some(([dx, dz]) => hAt(xx + dx, zz + dz) > p.altitude);
-    }, l => { l.until = clock + 2; l.hits++; wave(l.x * S, l.altitude, l.y * S, p.art.color, 3); });
+    }, l => { if (l.emperor) { duel.strike(p.art.id); return; } l.until = clock + 2; l.hits++; wave(l.x * S, l.altitude, l.y * S, p.art.color, 3); });
     const mesh = artMeshes.get(p); mesh.position.set(p.x * S, p.altitude, p.y * S);
     if (p.art.id === 'spark') mesh.rotation.set(0, -p.a, -Math.PI / 2);
     else mesh.rotation.set(Math.PI / 2, 0, reduced ? 0 : clock * 7);
@@ -385,7 +420,7 @@ function moveDir() {
 function flashStep() {
   if (!started || paused || stepCd > 0) return;
   const d = moveDir() || { x: Math.sin(me.yaw), z: Math.cos(me.yaw) }, L = Math.hypot(d.x, d.z) || 1, dx = d.x / L, dz = d.z / L;
-  me.yaw = Math.atan2(dx, dz); dash = { t: 0, dur: .11, dx: dx * (flare > 0 ? 19 : 13), dz: dz * (flare > 0 ? 19 : 13), col: '#7ef9ff' };
+  me.yaw = Math.atan2(dx, dz); dash = { from: { x: me.x, z: me.z }, t: 0, dur: .11, dx: dx * (flare > 0 ? 19 : 13), dz: dz * (flare > 0 ? 19 : 13), col: '#7ef9ff' };
   stepCd = flare > 0 ? .15 : .38; note(1320, .07, 'sine', .03); note(1980, .09, 'sine', .02, .03); buzz(8); gainAse(2);
 }
 function redLight() {
@@ -394,7 +429,7 @@ function redLight() {
   if (flare <= 0) ase -= 40;
   const d = moveDir() || { x: Math.sin(me.yaw), z: Math.cos(me.yaw) }, L = Math.hypot(d.x, d.z) || 1, dx = d.x / L, dz = d.z / L;
   me.yaw = Math.atan2(dx, dz); const len = 30;
-  dash = { t: 0, dur: .16, dx: dx * len, dz: dz * len, col: '#ff2a3a', red: { x: me.x, y: me.y + 1.2, z: me.z } };
+  dash = { from: { x: me.x, z: me.z }, t: 0, dur: .16, dx: dx * len, dz: dz * len, col: '#ff2a3a', red: { x: me.x, y: me.y + 1.2, z: me.z } };
   me.vy = Math.max(me.vy, 2); redCd = .9; hitstop = reduced ? 0 : .08;
   cutIn('TECHNIQUE · REDLIGHT', 'RED LIGHT · 赤光', 'A line of red light, drawn in one breath.', '#ff2a3a');
   note(196, .3, 'sawtooth', .03); note(392, .35, 'square', .02, .04); buzz([15, 20, 30]);
@@ -434,13 +469,14 @@ function update(dt) {
   if (dash) {
     const k = Math.min(dash.dur - dash.t, dt) / dash.dur; mx = dash.dx * k; mz = dash.dz * k; dash.t += dt;
     if (Math.random() < .7) ghostAt(me.x, me.y, me.z, me.yaw, dash.col);
-    if (dash.t >= dash.dur) { if (dash.red) { const a = dash.red, b = { x: me.x + mx, y: me.y + 1.2, z: me.z + mz }, len = Math.hypot(b.x - a.x, b.y - a.y, b.z - a.z); redLine.position.set((a.x + b.x) / 2, (a.y + b.y) / 2, (a.z + b.z) / 2); redLine.scale.set(1, len, 1); redLine.lookAt(b.x, b.y, b.z); redLine.rotateX(Math.PI / 2); redLine.userData.t = clock; wave(b.x, me.y, b.z, '#ff2a3a', 12); } dash = null; }
+    if (dash.t >= dash.dur) { if (dash.from && duel.fighting()) duel.strike(dash.red ? (flare > 0 ? 'redFlare' : 'red') : 'step', dash.from, { x: me.x + mx, z: me.z + mz }); if (dash.red) { const a = dash.red, b = { x: me.x + mx, y: me.y + 1.2, z: me.z + mz }, len = Math.hypot(b.x - a.x, b.y - a.y, b.z - a.z); redLine.position.set((a.x + b.x) / 2, (a.y + b.y) / 2, (a.z + b.z) / 2); redLine.scale.set(1, len, 1); redLine.lookAt(b.x, b.y, b.z); redLine.rotateX(Math.PI / 2); redLine.userData.t = clock; wave(b.x, me.y, b.z, '#ff2a3a', 12); } dash = null; }
   } else {
     const d = moveDir();
     if (d) { const sprint = keys.has('shift') || d.mag > .85, sp = (sprint ? 15 : 9) * (flare > 0 ? 1.5 : 1); mx = d.x * sp * dt; mz = d.z * sp * dt; me.yaw = Math.atan2(d.x, d.z); me.speed = sp * d.mag; } else me.speed = 0;
   }
   const moved = slideMove(me.x, me.z, mx, mz, (x, z) => blockedAt(x, z, me.y)); me.x = moved.x; me.z = moved.y;
   me.x = clamp(me.x, 1, WORLD - 1); me.z = clamp(me.z, 1, WORLD - 1);
+  duel.update(dt); laserCd = Math.max(0, laserCd - dt); laserPose = Math.max(0, laserPose - dt);
   // Gravity, roofs and the ground. A flare floats a little.
   me.vy -= (flare > 0 ? 34 : 44) * dt; me.y += me.vy * dt;
   let floor = 0; for (const [ox, oz] of [[0, 0], [R * .6, 0], [-R * .6, 0], [0, R * .6], [0, -R * .6]]) floor = Math.max(floor, Math.min(hAt(me.x + ox, me.z + oz), me.y + .45 + Math.max(0, -me.vy * dt)));
@@ -509,7 +545,7 @@ function animate(dt) {
   P.position.set(me.x, me.y, me.z); body.rotation.y = lerp(body.rotation.y, me.yaw, 1) ; P.rotation.y = 0; body.rotation.y = me.yaw;
   const run = me.speed > 0 && me.onGround, sw = run ? Math.sin(me.step) * .9 : 0;
   legL.rotation.x = me.onGround ? sw : -.7; legR.rotation.x = me.onGround ? -sw : .2;
-  armL.rotation.x = me.onGround ? -sw * .8 : -2.2; armR.rotation.x = me.onGround ? sw * .8 : -2.2;
+  armL.rotation.x = me.onGround ? -sw * .8 : -2.2; armR.rotation.x = laserPose > 0 ? -1.5 : me.onGround ? sw * .8 : -2.2;
   armL.rotation.z = me.onGround ? .08 : .5; armR.rotation.z = me.onGround ? -.08 : -.5;
   body.position.y = run ? Math.abs(Math.cos(me.step)) * .08 : Math.sin(phase * 2) * .02;
   body.rotation.x = 0; torso.rotation.x = dash ? .5 : run ? .18 : 0;
@@ -532,12 +568,16 @@ function animate(dt) {
   dojo.userData.ember.rotation.z = clock * .9; dojo.userData.mint.rotation.z = clock * .9;
   dojo.userData.fighters.forEach((f, i) => { const a = clock * .7 + i * Math.PI; f.position.x = Math.cos(a) * 2.2; f.position.z = Math.sin(a) * 2.2; f.position.y = .9 + Math.abs(Math.sin(clock * 3 + i)) * .3; });
   towerMat.uniforms.time.value = clock;
+  duel.animate(dt, clock);
+  { const age = clock - laser.userData.t, k = age < .28 ? 1 - age / .28 : 0; laserCore.material.opacity = k; laserGlow.material.opacity = k * .55; laserGlow.scale.x = laserGlow.scale.y = 1 + (1 - k) * 1.5; laserHit.material.opacity = k; laserHit.scale.setScalar(3 + (1 - k) * 4); }
   // Rain falls around the camera.
   for (let i = 0; i < RAIN_N; i++) { const o = i * 6; rainPos[o + 1] -= dt * 38; if (rainPos[o + 1] < 0) { rainPos[o] = camera.position.x + Math.random() * 60 - 30; rainPos[o + 1] = 30 + Math.random() * 10; rainPos[o + 2] = camera.position.z + Math.random() * 60 - 30; } rainPos[o + 3] = rainPos[o] - .1; rainPos[o + 4] = rainPos[o + 1] - .9; rainPos[o + 5] = rainPos[o + 2]; }
   if (RAIN_N) rainGeo.attributes.position.needsUpdate = true;
   // The camera: behind and above, pulled in if a tower stands between.
   target.set(me.x, me.y + 1.7, me.z);
-  let dist = cam.dist + (flare > 0 ? 2 : 0) + Math.min(2, me.speed * .06);
+  const duelCam = duel.camera(cam, camPos, target, dt);
+  if (duelCam === 'cine') { camera.position.lerp(camPos, Math.min(1, dt * 3)); camera.lookAt(target); camera.fov = cam.fov = lerp(cam.fov, 58, Math.min(1, dt * 3)); camera.updateProjectionMatrix(); return; }
+  let dist = (duelCam === 'lock' ? cam.dist + (camera.aspect < 1 ? 4 : 2) : cam.dist) + (flare > 0 ? 2 : 0) + Math.min(2, me.speed * .06);
   const ox = Math.sin(cam.yaw) * Math.cos(cam.pitch), oy = Math.sin(cam.pitch), oz = Math.cos(cam.yaw) * Math.cos(cam.pitch);
   for (let s = 1; s <= 10; s++) { const k = s / 10 * dist; if (roofAt(target.x + ox * k, target.z + oz * k) > target.y + oy * k - .3) { dist = Math.max(1.6, k - .6); break; } }
   camPos.set(target.x + ox * dist, Math.max(.6, target.y + oy * dist), target.z + oz * dist);
@@ -560,4 +600,4 @@ cam.yaw = 0; me.yaw = Math.PI; cam.pitch = .22; animate(0.016); camera.position.
 $('#controls-hint').textContent = coarse ? 'Left thumb: run. Right thumb: look. JUMP twice to step on the sky. STEP: flash step. 赤光: red light (40 Àṣẹ). Full Àṣẹ: JUMP in the air to flare.' : 'WASD run · drag to look · Space jump, again to sky-step · Shift sprint · Q flash step · R red light · F cast · 1–3 art · G flare · Esc pause';
 renderHud();
 $('#begin').disabled = false; $('#begin').removeAttribute('aria-busy'); $('#begin').textContent = held.size ? `Run back in (${held.size}/13 held)` : 'Run in';
-window.__p = { projectiles, castArt, lanterns, me, cam, city, jump, flashStep, redLight, flareUp, begin, set ase(v) { ase = v; renderHud(); }, get ase() { return ase; }, held, togglePause, threadObjs, take };
+window.__p = { duel, fireLaser, projectiles, castArt, lanterns, me, cam, city, jump, flashStep, redLight, flareUp, begin, set ase(v) { ase = v; renderHud(); }, get ase() { return ase; }, held, togglePause, threadObjs, take };
