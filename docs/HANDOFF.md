@@ -1,3 +1,11 @@
+## 10 December 2026 · The Red Hour (Codex)
+
+At the user’s request, turned up the Dojo’s late-night character with original ember/crown architecture, sharper counter feedback, three distinct attack shapes, and an opt-in original 94 BPM synthesized beat. The attack renderer and collision share one geometry model; vows, costs, finite bouts, Myth provenance and Baracus’s city seam are preserved. See [DOJO.md](DOJO.md), The Red Hour.
+
+**149 tests and build pass.** Full browser bouts for every vow, six viewport widths, Chromium touch and WebKit smoke pass. Audio lifecycle checks pass: silence before opt-in, pause/resume, mute, soundtrack priority and route disposal. No artist recordings, samples, lyrics or copied assets.
+
+---
+
 ## 10 December 2026 · Stillpoint Dojo and the city stair (Codex)
 
 An original three-round rooftop sparring room is ready at `#/node/motif-stillpoint-dojo`: three mechanically distinct vows, disclosed costs, timed guards/counters, movement/dodge, a restrained laugh/breath action, live and one-beat modes, and explicit reset/exit. Full dark moving palace sky remains. Myth-only, WORKING/unchecked, AI-drafted, unaccepted; no combat persistence or private archive material. See [DOJO.md](DOJO.md) for controls, lifecycle, ownership and evidence.

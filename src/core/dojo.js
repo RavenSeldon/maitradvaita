@@ -6,11 +6,21 @@ export const VOWS = Object.freeze([
   { id: 'echo', name: 'Answer, don’t chase', line: 'The second word can be enough.', gain: '5 resolve. Counters deal 3.', cost: 'Strike only after a perfect guard.', hp: 5, damage: 3, dodge: 22, speed: 205 },
 ]);
 export const RIVALS = ['Cinder', 'Velvet', 'The Evening'];
+export const STYLES = ['MARK', 'CUT', 'SWEEP'];
+export function attackZone(e) {
+  if(e.pattern==='cut') { const a=Math.atan2(e.aimY-e.y,e.aimX-e.x);return {kind:'lane',x:e.x,y:e.y,angle:a,length:170,width:64}; }
+  return {kind:'circle',x:e.pattern==='sweep'?e.x:e.aimX,y:e.pattern==='sweep'?e.y:e.aimY,radius:e.pattern==='sweep'?125:70};
+}
+export function attackHits(e,p) {
+  const z=attackZone(e);if(z.kind==='circle')return Math.hypot(p.x-z.x,p.y-z.y)<z.radius;
+  const dx=p.x-z.x,dy=p.y-z.y,along=dx*Math.cos(z.angle)+dy*Math.sin(z.angle),across=-dx*Math.sin(z.angle)+dy*Math.cos(z.angle);
+  return along>=0&&along<z.length&&Math.abs(across)<z.width/2;
+}
 export const vowFor = id => VOWS.find(v => v.id === id) || VOWS[0];
 export const dojoFor = (visible, id) => id === DOJO_ID && visible.layers.has('myth') && visible.nodes.some(n => n.id === id && n.kind === 'motif');
 const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
 const distance = (a,b) => Math.hypot(a.x-b.x,a.y-b.y);
-const rival = round => ({ x: 715, y: 415, hp: round+2, maxHp: round+2, phase: 'approach', timer: 0.8, aimX: 0, aimY: 0, flash: 0 });
+const rival = round => ({ pattern:['mark','cut','sweep'][round-1], x: 715, y: 415, hp: round+2, maxHp: round+2, phase: 'approach', timer: 0.8, aimX: 0, aimY: 0, flash: 0 });
 export function createBout(vow = 'feather', stepped = false) {
   const v = vowFor(vow);
   return { vow: v.id, stepped: !!stepped, phase: 'ready', round: 1, time: 0, player: { x: 330, y: 430, hp: v.hp, breath: 100, face: 0, guard: false, guardAt: -99, guardCooldown: 0, dodge: 0, dx: 1, dy: 0, cooldown: 0, hurt: 0, slash: 0, exposed: 0, laughCooldown: 0, token: false }, enemy: rival(1), parries: 0, hits: 0, laughs: 0, message: 'Three rounds. Read the wind-up. There is no hurry.', event: 0, transition: 0 };
@@ -74,7 +84,7 @@ export function stepBout(s, delta, input = {}) {
   if(p.breath===0) p.guard=false;
   if(s.transition>0) {
     s.transition-=dt;
-    if(s.transition<=0) { s.round++; s.enemy=rival(s.round); p.x=330;p.y=430;p.breath=Math.min(100,p.breath+25); p.token=false; say(s,`${RIVALS[s.round-1]} steps in. Same roof. A quicker reply.`); }
+    if(s.transition<=0) { s.round++; s.enemy=rival(s.round); p.x=330;p.y=430;p.breath=Math.min(100,p.breath+25); p.token=false; say(s,`${RIVALS[s.round-1]} steps in. ${s.round===2?'A narrow cut: step sideways.':'A wide sweep: make space, or guard late.'}`); }
     return;
   }
   let dx=Number(input.x)||0,dy=Number(input.y)||0;
@@ -87,10 +97,10 @@ export function stepBout(s, delta, input = {}) {
   if(e.phase==='approach') {
     const d=distance(p,e);
     if(d>105) { const speed=75+s.round*15; e.x+=(p.x-e.x)/d*speed*dt; e.y+=(p.y-e.y)/d*speed*dt; }
-    else if(e.timer<=0) { e.phase='windup';e.timer=(s.stepped?1.1:0.9)-s.round*0.08;e.aimX=p.x;e.aimY=p.y; say(s,`${RIVALS[s.round-1]} winds up. Red → white: guard late, or leave the marked circle.`); }
+    else if(e.timer<=0) { e.phase='windup';e.timer=(s.stepped?1.1:0.9)-s.round*0.08;e.aimX=p.x;e.aimY=p.y; say(s,`${RIVALS[s.round-1]} winds up. ${e.pattern==='cut'?'Leave the red lane.':e.pattern==='sweep'?'Leave the wide circle.':'Leave the marked circle.'} Red → white: guard late.`); }
   } else if(e.phase==='windup' && e.timer<=0) {
     e.phase='recover';e.timer=0.85-s.round*0.07;
-    if(distance(p,{x:e.aimX,y:e.aimY})<70 && p.dodge<=0 && p.hurt<=0) {
+    if(attackHits(e,p) && p.dodge<=0 && p.hurt<=0) {
       if(p.guard && s.time-p.guardAt<=0.23) { s.parries++;p.token=true;p.breath=Math.min(100,p.breath+20);e.timer=1.15;say(s,'Perfect guard. Counter ready. +20 breath.'); }
       else if(p.guard && p.breath>=18) { p.breath-=18;say(s,'Guard held. −18 breath. A later guard earns a counter.'); }
       else { p.hp--;p.hurt=0.55;say(s,p.hp>0?'Caught the reply. One resolve spent. Breathe; find your feet.':'The roof wins this one. No debt follows you out.'); if(p.hp<=0) s.phase='lost'; }

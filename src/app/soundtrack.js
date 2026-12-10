@@ -88,6 +88,7 @@ export function createSoundtrack(manifest, {
 export function mountSoundtrack(manifest) {
   let storage; try { storage = localStorage; } catch { storage = undefined; }
   const player = createSoundtrack(manifest, { storage, createAudio: () => { const audio = document.createElement('audio'); audio.id = 'palace-audio'; audio.hidden = true; document.body.append(audio); return audio; } });
+  document.addEventListener('palace-room-audio', () => player.pause());
   const $ = id => document.getElementById(id);
   const panel = $('music-panel'), toggle = $('music-toggle'), choices = $('music-tracks');
   for (const [i, track] of manifest.tracks.entries()) {

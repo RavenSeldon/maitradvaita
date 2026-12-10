@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {VOWS,DOJO_ID,dojoFor,createBout,beginBout,pauseBout,act,stepBout} from '../src/core/dojo.js';
+import {VOWS,DOJO_ID,attackZone,attackHits,dojoFor,createBout,beginBout,pauseBout,act,stepBout} from '../src/core/dojo.js';
 import {dojoPage} from '../src/app/dojo.js';
 import {expansionsPage} from '../src/app/expansions.js';
 import {loadData} from '../src/core/load.js';
@@ -80,4 +80,26 @@ test('the reciprocal city door respects Myth visibility in the palace',()=>{
  assert.match(expansionsPage(view(graph),options),/href=".\/xi\/"/);
  assert.doesNotMatch(expansionsPage(view(graph,{layers:new Set(['record','relation','interpretation'])}),options),/href=".\/xi\/"/);
  assert.match(dojoPage(view(graph),DOJO_ID),/href=".\/xi\/"/);
+});
+
+test('each rival telegraphs the exact geometry used to resolve its strike',()=>{
+ const e={x:500,y:400,aimX:600,aimY:400};
+ assert.deepEqual(attackZone({...e,pattern:'mark'}),{kind:'circle',x:600,y:400,radius:70});
+ assert.equal(attackHits({...e,pattern:'mark'},{x:600,y:400}),true);
+ assert.equal(attackHits({...e,pattern:'mark'},{x:500,y:400}),false);
+ assert.equal(attackHits({...e,pattern:'cut'},{x:650,y:400}),true);
+ assert.equal(attackHits({...e,pattern:'cut'},{x:600,y:434}),false);
+ assert.equal(attackHits({...e,pattern:'cut'},{x:490,y:400}),false);
+ assert.equal(attackHits({...e,pattern:'cut'},{x:680,y:400}),false);
+ assert.equal(attackHits({...e,pattern:'sweep'},{x:400,y:400}),true);
+ assert.equal(attackHits({...e,pattern:'sweep'},{x:630,y:400}),false);
+ const rotated={...e,pattern:'cut',aimX:500,aimY:500};
+ assert.equal(attackHits(rotated,{x:500,y:550}),true);
+ assert.equal(attackHits(rotated,{x:540,y:500}),false);
+});
+test('every attack pattern can be perfectly guarded; stepping out avoids damage',()=>{
+ for(const pattern of ['mark','cut','sweep']){
+  const s=playing();windup(s,.1);s.enemy.pattern=pattern;act(s,'guard');tick(s,.12);assert.equal(s.parries,1,pattern);assert.equal(s.player.hp,3);
+  const avoid=playing();windup(avoid,.1);avoid.enemy.pattern=pattern;avoid.player.y+=140;tick(avoid,.12);assert.equal(avoid.player.hp,3,pattern);
+ }
 });

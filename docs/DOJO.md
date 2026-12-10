@@ -35,3 +35,13 @@ All gameplay prose is explicitly English. Only title and lore index strings have
 Release validation: 147 unit tests and build pass. Chromium completed all three vows through rendered controls (206/170/170 stepped beats); six widths from 320 to 1440, touch controls, pause/blur/hidden state, route disposal, Myth filtering and reset pass. WebKit 390px controls pass after correcting Safari’s pointer-focus pause. City smoke covers movement, pause/resume and city → Dojo → city (the city’s existing debug position handle was used to reach the stair for this bounded seam check). The palace city link now respects Myth visibility. No full-city completion or real-device certification is claimed.
 
 Live release follow-up: the city start control is disabled in the initial HTML and enabled at the end of initialization. This closes a cold-load click race observed while checking the reciprocal street link. The change affects readiness only; Baracus’s game rules are preserved.
+
+## The Red Hour · 10 December 2026
+
+A further user-requested mood and gameplay pass: brighter original crown spires and skybridges, ember reflections on the rooftop, a three-opponent lineup, steady impact lettering, and a more deliberate entrance. The dark moving palace sky and Baracus’s city are preserved. No artist names, lyrics, recordings or copied designs are added to the product.
+
+Cinder uses a 70-unit circle locked to the player’s position at wind-up. Velvet cuts a 170×64-unit lane locked to the initial direction. The Evening sweeps a 125-unit circle around themself. Renderer and collision share `attackZone`; every attack still permits a late guard or an escape. Costs and three-round completion remain unchanged.
+
+`dojo-sound.js` supplies an original 94 BPM synthesized beat and short combat cues. No samples, download, autoplay or saved audio preference. It is opt-in and plays only during live bouts; pause, mute and leaving the route cancel scheduled voices. Starting the room beat pauses the palace soundtrack, and selecting palace music switches the beat off.
+
+Verification: 149 unit tests, build and whitespace check pass. Complete rendered-control bouts for all vows, 320–1440 layout sweep, Chromium touch and WebKit checks pass. `scripts/check-dojo-sound.mjs` verifies no AudioContext before opt-in, beat scheduling, pause/resume, mute, soundtrack handoff and context closure on exit. Screenshots reviewed at desktop and phone sizes.
