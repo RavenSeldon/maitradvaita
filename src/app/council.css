@@ -324,3 +324,8 @@ body.threshold-open { overflow: hidden; }
 .still [data-step="knocked"] .threshold-door, .still [data-step="knocked"] .threshold-door .shock { animation: none; }
 .threshold-kicker span[lang="yo"] { font: italic 700 14px/1 var(--serif); letter-spacing: .02em; }
 @media (max-width: 520px) { .threshold-kicker { letter-spacing: .12em; font-size: 10px; } .threshold-kicker span[lang="yo"] { flex-basis: 100%; margin-bottom: 6px; font-size: 15px; } }
+/* XI opens the city (Baracus, 2026-12-10 †). */
+.expansion-play { display: flex; align-items: center; gap: 14px; margin-top: 18px; padding: 18px 20px; border: 1px solid color-mix(in srgb, var(--realm) 60%, transparent); background: linear-gradient(90deg, color-mix(in srgb, var(--realm) 16%, transparent), transparent); color: inherit; text-decoration: none; box-shadow: 0 0 28px color-mix(in srgb, var(--realm) 22%, transparent); }
+.expansion-play strong { flex: 1; font-size: 1.05rem; letter-spacing: .04em; }
+.expansion-play span { color: var(--realm); font-size: 1.2rem; }
+.expansion-play:hover, .expansion-play:focus-visible { background: linear-gradient(90deg, color-mix(in srgb, var(--realm) 28%, transparent), transparent); }

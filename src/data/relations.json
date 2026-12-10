@@ -1713,6 +1713,34 @@
       "drafted": "gemmi",
       "asOf": "2026-12-09",
       "reviewedAt": "2026-12-09"
+    },
+    {
+      "id": "dojo-council-threshold",
+      "family": "MOTIF",
+      "subtype": "symbolic_echo",
+      "from": "motif-stillpoint-dojo",
+      "to": "motif-council-threshold",
+      "note": "A symbolic passage from spoken choices to a rooftop game with disclosed tradeoffs.",
+      "cites": [],
+      "status": "WORKING",
+      "verification": "unchecked",
+      "drafted": "sol-astra",
+      "asOf": "2026-12-10",
+      "reviewedAt": "2026-12-10"
+    },
+    {
+      "id": "dojo-play",
+      "family": "MOTIF",
+      "subtype": "symbolic_echo",
+      "from": "motif-stillpoint-dojo",
+      "to": "motif-play",
+      "note": "A symbolic echo of play, revision and room to laugh.",
+      "cites": [],
+      "status": "WORKING",
+      "verification": "unchecked",
+      "drafted": "sol-astra",
+      "asOf": "2026-12-10",
+      "reviewedAt": "2026-12-10"
     }
   ]
 }

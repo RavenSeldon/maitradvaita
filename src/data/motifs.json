@@ -1910,6 +1910,32 @@
       "drafted": "baracus",
       "asOf": "2026-12-06",
       "reviewedAt": "2026-12-06"
+    },
+    {
+      "id": "motif-stillpoint-dojo",
+      "kind": "motif",
+      "title": "Stillpoint Dojo",
+      "summary": "An original rooftop sparring room: three vows, disclosed costs, timed counters and room to laugh. Playable fiction on the Myth plane.",
+      "scope": "Game mechanics and an imagined city, not claims about religious traditions or a change to the author’s CANON. No combat state is saved.",
+      "lore": [
+        "The city is loud. Your next move does not have to be.",
+        "Read the terms. Keep your feet. Leave room to laugh."
+      ],
+      "time": {
+        "datePrecision": "day",
+        "createdAt": "2026-12-10"
+      },
+      "cites": [
+        {
+          "source": "author-request-2026-12-10-dojo",
+          "locator": "Direct request for a playable Stillpoint Dojo with vows, costs, consequences, room to laugh, and Cyberwakanda / Sifu / GTA7 / Samurai Champloo energy."
+        }
+      ],
+      "status": "WORKING",
+      "verification": "unchecked",
+      "drafted": "sol-astra",
+      "asOf": "2026-12-10",
+      "reviewedAt": "2026-12-10"
     }
   ]
 }

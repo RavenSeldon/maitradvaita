@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#05050f">
+  <meta name="description" content="Expansion XI of the Maitrādvaita mind palace: ÌLÚ, the city under the palace. A free, original neon city to walk and drive. First playable slice.">
+  <title>XI · ÌLÚ · The city under the palace</title>
+  <link rel="icon" href="../public/artwork/sigil.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./xi.css">
+  <script type="module" src="./game.js"></script>
+</head>
+<body>
+  <canvas id="city" role="img" aria-label="A top-down neon city at night: rain, traffic, walkers, and the adé tower glowing gold at its heart."></canvas>
+
+  <div id="pad" aria-hidden="true"></div>
+  <div id="ring" aria-hidden="true"><span id="knob"></span></div>
+
+  <header class="hud-top" aria-label="Status">
+    <a class="hud-back" href="../#/expansions" aria-label="Back to the palace">← XI</a>
+    <div class="hud-district" aria-live="polite"><strong id="district"></strong><span id="district-line"></span></div>
+    <div class="hud-right">
+      <div class="hud-threads" title="Threads held"><span aria-hidden="true">✦</span> <span id="threads-count">0 / 13</span></div>
+      <div id="wheel" class="hud-wheel" role="img"></div>
+      <button id="btn-pause" class="hud-pause" aria-label="Pause">❚❚</button>
+    </div>
+  </header>
+  <canvas id="minimap" aria-hidden="true"></canvas>
+  <button id="radio" class="hud-radio" aria-label="Change radio station"></button>
+  <div id="job" class="hud-job" aria-live="polite"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <div class="hud-buttons">
+    <button id="btn-map" class="btn small" aria-label="Open the map">MAP</button>
+    <button id="btn-horn" class="btn small" aria-label="Horn">♪</button>
+    <button id="btn-action" class="btn big" aria-label="Ask for a ride, or step out">ASK</button>
+  </div>
+
+  <a id="dojo-door" class="dojo-door" href="../#/node/motif-stillpoint-dojo"><small>ROOFTOP 01 · AFTER HOURS</small><strong>Stillpoint Dojo</strong><span>Climb to the roof ↑ Three vows, three rounds. The city keeps your place.</span></a>
+  <div id="thread-card" class="thread-card" role="dialog" aria-label="A thread, held"></div>
+  <div id="veil" class="veil" aria-hidden="true"><p>THE WHEEL TURNS <span>☸</span></p></div>
+
+  <section id="title" class="title" aria-labelledby="title-name">
+    <div class="title-inner">
+      <p class="eyebrow">MAITRĀDVAITA · EXPANSION XI · FIRST PLAYABLE SLICE</p>
+      <h1 id="title-name">ÌLÚ</h1>
+      <p class="title-sub" id="title-line">The city under the palace. Walk it, borrow a ride, hold its thirteen threads, and bring them to the crown.</p>
+      <button id="begin" class="begin">Walk in</button>
+      <p class="hint" id="controls-hint"></p>
+      <p class="fine">Working title; the author names the game. Free and original: the genre is borrowed, the city is ours. Nobody gets hurt here; the walkers are quick and the Wardens only turn the wheel.</p>
+      <a class="fine-link" href="../#/expansions">← Back to the palace</a>
+    </div>
+  </section>
+
+  <section id="pause" class="overlay" hidden aria-labelledby="pause-title">
+    <div class="panel">
+      <p class="eyebrow">PAUSED · 無為</p>
+      <h2 id="pause-title">The city waits.</h2>
+      <button id="resume" class="begin">Back to the street</button>
+      <button id="sound" class="ghost" aria-pressed="true">Sound: on</button>
+      <a class="ghost" href="../#/expansions">Leave for the palace</a>
+      <button id="again" class="ghost danger">Start over (lets go of every thread)</button>
+      <p class="fine">Keys: WASD / arrows · E ask or step out · Space brake · H horn · M map · R radio</p>
+    </div>
+  </section>
+
+  <section id="map" class="overlay map" hidden aria-label="The map of the city. Tap to close.">
+    <div class="panel map-panel">
+      <p class="eyebrow">ÌLÚ · THE WHOLE CITY</p>
+      <canvas id="map-canvas" role="img" aria-label="Map: the adé tower at the centre, threads in rose, jobs in yellow, stillpoints in green, you in white."></canvas>
+      <p class="fine">Rose: a loose thread · Yellow: a job · Green: a stillpoint · Ember: the Dojo roof · Tap to close</p>
+    </div>
+  </section>
+
+  <section id="ending" class="overlay ending" hidden aria-labelledby="ending-title">
+    <div class="panel">
+      <p class="eyebrow">THIRTEEN OF THIRTEEN · HELD</p>
+      <h2 id="ending-title">The crown answers.</h2>
+      <p>Every thread you carried, the adé takes up and throws at the sky in one gold beam. Nobody had to rule the city for this. Somebody only had to walk it, and ask nicely, and come back when the wheel turned.</p>
+      <p class="quote">Per aspera ad astra.</p>
+      <button id="ending-stay" class="begin">Keep walking. The city is lit now.</button>
+      <button id="ending-again" class="ghost">Do it again, with joy</button>
+    </div>
+  </section>
+</body>
+</html>

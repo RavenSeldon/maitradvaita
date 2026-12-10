@@ -74,14 +74,15 @@ test('the contract refuses record placement, unknown voices and unknown thoughts
   assert.ok(html.includes('lang="en" translate="no"'));
 });
 
-test('the expansions page gathers Nirvana and keeps XI empty', async () => {
+test('the expansions page gathers Nirvana, and XI opens the city without claiming any record', async () => {
   const { expansions, expansionsPage } = await import('../src/app/expansions.js');
   assert.deepEqual(expansions.map(x => x.numeral), ['X', 'XI']);
-  assert.equal(expansions[1].rooms.length, 0, 'XI is reserved, nothing built');
+  assert.equal(expansions[1].rooms.length, 0, 'XI asserts no records; it is a game');
+  assert.equal(expansions[1].play.href, './xi/');
   for (const id of expansions[0].rooms) assert.ok(data.nodes.some(n => n.id === id && n.kind === 'motif'), id);
   const helpers = { href: id => `#/node/${id}`, title: n => n.title };
   const withMyth = expansionsPage(view(graph, { layers: new Set(['record', 'relation', 'interpretation', 'myth']) }), helpers);
-  assert.ok(withMyth.includes('#/node/motif-nirvana')); assert.ok(withMyth.includes('expansion-blank'));
+  assert.ok(withMyth.includes('#/node/motif-nirvana')); assert.ok(withMyth.includes('href="./xi/"'));
   const without = expansionsPage(view(graph, { layers: new Set(['record']) }), helpers);
   assert.ok(!without.includes('#/node/motif-'), 'myth rooms never leak without the myth layer');
 });

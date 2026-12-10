@@ -24,6 +24,8 @@ import { councilPage, mountCouncil, arielaLight, nirvanaArrival } from './counci
 import { expansionsPage } from './expansions.js';
 import { openThreshold } from './threshold.js';
 import { afterHours } from './after-hours.js';
+import { dojoPage, mountDojo } from './dojo.js';
+import { dojoFor } from '../core/dojo.js';
 import { encounterFor } from '../core/encounters.js';
 mountWorkspace();
 
@@ -39,7 +41,7 @@ document.addEventListener('click', e => { if (e.target.closest('[data-threshold-
 const motion = mountMotion(main);
 const layers = new Set(['record', 'relation', 'interpretation', 'myth']);
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-let data, graph, current, strataView, systemsView, chamberFigure, ambientView, cosmosView, encounterView, councilView, lastHash = '', still = reduced.matches;
+let data, graph, current, strataView, systemsView, chamberFigure, ambientView, cosmosView, encounterView, councilView, dojoView, lastHash = '', still = reduced.matches;
 try { still ||= localStorage.getItem('palace-still') === 'true'; } catch { /* Storage is optional. */ }
 
 function setStill(value) {
@@ -108,6 +110,10 @@ function relationCard(r) {
 function nodePage(id) {
   const n = current.nodes.find(n => n.id === id);
   if (!n) return missing();
+  if (dojoFor(current, id)) {
+    main.innerHTML = `<article class="dojo-page" data-node="${esc(n.id)}">${dojoPage(current,id)}<details class="dojo-record"><summary>Record · draft status & provenance</summary>${meta(n)}${recordBody(n)}</details></article>`;
+    return;
+  }
   const parent = n.parent ? graph.byId.get(n.parent) : null;
   const r = realmFor(projectFor(current, id)?.id || parent?.id || id), chamber = data.chambers.find(c => c.work === id);
   const children = current.nodes.filter(x => x.parent === id);
@@ -189,6 +195,7 @@ function render({ focus = false } = {}) {
   journey.capture();
   encounterView?.destroy(); encounterView = null;
   councilView?.destroy(); councilView = null;
+  dojoView?.destroy(); dojoView = null;
   const previousSystems = systemsView?.capture();
   cosmosView?.destroy(); cosmosView = null;
   ambientView?.destroy(); ambientView = null;
@@ -204,6 +211,7 @@ function render({ focus = false } = {}) {
   let id; try { id = decodeURIComponent(parts[1] || ''); } catch { id = ''; }
   document.body.dataset.screen = screen;
   document.body.classList.toggle('encounter-active', screen === 'node' && !!encounterFor(current, id));
+  document.body.classList.toggle('dojo-active', screen === 'node' && !!dojoFor(current, id));
   if (screen === 'cosmos') cosmos(); else if (screen === 'chambers' || screen === 'systems') main.innerHTML = systemsPage(current, id, { containment: layers.has('relation'), chambers: data.chambers }); else if (screen === 'realm') realmPage(id); else if (screen === 'node') nodePage(id); else if (screen === 'chamber') chamberView(id); else if (screen === 'reading') main.innerHTML = readingPage(); else if (screen === 'about') about(); else if (screen === 'expansions') main.innerHTML = expansionsPage(current, { href, title }); else if (screen === 'symbols') symbols(); else if (screen === 'strata') main.innerHTML = strataPage(current, layers, { sources: data.sources }); else if (screen === 'tongues') main.innerHTML = tonguesPage(data.i18n?.glossary, current, languages(), { lens: learningLens(), current: language().code, chambers: data.chambers }); else missing();
   if (language().code !== 'en') main.insertAdjacentHTML('afterbegin', draftNote());
   syncWorkspace(current, screen, id, { containment: layers.has('relation'), chambers: data.chambers });
@@ -225,6 +233,7 @@ function render({ focus = false } = {}) {
   if (screen === 'chamber') chamberFigure = mountChamber(room);
   if (screen === 'node') encounterView = mountEncounter(current, id);
   if (screen === 'node') councilView = mountCouncil(current, id);
+  if (screen === 'node') dojoView = mountDojo(current, id);
   if (screen === 'node' && id === 'motif-nirvana') main.querySelector('.chamber-page > .breadcrumb')?.insertAdjacentHTML('afterend', nirvanaArrival());
   journey.restore(current, screen, id, layers);
   $('#announcement').textContent = `${main.querySelector('h1')?.innerText.replace(/\s+/g, ' ').trim().replace(/[.。]$/, '') || 'Palace view'}.`;

@@ -1,0 +1,9 @@
+{
+  "_doc": "Codex, 2026-12-10. Three Myth index strings. Machine drafts, not native-reviewed; Yorùbá needs priority review. The interactive game declares English explicitly.",
+  "columns": ["en", "fr", "zh-Hans", "ja", "nl", "yo"],
+  "rows": [
+    ["Stillpoint Dojo", "Dojo Stillpoint", "Stillpoint 道场", "Stillpoint 道場", "Stillpoint-dojo", "Dójò Stillpoint"],
+    ["The city is loud. Your next move does not have to be.", "La ville est bruyante. Votre prochain geste n’a pas à l’être.", "城市喧闹。你的下一步不必如此。", "街は騒がしい。次の一手まで騒がしくなくていい。", "De stad is luid. Je volgende beweging hoeft dat niet te zijn.", "Ìlú ń pariwo. Ìgbésẹ̀ rẹ tó kàn kò ní láti pariwo."],
+    ["Read the terms. Keep your feet. Leave room to laugh.", "Lisez les conditions. Gardez l’équilibre. Faites une place au rire.", "看清条件。站稳脚步。留点欢笑的余地。", "条件を読み、足元を保ち、笑う余地を残そう。", "Lees de voorwaarden. Blijf in balans. Laat ruimte om te lachen.", "Ka àwọn àdéhùn. Dúró ṣinṣin. Fi àyè sílẹ̀ fún ẹ̀rín."]
+  ]
+}

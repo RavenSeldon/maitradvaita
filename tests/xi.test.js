@@ -1,0 +1,61 @@
+// Expansion XI, the city under the palace: the world is the same every visit, and nothing in it is out of reach.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { generateCity, reachable, blocked, passable, districtAt, THREADS, DISTRICTS, TILE, N, T } from '../xi/world.js';
+import { projectSigils } from '../src/app/project-sigils.js';
+
+const city = generateCity();
+
+test('the city is seeded: one city, every visit', () => {
+  const again = generateCity();
+  assert.deepEqual([...again.tiles], [...city.tiles]);
+  assert.equal(again.buildings.length, city.buildings.length);
+  assert.ok(city.buildings.length > 120, 'a city, not a village');
+});
+
+test('the adé tower stands at the heart, on the crown plaza', () => {
+  const c = (N * TILE) / 2;
+  assert.ok(Math.abs(city.tower.x - c) < TILE && Math.abs(city.tower.y - c) < TILE);
+  assert.equal(districtAt(city.tower.x, city.tower.y), 'crown');
+  assert.ok(blocked(city, city.tower.x, city.tower.y, 4));
+});
+
+test('you arrive on the Long Street, on your feet, with a ride nearby', () => {
+  assert.equal(districtAt(city.spawn.x, city.spawn.y), 'street');
+  assert.ok(!blocked(city, city.spawn.x, city.spawn.y, 7));
+  assert.ok(city.parked.some(p => Math.hypot(p.x - city.spawn.x, p.y - city.spawn.y) < 80));
+  for (const p of city.parked) assert.ok(!blocked(city, p.x, p.y, 8, p.type), `parked ${p.type} sits on open ground`);
+});
+
+test('every thread, job and stillpoint can be reached on foot from the street', () => {
+  const ok = reachable(city, city.spawn.x, city.spawn.y);
+  assert.equal(city.threads.length, 13);
+  for (const t of city.threads) assert.ok(ok(t.x, t.y), t.id);
+  for (const j of city.jobs) { assert.ok(ok(j.a.x, j.a.y), `${j.id} pickup`); assert.ok(ok(j.b.x, j.b.y), `${j.id} drop`); }
+  for (const s of city.shrines) assert.ok(ok(s.x, s.y));
+  assert.ok(ok(city.dojo.x, city.dojo.y), 'the stair to the Stillpoint Dojo');
+});
+
+test('each thread is a CANON work and wears that work’s own sigil', () => {
+  assert.equal(new Set(THREADS.map(t => t.id)).size, 13);
+  for (const t of THREADS) assert.ok(Object.hasOwn(projectSigils, t.id), `${t.id} has a sigil`);
+});
+
+test('only the hover-okada crosses the lagoon', () => {
+  let water = null;
+  for (let y = 0; y < N && !water; y++) for (let x = 0; x < N; x++) if (city.tiles[y * N + x] === T.WATER) { water = [x, y]; break; }
+  assert.ok(water, 'there is water');
+  assert.equal(passable(city, ...water, 'foot'), false);
+  assert.equal(passable(city, ...water, 'cruiser'), false);
+  assert.equal(passable(city, ...water, 'okada'), true);
+});
+
+test('district names are our own', () => {
+  for (const d of Object.values(DISTRICTS)) assert.ok(!/night city|los santos|liberty|vice|watson|pacifica/i.test(d.name), d.name);
+});
+
+test('the city leads up to the Stillpoint Dojo roof, and only links to it', () => {
+  assert.equal(city.dojo.route, '#/node/motif-stillpoint-dojo');
+  assert.equal(districtAt(city.dojo.x, city.dojo.y), 'gardens');
+  assert.ok(city.buildings.some(b => b.roof === 'dojo'));
+});

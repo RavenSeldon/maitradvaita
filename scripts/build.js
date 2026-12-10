@@ -8,7 +8,7 @@ import { loadI18n } from '../src/core/i18n-load.js';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const out = join(root, 'dist');
 await mkdir(out, { recursive: true });
-for (const file of ['index.html', 'src/app', 'src/core', 'public', 'docs', 'src/data', 'manifests']) {
+for (const file of ['index.html', 'src/app', 'src/core', 'public', 'docs', 'src/data', 'manifests', 'xi']) {
   await cp(join(root, file), join(out, file), { recursive: true });
 }
 await writeFile(join(out, 'data.json'), JSON.stringify({ ...loadData(), chambers: readManifest('chambers').chambers, music: readManifest('music'), i18n: loadI18n() }));

@@ -1,3 +1,11 @@
+## 10 December 2026 · Stillpoint Dojo and the city stair (Codex)
+
+An original three-round rooftop sparring room is ready at `#/node/motif-stillpoint-dojo`: three mechanically distinct vows, disclosed costs, timed guards/counters, movement/dodge, a restrained laugh/breath action, live and one-beat modes, and explicit reset/exit. Full dark moving palace sky remains. Myth-only, WORKING/unchecked, AI-drafted, unaccepted; no combat persistence or private archive material. See [DOJO.md](DOJO.md) for controls, lifecycle, ownership and evidence.
+
+Baracus’s separate XI city is preserved and connected by reciprocal stairs; its palace entry now respects Myth visibility. The other Codex chat’s one-line 320px Nirvana overflow fix is included. **147 unit tests and build pass.** Complete Chromium bouts for all three vows, 320–1440 widths, touch, pause/lifecycle, filtering, WebKit phone controls, and the city/Dojo route seam pass. Browser emulation is not real-device certification. Release is authorized by the user; verify the Pages workflow and live URLs before calling deployment complete.
+
+---
+
 ## 9 December 2026 · After Hours, Nonchalant (Codex)
 
 Ben requested a further musical-mood-inspired visual update, then clarified “NONCHALANTQUEEN” and “not two.” This pass uses original copy and art direction: quieter serif typography, pearl/rose/dusk accents, reduced ornamental glow, and the existing black moving sky. No artist lyrics, music, artwork, voice or claims of affiliation were added.
@@ -423,3 +431,7 @@ Ben's verdict on the first pass: good try, fail. Changes:
 - The archetypes have their own names again (Chrollo, Sukuna, Gojo, Netero, Luffy, Yujiro, Lucifer, Mahoraga), with original lines and a credited role each. 15 voices.
 - The tenth door no longer has its own Nirvana scene: it sets everything down and links into Codex's `motif-nirvana` room.
 - 114 tests pass; headless Chrome walk to the Nirvana room at 1440/390/320 with no errors.
+
+## 10 December 2026 · Expansion XI, ÌLÚ, the city under the palace (Baracus)
+
+XI is now a playable slice of the original neon city at `./xi/` (its own files; see docs/XI-CITY.md for what Baracus owns). It links to the Stillpoint Dojo only by route, from a roof stair in Stillpoint Gardens painted in the Dojo's palette; the Dojo's own files are untouched.

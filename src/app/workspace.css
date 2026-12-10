@@ -269,7 +269,7 @@ body.workspace-active { --pane-bg: #080a0deb; }
 .encounter .encounter-onward:focus-visible { outline: 2px solid #dbc18d; outline-offset: 5px; }
 
 /* Expansion X · The Morningstar sanctum. Original desert/cosmic architecture. */
-.encounter-active { background: #05080f; }
+.encounter-active { background: #05080f; min-width: 0; }
 .encounter-active #workspace-shell { grid-template-columns: 166px minmax(0,1fr); }
 .encounter-active #project-explorer { background: #060b13; border-color: #91c9cf1a; }
 .encounter-active .chamber-page { max-width: 1520px; padding-inline: clamp(16px,3vw,48px); }

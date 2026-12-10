@@ -5,6 +5,7 @@ import { esc } from './constellation.js';
 export function afterHours(visible) {
   if (!visible.layers.has('myth')) return '';
   const rooms = [
+    { id: 'motif-stillpoint-dojo', title: 'Stillpoint Dojo', cue: 'Find your feet', line: 'A rooftop, three vows, and room to laugh.' },
     { id: 'motif-council-threshold', title: 'The Council', cue: 'A little friction', line: 'Bring a thought. See what survives.' },
     { id: 'motif-nirvana', title: 'Nirvana', cue: 'Leave it on the table', line: 'Three objects. Nine choices. No perfect answer.' },
   ].filter(room => visible.nodes.some(n => n.id === room.id));
