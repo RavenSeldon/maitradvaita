@@ -820,3 +820,7 @@ $('#controls-hint').textContent = coarse ? 'Left thumb: move. ASK: borrow a ride
 $('#begin').textContent = threadsHeld.size ? `Walk back in (${threadsHeld.size}/13 held)` : 'Walk in';
 if (save.ending) $('#title-line').textContent = 'The crown remembers you. The city is still yours to walk.';
 window.__xi = { city, player, cars, get heat() { return heat; }, set heat(v) { heat = v; renderWheel(); }, threadsHeld, begin, action, toggleMap, update, draw, get job() { return job; } };
+
+// Enable entry only after the city and its input handlers are ready.
+$('#begin').disabled = false;
+$('#begin').removeAttribute('aria-busy');
