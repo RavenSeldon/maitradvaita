@@ -39,5 +39,14 @@ in XI. Genre and mood borrowed from crime-world games; every name, map, vehicle,
   STEP (Q) = flash step with afterimages; in a ride = BOOST. Full Àṣẹ = a nine-second flare (faster, street dances,
   Wardens pushed back). DANCE (X). Faster feet. Inspired in spirit by aura-and-speed anime; no names, types or moves copied.
 
+## Level 3 (Dec 10): #SPICE, more anime
+- Presentation: speed lines (dash/boost/flare), hitstop + an inverted impact frame then a white flash, cut-in title
+  cards (slanted band, original hooded portrait in `xi/index.html`). Reduced motion: no speed lines, shake or flashes.
+- `xi/vows.js`: techniques and vows. Three Steps, One Flash (三步一闪: three steps in 1.2 s → shockwave);
+  Still, then Swift (静极而动: stand still 1.5 s with ≥50 Àṣẹ at status rank 2+ → triple-range step, clears one spoke);
+  the flare is ÀṢẸ · 言出法随. Stepping past a Warden is a counter. Phrases are AI-drafted, await review.
+- Vows (pause menu, saved): same ids and names as the Dojo's VOWS (a test reads src/core/dojo.js to keep them in
+  step); city effects are the city's own, each with a stated cost. If the Dojo renames a vow, the city test fails.
+
 ## Check
 `node --test tests/xi.test.js` (seeded city, reachability, sigils, Dojo seam). Debug handle: `window.__xi`.

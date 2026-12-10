@@ -160,3 +160,26 @@ body.driving .hud-job { top: calc(5.6rem + var(--safe-t)); }
 @media (prefers-reduced-motion: reduce) { .hud-wheel .wheel-glyph.hot, .veil span { animation: none; } .hud-district.on { animation-duration: .01s; opacity: 1; } }
 .btn.small { font-size: .6rem; letter-spacing: 0; }
 @media (max-width: 640px) { .status-banner { padding: 0 1rem; } .status-banner strong { font-size: 1.7rem; line-height: 1.15; } }
+
+/* Level 3: the cut-in. A slanted band slams in, holds, and is gone. */
+.cutin { position: fixed; inset: 0; z-index: 9; pointer-events: none; display: grid; align-items: center; overflow: hidden; }
+.cutin-band { display: flex; align-items: center; gap: 1rem; padding: .7rem 1.2rem; transform: translateX(110%) skewY(-7deg); opacity: 0;
+  background: repeating-linear-gradient(90deg, rgba(255,255,255,.07) 0 2px, transparent 2px 22px), linear-gradient(90deg, rgba(8,6,22,.0), rgba(8,6,22,.94) 12%, rgba(8,6,22,.94) 88%, rgba(8,6,22,0));
+  border-top: 3px solid var(--cut, #f2c46d); border-bottom: 3px solid var(--cut, #f2c46d); box-shadow: 0 0 40px color-mix(in srgb, var(--cut, #f2c46d) 50%, transparent); }
+.cutin.on .cutin-band { animation: cutin 1.25s cubic-bezier(.2,.9,.2,1) both; }
+@keyframes cutin { 0% { transform: translateX(110%) skewY(-7deg); opacity: 1; } 16% { transform: translateX(0) skewY(-7deg); } 78% { transform: translateX(-3%) skewY(-7deg); opacity: 1; } 100% { transform: translateX(-120%) skewY(-7deg); opacity: 0; } }
+.cutin-face { width: clamp(84px, 22vw, 150px); flex: none; filter: drop-shadow(0 0 14px var(--cut, #f2c46d)); }
+.cutin-text { display: grid; gap: .15rem; min-width: 0; }
+.cutin-text small { font-size: .62rem; letter-spacing: .3em; color: var(--cut, #f2c46d); }
+.cutin-text strong { font-family: var(--display); font-weight: 400; font-size: clamp(1.2rem, 5.2vw, 2.8rem); line-height: 1.05; color: #fff3d6; text-shadow: 0 0 18px var(--cut, #f2c46d); }
+.cutin-text em { font: italic .8rem/1.4 Georgia, serif; color: var(--muted); }
+.hud-ase[data-vow]:not([data-vow=""])::after { content: attr(data-vow); font-size: .8rem; color: #e8e3d6; margin-left: .2rem; }
+.vows { width: 100%; text-align: left; border-top: 1px solid rgba(159,200,187,.35); padding-top: .7rem; display: grid; gap: .4rem; }
+.vows .eyebrow { color: #9fc8bb; }
+.vow { display: flex; gap: .6rem; align-items: start; padding: .55rem .6rem; border: 1px solid rgba(159,200,187,.25); cursor: pointer; }
+.vow.on { border-color: #e5a181; background: rgba(229,161,129,.08); }
+.vow input { accent-color: #e5a181; margin-top: .2rem; }
+.vow strong { display: block; font: italic 1rem/1.2 Georgia, serif; color: #e8e3d6; }
+.vow small { display: block; font-size: .64rem; line-height: 1.45; }
+.vow .gain { color: #9fc8bb; } .vow .cost { color: #e5a181; }
+@media (prefers-reduced-motion: reduce) { .cutin.on .cutin-band { animation: none; transform: none; opacity: 1; transition: opacity 1.2s; } }

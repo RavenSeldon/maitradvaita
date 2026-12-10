@@ -9,9 +9,13 @@
 // And (Ben: "#NENitup", "#KILLUASTEPup a lil faster to dance #JOY"): Àṣẹ, an aura of our own (Yoruba: the power
 // that makes a thing so), filled by joy and spent on a flash step that leaves afterimages, a boost, or one flare
 // that sets the whole street dancing. Faster feet throughout. Nobody else's power system, names or moves.
+// Level 3 (Ben: "#SPICE it up … up your #NEN and #ANIME game"): speed lines, inverted impact frames, hitstop,
+// cut-in title cards; three techniques (Three Steps, One Flash; Still, then Swift; ÀṢẸ · 言出法随); and the
+// Dojo's three vows carried down to the street, each with a real cost. Technique names are drafts for review.
 import { generateCity, blocked, districtAt, DISTRICTS, TILE, N, PITCH, BLOCKS, T } from './world.js';
 import { projectSigils } from '../src/app/project-sigils.js';
 import { createRadio, STATIONS } from './sound.js';
+import { CITY_VOWS, TECHNIQUES, vowById } from './vows.js';
 
 const $ = s => document.querySelector(s);
 const canvas = $('#city'), g = canvas.getContext('2d');
@@ -44,7 +48,7 @@ const DJ = {
 const SHOUTS = ['Olúwa ò!', 'Eyes up!', 'Ah-ah!', 'Easy, star child!', 'Whoa!', 'Mind the puddle!', 'Friend, slow down!'];
 
 // ── Saved progress (only threads held and jobs done; nothing personal).
-let save = { threads: [], jobs: [], ending: false, golden: false, rank: 0, ledger: {} };
+let save = { threads: [], jobs: [], ending: false, golden: false, rank: 0, ledger: {}, vow: 'none', seen: [] };
 try { save = { ...save, ...JSON.parse(localStorage.getItem(SAVE_KEY) || '{}') }; } catch {}
 save.ledger = { asked: 0, bumps: 0, nearMisses: 0, wheels: 0, stillpoints: 0, ...save.ledger };
 const tally = k => { save.ledger[k] = (save.ledger[k] || 0) + 1; persist(); };
@@ -83,7 +87,7 @@ fetch('../data.json').then(r => r.ok ? r.json() : null).then(d => { for (const n
 let W = 0, H = 0, dpr = 1, running = false, started = false, last = 0, time = 0, frame = 0;
 const cam = { x: city.spawn.x, y: city.spawn.y, zoom: 1, shake: 0 };
 const player = { x: city.spawn.x, y: city.spawn.y, a: -Math.PI / 2, car: null, step: 0, r: 7 };
-let ase = 0, flare = 0, dashCd = 0, dance = 0, boost = 0;
+let ase = 0, flare = 0, dashCd = 0, dance = 0, boost = 0, hitstop = 0, impact = 0, speedFx = 0, stillCharge = 0, chain = [], cutinT = 0;
 const ghosts = [];
 let crownHour = 0, whisper = null, whisperAt = 40 + Math.random() * 40;
 const trail = [], skids = [];
@@ -156,7 +160,7 @@ function renderWheel() {
   hud.wheel.setAttribute('aria-label', lit ? `The wheel is turning: ${lit} of 5. Lose the Wardens or stand still at a stillpoint.` : 'The wheel is still.');
 }
 const renderThreads = () => { hud.threads.textContent = `${threadsHeld.size} / 13`; };
-renderThreads(); renderWheel(); renderAse();
+renderThreads(); renderWheel(); renderAse(); hudX.ase.dataset.vow = vowById(save.vow).glyph;
 
 // ── Input: keyboard, a floating thumbstick on the left, buttons on the right.
 const keys = new Set();
@@ -213,7 +217,12 @@ function begin() {
   setTimeout(() => !player.car && say('samantabhadra', coarse ? 'There’s a hover-okada by the kerb. Walk up and tap ASK.' : 'There’s a hover-okada by the kerb. Walk up and press E.', 5200), 7600);
   resume();
 }
+function renderVows() {
+  $('#vows').innerHTML = `<p class="eyebrow">A VOW FOR THE STREET · THE SAME THREE AS THE DOJO ROOF</p>` + CITY_VOWS.map(v => `<label class="vow ${save.vow === v.id ? 'on' : ''}"><input type="radio" name="vow" value="${v.id}" ${save.vow === v.id ? 'checked' : ''}><span><strong>${v.name}</strong><small class="gain">${v.gainText}</small><small class="cost">${v.costText}</small></span></label>`).join('');
+  for (const r of document.querySelectorAll('#vows input')) r.addEventListener('change', () => { save.vow = r.value; persist(); renderVows(); renderAse(); hudX.ase.dataset.vow = vowById(save.vow).glyph; });
+}
 function renderLedger() {
+  renderVows();
   const L = save.ledger, r = RANKS[rankOf(score())][1];
   const row = (n, what, note) => `<li><b>${n}</b><span>${what}</span><em>${note}</em></li>`;
   $('#status-line').textContent = `Status: ${r}`;
@@ -268,9 +277,9 @@ function leaveCar() {
 }
 // ── Àṣẹ: joy in, speed and light out.
 const JOY = ['Àṣẹ!', 'Okay, okay, I see you!', 'Again!', 'The street said yes!', 'Who taught you that?', 'E dey sweet!', 'Rain can’t stop this.'];
-function gainAse(n) { if (flare > 0) return; ase = Math.min(100, ase + n); }
+function gainAse(n, kind = 'joy') { if (flare > 0) return; const v = vowById(save.vow); ase = Math.min(100, ase + n * (kind === 'answer' ? v.answerGain : v.gain)); }
 function renderAse() {
-  hudX.aseBar.style.width = (flare > 0 ? flare / 9 * 100 : ase) + '%'; hudX.ase.setAttribute('aria-valuenow', String(Math.round(ase)));
+  hudX.aseBar.style.width = (flare > 0 ? flare / vowById(save.vow).flare * 100 : ase) + '%'; hudX.ase.setAttribute('aria-valuenow', String(Math.round(ase)));
   const full = ase >= 100 && flare <= 0; hudX.ase.classList.toggle('full', full); hudX.dash.classList.toggle('ready', full);
   hudX.dash.textContent = full ? 'ÀṢẸ!' : player.car ? 'BOOST' : 'STEP';
 }
@@ -283,28 +292,62 @@ function startDance() {
 }
 function flareUp() {
   const here = player.car || player;
-  flare = 9; ase = 0; heat = Math.max(0, heat - 2); renderWheel(); radioSet.flex(9); buzz([30, 30, 30, 30, 120]);
+  const v = vowById(save.vow); flare = v.flare; ase = 0; cutIn('flare'); hit(.16, .5); heat = Math.max(0, heat - 2); renderWheel(); radioSet.flex(9); buzz([30, 30, 30, 30, 120]);
   for (const d of drones) { d.x += (d.x - here.x) * 1.5; d.y += (d.y - here.y) * 1.5; }
   note(392, .4, 'sawtooth', .03); note(587, .5, 'triangle', .05, .08); note(784, .7, 'triangle', .05, .16); note(1175, .9, 'sine', .04, .24);
   cam.shake = reduced ? 0 : 8;
-  say('', '<b style="color:#f2c46d">ÀṢẸ</b>What you say, happens. For nine seconds, anyway. The street is dancing, the Wardens are thinking it over.', 4200);
+  say('', `<b style="color:#f2c46d">ÀṢẸ · 言出法随</b>What you say, happens. For ${Math.round(flare)} seconds, anyway. The street is dancing, the Wardens are thinking it over.`, 4200);
   renderAse();
 }
 function dash() {
   if (!started || paused) return;
   if (ase >= 100 && flare <= 0) { flareUp(); return; }
   if (dashCd > 0) return;
+  const vow = vowById(save.vow);
+  if (!player.car && vow.id === 'anchor' && flare <= 0) { say('', '<b style="color:#e8e3d6">STAND YOUR GROUND</b>Your vow keeps your feet on the street. Walk, ride, or fill your Àṣẹ.', 2400); dashCd = 1; return; }
   if (player.car) { const c = player.car; boost = 1.2; dashCd = 1.3; c.v = Math.min(c.max * 1.45, Math.max(c.v, 0) + 280); note(220, .25, 'sawtooth', .025); note(440, .3, 'sine', .03, .05); buzz(15); return; }
   // The flash step: a short blink along the way you are going, afterimages left where you were.
   const inp = inputVector(); let dx = inp.x, dy = inp.y;
   if (!inp.keyboard && stick.mag > .12) { dx = stick.dx; dy = stick.dy; }
   if (!dx && !dy) { dx = Math.cos(player.a); dy = Math.sin(player.a); }
   const m = Math.hypot(dx, dy); dx /= m; dy /= m; player.a = Math.atan2(dy, dx);
-  const dist = flare > 0 ? 210 : 150;
+  // Still, then Swift: stand still with half your Àṣẹ and the next step goes three times as far, and lands.
+  const swift = stillCharge >= 1.5 && ase >= 50 && rankOf(score()) >= 2;
+  const dist = (flare > 0 ? 210 : 150) * vow.stepRange * (swift ? 3 : 1);
+  speedFx = .45;
   for (let i = 0; i < 12; i++) { const nx = player.x + dx * dist / 12, ny = player.y + dy * dist / 12; if (blocked(city, nx, ny, player.r, 'foot')) break; player.x = nx; player.y = ny; if (i % 3 === 0) ghosts.push({ x: player.x, y: player.y, a: player.a, t: time - (12 - i) * .012 }); }
-  dashCd = flare > 0 ? .16 : .5; cam.shake = reduced ? 0 : 3; buzz(8);
+  dashCd = (flare > 0 ? .16 : .5) * vow.stepCd; cam.shake = reduced ? 0 : 3; buzz(8);
+  if (swift) { ase -= 50; stillCharge = 0; heat = Math.max(0, heat - 1); renderWheel(); technique('swift'); shockwave(player.x, player.y, 220); }
+  // Three Steps, One Flash: three steps inside 1.2 seconds, and the third one cracks the air.
+  chain = chain.filter(t => time - t < 1.2); chain.push(time);
+  if (chain.length >= 3 && !swift) { chain = []; technique('three'); shockwave(player.x, player.y, 160); }
+  // Answering a Warden: a step taken right past one is a counter.
+  if (drones.some(d => Math.hypot(d.x - player.x, d.y - player.y) < 110)) { gainAse(10, 'answer'); for (const d of drones) if (Math.hypot(d.x - player.x, d.y - player.y) < 160) { d.x += (d.x - player.x) * 2; d.y += (d.y - player.y) * 2; } bubbleOnce('COUNTER'); hit(.06, .25); }
   note(1320, .07, 'sine', .03); note(1980, .09, 'sine', .02, .03);
   for (const w of walkers) if (Math.hypot(w.x - player.x, w.y - player.y) < 70 && Math.random() < .5) { w.say = ['Where did they go?', 'Blink and you miss it!', 'Show-off!', 'Fast AND polite?'][Math.floor(Math.random() * 4)]; w.sayT = 1.6; }
+}
+function technique(id) {
+  const first = !save.seen.includes(id); if (first) { save.seen.push(id); persist(); }
+  cutIn(id); hit(id === 'swift' ? .14 : .08, id === 'swift' ? .6 : .35); gainAse(id === 'three' ? 6 : 0);
+  note(988, .1, 'square', .025); note(1480, .18, 'triangle', .03, .05);
+  if (first) setTimeout(() => say(id === 'swift' ? 'manjushri' : 'samantabhadra', TECHNIQUES[id].teach, 5200), 1300);
+}
+// Hitstop and an impact frame: the world holds its breath for a beat, then the colours turn inside out.
+function hit(stop, flash) { if (reduced) { impact = Math.min(impact, 0); return; } hitstop = Math.max(hitstop, stop); impact = Math.max(impact, flash); cam.shake = Math.max(cam.shake, 7); buzz(30); }
+const waves = [];
+function shockwave(x, y, r) {
+  waves.push({ x, y, r, t: time });
+  for (const w of walkers) if (Math.hypot(w.x - x, w.y - y) < r * 1.4) { w.dance = 2 + Math.random(); if (Math.random() < .4) { w.say = ['SUGOI— I mean, Ẹ kú iṣẹ́!', 'Did the air just crack?', 'Again! Again!', 'That was clean.'][Math.floor(Math.random() * 4)]; w.sayT = 2; } }
+  for (const d of drones) { const dd = Math.hypot(d.x - x, d.y - y); if (dd < r * 2) { d.x += (d.x - x) / (dd || 1) * r * 1.6; d.y += (d.y - y) / (dd || 1) * r * 1.6; } }
+}
+let bubbleT = 0;
+function bubbleOnce(text) { bubbleT = 1; bubbleText = text; }
+let bubbleText = '';
+// Cut-in: a slanted band slams across the screen with a portrait and the technique's name.
+function cutIn(id) {
+  const t = TECHNIQUES[id]; if (!t) return;
+  const el = $('#cutin'); el.querySelector('strong').textContent = t.name; el.querySelector('small').textContent = t.kicker; el.querySelector('em').textContent = t.gloss;
+  el.style.setProperty('--cut', t.colour); el.classList.remove('on'); void el.offsetWidth; el.classList.add('on');
 }
 function honk() {
   if (!started) return; horn(); buzz(8);
@@ -396,7 +439,10 @@ function update(dt) {
   const d = districtAt(here.x, here.y); if (d !== district) { district = d; showDistrict(d); }
   updateRadio(false);
   if (crownHour > 0) crownHour = Math.max(0, crownHour - dt);
-  dashCd = Math.max(0, dashCd - dt); boost = Math.max(0, boost - dt);
+  dashCd = Math.max(0, dashCd - dt); boost = Math.max(0, boost - dt); speedFx = Math.max(boost > 0 || flare > 0 ? .25 : 0, speedFx - dt); bubbleT = Math.max(0, bubbleT - dt);
+  const moving = player.car ? Math.abs(player.car.v) > 20 : (stick.mag > .12 || inp.keyboard);
+  stillCharge = moving || player.car ? 0 : stillCharge + dt;
+  if (stillCharge >= 1.5 && stillCharge - dt < 1.5 && ase >= 50 && rankOf(score()) >= 2) { note(660, .25, 'sine', .03); buzz(10); }
   if (flare > 0) { flare = Math.max(0, flare - dt); for (const w of walkers) if (Math.hypot(w.x - here.x, w.y - here.y) < 240 && w.dance < .5) w.dance = 1.5 + Math.random(); if (frame % 4 === 0) ghosts.push({ x: here.x, y: here.y, a: player.car ? player.car.a : player.a, t: time, car: player.car }); if (!flare) renderAse(); }
   if (dance > 0) {
     dance = Math.max(0, dance - dt); player.a += dt * 9;
@@ -463,7 +509,7 @@ function driveCar(c, dt, inp) {
     if (d < min && d > 0) {
       const nx = dx / d, ny = dy / d, push = min - d;
       if (!blocked(city, o.x + nx * push, o.y + ny * push, o.r, o.type === 'okada' ? 'okada' : 'car')) { o.x += nx * push; o.y += ny * push; }
-      if (Math.abs(c.v) > 90) { addHeat(.7, 'bump'); tally('bumps'); o.wait = 1.6; o.honk = 1; cam.shake = reduced ? 0 : 6; buzz(25); note(70, .2, 'sawtooth', .05); }
+      if (Math.abs(c.v) > 90) { addHeat(.7 * vowById(save.vow).heatMul, 'bump'); tally('bumps'); o.wait = 1.6; o.honk = 1; cam.shake = reduced ? 0 : 6; buzz(25); note(70, .2, 'sawtooth', .05); }
       c.v *= .45;
     }
   }
@@ -553,7 +599,7 @@ function checkRank() {
   const r = rankOf(score()); if (r <= (save.rank || 0)) return;
   save.rank = r; persist();
   const b = $('#status-banner'); b.querySelector('strong').textContent = RANKS[r][1]; b.classList.remove('on'); void b.offsetWidth; b.classList.add('on');
-  crownHour = 22; radioSet.flex(22); note(392, .3, 'triangle', .05); note(523, .3, 'triangle', .05, .12); note(784, .6, 'triangle', .05, .24); buzz([20, 40, 20, 40, 60]);
+  crownHour = 22; radioSet.flex(22); hit(.1, .4); note(392, .3, 'triangle', .05); note(523, .3, 'triangle', .05, .12); note(784, .6, 'triangle', .05, .24); buzz([20, 40, 20, 40, 60]);
 }
 function addHeat(n, why) {
   const before = Math.floor(heat); heat = Math.min(5.99, heat + n); calmFor = 0;
@@ -586,7 +632,8 @@ function updateDrones(dt, here) {
     if (d.leaving && Math.hypot(d.x - here.x, d.y - here.y) > 1100) drones.splice(i, 1);
   }
   const close = drones.some(d => !d.leaving && Math.hypot(d.x - here.x, d.y - here.y) < 34);
-  caught = close ? caught + dt : Math.max(0, caught - dt * .5);
+  const untouchable = flare > 0 && vowById(save.vow).id === 'anchor';
+  caught = close && !untouchable ? caught + dt : Math.max(0, caught - dt * .5);
   if (caught > 1.3) wheelTurns();
 }
 function wheelTurns() {
@@ -674,6 +721,9 @@ function draw() {
   drawGhosts();
   if (!player.car) drawPlayer();
   drawAura();
+  drawWaves();
+  if (stillCharge > .3 && !player.car && ase >= 50 && rankOf(score()) >= 2) { const k = Math.min(1, stillCharge / 1.5); g.strokeStyle = k >= 1 ? '#fff3c4' : 'rgba(158,240,196,.8)'; g.lineWidth = 2.5; g.beginPath(); g.arc(player.x, player.y, 26, -Math.PI / 2, -Math.PI / 2 + TAU * k); g.stroke(); if (k >= 1) { g.font = '700 10px "Space Mono", monospace'; g.textAlign = 'center'; g.fillStyle = '#fff3c4'; g.fillText('如 → 疾', player.x, player.y - 34); } }
+  if (bubbleT > 0) bubble(player.x, player.y - 30, bubbleText);
   drawTrees(x0, y0, x1, y1);
   drawBuildings(x0, y0, x1, y1);
   drawTower();
@@ -683,7 +733,7 @@ function draw() {
   for (const c of cars) if (c.honk > 0 && c.npc && c.rx > x0 && c.rx < x1) bubble(c.rx, c.ry - 26, 'BEEP');
   if (whisper) drawWhisper();
   g.setTransform(dpr, 0, 0, dpr, 0, 0);
-  drawBloom(); drawRain(); drawVignette(); drawArrow();
+  drawBloom(); drawRain(); drawSpeedLines(); drawVignette(); drawArrow(); drawImpact();
 }
 function drawGhosts() {
   for (const k of ghosts) {
@@ -707,6 +757,30 @@ function drawAura() {
   }
   if (dance > 0) for (let i = 0; i < 3; i++) { const a = time * 3 + i * 2.1, r = 26 + (time * 30 + i * 10) % 20; g.fillStyle = 'rgba(242,196,109,.8)'; g.font = '700 12px "Space Mono", monospace'; g.textAlign = 'center'; g.fillText('♪', here.x + Math.cos(a) * r, here.y + Math.sin(a) * r - 8); }
   g.globalCompositeOperation = 'source-over';
+}
+function drawWaves() {
+  for (let i = waves.length - 1; i >= 0; i--) {
+    const w = waves[i], age = time - w.t; if (age > .6) { waves.splice(i, 1); continue; }
+    const k = age / .6; g.globalCompositeOperation = 'lighter';
+    g.strokeStyle = `rgba(255,243,196,${1 - k})`; g.lineWidth = 6 * (1 - k) + 1; g.beginPath(); g.arc(w.x, w.y, w.r * (.2 + k), 0, TAU); g.stroke();
+    g.strokeStyle = `rgba(126,249,255,${(1 - k) * .7})`; g.lineWidth = 2; g.beginPath(); g.arc(w.x, w.y, w.r * (.1 + k * .8), 0, TAU); g.stroke();
+    for (let j = 0; j < 10; j++) { const a = j * TAU / 10 + w.t, r0 = w.r * (.3 + k * .9); g.beginPath(); g.moveTo(w.x + Math.cos(a) * r0, w.y + Math.sin(a) * r0); g.lineTo(w.x + Math.cos(a) * (r0 + 30 * (1 - k)), w.y + Math.sin(a) * (r0 + 30 * (1 - k))); g.stroke(); }
+    g.globalCompositeOperation = 'source-over';
+  }
+}
+// Speed lines, drawn fresh every frame so they flicker the way hand-drawn ones do.
+function drawSpeedLines() {
+  if (reduced || speedFx <= 0) return;
+  const cx = W / 2, cy = H / 2, R = Math.hypot(W, H) / 2, n = coarse ? 34 : 54, a0 = Math.min(1, speedFx * 2.4);
+  g.strokeStyle = flare > 0 ? `rgba(255,243,196,${.32 * a0})` : `rgba(230,240,255,${.28 * a0})`; g.lineWidth = 1.4; g.beginPath();
+  for (let i = 0; i < n; i++) { const a = Math.random() * TAU, inner = R * (.42 + Math.random() * .3); g.moveTo(cx + Math.cos(a) * R, cy + Math.sin(a) * R); g.lineTo(cx + Math.cos(a) * inner, cy + Math.sin(a) * inner); }
+  g.stroke();
+}
+// The impact frame: first an inverted frame, then a white flash that falls away.
+function drawImpact() {
+  if (impact <= 0) return;
+  if (hitstop > 0) { g.globalCompositeOperation = 'difference'; g.fillStyle = '#fff'; g.fillRect(0, 0, W, H); g.globalCompositeOperation = 'source-over'; }
+  else { g.fillStyle = `rgba(255,248,230,${Math.min(.55, impact)})`; g.fillRect(0, 0, W, H); }
 }
 function drawSkids() {
   while (skids.length && time - skids[0].t > 7) skids.shift();
@@ -1034,7 +1108,8 @@ function loop(now) {
   const dt = Math.min(.05, (now - last) / 1000); last = now; frame++;
   // If the device is struggling, the bloom goes first; the city stays.
   if (bloomOn && frame > 90) { slowFrames = dt > .024 ? slowFrames + 1 : Math.max(0, slowFrames - 1); if (slowFrames > 90) bloomOn = false; }
-  update(dt); draw(); if (frame % 4 === 0) drawMini();
+  impact = Math.max(0, impact - dt);
+  if (hitstop > 0) { hitstop -= dt; draw(); } else { update(dt); draw(); } if (frame % 4 === 0) drawMini();
   requestAnimationFrame(loop);
 }
 
@@ -1045,7 +1120,7 @@ document.body.classList.toggle('touch', coarse);
 $('#controls-hint').textContent = coarse ? 'Left thumb: move. ASK: borrow a ride (nicely). MAP: the city.' : 'WASD or arrows to move · E to ask for a ride or step out · Space brakes · H horn · M map · R radio · Esc pause';
 $('#begin').textContent = threadsHeld.size ? `Walk back in (${threadsHeld.size}/13 held)` : 'Walk in';
 if (save.ending) $('#title-line').textContent = 'The crown remembers you. The city is still yours to walk.';
-window.__xi = { city, player, cars, get heat() { return heat; }, set heat(v) { heat = v; renderWheel(); }, threadsHeld, begin, action, toggleMap, update, draw, get job() { return job; }, save, checkRank, radioSet, set crownHour(v) { crownHour = v; }, set whisperAt(v) { whisperAt = v; }, goldenEnding, togglePause, dash, startDance, get ase() { return ase; }, set ase(v) { ase = v; renderAse(); }, get flare() { return flare; } };
+window.__xi = { city, player, cars, get heat() { return heat; }, set heat(v) { heat = v; renderWheel(); }, threadsHeld, begin, action, toggleMap, update, draw, get job() { return job; }, save, checkRank, radioSet, set crownHour(v) { crownHour = v; }, set whisperAt(v) { whisperAt = v; }, goldenEnding, togglePause, dash, startDance, get ase() { return ase; }, set ase(v) { ase = v; renderAse(); }, get flare() { return flare; }, technique, shockwave, set stillCharge(v) { stillCharge = v; }, get hitstop() { return hitstop; } };
 
 // Enable entry only after the city and its input handlers are ready.
 $('#begin').disabled = false;

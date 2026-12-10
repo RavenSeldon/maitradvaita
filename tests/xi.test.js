@@ -72,3 +72,12 @@ test('the quiet errand is a stealth job that ends at the foot of the Dojo stair'
   assert.ok(errand.stealth);
   assert.ok(Math.hypot(errand.b.x - city.dojo.x, errand.b.y - city.dojo.y) < TILE);
 });
+
+test('the street keeps the Dojo’s three vows, by id and name, and every vow names a cost', async () => {
+  const { CITY_VOWS, TECHNIQUES } = await import('../xi/vows.js');
+  const { VOWS } = await import('../src/core/dojo.js');
+  for (const d of VOWS) { const c = CITY_VOWS.find(v => v.id === d.id); assert.ok(c, d.id); assert.equal(c.name, d.name); }
+  for (const v of CITY_VOWS) { assert.ok(v.gainText && v.costText, v.id); }
+  for (const v of CITY_VOWS.filter(v => v.id !== 'none')) assert.ok(v.gain < 1 || v.stepRange === 1 || v.heatMul > 1, `${v.id} pays for what it buys`);
+  assert.deepEqual(Object.keys(TECHNIQUES).sort(), ['flare', 'swift', 'three']);
+});
