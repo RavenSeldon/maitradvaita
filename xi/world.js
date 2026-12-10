@@ -133,7 +133,8 @@ export function generateCity(seed = 1111) {
   const golden = { ...GOLDEN, ...centre([GOLDEN.lot[0] * PITCH + 2 + 3, GOLDEN.lot[1] * PITCH + 2 + 3]) };
   const dojo = { ...DOJO, ...centre([DOJO.lot[0] * PITCH + 2 + 3, DOJO.lot[1] * PITCH + 2 + 6]) };
   const tower = { x: (4 * PITCH + 2 + 3.5) * TILE, y: (4 * PITCH + 2 + 3.5) * TILE, r: 1.5 * TILE, h: 10 };
-  const spawn = { x: (4 * PITCH + 2 + 3.5) * TILE, y: (8 * PITCH + 2 + 6.5) * TILE };
+  // Arrive at the street junction so the third-person view opens onto the avenue.
+  const spawn = { x: (4 * PITCH + 1) * TILE, y: (8 * PITCH + 2 + 6.5) * TILE };
   // Parked rides along the Long Street and here and there, lane-side, facing the way of traffic.
   const parked = [{ type: 'okada', x: spawn.x + 46, y: (N - 1.5) * TILE, a: Math.PI }, { type: 'danfo', x: spawn.x - 120, y: (N - .5) * TILE, a: 0 }];
   for (let i = 0; i < 10; i++) {

@@ -1,3 +1,13 @@
+## 10 December 2026 · Third-person streets, rooftop seam and aura projectiles (Codex + Baracus)
+
+The user requested more 3D and explicitly no guns, with projectiles at different speeds. `/xi/` now defaults to a real third-person street view, with orbit/recenter camera, mobile movement/look, a Black original avatar and crimson lights under moving black starfields. The overhead view remains available, including automatic WebGL failure fallback. Preserved Baracus’s rooftop commit `656693e` at `/xi/3d/`, added reciprocal entry links and consolidated both renderers onto the existing Three.js r187 MIT copy.
+
+Shared Spark / Pulse / Disc arts cost 12 / 24 / 32 aura at 800 / 420 / 190 world units per second. Misses cost; casts in the street attract Wardens, hits interrupt them, walkers are unharmed. Rooftop practice lanterns reset after hits. Existing city vows/jobs/save data and roof jumping remain. Formal CANON acceptance is unchanged. See [THIRD-PERSON.md](THIRD-PERSON.md) for ownership, mechanics and checks.
+
+**168 unit tests pass.** Desktop, simultaneous two-thumb controls, WebKit entry, saved threads, driving, Dojo stair, both views, context loss and denied-WebGL checks pass. Browser projectile checks pass all three costs, attention, pause, insufficient aura, rooftop target contact, double-jump and cross-mode progress. Software GL/emulation is not a real-device frame-rate claim. Release is authorized; verify the Pages result before claiming this revision live.
+
+---
+
 ## 10 December 2026 · Stillpoint Release and visible city doors (Codex)
 
 Added an earned, finite signature move to the Dojo: three perfect guards charge Release, costing all charge +30 breath for 3 damage in 180 units and 0.65 seconds of exposure. Misses still cost; restarting clears charge. Added two Myth-filtered playable doors near the top of the cosmos and corrected the older Nirvana invitation to match its present scenes. Preserved Baracus’s concurrent city commits `e643258` and `c0477d0`. Details and validation in [DOJO.md](DOJO.md). **157 unit tests and build pass; full bouts, touch/WebKit, viewport, earned Release and city-entry browser checks pass.**

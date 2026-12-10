@@ -55,7 +55,7 @@ in XI. Genre and mood borrowed from crime-world games; every name, map, vehicle,
 
 `xi/3d/` is a third-person 3D mode of the same seeded city (`../world.js`), 1 tile = 4 m, with roofs you can stand on. Ben crowned the hero **Persephone** CANON in their own words (#DAUGHTERPERSEPHONE, lineage #DADDYGOJOKUNA + #MOMMYMAITREYA, a dash of Ariela). She is an original character drawn in code from primitives: a Black futurist heroine, black techwear with red-light seams, cyan visor, locs tipped in Ariela's rose, a gold circlet. The palace data does not record her as CANON; that needs Ben's acceptedBy like any other claim.
 
-- three.js 0.187.0 is vendored as one esbuild-minified file, `xi/vendor/three.min.js` (MIT, `LICENSE-three.txt`). It loads only on `/xi/3d/`. Another agent is, at the same time, vendoring three r170 at `xi/vendor/three/` for a 3D view inside the 2D game; once both settle, keep one copy.
+- three.js 0.187.0 is vendored as one esbuild-minified file, `xi/vendor/three.min.js` (MIT, `LICENSE-three.txt`). It is shared by `/xi/` and `/xi/3d/`; Codex consolidated the two copies after both modes landed. See [THIRD-PERSON.md](THIRD-PERSON.md) for the shared simulation, aura projectiles and checks.
 - Moves: run / sprint, jump and a sky-step (double jump), flash step, RED LIGHT · 赤光 (40 Àṣẹ, leaves a fading line of red light), flare at full Àṣẹ. Àṣẹ fills from running roofs, sky-steps and threads.
 - Threads share `xi.ilu.save.v1` with the 2D city (threads only; other fields are preserved).
 - The Stillpoint Dojo is shown as a roof (ring, arcs, two sparring figures) with a stair beacon; both open `#dojo-door`, which links into their room. Their files are untouched.

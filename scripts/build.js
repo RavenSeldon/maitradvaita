@@ -12,4 +12,4 @@ for (const file of ['index.html', 'src/app', 'src/core', 'public', 'docs', 'src/
   await cp(join(root, file), join(out, file), { recursive: true });
 }
 await writeFile(join(out, 'data.json'), JSON.stringify({ ...loadData(), chambers: readManifest('chambers').chambers, music: readManifest('music'), i18n: loadI18n() }));
-console.log('Built the palace in dist/ · static, self-contained, no runtime dependencies.');
+console.log('Built the palace in dist/ · static, self-contained, no external runtime services.');

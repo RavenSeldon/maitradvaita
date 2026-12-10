@@ -7,6 +7,7 @@
 // three.js is vendored as one static file (../vendor/three.min.js, MIT). The loop runs only while you play.
 import * as THREE from '../vendor/three.min.js';
 import { generateCity, districtAt, DISTRICTS, TILE, N, PITCH, BLOCKS, T } from '../world.js';
+import { ARTS, launchArt, advanceArts } from '../projectiles.js';
 import { projectSigils } from '../../src/app/project-sigils.js';
 
 const $ = s => document.querySelector(s);
@@ -34,10 +35,17 @@ renderer.outputColorSpace = THREE.SRGBColorSpace;
 $('#stage').appendChild(renderer.domElement);
 const scene = new THREE.Scene();
 const FOG = new THREE.Color('#0b0720');
-scene.background = FOG; scene.fog = new THREE.FogExp2(FOG, coarse ? .016 : .012);
+scene.background = new THREE.Color('#010103'); scene.fog = new THREE.FogExp2(FOG, coarse ? .016 : .012);
 const camera = new THREE.PerspectiveCamera(62, 1, .1, 600);
 scene.add(new THREE.HemisphereLight('#6a5cff', '#2a0b1c', .9));
 const moon = new THREE.DirectionalLight('#b8c4ff', .55); moon.position.set(-40, 80, 30); scene.add(moon);
+
+// A black, moving starfield for the rooftop view too; still under reduced motion.
+const skyPositions = []; let skySeed = 4711;
+const skyRandom = () => { skySeed = (skySeed * 1664525 + 1013904223) >>> 0; return skySeed / 4294967296; };
+for (let i = 0; i < 1600; i++) { const a = skyRandom() * TAU, y = .08 + skyRandom() * .92, r = Math.sqrt(1 - y * y) * 320; skyPositions.push(Math.cos(a) * r, y * 320, Math.sin(a) * r); }
+const skyGeo = new THREE.BufferGeometry(); skyGeo.setAttribute('position', new THREE.Float32BufferAttribute(skyPositions, 3));
+const sky = new THREE.Points(skyGeo, new THREE.PointsMaterial({ color: '#d8d6ff', size: .35, fog: false, toneMapped: false })); scene.add(sky);
 
 // ── Height map: every BUILD tile knows how tall it is. Collision and roofs both read it.
 const heightAt = new Float32Array(N * N);
@@ -96,7 +104,7 @@ const towerMat = new THREE.ShaderMaterial({
         vec2 p = abs(vNormal.x) > 0.5 ? vWorld.zy : vWorld.xy; p *= vec2(1.0 / 1.55, 1.0 / 2.1);
         vec2 cell = floor(p), f = fract(p);
         float win = step(.22, f.x) * step(f.x, .78) * step(.3, f.y) * step(f.y, .72) * step(1.2, vWorld.y);
-        float h = hash(cell + vSeed * 91.0);
+        float h = hash(cell + floor(vSeed * 91.0 + .5));
         vec3 lit = h > .93 ? vec3(.91,.72,.81) : h > .86 ? vec3(.95,.77,.43) : h > .8 ? vec3(.5,.97,1.0) : vec3(1.0,.9,.7);
         col += win * step(.52, h) * lit * (0.55 + 0.45 * hash(cell + 3.0));
       } else {
@@ -281,11 +289,12 @@ for (let i = 0; i < RAIN_N; i++) { rainPos[i * 6] = Math.random() * 60 - 30; rai
 const me = { x: city.spawn.x * S, y: 0, z: city.spawn.y * S, vy: 0, yaw: -Math.PI / 2, onGround: true, airJumps: 0, speed: 0, step: 0 };
 const cam = { yaw: Math.PI / 2, pitch: .3, dist: innerWidth < innerHeight ? 10 : 8, fov: 62 };
 let clock = 0, running = false, started = false, paused = false, last = 0, ase = 0, flare = 0, stepCd = 0, redCd = 0, hitstop = 0, district = '', toastT = 0, dash = null;
+const projectiles = []; let selectedArt = 0, castCooldown = 0;
 const keys = new Set(), stick = { id: null, ox: 0, oy: 0, dx: 0, dy: 0, mag: 0 }, look = { id: null, x: 0, y: 0 };
 addEventListener('keydown', e => {
   if (!started) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); begin(); } return; }
   const k = e.key.toLowerCase(); keys.add(k); if ([' ', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright'].includes(k)) e.preventDefault(); if (e.repeat) return;
-  if (k === ' ') jump(); if (k === 'q') flashStep(); if (k === 'r') redLight(); if (k === 'f') flareUp(); if (k === 'escape' || k === 'p') togglePause();
+  if (k === ' ') jump(); if (k === 'q') flashStep(); if (k === 'r') redLight(); if (k === 'f') castArt(); if (k === 'g') flareUp(); if (['1', '2', '3'].includes(k)) { selectedArt = Number(k) - 1; renderHud(); } if (k === 'escape' || k === 'p') togglePause();
 });
 addEventListener('keyup', e => keys.delete(e.key.toLowerCase())); addEventListener('blur', () => keys.clear());
 const pad = $('#pad'), ring = $('#ring'), knob = $('#knob'), lookEl = $('#look');
@@ -299,6 +308,8 @@ const lrel = e => { if (e.pointerId === look.id) look.id = null; };
 lookEl.addEventListener('pointerup', lrel); lookEl.addEventListener('pointercancel', lrel);
 const tap = (sel, fn) => $(sel).addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); fn(); });
 tap('#btn-jump', () => (ase >= 100 && flare <= 0 && !me.onGround) ? flareUp() : jump()); tap('#btn-step', () => flashStep()); tap('#btn-red', () => redLight()); tap('#btn-pause', () => togglePause());
+$('#btn-art').addEventListener('click', () => { selectedArt = (selectedArt + 1) % ARTS.length; renderHud(); });
+$('#btn-cast').addEventListener('click', castArt);
 $('#begin').addEventListener('click', () => begin()); $('#resume').addEventListener('click', () => togglePause(false));
 $('#thread-card').addEventListener('click', () => $('#thread-card').classList.remove('on'));
 
@@ -310,6 +321,12 @@ const buzz = ms => { try { navigator.vibrate?.(ms); } catch {} };
 // ── HUD.
 function say(name, col, text, ms = 4200) { const t = $('#toast'); t.innerHTML = `${name ? `<b style="color:${col}">${name}</b>` : ''}<span>${text}</span>`; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), ms); }
 function renderHud() {
+  const art = ARTS[selectedArt];
+  $('#btn-art').textContent = `${selectedArt + 1} · ${art.name.toUpperCase()} ↻`;
+  $('#btn-cast').textContent = `CAST · ${art.cost} ÀṢẸ`;
+  $('#btn-cast').setAttribute('aria-disabled', String(ase < art.cost || castCooldown > 0));
+  $('#art-cost').textContent = `${art.speed === 800 ? 'Fast spark' : art.speed === 420 ? 'Medium pulse' : 'Slow disc'} · aim at the floating lanterns. Misses cost. F cast · 1–3 choose.`;
+  $('#ase').setAttribute('aria-valuenow', String(Math.round(ase)));
   $('#threads-count').textContent = `${held.size} / 13`;
   $('#ase b').style.width = (flare > 0 ? flare / 10 * 100 : ase) + '%'; $('#ase').classList.toggle('full', ase >= 100 && flare <= 0);
   $('#btn-red').classList.toggle('ready', ase >= 40 && redCd <= 0);
@@ -317,6 +334,38 @@ function renderHud() {
 }
 function cutIn(kicker, name, gloss, col) { const el = $('#cutin'); el.style.setProperty('--cut', col); el.querySelector('small').textContent = kicker; el.querySelector('strong').textContent = name; el.querySelector('em').textContent = gloss; el.classList.remove('on'); void el.offsetWidth; el.classList.add('on'); }
 function showDistrict(id) { const d = DISTRICTS[id]; $('#district').textContent = d.name; $('#district-line').textContent = d.line; const box = $('#district').parentElement; box.classList.remove('on'); void box.offsetWidth; box.classList.add('on'); }
+
+// Shared aura arts; this rooftop route has practice lanterns, not the street's Wardens.
+const lanterns = [], artMeshes = new Map();
+const artGeometry = { spark: new THREE.ConeGeometry(.4, .9, 6), pulse: new THREE.IcosahedronGeometry(1.1, 1), disc: new THREE.TorusGeometry(1.5, .06, 6, 24) };
+const artMaterial = Object.fromEntries(ARTS.map(a => [a.id, new THREE.MeshBasicMaterial({ color: a.color })]));
+for (let i = 0; i < 3; i++) {
+  const mesh = new THREE.Mesh(new THREE.OctahedronGeometry(.55), new THREE.MeshBasicMaterial({ color: '#e9b9ce', wireframe: true }));
+  mesh.position.set(me.x, 1.3, me.z - 8 - i * 7); scene.add(mesh);
+  lanterns.push({ x: mesh.position.x / S, y: mesh.position.z / S, altitude: 1.3, radius: 5.5, mesh, until: 0, hits: 0 });
+}
+function castArt() {
+  if (!started || paused || !running) return;
+  const art = ARTS[selectedArt], result = launchArt(art, { x: me.x / S, y: me.z / S }, Math.atan2(Math.cos(me.yaw), Math.sin(me.yaw)), ase, castCooldown);
+  if (!result) { if (ase < art.cost) say('', '', `${art.name} needs ${art.cost} Àṣẹ. Run a roof, sky-step, or hold a thread to refill.`, 2200); return; }
+  ase = result.charge; castCooldown = result.cooldown; result.projectile.altitude = me.y + 1.2; projectiles.push(result.projectile);
+  const mesh = new THREE.Mesh(artGeometry[art.id], artMaterial[art.id]); scene.add(mesh); artMeshes.set(result.projectile, mesh);
+  renderHud(); note(art.speed, .12, 'sine', .03);
+}
+function updateArts(dt) {
+  castCooldown = Math.max(0, castCooldown - dt);
+  for (const p of projectiles) {
+    advanceArts([p], dt, lanterns.filter(l => l.until <= clock && Math.abs(l.altitude - p.altitude) < 1), (x, z, r) => {
+      const xx = x * S, zz = z * S, rr = r * S;
+      return [[0, 0], [rr, 0], [-rr, 0], [0, rr], [0, -rr]].some(([dx, dz]) => hAt(xx + dx, zz + dz) > p.altitude);
+    }, l => { l.until = clock + 2; l.hits++; wave(l.x * S, l.altitude, l.y * S, p.art.color, 3); });
+    const mesh = artMeshes.get(p); mesh.position.set(p.x * S, p.altitude, p.y * S);
+    if (p.art.id === 'spark') mesh.rotation.set(0, -p.a, -Math.PI / 2);
+    else mesh.rotation.set(Math.PI / 2, 0, reduced ? 0 : clock * 7);
+  }
+  for (let i = projectiles.length - 1; i >= 0; i--) if (!projectiles[i].alive) { scene.remove(artMeshes.get(projectiles[i])); artMeshes.delete(projectiles[i]); projectiles.splice(i, 1); }
+  for (const l of lanterns) { l.mesh.material.color.set(l.until > clock ? '#9ef0c4' : '#e9b9ce'); if (!reduced) l.mesh.rotation.y = clock; }
+}
 
 // ── Moves.
 const gainAse = n => { if (flare <= 0) ase = Math.min(100, ase + n); };
@@ -358,6 +407,7 @@ function flareUp() {
   note(392, .4, 'sawtooth', .03); note(587, .5, 'triangle', .05, .08); note(784, .7, 'triangle', .05, .16); note(1175, .9, 'sine', .04, .24); buzz([30, 30, 30, 30, 120]);
 }
 function begin() {
+  document.body.classList.add('playing');
   if (started) return; started = true; $('#title').classList.add('gone'); setTimeout(() => { $('#title').hidden = true; }, 700);
   district = districtAt(me.x / S, me.z / S); showDistrict(district);
   try { audio ||= new (window.AudioContext || window.webkitAudioContext)(); } catch {}
@@ -375,7 +425,7 @@ function blockedAt(x, z, y) {
   return false;
 }
 function update(dt) {
-  clock += dt; stepCd = Math.max(0, stepCd - dt); redCd = Math.max(0, redCd - dt);
+  clock += dt; updateArts(dt); stepCd = Math.max(0, stepCd - dt); redCd = Math.max(0, redCd - dt);
   if (flare > 0) { flare = Math.max(0, flare - dt); if (!flare) say('', '', 'The flare settles. Àṣẹ fills again with every roof you run.', 2600); }
   if (keys.has('arrowleft')) cam.yaw += dt * 2.2; if (keys.has('arrowright')) cam.yaw -= dt * 2.2;
   // Moving: run, sprint, or the dash in progress.
@@ -452,21 +502,23 @@ function stepCars(dt) {
 // ── Drawing.
 const camPos = new THREE.Vector3(), target = new THREE.Vector3();
 function animate(dt) {
+  const decorationDt = reduced ? 0 : dt, phase = reduced ? 0 : clock;
+  sky.position.set(me.x, 0, me.z); sky.rotation.y = phase * .001;
   // Persephone's body: a run that leans, a jump that tucks, locs that trail.
   P.position.set(me.x, me.y, me.z); body.rotation.y = lerp(body.rotation.y, me.yaw, 1) ; P.rotation.y = 0; body.rotation.y = me.yaw;
   const run = me.speed > 0 && me.onGround, sw = run ? Math.sin(me.step) * .9 : 0;
   legL.rotation.x = me.onGround ? sw : -.7; legR.rotation.x = me.onGround ? -sw : .2;
   armL.rotation.x = me.onGround ? -sw * .8 : -2.2; armR.rotation.x = me.onGround ? sw * .8 : -2.2;
   armL.rotation.z = me.onGround ? .08 : .5; armR.rotation.z = me.onGround ? -.08 : -.5;
-  body.position.y = run ? Math.abs(Math.cos(me.step)) * .08 : Math.sin(clock * 2) * .02;
+  body.position.y = run ? Math.abs(Math.cos(me.step)) * .08 : Math.sin(phase * 2) * .02;
   body.rotation.x = 0; torso.rotation.x = dash ? .5 : run ? .18 : 0;
-  locs.forEach((l, i) => { l.rotation.x = .3 + (run ? .5 + Math.sin(clock * 9 + i) * .15 : Math.sin(clock * 1.5 + i) * .05) - (me.vy < 0 ? -.4 : 0); });
-  const pulse = 1 + Math.sin(clock * 3) * .15;
+  locs.forEach((l, i) => { l.rotation.x = .3 + (run ? .5 + Math.sin(clock * 9 + i) * .15 : Math.sin(phase * 1.5 + i) * .05) - (me.vy < 0 ? -.4 : 0); });
+  const pulse = 1 + Math.sin(phase * 3) * .15;
   auraLight.intensity = (flare > 0 ? 120 : 20 + ase * .5) * pulse; auraLight.color.set(flare > 0 ? '#f2c46d' : dash?.red ? '#ff2a3a' : '#e9b9ce');
   // Aura particles spiral up from her feet.
   const level = flare > 0 ? 1.6 : .35 + ase / 140;
   for (let i = 0; i < AURA_N; i++) {
-    auraLife[i] += dt * (.5 + level * .6); if (auraLife[i] > 1) { auraLife[i] -= 1; auraSeed[i] = Math.random() * TAU; }
+    auraLife[i] += decorationDt * (.5 + level * .6); if (auraLife[i] > 1) { auraLife[i] -= 1; auraSeed[i] = Math.random() * TAU; }
     const l = auraLife[i], a = auraSeed[i] + l * 4 * (i % 2 ? 1 : -1), r = (i % 4 < 1 ? .35 : .7) * (1 + level * .6) * (1 - l * .4);
     auraPos[i * 3] = me.x + Math.cos(a) * r; auraPos[i * 3 + 1] = me.y + l * (2.4 + level * 2.2); auraPos[i * 3 + 2] = me.z + Math.sin(a) * r;
   }
@@ -475,7 +527,7 @@ function animate(dt) {
   for (const g of ghosts) { const age = clock - g.userData.t; g.userData.mat.opacity = age < .45 ? .45 * (1 - age / .45) : 0; }
   for (const w of waves) { const age = clock - w.userData.t; if (age < .7) { const k = age / .7, sz = (w.userData.size || 14) * (.15 + k); w.scale.set(sz, sz, sz); w.material.opacity = 1 - k; } else w.material.opacity = 0; }
   { const age = clock - redLine.userData.t; redLine.material.opacity = age < 1.4 ? (1 - age / 1.4) * .9 : 0; }
-  ade.userData.halo.rotation.z += dt * .4; ade.userData.beam.material.opacity = (held.size === 13 ? .32 : .16) + Math.sin(clock * 1.3) * .03;
+  ade.userData.halo.rotation.z += decorationDt * .4; ade.userData.beam.material.opacity = (held.size === 13 ? .32 : .16) + Math.sin(clock * 1.3) * .03;
   dojo.userData.ember.rotation.z = clock * .9; dojo.userData.mint.rotation.z = clock * .9;
   dojo.userData.fighters.forEach((f, i) => { const a = clock * .7 + i * Math.PI; f.position.x = Math.cos(a) * 2.2; f.position.z = Math.sin(a) * 2.2; f.position.y = .9 + Math.abs(Math.sin(clock * 3 + i)) * .3; });
   towerMat.uniforms.time.value = clock;
@@ -503,8 +555,8 @@ function loop(now) {
 }
 
 // Before you begin: the city, lit, from a slow angle on the street.
-cam.yaw = Math.PI / 2 + .45; cam.pitch = .22; animate(0.016); camera.position.copy(camPos); camera.lookAt(target); renderer.render(scene, camera);
-$('#controls-hint').textContent = coarse ? 'Left thumb: run. Right thumb: look. JUMP twice to step on the sky. STEP: flash step. 赤光: red light (40 Àṣẹ). Full Àṣẹ: JUMP in the air to flare.' : 'WASD run · drag to look · Space jump, again to sky-step · Shift sprint · Q flash step · R red light · F flare · Esc pause';
+cam.yaw = 0; me.yaw = Math.PI; cam.pitch = .22; animate(0.016); camera.position.copy(camPos); camera.lookAt(target); renderer.render(scene, camera);
+$('#controls-hint').textContent = coarse ? 'Left thumb: run. Right thumb: look. JUMP twice to step on the sky. STEP: flash step. 赤光: red light (40 Àṣẹ). Full Àṣẹ: JUMP in the air to flare.' : 'WASD run · drag to look · Space jump, again to sky-step · Shift sprint · Q flash step · R red light · F cast · 1–3 art · G flare · Esc pause';
 renderHud();
 $('#begin').disabled = false; $('#begin').removeAttribute('aria-busy'); $('#begin').textContent = held.size ? `Run back in (${held.size}/13 held)` : 'Run in';
-window.__p = { me, cam, city, jump, flashStep, redLight, flareUp, begin, set ase(v) { ase = v; renderHud(); }, get ase() { return ase; }, held, togglePause, threadObjs, take };
+window.__p = { projectiles, castArt, lanterns, me, cam, city, jump, flashStep, redLight, flareUp, begin, set ase(v) { ase = v; renderHud(); }, get ase() { return ase; }, held, togglePause, threadObjs, take };

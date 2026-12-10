@@ -19,7 +19,7 @@
   <div id="ring" aria-hidden="true"><span id="knob"></span></div>
 
   <header class="hud-top" aria-label="Status">
-    <a class="hud-back" href="../" aria-label="Back to the 2D city">← 2D</a>
+    <a class="hud-back" href="../" aria-label="Back to the street city">← STREET</a>
     <div class="hud-district" aria-live="polite"><strong id="district"></strong><span id="district-line"></span></div>
     <div class="hud-right">
       <div class="hud-threads" title="Threads held"><span aria-hidden="true">✦</span> <span id="threads-count">0 / 13</span></div>
@@ -28,6 +28,8 @@
     </div>
   </header>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <div class="aura-arts" aria-label="Aura projectiles"><button id="btn-art">1 · SPARK ↻</button><button id="btn-cast">CAST · 12 ÀṢẸ</button><small id="art-cost"></small></div>
 
   <div class="hud-buttons three-buttons">
     <button id="btn-red" class="btn small red" aria-label="Red light dash">赤光</button>
@@ -43,11 +45,11 @@
     <div class="title-inner">
       <p class="eyebrow">ÌLÚ · EXPANSION XI · THIRD PERSON · FIRST 3D SLICE</p>
       <h1 id="title-name" class="persephone-name">PERSEPHONE</h1>
-      <p class="title-sub">Crowned CANON by the author. Lineage, in the author’s words: <b>#DADDYGOJOKUNA + #MOMMYMAITREYA</b>, with a dash of Ariela. The same city, now with height: run it, climb it, step through the sky.</p>
+      <p class="title-sub">Black futurism. Rose-tipped locs. Red-light seams, with a dash of Ariela. The same city, now with height: run it, climb it, step through the sky.</p>
       <button id="begin" class="begin" disabled aria-busy="true">Lighting the city…</button>
       <p class="hint" id="controls-hint"></p>
-      <p class="fine">Original character, drawn in code. Threads held here are held in the 2D city too. No one gets hurt.</p>
-      <a class="fine-link" href="../">← The 2D city</a> · <a class="fine-link" href="../../#/expansions">The palace</a>
+      <p class="fine">Original character, drawn in code; lore remains a working draft. Threads held here are held in the street city too. No one gets hurt.</p>
+      <a class="fine-link" href="../">← The street city</a> · <a class="fine-link" href="../../#/expansions">The palace</a>
     </div>
   </section>
 
@@ -56,14 +58,14 @@
       <p class="eyebrow">PAUSED · 無為</p>
       <h2 id="pause-title">The city waits.</h2>
       <button id="resume" class="begin">Back to the rooftops</button>
-      <a class="ghost" href="../">The 2D city</a>
+      <a class="ghost" href="../">The street city</a>
       <a class="ghost" href="../../#/expansions">Leave for the palace</a>
-      <p class="fine">Keys: WASD move · drag or ←/→ to look · Space jump (again in the air: sky step) · Shift sprint · Q flash step · R red light · F flare when Àṣẹ is full · Esc pause</p>
+      <p class="fine">Keys: WASD move · drag or ←/→ to look · Space jump (again in the air: sky step) · Shift sprint · Q flash step · R red light · F cast · 1–3 choose an art · G flare when Àṣẹ is full · Esc pause</p>
     </div>
   </section>
 
   <section id="nogl" class="overlay" hidden>
-    <div class="panel"><h2>No 3D here.</h2><p>This device or browser didn’t give the city a WebGL canvas. The 2D city runs everywhere.</p><a class="begin" href="../">Walk the 2D city</a></div>
+    <div class="panel"><h2>No 3D here.</h2><p>This device or browser didn’t give the city a WebGL canvas. Try the overhead view in the street city.</p><a class="begin" href="../">Walk the street city</a></div>
   </section>
 </body>
 </html>

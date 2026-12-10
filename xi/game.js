@@ -16,6 +16,8 @@ import { generateCity, blocked, districtAt, DISTRICTS, TILE, N, PITCH, BLOCKS, T
 import { projectSigils } from '../src/app/project-sigils.js';
 import { createRadio, STATIONS } from './sound.js';
 import { CITY_VOWS, TECHNIQUES, vowById } from './vows.js';
+import { createThirdPerson } from './third-person.js';
+import { ARTS, launchArt, advanceArts } from './projectiles.js';
 
 const $ = s => document.querySelector(s);
 const canvas = $('#city'), g = canvas.getContext('2d');
@@ -24,6 +26,9 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const coarse = matchMedia('(pointer: coarse)').matches;
 const TAU = Math.PI * 2, clamp = (v, a, b) => Math.max(a, Math.min(b, v)), wrap = a => Math.atan2(Math.sin(a), Math.cos(a));
 const SAVE_KEY = 'xi.ilu.save.v1';
+let thirdPerson = null, view3d = false;
+const projectiles = []; let selectedArt = 0, castCooldown = 0;
+const worldInput = (x, y) => view3d ? thirdPerson.move(x, y) : { x, y };
 
 // ── The Council speaks in the city too (voices and colours from the palace's own Council at the Threshold).
 const VOICES = {
@@ -170,12 +175,16 @@ addEventListener('keydown', e => {
   const k = e.key.toLowerCase(); keys.add(k);
   if (['arrowup', 'arrowdown', 'arrowleft', 'arrowright', ' '].includes(k)) e.preventDefault();
   if (e.repeat) return;
-  if (k === 'e' || k === 'enter' || k === 'f') action();
+  if (k === 'e' || k === 'enter') action();
+  if (k === 'f') castArt();
+  if (['1', '2', '3'].includes(k)) { selectedArt = Number(k) - 1; renderArt(); }
   if (k === 'h') honk();
   if (k === 'q') dash();
   if (k === 'x') player.car ? honk() : startDance();
   if (k === 'm') toggleMap();
   if (k === 'r') nextStation();
+  if (k === 'v') toggleView();
+  if (k === 'c' && view3d) { thirdPerson.recenter((player.car || player).a); draw(); }
   if (k === 'escape' || k === 'p') togglePause();
 });
 addEventListener('keyup', e => keys.delete(e.key.toLowerCase()));
@@ -197,6 +206,8 @@ pad.addEventListener('pointerup', release); pad.addEventListener('pointercancel'
 function moveKnob() { knob.style.transform = `translate(${stick.dx * 52}px, ${stick.dy * 52}px)`; }
 const tap = (sel, fn) => $(sel).addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); fn(); });
 tap('#btn-action', () => action()); tap('#btn-horn', () => player.car ? honk() : startDance()); tap('#btn-dash', () => dash()); tap('#btn-map', () => toggleMap()); tap('#btn-pause', () => togglePause());
+$('#btn-art').addEventListener('click', () => { selectedArt = (selectedArt + 1) % ARTS.length; renderArt(); });
+$('#btn-cast').addEventListener('click', castArt);
 $('#radio').addEventListener('click', () => nextStation());
 $('#begin').addEventListener('click', () => begin());
 $('#resume').addEventListener('click', () => togglePause(false));
@@ -278,7 +289,24 @@ function leaveCar() {
 // ── Àṣẹ: joy in, speed and light out.
 const JOY = ['Àṣẹ!', 'Okay, okay, I see you!', 'Again!', 'The street said yes!', 'Who taught you that?', 'E dey sweet!', 'Rain can’t stop this.'];
 function gainAse(n, kind = 'joy') { if (flare > 0) return; const v = vowById(save.vow); ase = Math.min(100, ase + n * (kind === 'answer' ? v.answerGain : v.gain)); }
+function renderArt() {
+  const art = ARTS[selectedArt];
+  $('#btn-art').textContent = `${selectedArt + 1} · ${art.name.toUpperCase()} ↻`;
+  $('#btn-art').setAttribute('aria-label', `${art.name}: ${art.description}. Select the next aura art.`);
+  $('#btn-cast').textContent = `CAST · ${art.cost} ÀṢẸ`;
+  $('#btn-cast').setAttribute('aria-disabled', String(ase < art.cost || castCooldown > 0 || !!player.car));
+  $('#art-cost').textContent = `${art.description}. Misses cost; casting draws attention. F casts · 1–3 choose.`;
+}
+function castArt() {
+  if (!started || paused || !running) return;
+  if (player.car) { say('', 'Step out of the ride to cast.', 1800); return; }
+  const art = ARTS[selectedArt], result = launchArt(art, player, player.a, ase, castCooldown);
+  if (!result) { if (ase < art.cost) say('', `${art.name} costs ${art.cost} Àṣẹ. Dance, find a thread, or breathe at a stillpoint to refill.`, 2400); return; }
+  ase = result.charge; castCooldown = result.cooldown; projectiles.push(result.projectile);
+  addHeat(.2, 'aura'); renderAse(); note(art.speed, .13, 'sine', .025); buzz(8);
+}
 function renderAse() {
+  renderArt();
   hudX.aseBar.style.width = (flare > 0 ? flare / vowById(save.vow).flare * 100 : ase) + '%'; hudX.ase.setAttribute('aria-valuenow', String(Math.round(ase)));
   const full = ase >= 100 && flare <= 0; hudX.ase.classList.toggle('full', full); hudX.dash.classList.toggle('ready', full);
   hudX.dash.textContent = full ? 'ÀṢẸ!' : player.car ? 'BOOST' : 'STEP';
@@ -309,7 +337,8 @@ function dash() {
   // The flash step: a short blink along the way you are going, afterimages left where you were.
   const inp = inputVector(); let dx = inp.x, dy = inp.y;
   if (!inp.keyboard && stick.mag > .12) { dx = stick.dx; dy = stick.dy; }
-  if (!dx && !dy) { dx = Math.cos(player.a); dy = Math.sin(player.a); }
+  if (dx || dy) { const direction = worldInput(dx, dy); dx = direction.x; dy = direction.y; }
+  else { dx = Math.cos(player.a); dy = Math.sin(player.a); }
   const m = Math.hypot(dx, dy); dx /= m; dy /= m; player.a = Math.atan2(dy, dx);
   // Still, then Swift: stand still with half your Àṣẹ and the next step goes three times as far, and lands.
   const swift = stillCharge >= 1.5 && ase >= 50 && rankOf(score()) >= 2;
@@ -427,6 +456,12 @@ function inputVector() {
 }
 function update(dt) {
   time += dt;
+  castCooldown = Math.max(0, castCooldown - dt);
+  advanceArts(projectiles, dt, drones, (x, y, r) => blocked(city, x, y, r, 'okada'), (d, p) => {
+    d.stunned = Math.max(d.stunned || 0, p.art.stun);
+    d.x += Math.cos(p.a) * p.art.push; d.y += Math.sin(p.a) * p.art.push;
+    shockwave(p.x, p.y, 35 + p.art.radius * 2);
+  });
   const inp = inputVector();
   if (player.car) driveCar(player.car, dt, inp); else walk(dt, inp);
   const here = player.car || player;
@@ -469,6 +504,7 @@ function update(dt) {
 function walk(dt, inp) {
   let vx = inp.x, vy = inp.y, run = keys.has('shift');
   if (!inp.keyboard && stick.mag > .12) { vx = stick.dx; vy = stick.dy; run = stick.mag > .82; }
+  const direction = worldInput(vx, vy); vx = direction.x; vy = direction.y;
   const m = Math.hypot(vx, vy);
   if (m > .05) {
     if (m > 1) { vx /= m; vy /= m; }
@@ -480,7 +516,8 @@ function driveCar(c, dt, inp) {
   let throttle = 0, steer = 0;
   if (inp.keyboard) { throttle = -inp.y; steer = inp.x; }
   else if (stick.mag > .15) {
-    const want = Math.atan2(stick.dy, stick.dx), diff = wrap(want - c.a);
+    const direction = worldInput(stick.dx, stick.dy);
+    const want = Math.atan2(direction.y, direction.x), diff = wrap(want - c.a);
     if (Math.abs(diff) > 2.4 && c.v < 60) { throttle = -stick.mag * .7; steer = clamp(-wrap(want + Math.PI - c.a) * 2.2, -1, 1); }
     else { throttle = stick.mag * (Math.abs(diff) > 1.6 ? .35 : 1); steer = clamp(diff * 2.2, -1, 1); }
   }
@@ -625,20 +662,21 @@ function updateDrones(dt, here) {
   while (drones.length < want) { const a = Math.random() * TAU; drones.push({ x: here.x + Math.cos(a) * 700, y: here.y + Math.sin(a) * 700, a: 0, spin: 0, leaving: false }); }
   for (let i = drones.length - 1; i >= 0; i--) {
     const d = drones[i]; d.spin += dt * 9;
+    if (d.stunned > 0) { d.stunned = Math.max(0, d.stunned - dt); continue; }
     if (i >= want) d.leaving = true;
     const tx = d.leaving ? d.x + (d.x - here.x) : here.x, ty = d.leaving ? d.y + (d.y - here.y) : here.y;
     const ang = Math.atan2(ty - d.y, tx - d.x), sp = d.leaving ? 300 : 250 + heat * 45 - i * 20;
     d.a += wrap(ang - d.a) * Math.min(1, dt * 3); d.x += Math.cos(d.a) * sp * dt; d.y += Math.sin(d.a) * sp * dt;
     if (d.leaving && Math.hypot(d.x - here.x, d.y - here.y) > 1100) drones.splice(i, 1);
   }
-  const close = drones.some(d => !d.leaving && Math.hypot(d.x - here.x, d.y - here.y) < 34);
+  const close = drones.some(d => !d.leaving && !(d.stunned > 0) && Math.hypot(d.x - here.x, d.y - here.y) < 34);
   const untouchable = flare > 0 && vowById(save.vow).id === 'anchor';
   caught = close && !untouchable ? caught + dt : Math.max(0, caught - dt * .5);
   if (caught > 1.3) wheelTurns();
 }
 function wheelTurns() {
   tally('wheels');
-  caught = 0; heat = 0; drones.length = 0; renderWheel(); wheelAt = time;
+  caught = 0; heat = 0; drones.length = 0; projectiles.length = 0; renderWheel(); wheelAt = time;
   if (player.car) leaveCar();
   if (job) { job = null; hud.job.classList.remove('on'); }
   hud.veil.classList.add('on'); buzz([60, 60, 120]); note(110, 1.2, 'sine', .06); note(82, 1.4, 'sine', .05, .2);
@@ -692,12 +730,19 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;'
 function resize() {
   dpr = Math.min(2, devicePixelRatio || 1); W = innerWidth; H = innerHeight;
   canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr); canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
+  thirdPerson?.resize(W, H);
   if (!running) draw();
 }
 addEventListener('resize', resize);
 const rain = Array.from({ length: reduced ? 0 : 110 }, () => ({ x: Math.random(), y: Math.random(), l: 8 + Math.random() * 16, s: .9 + Math.random() * .8 }));
 
 function draw() {
+  // Expire presentation effects in both renderers.
+  while (waves.length && time - waves[0].t > .6) waves.shift();
+  if (view3d) {
+    thirdPerson.render({ player, cars, walkers, drones, time, ase, flare, dance, threadsHeld, save, job, ghosts, waves, projectiles });
+    return;
+  }
   const z = cam.zoom, sx = cam.shake ? (Math.random() - .5) * cam.shake : 0, sy = cam.shake ? (Math.random() - .5) * cam.shake : 0;
   g.setTransform(dpr, 0, 0, dpr, 0, 0);
   g.fillStyle = '#04040c'; g.fillRect(0, 0, W, H);
@@ -722,6 +767,12 @@ function draw() {
   if (!player.car) drawPlayer();
   drawAura();
   drawWaves();
+  for (const p of projectiles) {
+    g.save(); g.translate(p.x, p.y); g.rotate(p.a); g.strokeStyle = g.fillStyle = p.art.color; g.lineWidth = 2.5;
+    if (p.art.id === 'spark') { g.beginPath(); g.moveTo(-17, 0); g.lineTo(9, 0); g.stroke(); }
+    else { g.beginPath(); g.ellipse(0, 0, p.art.radius, p.art.id === 'disc' ? p.art.radius * .45 : p.art.radius, time * 5, 0, TAU); g.stroke(); }
+    g.restore();
+  }
   if (stillCharge > .3 && !player.car && ase >= 50 && rankOf(score()) >= 2) { const k = Math.min(1, stillCharge / 1.5); g.strokeStyle = k >= 1 ? '#fff3c4' : 'rgba(158,240,196,.8)'; g.lineWidth = 2.5; g.beginPath(); g.arc(player.x, player.y, 26, -Math.PI / 2, -Math.PI / 2 + TAU * k); g.stroke(); if (k >= 1) { g.font = '700 10px "Space Mono", monospace'; g.textAlign = 'center'; g.fillStyle = '#fff3c4'; g.fillText('如 → 疾', player.x, player.y - 34); } }
   if (bubbleT > 0) bubble(player.x, player.y - 30, bubbleText);
   drawTrees(x0, y0, x1, y1);
@@ -1113,14 +1164,55 @@ function loop(now) {
   requestAnimationFrame(loop);
 }
 
+// Third-person presentation shares the existing simulation, pauses and saved progress.
+function toggleView(force) {
+  view3d = thirdPerson ? (force ?? !view3d) : false;
+  document.body.classList.toggle('third-person', view3d);
+  $('#city').setAttribute('aria-hidden', String(view3d));
+  $('#city3d').setAttribute('aria-hidden', String(!view3d));
+  $('#btn-view').textContent = view3d ? '3D · VIEW' : 'OVERHEAD';
+  $('#btn-view').setAttribute('aria-pressed', String(view3d));
+  $('#camera-help').textContent = view3d ? (coarse ? 'LEFT: MOVE · RIGHT: LOOK' : 'DRAG TO LOOK · C RECENTER · V VIEW') : 'OVERHEAD · V CHANGE VIEW';
+  if (thirdPerson) thirdPerson.recenter((player.car || player).a);
+  draw();
+}
+try {
+  thirdPerson = createThirdPerson({ canvas: $('#city3d'), city, reduced, coarse, onLost: () => {
+    toggleView(false); $('#btn-view').disabled = true; const lostRenderer = thirdPerson; thirdPerson = null; lostRenderer?.dispose();
+    $('#camera-help').textContent = '3D unavailable · overhead play continues';
+  } });
+  view3d = true; document.body.classList.add('third-person');
+} catch (error) {
+  console.warn('3D unavailable; the overhead city remains playable.', error.message);
+  $('#btn-view').disabled = true;
+  $('#camera-help').textContent = '3D unavailable · overhead play continues';
+}
+$('#btn-view').addEventListener('click', () => toggleView());
+$('#btn-recenter').addEventListener('click', () => { if (view3d) { thirdPerson.recenter((player.car || player).a); draw(); } });
+const lookPad = $('#look-pad'); let look = null;
+lookPad.addEventListener('pointerdown', e => {
+  if (!view3d || !started || paused || look) return;
+  look = { id: e.pointerId, x: e.clientX, y: e.clientY }; lookPad.setPointerCapture(e.pointerId);
+});
+lookPad.addEventListener('pointermove', e => {
+  if (!view3d || !look || look.id !== e.pointerId) return;
+  thirdPerson.orbit(e.clientX - look.x, e.clientY - look.y); look.x = e.clientX; look.y = e.clientY; draw();
+});
+const endLook = e => { if (look?.id === e.pointerId) look = null; };
+lookPad.addEventListener('pointerup', endLook); lookPad.addEventListener('pointercancel', endLook);
+lookPad.addEventListener('wheel', e => { if (view3d) { e.preventDefault(); thirdPerson.zoom(e.deltaY); draw(); } }, { passive: false });
+addEventListener('blur', () => { look = null; stick.id = null; stick.mag = stick.dx = stick.dy = 0; ring.classList.remove('on'); });
+addEventListener('pagehide', e => { if (!e.persisted) thirdPerson?.dispose(); });
+
 // Before you walk in: the city is already lit behind the title, drawn once.
 resize(); cam.zoom = Math.min(W, H) < 560 ? .7 : .9; cam.x = city.tower.x; cam.y = city.tower.y + 260; draw(); drawMini();
 cam.x = player.x; cam.y = player.y;
+if (thirdPerson) toggleView(true);
 document.body.classList.toggle('touch', coarse);
-$('#controls-hint').textContent = coarse ? 'Left thumb: move. ASK: borrow a ride (nicely). MAP: the city.' : 'WASD or arrows to move · E to ask for a ride or step out · Space brakes · H horn · M map · R radio · Esc pause';
+$('#controls-hint').textContent = coarse ? 'Left thumb: move. Right thumb: look. ASK: borrow a ride. STEP: flash step.' : 'WASD move · Drag to look · C recenter · V change view · F cast · 1–3 art · Q flash step · X dance · E borrow a ride · Esc pause';
 $('#begin').textContent = threadsHeld.size ? `Walk back in (${threadsHeld.size}/13 held)` : 'Walk in';
 if (save.ending) $('#title-line').textContent = 'The crown remembers you. The city is still yours to walk.';
-window.__xi = { city, player, cars, get heat() { return heat; }, set heat(v) { heat = v; renderWheel(); }, threadsHeld, begin, action, toggleMap, update, draw, get job() { return job; }, save, checkRank, radioSet, set crownHour(v) { crownHour = v; }, set whisperAt(v) { whisperAt = v; }, goldenEnding, togglePause, dash, startDance, get ase() { return ase; }, set ase(v) { ase = v; renderAse(); }, get flare() { return flare; }, technique, shockwave, set stillCharge(v) { stillCharge = v; }, get hitstop() { return hitstop; } };
+window.__xi = { projectiles, castArt, get selectedArt() { return selectedArt; }, get view3d() { return view3d; }, get renderer3d() { return thirdPerson?.inspect(); }, toggleView, city, player, cars, get heat() { return heat; }, set heat(v) { heat = v; renderWheel(); }, threadsHeld, begin, action, toggleMap, update, draw, get job() { return job; }, save, checkRank, radioSet, set crownHour(v) { crownHour = v; }, set whisperAt(v) { whisperAt = v; }, goldenEnding, togglePause, dash, startDance, get ase() { return ase; }, set ase(v) { ase = v; renderAse(); }, get flare() { return flare; }, technique, shockwave, set stillCharge(v) { stillCharge = v; }, get hitstop() { return hitstop; } };
 
 // Enable entry only after the city and its input handlers are ready.
 $('#begin').disabled = false;

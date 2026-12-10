@@ -11,7 +11,7 @@ export const expansions = Object.freeze([
     description: 'A free, original neon crime-world, its own world and legally its own. First playable slice: walk the Long Street, ask a driver nicely for their ride, hold the thirteen threads, outrun the Wardens or stand still until the wheel forgets you, and climb to the Stillpoint Dojo roof. Phone or keyboard.',
     nickname: 'Working title. The working nickname was GTA2077; the finished game will carry a name the author gives it.',
     play: { href: './xi/', label: 'Walk into the city' },
-    also: { href: './xi/3d/', label: 'Run it in 3D · Persephone' },
+    also: { href: './xi/3d/', label: 'Run the rooftops · Persephone' },
     rooms: [] },
 ]);
 
