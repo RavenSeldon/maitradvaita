@@ -63,7 +63,7 @@ body.driving .hud-job { top: calc(5.6rem + var(--safe-t)); }
 .toast.on { opacity: 1; transform: translate(-50%, 0); }
 .toast b { display: block; font-size: .66rem; letter-spacing: .18em; text-transform: uppercase; margin-bottom: .15rem; }
 
-.hud-buttons { position: fixed; z-index: 5; right: calc(1rem + env(safe-area-inset-right, 0px)); bottom: calc(1rem + var(--safe-b)); display: grid; grid-template-columns: auto auto; grid-template-rows: auto auto; gap: .55rem; align-items: end; }
+.hud-buttons { position: fixed; z-index: 5; right: calc(1rem + env(safe-area-inset-right, 0px)); bottom: calc(1rem + var(--safe-b)); display: grid; grid-template-columns: auto auto auto; grid-template-rows: auto auto; gap: .55rem; align-items: end; }
 .btn { border-radius: 50%; border: 1px solid rgba(233,185,206,.55); background: radial-gradient(circle at 40% 35%, rgba(233,185,206,.22), rgba(10,9,30,.78) 70%); box-shadow: var(--glow); font-weight: 700; letter-spacing: .08em; touch-action: none; }
 .btn:active { transform: scale(.94); }
 .btn.big { width: 78px; height: 78px; grid-column: 2; grid-row: 1 / span 2; font-size: .85rem; color: var(--gold); border-color: rgba(242,196,109,.7); }
@@ -89,6 +89,30 @@ body.driving .hud-job { top: calc(5.6rem + var(--safe-t)); }
 .dojo-door small { font-size: .6rem; letter-spacing: .2em; color: #9fc8bb; }
 .dojo-door strong { font: italic 400 1.5rem/1.1 Georgia, serif; letter-spacing: -.02em; }
 .dojo-door span { font-size: .68rem; line-height: 1.5; color: #e5a181; }
+
+/* Level 2: àṣẹ meter, the flash step button, the status banner, Leto's ledger. */
+.hud-ase { height: 2.2rem; display: inline-flex; align-items: center; gap: .4rem; padding: 0 .6rem; border: 1px solid rgba(233,185,206,.45); background: var(--glass); box-shadow: var(--glow); font-size: .62rem; letter-spacing: .14em; color: var(--rose); }
+.hud-ase i { width: 56px; height: 6px; background: rgba(233,185,206,.16); transform: skewX(-18deg); overflow: hidden; }
+.hud-ase b { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--rose), var(--gold)); box-shadow: 0 0 10px var(--rose); transition: width .2s; }
+.hud-ase.full { border-color: var(--gold); color: var(--gold); animation: asepulse 1s ease-in-out infinite alternate; }
+@keyframes asepulse { to { box-shadow: 0 0 24px rgba(242,196,109,.6), 0 0 4px var(--gold); } }
+.btn.dash { grid-column: 2; grid-row: 1 / span 2; color: var(--cyan); border-color: rgba(126,249,255,.7); background: radial-gradient(circle at 40% 35%, rgba(126,249,255,.25), rgba(10,9,30,.78) 70%); }
+.btn.dash.ready { color: #fff3d6; border-color: var(--gold); box-shadow: 0 0 30px rgba(242,196,109,.7); animation: asepulse .6s ease-in-out infinite alternate; }
+.btn.big:not(.dash) { grid-column: 3; }
+.status-banner { position: fixed; z-index: 8; left: 0; right: 0; top: 34%; text-align: center; pointer-events: none; opacity: 0; }
+.status-banner small { display: block; font-size: .66rem; letter-spacing: .3em; color: var(--gold); }
+.status-banner strong { display: block; margin-top: .3rem; font-family: var(--display); font-weight: 400; font-size: clamp(1.8rem, 7vw, 3.6rem); color: #fff3d6; text-shadow: 0 0 24px rgba(242,196,109,.9), 0 0 60px rgba(233,185,206,.6); }
+.status-banner.on { animation: banner 4.6s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes banner { 0% { opacity: 0; transform: scale(1.25); letter-spacing: .3em; } 12% { opacity: 1; transform: scale(1); letter-spacing: 0; } 80% { opacity: 1; } 100% { opacity: 0; transform: translateY(-14px); } }
+.status-line { color: var(--gold); font-size: .78rem; letter-spacing: .06em; }
+.ledger { width: 100%; text-align: left; border-top: 1px solid rgba(232,160,76,.35); padding-top: .7rem; }
+.ledger .eyebrow { color: #e8a04c; }
+.ledger ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .45rem; }
+.ledger li { display: grid; grid-template-columns: 3.2rem 1fr; gap: 0 .6rem; font-size: .7rem; }
+.ledger b { grid-row: span 2; font-family: var(--display); font-weight: 400; font-size: 1.3rem; color: #e8a04c; }
+.ledger em { font: italic .72rem/1.4 Georgia, serif; color: var(--muted); }
+.leto { font: italic .82rem/1.5 Georgia, serif; color: #e8a04c; }
+#pause .panel { max-height: 92vh; overflow: auto; }
 
 /* Title: the city is already lit behind the glass. */
 .title { position: fixed; inset: 0; z-index: 10; display: grid; place-items: center; padding: 1.2rem; background: radial-gradient(ellipse at 50% 70%, rgba(4,4,12,.2), rgba(4,4,12,.82) 75%); transition: opacity .7s; }
@@ -126,7 +150,13 @@ body.driving .hud-job { top: calc(5.6rem + var(--safe-t)); }
   .hud-radio { left: calc(88px + 1.2rem); right: .5rem; transform: none; top: calc(3.1rem + var(--safe-t)); max-width: none; font-size: .62rem; }
   .hud-job, body.driving .hud-job { width: auto; left: calc(88px + 1.2rem); right: .5rem; top: calc(5.2rem + var(--safe-t)); font-size: .66rem; }
   .toast { width: calc(100vw - 1.2rem); bottom: calc(8.8rem + var(--safe-b)); font-size: .74rem; }
+  .hud-ase { height: 2rem; padding: 0 .45rem; }
+  .hud-ase span { display: none; }
+  .hud-ase i { width: 34px; }
+  .btn.big { width: 70px; height: 70px; }
   .hud-buttons { right: .7rem; bottom: calc(.9rem + var(--safe-b)); }
   .title-inner { padding: 1.3rem 1rem; }
 }
 @media (prefers-reduced-motion: reduce) { .hud-wheel .wheel-glyph.hot, .veil span { animation: none; } .hud-district.on { animation-duration: .01s; opacity: 1; } }
+.btn.small { font-size: .6rem; letter-spacing: 0; }
+@media (max-width: 640px) { .status-banner { padding: 0 1rem; } .status-banner strong { font-size: 1.7rem; line-height: 1.15; } }

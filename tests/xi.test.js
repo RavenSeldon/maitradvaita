@@ -59,3 +59,16 @@ test('the city leads up to the Stillpoint Dojo roof, and only links to it', () =
   assert.equal(districtAt(city.dojo.x, city.dojo.y), 'gardens');
   assert.ok(city.buildings.some(b => b.roof === 'dojo'));
 });
+
+test('the fourteenth thread is on the water: no feet, only a hover-okada', () => {
+  const foot = reachable(city, city.spawn.x, city.spawn.y), hover = reachable(city, city.spawn.x, city.spawn.y, 'okada');
+  assert.equal(foot(city.golden.x, city.golden.y), false);
+  assert.equal(hover(city.golden.x, city.golden.y), true);
+  assert.ok(!THREADS.some(t => t.id === city.golden.id), 'not one of the thirteen');
+});
+
+test('the quiet errand is a stealth job that ends at the foot of the Dojo stair', () => {
+  const errand = city.jobs.find(j => j.id === 'errand');
+  assert.ok(errand.stealth);
+  assert.ok(Math.hypot(errand.b.x - city.dojo.x, errand.b.y - city.dojo.y) < TILE);
+});

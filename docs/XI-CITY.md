@@ -27,5 +27,17 @@ in XI. Genre and mood borrowed from crime-world games; every name, map, vehicle,
 - Save: `localStorage['xi.ilu.save.v1']` holds only threads held, jobs done, ending seen.
 - The loop runs only while playing; it stops on pause or a hidden tab. Reduced motion: no rain or shake.
 
+## Level 2 (Dec 10): #DRAKE swagger, #LETO menace, Àṣẹ, flash step, #JOY
+- `xi/sound.js`: an original synthesized radio (WebAudio only, no samples): ÀṢẸ FM (log drums), MIDNIGHT ÌLÚ (slow 808 R&B),
+  STATIC SŪTRA (pads and bells), ÌLÚ TALK, OFF. Plays only inside a ride or while dancing; stops on pause/hidden tab.
+- Bloom (auto-off if the device struggles), drift with skid marks (brake to slide), light trails, status ranks with a
+  banner and the crown's hour (searchlights from the adé).
+- Leto II (Council voice): comments as you collect threads; rooftop eyes open and follow you as attention grows;
+  whispers; the Ledger (pause menu, counts only); the quiet errand (stealth: fails if the wheel turns), ending at the
+  Dojo stair; a fourteenth thread on no map (lagoon centre, hover-okada only, after the crown answers): "Not two."
+- Àṣẹ: an aura of the palace's own, filled by dancing (walkers join in), threads, jobs, stillpoints and asking nicely.
+  STEP (Q) = flash step with afterimages; in a ride = BOOST. Full Àṣẹ = a nine-second flare (faster, street dances,
+  Wardens pushed back). DANCE (X). Faster feet. Inspired in spirit by aura-and-speed anime; no names, types or moves copied.
+
 ## Check
 `node --test tests/xi.test.js` (seeded city, reachability, sigils, Dojo seam). Debug handle: `window.__xi`.

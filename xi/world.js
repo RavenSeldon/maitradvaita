@@ -62,7 +62,15 @@ export const JOBS = Object.freeze([
   { id: 'lantern', title: 'The lantern nobody lifted', motif: 'motif-unlifted-lantern', from: [0, 0], to: [4, 4], voice: 'lucifer',
     pickup: 'A lantern sits in the market, unlit, unlifted.', drop: 'Bring it to the crown before its little light gives up.',
     done: 'Lifted. Lit. Two sides of one coin, and this side shines.' },
+  // Leto's errand: the one job that is not kind, only careful. Carried unseen to the foot of the Dojo stair.
+  { id: 'errand', title: 'The quiet errand', motif: 'motif-council-threshold', from: [7, 2], to: [6, 6], voice: 'leto', stealth: true,
+    pickup: 'A sealed envelope. Do not open it. Do not be seen.', drop: 'Leave it at the foot of the Dojo stair. If the wheel so much as turns, I will find someone quieter.',
+    done: 'Delivered unseen. You are more useful than you look. I will remember that. I remember everything.' },
 ]);
+
+// The fourteenth thread is on no map. It waits in the middle of the lagoon, where only a hover-okada can go,
+// and it shows itself only after the crown has answered.
+export const GOLDEN = Object.freeze({ id: 'golden-path', lot: [1, 6] });
 
 export const SHRINES = Object.freeze([[1, 3], [6, 1], [7, 7], [3, 7], [3, 3], [6, 4]]);
 
@@ -122,6 +130,7 @@ export function generateCity(seed = 1111) {
   const shrines = SHRINES.map(([bx, by]) => centre([bx * PITCH + 2 + 6, by * PITCH + 2 + 6]));
   const jobs = JOBS.map(j => ({ ...j, a: centre(j.from.join() === '4,4' ? [4 * PITCH + 5, 4 * PITCH + 2] : [j.from[0] * PITCH + 2 + 3, j.from[1] * PITCH + 2]),
     b: j.to.join() === '4,4' ? centre([4 * PITCH + 5, 4 * PITCH + 2]) : centre([j.to[0] * PITCH + 2 + 3, j.to[1] * PITCH + 2 + 6]) }));
+  const golden = { ...GOLDEN, ...centre([GOLDEN.lot[0] * PITCH + 2 + 3, GOLDEN.lot[1] * PITCH + 2 + 3]) };
   const dojo = { ...DOJO, ...centre([DOJO.lot[0] * PITCH + 2 + 3, DOJO.lot[1] * PITCH + 2 + 6]) };
   const tower = { x: (4 * PITCH + 2 + 3.5) * TILE, y: (4 * PITCH + 2 + 3.5) * TILE, r: 1.5 * TILE, h: 10 };
   const spawn = { x: (4 * PITCH + 2 + 3.5) * TILE, y: (8 * PITCH + 2 + 6.5) * TILE };
@@ -134,7 +143,7 @@ export function generateCity(seed = 1111) {
   }
   const puddles = [];
   for (let i = 0; i < 260; i++) { const x = Math.floor(R() * N), y = Math.floor(R() * N); if (tiles[y * N + x] === T.ROAD || tiles[y * N + x] === T.PLAZA) puddles.push({ x: (x + R()) * TILE, y: (y + R()) * TILE, rx: 10 + R() * 22, ry: 5 + R() * 9, c: NEON[Math.floor(R() * NEON.length)] }); }
-  return { seed, N, tiles, dojo, buildings, trees, lamps, lots, threads, shrines, jobs, tower, spawn, parked, puddles };
+  return { seed, N, tiles, golden, dojo, buildings, trees, lamps, lots, threads, shrines, jobs, tower, spawn, parked, puddles };
 }
 
 function makeBuilding(R, x, y, w, h, D, district, scale = 1) {

@@ -3,8 +3,15 @@
 // thirteen threads, outrun the Wardens or stand still until the wheel forgets you. The genre and the rain are
 // borrowed; every name, map, vehicle, voice and line here is this palace's own. Phone first, desktop whole.
 // The loop runs only while you play: it stops when the page hides or the game pauses.
+// Level 2 (Ben: "bump it up like #DRAKE but make it so #SHEISTY like #LETO"): a synthesized radio with its own
+// stations, bloom, drift and light trails, status that rises, the crown's hour of searchlights. And under the
+// shine: rooftops that open their eyes, whispers, a ledger kept by Leto II, a quiet errand, a fourteenth thread.
+// And (Ben: "#NENitup", "#KILLUASTEPup a lil faster to dance #JOY"): Àṣẹ, an aura of our own (Yoruba: the power
+// that makes a thing so), filled by joy and spent on a flash step that leaves afterimages, a boost, or one flare
+// that sets the whole street dancing. Faster feet throughout. Nobody else's power system, names or moves.
 import { generateCity, blocked, districtAt, DISTRICTS, TILE, N, PITCH, BLOCKS, T } from './world.js';
 import { projectSigils } from '../src/app/project-sigils.js';
+import { createRadio, STATIONS } from './sound.js';
 
 const $ = s => document.querySelector(s);
 const canvas = $('#city'), g = canvas.getContext('2d');
@@ -18,7 +25,7 @@ const SAVE_KEY = 'xi.ilu.save.v1';
 const VOICES = {
   avalokiteshvara: ['Avalokiteśvara', '#51dbea'], manjushri: ['Mañjuśrī', '#e1be83'], ksitigarbha: ['Kṣitigarbha', '#c9a27a'],
   samantabhadra: ['Samantabhadra', '#a8d08d'], amitabha: ['Amitābha', '#f3d58a'], sariputra: ['Śāriputra', '#9fb3e8'],
-  laplace: ['Laplace’s demon', '#d0bce9'], lucifer: ['Lucifer', '#f7ef6a'], seventh: ['The Seventh Seat', '#ee7f86'], monitor: ['The Reality Monitor', '#9ef0c4'],
+  laplace: ['Laplace’s demon', '#d0bce9'], lucifer: ['Lucifer', '#f7ef6a'], seventh: ['The Seventh Seat', '#ee7f86'], monitor: ['The Reality Monitor', '#9ef0c4'], leto: ['Leto II', '#e8a04c'],
 };
 const VEHICLES = {
   okada:   { name: 'hover-okada', max: 520, acc: 520, turn: 3.4, r: 10, len: 28, wid: 11, color: '#7ef9ff' },
@@ -27,16 +34,20 @@ const VEHICLES = {
 };
 const NEONS = ['#ff2a6d', '#7ef9ff', '#f2c46d', '#b18cff'];
 const BODY = ['#ff2a6d', '#7ef9ff', '#b18cff', '#9ef0c4', '#e9b9ce', '#f7ef6a', '#e0452f'];
-const RADIO = [
-  ['ÀṢẸ FM 104.9', ['the station that plays the silence between your thoughts.', 'traffic report: everyone is going somewhere. Beautiful.', 'a caller says the crown hummed at them. We believe you.', 'tonight’s weather: rain, neon, and a forty percent chance of grace.']],
-  ['STATIC SŪTRA', ['form is static. Static is form.', 'this hour is sponsored by nobody. Enjoy it anyway.', 'breathe in for four. Drive out for eight.']],
-  ['ÌLÚ TALK', ['today’s question: if a city dreams, who is it dreaming about?', 'a listener asks if the Wardens ever sleep. They do. Badly.', 'reminder: the Long Street is for walking past. And for coming back.']],
-];
+const DJ = {
+  ase: ['the station that plays the silence between your thoughts. Then drums over it.', 'traffic report: everyone is going somewhere. Beautiful.', 'a caller says the crown hummed at them. We believe you.', 'tonight’s weather: rain, neon, and a forty percent chance of grace.'],
+  midnight: ['for everyone driving with the windows down and the feelings up.', 'you said you were over it. The bassline says otherwise.', 'shout-out to the Long Street. You know who you are.'],
+  sutra: ['form is static. Static is form.', 'this hour is sponsored by nobody. Enjoy it anyway.', 'breathe in for four. Drive out for eight.'],
+  talk: ['today’s question: if a city dreams, who is it dreaming about?', 'a listener asks if the Wardens ever sleep. They do. Badly.', 'a caller swears a rooftop blinked at them. Next caller.', 'reminder: the Long Street is for walking past. And for coming back.'],
+  off: ['just the rain.'],
+};
 const SHOUTS = ['Olúwa ò!', 'Eyes up!', 'Ah-ah!', 'Easy, star child!', 'Whoa!', 'Mind the puddle!', 'Friend, slow down!'];
 
 // ── Saved progress (only threads held and jobs done; nothing personal).
-let save = { threads: [], jobs: [], ending: false };
+let save = { threads: [], jobs: [], ending: false, golden: false, rank: 0, ledger: {} };
 try { save = { ...save, ...JSON.parse(localStorage.getItem(SAVE_KEY) || '{}') }; } catch {}
+save.ledger = { asked: 0, bumps: 0, nearMisses: 0, wheels: 0, stillpoints: 0, ...save.ledger };
+const tally = k => { save.ledger[k] = (save.ledger[k] || 0) + 1; persist(); };
 const persist = () => { try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch {} };
 
 // ── Glow sprites: radial gradients painted once, stamped many times with 'lighter'.
@@ -72,6 +83,10 @@ fetch('../data.json').then(r => r.ok ? r.json() : null).then(d => { for (const n
 let W = 0, H = 0, dpr = 1, running = false, started = false, last = 0, time = 0, frame = 0;
 const cam = { x: city.spawn.x, y: city.spawn.y, zoom: 1, shake: 0 };
 const player = { x: city.spawn.x, y: city.spawn.y, a: -Math.PI / 2, car: null, step: 0, r: 7 };
+let ase = 0, flare = 0, dashCd = 0, dance = 0, boost = 0;
+const ghosts = [];
+let crownHour = 0, whisper = null, whisperAt = 40 + Math.random() * 40;
+const trail = [], skids = [];
 let dojoOpen = false, heat = 0, calmFor = 0, caught = 0, stillFor = 0, district = '', job = null, borrowed = 0, radio = 0, radioLine = 0, radioAt = 0, wheelAt = -99;
 const threadsHeld = new Set(save.threads);
 const cars = [], walkers = [], drones = [];
@@ -103,7 +118,7 @@ function spawnWalker(near) {
     const x = (tx + .5) * TILE, y = (ty + .5) * TILE;
     if (near && Math.hypot(x - near.x, y - near.y) > 700) continue;
     const a = Math.floor(Math.random() * 4) * Math.PI / 2;
-    walkers.push({ x, y, a, s: 28 + Math.random() * 26, c: BODY[Math.floor(Math.random() * BODY.length)], umbrella: Math.random() < .45, say: '', sayT: 0, dodge: 0, dvx: 0, dvy: 0, turnT: 2 + Math.random() * 6 });
+    walkers.push({ x, y, a, s: 28 + Math.random() * 26, c: BODY[Math.floor(Math.random() * BODY.length)], umbrella: Math.random() < .45, dance: 0, say: '', sayT: 0, dodge: 0, dvx: 0, dvy: 0, turnT: 2 + Math.random() * 6 });
     return;
   }
 }
@@ -117,11 +132,13 @@ function note(freq, dur = .18, type = 'triangle', vol = .06, when = 0) {
   o.type = type; o.frequency.value = freq; v.gain.setValueAtTime(vol, t0); v.gain.exponentialRampToValueAtTime(.0001, t0 + dur);
   o.connect(v).connect(audio.destination); o.start(t0); o.stop(t0 + dur + .02);
 }
+const radioSet = createRadio(() => { try { audio ||= new (window.AudioContext || window.webkitAudioContext)(); } catch {} return soundOn ? audio : null; });
 const chime = () => { note(784, .5, 'sine', .05); note(1175, .7, 'sine', .04, .09); note(1568, .9, 'sine', .03, .18); };
 const horn = () => { note(415, .22, 'square', .03); note(523, .22, 'square', .025); };
 const buzz = ms => { try { navigator.vibrate?.(ms); } catch {} };
 
 // ── HUD.
+const hudX = { ase: $('#ase'), aseBar: $('#ase b'), dash: $('#btn-dash'), horn: $('#btn-horn') };
 const hud = { district: $('#district'), districtLine: $('#district-line'), threads: $('#threads-count'), wheel: $('#wheel'), toast: $('#toast'), radio: $('#radio'), action: $('#btn-action'), card: $('#thread-card'), job: $('#job'), arrow: $('#arrow'), veil: $('#veil') };
 let toastTimer = 0;
 function say(voice, text, ms = 4200) {
@@ -139,7 +156,7 @@ function renderWheel() {
   hud.wheel.setAttribute('aria-label', lit ? `The wheel is turning: ${lit} of 5. Lose the Wardens or stand still at a stillpoint.` : 'The wheel is still.');
 }
 const renderThreads = () => { hud.threads.textContent = `${threadsHeld.size} / 13`; };
-renderThreads(); renderWheel();
+renderThreads(); renderWheel(); renderAse();
 
 // ── Input: keyboard, a floating thumbstick on the left, buttons on the right.
 const keys = new Set();
@@ -151,6 +168,8 @@ addEventListener('keydown', e => {
   if (e.repeat) return;
   if (k === 'e' || k === 'enter' || k === 'f') action();
   if (k === 'h') honk();
+  if (k === 'q') dash();
+  if (k === 'x') player.car ? honk() : startDance();
   if (k === 'm') toggleMap();
   if (k === 'r') nextStation();
   if (k === 'escape' || k === 'p') togglePause();
@@ -173,15 +192,15 @@ const release = e => { if (e.pointerId !== stick.id) return; stick.id = null; st
 pad.addEventListener('pointerup', release); pad.addEventListener('pointercancel', release);
 function moveKnob() { knob.style.transform = `translate(${stick.dx * 52}px, ${stick.dy * 52}px)`; }
 const tap = (sel, fn) => $(sel).addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); fn(); });
-tap('#btn-action', () => action()); tap('#btn-horn', () => honk()); tap('#btn-map', () => toggleMap()); tap('#btn-pause', () => togglePause());
+tap('#btn-action', () => action()); tap('#btn-horn', () => player.car ? honk() : startDance()); tap('#btn-dash', () => dash()); tap('#btn-map', () => toggleMap()); tap('#btn-pause', () => togglePause());
 $('#radio').addEventListener('click', () => nextStation());
 $('#begin').addEventListener('click', () => begin());
 $('#resume').addEventListener('click', () => togglePause(false));
-$('#sound').addEventListener('click', e => { soundOn = !soundOn; e.currentTarget.setAttribute('aria-pressed', String(soundOn)); e.currentTarget.textContent = soundOn ? 'Sound: on' : 'Sound: off'; });
+$('#sound').addEventListener('click', e => { soundOn = !soundOn; e.currentTarget.setAttribute('aria-pressed', String(soundOn)); e.currentTarget.textContent = soundOn ? 'Sound: on' : 'Sound: off'; if (!soundOn) radioSet.stop(); });
 $('#again').addEventListener('click', () => { save = { threads: [], jobs: [], ending: false }; persist(); location.reload(); });
 $('#map').addEventListener('click', () => toggleMap(false));
 $('#thread-card').addEventListener('click', () => { hud.card.classList.remove('on'); });
-$('#ending-stay').addEventListener('click', () => { $('#ending').hidden = true; resume(); });
+$('#ending-stay').addEventListener('click', () => { $('#ending').hidden = true; resume(); setTimeout(checkRank, 800); if (save.ending && !save.golden) setTimeout(() => say('leto', 'Thirteen was the bait. There is a fourteenth, and it is on no map. Ask the water. Bring something that floats.', 8000), 2600); });
 $('#ending-again').addEventListener('click', () => { save = { threads: [], jobs: [], ending: false }; persist(); location.reload(); });
 
 function begin() {
@@ -194,12 +213,26 @@ function begin() {
   setTimeout(() => !player.car && say('samantabhadra', coarse ? 'There’s a hover-okada by the kerb. Walk up and tap ASK.' : 'There’s a hover-okada by the kerb. Walk up and press E.', 5200), 7600);
   resume();
 }
-function resume() { if (running) return; running = true; last = performance.now(); requestAnimationFrame(loop); }
-function pause() { running = false; }
+function renderLedger() {
+  const L = save.ledger, r = RANKS[rankOf(score())][1];
+  const row = (n, what, note) => `<li><b>${n}</b><span>${what}</span><em>${note}</em></li>`;
+  $('#status-line').textContent = `Status: ${r}`;
+  $('#ledger').innerHTML = `<p class="eyebrow">THE LEDGER · KEPT BY LETO II</p><ul>
+    ${row(L.asked, 'rides asked for', L.asked ? 'Every driver said yes. Interesting.' : 'You walk everywhere. Humble, or careful?')}
+    ${row(L.bumps, 'bumps', L.bumps > 4 ? 'The city has a long memory for dents.' : 'Gentle hands. I noticed.')}
+    ${row(L.nearMisses, 'walkers who jumped', L.nearMisses ? 'They forgave you. They also told their friends.' : 'Nobody had to jump. Rare.')}
+    ${row(L.wheels, 'times the wheel turned', L.wheels ? 'Each time you came back. I counted on that.' : 'Never caught. Yet.')}
+    ${row(L.danced || 0, 'times you danced', L.danced ? 'Joy is also a strategy. I had not planned for that.' : 'You have not danced yet. The street is waiting.')}
+    ${row(L.stillpoints, 'times you stood still', L.stillpoints ? 'The only thing the Wardens cannot follow.' : 'You have not tried stillness. Try it.')}
+    ${row(`${threadsHeld.size}/13`, 'threads held', save.golden ? 'And the one on no map.' : threadsHeld.size === 13 ? 'All of them. Now look where none were laid.' : 'Keep walking where I left them.')}
+  </ul>`;
+}
+function resume() { if (running) return; running = true; last = performance.now(); if (player.car && STATIONS[radioSet.station].bpm) radioSet.start(); requestAnimationFrame(loop); }
+function pause() { running = false; radioSet.stop(); }
 let paused = false;
 function togglePause(force) {
   if (!started) return;
-  paused = force ?? !paused; $('#pause').hidden = !paused;
+  paused = force ?? !paused; $('#pause').hidden = !paused; if (paused) renderLedger();
   if (paused) pause(); else resume();
 }
 document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); else if (started && !paused && $('#ending').hidden && $('#map').hidden) resume(); });
@@ -216,13 +249,13 @@ function action() {
   if (player.car) { leaveCar(); return; }
   const c = nearestCar(48); if (!c) { say('sariputra', 'Footnote: there is nothing here to ask for. Walk up to a ride first.', 2600); return; }
   if (c.npc) {
-    const d = { x: c.x + Math.cos(c.a + Math.PI / 2) * 26, y: c.y + Math.sin(c.a + Math.PI / 2) * 26 };
+    const d = { dance: 0, x: c.x + Math.cos(c.a + Math.PI / 2) * 26, y: c.y + Math.sin(c.a + Math.PI / 2) * 26 };
     if (!blocked(city, d.x, d.y, 6)) walkers.push({ x: d.x, y: d.y, a: c.a + Math.PI / 2, s: 40, c: c.body, umbrella: false, say: ['Take it. Bring it back with light in the tank.', 'You asked nicely. Nobody asks nicely.', 'Go on, star child. Mind the Wardens.', 'Ẹ ṣé for asking!'][borrowed % 4], sayT: 3.2, dodge: 0, dvx: 0, dvy: 0, turnT: 4 });
-    c.npc = false; c.lane = null; c.v = 0;
+    c.npc = false; c.lane = null; c.v = 0; tally('asked'); gainAse(6);
     if (!borrowed) setTimeout(() => say('samantabhadra', 'You asked, and the driver said yes. A vow done with the hands. Also with the steering.'), 900);
   } else if (!borrowed) setTimeout(() => say('samantabhadra', 'A vow done with the hands. Also with the steering.'), 600);
-  borrowed++; player.car = c; c.wait = 0; buzz(12); note(330, .12, 'triangle', .04); note(494, .16, 'triangle', .035, .07);
-  hud.action.textContent = 'OUT'; document.body.classList.add('driving'); updateRadio(true);
+  borrowed++; player.car = c; c.wait = 0; c.md = c.a; if (STATIONS[radioSet.station].bpm) radioSet.start(); buzz(12); note(330, .12, 'triangle', .04); note(494, .16, 'triangle', .035, .07);
+  hud.action.textContent = 'OUT'; hudX.horn.textContent = '♪'; renderAse(); document.body.classList.add('driving'); updateRadio(true);
 }
 function leaveCar() {
   const c = player.car; c.v *= .2;
@@ -231,17 +264,57 @@ function leaveCar() {
     const x = c.x + Math.cos(ang) * (c.r + 12), y = c.y + Math.sin(ang) * (c.r + 12);
     if (!blocked(city, x, y, player.r)) { player.x = x; player.y = y; break; }
   }
-  player.car = null; hud.action.textContent = 'ASK'; document.body.classList.remove('driving'); hud.radio.classList.remove('on');
+  player.car = null; if (dance <= 0) radioSet.stop(); trail.length = 0; hud.action.textContent = 'ASK'; hudX.horn.textContent = 'DANCE'; renderAse(); document.body.classList.remove('driving'); hud.radio.classList.remove('on');
+}
+// ── Àṣẹ: joy in, speed and light out.
+const JOY = ['Àṣẹ!', 'Okay, okay, I see you!', 'Again!', 'The street said yes!', 'Who taught you that?', 'E dey sweet!', 'Rain can’t stop this.'];
+function gainAse(n) { if (flare > 0) return; ase = Math.min(100, ase + n); }
+function renderAse() {
+  hudX.aseBar.style.width = (flare > 0 ? flare / 9 * 100 : ase) + '%'; hudX.ase.setAttribute('aria-valuenow', String(Math.round(ase)));
+  const full = ase >= 100 && flare <= 0; hudX.ase.classList.toggle('full', full); hudX.dash.classList.toggle('ready', full);
+  hudX.dash.textContent = full ? 'ÀṢẸ!' : player.car ? 'BOOST' : 'STEP';
+}
+function startDance() {
+  if (!started || paused || player.car) return;
+  dance = 4.2; buzz([10, 30, 10, 30, 10]); if (STATIONS[radioSet.station].bpm && soundOn) { radioSet.set(radioSet.station); radioSet.start(); }
+  note(523, .12, 'triangle', .04); note(659, .12, 'triangle', .04, .12); note(784, .2, 'triangle', .04, .24);
+  if (!save.ledger.danced) { save.ledger.danced = 0; setTimeout(() => say('samantabhadra', 'Dance on the Long Street and the Long Street dances back. That is how Àṣẹ fills.', 4600), 600); }
+  tally('danced');
+}
+function flareUp() {
+  const here = player.car || player;
+  flare = 9; ase = 0; heat = Math.max(0, heat - 2); renderWheel(); radioSet.flex(9); buzz([30, 30, 30, 30, 120]);
+  for (const d of drones) { d.x += (d.x - here.x) * 1.5; d.y += (d.y - here.y) * 1.5; }
+  note(392, .4, 'sawtooth', .03); note(587, .5, 'triangle', .05, .08); note(784, .7, 'triangle', .05, .16); note(1175, .9, 'sine', .04, .24);
+  cam.shake = reduced ? 0 : 8;
+  say('', '<b style="color:#f2c46d">ÀṢẸ</b>What you say, happens. For nine seconds, anyway. The street is dancing, the Wardens are thinking it over.', 4200);
+  renderAse();
+}
+function dash() {
+  if (!started || paused) return;
+  if (ase >= 100 && flare <= 0) { flareUp(); return; }
+  if (dashCd > 0) return;
+  if (player.car) { const c = player.car; boost = 1.2; dashCd = 1.3; c.v = Math.min(c.max * 1.45, Math.max(c.v, 0) + 280); note(220, .25, 'sawtooth', .025); note(440, .3, 'sine', .03, .05); buzz(15); return; }
+  // The flash step: a short blink along the way you are going, afterimages left where you were.
+  const inp = inputVector(); let dx = inp.x, dy = inp.y;
+  if (!inp.keyboard && stick.mag > .12) { dx = stick.dx; dy = stick.dy; }
+  if (!dx && !dy) { dx = Math.cos(player.a); dy = Math.sin(player.a); }
+  const m = Math.hypot(dx, dy); dx /= m; dy /= m; player.a = Math.atan2(dy, dx);
+  const dist = flare > 0 ? 210 : 150;
+  for (let i = 0; i < 12; i++) { const nx = player.x + dx * dist / 12, ny = player.y + dy * dist / 12; if (blocked(city, nx, ny, player.r, 'foot')) break; player.x = nx; player.y = ny; if (i % 3 === 0) ghosts.push({ x: player.x, y: player.y, a: player.a, t: time - (12 - i) * .012 }); }
+  dashCd = flare > 0 ? .16 : .5; cam.shake = reduced ? 0 : 3; buzz(8);
+  note(1320, .07, 'sine', .03); note(1980, .09, 'sine', .02, .03);
+  for (const w of walkers) if (Math.hypot(w.x - player.x, w.y - player.y) < 70 && Math.random() < .5) { w.say = ['Where did they go?', 'Blink and you miss it!', 'Show-off!', 'Fast AND polite?'][Math.floor(Math.random() * 4)]; w.sayT = 1.6; }
 }
 function honk() {
   if (!started) return; horn(); buzz(8);
   for (const w of walkers) if (Math.hypot(w.x - player.x, w.y - player.y) < 140 && Math.random() < .5) { w.say = ['Hello to you too!', 'Beep beep, star child.', 'I’m walking here! Joyfully.', 'Àṣẹ!'][Math.floor(Math.random() * 4)]; w.sayT = 2; }
 }
-function nextStation() { radio = (radio + 1) % RADIO.length; radioLine = 0; updateRadio(true); note(1200, .05, 'square', .015); }
+function nextStation() { const st = radioSet.next(); radioLine = 0; if (player.car && running) { if (st.bpm) radioSet.start(); else radioSet.stop(); } updateRadio(true); note(1200, .05, 'square', .015); }
 function updateRadio(force) {
   if (!player.car) return;
   if (!force && time - radioAt < 11) return;
-  radioAt = time; const [name, lines] = RADIO[radio];
+  radioAt = time; const st = STATIONS[radioSet.station], name = st.name, lines = DJ[st.id];
   hud.radio.innerHTML = `<b>◉ ${name}</b> <span>${lines[radioLine++ % lines.length]}</span>`; hud.radio.classList.add('on');
 }
 
@@ -322,6 +395,21 @@ function update(dt) {
   pickups(here);
   const d = districtAt(here.x, here.y); if (d !== district) { district = d; showDistrict(d); }
   updateRadio(false);
+  if (crownHour > 0) crownHour = Math.max(0, crownHour - dt);
+  dashCd = Math.max(0, dashCd - dt); boost = Math.max(0, boost - dt);
+  if (flare > 0) { flare = Math.max(0, flare - dt); for (const w of walkers) if (Math.hypot(w.x - here.x, w.y - here.y) < 240 && w.dance < .5) w.dance = 1.5 + Math.random(); if (frame % 4 === 0) ghosts.push({ x: here.x, y: here.y, a: player.car ? player.car.a : player.a, t: time, car: player.car }); if (!flare) renderAse(); }
+  if (dance > 0) {
+    dance = Math.max(0, dance - dt); player.a += dt * 9;
+    let near = 0; for (const w of walkers) if (Math.hypot(w.x - player.x, w.y - player.y) < 160) { near++; if (w.dance < .5) { w.dance = 2.5 + Math.random() * 2; if (Math.random() < .5) { w.say = JOY[Math.floor(Math.random() * JOY.length)]; w.sayT = 2; } } }
+    gainAse(dt * (7 + Math.min(6, near) * 3));
+    if (!dance && !player.car) radioSet.stop();
+  }
+  while (ghosts.length && time - ghosts[0].t > .45) ghosts.shift();
+  if (frame % 6 === 0) renderAse();
+  whisperAt -= dt;
+  if (whisperAt <= 0 && !hud.toast.classList.contains('on')) { whisperAt = 55 + Math.random() * 60; const pool = WHISPERS.filter(w => !w.min || threadsHeld.size >= w.min); const w = pool[Math.floor(Math.random() * pool.length)]; const a = Math.random() * TAU; whisper = { text: w.text, x: here.x + Math.cos(a) * 90, y: here.y + Math.sin(a) * 70, t: 0 }; }
+  if (whisper) { whisper.t += dt; if (whisper.t > 6) whisper = null; }
+  if (job?.stealth && heat >= 1) { say('leto', 'You were seen. I will find someone quieter. I always do.', 4600); job = null; hud.job.classList.remove('on'); }
   if (job) { job.left -= dt; hud.job.innerHTML = `<b>${job.title}</b><span>${job.stage === 'carry' ? job.drop : job.pickup}</span><em>${Math.max(0, Math.ceil(job.left))}s</em>`; if (job.left <= 0) failJob(); }
   // Camera: lead the way you are going, and pull back with speed.
   const speed = player.car ? Math.abs(player.car.v) : 0, lead = player.car ? .35 : 0;
@@ -334,11 +422,11 @@ function update(dt) {
 }
 function walk(dt, inp) {
   let vx = inp.x, vy = inp.y, run = keys.has('shift');
-  if (!inp.keyboard && stick.mag > .12) { vx = stick.dx; vy = stick.dy; run = stick.mag > .9; }
+  if (!inp.keyboard && stick.mag > .12) { vx = stick.dx; vy = stick.dy; run = stick.mag > .82; }
   const m = Math.hypot(vx, vy);
   if (m > .05) {
     if (m > 1) { vx /= m; vy /= m; }
-    const sp = run ? 230 : 150; player.a = Math.atan2(vy, vx); player.step += dt * (run ? 14 : 9);
+    const sp = (run ? 290 : 190) * (flare > 0 ? 1.45 : 1); player.a = Math.atan2(vy, vx); player.step += dt * (run ? 14 : 9);
     move(player, player.x + vx * sp * dt, player.y + vy * sp * dt, player.r, 'foot');
   }
 }
@@ -354,10 +442,18 @@ function driveCar(c, dt, inp) {
   if (throttle) c.v += throttle * c.acc * dt * (Math.sign(throttle) !== Math.sign(c.v) && c.v ? 1.8 : 1);
   else c.v *= 1 - Math.min(1, 1.4 * dt);
   if (brake) c.v *= 1 - Math.min(1, 4 * dt);
-  c.v = clamp(c.v, -c.max * .4, c.max);
+  c.v = clamp(c.v, -c.max * .4, c.max * (boost > 0 ? 1.45 : 1) * (flare > 0 ? 1.15 : 1));
+  if (boost > 0 && frame % 3 === 0) ghosts.push({ x: c.x, y: c.y, a: c.a, t: time, car: c });
   c.a = wrap(c.a + steer * c.turn * dt * clamp(c.v / 140, -1, 1));
-  const hit = move(c, c.x + Math.cos(c.a) * c.v * dt, c.y + Math.sin(c.a) * c.v * dt, c.r, c.type === 'okada' ? 'okada' : 'car');
-  if (hit) { if (Math.abs(c.v) > 160) { cam.shake = reduced ? 0 : Math.min(10, Math.abs(c.v) / 50); buzz(20); note(90, .14, 'sawtooth', .04); } c.v *= -.3; }
+  // Drift: the ride goes where it was going a moment ago, and only slowly where it points. Brake to slide more.
+  c.md ??= c.a;
+  const grip = (Math.abs(c.v) < 140 ? 12 : c.type === 'okada' ? 6 : 4.2) * (brake ? .4 : 1);
+  c.md = wrap(c.md + wrap(c.a - c.md) * Math.min(1, dt * grip));
+  const slip = Math.abs(wrap(c.a - c.md));
+  if (slip > .28 && Math.abs(c.v) > 160) { c.v *= 1 - slip * .5 * dt; if (frame % 2 === 0) skids.push({ x: c.x - Math.cos(c.a) * c.len * .35, y: c.y - Math.sin(c.a) * c.len * .35, a: c.a, w: c.wid, t: time }); if (skids.length > 260) skids.shift(); }
+  if (Math.abs(c.v) > 230 && frame % 2 === 0) { trail.push({ x: c.x - Math.cos(c.a) * c.len / 2, y: c.y - Math.sin(c.a) * c.len / 2, a: c.a, t: time, w: c.wid }); if (trail.length > 28) trail.shift(); }
+  const hit = move(c, c.x + Math.cos(c.md) * c.v * dt, c.y + Math.sin(c.md) * c.v * dt, c.r, c.type === 'okada' ? 'okada' : 'car');
+  if (hit) { c.md = c.a; if (Math.abs(c.v) > 160) { cam.shake = reduced ? 0 : Math.min(10, Math.abs(c.v) / 50); buzz(20); note(90, .14, 'sawtooth', .04); } c.v *= -.3; }
   c.rx = c.x; c.ry = c.y; c.ra = c.a;
   player.x = c.x; player.y = c.y;
   // Bumping other rides: the wheel notices.
@@ -367,7 +463,7 @@ function driveCar(c, dt, inp) {
     if (d < min && d > 0) {
       const nx = dx / d, ny = dy / d, push = min - d;
       if (!blocked(city, o.x + nx * push, o.y + ny * push, o.r, o.type === 'okada' ? 'okada' : 'car')) { o.x += nx * push; o.y += ny * push; }
-      if (Math.abs(c.v) > 90) { addHeat(.7, 'bump'); o.wait = 1.6; o.honk = 1; cam.shake = reduced ? 0 : 6; buzz(25); note(70, .2, 'sawtooth', .05); }
+      if (Math.abs(c.v) > 90) { addHeat(.7, 'bump'); tally('bumps'); o.wait = 1.6; o.honk = 1; cam.shake = reduced ? 0 : 6; buzz(25); note(70, .2, 'sawtooth', .05); }
       c.v *= .45;
     }
   }
@@ -406,12 +502,13 @@ function updateNpc(c, dt) {
 }
 function updateWalker(w, dt, here) {
   w.sayT = Math.max(0, w.sayT - dt);
+  if (w.dance > 0) { w.dance -= dt; return; }
   const d = Math.hypot(w.x - here.x, w.y - here.y), fast = player.car && Math.abs(player.car.v) > 70;
   if (fast && d < 46 + (player.car?.r || 0) && w.dodge <= 0) {
     // They are quick, in this city. Nobody gets hit; everybody has an opinion.
     const nx = (w.x - here.x) / (d || 1), ny = (w.y - here.y) / (d || 1), side = Math.sign(nx * -Math.sin(player.car.a) + ny * Math.cos(player.car.a)) || 1;
     w.dvx = -Math.sin(player.car.a) * side * 260; w.dvy = Math.cos(player.car.a) * side * 260; w.dodge = .45;
-    w.say = SHOUTS[Math.floor(Math.random() * SHOUTS.length)]; w.sayT = 1.8; addHeat(.18, 'near-miss');
+    w.say = SHOUTS[Math.floor(Math.random() * SHOUTS.length)]; w.sayT = 1.8; addHeat(.18, 'near-miss'); if (Math.random() < .5) tally('nearMisses');
   }
   if (w.dodge > 0) { w.dodge -= dt; move(w, w.x + w.dvx * dt, w.y + w.dvy * dt, 5, 'foot'); return; }
   w.turnT -= dt;
@@ -440,6 +537,24 @@ function recycle(here) {
     }
   }
 }
+// What the city says when nobody is speaking. Faint, gold, gone in a few seconds.
+const WHISPERS = [
+  { text: 'The tower counted you twice.' }, { text: 'Someone on the Long Street knows your walk.' },
+  { text: 'Every ride you borrowed is written down. Nicely.' }, { text: 'The Wardens are not the ones watching.' },
+  { text: 'Rain is how the city takes notes.' }, { text: 'A path with no exits is still a path.' },
+  { text: 'You think you found the threads.', min: 3 }, { text: 'Keep going. It was always going to be you.', min: 6 },
+  { text: 'Nobody asked you to be good. You were anyway. Noted.', min: 9 }, { text: 'The water is waiting for its turn.', min: 13 },
+];
+// Status rises with what you carry and finish. Every rise lights the crown's hour.
+const RANKS = [[0, 'Walker-past'], [2, 'Regular on the Long Street'], [6, 'A name in the market'], [12, 'Known to the Wardens by first name'], [18, 'The one the crown hums for'], [26, 'Holder of threads'], [33, 'Not two']];
+const score = () => threadsHeld.size * 2 + save.jobs.length * 3 + (save.golden ? 7 : 0);
+const rankOf = sc => RANKS.reduce((r, [min], i) => sc >= min ? i : r, 0);
+function checkRank() {
+  const r = rankOf(score()); if (r <= (save.rank || 0)) return;
+  save.rank = r; persist();
+  const b = $('#status-banner'); b.querySelector('strong').textContent = RANKS[r][1]; b.classList.remove('on'); void b.offsetWidth; b.classList.add('on');
+  crownHour = 22; radioSet.flex(22); note(392, .3, 'triangle', .05); note(523, .3, 'triangle', .05, .12); note(784, .6, 'triangle', .05, .24); buzz([20, 40, 20, 40, 60]);
+}
 function addHeat(n, why) {
   const before = Math.floor(heat); heat = Math.min(5.99, heat + n); calmFor = 0;
   const now = Math.floor(heat);
@@ -456,7 +571,7 @@ function updateHeat(dt, here) {
   if (heat > 0 && calmFor > (heat >= 2 ? 6 : 4)) { const before = Math.floor(heat); heat = Math.max(0, before - 1); calmFor = 0; renderWheel(); if (before >= 1 && heat < 1) say('avalokiteshvara', 'They lost you. The wheel slows. Breathe.', 3000); }
   const speed = player.car ? Math.abs(player.car.v) : (stick.mag > .1 || inputVector().keyboard ? 1 : 0);
   const atShrine = city.shrines.some(s => Math.hypot(s.x - here.x, s.y - here.y) < 56);
-  if (heat > 0 && atShrine && speed < 25) { stillFor += dt; if (stillFor > 2) { heat = 0; stillFor = 0; renderWheel(); note(523, .6, 'sine', .04); note(659, .8, 'sine', .03, .12); say('manjushri', 'The still point. One cut, and the confusion falls away. The wheel forgets you.', 4200); } }
+  if (heat > 0 && atShrine && speed < 25) { stillFor += dt; if (stillFor > 2) { heat = 0; stillFor = 0; renderWheel(); tally('stillpoints'); gainAse(15); note(523, .6, 'sine', .04); note(659, .8, 'sine', .03, .12); say('manjushri', 'The still point. One cut, and the confusion falls away. The wheel forgets you.', 4200); } }
   else stillFor = 0;
 }
 function updateDrones(dt, here) {
@@ -475,6 +590,7 @@ function updateDrones(dt, here) {
   if (caught > 1.3) wheelTurns();
 }
 function wheelTurns() {
+  tally('wheels');
   caught = 0; heat = 0; drones.length = 0; renderWheel(); wheelAt = time;
   if (player.car) leaveCar();
   if (job) { job = null; hud.job.classList.remove('on'); }
@@ -485,15 +601,18 @@ function wheelTurns() {
 function pickups(here) {
   for (const t of city.threads) {
     if (threadsHeld.has(t.id) || Math.hypot(t.x - here.x, t.y - here.y) > 30) continue;
-    threadsHeld.add(t.id); save.threads = [...threadsHeld]; persist(); renderThreads(); chime(); buzz([15, 30, 15]);
+    threadsHeld.add(t.id); save.threads = [...threadsHeld]; persist(); renderThreads(); chime(); buzz([15, 30, 15]); setTimeout(checkRank, 2600); gainAse(25);
     const w = works[t.id];
     hud.card.innerHTML = `<div class="sigil">${sigilSVG(t.id)}</div><p class="eyebrow">THREAD ${threadsHeld.size} OF 13 · HELD</p><h2>${esc(w.title)}</h2>${w.summary ? `<p>${esc(w.summary)}</p>` : ''}<small>${coarse ? 'Tap' : 'Click or press E'} to keep walking</small>`;
     hud.card.classList.add('on'); setTimeout(() => hud.card.classList.remove('on'), 6500);
     if (threadsHeld.size === 13) setTimeout(() => say('amitabha', 'Every thread is held. Bring them to the crown. The door after the last door is open.', 7000), 1500);
+    else if (threadsHeld.size === 3) setTimeout(() => say('leto', 'Three. You think you are finding them. I set them where your feet would go.', 5600), 1400);
+    else if (threadsHeld.size === 7) setTimeout(() => say('leto', 'Halfway. Notice how the city got quieter around you. That is not peace. That is attention.', 6000), 1400);
     else if (threadsHeld.size === 1) setTimeout(() => say('laplace', 'One thread. If I knew where every atom was, I would tell you where the other twelve are. Look at the map.', 5200), 1200);
   }
   const nearDojo = Math.hypot(city.dojo.x - here.x, city.dojo.y - here.y) < 40;
   if (nearDojo !== dojoOpen) { dojoOpen = nearDojo; $('#dojo-door').classList.toggle('on', nearDojo); if (nearDojo && !player.car) note(392, .3, 'sine', .035); }
+  if (save.ending && !save.golden && Math.hypot(city.golden.x - here.x, city.golden.y - here.y) < 34) goldenEnding();
   if (threadsHeld.size === 13 && !save.ending && Math.hypot(city.tower.x - here.x, city.tower.y - here.y) < 150) ending();
   for (const j of city.jobs) {
     if (save.jobs.includes(j.id)) continue;
@@ -502,12 +621,20 @@ function pickups(here) {
       job = { ...j, stage: 'carry', left: Math.round(dist / 150 + 25) }; hud.job.classList.add('on'); note(660, .2, 'triangle', .04);
       say(j.voice, `${j.pickup} ${j.drop}`, 5600);
     } else if (job?.id === j.id && Math.hypot(j.b.x - here.x, j.b.y - here.y) < 40) {
-      save.jobs.push(j.id); persist(); job = null; hud.job.classList.remove('on'); heat = 0; renderWheel(); chime();
+      save.jobs.push(j.id); persist(); job = null; hud.job.classList.remove('on'); heat = 0; renderWheel(); chime(); setTimeout(checkRank, 1800); gainAse(35);
       say(j.voice, j.done, 6000);
     }
   }
 }
 function failJob() { say('ksitigarbha', `Too slow for “${job.title}” this time. It will wait for you where it began.`, 4200); job = null; hud.job.classList.remove('on'); }
+function goldenEnding() {
+  save.golden = true; persist(); pause(); chime(); setTimeout(chime, 400); setTimeout(chime, 800); buzz([40, 80, 40, 80, 200]);
+  $('#ending-kicker').textContent = 'FOURTEEN · THE THREAD ON NO MAP';
+  $('#ending-title').textContent = 'Not two.';
+  $('#ending-body').textContent = 'The fourteenth thread was the path you made getting here. Leto II laid the other thirteen where your feet would go; this one nobody laid. Nobody can hold it but the one who walked it, so the crown gives it back.';
+  $('#ending-leto').textContent = 'Leto II: “I hold the city. You held yourself. I will allow it.”';
+  $('#ending').hidden = false; setTimeout(checkRank, 600);
+}
 function ending() {
   save.ending = true; persist(); pause(); chime(); setTimeout(chime, 500); buzz([30, 60, 30, 60, 120]);
   $('#ending').hidden = false;
@@ -541,16 +668,96 @@ function draw() {
   for (const t of city.threads) if (!threadsHeld.has(t.id) && t.x > x0 && t.x < x1 && t.y > y0 && t.y < y1) drawThread(t);
   for (const j of city.jobs) if (!save.jobs.includes(j.id)) { const p = job?.id === j.id ? j.b : (!job ? j.a : null); if (p && p.x > x0 && p.x < x1 && p.y > y0 && p.y < y1) drawMarker(p, job?.id === j.id); }
   for (const w of walkers) if (w.x > x0 && w.x < x1 && w.y > y0 && w.y < y1) drawWalker(w);
+  drawSkids(); drawTrail();
+  if (save.ending && !save.golden) drawGolden();
   for (const c of cars) if (c.rx > x0 && c.rx < x1 && c.ry > y0 && c.ry < y1) drawCar(c);
+  drawGhosts();
   if (!player.car) drawPlayer();
+  drawAura();
   drawTrees(x0, y0, x1, y1);
   drawBuildings(x0, y0, x1, y1);
   drawTower();
+  if (crownHour > 0) drawCrownHour();
   for (const d of drones) drawDrone(d);
   for (const w of walkers) if (w.sayT > 0 && w.x > x0 && w.x < x1 && w.y > y0 && w.y < y1) bubble(w.x, w.y - 20, w.say);
   for (const c of cars) if (c.honk > 0 && c.npc && c.rx > x0 && c.rx < x1) bubble(c.rx, c.ry - 26, 'BEEP');
+  if (whisper) drawWhisper();
   g.setTransform(dpr, 0, 0, dpr, 0, 0);
-  drawRain(); drawVignette(); drawArrow();
+  drawBloom(); drawRain(); drawVignette(); drawArrow();
+}
+function drawGhosts() {
+  for (const k of ghosts) {
+    const a = Math.max(0, 1 - (time - k.t) / .45) * .55;
+    g.save(); g.translate(k.x, k.y); g.rotate(k.a); g.globalAlpha = a; g.globalCompositeOperation = 'lighter';
+    if (k.car) { g.strokeStyle = '#7ef9ff'; g.lineWidth = 2; g.strokeRect(-k.car.len / 2, -k.car.wid / 2, k.car.len, k.car.wid); }
+    else { g.scale(1.35, 1.35); g.fillStyle = flare > 0 ? '#f2c46d' : '#7ef9ff'; g.beginPath(); g.ellipse(0, 0, 6, 8, 0, 0, TAU); g.fill(); g.fillStyle = '#e9b9ce'; g.beginPath(); g.arc(1, 0, 4.2, 0, TAU); g.fill(); }
+    g.restore(); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
+  }
+}
+// The aura you can feel: petals of light that grow with Àṣẹ, and burn gold in a flare.
+function drawAura() {
+  const here = player.car || player, level = flare > 0 ? 1.6 : ase / 100; if (level < .05 && dance <= 0) return;
+  const n = 16, base = (player.car ? player.car.len * .7 : 16) + level * 14;
+  g.globalCompositeOperation = 'lighter';
+  stamp(flare > 0 ? '#f2c46d' : '#e9b9ce', here.x, here.y, base * 2.4, .25 + level * .25);
+  for (let i = 0; i < n; i++) {
+    const a = i / n * TAU + time * (flare > 0 ? 2.4 : .9), r = base + Math.sin(time * 7 + i * 1.7) * (3 + level * 5);
+    g.fillStyle = i % 2 ? (flare > 0 ? 'rgba(255,243,196,.5)' : 'rgba(233,185,206,.38)') : (flare > 0 ? 'rgba(242,196,109,.55)' : 'rgba(126,249,255,.3)');
+    g.beginPath(); g.ellipse(here.x + Math.cos(a) * r, here.y + Math.sin(a) * r, 2 + level * 3, 5 + level * 7, a + Math.PI / 2, 0, TAU); g.fill();
+  }
+  if (dance > 0) for (let i = 0; i < 3; i++) { const a = time * 3 + i * 2.1, r = 26 + (time * 30 + i * 10) % 20; g.fillStyle = 'rgba(242,196,109,.8)'; g.font = '700 12px "Space Mono", monospace'; g.textAlign = 'center'; g.fillText('♪', here.x + Math.cos(a) * r, here.y + Math.sin(a) * r - 8); }
+  g.globalCompositeOperation = 'source-over';
+}
+function drawSkids() {
+  while (skids.length && time - skids[0].t > 7) skids.shift();
+  for (const k of skids) { const age = time - k.t; g.save(); g.translate(k.x, k.y); g.rotate(k.a); g.fillStyle = `rgba(233,185,206,${.22 * (1 - age / 7)})`; g.fillRect(-3, -k.w / 2, 6, 3); g.fillRect(-3, k.w / 2 - 3, 6, 3); g.restore(); }
+}
+function drawTrail() {
+  if (trail.length < 2) return;
+  g.globalCompositeOperation = 'lighter'; g.lineCap = 'round';
+  for (const side of [-1, 1]) for (let i = 1; i < trail.length; i++) {
+    const a = trail[i - 1], b = trail[i], age = time - b.t; if (age > .9) continue;
+    const ox = -Math.sin(b.a) * b.w * .38 * side, oy = Math.cos(b.a) * b.w * .38 * side;
+    g.strokeStyle = `rgba(255,42,109,${(1 - age / .9) * .55 * (i / trail.length)})`; g.lineWidth = 3;
+    g.beginPath(); g.moveTo(a.x + ox, a.y + oy); g.lineTo(b.x + ox, b.y + oy); g.stroke();
+  }
+  g.globalCompositeOperation = 'source-over';
+}
+function drawGolden() {
+  const p = city.golden, pulse = .5 + Math.sin(time * 1.3) * .5;
+  g.globalCompositeOperation = 'lighter'; stamp('#e8a04c', p.x, p.y, 70 + pulse * 30, .35 + pulse * .3); stamp('#fff3c4', p.x, p.y, 18, .7); g.globalCompositeOperation = 'source-over';
+  g.strokeStyle = `rgba(232,160,76,${.4 + pulse * .4})`; g.lineWidth = 1.2; for (let i = 0; i < 3; i++) { g.beginPath(); g.arc(p.x, p.y, 16 + i * 10 + pulse * 6, 0, TAU); g.stroke(); }
+}
+// The crown's hour: searchlights from the adé sweep the whole city, the radio opens up.
+function drawCrownHour() {
+  const t = city.tower, [cx, cy] = proj(t.x, t.y, t.h * 1.08), a = Math.max(0, Math.min(1, crownHour / 3, (22 - crownHour) / 1.5));
+  g.globalCompositeOperation = 'lighter';
+  for (let i = 0; i < 7; i++) {
+    const ang = time * (.35 + i * .05) * (i % 2 ? 1 : -1) + i * TAU / 7, len = 2200, sp = 120;
+    const ex = cx + Math.cos(ang) * len, ey = cy + Math.sin(ang) * len, nx = -Math.sin(ang) * sp, ny = Math.cos(ang) * sp;
+    const gr = g.createLinearGradient(cx, cy, ex, ey), col = ['242,196,109', '233,185,206', '126,249,255'][i % 3];
+    gr.addColorStop(0, `rgba(${col},${.32 * a})`); gr.addColorStop(1, `rgba(${col},0)`); g.fillStyle = gr;
+    g.beginPath(); g.moveTo(cx, cy); g.lineTo(ex - nx, ey - ny); g.lineTo(ex + nx, ey + ny); g.closePath(); g.fill();
+  }
+  stamp('#fff3c4', cx, cy, 260, .6 * a);
+  g.globalCompositeOperation = 'source-over';
+}
+function drawWhisper() {
+  const w = whisper, a = Math.max(0, Math.min(1, w.t / 1.2, (6 - w.t) / 1.5)) * .85;
+  g.font = 'italic 15px Georgia, serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.globalCompositeOperation = 'lighter'; stamp('#e8a04c', w.x, w.y, 90, a * .25); g.globalCompositeOperation = 'source-over';
+  g.fillStyle = `rgba(242,212,150,${a})`; g.fillText(w.text, w.x, w.y - w.t * 3);
+}
+// Bloom: the frame, shrunk and stretched back over itself. Bilinear smoothing does the blur for free.
+const bloom = document.createElement('canvas'), bg = bloom.getContext('2d');
+let slowFrames = 0, bloomOn = true;
+function drawBloom() {
+  if (!bloomOn) return;
+  const bw = Math.max(1, Math.round(W / 6)), bh = Math.max(1, Math.round(H / 6));
+  if (bloom.width !== bw || bloom.height !== bh) { bloom.width = bw; bloom.height = bh; }
+  bg.globalCompositeOperation = 'copy'; bg.drawImage(canvas, 0, 0, bw, bh);
+  g.globalCompositeOperation = 'lighter'; g.imageSmoothingEnabled = true; g.globalAlpha = .24 + (crownHour > 0 ? .12 : 0);
+  g.drawImage(bloom, 0, 0, W, H); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
 }
 function drawGround(x0, y0, x1, y1) {
   const tx0 = Math.max(0, Math.floor(x0 / TILE)), tx1 = Math.min(N - 1, Math.floor(x1 / TILE)), ty0 = Math.max(0, Math.floor(y0 / TILE)), ty1 = Math.min(N - 1, Math.floor(y1 / TILE));
@@ -646,6 +853,7 @@ function drawBuilding(b) {
   g.strokeStyle = b.neon; g.globalAlpha = .18; g.lineWidth = 7; g.stroke(); g.globalAlpha = .9; g.lineWidth = 1.6; g.stroke(); g.globalAlpha = 1;
   g.globalCompositeOperation = 'source-over';
   const [rx0, ry0] = roof[0], [rx1, ry1] = roof[2], w = rx1 - rx0, h = ry1 - ry0, cx = rx0 + w / 2, cy = ry0 + h / 2;
+  if (b.seed % 5 === 0 && b.roof !== 'dojo' && Math.min(w, h) > 40) drawEye(b, rx0 + w * .78, ry0 + h * .24);
   if (b.roof === 'wheel' && Math.min(w, h) > 30) {
     g.strokeStyle = b.neon; g.globalAlpha = .55; g.lineWidth = 1.4; const r = Math.min(w, h) * .3; g.beginPath(); g.arc(cx, cy, r, 0, TAU); g.stroke();
     for (let i = 0; i < 8; i++) { const a = i * TAU / 8 + time * .2; g.beginPath(); g.moveTo(cx, cy); g.lineTo(cx + Math.cos(a) * r, cy + Math.sin(a) * r); g.stroke(); } g.globalAlpha = 1;
@@ -678,6 +886,20 @@ function drawBuilding(b) {
     g.fillStyle = b.neon; g.globalAlpha = flick; g.fillText(b.sign, cx, cy); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
   }
 }
+// The city watches back. Some rooftops have an eye; more open the more you carry and the louder you are.
+function drawEye(b, ex, ey) {
+  const attention = .12 + threadsHeld.size / 15 + heat * .12 + (job?.stealth ? .25 : 0), thr = (b.seed % 1000) / 1000;
+  let open = clamp((attention - thr) * 5, 0, 1); if (!open) return;
+  if (Math.sin(time * .7 + b.seed) > .985) open *= .1;
+  const here = player.car || player, ang = Math.atan2(here.y - ey, here.x - ex), R = 11;
+  g.save(); g.translate(ex, ey);
+  g.fillStyle = '#05040c'; g.beginPath(); g.moveTo(-R * 1.6, 0); g.quadraticCurveTo(0, -R * 1.25 * open, R * 1.6, 0); g.quadraticCurveTo(0, R * 1.25 * open, -R * 1.6, 0); g.fill();
+  g.strokeStyle = '#e8a04c'; g.lineWidth = 1.3; g.stroke();
+  g.save(); g.clip(); g.fillStyle = '#e8a04c'; g.beginPath(); g.arc(Math.cos(ang) * R * .7, Math.sin(ang) * R * .45, R * .55, 0, TAU); g.fill();
+  g.fillStyle = '#05040c'; g.beginPath(); g.ellipse(Math.cos(ang) * R * .8, Math.sin(ang) * R * .5, R * .14, R * .42, 0, 0, TAU); g.fill(); g.restore();
+  g.restore();
+  g.globalCompositeOperation = 'lighter'; stamp('#e8a04c', ex, ey, 30, .25 * open); g.globalCompositeOperation = 'source-over';
+}
 function drawTower() {
   const t = city.tower, layers = 7;
   if (Math.abs(t.x - cam.x) > W / cam.zoom + 600 || Math.abs(t.y - cam.y) > H / cam.zoom + 600) return;
@@ -690,6 +912,7 @@ function drawTower() {
     for (let k = 0; k < beads; k++) { const a = k / beads * TAU + i * .3; g.fillStyle = cols[(k + i) % 4]; g.beginPath(); g.arc(cx + Math.cos(a) * r * .88, cy + Math.sin(a) * r * .88, 1.8 + i * .12, 0, TAU); g.fill(); }
   }
   const [cx, cy] = proj(t.x, t.y, t.h * 1.08), f = 1 + t.h * 1.08 * K, ready = threadsHeld.size === 13, lit = save.ending;
+  if (save.golden) { g.globalCompositeOperation = 'lighter'; stamp('#e8a04c', cx, cy, 300 + Math.sin(time * .9) * 30, .35); g.globalCompositeOperation = 'source-over'; }
   g.globalCompositeOperation = 'lighter';
   stamp('#f2c46d', cx, cy, (lit ? 230 : ready ? 170 : 110) + Math.sin(time * 1.6) * 10, lit ? 1 : .8);
   stamp('#e9b9ce', cx, cy, lit ? 360 : 200, lit ? .5 : .25);
@@ -721,6 +944,7 @@ function drawMarker(p, drop) {
 }
 function drawWalker(w) {
   g.save(); g.translate(w.x, w.y);
+  if (w.dance > 0) { const b = Math.sin(time * 14 + w.x) ; g.translate(b * 2.5, Math.abs(b) * -3); g.rotate(b * .4); g.globalCompositeOperation = 'lighter'; g.drawImage(glow(w.c), -16, -16, 32, 32); g.globalCompositeOperation = 'source-over'; }
   if (w.umbrella) { g.fillStyle = 'rgba(16,13,36,.9)'; g.beginPath(); g.arc(0, 0, 9, 0, TAU); g.fill(); g.strokeStyle = w.c; g.lineWidth = 1.3; g.stroke(); g.beginPath(); g.arc(0, 0, 1.5, 0, TAU); g.fillStyle = w.c; g.fill(); }
   else { g.fillStyle = '#2a2350'; g.beginPath(); g.arc(0, 0, 5, 0, TAU); g.fill(); g.fillStyle = w.c; g.beginPath(); g.arc(Math.cos(w.a) * 1.5, Math.sin(w.a) * 1.5, 2.6, 0, TAU); g.fill(); }
   g.restore();
@@ -808,6 +1032,8 @@ function drawArrow() {
 function loop(now) {
   if (!running) return;
   const dt = Math.min(.05, (now - last) / 1000); last = now; frame++;
+  // If the device is struggling, the bloom goes first; the city stays.
+  if (bloomOn && frame > 90) { slowFrames = dt > .024 ? slowFrames + 1 : Math.max(0, slowFrames - 1); if (slowFrames > 90) bloomOn = false; }
   update(dt); draw(); if (frame % 4 === 0) drawMini();
   requestAnimationFrame(loop);
 }
@@ -819,7 +1045,7 @@ document.body.classList.toggle('touch', coarse);
 $('#controls-hint').textContent = coarse ? 'Left thumb: move. ASK: borrow a ride (nicely). MAP: the city.' : 'WASD or arrows to move · E to ask for a ride or step out · Space brakes · H horn · M map · R radio · Esc pause';
 $('#begin').textContent = threadsHeld.size ? `Walk back in (${threadsHeld.size}/13 held)` : 'Walk in';
 if (save.ending) $('#title-line').textContent = 'The crown remembers you. The city is still yours to walk.';
-window.__xi = { city, player, cars, get heat() { return heat; }, set heat(v) { heat = v; renderWheel(); }, threadsHeld, begin, action, toggleMap, update, draw, get job() { return job; } };
+window.__xi = { city, player, cars, get heat() { return heat; }, set heat(v) { heat = v; renderWheel(); }, threadsHeld, begin, action, toggleMap, update, draw, get job() { return job; }, save, checkRank, radioSet, set crownHour(v) { crownHour = v; }, set whisperAt(v) { whisperAt = v; }, goldenEnding, togglePause, dash, startDance, get ase() { return ase; }, set ase(v) { ase = v; renderAse(); }, get flare() { return flare; } };
 
 // Enable entry only after the city and its input handlers are ready.
 $('#begin').disabled = false;

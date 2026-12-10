@@ -22,6 +22,7 @@
     <div class="hud-right">
       <div class="hud-threads" title="Threads held"><span aria-hidden="true">✦</span> <span id="threads-count">0 / 13</span></div>
       <div id="wheel" class="hud-wheel" role="img"></div>
+      <div id="ase" class="hud-ase" role="meter" aria-label="Àṣẹ" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span>ÀṢẸ</span><i><b></b></i></div>
       <button id="btn-pause" class="hud-pause" aria-label="Pause">❚❚</button>
     </div>
   </header>
@@ -32,12 +33,14 @@
 
   <div class="hud-buttons">
     <button id="btn-map" class="btn small" aria-label="Open the map">MAP</button>
-    <button id="btn-horn" class="btn small" aria-label="Horn">♪</button>
+    <button id="btn-horn" class="btn small" aria-label="Dance, or the horn when riding">DANCE</button>
+    <button id="btn-dash" class="btn big dash" aria-label="Flash step, or boost when riding">STEP</button>
     <button id="btn-action" class="btn big" aria-label="Ask for a ride, or step out">ASK</button>
   </div>
 
   <a id="dojo-door" class="dojo-door" href="../#/node/motif-stillpoint-dojo"><small>ROOFTOP 01 · AFTER HOURS</small><strong>Stillpoint Dojo</strong><span>Climb to the roof ↑ Three vows, three rounds. The city keeps your place.</span></a>
   <div id="thread-card" class="thread-card" role="dialog" aria-label="A thread, held"></div>
+  <div id="status-banner" class="status-banner" aria-live="polite"><small>NEW STATUS · THE CROWN’S HOUR</small><strong></strong></div>
   <div id="veil" class="veil" aria-hidden="true"><p>THE WHEEL TURNS <span>☸</span></p></div>
 
   <section id="title" class="title" aria-labelledby="title-name">
@@ -56,11 +59,13 @@
     <div class="panel">
       <p class="eyebrow">PAUSED · 無為</p>
       <h2 id="pause-title">The city waits.</h2>
+      <p id="status-line" class="status-line"></p>
+      <div id="ledger" class="ledger"></div>
       <button id="resume" class="begin">Back to the street</button>
       <button id="sound" class="ghost" aria-pressed="true">Sound: on</button>
       <a class="ghost" href="../#/expansions">Leave for the palace</a>
       <button id="again" class="ghost danger">Start over (lets go of every thread)</button>
-      <p class="fine">Keys: WASD / arrows · E ask or step out · Space brake · H horn · M map · R radio</p>
+      <p class="fine">Keys: WASD / arrows · Shift run · Q flash step (boost in a ride; full Àṣẹ flares) · X dance · E ask or step out · Space brake (drift) · H horn · M map · R radio</p>
     </div>
   </section>
 
@@ -74,9 +79,10 @@
 
   <section id="ending" class="overlay ending" hidden aria-labelledby="ending-title">
     <div class="panel">
-      <p class="eyebrow">THIRTEEN OF THIRTEEN · HELD</p>
+      <p class="eyebrow" id="ending-kicker">THIRTEEN OF THIRTEEN · HELD</p>
       <h2 id="ending-title">The crown answers.</h2>
-      <p>Every thread you carried, the adé takes up and throws at the sky in one gold beam. Nobody had to rule the city for this. Somebody only had to walk it, and ask nicely, and come back when the wheel turned.</p>
+      <p id="ending-body">Every thread you carried, the adé takes up and throws at the sky in one gold beam. Nobody had to rule the city for this. Somebody only had to walk it, and ask nicely, and come back when the wheel turned.</p>
+      <p id="ending-leto" class="leto">Leto II: “Thirteen. Good. Now you know how the threads feel.”</p>
       <p class="quote">Per aspera ad astra.</p>
       <button id="ending-stay" class="begin">Keep walking. The city is lit now.</button>
       <button id="ending-again" class="ghost">Do it again, with joy</button>
