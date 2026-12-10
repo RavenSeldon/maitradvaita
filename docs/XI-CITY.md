@@ -84,3 +84,10 @@ Ben: "#CONTINUEKILLUASTEP". Rooftop mode only (`xi/3d/persephone.js`, `three-d.c
 - Thumbs: a fast flick of the movement stick is a flash step that way. Buttons are bigger on touch screens.
 - Camera: FOV widens with speed, the view leans with her, hard landings and chains shake it a little, speed lines and heel sparks show up at a sprint. Reduced motion turns off the shake, lean and lines.
 - Fixed: a first frame with negative time could turn her velocity into NaN.
+
+## Look pass: from blocks to neon-noir (Baracus, Dec 10)
+
+Ben: "until it looks more #ANIME #GTA than just roblox … #TEACH". `xi/3d/look.js` is a shared kit (post pass with bloom, tone curve, grade, vignette and grain; toon shading and ink outlines; a night sky dome; light ribbons; mountains, skyline, roof clutter, wet-street streaks). See [LOOK.md](LOOK.md). It is opt-in: `persephone.js` was mid-rework by Astra, so it is not wired in by this commit. The Emperor's group and crown light are now exposed so the kit can ink and rebalance him.
+- What mattered most, in order: the post pass (bloom only on things brighter than white, plus a grade and vignette) turns flat colour into light; toon steps and ink outlines make shapes read as drawn; a sky with depth (mountains, far skyline, cloud) kills the empty-box feeling; wet-street reflections and roof clutter add the detail the eye expects at street level.
+- Ceiling, honestly: everything is built from code primitives. Without artists, sculpted models and rigged animation, this is a stylised browser game, not a commercial one.
+- Verified in headless Chrome (software GL) at 390×844 and 1440×900 with the kit wired in: no page errors, post on with `?hifi`, off with `?lofi`, Codex's flash-step and aura checks pass. Not verified: real phone frame rate.

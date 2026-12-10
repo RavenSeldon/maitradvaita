@@ -114,7 +114,7 @@ export function createDuel(ctx) {
   const D = { state: 'idle', hp: 1, hearts: 3, t: 0, invuln: 0, next: 0, queue: [], phase: 1, rise: 0, skyK: 0, flash: 0, won: false, target: null };
   // A target the shared aura arts can hit: the seat is a tall column, so it meets any height they fly at.
   D.target = { x: E.x / S, y: E.z / S, radius: 3.2 / S, get altitude() { return me.y + 1.2; }, until: 0, hits: 0, emperor: true };
-  const fog0 = scene.fog.color.clone(), bg0 = scene.background.clone(), FOG_D = new THREE.Color('#1c1003'), BG_D = new THREE.Color('#0a0502');
+  const fog0 = scene.fog.color.clone(), bg0 = (scene.background || new THREE.Color('#010103')).clone(), FOG_D = new THREE.Color('#1c1003'), BG_D = new THREE.Color('#0a0502');
   const hud = $('#duel-hud'), bar = $('#duel-bar b'), heartsEl = $('#duel-hearts'), endEl = $('#duel-end'), flashEl = $('#duel-flash'), titleEl = $('#duel-title');
 
   function renderHud() {
@@ -256,7 +256,7 @@ export function createDuel(ctx) {
     for (let i = 0; i < SN; i++) { if (sLife[i] > 0) { sLife[i] -= dt; sVel[i * 3 + 1] -= 20 * dt; for (let k = 0; k < 3; k++) sPos[i * 3 + k] += sVel[i * 3 + k] * dt; if (sLife[i] <= 0) sPos[i * 3 + 1] = -99; } }
     sGeo.attributes.position.needsUpdate = true;
     const on = active(); D.skyK = lerp(D.skyK, on ? (D.phase === 3 && D.state === 'fight' ? 1 : .7) : 0, Math.min(1, dt * 1.5));
-    scene.fog.color.copy(fog0).lerp(D.phase === 3 && on ? new THREE.Color('#2a0a06') : FOG_D, D.skyK); scene.background.copy(bg0).lerp(BG_D, D.skyK);
+    scene.fog.color.copy(fog0).lerp(D.phase === 3 && on ? new THREE.Color('#2a0a06') : FOG_D, D.skyK); scene.background?.copy(bg0).lerp(BG_D, D.skyK);
     if (!on) return;
     const ph = reduced ? 0 : clock;
     // Rising from under the water, then seated, breathing very slowly.
@@ -269,7 +269,7 @@ export function createDuel(ctx) {
     hands.forEach((h, i) => { h.rotation.z = ph * (i ? .5 : -.5); h.position.y = 10.5 + Math.sin(ph * .8 + i * 2) * .4; });
     threads.material.opacity = D.state === 'won' ? Math.max(0, threads.material.opacity - dt * .25) : .35 + Math.sin(ph * 1.7) * .1;
     knots.forEach((k, i) => { k.material.opacity = D.state === 'won' ? Math.max(0, .9 - D.t * .3) : .6 + Math.sin(ph * 3 + i) * .3; if (D.state === 'won') k.position.y += dt * (4 + i * .3); });
-    crownLight.intensity = 600 + Math.sin(ph * 2) * 120 + D.phase * 200; halo2.material.opacity = .25 + D.phase * .08;
+    crownLight.intensity = (600 + Math.sin(ph * 2) * 120 + D.phase * 200) * (crownLight.userData.postScale ?? 1); halo2.material.opacity = .25 + D.phase * .08;
     rim.material.opacity = .7 + Math.sin(ph * 3) * .2; wall.material.opacity = .05 + (D.invuln > 0 ? .05 : 0);
     // Aura storm.
     const lvl = D.phase * .4 + .6;
@@ -306,5 +306,5 @@ export function createDuel(ctx) {
     const want = Math.atan2(me.x - E.x, me.z - E.z); cam.yaw += angDiff(want, cam.yaw) * Math.min(1, dt * 2.5); cam.pitch = lerp(cam.pitch, .1, Math.min(1, dt * 2));
     target.y += innerWidth < innerHeight ? 5.5 : 3.6; return 'lock';
   }
-  return { E, get R() { return R; }, D, start, stop, update, animate, strike, laserTarget, camera, active, fighting, renderHud };
+  return { group: G, E, get R() { return R; }, D, start, stop, update, animate, strike, laserTarget, camera, active, fighting, renderHud };
 }

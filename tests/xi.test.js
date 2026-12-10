@@ -104,3 +104,10 @@ test('the Nen battle is light only: no guns, lasers on both sides, an original o
   assert.ok(STRIKES.red > STRIKES.laser && STRIKES.laser > 0, 'red light lands harder than a laser');
   assert.ok(Object.values(STRIKES).every(v => v > 0 && v < .2), 'no single move ends the fight');
 });
+
+test('one look for the whole city: the shared ink, sky, ribbon and post kit is importable without a browser', async () => {
+  const kit = await import('../xi/3d/look.js');
+  for (const name of ['createInk', 'createNightSky', 'createRibbon', 'createPost', 'createLook']) assert.equal(typeof kit[name], 'function', name);
+  const doc = readFileSync(new URL('../docs/LOOK.md', import.meta.url), 'utf8');
+  assert.match(doc, /createPost/); assert.match(doc, /onLinear/);
+});
