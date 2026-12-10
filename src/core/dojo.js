@@ -23,7 +23,7 @@ const distance = (a,b) => Math.hypot(a.x-b.x,a.y-b.y);
 const rival = round => ({ pattern:['mark','cut','sweep'][round-1], x: 715, y: 415, hp: round+2, maxHp: round+2, phase: 'approach', timer: 0.8, aimX: 0, aimY: 0, flash: 0 });
 export function createBout(vow = 'feather', stepped = false) {
   const v = vowFor(vow);
-  return { vow: v.id, stepped: !!stepped, phase: 'ready', round: 1, time: 0, player: { x: 330, y: 430, hp: v.hp, breath: 100, face: 0, guard: false, guardAt: -99, guardCooldown: 0, dodge: 0, dx: 1, dy: 0, cooldown: 0, hurt: 0, slash: 0, exposed: 0, laughCooldown: 0, token: false }, enemy: rival(1), parries: 0, hits: 0, laughs: 0, message: 'Three rounds. Read the wind-up. There is no hurry.', event: 0, transition: 0 };
+  return { vow: v.id, stepped: !!stepped, phase: 'ready', round: 1, time: 0, player: { x: 330, y: 430, hp: v.hp, breath: 100, face: 0, guard: false, guardAt: -99, guardCooldown: 0, dodge: 0, dx: 1, dy: 0, cooldown: 0, hurt: 0, slash: 0, exposed: 0, laughCooldown: 0, token: false, charge: 0, release: 0 }, enemy: rival(1), parries: 0, hits: 0, laughs: 0, releases: 0, message: 'Three rounds. Read the wind-up. There is no hurry.', event: 0, transition: 0 };
 }
 function say(s, message) { s.message=message; s.event++; }
 export function beginBout(s) {
@@ -57,6 +57,18 @@ export function act(s, action, direction = {}) {
     p.breath=Math.min(100,p.breath+35); p.exposed=0.8; p.laughCooldown=6; p.guard=false; s.laughs++;
     say(s,['“Still here.” +35 breath; exposed for 0.8 seconds.','A small laugh. Shoulders down. +35 breath; exposed for 0.8 seconds.','A breath. A laugh. Begin again. +35 breath; exposed for 0.8 seconds.'][(s.laughs-1)%3]); return true;
   }
+  if(action==='release') {
+    if(p.charge<3||p.breath<30||p.cooldown>0||p.dodge>0)return false;
+    p.charge=0;p.breath-=30;p.token=false;p.guard=false;p.release=0.5;p.exposed=0.65;p.cooldown=0.8;s.releases++;
+    if(distance(p,e)>180){say(s,'Release spent into open air. −30 breath, all charge spent; exposed for 0.65 seconds.');return true;}
+    e.hp=Math.max(0,e.hp-3);e.flash=0.2;e.phase='recover';e.timer=1.05;s.hits++;
+    if(e.hp===0){
+      s.transition=1.15;e.phase='down';
+      if(s.round===3){s.phase='won';say(s,'Three rounds complete. Set the weight down. The city carries on.');}
+      else say(s,`${RIVALS[s.round-1]} bows out. +25 breath; next round in a moment.`);
+    }else say(s,'Stillpoint Release. 3 damage; their wind-up breaks. All charge and 30 breath spent.');
+    return true;
+  }
   if(action!=='strike' || p.cooldown>0 || p.dodge>0 || p.breath<15) return false;
   if(s.vow==='echo' && !p.token) { say(s,'Answer, don’t chase: perfect-guard a strike to earn your counter.'); return false; }
   p.breath-=15; p.cooldown=0.42; p.slash=0.18; p.guard=false;
@@ -78,7 +90,7 @@ export function stepBout(s, delta, input = {}) {
   const dt=Math.min(delta,0.05); // Never jump through an attack after a suspended tab.
   s.time+=dt;
   const p=s.player,e=s.enemy,v=vowFor(s.vow);
-  for(const key of ['guardCooldown','dodge','cooldown','hurt','slash','exposed','laughCooldown']) p[key]=Math.max(0,p[key]-dt);
+  for(const key of ['guardCooldown','dodge','cooldown','hurt','slash','exposed','laughCooldown','release']) p[key]=Math.max(0,p[key]-dt);
   e.flash=Math.max(0,e.flash-dt);
   p.breath=clamp(p.breath+dt*(p.guard?-5:17),0,100);
   if(p.breath===0) p.guard=false;
@@ -101,7 +113,7 @@ export function stepBout(s, delta, input = {}) {
   } else if(e.phase==='windup' && e.timer<=0) {
     e.phase='recover';e.timer=0.85-s.round*0.07;
     if(attackHits(e,p) && p.dodge<=0 && p.hurt<=0) {
-      if(p.guard && s.time-p.guardAt<=0.23) { s.parries++;p.token=true;p.breath=Math.min(100,p.breath+20);e.timer=1.15;say(s,'Perfect guard. Counter ready. +20 breath.'); }
+      if(p.guard && s.time-p.guardAt<=0.23) { s.parries++;p.token=true;p.charge=Math.min(3,p.charge+1);p.breath=Math.min(100,p.breath+20);e.timer=1.15;say(s,'Perfect guard. Counter ready. +20 breath.'); }
       else if(p.guard && p.breath>=18) { p.breath-=18;say(s,'Guard held. −18 breath. A later guard earns a counter.'); }
       else { p.hp--;p.hurt=0.55;say(s,p.hp>0?'Caught the reply. One resolve spent. Breathe; find your feet.':'The roof wins this one. No debt follows you out.'); if(p.hp<=0) s.phase='lost'; }
     } else say(s,'Clean miss. Your turn.');

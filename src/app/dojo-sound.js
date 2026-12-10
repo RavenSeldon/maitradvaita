@@ -39,7 +39,8 @@ export function createDojoSound({createContext=()=>new (window.AudioContext||win
   function cue(kind){
     if(!enabled||!active||!context||dead)return;
     const at=context.currentTime+.005;
-    if(kind==='parry'){tone(880,at,.16,.13);tone(1320,at+.035,.1,.06);}
+    if(kind==='release'){tone(65.406,at,.55,.24);tone(523.25,at,.24,.10,261.625);hiss(at,.12,.12,1700);}
+    else if(kind==='parry'){tone(880,at,.16,.13);tone(1320,at+.035,.1,.06);}
     else if(kind==='hit'){tone(145,at,.1,.2,50);hiss(at,.035,.08,2000);}
     else if(kind==='hurt')tone(90,at,.18,.15,38);
   }

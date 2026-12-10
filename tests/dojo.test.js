@@ -103,3 +103,21 @@ test('every attack pattern can be perfectly guarded; stepping out avoids damage'
   const avoid=playing();windup(avoid,.1);avoid.enemy.pattern=pattern;avoid.player.y+=140;tick(avoid,.12);assert.equal(avoid.player.hp,3,pattern);
  }
 });
+
+test('Release earns capped charge only through perfect guards and resets with the bout',()=>{
+ const s=playing();assert.equal(s.player.charge,0);assert.equal(act(s,'release'),false);
+ for(let i=0;i<4;i++){s.player.guard=false;s.player.guardCooldown=0;windup(s,.1);act(s,'guard');tick(s,.12);}
+ assert.equal(s.player.charge,3);assert.equal(createBout().player.charge,0);
+});
+test('Release spends charge and breath, breaks a nearby wind-up and exposes the player',()=>{
+ const s=playing();s.player.charge=3;windup(s,.4);s.enemy.hp=5;
+ assert.equal(act(s,'release'),true);assert.equal(s.player.charge,0);assert.equal(s.player.breath,70);assert.equal(s.enemy.hp,2);assert.equal(s.enemy.phase,'recover');assert.equal(s.releases,1);assert.equal(s.player.exposed,.65);assert.equal(act(s,'guard'),false);assert.equal(act(s,'release'),false);
+ const x=s.player.x;tick(s,.3,{x:1});assert.equal(s.player.x,x);
+});
+test('a missed Release still costs; insufficient breath never spends charge',()=>{
+ const s=playing();s.player.charge=3;s.player.breath=29;assert.equal(act(s,'release'),false);assert.equal(s.player.charge,3);assert.equal(s.player.breath,29);
+ s.player.breath=50;assert.equal(act(s,'release'),true);assert.equal(s.enemy.hp,3);assert.equal(s.player.breath,20);assert.equal(s.player.charge,0);assert.match(s.message,/open air/);
+});
+test('Release can close a round or the bout without carrying state into a replay',()=>{
+ for(const round of [1,3]){const s=playing();s.round=round;s.player.charge=3;windup(s);assert.equal(act(s,'release'),true);assert.equal(s.enemy.hp,0);assert.equal(s.phase,round===3?'won':'playing');if(round===1){tick(s,1.2);assert.equal(s.round,2);assert.equal(s.player.charge,0);}}
+});

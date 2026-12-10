@@ -66,6 +66,11 @@ export function drawDojo(canvas, roof, s, quiet=false) {
     c.font='bold 13px monospace';c.textAlign='center';c.fillStyle=urgent?'#fff4d3':'#f7a98e';
     c.fillText(urgent?'NOW':e.pattern==='cut'?'CUT':e.pattern==='sweep'?'SWEEP':'MARK',e.aimX,e.aimY-83);
   }
+  if(p.release>0){
+    const radius=quiet?180:35+(1-p.release/0.5)*145;
+    c.strokeStyle='#efd0a4';c.lineWidth=quiet?2:4;c.beginPath();c.arc(p.x,p.y,radius,0,Math.PI*2);c.stroke();
+    c.strokeStyle='#88c7bb88';c.lineWidth=1;c.beginPath();c.arc(p.x,p.y,Math.max(10,radius-15),0,Math.PI*2);c.stroke();
+  }
   function person(x,y,player) {
     const angle=player?p.face:Math.atan2(p.y-y,p.x-x), t=player?p:e;
     c.save();c.translate(x,y);c.scale(1.12,1.12);

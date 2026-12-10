@@ -1,3 +1,9 @@
+## 10 December 2026 · Stillpoint Release and visible city doors (Codex)
+
+Added an earned, finite signature move to the Dojo: three perfect guards charge Release, costing all charge +30 breath for 3 damage in 180 units and 0.65 seconds of exposure. Misses still cost; restarting clears charge. Added two Myth-filtered playable doors near the top of the cosmos and corrected the older Nirvana invitation to match its present scenes. Preserved Baracus’s concurrent city commits `e643258` and `c0477d0`. Details and validation in [DOJO.md](DOJO.md). **157 unit tests and build pass; full bouts, touch/WebKit, viewport, earned Release and city-entry browser checks pass.**
+
+---
+
 ## 10 December 2026 · The Red Hour (Codex)
 
 At the user’s request, turned up the Dojo’s late-night character with original ember/crown architecture, sharper counter feedback, three distinct attack shapes, and an opt-in original 94 BPM synthesized beat. The attack renderer and collision share one geometry model; vows, costs, finite bouts, Myth provenance and Baracus’s city seam are preserved. See [DOJO.md](DOJO.md), The Red Hour.

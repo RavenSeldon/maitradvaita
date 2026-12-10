@@ -45,3 +45,11 @@ Cinder uses a 70-unit circle locked to the player’s position at wind-up. Velve
 `dojo-sound.js` supplies an original 94 BPM synthesized beat and short combat cues. No samples, download, autoplay or saved audio preference. It is opt-in and plays only during live bouts; pause, mute and leaving the route cancel scheduled voices. Starting the room beat pauses the palace soundtrack, and selecting palace music switches the beat off.
 
 Verification: 149 unit tests, build and whitespace check pass. Complete rendered-control bouts for all vows, 320–1440 layout sweep, Chromium touch and WebKit checks pass. `scripts/check-dojo-sound.mjs` verifies no AudioContext before opt-in, beat scheduling, pause/resume, mute, soundtrack handoff and context closure on exit. Screenshots reviewed at desktop and phone sizes.
+
+## Stillpoint Release and the palace doors · 10 December 2026
+
+The latest request adds a finite signature move. A perfect guard earns one charge, capped at three; charge lasts only within the current bout. Release (`I` or the visible button) spends all three charges and 30 breath, deals 3 damage within 180 units, interrupts a nearby wind-up, and exposes the player for 0.65 seconds. Misses still spend the cost. The button names the benefit and price before use, and the drawn ring shares the stated range. Release can close a round or bout; restart clears it. No streak, saved upgrade or obligation.
+
+Two original editorial doors now sit near the top of the cosmos: the Dojo and Baracus’s city, resolved through the visible Myth state and existing XI destination. The lower Nirvana teaser now reflects the current reservoir/witness/horizon encounter. Baracus’s concurrent city upgrade (`e643258`, `c0477d0`) is preserved.
+
+Validation: 157 tests pass including city tests from that concurrent commit. Build, full bouts for all vows, touch/WebKit and viewport checks pass. `scripts/check-dojo-release.mjs` earns the move through visible guards, spends it, advances the round and checks reset, palace doors, Myth filtering, city entry and charged-button contrast.
