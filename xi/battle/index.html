@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#010103"><title>Leto’s Trial · Expansion XI</title><link rel="stylesheet" href="../xi.css"><link rel="stylesheet" href="./battle.css"><script type="module" src="./game.js"></script></head>
+<body class="battle">
+<canvas id="arena" aria-label="Third-person aura battle: defend Leto’s golden beacon against three waves of constructs."></canvas><canvas id="overhead" hidden aria-label="Overhead view of the aura battle"></canvas>
+<div id="move-pad" aria-hidden="true"></div><div id="look-pad" aria-hidden="true"></div><div id="stick-ring" aria-hidden="true"></div>
+<header class="battle-top"><a href="../">← STREET</a><div><small>LETO’S TRIAL</small><strong id="round">THREE WAVES. ONE BEACON.</strong></div><button id="pause-button" aria-label="Pause challenge">PAUSE</button></header>
+<div class="meters"><span id="shield">SHIELD 4/4</span><span id="beacon">BEACON 6/6</span><span id="aura" role="meter" aria-label="Aura" aria-valuemin="0" aria-valuemax="100">AURA 100</span><span id="path">PATH 0/100</span><span id="timer">3:00</span></div>
+<div id="message" role="status" aria-live="polite"></div><div id="target-name"></div>
+<div class="battle-actions"><button id="art-button">1 · SPARK ↻</button><button id="cast-button">CAST · 12</button><button id="target-button">TARGET ↻</button><button id="step-button">STEP · 10</button><button id="parry-button">PARRY · 18</button><button id="charge-button">HOLD: RECHARGE</button><button id="path-button">GOLDEN PATH · 100</button></div>
+<div class="battle-camera"><button id="view-button">3D / OVERHEAD</button><button id="recenter-button">RECENTER</button></div>
+<section id="intro" class="battle-panel" aria-labelledby="battle-title"><div>
+<p class="eyebrow">EXPANSION XI · AN AURA CHALLENGE</p><h1 id="battle-title">Stand with<br><em>Leto.</em></h1>
+<p>Break the constructs. Keep the beacon lit. Three waves; four shields; three minutes.</p>
+<p class="rules">Cast Spark, Pulse or Disc at the marked target. Parry incoming light to reflect it. Counters and interceptions charge Leto’s <b>Golden Path</b>: a field-wide strike, 30 aura returned, all hostile casts cleared.</p>
+<label for="vow">Choose your vow</label><select id="vow"></select><p id="vow-description"></p>
+<p class="rules">Misses still cost aura. Hold RECHARGE while standing still; moving cancels it. A broken beacon or lost shields ends the trial. City progress stays yours.</p>
+<button id="begin" class="begin" disabled>Lighting the arena…</button>
+<p class="hint">WASD move · drag look · F cast · 1–3 art · T target · Q step · E parry · hold R recharge · G Golden Path · Esc pause</p>
+<p class="fine">Original palace fiction · working draft. Arena vows apply only here.</p><a href="../3d/">Return to the rooftops ↗</a>
+</div></section>
+<section id="pause" class="battle-panel" hidden aria-labelledby="pause-title"><div><p class="eyebrow">PAUSED</p><h2 id="pause-title">The light waits.</h2><button id="resume" class="begin">Resume</button><button id="restart" class="ghost">Choose a vow / restart</button><a href="../">Leave for the street</a></div></section>
+<section id="result" class="battle-panel" hidden aria-labelledby="result-title"><div><p class="eyebrow" id="result-kicker"></p><h2 id="result-title"></h2><p id="result-message"></p><p id="result-stats"></p><button id="retry" class="begin">Choose a vow / play again</button><a href="../">Back to the street</a></div></section>
+</body></html>

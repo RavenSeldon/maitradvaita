@@ -8,7 +8,7 @@ import { projectSigils } from '../src/app/project-sigils.js';
 const S = .05, TAU = Math.PI * 2;
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const angle = a => Math.atan2(Math.sin(a), Math.cos(a));
-export function createThirdPerson({ canvas, city, reduced, coarse, onLost }) {
+export function createThirdPerson({ canvas, city, reduced, coarse, onLost, decorate, welcomeText = 'ÌLÚ / RED HOUR' }) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: !coarse, powerPreference: 'high-performance' });
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, coarse ? 1.25 : 1.5));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -16,6 +16,7 @@ export function createThirdPerson({ canvas, city, reduced, coarse, onLost }) {
   renderer.toneMappingExposure = 1.25;
   const scene = new THREE.Scene(); scene.background = new THREE.Color('#010103');
   scene.fog = new THREE.FogExp2('#070409', .008);
+  const decoration = decorate?.({ scene, THREE });
   const camera = new THREE.PerspectiveCamera(coarse ? 67 : 61, 1, .08, 360);
   scene.add(new THREE.HemisphereLight('#b7c9f2', '#26121a', 1.7));
   const moonlight = new THREE.DirectionalLight('#d4d8ff', 2.5); moonlight.position.set(-25, 55, -30); scene.add(moonlight);
@@ -192,7 +193,7 @@ export function createThirdPerson({ canvas, city, reduced, coarse, onLost }) {
   marker(city.dojo, 'DOJO ↑', '#e5a181', 'dojo');
   for (const j of city.jobs) { marker(j.a, 'ASK · JOB', '#f2c46d', 'job', j.id); marker(j.b, 'DELIVER', '#7ef9ff', 'drop', j.id); }
   marker(city.golden, 'NOT TWO', '#f2c46d', 'golden');
-  const welcome = label('ÌLÚ / RED HOUR', '#ff4b64'); welcome.position.set(city.spawn.x * S, 4, city.spawn.y * S - 9); welcome.scale.set(6, 1.5, 1); scene.add(welcome);
+  const welcome = label(welcomeText, '#ff4b64'); welcome.position.set(city.spawn.x * S, 4, city.spawn.y * S - 9); welcome.scale.set(6, 1.5, 1); scene.add(welcome);
   const waveMeshes = Array.from({ length: 12 }, () => ring(scene, auraMat.clone(), 0, .12, 0, 1));
   const ghostMeshes = Array.from({ length: 24 }, () => { const m = new THREE.Mesh(new THREE.CapsuleGeometry(.25, .9, 3, 6), new THREE.MeshBasicMaterial({ color: '#ff5972', transparent: true, opacity: .3, depthWrite: false, blending: THREE.AdditiveBlending })); scene.add(m); return m; });
 
@@ -272,6 +273,7 @@ export function createThirdPerson({ canvas, city, reduced, coarse, onLost }) {
       }
       stars.position.set(target.x, 0, target.z); stars.rotation.y = t * .001;
       moon.position.set(target.x - 65, 60, target.z - 150);
+      decoration?.render(state.battle);
       renderer.render(scene, camera);
     },
     inspect: () => ({ yaw, pitch, distance, camera: camera.position.toArray(), calls: renderer.info.render.calls, triangles: renderer.info.render.triangles, geometries: renderer.info.memory.geometries }),

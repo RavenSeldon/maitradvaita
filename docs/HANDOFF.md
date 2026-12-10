@@ -1,3 +1,11 @@
+## 10 December 2026 · Leto’s Trial (Codex)
+
+The user asked for an aura battle alongside Emperor Leto and explicitly requested publication. Added `/xi/battle/`, linked from both the street and Baracus’s rooftops: a three-wave 3D beacon-defense challenge, Spark/Pulse/Disc casts, flash step, timed parry/reflection, stationary recharge, local vow trade-offs, and an earned Golden Path field strike. Four shields, six beacon shields, a three-minute limit, explicit victory/defeat/retry and pause. No guns, city-save writes or CANON acceptance changes. Original palace fiction; details in [LETO-TRIAL.md](LETO-TRIAL.md).
+
+The existing street renderer accepts optional arena decoration/title hooks; shared Three.js, avatar, stars and overhead fallback remain. **183 unit tests pass**, including complete victories for every vow and defeat/resource checks. A full keyboard browser run won with five counters; restart, Anchor, pause, view switching, 320/390px simultaneous touch controls, no-WebGL fallback and WebKit reduced-motion entry/pause pass. Software GL/emulation is not a hardware frame-rate claim. Check the deployment/live route before declaring release complete.
+
+---
+
 ## 10 December 2026 · Stronger flash step (Codex follow-up)
 
 The user requested a harder flash step after the 3D/projectile release. Street reach is now 210/280 units (ordinary/flare), with existing vow multipliers and costs. Rooftop flash step is 13/19 m in 0.11 s; Red Light is 30 m in 0.16 s, retaining 40 aura outside flare. Added sampled movement to prevent wall tunnelling and capped the final dash frame to its remaining duration. **172 unit tests pass**, plus `check-flash-step.mjs`: exact ranges, Anchor restriction and Red Light cost. See [THIRD-PERSON.md](THIRD-PERSON.md).

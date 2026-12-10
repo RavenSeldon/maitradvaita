@@ -15,3 +15,5 @@
 .title { background: radial-gradient(ellipse at 50% 70%, rgba(4,4,12,.1), rgba(4,4,12,.78) 75%); }
 .hud-district { top: calc(3.6rem + var(--safe-t)); }
 @media (max-width: 640px) { .hud-district, body.driving .hud-district { top: calc(3.4rem + var(--safe-t)); } .toast { bottom: calc(8.6rem + var(--safe-b)); } }
+
+.trial-door { position: fixed; z-index: 5; top: calc(3.8rem + env(safe-area-inset-top,0px)); left: .7rem; padding: .6rem; border: 1px solid #aa7b45; background: #0b0711db; font: .62rem "Space Mono",monospace; color: #ffd07a; text-decoration: none; }

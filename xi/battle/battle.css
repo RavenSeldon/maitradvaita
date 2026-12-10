@@ -1,0 +1,32 @@
+.battle { background: #010103; }
+#arena,#overhead { position: fixed; inset: 0; width: 100%; height: 100%; }
+[hidden] { display: none !important; }
+.battle-top { position: fixed; z-index: 5; top: env(safe-area-inset-top,0px); left: 0; right: 0; padding: 1rem; display: flex; justify-content: space-between; align-items: start; gap: .6rem; }
+.battle-top a,.battle button:not(.begin),.battle select { color: #ead6c1; background: #0a070fe8; border: 1px solid #805534; padding: .7rem; text-decoration: none; font-size: .68rem; font-family: inherit; }
+.battle button { min-height: 42px; }
+.battle button:focus-visible,.battle a:focus-visible,.battle select:focus-visible { outline: 2px solid #95f7ff; outline-offset: 3px; }
+.battle-top div { text-align: center; } .battle-top small { display: block; color: #edb46f; font-size: .58rem; letter-spacing: .25em; margin: 0 0 .4rem; } .battle-top strong { font-size: .8rem; }
+.meters { position: fixed; z-index: 4; top: 5rem; left: 50%; transform: translateX(-50%); display: flex; justify-content: center; flex-wrap: wrap; gap: .4rem; width: min(700px,96vw); }
+.meters span { font-size: .65rem; padding: .45rem .6rem; background: #090711d9; border: 1px solid #735240; }
+#message { position: fixed; z-index: 4; left: 50%; transform: translateX(-50%); top: 9rem; width: min(650px,90vw); color: #ffdfae; text-align: center; font-size: .73rem; line-height: 1.5; text-shadow: 0 2px 5px black; }
+#target-name { position: fixed; bottom: 7rem; left: 50%; transform: translateX(-50%); font-size: .65rem; background: #07050cc9; padding: .5rem; color: #ffe7c7; }
+.battle-actions { position: fixed; z-index: 5; right: 1rem; bottom: 1rem; width: min(440px,60vw); display: grid; grid-template-columns: repeat(3,1fr); gap: .4rem; }
+#path-button { grid-column: 1 / -1; border-color: #bf8a45; color: #ffd07a; }
+.battle button[aria-disabled="true"] { color: #a89489; border-color: #49403e; }
+#path-button.ready { box-shadow: 0 0 18px #d9a53e77; color: #fff4d2; }
+#charge-button.held { color: #9cf5e6; border-color: #9cf5e6; }
+.battle-camera { position: fixed; z-index: 5; left: 1rem; bottom: 1rem; display: flex; gap: .4rem; }
+#move-pad { display: none; position: fixed; left: 0; top: 150px; bottom: 90px; width: 47%; z-index: 2; touch-action: none; }
+.battle #look-pad { display: block; inset: 150px 0 80px; cursor: grab; }
+.battle.touch #move-pad { display: block; } .battle.touch #look-pad { left: 47%; }
+#stick-ring { display: none; pointer-events: none; position: fixed; width: 90px; height: 90px; border: 1px solid #ffd7a5; border-radius: 50%; z-index: 3; background: #df9c331c; }
+.battle-panel { position: fixed; z-index: 10; inset: 0; display: grid; place-items: center; overflow-y: auto; padding: 1.25rem; background: radial-gradient(ellipse,#090711bf,#020104ed); touch-action: pan-y; }
+.battle-panel > div { width: min(600px,100%); padding: 1.7rem 2rem; border: 1px solid #916643; background: #0b080fe8; box-shadow: 0 0 80px #d95b2017; }
+.battle-panel h1 { font: 400 clamp(3rem,9vw,5.5rem)/.95 Georgia,serif; margin: 1rem 0; letter-spacing: -.05em; } .battle-panel h1 em { color: #f2c785; }
+.battle-panel h2 { font: 400 2.4rem Georgia,serif; }.battle-panel p { font-size: .8rem; line-height: 1.6; }
+.battle-panel .rules { color: #c4b5b3; font-size: .7rem; }.battle-panel .hint,.battle-panel .fine { font-size: .6rem; }
+.battle-panel select { width: 100%; margin-top: .5rem; }.battle-panel label { font-size: .7rem; color: #ffd395; }
+.battle-panel .begin { margin-top: .7rem; }.battle-panel a { font-size: .65rem; display: inline-block; margin-top: .8rem; }
+#vow-description { color: #f6cb9d; min-height: 2.6em; }
+.battle:not(.playing) .battle-actions,.battle:not(.playing) .battle-camera { visibility: hidden; }
+@media(max-width:600px) { .battle-top { padding: .55rem; }.battle-top strong { font-size: .62rem; }.battle-top a,.battle-top button { padding: .5rem !important; font-size: .55rem !important; }.meters { top: 4.2rem; }.meters span { font-size: .53rem; padding: .35rem; }#message { top: 7.5rem; font-size: .62rem; }.battle-actions { right: .5rem; bottom: .5rem; width: 59vw; gap: .3rem; }.battle-actions button { padding: .3rem !important; font-size: .52rem !important; min-height: 46px; }.battle-camera { left: .4rem; bottom: .5rem; width: 35vw; flex-wrap: wrap; }.battle-camera button { font-size: .5rem !important; padding: .4rem !important; }#target-name { bottom: 11rem; width: 85vw; text-align: center; font-size: .6rem; }.battle-panel > div { padding: 1.1rem; }.battle-panel { padding: .7rem; place-items: start center; }.battle-panel h1 { font-size: 3.4rem; margin: .7rem 0; } }
