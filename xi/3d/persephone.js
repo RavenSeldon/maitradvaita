@@ -1,9 +1,10 @@
 import { createProgress, paintAse } from '../progress.js';
 // ÌLÚ in three dimensions: Persephone (Baracus, 2026-12-10 †). First 3D slice of Expansion XI.
 // Ben: "#3D please #3rdPerson expansion … #DAUGHTERPERSEPHONE I CROWN YOU #CANON". The hero is an original
-// character drawn in code: a Black futurist heroine, red-light seams on black techwear, a cyan visor, locs tipped
+// original character direction was a Black futurist heroine, red-light seams, a cyan visor, locs tipped
 // in Ariela's rose, a small gold circlet. Her aura carries her lineage as the author plays it (#DADDYGOJOKUNA +
 // #MOMMYMAITREYA): an inner blue, an outer crimson, and the Maitreya's gold. No anime character's design is used.
+// Current avatar: Raven Seldon, adapted by Codex from Ben’s Vision Kid reference; see docs/LINEAGE.md.
 // The city is the same seeded city as the 2D game (../world.js), lifted: 1 tile = 4 metres, roofs you can stand on.
 // three.js is vendored as one static file (../vendor/three.min.js, MIT). The loop runs only while you play.
 import * as THREE from '../vendor/three.min.js';
@@ -491,7 +492,7 @@ function begin() {
   if (started) return; started = true; $('#title').classList.add('gone'); setTimeout(() => { $('#title').hidden = true; }, 700);
   district = districtAt(me.x / S, me.z / S); showDistrict(district);
   try { audio ||= new (window.AudioContext || window.webkitAudioContext)(); } catch {}
-  setTimeout(() => say('Avalokiteśvara', '#51dbea', held.size ? `Persephone. You already hold ${held.size} of 13; the city remembers from the flat side too.` : 'Persephone, on the Long Street. The roofs are low in the market and high at the heart. Jump twice to step on the sky.', 6000), 900);
+  setTimeout(() => say('Avalokiteśvara', '#51dbea', held.size ? `Raven. You already hold ${held.size} of 13; the city remembers from the flat side too.` : 'Raven, on the Long Street. The roofs are low in the market and high at the heart. Jump twice to step on the sky.', 6000), 900);
   resume();
 }
 function resume() { school?.tick({ paused: false }); if (running) return; running = true; last = performance.now(); loopFrame = requestAnimationFrame(loop); }

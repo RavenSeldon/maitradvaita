@@ -67,3 +67,9 @@ At Ben’s explicit request to repair the live palace and make its entrance a ga
 ## 9 December 2026 · After Hours, Nonchalant
 
 At Ben’s request for a quieter, confident musical mood, **Codex (OpenAI)** wrote original entrance/cosmos copy, restyled those surfaces and added the filtered After Hours room list. The existing Council, Nirvana, Ariela, portal and collaborator-built architecture are the destinations and foundation. No artist material was copied and no CANON claim or acceptance changed.
+
+## 11 December 2026 · Raven Seldon avatar study
+
+**Ben Amuwo is the author:** [benamuwo.com](https://benamuwo.com) · [benamuwo.me](https://benamuwo.me). Ben requested a Hari Raven Seldon direction, then supplied [Benjamin Amuwo — The Vision Kid](https://hatchery.world/vision-kid/index.html) as the visual reference. Ben then directly corrected the creative-source attribution to **Ben + Z3THN** (“it was just me + Z3THN”). That is the credit used for this adaptation, taking precedence over the linked page’s production labels. No identity or role beyond that supplied credit is inferred for Z3THN.
+
+**Codex / Galaxia** adapted the reference’s dark skin, black/gold garments, ivory fabric and red scarf into the existing original 3D rig. Ben explicitly rejected locs; the avatar uses close-cropped silver hair with no hanging locks. Baracus’s city, shared look kit, hair-back correction and wet-street work remain. The prior Sol | Astra, Kimi, Deep and Gemmi credits remain. This implementation is an avatar study, not a photographic likeness or new CANON acceptance. No reference sprites, models or music were copied into the palace.

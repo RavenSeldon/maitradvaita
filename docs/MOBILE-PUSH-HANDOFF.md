@@ -50,3 +50,5 @@ gh run list --workflow pages.yml --branch main --limit 1 --json databaseId,headS
 Wait for the workflow for that exact HEAD to finish successfully, then check `/xi/3d/` and `/xi/rain/` on the live domain. Local success is not evidence that the new release is live. The local preview is `http://127.0.0.1:4387/xi/3d/` and `http://127.0.0.1:4387/xi/rain/`.
 
 11 December addition: the lagoon art pass also passes the full Chromium/WebKit scene sequence and 204 unit tests. Local rendering includes Baracus’s `6c4e130`; no new remote/deployment success is asserted here.
+
+The subsequent **Unify the Raven Seldon avatar and preserve author credit** commit adds Ben’s final no-locs avatar direction and shares the rig with the street/Trial. See the latest [HANDOFF.md](HANDOFF.md) and [LOOK.md](LOOK.md); use `git log -8 --oneline` for the complete local chain. Author links are benamuwo.com and benamuwo.me; contributor credits are retained.

@@ -1,3 +1,4 @@
+import { createHero } from './3d/hero.js';
 import { createInk, createCelMaterial, createNightSky, createPost } from './3d/look.js';
 // Original procedural city presentation. Physics, saves, vows and authorship stay in game.js.
 // Three.js r187 is vendored with its MIT license; no CDN or remote asset requests.
@@ -27,7 +28,7 @@ export function createThirdPerson({ canvas, city, reduced, coarse, onLost, decor
   const glow = color => new THREE.MeshBasicMaterial({ color, toneMapped: false });
   const cube = new THREE.BoxGeometry(1, 1, 1), sphere = new THREE.SphereGeometry(1, 10, 8);
   const metal = mat('#18202e', .7), red = glow('#ff2348'), gold = glow('#ffcb77'), white = glow('#c9f9ff');
-  const black = mat('#080a12'), skin = mat('#713d28', .05), sole = mat('#03040a');
+  const skin = mat('#713d28', .05), sole = mat('#03040a');
   const boxes = [], buildings = [], windows = [], trims = [], paving = [], poles = [];
   const dummy = new THREE.Object3D();
   function batch(items, material, parent = scene) {
@@ -115,26 +116,9 @@ export function createThirdPerson({ canvas, city, reduced, coarse, onLost, decor
   const beacon = new THREE.Mesh(new THREE.CylinderGeometry(.055, .055, 100, 8), gold); beacon.position.set(0, 72, 0); crown.add(beacon);
   const sky = createNightSky({ THREE, scene, camera, reduced, coarse });
 
-  // A Black original protagonist: cropped jacket, gold seams, locs, scarlet split coat.
-  const avatar = new THREE.Group(); scene.add(avatar);
-  const body = new THREE.Group(); avatar.add(body);
-  box(body, black, 0, 1.03, 0, .49, .62, .29);
-  box(body, gold, 0, 1.17, .151, .025, .35, .012);
-  const head = new THREE.Mesh(sphere, skin); head.position.set(0, 1.58, 0); head.scale.set(.19, .235, .18); body.add(head);
-  const hair = new THREE.Mesh(sphere, black); hair.position.set(0, 1.74, -.025); hair.scale.set(.21, .12, .2); body.add(hair);
-  for (let i = 0; i < 7; i++) box(body, black, (i - 3) * .055, 1.55 - (i % 2) * .08, -.155, .045, .38, .055);
-  box(body, gold, -.19, 1.54, .01, .035, .11, .035); box(body, gold, .19, 1.54, .01, .035, .11, .035);
-  const limbs = [];
-  for (const side of [-1, 1]) {
-    const leg = new THREE.Group(); leg.position.set(side * .135, .79, 0); body.add(leg);
-    box(leg, black, 0, -.32, 0, .19, .62, .2); box(leg, sole, 0, -.7, .065, .2, .16, .35); box(leg, red, 0, -.74, .07, .21, .025, .35);
-    const arm = new THREE.Group(); arm.position.set(side * .31, 1.24, 0); body.add(arm);
-    box(arm, black, 0, -.22, 0, .17, .44, .19); box(arm, skin, 0, -.48, .025, .13, .16, .13); box(arm, gold, 0, -.38, 0, .18, .05, .2);
-    limbs.push({ leg, arm, side });
-  }
-  const coat = new THREE.Group(); coat.position.set(0, 1.1, -.16); body.add(coat);
-  for (const side of [-1, 1]) { const flap = box(coat, mat('#77152e'), side * .15, -.37, -.08, .28, .8, .055); flap.rotation.z = side * .12; }
-  box(body, mat('#ac1b3a'), 0, 1.34, 0, .51, .12, .36);
+  // One authored avatar across street, Trial, rooftops and the lagoon.
+  const hero=createHero({THREE,scene}),avatar=hero.root;avatar.scale.setScalar(.9);
+  let previousStep=null;
   const aura = new THREE.Group(); scene.add(aura);
   const auraMat = new THREE.MeshBasicMaterial({ color: '#ff3559', transparent: true, opacity: .6, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false });
   const auraRings = [ring(aura, auraMat, 0, .07, 0, .8), ring(aura, auraMat, 0, .1, 0, 1.1), ring(aura, auraMat, 0, .5, 0, .7)];
@@ -198,7 +182,7 @@ export function createThirdPerson({ canvas, city, reduced, coarse, onLost, decor
   const artMaterials = { spark: glow('#8cf4ff'), pulse: glow('#ff4668'), disc: glow('#ffd07b') };
   let yaw = -Math.PI / 2, pitch = .16, distance = 6.4, previousTime = null, dragUntil = 0, initialized = false;
   const target = new THREE.Vector3(), desired = new THREE.Vector3();
-  ink.toonify(scene); ink.outline(avatar, .015);
+  ink.toonify(scene); // The shared hero already owns its silhouette shells.
   const post = createPost({ THREE, renderer, scene, camera, coarse, reduced, preserveBlack: true });
   const lost = e => { e.preventDefault(); onLost(); }; canvas.addEventListener('webglcontextlost', lost);
   return {
@@ -223,10 +207,10 @@ export function createThirdPerson({ canvas, city, reduced, coarse, onLost, decor
       initialized = true;
       camera.lookAt(target.x + Math.cos(yaw) * 1.2, target.y + .15, target.z + Math.sin(yaw) * 1.2);
       avatar.position.set(player.x * S, .12, player.y * S); avatar.rotation.y = Math.PI / 2 - player.a; avatar.visible = !player.car;
-      const gait = reduced ? 0 : Math.sin(player.step) * .62;
-      for (const l of limbs) { l.leg.rotation.x = gait * l.side; l.arm.rotation.x = -gait * l.side; }
-      body.position.y = dance > 0 && !reduced ? Math.abs(Math.sin(time * 9)) * .15 : 0;
-      coat.rotation.x = !reduced ? -.12 - Math.sin(time * 5) * .07 : -.12;
+      const stride=previousStep===null?0:Math.max(0,player.step-previousStep);previousStep=player.step;
+      const moving=stride>0&&stride<2;
+      hero.update({time,dt:Math.min(dt,.05),speed:moving?stride/Math.max(dt,.001)*.65:0,step:player.step,onGround:true,reduced});
+      if(dance>0&&!reduced)avatar.position.y+=Math.abs(Math.sin(time*9))*.15;
       shadow.position.set(player.x * S, .085, player.y * S); shadow.visible = !player.car;
       aura.position.set(here.x * S, .07, here.y * S); const power = ase / 100;
       aura.scale.setScalar(flare > 0 ? 2.3 : .8 + power * .65); auraMat.opacity = .26 + power * .45;
@@ -273,7 +257,7 @@ export function createThirdPerson({ canvas, city, reduced, coarse, onLost, decor
       decoration?.render(state.battle);
       post.render();
     },
-    inspect: () => ({ post: post.enabled, yaw, pitch, distance, camera: camera.position.toArray(), calls: renderer.info.render.calls, triangles: renderer.info.render.triangles, geometries: renderer.info.memory.geometries }),
+    inspect: () => ({ hero: hero.inspect(), post: post.enabled, yaw, pitch, distance, camera: camera.position.toArray(), calls: renderer.info.render.calls, triangles: renderer.info.render.triangles, geometries: renderer.info.memory.geometries }),
     dispose() { post.dispose(); canvas.removeEventListener('webglcontextlost', lost); const gs = new Set(), ms = new Set(), ts = new Set(); scene.traverse(o => { if (o.geometry) gs.add(o.geometry); if (o.material) for (const m of Array.isArray(o.material) ? o.material : [o.material]) { ms.add(m); if (m.map) ts.add(m.map); if (m.gradientMap) ts.add(m.gradientMap); } }); Object.values(artGeometries).forEach(g => gs.add(g)); Object.values(artMaterials).forEach(m => ms.add(m)); gs.forEach(g => g.dispose()); ms.forEach(m => m.dispose()); ts.forEach(t => t.dispose()); renderer.dispose(); }
   };
 }
