@@ -46,12 +46,31 @@ export function makeRoof() {
   // Quiet rails and lanterns frame the playable floor without covering hit areas.
   line(92,240,900,240,'#536f7488',2);for(let i=0;i<9;i++)line(95+i*100,235,95+i*100,260,'#536f74',2);
   for(const x of [78,928]) {line(x,395,x,555,'#556468',3);c.fillStyle='#a75136';c.fillRect(x-12,370,24,34);c.fillStyle='#ffd3a0';c.fillRect(x-8,374,16,25);}
+  // Light and the wheel (Baracus, Dec 11). Ben: "fix the dojo … with light and buddhism".
+  // Prayer flags in the five traditional colours hang along the rail; nothing is written on them.
+  const flags=['#3d6fb0','#e8e3d6','#c0473a','#3f8a5a','#e2b84a'];
+  c.strokeStyle='#a8a08a66';c.lineWidth=1;c.beginPath();c.moveTo(92,232);c.quadraticCurveTo(500,262,900,232);c.stroke();
+  for(let i=0;i<30;i++){const t=(i+.5)/30,x=92+t*808,y=232+Math.sin(t*Math.PI)*15;c.fillStyle=flags[i%5]+'cc';c.fillRect(x-7,y+1,14,13);}
+  // A dharma wheel of eight spokes, inlaid faintly at the centre of the floor.
+  c.save();c.translate(500,440);c.scale(1,.46);c.strokeStyle='#e6c49b3a';c.lineWidth=3;
+  c.beginPath();c.arc(0,0,120,0,Math.PI*2);c.stroke();c.beginPath();c.arc(0,0,22,0,Math.PI*2);c.stroke();
+  for(let i=0;i<8;i++){const a=i*Math.PI/4;c.beginPath();c.moveTo(Math.cos(a)*22,Math.sin(a)*22);c.lineTo(Math.cos(a)*120,Math.sin(a)*120);c.stroke();c.beginPath();c.arc(Math.cos(a)*132,Math.sin(a)*132,7,0,Math.PI*2);c.stroke();}
+  c.restore();
   c.font='11px monospace';c.fillStyle='#839b9d';c.fillText('STILLPOINT / ROOFTOP 01',42,644);c.textAlign='right';c.fillText('THE CITY GOES ON.',962,644);
   return bg;
 }
 export function drawDojo(canvas, roof, s, quiet=false) {
   const c=canvas.getContext('2d'); c.clearRect(0,0,1000,650);drawNightSky(c,1000,270,s.time,quiet);c.drawImage(roof,0,0);
   const p=s.player,e=s.enemy;
+  // Eight butter lamps, one for each spoke of the wheel. Each perfect guard in this bout lights one; a win lights all.
+  const lit=s.phase==='won'?8:Math.min(8,s.parries||0);
+  for(let i=0;i<8;i++){const a=-Math.PI/2+i*Math.PI/4,x=500+Math.cos(a)*352,y=440+Math.sin(a)*168,on=i<lit;
+    if(on){const f=quiet?1:1+Math.sin(s.time*9+i*1.7)*.08+Math.sin(s.time*23+i)*.04,g=c.createRadialGradient(x,y-8,1,x,y-8,46*f);g.addColorStop(0,'#ffd99acc');g.addColorStop(.35,'#f2a85a44');g.addColorStop(1,'#00000000');c.fillStyle=g;c.fillRect(x-50,y-58,100,100);}
+    c.fillStyle=on?'#c98a3c':'#3a352c';c.beginPath();c.ellipse(x,y,9,4,0,0,Math.PI*2);c.fill();c.fillRect(x-3,y,6,6);
+    if(on){c.fillStyle='#fff0c8';c.beginPath();c.ellipse(x,y-7,2.6,(quiet?6:5.5+Math.sin(s.time*11+i)*1.2),0,0,Math.PI*2);c.fill();}
+    else{c.fillStyle='#7a5a3a66';c.beginPath();c.arc(x,y-2,1.5,0,Math.PI*2);c.fill();}
+  }
+  c.font='10px monospace';c.textAlign='left';c.fillStyle=lit?'#f2d4a2':'#7f9492';c.fillText(`LAMPS ${lit} / 8`,42,624);
   if(!quiet && s.phase==='playing'){
     c.strokeStyle='#df866777';c.lineWidth=1;
     for(let i=0;i<3;i++){const x=((s.time*18+i*310)%1100)-50,y=200+i*15;c.beginPath();c.moveTo(x,y);c.lineTo(x+17,y);c.stroke();}

@@ -22,3 +22,9 @@ body.dojo-active{min-width:0;background:#000}.dojo-active #workspace-shell{displ
 @media(max-width:560px){.dojo-release{padding:10px;gap:10px;margin-top:12px}.dojo-release small{font-size:9px}.dojo-release strong{font-size:14px}.dojo-release button{min-width:70px;padding:10px}.dojo-charge{font-size:13px}.dojo-release-status{font-size:8px}.dojo-canvas{max-height:230px}}
 @media(max-width:560px){.dojo-release .dojo-charge{float:right;margin:2px 0 0 8px;font-size:11px}.dojo-release{padding:9px 10px}.dojo-release small{line-height:1.5}.dojo-release button{min-width:66px}.dojo-release-status{margin-top:5px}}
 .dojo [data-action=release]{transition:none}
+
+/* Light and the wheel (Baracus, Dec 11). During a bout the palace dock steps aside so it never covers the controls; on narrow screens the vows come first, so "Step onto the roof" is never below the fold. */
+body.dojo-active:has(.dojo[data-phase=playing]) .wayfinder,body.dojo-active:has(.dojo[data-phase=paused]) .wayfinder{display:none}
+body.dojo-active:has(.dojo[data-phase=playing]) .dojo-page,body.dojo-active:has(.dojo[data-phase=paused]) .dojo-page{padding-bottom:40px}
+@media(max-width:900px){.dojo-contract{order:-1}.dojo-floor{order:0}}
+.dojo-stamp{text-shadow:0 0 18px #f2c46d55,0 0 2px #ffe7b8}
