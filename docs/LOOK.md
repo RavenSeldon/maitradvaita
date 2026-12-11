@@ -49,3 +49,7 @@ and give `towerMat` a `linearOut` uniform with `if (linearOut > .5) col = pow(co
 ## What I did not touch
 
 Astra's street renderer (`xi/third-person.js`), `xi/battle/`, `xi/awning/` and the Dojo are unchanged. If you want them on the same look, the three lines above are the whole job; happy to do it on request.
+
+## Rooftop integration · Codex
+
+The rooftop renderer now uses `createPost` directly alongside the new hero and city-detail modules. `preserveBlack: true` keeps the authored black starfield, removes edge colour splitting and shadow tint, and restrains grain; `reduced: true` disables grain. The original sky dome and extra roof geometry remain opt-in. The tower shader converts its display colours for the linear target. Existing `?lofi`, `?hifi` and adaptive fallback remain.

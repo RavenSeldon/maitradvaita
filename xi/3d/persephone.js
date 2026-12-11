@@ -12,6 +12,14 @@ import { generateCity, districtAt, DISTRICTS, TILE, N, PITCH, BLOCKS, T } from '
 import { ARTS, launchArt, advanceArts } from '../projectiles.js';
 import { slideMove } from '../motion.js';
 import { createDuel } from './emperor.js';
+import { createStreetLife } from './street-life.js';
+import { createHero } from './hero.js';
+import { createCityDetail } from './city-detail.js';
+import { mountStepSchool } from './step-school.js';
+import { createStepEffects } from './step-effects.js';
+import { freshKata, beginKata, advanceKata, currentKata, kataHits, KATA_MOVES } from './light-kata-state.js';
+import { createKataFX } from './light-kata-fx.js';
+import { createPost } from './look.js';
 import { projectSigils } from '../../src/app/project-sigils.js';
 
 const $ = s => document.querySelector(s);
@@ -39,12 +47,12 @@ renderer.outputColorSpace = THREE.SRGBColorSpace;
 $('#stage').appendChild(renderer.domElement);
 const scene = new THREE.Scene();
 const awningArt = createAwningArt({ scene, THREE, scale: S });
-let awning = null;
-const FOG = new THREE.Color('#0b0720');
+let awning = null, school = null;
+const FOG = new THREE.Color('#080b16');
 scene.background = new THREE.Color('#010103'); scene.fog = new THREE.FogExp2(FOG, coarse ? .016 : .012);
 const camera = new THREE.PerspectiveCamera(62, 1, .1, 600);
-scene.add(new THREE.HemisphereLight('#6a5cff', '#2a0b1c', .9));
-const moon = new THREE.DirectionalLight('#b8c4ff', .55); moon.position.set(-40, 80, 30); scene.add(moon);
+scene.add(new THREE.HemisphereLight('#8799c4', '#211a22', 1.5));
+const moon = new THREE.DirectionalLight('#eadcca', 2.1); moon.position.set(-40, 80, 30); scene.add(moon);
 
 // A black, moving starfield for the rooftop view too; still under reduced motion.
 const skyPositions = []; let skySeed = 4711;
@@ -65,8 +73,8 @@ const hAt = (x, z) => { const tx = Math.floor(x / U), tz = Math.floor(z / U); if
 
 // ── Ground: the 2D map, painted once at 20 px a tile.
 function groundTexture() {
-  const px = 20, c = document.createElement('canvas'); c.width = c.height = N * px; const g = c.getContext('2d');
-  const fill = { [T.ROAD]: '#0d0c1c', [T.WALK]: '#1d1833', [T.BUILD]: '#0a0916', [T.PLAZA]: '#241a3c', [T.PARK]: '#0e2622', [T.WATER]: '#071a44' };
+  const px = 28, c = document.createElement('canvas'); c.width = c.height = N * px; const g = c.getContext('2d');
+  const fill = { [T.ROAD]: '#11151b', [T.WALK]: '#272b30', [T.BUILD]: '#0b0e15', [T.PLAZA]: '#24252a', [T.PARK]: '#0e2622', [T.WATER]: '#071a44' };
   for (let ty = 0; ty < N; ty++) for (let tx = 0; tx < N; tx++) {
     const t = city.tiles[ty * N + tx], X = tx * px, Y = ty * px; g.fillStyle = fill[t]; g.fillRect(X, Y, px, px);
     if (t === T.ROAD) { const hx = ty % PITCH < 2, vx = tx % PITCH < 2;
@@ -76,16 +84,19 @@ function groundTexture() {
     else if (t === T.PLAZA) { g.strokeStyle = 'rgba(242,196,109,.28)'; g.beginPath(); g.arc(X + px / 2, Y + px / 2, px * .3, 0, TAU); g.stroke(); }
     else if (t === T.WATER) { g.fillStyle = 'rgba(126,249,255,.08)'; g.fillRect(X + (tx * 7 % px), Y + (ty * 5 % px), 6, 1); }
   }
+  // Fine seeded asphalt grain and seams make light read as a surface, not a flat board.
+  let seed = 89;
+  for (let i = 0; i < 100000; i++) { seed = (seed * 1664525 + 1013904223) >>> 0; const x = seed % c.width; seed = (seed * 1664525 + 1013904223) >>> 0; const y = seed % c.height; g.fillStyle = i % 2 ? '#c2c9d00c' : '#00000020'; g.fillRect(x,y,1,1); }
   const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = renderer.capabilities.getMaxAnisotropy(); return tex;
 }
 const ground = new THREE.Mesh(new THREE.PlaneGeometry(WORLD, WORLD), new THREE.MeshLambertMaterial({ map: groundTexture(), emissive: '#ffffff', emissiveIntensity: .0 }));
-ground.material.emissiveMap = ground.material.map; ground.material.emissiveIntensity = .55;
+ground.material.emissiveMap = ground.material.map; ground.material.emissiveIntensity = .12;
 ground.rotation.x = -Math.PI / 2; ground.position.set(WORLD / 2, 0, WORLD / 2); scene.add(ground);
 const sea = new THREE.Mesh(new THREE.PlaneGeometry(2000, 2000), new THREE.MeshBasicMaterial({ color: '#040b24' })); sea.rotation.x = -Math.PI / 2; sea.position.set(WORLD / 2, -.05, WORLD / 2); scene.add(sea);
 
 // ── Towers: one instanced box; the shader paints windows, neon edges and fog from world position.
 const towerMat = new THREE.ShaderMaterial({
-  uniforms: { fogColor: { value: FOG }, fogDensity: { value: scene.fog.density }, time: { value: 0 } },
+  uniforms: { fogColor: { value: FOG }, fogDensity: { value: scene.fog.density }, time: { value: 0 }, linearOut: { value: 0 } },
   vertexShader: `
     varying vec3 vWorld; varying vec3 vLocal; varying vec3 vNormal; varying vec3 vNeon; varying float vSeed; varying vec3 vSize; varying float vDepth;
     void main() {
@@ -96,29 +107,33 @@ const towerMat = new THREE.ShaderMaterial({
       vec4 mv = viewMatrix * w; vDepth = -mv.z; gl_Position = projectionMatrix * mv;
     }`,
   fragmentShader: `
-    uniform vec3 fogColor; uniform float fogDensity; uniform float time;
+    uniform vec3 fogColor; uniform float fogDensity; uniform float time; uniform float linearOut;
     varying vec3 vWorld; varying vec3 vLocal; varying vec3 vNormal; varying vec3 vNeon; varying float vSeed; varying vec3 vSize; varying float vDepth;
     float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
     void main() {
-      vec3 wall = mix(vec3(.05,.045,.12), vec3(.09,.05,.11), vSeed);
+      vec3 wall = mix(vec3(.045,.055,.075), vec3(.09,.075,.075), vSeed);
       vec3 col = wall * (0.6 + 0.4 * max(dot(vNormal, normalize(vec3(-.4,.8,.3))), 0.0));
       // Edges: where two local coordinates sit at the box's skin, the neon runs.
       vec3 a = abs(vLocal) * 2.0; vec3 px = 0.06 / vSize;
       float ex = step(1.0 - px.x * 2.0, a.x), ey = step(1.0 - px.y * 1.2, a.y), ez = step(1.0 - px.z * 2.0, a.z);
       float edge = max(max(ex * ey, ey * ez), ex * ez);
       if (vNormal.y < 0.5) {
-        vec2 p = abs(vNormal.x) > 0.5 ? vWorld.zy : vWorld.xy; p *= vec2(1.0 / 1.55, 1.0 / 2.1);
+        vec2 p = abs(vNormal.x) > 0.5 ? vWorld.zy : vWorld.xy; p = vec2(p.x / 1.55, (p.y - 3.1) / 3.3);
         vec2 cell = floor(p), f = fract(p);
-        float win = step(.22, f.x) * step(f.x, .78) * step(.3, f.y) * step(f.y, .72) * step(1.2, vWorld.y);
+        float win = step(.22, f.x) * step(f.x, .78) * step(.3, f.y) * step(f.y, .72) * step(3.5, vWorld.y);
         float h = hash(cell + floor(vSeed * 91.0 + .5));
         vec3 lit = h > .93 ? vec3(.91,.72,.81) : h > .86 ? vec3(.95,.77,.43) : h > .8 ? vec3(.5,.97,1.0) : vec3(1.0,.9,.7);
-        col += win * step(.52, h) * lit * (0.55 + 0.45 * hash(cell + 3.0));
+        col += win * step(.66, h) * lit * (0.22 + 0.38 * hash(cell + 3.0));
+        float floorLine = step(.97,fract((vWorld.y - 3.1) / 3.3));
+        col *= 1.0 - floorLine * .35;
       } else {
         col = vec3(.06,.05,.13) + 0.05 * step(.92, fract(vWorld.x * .5)) + 0.05 * step(.92, fract(vWorld.z * .5));
       }
-      col = mix(col, vNeon * 1.6, edge);
+      col = mix(col, vNeon * .4, edge * .65);
       float fog = 1.0 - exp(-fogDensity * fogDensity * vDepth * vDepth);
-      gl_FragColor = vec4(mix(col, fogColor, fog * (1.0 - edge * .55)), 1.0);
+      col = mix(col, fogColor, fog * (1.0 - edge * .55));
+      if (linearOut > .5) col = pow(max(col, vec3(0.0)), vec3(2.2));
+      gl_FragColor = vec4(col, 1.0);
     }`,
 });
 const boxGeo = new THREE.BoxGeometry(1, 1, 1);
@@ -132,6 +147,8 @@ const towers = new THREE.InstancedMesh(boxGeo, towerMat, city.buildings.length);
   });
 }
 scene.add(towers);
+const cityDetail = createCityDetail({ THREE, scene, city, S, coarse, reduced });
+const post = createPost({ THREE, renderer, scene, camera, coarse, reduced, preserveBlack: true, onLinear: on => { towerMat.uniforms.linearOut.value = on ? 1 : 0; document.body.classList.toggle('post-on', on); } });
 
 // ── Glow sprites: one radial texture, many colours. Signs: canvas text, cached.
 const glowTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'); const gr = g.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(.25, 'rgba(255,255,255,.45)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c); })();
@@ -149,7 +166,7 @@ for (const b of city.buildings) if (b.sign) { const s = signSprite(b.sign, b.neo
   const pos = [], col = [], c = new THREE.Color();
   for (const l of city.lamps) { pos.push(l.x * S, 3.2, l.y * S); c.set(l.c); col.push(c.r, c.g, c.b); }
   const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
-  scene.add(new THREE.Points(geo, new THREE.PointsMaterial({ size: 4.5, map: glowTex, vertexColors: true, transparent: true, opacity: .8, blending: THREE.AdditiveBlending, depthWrite: false })));
+  scene.add(new THREE.Points(geo, new THREE.PointsMaterial({ size: 2.2, map: glowTex, vertexColors: true, transparent: true, opacity: .8, blending: THREE.AdditiveBlending, depthWrite: false })));
 }
 
 // ── The adé tower: tiers of beads to a bird, a wheel of light, a gold beam at the sky.
@@ -205,39 +222,9 @@ const threadObjs = city.threads.map(t => {
 });
 
 // ── Persephone.
-const skin = new THREE.MeshLambertMaterial({ color: '#5b3a26', emissive: '#1a0d07' });
-const black = new THREE.MeshLambertMaterial({ color: '#121018', emissive: '#07060c' });
-const seamMat = new THREE.MeshBasicMaterial({ color: '#ff2a3a' });
-const visorMat = new THREE.MeshBasicMaterial({ color: '#7ef9ff' });
-const gold = new THREE.MeshBasicMaterial({ color: '#f2c46d' });
-const roseTip = new THREE.MeshBasicMaterial({ color: '#e9b9ce' });
-const hairMat = new THREE.MeshLambertMaterial({ color: '#170d08' });
-function limb(r, len, mat) { const m = new THREE.Mesh(new THREE.CapsuleGeometry(r, len, 4, 8), mat); m.geometry.translate(0, -len / 2 - r * .5, 0); return m; }
-const P = new THREE.Group(); scene.add(P);
-const body = new THREE.Group(); P.add(body);
-const hips = new THREE.Group(); hips.position.y = .95; body.add(hips);
-const legL = limb(.13, .72, black), legR = limb(.13, .72, black); legL.position.x = -.14; legR.position.x = .14; hips.add(legL, legR);
-for (const leg of [legL, legR]) { const seam = new THREE.Mesh(new THREE.BoxGeometry(.03, .7, .03), seamMat); seam.position.set(leg === legL ? -.13 : .13, -.45, 0); leg.add(seam); const boot = new THREE.Mesh(new THREE.BoxGeometry(.2, .12, .34), black); boot.position.set(0, -.98, .06); leg.add(boot); }
-const torso = new THREE.Mesh(new THREE.CapsuleGeometry(.26, .42, 4, 10), black); torso.position.y = 1.38; body.add(torso);
-for (const x of [-.09, .09]) { const s = new THREE.Mesh(new THREE.BoxGeometry(.025, .5, .02), seamMat); s.position.set(x, 1.4, .25); body.add(s); }
-const belt = new THREE.Mesh(new THREE.TorusGeometry(.26, .02, 6, 24), seamMat); belt.rotation.x = Math.PI / 2; belt.position.y = 1.14; body.add(belt);
-const shoulders = new THREE.Group(); shoulders.position.y = 1.66; body.add(shoulders);
-const armL = limb(.085, .5, black), armR = limb(.085, .5, black); armL.position.x = -.34; armR.position.x = .34; shoulders.add(armL, armR);
-for (const arm of [armL, armR]) { const hand = new THREE.Mesh(new THREE.SphereGeometry(.08, 8, 6), skin); hand.position.y = -.68; arm.add(hand); const cuff = new THREE.Mesh(new THREE.TorusGeometry(.09, .015, 6, 16), seamMat); cuff.rotation.x = Math.PI / 2; cuff.position.y = -.58; arm.add(cuff); }
-const neck = new THREE.Mesh(new THREE.CylinderGeometry(.08, .09, .14, 10), skin); neck.position.y = 1.76; body.add(neck);
-const head = new THREE.Group(); head.position.y = 1.98; body.add(head);
-head.add(new THREE.Mesh(new THREE.SphereGeometry(.2, 18, 14), skin));
-const visor = new THREE.Mesh(new THREE.CylinderGeometry(.212, .212, .055, 24, 1, true, -1.2, 2.4), visorMat); visor.position.set(0, .02, 0); head.add(visor);
-const circlet = new THREE.Mesh(new THREE.TorusGeometry(.2, .018, 6, 28), gold); circlet.rotation.x = Math.PI / 2 - .25; circlet.position.y = .12; head.add(circlet);
-for (const x of [-.2, .2]) { const e = new THREE.Mesh(new THREE.TorusGeometry(.035, .008, 6, 12), gold); e.position.set(x, -.08, 0); head.add(e); }
-const locs = [];
-for (let i = 0; i < 14; i++) {
-  const a = Math.PI * .15 + i / 13 * Math.PI * 1.7, loc = new THREE.Group(); loc.position.set(Math.sin(a) * .17, .1, Math.cos(a) * .17);
-  const strand = limb(.035, .42 + (i % 3) * .06, hairMat); loc.add(strand);
-  const tip = new THREE.Mesh(new THREE.SphereGeometry(.045, 6, 5), roseTip); tip.position.y = -.5 - (i % 3) * .06; loc.add(tip);
-  loc.rotation.x = Math.cos(a) * .35; loc.rotation.z = Math.sin(a) * .35; head.add(loc); locs.push(loc);
-}
-const crown = new THREE.Mesh(new THREE.SphereGeometry(.205, 16, 10, 0, TAU, 0, 1.2), hairMat); crown.position.y = .02; head.add(crown);
+const hero = createHero({ THREE, scene }), P = hero.root;
+const stepEffects = createStepEffects({ THREE, scene, glowTex, reduced });
+const kataFX = createKataFX({ THREE, scene, reduced });
 const auraLight = new THREE.PointLight('#e9b9ce', 30, 9, 2); auraLight.position.y = 1.4; P.add(auraLight);
 
 // Her aura: particles rising in three colours.
@@ -252,9 +239,9 @@ const pillar = new THREE.Mesh(new THREE.CylinderGeometry(1.6, 2.4, 40, 24, 1, tr
 
 // Afterimages: a few translucent silhouettes, reused.
 const ghostMat = col => new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false });
-const ghosts = Array.from({ length: 8 }, () => { const gm = ghostMat('#7ef9ff'), g = new THREE.Group(); const b = new THREE.Mesh(new THREE.CapsuleGeometry(.28, 1.2, 4, 8), gm); b.position.y = 1.1; const h = new THREE.Mesh(new THREE.SphereGeometry(.2, 10, 8), gm); h.position.y = 2; g.add(b, h); g.userData = { mat: gm, t: -9 }; scene.add(g); return g; });
+const ghosts = Array.from({ length: 8 }, () => { const gm = ghostMat('#7ef9ff'), g = hero.silhouette(gm); Object.assign(g.userData, { mat: gm, t: -9 }); scene.add(g); return g; });
 let ghostI = 0;
-function ghostAt(x, y, z, yaw, col = '#7ef9ff') { const g = ghosts[ghostI++ % ghosts.length]; g.position.set(x, y, z); g.rotation.y = yaw; g.userData.mat.color.set(col); g.userData.t = clock; }
+function ghostAt(x, y, z, yaw, col = '#7ef9ff') { const g = ghosts[ghostI++ % ghosts.length]; g.userData.capture(); g.position.set(x, y, z); g.rotation.y = yaw; g.userData.mat.color.set(col); g.userData.t = clock; }
 // Shockwave rings and the red light line.
 const waves = Array.from({ length: 4 }, () => { const m = new THREE.Mesh(new THREE.RingGeometry(.9, 1, 64), new THREE.MeshBasicMaterial({ color: '#fff3c4', transparent: true, opacity: 0, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false })); m.rotation.x = -Math.PI / 2; m.userData.t = -9; scene.add(m); return m; });
 let waveI = 0;
@@ -264,14 +251,14 @@ redLine.userData.t = -9; scene.add(redLine);
 
 // ── Walkers and traffic, instanced.
 const WALK_N = coarse ? 50 : 80, CAR_N = coarse ? 22 : 34;
-const walkMesh = new THREE.InstancedMesh(new THREE.CapsuleGeometry(.25, .9, 3, 6), new THREE.MeshLambertMaterial({ emissive: '#222', emissiveIntensity: 1 }), WALK_N); scene.add(walkMesh);
+const streetLife = createStreetLife({ THREE, scene, carCount: CAR_N, walkerCount: WALK_N });
 const walkers = [];
 const walkable = (x, z) => { const tx = Math.floor(x / U), tz = Math.floor(z / U); if (tx < 0 || tz < 0 || tx >= N || tz >= N) return false; const t = city.tiles[tz * N + tx]; return t === T.WALK || t === T.PLAZA || t === T.PARK; };
 function placeWalker(w, near) {
   for (let k = 0; k < 60; k++) { const x = near ? near.x + (Math.random() - .5) * 140 : Math.random() * WORLD, z = near ? near.z + (Math.random() - .5) * 140 : Math.random() * WORLD; if (walkable(x, z)) { w.x = x; w.z = z; w.a = Math.floor(Math.random() * 4) * Math.PI / 2; w.s = 1.2 + Math.random() * 1.2; w.dance = 0; return; } }
 }
-{ const c = new THREE.Color(); for (let i = 0; i < WALK_N; i++) { const w = {}; placeWalker(w); walkers.push(w); walkMesh.setColorAt(i, c.set(['#ff2a6d', '#7ef9ff', '#b18cff', '#9ef0c4', '#e9b9ce', '#f7ef6a'][i % 6])); } }
-const carMesh = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshLambertMaterial({ emissive: '#111' }), CAR_N); scene.add(carMesh);
+for (let i = 0; i < WALK_N; i++) { const w = {}; placeWalker(w); walkers.push(w); }
+
 const lights = new Float32Array(CAR_N * 4 * 3), lightCol = new Float32Array(CAR_N * 4 * 3);
 const lightGeo = new THREE.BufferGeometry(); lightGeo.setAttribute('position', new THREE.BufferAttribute(lights, 3)); lightGeo.setAttribute('color', new THREE.BufferAttribute(lightCol, 3));
 const carLights = new THREE.Points(lightGeo, new THREE.PointsMaterial({ size: 1.6, map: glowTex, vertexColors: true, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false })); carLights.frustumCulled = false; scene.add(carLights);
@@ -283,7 +270,7 @@ function placeCar(c, near) {
   const along = near ? clamp((c.axis === 'x' ? near.x : near.z) + (Math.random() - .5) * 220, 8, WORLD - 8) : 8 + Math.random() * (WORLD - 16);
   const lane = laneFor(c.k, c.axis, c.dir); c.x = c.axis === 'x' ? along : lane; c.z = c.axis === 'x' ? lane : along; c.v = 10 + Math.random() * 8;
 }
-{ const c = new THREE.Color(); for (let i = 0; i < CAR_N; i++) { const car = { danfo: i % 4 === 0 }; placeCar(car); cars.push(car); carMesh.setColorAt(i, c.set(car.danfo ? '#f2c12e' : ['#ff2a6d', '#7ef9ff', '#b18cff', '#2a2350'][i % 4])); } }
+for (let i = 0; i < CAR_N; i++) { const car = { danfo: i % 4 === 0 }; placeCar(car); cars.push(car); }
 
 // Rain: short streaks around the camera.
 const RAIN_N = reduced ? 0 : coarse ? 500 : 900, rainPos = new Float32Array(RAIN_N * 6);
@@ -299,10 +286,11 @@ let clock = 0, running = false, started = false, paused = false, last = 0, ase =
 const projectiles = []; let selectedArt = 0, castCooldown = 0;
 // ── 念戦 · the Nen battle (./emperor.js) and her laser. #NOGUNSALLOWED #LASERSMUST: light only.
 let laserCd = 0, laserPose = 0;
+let kata = freshKata(), kataContacts = 0, kataMastered = false;
 const duel = createDuel({ THREE, scene, S, U, N, PITCH, heightAt, glowTex, reduced, coarse, me, $,
   note: (...a) => note(...a), buzz: ms => buzz(ms), say: (...a) => say(...a), cutIn: (...a) => cutIn(...a), wave: (...a) => wave(...a),
   gainAse: n => gainAse(n), getAse: () => ase, setAse: v => { ase = v; renderHud(); }, hitstop: t => { if (!reduced) hitstop = Math.max(hitstop, t); },
-  dashing: () => !!dash && !dash.knock, knock: (dx, dz) => { dash = { t: 0, dur: .2, dx: dx * .6, dz: dz * .6, col: '#ff2a3a', knock: true }; },
+  dashing: () => !!dash && !dash.knock, knock: (dx, dz) => { kata = freshKata(); kataContacts = 0; dash = { t: 0, dur: .2, dx: dx * .6, dz: dz * .6, col: '#ff2a3a', knock: true }; },
   onWin: () => { try { const cur = JSON.parse(localStorage.getItem(SAVE_KEY) || '{}'); localStorage.setItem(SAVE_KEY, JSON.stringify({ ...cur, persephone: { ...(cur.persephone || {}), seen: true, emperor: true } })); } catch {} ase = 100; renderHud(); } });
 const laserMat = (color, opacity) => new THREE.MeshBasicMaterial({ color, transparent: true, opacity, blending: THREE.AdditiveBlending, depthWrite: false });
 const beamGeo = r => { const g = new THREE.CylinderGeometry(r, r, 1, 10, 1, true); g.translate(0, .5, 0); g.rotateX(Math.PI / 2); return g; };
@@ -311,7 +299,7 @@ laser.add(laserCore, laserGlow); laser.userData.t = -9; scene.add(laser);
 const laserHit = glowSprite('#ff2a3a', 5, 0); scene.add(laserHit);
 const angD = (a, b) => Math.atan2(Math.sin(a - b), Math.cos(a - b));
 function fireLaser() {
-  if (!started || paused || laserCd > 0) return;
+  if (!started || paused || kata.active || laserCd > 0) return;
   const cost = flare > 0 ? 0 : 10;
   if (ase < cost) { say('', '', '<b style="color:#ff2a3a">LASER</b>A line of light costs 10 Àṣẹ. Run a roof, sky-step, or hold a thread.', 2200); return; }
   let to = duel.laserTarget(), lantern = null;
@@ -332,7 +320,7 @@ const keys = new Set(), stick = { id: null, ox: 0, oy: 0, dx: 0, dy: 0, mag: 0 }
 addEventListener('keydown', e => {
   if (!started) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); begin(); } return; }
   const k = e.key.toLowerCase(); keys.add(k); if ([' ', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright'].includes(k)) e.preventDefault(); if (e.repeat) return;
-  if (k === ' ') jump(); if (k === 'q') flashStep(); if (k === 'r') redLight(); if (k === 'f') castArt(); if (k === 'g') flareUp(); if (k === 'l') fireLaser(); if (k === 'b') duel.active() ? duel.stop() : duel.start(); if (['1', '2', '3'].includes(k)) { selectedArt = Number(k) - 1; renderHud(); } if (k === 'escape' || k === 'p') togglePause();
+  if (k === ' ') jump(); if (k === 'q') flashStep(); if (k === 'r') redLight(); if (k === 'f') castArt(); if (k === 'g') flareUp(); if (k === 'l') fireLaser(); if (k === 'j') lightStrike(); if (k === 'b') toggleDuel(); if (['1', '2', '3'].includes(k)) { selectedArt = Number(k) - 1; renderHud(); } if (k === 'escape' || k === 'p') togglePause();
 });
 addEventListener('keyup', e => keys.delete(e.key.toLowerCase())); addEventListener('blur', () => keys.clear());
 const pad = $('#pad'), ring = $('#ring'), knob = $('#knob'), lookEl = $('#look');
@@ -350,10 +338,13 @@ const tap = (sel, fn) => $(sel).addEventListener('pointerdown', e => { e.prevent
 tap('#btn-jump', () => (ase >= 100 && flare <= 0 && !me.onGround) ? flareUp() : jump()); tap('#btn-step', () => flashStep()); tap('#btn-red', () => redLight()); tap('#btn-pause', () => togglePause());
 $('#btn-art').addEventListener('click', () => { selectedArt = (selectedArt + 1) % ARTS.length; renderHud(); });
 $('#btn-cast').addEventListener('click', castArt);
-tap('#btn-laser', () => fireLaser());
-$('#btn-duel').addEventListener('click', () => { if (!started) begin(); duel.active() ? duel.stop() : duel.start(); $('#btn-duel').blur(); });
+tap('#btn-laser', () => fireLaser()); tap('#btn-kata', () => lightStrike());
+for (const type of ['keydown','keyup']) $('#btn-kata').addEventListener(type, e => { if (e.key !== 'Enter' && e.key !== ' ') return; e.preventDefault(); e.stopPropagation(); if (type === 'keydown' && !e.repeat) lightStrike(); });
+function toggleDuel() { school?.stop(); kata = freshKata(); kataContacts = 0; if (!started) begin(); duel.active() ? duel.stop() : duel.start(); }
+$('#btn-duel').addEventListener('click', () => { toggleDuel(); $('#btn-duel').blur(); });
 $('#duel-again').addEventListener('click', () => duel.start()); $('#duel-leave').addEventListener('click', () => duel.stop());
-$('#begin').addEventListener('click', () => begin()); $('#resume').addEventListener('click', () => togglePause(false));
+for (const type of ['keydown','keyup']) $('#begin-school').addEventListener(type, e => { if (e.key === 'Enter' || e.key === ' ') e.stopPropagation(); });
+$('#begin').addEventListener('click', () => begin()); $('#begin-school').addEventListener('click', () => { begin(); school.start(); $('#begin-school').blur(); }); $('#resume').addEventListener('click', () => togglePause(false));
 $('#thread-card').addEventListener('click', () => $('#thread-card').classList.remove('on'));
 
 // ── Sound: a few synthesized notes.
@@ -365,6 +356,10 @@ const buzz = ms => { try { navigator.vibrate?.(ms); } catch {} };
 function say(name, col, text, ms = 4200) { const t = $('#toast'); t.innerHTML = `${name ? `<b style="color:${col}">${name}</b>` : ''}<span>${text}</span>`; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), ms); }
 function renderHud() {
   const art = ARTS[selectedArt];
+  const km = currentKata(kata) || KATA_MOVES[kata.window > 0 ? (kata.stage + 1) % 3 : 0];
+  $('#btn-kata').textContent = `LIGHT · ${km.cost}`;
+  $('#btn-kata').setAttribute('aria-label', `${km.name}: ${km.cost} aura. J light kata. Wait for recovery between strikes.`);
+  $('#btn-kata').dataset.phase = kata.active ? kata.elapsed < km.windup ? 'windup' : kata.elapsed < km.windup + km.active ? 'strike' : 'recovery' : 'ready';
   $('#btn-art').textContent = `${selectedArt + 1} · ${art.name.toUpperCase()} ↻`;
   $('#btn-cast').textContent = `CAST · ${art.cost} ÀṢẸ`;
   $('#btn-cast').setAttribute('aria-disabled', String(ase < art.cost || castCooldown > 0));
@@ -383,12 +378,13 @@ const lanterns = [], artMeshes = new Map();
 const artGeometry = { spark: new THREE.ConeGeometry(.4, .9, 6), pulse: new THREE.IcosahedronGeometry(1.1, 1), disc: new THREE.TorusGeometry(1.5, .06, 6, 24) };
 const artMaterial = Object.fromEntries(ARTS.map(a => [a.id, new THREE.MeshBasicMaterial({ color: a.color })]));
 for (let i = 0; i < 3; i++) {
-  const mesh = new THREE.Mesh(new THREE.OctahedronGeometry(.55), new THREE.MeshBasicMaterial({ color: '#e9b9ce', wireframe: true }));
+  const mesh = new THREE.Mesh(new THREE.CylinderGeometry(.24,.28,.62,16), new THREE.MeshLambertMaterial({ color: '#e9b9ce', emissive: '#795442', emissiveIntensity: .35 }));
+  for (const side of [-1,1]) { const cap = new THREE.Mesh(new THREE.CylinderGeometry(.28,.28,.035,16), new THREE.MeshLambertMaterial({color:'#151b22'}));cap.position.y=side*.31;mesh.add(cap); }
   mesh.position.set(me.x, 1.3, me.z - 8 - i * 7); scene.add(mesh);
   lanterns.push({ x: mesh.position.x / S, y: mesh.position.z / S, altitude: 1.3, radius: 5.5, mesh, until: 0, hits: 0 });
 }
 function castArt() {
-  if (!started || paused || !running) return;
+  if (!started || paused || !running || kata.active) return;
   const art = ARTS[selectedArt], result = launchArt(art, { x: me.x / S, y: me.z / S }, Math.atan2(Math.cos(me.yaw), Math.sin(me.yaw)), ase, castCooldown);
   if (!result) { if (ase < art.cost) say('', '', `${art.name} needs ${art.cost} Àṣẹ. Run a roof, sky-step, or hold a thread to refill.`, 2200); return; }
   ase = result.charge; castCooldown = result.cooldown; result.projectile.altitude = me.y + 1.2; projectiles.push(result.projectile);
@@ -410,10 +406,44 @@ function updateArts(dt) {
   for (const l of lanterns) { l.mesh.material.color.set(l.until > clock ? '#9ef0c4' : '#e9b9ce'); if (!reduced) l.mesh.rotation.y = clock; }
 }
 
+// Light kata: contact uses the same phase clock as the visible choreography.
+function lightStrike() {
+  if (!started || paused || !running || dash || !me.onGround || (duel.active() && !duel.fighting())) return;
+  const next = beginKata(kata, ase);
+  if (!next) { if (!kata.active) say('LIGHT KATA', '#a4f5ed', 'Build Àṣẹ with flash steps. Palm 8 → Elbow 10 → Crescent 14. J / LIGHT; let each strike recover. Misses still cost.', 4200); return; }
+  kata = next.state; ase = next.charge;
+  if (duel.fighting()) me.yaw = Math.atan2(duel.E.x-me.x,duel.E.z-me.z);
+  me.face = me.yaw; me.vx *= .25; me.vz *= .25;
+  note(240+kata.stage*110,.12,'triangle',.025);renderHud();
+}
+function updateKata(dt) {
+  const previousWindow = kata.window, result = advanceKata(kata,dt);kata=result.state;
+  if (result.strike) {
+    const origin = {x:me.x,y:me.y+1.25,z:me.z,yaw:me.yaw};
+    const candidates = duel.fighting() ? [{ x:duel.E.x,y:me.y+1.25,z:duel.E.z,radius:3.2,emperor:true }] : lanterns.map(l=>({x:l.x*S,y:l.altitude,z:l.y*S,radius:.55,lantern:l}));
+    let landed = false;
+    for (const target of candidates) {
+      if (!kataHits(result.move,origin,target)) continue;
+      const length = Math.hypot(target.x-origin.x,target.z-origin.z), count=Math.ceil(length/.25);let wall=false;
+      for(let i=1;i<=count;i++){const f=i/count;if(hAt(origin.x+(target.x-origin.x)*f,origin.z+(target.z-origin.z)*f)>origin.y){wall=true;break;}}
+      if(wall)continue;
+      if(target.emperor) landed=duel.strike(`kata${kata.stage+1}`);
+      else {target.lantern.hits++;target.lantern.until=clock+.4;landed=true;}
+      if(landed){wave(target.x,Math.max(0,target.y-1.25),target.z,['#a4f5ed','#e9b9ce','#fff0c1'][kata.stage],kata.stage===2?5:2.5);if(!reduced){hitstop=Math.max(hitstop,.045);me.shake=Math.max(me.shake,.09);}note(540+kata.stage*180,.1,'sine',.04);buzz(10);break;}
+    }
+    if(!duel.active()) {
+      kataContacts=landed?(kata.stage===0?1:kataContacts===kata.stage?kataContacts+1:0):0;
+      if(kataContacts===3){kataMastered=true;cutIn('LIGHT KATA · OPEN PRACTICE','THREE CLEAN CONTACTS','Palm. Elbow. Crescent. Teach the rhythm.', '#a4f5ed');}
+      else say('LIGHT KATA', '#a4f5ed', landed ? `${result.move.name} landed. Let recovery finish; press J / LIGHT again within 0.55 seconds.` : 'Light needs a line. Get close to a lantern, face it, and try again. The aura was spent.', 2500);
+    }
+  }
+  if(kata.active||result.completed||(previousWindow>0&&kata.window===0))renderHud();
+}
+
 // ── Moves.
 const gainAse = n => { if (flare <= 0) ase = Math.min(100, ase + n); };
 function jump() {
-  if (!started || paused) return;
+  if (!started || paused || kata.active) return;
   if (!me.onGround && me.coyote <= 0 && me.airJumps <= 0) { me.jumpBuf = .14; return; }
   if (me.onGround || me.coyote > 0) { me.coyote = 0; me.vy = flare > 0 ? 26 : 21; me.onGround = false; me.airJumps = flare > 0 ? 2 : 1; note(520, .12, 'sine', .04); buzz(8); }
   else if (me.airJumps > 0) { me.airJumps--; me.vy = flare > 0 ? 22 : 17; wave(me.x, me.y, me.z, '#7ef9ff', 6); note(780, .14, 'sine', .04); note(1170, .16, 'sine', .03, .05); gainAse(3); buzz(10); }
@@ -426,12 +456,12 @@ function moveDir() {
   const k = Math.min(1, m); return { x: (rx * x - fx * y) / m * k, z: (rz * x - fz * y) / m * k, mag: k };
 }
 function flashStep() {
-  if (!started || paused || stepCd > 0) return;
+  if (!started || paused || kata.active || stepCd > 0 || dash) return;
   const d = moveDir() || { x: Math.sin(me.yaw), z: Math.cos(me.yaw) }, L = Math.hypot(d.x, d.z) || 1, dx = d.x / L, dz = d.z / L;
   // Killua-step rhythm (our own): step again inside the window to chain; the third is a flash.
   me.chain = me.chainT > 0 ? Math.min(3, me.chain + 1) : 1; me.chainT = 0;
   const reach = (flare > 0 ? 19 : 13) * (me.chain === 3 ? 1.35 : 1), cols = ['#7ef9ff', '#e9b9ce', '#fff3c4'];
-  me.yaw = me.face = Math.atan2(dx, dz); dash = { from: { x: me.x, z: me.z }, t: 0, dur: .11, dx: dx * reach, dz: dz * reach, col: cols[me.chain - 1], chain: me.chain };
+  me.yaw = me.face = Math.atan2(dx, dz); dash = { from: { x: me.x, y: me.y, z: me.z }, t: 0, dur: .11, dx: dx * reach, dz: dz * reach, col: cols[me.chain - 1], chain: me.chain, airborne: !me.onGround };
   if (moveDir()) { me.vx = dx * 17; me.vz = dz * 17; } else me.vx = me.vz = 0; // carry speed out of the step only while steering
   if (!me.onGround) { me.vy = Math.max(me.vy, 3); if (!me.airStep) { me.airStep = true; me.airJumps = Math.max(me.airJumps, 1); } }
   stepCd = me.chain < 3 ? .1 : flare > 0 ? .15 : .38; me.shake = Math.max(me.shake, .12 * me.chain);
@@ -439,7 +469,7 @@ function flashStep() {
   if (me.chain === 3) { wave(me.x + dx * reach, me.y, me.z + dz * reach, '#fff3c4', 12); hitstop = reduced ? 0 : .05; cutIn('KILLUA STEP · 三歩一閃', 'THREE STEPS, ONE FLASH', 'Cyan, rose, gold. Lighter every time.', '#7ef9ff'); }
 }
 function redLight() {
-  if (!started || paused || redCd > 0) return;
+  if (!started || paused || kata.active || redCd > 0) return;
   if (ase < 40 && flare <= 0) { say('', '', '<b style="color:#ff2a3a">赤光</b>Red light needs 40 Àṣẹ. Run the roofs, take the threads.', 2400); return; }
   if (flare <= 0) ase -= 40;
   const d = moveDir() || { x: Math.sin(me.yaw), z: Math.cos(me.yaw) }, L = Math.hypot(d.x, d.z) || 1, dx = d.x / L, dz = d.z / L;
@@ -450,7 +480,7 @@ function redLight() {
   note(196, .3, 'sawtooth', .03); note(392, .35, 'square', .02, .04); buzz([15, 20, 30]);
 }
 function flareUp() {
-  if (!started || paused || ase < 100 || flare > 0) return;
+  if (!started || paused || kata.active || ase < 100 || flare > 0) return;
   flare = 10; ase = 0; me.vy = Math.max(me.vy, 14); me.onGround = false; me.airJumps = 2; hitstop = reduced ? 0 : .14; cam.fov = 80;
   wave(me.x, me.y, me.z, '#f2c46d', 30); wave(me.x, me.y, me.z, '#ff2a3a', 22);
   for (const w of walkers) if (Math.hypot(w.x - me.x, w.z - me.z) < 30) w.dance = 3 + Math.random() * 2;
@@ -465,8 +495,8 @@ function begin() {
   setTimeout(() => say('Avalokiteśvara', '#51dbea', held.size ? `Persephone. You already hold ${held.size} of 13; the city remembers from the flat side too.` : 'Persephone, on the Long Street. The roofs are low in the market and high at the heart. Jump twice to step on the sky.', 6000), 900);
   resume();
 }
-function resume() { if (running) return; running = true; last = performance.now(); loopFrame = requestAnimationFrame(loop); }
-function pause() { running = false; cancelAnimationFrame(loopFrame); loopFrame = null; }
+function resume() { school?.tick({ paused: false }); if (running) return; running = true; last = performance.now(); loopFrame = requestAnimationFrame(loop); }
+function pause() { school?.tick({ paused: true }); running = false; cancelAnimationFrame(loopFrame); loopFrame = null; }
 function togglePause(force) { if (!started) return; paused = force ?? !paused; $('#pause').hidden = !paused; if (paused) pause(); else resume(); }
 document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); else if (started && !paused) resume(); });
 
@@ -477,22 +507,22 @@ function blockedAt(x, z, y) {
   return false;
 }
 function update(dt) {
-  awning?.tick();
+  awning?.tick(); school?.tick({ paused });
   clock += dt; updateArts(dt); stepCd = Math.max(0, stepCd - dt); me.coyote = Math.max(0, me.coyote - dt); me.jumpBuf = Math.max(0, me.jumpBuf - dt); me.chainT = Math.max(0, me.chainT - dt); me.shake = Math.max(0, me.shake - dt * 1.6); redCd = Math.max(0, redCd - dt);
   if (flare > 0) { flare = Math.max(0, flare - dt); if (!flare) say('', '', 'The flare settles. Àṣẹ fills again with every roof you run.', 2600); }
   if (keys.has('arrowleft')) cam.yaw += dt * 2.2; if (keys.has('arrowright')) cam.yaw -= dt * 2.2;
   // Moving: run, sprint, or the dash in progress.
-  let mx = 0, mz = 0;
+  let mx = 0, mz = 0, finishedStep = null;
   if (dash) {
     const k = Math.min(dash.dur - dash.t, dt) / dash.dur; mx = dash.dx * k; mz = dash.dz * k; dash.t += dt;
     if (Math.random() < .7) ghostAt(me.x, me.y, me.z, me.yaw, dash.col);
-    if (dash.t >= dash.dur) { if (dash.chain) me.chainT = .45; if (dash.from && duel.fighting()) duel.strike(dash.red ? (flare > 0 ? 'redFlare' : 'red') : 'step', dash.from, { x: me.x + mx, z: me.z + mz }); if (dash.red) { const a = dash.red, b = { x: me.x + mx, y: me.y + 1.2, z: me.z + mz }, len = Math.hypot(b.x - a.x, b.y - a.y, b.z - a.z); redLine.position.set((a.x + b.x) / 2, (a.y + b.y) / 2, (a.z + b.z) / 2); redLine.scale.set(1, len, 1); redLine.lookAt(b.x, b.y, b.z); redLine.rotateX(Math.PI / 2); redLine.userData.t = clock; wave(b.x, me.y, b.z, '#ff2a3a', 12); } dash = null; }
+    if (dash.t >= dash.dur) { if (dash.chain) finishedStep = dash; if (dash.chain) me.chainT = .45; if (dash.from && duel.fighting()) duel.strike(dash.red ? (flare > 0 ? 'redFlare' : 'red') : 'step', dash.from, { x: me.x + mx, z: me.z + mz }); if (dash.red) { const a = dash.red, b = { x: me.x + mx, y: me.y + 1.2, z: me.z + mz }, len = Math.hypot(b.x - a.x, b.y - a.y, b.z - a.z); redLine.position.set((a.x + b.x) / 2, (a.y + b.y) / 2, (a.z + b.z) / 2); redLine.scale.set(1, len, 1); redLine.lookAt(b.x, b.y, b.z); redLine.rotateX(Math.PI / 2); redLine.userData.t = clock; wave(b.x, me.y, b.z, '#ff2a3a', 12); } dash = null; }
   } else {
     // Momentum: quick to start, a short glide to stop, looser in the air.
-    const d = moveDir(), sprint = d && (keys.has('shift') || d.mag > .85), sp = (sprint ? 17 : 10.5) * (flare > 0 ? 1.45 : 1);
+    const d = moveDir(), sprint = d && (keys.has('shift') || d.mag > .85), sp = (sprint ? 17 : 10.5) * (flare > 0 ? 1.45 : 1) * (kata.active ? .25 : 1);
     const tx = d ? d.x * sp : 0, tz = d ? d.z * sp : 0, acc = (me.onGround ? (d ? 70 : 46) : 24) * dt;
     const ex = tx - me.vx, ez = tz - me.vz, el = Math.hypot(ex, ez); if (el > acc && acc > 0) { me.vx += ex / el * acc; me.vz += ez / el * acc; } else if (acc > 0) { me.vx = tx; me.vz = tz; }
-    mx = me.vx * dt; mz = me.vz * dt; me.speed = Math.hypot(me.vx, me.vz); if (d) me.yaw = Math.atan2(d.x, d.z);
+    mx = me.vx * dt; mz = me.vz * dt; me.speed = Math.hypot(me.vx, me.vz); if (d && !kata.active) me.yaw = Math.atan2(d.x, d.z);
   }
   const moved = slideMove(me.x, me.z, mx, mz, (x, z) => blockedAt(x, z, me.y));
   // Vault: pushing into a wall you can almost reach lifts you onto it, so roofs flow into roofs.
@@ -504,6 +534,9 @@ function update(dt) {
   }
   if (!vaulted) { me.x = moved.x; me.z = moved.y; }
   me.x = clamp(me.x, 1, WORLD - 1); me.z = clamp(me.z, 1, WORLD - 1);
+  if (finishedStep) stepEffects.burst({ from: finishedStep.from, to: { x: me.x, y: me.y, z: me.z }, color: finishedStep.col });
+  if (finishedStep) school?.recordStep({ distance: Math.hypot(me.x - finishedStep.from.x, me.z - finishedStep.from.z), airborne: finishedStep.airborne, chain: finishedStep.chain, kind: 'flash' });
+  updateKata(dt);
   duel.update(dt); laserCd = Math.max(0, laserCd - dt); laserPose = Math.max(0, laserPose - dt);
   // Gravity, roofs and the ground. A flare floats a little.
   me.vy -= (flare > 0 ? 34 : 44) * dt; me.y += me.vy * dt;
@@ -534,18 +567,17 @@ function take(o) {
   card.classList.add('on'); setTimeout(() => card.classList.remove('on'), 6000);
 }
 function stepWalkers(dt) {
-  const m = new THREE.Matrix4(), q = new THREE.Quaternion(), s = new THREE.Vector3(1, 1, 1), p = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0);
   walkers.forEach((w, i) => {
     if (Math.hypot(w.x - me.x, w.z - me.z) > 150) placeWalker(w, { x: me.x, z: me.z });
     if (w.dance > 0) { w.dance -= dt; }
     else { const nx = w.x + Math.sin(w.a) * w.s * dt, nz = w.z + Math.cos(w.a) * w.s * dt; if (walkable(nx, nz) && Math.random() > dt * .15) { w.x = nx; w.z = nz; } else w.a += (Math.random() < .5 ? 1 : -1) * Math.PI / 2; }
     const hop = w.dance > 0 ? Math.abs(Math.sin(clock * 12 + i)) * .6 : 0;
-    q.setFromAxisAngle(up, w.dance > 0 ? clock * 8 + i : w.a); p.set(w.x, .7 + hop, w.z); m.compose(p, q, s); walkMesh.setMatrixAt(i, m);
+    streetLife.walker(i, { x: w.x, z: w.z, yaw: w.dance > 0 ? clock * 8 + i : w.a, phase: clock * w.s * 4 + i, hop });
   });
-  walkMesh.instanceMatrix.needsUpdate = true;
+
 }
 function stepCars(dt) {
-  const m = new THREE.Matrix4(), q = new THREE.Quaternion(), s = new THREE.Vector3(), p = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0), red = [1, .16, .22], warm = [1, .95, .82];
+  const red = [1, .16, .22], warm = [1, .95, .82];
   cars.forEach((c, i) => {
     if (Math.hypot(c.x - me.x, c.z - me.z) > 220) placeCar(c, { x: me.x, z: me.z });
     const ahead = Math.hypot(c.x + (c.axis === 'x' ? c.dir * 5 : 0) - me.x, c.z + (c.axis === 'z' ? c.dir * 5 : 0) - me.z) < 3 && me.y < 2;
@@ -557,11 +589,11 @@ function stepCars(dt) {
       if (edge || Math.random() < .3) { const opts = [1, -1].filter(nd => c.k + nd >= 0 && c.k + nd <= BLOCKS), nd = opts[Math.floor(Math.random() * opts.length)]; c.axis = c.axis === 'x' ? 'z' : 'x'; c.dir = nd; const old = c.k; c.k = mm; if (c.axis === 'x') c.z = laneFor(mm, 'x', nd); else c.x = laneFor(mm, 'z', nd); void old; }
     }
     const yaw = c.axis === 'x' ? (c.dir > 0 ? Math.PI / 2 : -Math.PI / 2) : (c.dir > 0 ? 0 : Math.PI);
-    q.setFromAxisAngle(up, yaw); s.set(c.danfo ? 2.2 : 1.8, c.danfo ? 1.9 : 1.1, c.danfo ? 4.6 : 3.6); p.set(c.x, s.y / 2 + .15, c.z); m.compose(p, q, s); carMesh.setMatrixAt(i, m);
-    const fx = Math.sin(yaw), fz = Math.cos(yaw), rx = Math.cos(yaw), rz = -Math.sin(yaw), L = s.z / 2;
+    streetLife.car(i, { x: c.x, z: c.z, yaw, danfo: c.danfo });
+    const fx = Math.sin(yaw), fz = Math.cos(yaw), rx = Math.cos(yaw), rz = -Math.sin(yaw), L = c.danfo ? 2.36 : 2.04;
     [[1, 1], [1, -1], [-1, 1], [-1, -1]].forEach(([f, side], j) => { const o = (i * 4 + j) * 3; lights[o] = c.x + fx * L * f + rx * .6 * side; lights[o + 1] = .7; lights[o + 2] = c.z + fz * L * f + rz * .6 * side; lightCol.set(f > 0 ? warm : red, o); });
   });
-  carMesh.instanceMatrix.needsUpdate = true; lightGeo.attributes.position.needsUpdate = true; lightGeo.attributes.color.needsUpdate = true;
+  streetLife.commit(); lightGeo.attributes.position.needsUpdate = true; lightGeo.attributes.color.needsUpdate = true;
 }
 
 // ── Drawing.
@@ -572,33 +604,31 @@ const trailGeo = new THREE.BufferGeometry(); trailGeo.setAttribute('position', n
 const trail = new THREE.Points(trailGeo, new THREE.PointsMaterial({ size: .35, map: glowTex, vertexColors: true, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false })); trail.frustumCulled = false; scene.add(trail);
 const speedLines = Object.assign(document.createElement('div'), { className: 'speed-lines' }); speedLines.setAttribute('aria-hidden', 'true'); document.body.appendChild(speedLines);
 const camPos = new THREE.Vector3(), target = new THREE.Vector3();
+let followYaw = 0, followPitch = .22;
 function animate(dt) {
+  post.setPunch(reduced ? 0 : Math.min(.2, me.shake * .6));
   awningArt.render();
   const decorationDt = reduced ? 0 : dt, phase = reduced ? 0 : clock;
   sky.position.set(me.x, 0, me.z); sky.rotation.y = phase * .001;
-  // Persephone's body: a run that leans, a jump that tucks, locs that trail.
-  P.position.set(me.x, me.y, me.z); P.rotation.y = 0;
+  P.position.set(me.x, me.y, me.z);
   { const turn = Math.atan2(Math.sin(me.yaw - me.face), Math.cos(me.yaw - me.face)); me.face += turn * Math.min(1, dt * 16); me.lean = lerp(me.lean, clamp(-turn * me.speed * .05, -.35, .35), Math.min(1, dt * 8)); }
-  body.rotation.y = me.face; body.rotation.z = me.lean;
-  const run = me.speed > 0 && me.onGround, sw = run ? Math.sin(me.step) * .9 : 0;
-  legL.rotation.x = me.onGround ? sw : -.7; legR.rotation.x = me.onGround ? -sw : .2;
-  armL.rotation.x = me.onGround ? -sw * .8 : -2.2; armR.rotation.x = laserPose > 0 ? -1.5 : me.onGround ? sw * .8 : -2.2;
-  armL.rotation.z = me.onGround ? .08 : .5; armR.rotation.z = me.onGround ? -.08 : -.5;
-  body.position.y = run ? Math.abs(Math.cos(me.step)) * .08 : Math.sin(phase * 2) * .02;
-  body.rotation.x = 0; torso.rotation.x = dash ? .5 : run ? .18 : 0;
-  locs.forEach((l, i) => { l.rotation.x = .3 + (run ? .5 + Math.sin(clock * 9 + i) * .15 : Math.sin(phase * 1.5 + i) * .05) - (me.vy < 0 ? -.4 : 0); });
+  P.rotation.y = me.face;
+  hero.update({ time: clock, dt, speed: me.speed, step: me.step, onGround: me.onGround, vy: me.vy, dash, laserPose, lean: me.lean, reduced, kata: kata.active ? { stage: kata.stage, elapsed: kata.elapsed, ...currentKata(kata) } : null });
+  kataFX.update({ player: me, kata, move: currentKata(kata) });
+  cityDetail.update({ time: clock, dt, player: me });
+  { const d = moveDir() || { x: Math.sin(me.yaw), z: Math.cos(me.yaw) }, n = Math.hypot(d.x, d.z)||1; stepEffects.update({ dt, player: me, floor: roofAt(me.x,me.z), training: school?.active && !school.state.finished && !paused, aim: { x:d.x/n, z:d.z/n }, blocked: blockedAt, reach: (flare>0?19:13)*(me.chainT>0&&me.chain===2?1.35:1) }); }
   const pulse = 1 + Math.sin(phase * 3) * .15;
-  auraLight.intensity = (flare > 0 ? 120 : 20 + ase * .5) * pulse; auraLight.color.set(flare > 0 ? '#f2c46d' : dash?.red ? '#ff2a3a' : '#e9b9ce');
+  auraLight.intensity = (flare > 0 ? 50 : 1 + ase * .05) * pulse; auraLight.color.set(flare > 0 ? '#f2c46d' : dash?.red ? '#ff2a3a' : '#e9b9ce');
   // Aura particles spiral up from her feet.
-  const level = flare > 0 ? 1.6 : .35 + ase / 140;
+  const level = flare > 0 ? 1.6 : .06 + ase / 200;
   for (let i = 0; i < AURA_N; i++) {
     auraLife[i] += decorationDt * (.5 + level * .6); if (auraLife[i] > 1) { auraLife[i] -= 1; auraSeed[i] = Math.random() * TAU; }
     const l = auraLife[i], a = auraSeed[i] + l * 4 * (i % 2 ? 1 : -1), r = (i % 4 < 1 ? .35 : .7) * (1 + level * .6) * (1 - l * .4);
     auraPos[i * 3] = me.x + Math.cos(a) * r; auraPos[i * 3 + 1] = me.y + l * (2.4 + level * 2.2); auraPos[i * 3 + 2] = me.z + Math.sin(a) * r;
   }
-  auraGeo.attributes.position.needsUpdate = true; auraMat.size = .16 + level * .14;
+  auraGeo.attributes.position.needsUpdate = true; aura.visible = flare > 0 || Boolean(dash) || kata.active || ase >= 70; auraMat.size = .07 + level * .11; auraMat.opacity = dash ? .4 : flare > 0 ? .6 : kata.active ? .35 : .08 + ase / 400;
   pillar.material.opacity = flare > 0 ? (.05 + Math.sin(clock * 10) * .015) * Math.min(1, flare / 1.5) : 0;
-  for (const g of ghosts) { const age = clock - g.userData.t; g.userData.mat.opacity = age < .45 ? .45 * (1 - age / .45) : 0; }
+  for (const g of ghosts) { const age = clock - g.userData.t; g.userData.mat.opacity = age < .45 ? (reduced ? .05 : .14) * (1 - age / .45) : 0; }
   for (const w of waves) { const age = clock - w.userData.t; if (age < .7) { const k = age / .7, sz = (w.userData.size || 14) * (.15 + k); w.scale.set(sz, sz, sz); w.material.opacity = 1 - k; } else w.material.opacity = 0; }
   { const age = clock - redLine.userData.t; redLine.material.opacity = age < 1.4 ? (1 - age / 1.4) * .9 : 0; }
   ade.userData.halo.rotation.z += decorationDt * .4; ade.userData.beam.material.opacity = (held.size === 13 ? .32 : .16) + Math.sin(clock * 1.3) * .03;
@@ -611,11 +641,14 @@ function animate(dt) {
   for (let i = 0; i < RAIN_N; i++) { const o = i * 6; rainPos[o + 1] -= dt * 38; if (rainPos[o + 1] < 0) { rainPos[o] = camera.position.x + Math.random() * 60 - 30; rainPos[o + 1] = 30 + Math.random() * 10; rainPos[o + 2] = camera.position.z + Math.random() * 60 - 30; } rainPos[o + 3] = rainPos[o] - .1; rainPos[o + 4] = rainPos[o + 1] - .9; rainPos[o + 5] = rainPos[o + 2]; }
   if (RAIN_N) rainGeo.attributes.position.needsUpdate = true;
   // The camera: behind and above, pulled in if a tower stands between.
-  target.set(me.x, me.y + 1.7, me.z);
+  target.set(me.x, me.y + 1.45, me.z);
   const duelCam = duel.camera(cam, camPos, target, dt);
   if (duelCam === 'cine') { camera.position.lerp(camPos, Math.min(1, dt * 3)); camera.lookAt(target); camera.fov = cam.fov = lerp(cam.fov, 58, Math.min(1, dt * 3)); camera.updateProjectionMatrix(); return; }
-  let dist = (duelCam === 'lock' ? cam.dist + (camera.aspect < 1 ? 4 : 2) : cam.dist) + (flare > 0 ? 2 : 0) + Math.min(2, me.speed * .06);
-  const ox = Math.sin(cam.yaw) * Math.cos(cam.pitch), oy = Math.sin(cam.pitch), oz = Math.cos(cam.yaw) * Math.cos(cam.pitch);
+  if (!duelCam) { const shoulder = camera.aspect < 1 ? .22 : .58; target.x += Math.cos(cam.yaw) * shoulder; target.z -= Math.sin(cam.yaw) * shoulder; }
+  let dist = (duelCam === 'lock' ? cam.dist + (camera.aspect < 1 ? 4 : 2) : cam.dist) + (flare > 0 ? 1.2 : 0) + Math.min(2, me.speed * .06);
+  followYaw += Math.atan2(Math.sin(cam.yaw - followYaw), Math.cos(cam.yaw - followYaw)) * Math.min(1, dt * 10);
+  followPitch = lerp(followPitch, cam.pitch, Math.min(1, dt * 10));
+  const ox = Math.sin(followYaw) * Math.cos(followPitch), oy = Math.sin(followPitch), oz = Math.cos(followYaw) * Math.cos(followPitch);
   for (let s = 1; s <= 10; s++) { const k = s / 10 * dist; if (roofAt(target.x + ox * k, target.z + oz * k) > target.y + oy * k - .3) { dist = Math.max(1.6, k - .6); break; } }
   camPos.set(target.x + ox * dist, Math.max(.6, target.y + oy * dist), target.z + oz * dist);
   camera.position.lerp(camPos, Math.min(1, dt * 10));
@@ -629,7 +662,7 @@ function animate(dt) {
   for (let i = 0; i < TRAIL_N; i++) if (trailLife[i] > 0) { trailLife[i] -= dt; trailVel[i * 3 + 1] -= 9 * dt; for (let k = 0; k < 3; k++) trailPos[i * 3 + k] += trailVel[i * 3 + k] * dt; if (trailLife[i] <= 0) trailPos[i * 3 + 1] = -99; }
   trailGeo.attributes.position.needsUpdate = true; trailGeo.attributes.color.needsUpdate = true;
 }
-function resize() { const w = innerWidth, h = innerHeight; cam.dist = w < h ? 10 : 8; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
+function resize() { const w = innerWidth, h = innerHeight; cam.dist = w < h ? 7 : 5.8; renderer.setSize(w, h, false); post.resize(); camera.aspect = w / h; camera.updateProjectionMatrix(); }
 addEventListener('resize', resize); resize();
 function loop(now) {
   loopFrame = null;
@@ -637,19 +670,20 @@ function loop(now) {
   const dt = Math.max(0, Math.min(.05, (now - last) / 1000)); last = now;
   if (hitstop > 0) hitstop -= dt; else update(dt);
   animate(hitstop > 0 ? 0 : dt);
-  renderer.render(scene, camera);
+  post.render();
   if (running) loopFrame = requestAnimationFrame(loop);
 }
 
 awning = mountAwning({
   getPosition: () => ({ x: me.x / S, y: me.z / S }),
   available: () => started && !paused && !duel.active() && me.onGround && me.y < 1,
-  onOpen: () => { paused = true; pause(); keys.clear(); stick.id = null; stick.mag = stick.dx = stick.dy = 0; ring.classList.remove('on'); look.id = null; },
+  onOpen: () => { school?.stop(); kata = freshKata(); kataContacts = 0; paused = true; pause(); keys.clear(); stick.id = null; stick.mag = stick.dx = stick.dy = 0; ring.classList.remove('on'); look.id = null; },
   onClose: () => { paused = false; if (!document.hidden) resume(); },
 });
+school = mountStepSchool({ available: () => started && !paused && !duel.active() && !awning.opened, coarse });
 // Before you begin: the city, lit, from a slow angle on the street.
-cam.yaw = 0; me.yaw = Math.PI; cam.pitch = .22; animate(0.016); camera.position.copy(camPos); camera.lookAt(target); renderer.render(scene, camera);
+cam.yaw = 0; me.yaw = Math.PI; cam.pitch = .22; animate(0.016); camera.position.copy(camPos); camera.lookAt(target); post.render();
 $('#controls-hint').textContent = coarse ? 'Left thumb: run. Right thumb: look. JUMP twice to step on the sky. STEP: flash step. 赤光: red light (40 Àṣẹ). Full Àṣẹ: JUMP in the air to flare.' : 'WASD run · drag to look · Space jump, again to sky-step · Shift sprint · Q flash step · R red light · F cast · 1–3 art · G flare · Esc pause';
 renderHud();
-$('#begin').disabled = false; $('#begin').removeAttribute('aria-busy'); $('#begin').textContent = held.size ? `Run back in (${held.size}/13 held)` : 'Run in';
-window.__p = { awning, duel, fireLaser, projectiles, castArt, lanterns, me, cam, city, jump, flashStep, redLight, flareUp, begin, set ase(v) { ase = v; renderHud(); }, get ase() { return ase; }, held, togglePause, threadObjs, take };
+$('#begin-school').disabled = false; $('#begin').disabled = false; $('#begin').removeAttribute('aria-busy'); $('#begin').textContent = held.size ? `Run back in (${held.size}/13 held)` : 'Run in';
+window.__p = { get kata() { return { ...kata }; }, lightStrike, get kataContacts() { return kataContacts; }, get kataMastered() { return kataMastered; }, school, hero, inspect: () => ({ hero: hero.inspect(), calls: renderer.info.render.calls, triangles: renderer.info.render.triangles, streetLifeCalls: streetLife.drawCalls, cameraDistance: camera.position.distanceTo(target), cameraYaw: Math.atan2(camera.position.x-target.x,camera.position.z-target.z), post: post.enabled }), awning, duel, fireLaser, projectiles, castArt, lanterns, me, cam, city, jump, flashStep, redLight, flareUp, begin, set ase(v) { ase = v; renderHud(); }, get ase() { return ase; }, held, togglePause, threadObjs, take };

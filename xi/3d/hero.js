@@ -1,0 +1,266 @@
+// Persephone · original character art and procedural rig, Codex, December 2026.
+// No external model, recording, likeness or character design is used.
+// createHero({THREE,scene}) -> {root,update(state),silhouette(material),inspect()}
+// Position/rotate `root` in the caller. All animation is driven by that caller's frame.
+// Optional kata: {stage:0|1|2,elapsed,windup,active,recovery}; durations are seconds.
+export function createHero({ THREE, scene }) {
+  const TAU = Math.PI * 2, clamp = (n, a, b) => Math.max(a, Math.min(b, n));
+  const ramp = new THREE.DataTexture(new Uint8Array([54, 112, 188, 255]), 4, 1, THREE.RedFormat);
+  ramp.minFilter = ramp.magFilter = THREE.NearestFilter; ramp.generateMipmaps = false; ramp.needsUpdate = true;
+  const toon = (color, emissive = '#000000') => new THREE.MeshToonMaterial({ color, gradientMap: ramp, emissive, emissiveIntensity: .12 });
+  const mats = {
+    skin: toon('#965b3c', '#301107'), lip: toon('#6f3540'), ink: new THREE.MeshBasicMaterial({ color: '#070811', side: THREE.BackSide }),
+    suit: toon('#19212c'), coat: toon('#34314a'), lining: toon('#681f36'), hair: toon('#16131d'), glove: toon('#292d39'), sole: toon('#a5a5b1'),
+    gold: toon('#d9aa66'), rose: toon('#c484a8'), eye: new THREE.MeshBasicMaterial({ color: '#ead6b4' }),
+    black: new THREE.MeshBasicMaterial({ color: '#100e19' }), red: new THREE.MeshBasicMaterial({ color: '#ed4a61' }), cyan: new THREE.MeshBasicMaterial({ color: '#8ee9ed' }),
+  };
+  const root = new THREE.Group(); root.name = 'Persephone · ink and rose'; scene?.add(root);
+  const rig = new THREE.Group(); rig.name = 'articulated silhouette'; root.add(rig);
+  const mainMeshes = [], inkMeshes = [];
+  function mesh(parent, geometry, material, at = [0, 0, 0], scale = [1, 1, 1], outline = false, ghost = outline) {
+    const m = new THREE.Mesh(geometry, material); m.position.set(...at); m.scale.set(...scale); parent.add(m);
+    if (ghost) mainMeshes.push(m);
+    if (outline) {
+      const ink = new THREE.Mesh(geometry, mats.ink); ink.scale.setScalar(1.035); ink.userData.ink = true; m.add(ink); inkMeshes.push(ink);
+    }
+    return m;
+  }
+  const sphere = (r = 1) => new THREE.SphereGeometry(r, 16, 12);
+  const tube = (points, radius, radial = 6) => new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points.map(p => new THREE.Vector3(...p))), 12, radius, radial, false);
+  // Ring profiles describe the garment's silhouette, rather than stacked boxes.
+  function profile(rings, sides = 16) {
+    const points = rings.map(([y, r]) => new THREE.Vector2(r, y));
+    return new THREE.LatheGeometry(points, sides);
+  }
+  function panel(parent, points, material, depth = .018, outlined = false) {
+    const shape = new THREE.Shape(); shape.moveTo(points[0][0], points[0][1]); for (const p of points.slice(1)) shape.lineTo(p[0], p[1]); shape.closePath();
+    return mesh(parent, new THREE.ExtrudeGeometry(shape, { depth, bevelEnabled: false }), material, [0, 0, 0], [1, 1, 1], outlined, outlined);
+  }
+  function group(parent, at, name) { const g = new THREE.Group(); g.position.set(...at); g.name = name; parent.add(g); return g; }
+  function segment(parent, length, top, bottom, material, zScale = 1) {
+    const g = profile([[-length, bottom * .65], [-length + .035, bottom], [-.06, top], [0, top * .7]], 12);
+    return mesh(parent, g, material, [0, 0, 0], [1, 1, zScale], true);
+  }
+  // Long-legged runner: planted sole at y=0, head/circlet at approximately 2.15 m.
+  const pelvis = mesh(rig, profile([[-.08,.11],[0,.23],[.11,.22],[.16,.17]]), mats.suit, [0,.99,0], [1,1,.69], true);
+  const legs = [-1, 1].map(side => {
+    const thigh = group(rig, [side * .135, 1.04, 0], side < 0 ? 'left hip' : 'right hip');
+    segment(thigh, .43, .126, .085, mats.suit, .92);
+    const knee = group(thigh, [0, -.43, 0], 'knee'); segment(knee, .43, .087, .064, mats.suit, .94);
+    const cap = mesh(knee, sphere(), mats.glove, [0, -.025, .062], [.093, .105, .043], true);
+    const strip = mesh(thigh, new THREE.CylinderGeometry(.012, .012, .29, 5), mats.red, [side * .113, -.19, .015]); strip.rotation.z = side * .015;
+    mesh(knee, new THREE.CylinderGeometry(.011, .011, .23, 5), mats.red, [side * .077, -.21, .017]);
+    const ankle = group(knee, [0,-.43,0], 'ankle');
+    mesh(ankle, profile([[-.04,.071],[.035,.078],[.16,.075]]), mats.glove, [0, 0, 0], [1,1,1.03], true);
+    // A shaped running boot: low toe, bevelled white sole, raised heel and two straps.
+    mesh(ankle, sphere(), mats.glove, [0,-.075,.067], [.105,.09,.18], true);
+    mesh(ankle, sphere(), mats.sole, [0,-.135,.07], [.11,.032,.185]);
+    mesh(ankle, new THREE.BoxGeometry(.17,.025,.05), mats.suit, [0,-.035,.12]);
+    mesh(ankle, new THREE.BoxGeometry(.17,.025,.04), mats.suit, [0,.005,.065]);
+    mesh(ankle, new THREE.BoxGeometry(.065,.025,.012), mats.cyan, [0,-.07,.245]);
+    return { thigh, knee, ankle, cap };
+  });
+  const torso = group(rig, [0, 1.19, 0], 'chest');
+  mesh(torso, profile([[-.1,.19],[0,.175],[.2,.22],[.36,.26],[.43,.21],[.46,.1]]), mats.suit, [0,0,0], [1,1,.63], true);
+  // Tailored open jacket, asymmetrical shoulders and lapels expose the underlying fitted suit.
+  const jacket = mesh(torso, profile([[-.08,.205],[.02,.205],[.23,.255],[.39,.285],[.44,.205]]), mats.coat, [0,0,-.018], [1,1,.69], true);
+  const opening = panel(torso, [[-.105,-.075],[.1,-.075],[.08,.35],[0,.425],[-.09,.35]], mats.suit);
+  opening.position.z = .178;
+  const leftLapel = panel(torso, [[-.22,.34],[-.12,.43],[-.015,.25],[-.13,.16]], mats.lining); leftLapel.position.z = .185;
+  const rightLapel = panel(torso, [[.2,.35],[.1,.435],[.018,.26],[.105,.22]], mats.coat); rightLapel.position.z = .191;
+  mesh(torso, new THREE.CylinderGeometry(.015,.015,.33,5), mats.red, [-.035,.11,.196]).rotation.z = -.13;
+  mesh(torso, new THREE.BoxGeometry(.16,.027,.022), mats.gold, [.125,.265,.185]).rotation.z = .14;
+  // A raised half collar and a small original split-wheel emblem across the back.
+  const collar = mesh(torso, new THREE.CylinderGeometry(.125,.19,.105,18,1,true,.55,TAU-1.1), mats.coat, [0,.455,-.015], [1,1,.9], true);
+  const emblem = group(torso, [0,.24,-.21], 'split wheel emblem');
+  for (const angle of [0, Math.PI]) {
+    const arc = mesh(emblem, new THREE.TorusGeometry(.107,.011,5,20,Math.PI*.82), mats.gold); arc.rotation.z=angle+.12;
+  }
+  mesh(emblem,new THREE.BoxGeometry(.016,.22,.012),mats.red,[0,0,-.012]);
+  // Belt and clasp read from both street camera and portrait view.
+  const belt = mesh(rig, new THREE.CylinderGeometry(.208,.218,.055,20), mats.glove, [0,1.135,0], [1,1,.72]);
+  mesh(rig,new THREE.BoxGeometry(.085,.065,.025),mats.gold,[0,1.135,.165]);
+  mesh(rig,new THREE.BoxGeometry(.045,.033,.028),mats.suit,[0,1.135,.178]);
+  // Two independently hinged coat tails. Curved volumetric panels make their side silhouette readable.
+  const tails = [-1,1].map(side => {
+    const hinge = group(rig,[side*.115,1.15,-.135],side<0?'left coat tail':'right coat tail');
+    const shape = [[side*-.12,0],[side*.13,.025],[side*.23,-.34],[side*.19,side<0?-.79:-.66],[side*-.065,side<0?-.7:-.62],[side*-.035,-.23]];
+    const outer = panel(hinge,shape,mats.coat,.026,true); outer.rotation.y=side*.22;
+    const lining = panel(hinge,shape,mats.lining,.007); lining.position.z=.03; lining.rotation.y=side*.22;
+    const stripe = mesh(hinge,new THREE.CylinderGeometry(.009,.009,side<0?.64:.53,5),mats.red,[side*.145,side<0?-.36:-.3,.04]); stripe.rotation.z=side*-.1;
+    return hinge;
+  });
+  const arms = [-1,1].map(side => {
+    const shoulder = group(torso,[side*.295,.38,0],side<0?'left shoulder':'right shoulder');
+    segment(shoulder,.285,.092,.071,mats.coat,.95);
+    mesh(shoulder,sphere(),mats.coat,[0,-.035,0],[.105,.105,.105],true);
+    const elbow = group(shoulder,[0,-.285,0],'elbow');segment(elbow,.265,.075,.055,mats.suit,.95);
+    mesh(elbow,new THREE.CylinderGeometry(.066,.066,.065,12),mats.glove,[0,-.235,0]);
+    mesh(elbow,new THREE.CylinderGeometry(.067,.067,.016,12),side<0?mats.cyan:mats.red,[0,-.215,0]);
+    const hand = group(elbow,[0,-.29,.005],'hand');
+    mesh(hand,sphere(),mats.skin,[0,-.024,0],[.058,.079,.04],true);
+    mesh(hand,sphere(),mats.glove,[0,-.005,-.025],[.055,.062,.022]);
+    mesh(hand,sphere(),mats.skin,[side*-.047,-.014,.015],[.025,.043,.026]);
+    for(let f=0;f<3;f++)mesh(hand,new THREE.CylinderGeometry(.009,.008,.048,5),mats.skin,[(f-1)*.026,-.084,.008]);
+    return {shoulder,elbow,hand};
+  });
+  mesh(torso,new THREE.CylinderGeometry(.074,.083,.17,12),mats.skin,[0,.515,0],[1,1,.9],true);
+  const head = group(torso,[0,.735,.008],'head');
+  // Sculpted angular face: narrower jaw, cheekbones and brow rather than a sphere.
+  const faceGeo=profile([[-.19,.026],[-.165,.085],[-.105,.128],[-.025,.159],[.065,.164],[.135,.141],[.177,.075],[.19,0]],20);
+  mesh(head,faceGeo,mats.skin,[0,0,0],[1,1,.83],true);
+  const nose=panel(head,[[-.023,-.06],[.026,-.06],[.018,-.019],[.008,.035]],mats.skin,.07);nose.position.z=.105;
+  const mouth=mesh(head,sphere(),mats.lip,[0,-.115,.105],[.045,.012,.015]);
+  mesh(head,sphere(),mats.skin,[0,-.139,.089],[.046,.012,.014]);
+  for(const side of [-1,1]) {
+    const eye=panel(head,[[side*.027,.018],[side*.06,.033],[side*.123,.025],[side*.09,-.002],[side*.046,-.003]],mats.eye,.002);eye.position.z=.136;eye.rotation.y=side*.22;
+    mesh(head,sphere(),mats.black,[side*.073,.013,.15],[.015,.022,.004]);
+    mesh(head,sphere(),mats.gold,[side*.073,.011,.155],[.009,.014,.003]);
+    mesh(head,sphere(),mats.black,[side*.073,.012,.158],[.004,.01,.002]);
+    mesh(head,sphere(),mats.eye,[side*.069,.018,.16],[.003,.004,.002]);
+    const brow=panel(head,[[side*.028,.051],[side*.055,.067],[side*.127,.052],[side*.121,.043],[side*.056,.052]],mats.black,.005);brow.position.z=.134;
+    const eyeliner=mesh(head,new THREE.BoxGeometry(.075,.008,.005),mats.black,[side*.089,.029,.149]);eyeliner.rotation.z=side*-.09;
+    mesh(head,sphere(),mats.skin,[side*.155,-.035,-.008],[.035,.059,.029]);
+    const hoop=mesh(head,new THREE.TorusGeometry(.037,.007,6,16),mats.gold,[side*.163,-.095,.005]);hoop.rotation.y=side*.25;
+  }
+  // Cyan temple optics remain as an accent; they no longer hide the eyes.
+  for(const side of [-1,1])mesh(head,new THREE.BoxGeometry(.048,.018,.012),mats.cyan,[side*.145,.018,.096]).rotation.y=side*.45;
+  const circlet=mesh(head,new THREE.TorusGeometry(.158,.009,6,32,Math.PI*1.25),mats.gold,[0,.107,.012],[1,1,.86]);circlet.rotation.x=Math.PI/2;circlet.rotation.z=-Math.PI*.125;
+  const jewel=mesh(head,new THREE.OctahedronGeometry(.026),mats.gold,[0,.126,.139]);jewel.scale.y=1.4;
+  mesh(head,new THREE.SphereGeometry(.166,20,12,0,TAU,0,Math.PI*.56),mats.hair,[0,.035,-.011],[1,1,.9],true);
+  const locs=[];
+  for(let i=0;i<17;i++) {
+    const angle=(i/16)*Math.PI*1.65+Math.PI*.175;
+    // +z is the face; leave the forehead open and sweep locs behind the shoulders.
+    const x=Math.sin(angle)*.145,z=-Math.abs(Math.cos(angle))*.12;
+    const hinge=group(head,[x,.12+(i%3)*.013,z],'loc');
+    const side=Math.sign(x)||1,len=.33+(i%4)*.067;
+    const points=[[0,0,0],[side*.055,-.08,-.055],[side*.075,-len*.65,-.115],[side*.04,-len,-.16]];
+    mesh(hinge,tube(points,.024,6),mats.hair,[0,0,0],[1,1,1],false,i%3===0);
+    const p=points[3];mesh(hinge,tube([[p[0],p[1]+.055,p[2]+.015],p],.025,6),i%3===0?mats.gold:mats.rose);
+    if(i%4===0)mesh(hinge,new THREE.SphereGeometry(.026,6,6),mats.gold,[side*.06,-len*.6,-.1]);
+    locs.push(hinge);
+  }
+  // One swept forelock gives the head a directional silhouette without covering its expression.
+  mesh(head,tube([[-.13,.14,.03],[-.09,.215,.025],[.045,.2,-.065],[.15,.08,-.1]],.032,8),mats.hair,[0,0,0],[1,1,1],false,true);
+  // Batch static face, jewellery and loc details per joint. Their originals remain
+  // hidden as transform sources for the silhouette capture, never as extra draws.
+  const detailToon = new THREE.MeshToonMaterial({ vertexColors: true, gradientMap: ramp });
+  const detailBasic = new THREE.MeshBasicMaterial({ vertexColors: true });
+  function batchDetails(parent) {
+    const children = [...parent.children];
+    for (const child of children) if (!child.isMesh) batchDetails(child);
+    for (const kind of ['toon','basic']) {
+      const selected = children.filter(m => m.isMesh && !m.children.length && !m.material.transparent && (kind === 'toon' ? m.material.isMeshToonMaterial : m.material.isMeshBasicMaterial));
+      if (selected.length < 2) continue;
+      const pos=[],normal=[],color=[],v=new THREE.Vector3(),n=new THREE.Vector3(),nm=new THREE.Matrix3();
+      for (const m of selected) {
+        m.updateMatrix();nm.getNormalMatrix(m.matrix);
+        const g=m.geometry.index?m.geometry.toNonIndexed():m.geometry,a=g.attributes.position,na=g.attributes.normal,c=m.material.color;
+        for(let i=0;i<a.count;i++) {v.fromBufferAttribute(a,i).applyMatrix4(m.matrix);n.fromBufferAttribute(na,i).applyNormalMatrix(nm);pos.push(v.x,v.y,v.z);normal.push(n.x,n.y,n.z);color.push(c.r,c.g,c.b);}
+        if(g!==m.geometry)g.dispose();m.visible=false;
+      }
+      const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));geo.setAttribute('normal',new THREE.Float32BufferAttribute(normal,3));geo.setAttribute('color',new THREE.Float32BufferAttribute(color,3));
+      parent.add(new THREE.Mesh(geo,kind==='toon'?detailToon:detailBasic));
+    }
+  }
+  batchDetails(rig);
+  let leanState=0, coatLag=0;
+  // Kata timing belongs to the combat controller. These authored joint poses only
+  // visualise palm / elbow / crescent kick; they never move the world-space root.
+  const kataJoints = {
+    hip: pelvis, chest: torso, head,
+    leftHip: legs[0].thigh, rightHip: legs[1].thigh,
+    leftKnee: legs[0].knee, rightKnee: legs[1].knee,
+    leftFoot: legs[0].ankle, rightFoot: legs[1].ankle,
+    leftArm: arms[0].shoulder, rightArm: arms[1].shoulder,
+    leftElbow: arms[0].elbow, rightElbow: arms[1].elbow,
+    leftHand: arms[0].hand, rightHand: arms[1].hand,
+  };
+  // Angles are radians, facing +z. Each sequence names anticipation, contact and
+  // follow-through. The limb lines remain legible from the shoulder camera.
+  const kataPoses = [
+    {
+      ready: { hip:[0,.16,0], chest:[.08,.3,0], head:[-.04,-.2,0], leftHip:[-.11,0,0], rightHip:[.12,0,0], leftKnee:[.23,0,0], rightKnee:[.23,0,0], leftArm:[-.68,0,-.16], leftElbow:[-1.58,0,0], leftHand:[.28,0,0], rightArm:[-.6,0,.12], rightElbow:[-1.4,0,0], lower:-.032 },
+      contact: { hip:[0,-.16,0], chest:[.14,-.29,-.025], head:[-.08,.2,0], leftHip:[-.14,0,0], rightHip:[.16,0,0], leftKnee:[.12,0,0], rightKnee:[.2,0,0], leftArm:[-1.52,.1,-.04], leftElbow:[-.065,0,0], leftHand:[1.58,0,Math.PI], rightArm:[-.8,0,.1], rightElbow:[-1.5,0,0], lower:-.025 },
+      follow: { hip:[0,-.19,0], chest:[.15,-.34,-.025], head:[-.08,.22,0], leftHip:[-.14,0,0], rightHip:[.16,0,0], leftKnee:[.12,0,0], rightKnee:[.2,0,0], leftArm:[-1.56,.1,-.03], leftElbow:[-.05,0,0], leftHand:[1.58,0,Math.PI], rightArm:[-.8,0,.1], rightElbow:[-1.5,0,0], lower:-.025 },
+    },
+    {
+      ready: { hip:[0,-.22,0], chest:[.08,-.55,.035], head:[-.03,.35,0], leftHip:[-.08,0,0], rightHip:[.1,0,0], leftKnee:[.26,0,0], rightKnee:[.24,0,0], leftArm:[-.86,0,-.14], leftElbow:[-1.35,0,0], rightArm:[-1.1,-.15,.25], rightElbow:[-1.9,0,0], rightHand:[-.1,0,-.2], lower:-.045 },
+      contact: { hip:[0,.26,0], chest:[.12,.44,-.07], head:[-.06,-.3,0], leftHip:[-.1,.12,0], rightHip:[.15,-.12,0], leftKnee:[.17,0,0], rightKnee:[.22,0,0], leftArm:[-.95,0,-.16], leftElbow:[-1.45,0,0], rightArm:[-1.3,-.4,.5], rightElbow:[-2.15,0,0], rightHand:[-.1,0,-.2], lower:-.03 },
+      follow: { hip:[0,.3,0], chest:[.13,.54,-.08], head:[-.06,-.35,0], leftHip:[-.1,.12,0], rightHip:[.15,-.12,0], leftKnee:[.17,0,0], rightKnee:[.22,0,0], leftArm:[-.95,0,-.16], leftElbow:[-1.45,0,0], rightArm:[-1.35,-.38,.53], rightElbow:[-2.15,0,0], rightHand:[-.1,0,-.2], lower:-.03 },
+    },
+    {
+      ready: { hip:[0,-.18,0], chest:[-.08,-.34,.1], head:[.02,.22,0], leftHip:[-.03,0,0], rightHip:[-.72,-.48,-.12], leftKnee:[.22,0,0], rightKnee:[1.45,0,0], leftFoot:[-.08,0,0], rightFoot:[-.22,0,0], leftArm:[-1.1,0,-.2], leftElbow:[-1.32,0,0], rightArm:[-.78,0,.33], rightElbow:[-1.5,0,0], lower:-.035 },
+      contact: { hip:[0,-.18,0], chest:[-.19,-.3,.16], head:[.06,.2,0], leftHip:[-.03,0,.025], rightHip:[-1.47,-.55,-.28], leftKnee:[.16,0,0], rightKnee:[.12,0,0], leftFoot:[-.08,.08,0], rightFoot:[-.16,0,0], leftArm:[-1.2,0,-.22], leftElbow:[-1.22,0,0], rightArm:[-.78,0,.38], rightElbow:[-1.5,0,0], lower:-.025 },
+      follow: { hip:[0,.24,0], chest:[-.17,.3,.12], head:[.05,-.2,0], leftHip:[-.03,0,.025], rightHip:[-1.16,.6,-.3], leftKnee:[.16,0,0], rightKnee:[.18,0,0], leftFoot:[-.08,.08,0], rightFoot:[-.16,0,0], leftArm:[-1.2,0,-.22], leftElbow:[-1.22,0,0], rightArm:[-.78,0,.38], rightElbow:[-1.5,0,0], lower:-.025 },
+    },
+  ];
+  const ease = v => { const t=clamp(v,0,1);return t*t*(3-2*t); };
+  function poseKata(kata) {
+    if(!kata || !Number.isInteger(kata.stage) || !kataPoses[kata.stage] || !Number.isFinite(kata.elapsed)) return;
+    const duration=(n,fallback)=>Number.isFinite(n)?Math.max(.001,n):fallback;
+    const windup=duration(kata.windup,.18),active=duration(kata.active,.12),recovery=duration(kata.recovery,.25),t=kata.elapsed;
+    if(t<0 || t>=windup+active+recovery)return;
+    const poses=kataPoses[kata.stage],base={lower:rig.position.y};
+    for(const [name,joint] of Object.entries(kataJoints))base[name]=[joint.rotation.x,joint.rotation.y,joint.rotation.z];
+    let from,to,k;
+    const load=windup*.65;
+    if(t<load){from=base;to=poses.ready;k=ease(t/load);}
+    else if(t<windup){from=poses.ready;to=poses.contact;k=ease((t-load)/(windup-load));}
+    else if(t<windup+active){from=poses.contact;to=poses.follow;k=ease((t-windup)/active);}
+    else {
+      const recover=(t-windup-active)/recovery;
+      // A high kick rechambers before the foot returns; hands recoil directly.
+      if(kata.stage===2 && recover<.45){from=poses.follow;to=poses.ready;k=ease(recover/.45);}
+      else {from=kata.stage===2?poses.ready:poses.follow;to=base;k=ease(kata.stage===2?(recover-.45)/.55:recover);}
+    }
+    for(const [name,joint] of Object.entries(kataJoints)) {
+      const a=from[name]||base[name],b=to[name]||base[name];
+      joint.rotation.set(a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k,a[2]+(b[2]-a[2])*k);
+    }
+    rig.position.y=(from.lower??base.lower)+((to.lower??base.lower)-(from.lower??base.lower))*k;
+  }
+  function update({ time=0, dt=0, speed=0, step=0, onGround=true, vy=0, dash=null, laserPose=0, lean=0, reduced=false, kata=null }={}) {
+    const elapsed=clamp(dt,0,.05), blend=1-Math.exp(-elapsed*12), moving=onGround&&speed>.1;
+    const pace=clamp(speed/10,0,1.5), phase=reduced?0:time;
+    const stride=moving?Math.sin(step)*(.52+pace*.23):0;
+    leanState+=(lean-leanState)*blend;
+    rig.rotation.set(0,0,reduced?0:leanState*.7);
+    pelvis.rotation.set(0,0,0);
+    rig.position.y=moving?Math.abs(Math.cos(step))*.035:Math.sin(phase*1.7)*.006;
+    torso.rotation.set(dash?.knock ? -.12 : dash?.red ? .65 : dash ? .42 : moving ? .1+pace*.05 : 0,moving?Math.sin(step)*.045:0,0);
+    head.rotation.set(dash?-.17:moving?-.04:0,reduced?0:Math.sin(time*.65)*.025*(moving?0:1),0);
+    for(let i=0;i<2;i++) {
+      const side=i?1:-1,swing=stride*side,leg=legs[i],arm=arms[i];
+      leg.thigh.rotation.set(onGround?swing:i?-.25:-.95,0,0);
+      leg.knee.rotation.set(onGround?Math.max(0,-swing)*1.2+.05:i?.45:1.25,0,0);
+      leg.ankle.rotation.set(onGround?-Math.max(0,-swing)*.2:-.1,0,0);
+      arm.shoulder.rotation.set(laserPose>0&&i===1?-Math.PI*.48:dash ? .65 : onGround ? -swing*.75 : -1.05,0,side*(dash ? .15 : onGround ? .09 : .3));
+      arm.elbow.rotation.set(laserPose>0&&i===1?-.1:dash?-.45:moving?-.75:-.12,0,0);
+      arm.hand.rotation.set(-.05,0,0);
+    }
+    poseKata(kata);
+    const targetLag=dash ? .85 : moving ? pace*.28 : Math.max(0,-vy)*.018;
+    coatLag+=(targetLag-coatLag)*(1-Math.exp(-elapsed*7));
+    tails.forEach((tail,i)=> {tail.rotation.x=reduced?0:coatLag+Math.sin(phase*3.2+i*1.2)*(.015+pace*.02);tail.rotation.z=(i?1:-1)*(.035+(reduced?0:pace*.055));});
+    locs.forEach((loc,i)=>{loc.rotation.x=reduced?0:coatLag*.65+Math.sin(phase*3.5+i*.7)*(.018+pace*.025);loc.rotation.z=reduced?0:-leanState*.4;});
+  }
+  update();
+  // Build a single-draw-call ghost from major surfaces, sharing the rig's geometries.
+  // Call ghost.userData.capture() just before placing/reusing it to freeze the current pose.
+  function silhouette(material) {
+    const parts=mainMeshes.map(m=>({source:m,geometry:m.geometry.index?m.geometry.toNonIndexed():m.geometry}));
+    const count=parts.reduce((n,p)=>n+p.geometry.attributes.position.count,0),positions=new Float32Array(count*3);
+    const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(positions,3));
+    const g=new THREE.Group(),draw=new THREE.Mesh(geo,material);g.add(draw);
+    const inv=new THREE.Matrix4(),mat=new THREE.Matrix4(),v=new THREE.Vector3();
+    function capture() {
+      root.updateWorldMatrix(true,true);inv.copy(root.matrixWorld).invert();let offset=0;
+      for(const part of parts){mat.multiplyMatrices(inv,part.source.matrixWorld);const a=part.geometry.attributes.position;for(let i=0;i<a.count;i++){v.fromBufferAttribute(a,i).applyMatrix4(mat);positions[offset++]=v.x;positions[offset++]=v.y;positions[offset++]=v.z;}}
+      geo.attributes.position.needsUpdate=true;geo.computeBoundingSphere();
+    }
+    g.userData.capture=capture;g.userData.dispose=()=>{geo.dispose();for(const p of parts)if(p.geometry!==p.source.geometry)p.geometry.dispose();};capture();return g;
+  }
+  return {root,update,silhouette,inspect:()=>{let visibleMeshes=0;root.traverseVisible(o=>{if(o.isMesh)visibleMeshes++;});return {name:root.name,height:2.15,articulatedJoints:legs.length*3+arms.length*3,outlineMeshes:inkMeshes.length,ghostSurfaces:mainMeshes.length,visibleMeshes};}};
+}

@@ -93,7 +93,7 @@ export function createRibbon(THREE, scene, color, segs = 14, width = .16) {
 // The post pass: neon bloom at quarter and eighth resolution, ACES tone curve, grade, vignette, edge split, grain.
 // Renders straight to the screen when half-float targets are missing, with ?lofi, or (unless ?hifi) when frames run slow.
 // onLinear(on) tells custom ShaderMaterials whether they draw into the linear HDR target (on) or straight to the screen.
-export function createPost({ THREE, renderer, scene, camera, coarse = false, onLinear = () => {} }) {
+export function createPost({ THREE, renderer, scene, camera, coarse = false, reduced = false, preserveBlack = false, onLinear = () => {} }) {
   const params = new URLSearchParams(location.search);
   const gl = renderer.getContext(), isGL2 = typeof WebGL2RenderingContext !== 'undefined' && gl instanceof WebGL2RenderingContext;
   const halfOK = isGL2 && (renderer.extensions.has('EXT_color_buffer_half_float') || renderer.extensions.has('EXT_color_buffer_float'));
@@ -115,25 +115,26 @@ export function createPost({ THREE, renderer, scene, camera, coarse = false, onL
         c += (texture2D(t, vUv + dir * 3.2308).rgb + texture2D(t, vUv - dir * 3.2308).rgb) * .0703;
         gl_FragColor = vec4(c, 1.0); }` });
   const copyMat = new THREE.ShaderMaterial({ uniforms: { t: { value: null } }, vertexShader: VS, depthTest: false, depthWrite: false, fragmentShader: 'uniform sampler2D t; varying vec2 vUv; void main() { gl_FragColor = texture2D(t, vUv); }' });
-  const compMat = new THREE.ShaderMaterial({ uniforms: { tScene: { value: null }, tA: { value: null }, tC: { value: null }, time: { value: 0 }, punch: { value: 0 }, aspect: { value: 1 } }, vertexShader: VS, depthTest: false, depthWrite: false,
-    fragmentShader: `uniform sampler2D tScene, tA, tC; uniform float time, punch, aspect; varying vec2 vUv;
+  const compMat = new THREE.ShaderMaterial({ uniforms: { tScene: { value: null }, tA: { value: null }, tC: { value: null }, time: { value: 0 }, punch: { value: 0 }, aspect: { value: 1 }, keepBlack: { value: preserveBlack ? 1 : 0 }, grain: { value: reduced ? 0 : preserveBlack ? .1 : 1 } }, vertexShader: VS, depthTest: false, depthWrite: false,
+    fragmentShader: `uniform sampler2D tScene, tA, tC; uniform float time, punch, aspect, keepBlack, grain; varying vec2 vUv;
       vec3 aces(vec3 x) { return clamp((x * (2.51 * x + .03)) / (x * (2.43 * x + .59) + .14), 0.0, 1.0); }
       vec3 toSRGB(vec3 c) { return mix(c * 12.92, 1.055 * pow(c, vec3(1.0 / 2.4)) - .055, step(.0031308, c)); }
       void main() {
         vec2 q = vUv - .5; float r2 = dot(q * vec2(aspect, 1.0), q * vec2(aspect, 1.0));
         // A breath of chromatic split at the edges only.
-        float ca = .0018 * r2 * 4.0;
+        float ca = mix(.0018, 0.0, keepBlack) * r2 * 4.0;
         vec3 col = vec3(texture2D(tScene, vUv + q * ca).r, texture2D(tScene, vUv).g, texture2D(tScene, vUv - q * ca).b);
         vec3 bloom = texture2D(tA, vUv).rgb * .45 + texture2D(tC, vUv).rgb * .55;
         col += bloom * (1.0 + punch);
-        col = aces(col * 1.05);
+        col = aces(col * mix(1.05, 1.3, keepBlack));
         // Grade: violet in the shadows, amber in the light, a little more colour everywhere.
         float l = dot(col, vec3(.2126, .7152, .0722));
-        col += vec3(.006, .0, .016) * (1.0 - smoothstep(0.0, .3, l));
+        col += vec3(.006, .0, .016) * (1.0 - smoothstep(0.0, .3, l)) * (1.0 - keepBlack);
         col *= mix(vec3(1.0), vec3(1.06, 1.0, .9), smoothstep(.45, 1.0, l));
         col = mix(vec3(l), col, 1.18);
         col *= 1.0 - smoothstep(.18, .9, r2) * .55;
-        col += (fract(sin(dot(vUv * (time + 1.0), vec2(12.9898, 78.233))) * 43758.5453) - .5) * .018;
+        col += (fract(sin(dot(vUv * (time + 1.0), vec2(12.9898, 78.233))) * 43758.5453) - .5) * .018 * grain * mix(1.0, smoothstep(.005,.04,l), keepBlack);
+        if (keepBlack > .5 && l < .00015) col = vec3(0.0);
         gl_FragColor = vec4(toSRGB(clamp(col, 0.0, 1.0)), 1.0);
       }` });
   const sBright = passScene(brightMat), sBlur = passScene(blurMat), sCopy = passScene(copyMat), sComp = passScene(compMat);

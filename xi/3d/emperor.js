@@ -10,7 +10,7 @@ const TAU = Math.PI * 2, clamp = (v, a, b) => Math.max(a, Math.min(b, v)), lerp 
 const angDiff = (a, b) => Math.atan2(Math.sin(a - b), Math.cos(a - b));
 export const EMPEROR = Object.freeze({ name: 'ỌBA AYÉRAYÉ', title: 'THE LONG EMPEROR', gloss: 'He has seen every road you might run. He holds every thread.' });
 // Damage to his hold, by the move that lands. Bars only; no numbers on screen.
-export const STRIKES = Object.freeze({ red: .085, redFlare: .13, laser: .028, laserFlare: .05, step: .02, spark: .02, pulse: .04, disc: .05 });
+export const STRIKES = Object.freeze({ red: .085, redFlare: .13, laser: .028, laserFlare: .05, step: .02, spark: .02, pulse: .04, disc: .05, kata1: .025, kata2: .035, kata3: .06 });
 
 export function createDuel(ctx) {
   const { THREE, scene, S, U, N, heightAt, glowTex, reduced, coarse, me, $ } = ctx;

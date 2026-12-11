@@ -56,3 +56,22 @@ body.duel .trial-door { display: none; }
   background: repeating-conic-gradient(from 0deg at 50% 55%, transparent 0deg 3.2deg, color-mix(in srgb, var(--sl) 55%, transparent) 3.4deg 3.6deg, transparent 3.8deg 7deg);
   -webkit-mask: radial-gradient(ellipse 60% 55% at 50% 55%, transparent 55%, #000 100%); mask: radial-gradient(ellipse 60% 55% at 50% 55%, transparent 55%, #000 100%); }
 @media (pointer: coarse) { .three-buttons .btn.small { width: 58px; height: 58px; } .three-buttons .btn.big { width: 80px; height: 80px; } }
+
+/* Cinematic framing, with clear play space and restrained light. */
+#stage::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 50% 45%,transparent 45%,#01030877 100%); }
+.three-d .hud-back,.three-d .hud-threads,.three-d .hud-ase,.three-d .hud-duel,.three-d .hud-pause { box-shadow: none; background: #080d15bf; border-color: #8d9ca044; }
+.three-d .aura-arts { background: #090d13c9; border-color: #91a9ac44; }
+.three-d .aura-arts small { color: #bbc4cc; }
+.three-d .learn-entry { display: block; margin: .8rem auto 0; border-color: #9bd5cb; color: #d5f6ec; min-height: 44px; }
+.learning-step .aura-arts { visibility: hidden; }
+@media(min-width:700px) { .three-d .aura-arts { top: auto; bottom: calc(1rem + var(--safe-b)); left: 1rem; right: auto; width: 275px; } .three-d .aura-arts small { font-size: .6rem; } }
+@media(max-width:640px) { .three-d .hud-right { gap: .25rem; } .three-d .hud-threads { padding: 0 .35rem; font-size: .7rem; } .three-d .hud-ase { padding: 0 .35rem; gap: .2rem; }.three-d .hud-ase i { width: 32px; }.three-d .hud-back { padding: .45rem; font-size: .62rem; } }
+.three-d .awning-invite { top: calc(10.8rem + env(safe-area-inset-top,0px)); }
+
+.three-buttons #btn-kata { grid-column: 1; grid-row: 1; color: #c4fff0; border-color: #8cd7cc99; font-size: .53rem; }
+#btn-kata[data-phase=windup] { border-color: #f0d5a3; } #btn-kata[data-phase=strike] { background: #b2e8df55; } #btn-kata[data-phase=recovery] { border-style: dashed; opacity: .65; }
+.learning-step #btn-kata { visibility: hidden; }
+
+.three-d.post-on #stage::after { background: none; }
+
+@media(hover:hover) { .three-d .aura-arts small { display: none; } .three-d .aura-arts:hover small,.three-d .aura-arts:focus-within small { display: block; } }

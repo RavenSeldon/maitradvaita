@@ -9,6 +9,7 @@
   <link rel="icon" href="../../public/artwork/sigil.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../xi.css">
   <link rel="stylesheet" href="./three-d.css">
+  <link rel="stylesheet" href="./step-school.css">
   <link rel="stylesheet" href="../awning/awning.css">
   <script type="module" src="./persephone.js"></script>
 </head>
@@ -35,6 +36,7 @@
   <div class="aura-arts" aria-label="Aura projectiles"><button id="btn-art">1 · SPARK ↻</button><button id="btn-cast">CAST · 12 ÀṢẸ</button><small id="art-cost"></small></div>
 
   <div class="hud-buttons three-buttons">
+    <button id="btn-kata" class="btn small" aria-label="Light kata: J; palm, elbow, crescent">LIGHT</button>
     <button id="btn-laser" class="btn small" aria-label="Laser: a line of red light">LASER</button>
     <button id="btn-red" class="btn small red" aria-label="Red light dash">赤光</button>
     <button id="btn-step" class="btn small" aria-label="Flash step">STEP</button>
@@ -51,10 +53,11 @@
 
   <section id="title" class="title" aria-labelledby="title-name">
     <div class="title-inner">
-      <p class="eyebrow">ÌLÚ · EXPANSION XI · THIRD PERSON · FIRST 3D SLICE</p>
+      <p class="eyebrow">ÌLÚ · EXPANSION XI · ROOFTOP ACTION · OPEN PRACTICE</p>
       <h1 id="title-name" class="persephone-name">PERSEPHONE</h1>
-      <p class="title-sub">Black futurism. Rose-tipped locs. Red-light seams, with a dash of Ariela. The same city, now with height: run it, climb it, step through the sky.</p>
+      <p class="title-sub">Black futurism. Rose-tipped locs. Red-light seams, with a dash of Ariela. Find your line. Leave an afterimage. Learn the rhythm, then pass it on.</p>
       <button id="begin" class="begin" disabled aria-busy="true">Lighting the city…</button>
+      <button id="begin-school" class="ghost learn-entry" disabled>Learn the flash step ↗</button>
       <p class="hint" id="controls-hint"></p>
       <p class="fine">Original character, drawn in code; lore remains a working draft. Threads held here are held in the street city too. No one gets hurt.</p>
       <a class="fine-link" href="../">← The street city</a> · <a class="fine-link" href="../../#/expansions">The palace</a>
@@ -68,7 +71,7 @@
       <button id="resume" class="begin">Back to the rooftops</button>
       <a class="ghost" href="../">The street city</a>
       <a class="ghost" href="../../#/expansions">Leave for the palace</a>
-      <p class="fine">Keys: WASD move · drag or ←/→ to look · Space jump (again in the air: sky step) · Shift sprint · Q flash step · R red light · F cast · 1–3 choose an art · G flare when Àṣẹ is full · Esc pause</p>
+      <p class="fine">Keys: WASD move · drag or ←/→ to look · Space jump (again in the air: sky step) · Shift sprint · Q flash step · R red light · F cast · 1–3 choose an art · G flare when Àṣẹ is full · J light kata (8 / 10 / 14 Àṣẹ), wait for recovery then press again within 0.55s · Esc pause</p>
     </div>
   </section>
 

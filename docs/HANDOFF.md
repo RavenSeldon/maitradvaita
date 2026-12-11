@@ -1,3 +1,19 @@
+## 10 December 2026 · Step School and the anime city pass (Codex)
+
+Ben asked to orchestrate a stronger anime/urban-action presentation and teach the flash step. `/xi/3d/` now has an original articulated, toon-shaded Persephone with ink contours and a moving split coat; a nearer offset camera; pose-captured afterimages and electrical step trails; layered storefront architecture, textured/varied shop interiors, profiled traffic and human-shaped pedestrians. The black starfield, existing world, saves, aura costs, battles and Baracus’s momentum/vault/chain mechanics remain. Details in [STEP-SCHOOL.md](STEP-SCHOOL.md).
+
+**Learn the flash step** starts a three-part playable lesson: a measured clear step, an airborne step, and a fresh measured 1→2→3 chain. A collision-limited guide shows the route. Only completed real movement counts; blocked movement, Red Light and knockback do not. No save reward, time limit or forced teleport. Keyboard/touch controls, retry, leave, pause, and duel/café exclusion are built in. Fixed keyboard focus after entering, prevented a rapid press from replacing an unfinished step, and eased fast camera turns along an orbit to prevent passing through the character.
+
+**198 unit tests pass**, build/syntax/whitespace checks pass. The full lesson passes through keyboard gameplay; save preservation, retry, pause, duel/café transitions, 320/390/768px touch and WebKit pass. Screenshots inspected. Exact flash-step/Red Light ranges and costs pass. Existing projectile/café regressions pass, including opt-in sound, input isolation and fallback. Verify the Pages workflow/live revision before declaring release complete. Rendering uses local procedural assets and instancing; emulated/software checks do not certify real-phone performance.
+
+The follow-up light challenge adds J / LIGHT: Palm → Elbow → Crescent with 8/10/14 aura costs, wind-up/contact/recovery, a finite combo window, real facing/range/wall checks, three clean practice contacts and close-range emperor damage. Character poses and local light arcs follow the same clock. All three real contacts, exact costs, recovery, misses, insufficient aura, pause, emperor contact and touch checks pass. Details and reproducible checks are in STEP-SCHOOL.md.
+
+Preserved Baracus’s concurrent `269b2f7` shared look-kit commit and integrated its adaptive post pass with the original black starfield, reduced grain and restrained bloom. Hifi/lofi, resize and WebKit checks pass.
+
+Codex coordinated three bounded internal subtasks (character, architecture, teaching), with independent integration review, then assembled the final build. This does not imply external Claude/Gemini review or delivery. CANON records and acceptance states are unchanged.
+
+---
+
 ## 10 December 2026 · After the rain: emotional continuity in ÌLÚ (Codex)
 
 Ben requested a Vancouver awning encounter, warmer optional flirtation, “4D” emotional fidelity and publication. Added `xi/awning/` to both the street and rooftop modes: a nearby café prop, 27 finite story paths, callbacks to earlier choices, subtle illustrated gestures, three equally valid invitations, optional synthesized rain and a quiet moment. Choices last only for the current visit. Original fiction; no city-save or CANON acceptance changes. See [RAIN-AWNING.md](RAIN-AWNING.md).
