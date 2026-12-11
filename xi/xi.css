@@ -217,3 +217,7 @@ body:not(.playing) .aura-arts { display: none; }
 
 .camera-controls a { display: inline-flex; align-items: center; padding: .4rem .55rem; text-decoration: none; font-size: .6rem; background: #110812dc; border: 1px solid #8e3349; }
 @media (max-width: 600px) { .camera-controls { left: auto; right: .6rem; max-width: min(245px, calc(100vw - 120px)); } .camera-controls a { font-size: .53rem; padding: .35rem; } }
+
+/* A quiet doorway, outside the active play controls. */
+.rain-door{display:flex;align-items:center;justify-content:center;min-height:44px;color:#e9b9ce!important;font:12px/1.5 monospace;margin:8px auto;text-decoration:none;max-width:100%}.rain-door:focus-visible{outline:2px solid #8ee9ed;outline-offset:3px}
+.title{overflow-y:auto}.title-inner{max-height:calc(100svh - 2.4rem);overflow-y:auto}

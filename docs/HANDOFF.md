@@ -1,3 +1,7 @@
+## Current handoff · 10 December 2026 · Codex
+
+Ben's latest instruction is **Ben pushes**. The Persephone/city rebuild is already in `9513b3c` on main with a successful Pages run. This subsequent pass is prepared locally: shared look, one city Àṣẹ wallet/thread set across overhead/street/rooftop, and **After the Rain** with Stitch and the unresolved Fermi-orca coda. Start with [LOOK.md](LOOK.md) and [AFTER-THE-RAIN.md](AFTER-THE-RAIN.md). No AI-drafted claim was accepted. The existing Dojo breath and Trial practice charge remain explicitly bounded encounter resources, separate from the single city wallet.
+
 ## 10 December 2026 · Step School and the anime city pass (Codex)
 
 Ben asked to orchestrate a stronger anime/urban-action presentation and teach the flash step. `/xi/3d/` now has an original articulated, toon-shaded Persephone with ink contours and a moving split coat; a nearer offset camera; pose-captured afterimages and electrical step trails; layered storefront architecture, textured/varied shop interiors, profiled traffic and human-shaped pedestrians. The black starfield, existing world, saves, aura costs, battles and Baracus’s momentum/vault/chain mechanics remain. Details in [STEP-SCHOOL.md](STEP-SCHOOL.md).
