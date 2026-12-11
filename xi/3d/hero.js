@@ -128,6 +128,8 @@ export function createHero({ THREE, scene }) {
   const circlet=mesh(head,new THREE.TorusGeometry(.158,.009,6,32,Math.PI*1.25),mats.gold,[0,.107,.012],[1,1,.86]);circlet.rotation.x=Math.PI/2;circlet.rotation.z=-Math.PI*.125;
   const jewel=mesh(head,new THREE.OctahedronGeometry(.026),mats.gold,[0,.126,.139]);jewel.scale.y=1.4;
   mesh(head,new THREE.SphereGeometry(.166,20,12,0,TAU,0,Math.PI*.56),mats.hair,[0,.035,-.011],[1,1,.9],true);
+  // Back of the head: hair, not a skin-coloured box, when the camera rides behind her (Baracus).
+  mesh(head,new THREE.SphereGeometry(.17,16,10,Math.PI,Math.PI,0,Math.PI*.82),mats.hair,[0,.03,-.02],[1,1,.95],true);
   const locs=[];
   for(let i=0;i<17;i++) {
     const angle=(i/16)*Math.PI*1.65+Math.PI*.175;

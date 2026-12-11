@@ -20,7 +20,7 @@ import { mountStepSchool } from './step-school.js';
 import { createStepEffects } from './step-effects.js';
 import { freshKata, beginKata, advanceKata, currentKata, kataHits, KATA_MOVES } from './light-kata-state.js';
 import { createKataFX } from './light-kata-fx.js';
-import { createPost, createInk, createNightSky } from './look.js';
+import { createPost, createInk, createNightSky, neonEnvironment, wetAsphalt, createWetStreets, createHorizonGlow } from './look.js';
 import { projectSigils } from '../../src/app/project-sigils.js';
 
 const $ = s => document.querySelector(s);
@@ -47,8 +47,8 @@ let awning = null, school = null;
 const FOG = new THREE.Color('#080b16');
 scene.background = new THREE.Color('#010103'); scene.fog = new THREE.FogExp2(FOG, coarse ? .016 : .012);
 const camera = new THREE.PerspectiveCamera(62, 1, .1, 600);
-scene.add(new THREE.HemisphereLight('#8799c4', '#211a22', 1.5));
-const moon = new THREE.DirectionalLight('#eadcca', 2.1); moon.position.set(-40, 80, 30); scene.add(moon);
+scene.add(new THREE.HemisphereLight('#8799c4', '#211a22', 1.0));
+const moon = new THREE.DirectionalLight('#eadcca', 1.5); moon.position.set(-40, 80, 30); scene.add(moon);
 
 const sky = createNightSky({ THREE, scene, camera, reduced, coarse, radius: 320 });
 
@@ -285,6 +285,13 @@ const duel = createDuel({ THREE, scene, S, U, N, PITCH, heightAt, glowTex, reduc
   onWin: () => { progress.patch({ persephone: { ...progress.snapshot().persephone, seen: true, emperor: true } }); progress.ase = 100; renderHud(); } });
 
 const ink = createInk(THREE); ink.toonify(scene); ink.outline(duel.group, .035);
+// Wet street, level two (Baracus): glossy asphalt mirroring a neon horizon, lamp streaks, haze at the edge.
+ground.material = wetAsphalt(THREE, { map: ground.material.map, env: neonEnvironment(THREE), coarse });
+const wetStreets = createWetStreets({ THREE, scene, camera, glowTex, coarse, lamps: [
+  ...city.lamps.map(l => ({ x: l.x * S, z: l.y * S, c: new THREE.Color(l.c) })),
+  ...city.buildings.filter(b => b.sign).map(b => ({ x: (b.x0 + b.x1) / 2 * S, z: (b.y0 + b.y1) / 2 * S, c: new THREE.Color(b.neon) })),
+  { x: city.tower.x * S, z: city.tower.y * S + 8, c: new THREE.Color('#f2c46d'), big: true }] });
+createHorizonGlow({ THREE, scene, center: { x: WORLD / 2, z: WORLD / 2 }, radius: Math.min(300, WORLD * .9) });
 const laserMat = (color, opacity) => new THREE.MeshBasicMaterial({ color, transparent: true, opacity, blending: THREE.AdditiveBlending, depthWrite: false });
 const beamGeo = r => { const g = new THREE.CylinderGeometry(r, r, 1, 10, 1, true); g.translate(0, .5, 0); g.rotateX(Math.PI / 2); return g; };
 const laser = new THREE.Group(), laserCore = new THREE.Mesh(beamGeo(.08), laserMat('#fff0f0', 0)), laserGlow = new THREE.Mesh(beamGeo(.38), laserMat('#ff2a3a', 0));
@@ -601,7 +608,7 @@ function animate(dt) {
   post.setPunch(reduced ? 0 : Math.min(.2, me.shake * .6));
   awningArt.render();
   const decorationDt = reduced ? 0 : dt, phase = reduced ? 0 : clock;
-  sky.update(clock);
+  sky.update(clock); wetStreets.update(dt);
   P.position.set(me.x, me.y, me.z);
   { const turn = Math.atan2(Math.sin(me.yaw - me.face), Math.cos(me.yaw - me.face)); me.face += turn * Math.min(1, dt * 16); me.lean = lerp(me.lean, clamp(-turn * me.speed * .05, -.35, .35), Math.min(1, dt * 8)); }
   P.rotation.y = me.face;

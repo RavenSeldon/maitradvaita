@@ -325,3 +325,53 @@ export function createLook(ctx) {
     render() { post.render(); },
   };
 }
+
+// ── Wet street, level two (Baracus, Dec 11). Ben: "a lot more anime and a lil less roblox … more than #GTA4".
+// The single biggest "plastic floor" tell was a matte grey street. Three cheap fixes, all drawn in code:
+// (1) wetAsphalt: a dark, glossy road that mirrors a painted neon horizon (one tiny canvas, prefiltered once);
+// (2) createWetStreets: every nearby lamp lays a streak of its colour on the road, pointing at the viewer;
+// (3) createHorizonGlow: city light caught in low haze at the edge of the world, under a still-black sky.
+export function neonEnvironment(THREE, seed = 4711) {
+  const c = document.createElement('canvas'); c.width = 256; c.height = 128; const g = c.getContext('2d'), r = rng(seed);
+  g.fillStyle = '#000000'; g.fillRect(0, 0, 256, 128);
+  const band = g.createLinearGradient(0, 40, 0, 72); band.addColorStop(0, 'rgba(0,0,0,0)'); band.addColorStop(.6, '#3a1640'); band.addColorStop(1, '#120a1c');
+  g.fillStyle = band; g.fillRect(0, 40, 256, 32);
+  const neon = ['#ff3d6e', '#7ef9ff', '#f2c46d', '#c06bff', '#ff2a3a'];
+  for (let i = 0; i < 70; i++) { g.fillStyle = neon[i % neon.length]; g.globalAlpha = .45 + r() * .55; g.fillRect(r() * 256, 46 + r() * 18, 1 + r() * 3, 2 + r() * 8); }
+  g.globalAlpha = 1; g.fillStyle = '#05040a'; g.fillRect(0, 64, 256, 64);
+  const t = new THREE.CanvasTexture(c); t.mapping = THREE.EquirectangularReflectionMapping; t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+export function wetAsphalt(THREE, { map = null, env = null, coarse = false } = {}) {
+  const m = new THREE.MeshStandardMaterial({ color: '#4a5060', map, roughness: coarse ? .42 : .34, metalness: .5, envMap: env, envMapIntensity: 1.1, emissive: '#ffffff', emissiveMap: map, emissiveIntensity: .05 });
+  m.userData.ink = true; return m;
+}
+export function createWetStreets({ THREE, scene, camera, lamps, glowTex, coarse = false, reach = 110 }) {
+  const N = coarse ? 48 : 90;
+  const geo = new THREE.PlaneGeometry(1, 1); geo.rotateX(-Math.PI / 2); geo.translate(0, 0, .5);
+  const mesh = new THREE.InstancedMesh(geo, new THREE.MeshBasicMaterial({ map: glowTex, transparent: true, opacity: .42, blending: THREE.AdditiveBlending, depthWrite: false, fog: true }), N);
+  mesh.frustumCulled = false; mesh.renderOrder = 1; mesh.userData.ink = true; scene.add(mesh);
+  const black = new THREE.Color(0, 0, 0); for (let i = 0; i < N; i++) mesh.setColorAt(i, black);
+  const m = new THREE.Matrix4(), q = new THREE.Quaternion(), s = new THREE.Vector3(), p = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0), c = new THREE.Color();
+  let t = 0;
+  function refresh() {
+    const cx = camera.position.x, cz = camera.position.z, near = [];
+    for (const l of lamps) { const d = Math.hypot(l.x - cx, l.z - cz); if (d < reach && d > 1) near.push([d, l]); }
+    near.sort((a, b) => a[0] - b[0]);
+    for (let i = 0; i < N; i++) {
+      const e = near[i]; if (!e) { m.makeScale(0, 0, 0); mesh.setMatrixAt(i, m); continue; }
+      const [d, l] = e; q.setFromAxisAngle(up, Math.atan2(cx - l.x, cz - l.z));
+      s.set(l.big ? 6 : 1.6, 1, clamp(d * .32, 2, l.big ? 26 : 11)); p.set(l.x, .04, l.z); m.compose(p, q, s); mesh.setMatrixAt(i, m);
+      mesh.setColorAt(i, c.copy(l.c).multiplyScalar(clamp(1.3 - d / reach, .15, 1)));
+    }
+    mesh.instanceMatrix.needsUpdate = true; mesh.instanceColor.needsUpdate = true;
+  }
+  return { mesh, update(dt) { t -= dt; if (t <= 0) { t = .1; refresh(); } } };
+}
+export function createHorizonGlow({ THREE, scene, center, radius = 300, height = 70 }) {
+  const c = document.createElement('canvas'); c.width = 4; c.height = 128; const g = c.getContext('2d');
+  const gr = g.createLinearGradient(0, 0, 0, 128); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(.55, 'rgba(120,40,110,.25)'); gr.addColorStop(.85, 'rgba(255,90,120,.5)'); gr.addColorStop(1, 'rgba(255,170,120,.6)');
+  g.fillStyle = gr; g.fillRect(0, 0, 4, 128);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+  const m = new THREE.Mesh(new THREE.CylinderGeometry(radius, radius, height, 64, 1, true), new THREE.MeshBasicMaterial({ map: t, transparent: true, side: THREE.BackSide, fog: false, depthWrite: false, blending: THREE.AdditiveBlending }));
+  m.position.set(center.x, height / 2 - 2, center.z); m.renderOrder = -5; m.userData.ink = true; scene.add(m); return m;
+}
