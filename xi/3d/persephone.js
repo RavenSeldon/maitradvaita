@@ -13,6 +13,7 @@ import { generateCity, districtAt, DISTRICTS, TILE, N, PITCH, BLOCKS, T } from '
 import { ARTS, launchArt, advanceArts } from '../projectiles.js';
 import { slideMove } from '../motion.js';
 import { createDuel } from './emperor.js';
+import { createSeldon } from './seldon.js';
 import { createStreetLife } from './street-life.js';
 import { createHero } from './hero.js';
 import { createCityDetail } from './city-detail.js';
@@ -284,7 +285,10 @@ const duel = createDuel({ THREE, scene, S, U, N, PITCH, heightAt, glowTex, reduc
   dashing: () => !!dash && !dash.knock, knock: (dx, dz) => { kata = freshKata(); kataContacts = 0; dash = { t: 0, dur: .2, dx: dx * .6, dz: dz * .6, col: '#ff2a3a', knock: true }; },
   onWin: () => { progress.patch({ persephone: { ...progress.snapshot().persephone, seen: true, emperor: true } }); progress.ase = 100; renderHud(); } });
 
-const ink = createInk(THREE); ink.toonify(scene); ink.outline(duel.group, .035);
+// Raven Seldon, Ben's own figure: on open ground a little south of the adé tower, facing the street.
+const seldonSpot = (() => { const cx = city.tower.x * S, cz = city.tower.y * S; for (let r = 18; r < 60; r += 2) for (let a = 0; a < 16; a++) { const x = cx + Math.sin(a / 16 * TAU) * r, z = cz + Math.cos(a / 16 * TAU) * r; if (roofAt(x, z) === 0 && roofAt(x + 1.5, z) === 0 && roofAt(x - 1.5, z) === 0 && roofAt(x, z + 1.5) === 0 && roofAt(x, z - 1.5) === 0) return { x, z }; } return { x: cx, z: cz + 12 }; })();
+const seldon = createSeldon({ THREE, scene, x: seldonSpot.x, z: seldonSpot.z, reduced });
+const ink = createInk(THREE); ink.toonify(scene); ink.outline(duel.group, .035); ink.outline(seldon.group, .018);
 // Wet street, level two (Baracus): glossy asphalt mirroring a neon horizon, lamp streaks, haze at the edge.
 ground.material = wetAsphalt(THREE, { map: ground.material.map, env: neonEnvironment(THREE), coarse });
 const wetStreets = createWetStreets({ THREE, scene, camera, glowTex, coarse, lamps: [
@@ -608,7 +612,7 @@ function animate(dt) {
   post.setPunch(reduced ? 0 : Math.min(.2, me.shake * .6));
   awningArt.render();
   const decorationDt = reduced ? 0 : dt, phase = reduced ? 0 : clock;
-  sky.update(clock); wetStreets.update(dt);
+  sky.update(clock); wetStreets.update(dt); seldon.update(dt, clock, me, say, note);
   P.position.set(me.x, me.y, me.z);
   { const turn = Math.atan2(Math.sin(me.yaw - me.face), Math.cos(me.yaw - me.face)); me.face += turn * Math.min(1, dt * 16); me.lean = lerp(me.lean, clamp(-turn * me.speed * .05, -.35, .35), Math.min(1, dt * 8)); }
   P.rotation.y = me.face;
@@ -685,7 +689,7 @@ cam.yaw = 0; me.yaw = Math.PI; cam.pitch = .22; animate(0.016); camera.position.
 $('#controls-hint').textContent = coarse ? 'Left thumb: run. Right thumb: look. JUMP twice to step on the sky. STEP: flash step. 赤光: red light (40 Àṣẹ). Full Àṣẹ: JUMP in the air to flare.' : 'WASD run · drag to look · Space jump, again to sky-step · Shift sprint · Q flash step · R red light · F cast · 1–3 art · G flare · Esc pause';
 renderHud();
 $('#begin-school').disabled = false; $('#begin').disabled = false; $('#begin').removeAttribute('aria-busy'); $('#begin').textContent = held.size ? `Run back in (${held.size}/13 held)` : 'Run in';
-window.__p = { get kata() { return { ...kata }; }, lightStrike, get kataContacts() { return kataContacts; }, get kataMastered() { return kataMastered; }, school, hero, inspect: () => ({ hero: hero.inspect(), calls: renderer.info.render.calls, triangles: renderer.info.render.triangles, streetLifeCalls: streetLife.drawCalls, cameraDistance: camera.position.distanceTo(target), cameraYaw: Math.atan2(camera.position.x-target.x,camera.position.z-target.z), post: post.enabled }), awning, duel, fireLaser, projectiles, castArt, lanterns, me, cam, city, jump, flashStep, redLight, flareUp, begin, set ase(v) { progress.ase = v; renderHud(); }, get ase() { return progress.ase; }, held, togglePause, threadObjs, take };
+window.__p = { seldon, get kata() { return { ...kata }; }, lightStrike, get kataContacts() { return kataContacts; }, get kataMastered() { return kataMastered; }, school, hero, inspect: () => ({ hero: hero.inspect(), calls: renderer.info.render.calls, triangles: renderer.info.render.triangles, streetLifeCalls: streetLife.drawCalls, cameraDistance: camera.position.distanceTo(target), cameraYaw: Math.atan2(camera.position.x-target.x,camera.position.z-target.z), post: post.enabled }), awning, duel, fireLaser, projectiles, castArt, lanterns, me, cam, city, jump, flashStep, redLight, flareUp, begin, set ase(v) { progress.ase = v; renderHud(); }, get ase() { return progress.ase; }, held, togglePause, threadObjs, take };
 
 progress.subscribe(() => { for (const o of threadObjs) o.grp.visible = !held.has(o.t.id); renderHud(); });
 
