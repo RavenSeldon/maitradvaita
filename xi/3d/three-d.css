@@ -75,3 +75,42 @@ body.duel .trial-door { display: none; }
 .three-d.post-on #stage::after { background: none; }
 
 @media(hover:hover) { .three-d .aura-arts small { display: none; } .three-d .aura-arts:hover small,.three-d .aura-arts:focus-within small { display: block; } }
+
+/* Phone: one destination row, a clear centre, and casting within thumb reach. */
+@media (max-width:640px) {
+  .three-d:not(.playing) .hud-top,.three-d:not(.playing) .hud-buttons,.three-d:not(.playing) .trial-door{visibility:hidden}
+  .three-d .hud-top{padding:calc(8px + var(--safe-t)) 10px 6px;gap:6px;align-items:center}
+  .three-d .hud-back,.three-d .hud-pause,.three-d .hud-duel{min-height:44px;display:inline-flex;align-items:center;justify-content:center;clip-path:none;border-radius:10px}
+  .three-d .hud-pause{min-width:44px}.three-d .hud-back{padding:0 10px;font-size:10px;letter-spacing:.06em}
+  .three-d .hud-right{align-items:center;gap:5px}.three-d .hud-threads{font-size:10px;padding:0 6px;border:0;background:transparent}
+  .three-d .hud-ase{border:0;background:transparent;padding:0 4px}.three-d .hud-ase i{width:30px}
+  .three-d .hud-duel{padding:0 8px;font-size:10px;letter-spacing:0}
+  .three-d .trial-door,.three-d .step-school-entry,.three-d .awning-invite{top:calc(62px + var(--safe-t));width:calc((100vw - 36px)/3);height:52px;min-height:44px;margin:0;padding:7px;box-shadow:none;background:#090e16df;border-radius:10px;border-width:1px;display:flex;align-items:center;justify-content:center;text-align:center}
+  .three-d .trial-door{left:10px;font-size:9px;line-height:1.4;color:#e9c689;border-color:#af855c55}
+  .three-d .step-school-entry{left:calc(10px + (100vw - 36px)/3 + 8px);font-size:9px;letter-spacing:.03em;line-height:1.4;border-color:#8ac7c055}
+  .three-d .step-school-entry small,.three-d .step-school-entry>span,.three-d .awning-invite small{display:none}
+  .three-d .awning-invite{left:auto;right:10px;border-color:#c68f9b55}.three-d .awning-invite span{font-size:13px;line-height:1.25;color:#ecd2d8}
+  .three-d .hud-district{top:calc(126px + var(--safe-t))}.three-d .hud-district strong{font-size:1.3rem}.three-d .hud-district span{font-size:.55rem}
+  .three-d .three-buttons{right:10px;bottom:calc(12px + var(--safe-b));gap:8px;grid-template-columns:54px 54px 72px}
+  .three-d .three-buttons .btn.small{width:54px;height:54px;border-radius:18px;box-shadow:0 5px 16px #0005;background:#0a101be8}
+  .three-d .three-buttons .btn.big{width:72px;height:72px;box-shadow:0 0 24px #d6b0c51b;background:radial-gradient(circle at 35% 25%,#d4aec527,#0a101bf0 80%)}
+  .three-d .aura-arts{right:10px;top:auto;bottom:calc(140px + var(--safe-b));width:196px;max-width:196px;gap:6px;background:none;border:0}
+  .three-d .aura-arts button{min-height:44px;border-radius:10px;border-color:#ad8a9c55;background:#0c0e19e8;font-size:9px;line-height:1.4;padding:6px}
+  .three-d .aura-arts small{display:none}
+  .three-d .toast{bottom:calc(198px + var(--safe-b));width:calc(100vw - 24px);font-size:11px;line-height:1.5;padding:10px 13px;box-shadow:none;border-radius:10px;clip-path:none}
+  .three-d .title-inner{padding:22px 18px;border-color:#bb95ae44;clip-path:none;border-radius:18px;background:linear-gradient(145deg,#17121eea,#080b13ed);box-shadow:0 16px 60px #0008}
+  .three-d .title-sub{font-size:12px;line-height:1.65;margin:14px 0 18px}.three-d .eyebrow{font-size:9px;letter-spacing:.15em}
+  .three-d .hint{font-size:10px;line-height:1.6}.three-d .fine{font-size:9px;line-height:1.6}
+  .three-d .begin{min-height:46px;border-radius:9px;clip-path:none;font-size:11px}.three-d .fine-link{min-height:44px;display:inline-flex;align-items:center}
+  .three-d .step-school{top:calc(62px + var(--safe-t));border-radius:12px;width:calc(100vw - 20px);left:10px}
+  .three-d .step-school-leave{width:44px;height:44px;flex:none}.three-d .step-school-finish button{min-height:44px}
+  body.duel .trial-door,body.duel .step-school-entry,body.duel .awning-invite{display:none}
+  .three-d .trial-door[hidden],.three-d .step-school-entry[hidden],.three-d .awning-invite[hidden]{display:none}
+}
+@media(max-width:640px){
+  .three-d .title .eyebrow{color:#b0e2e0}.three-d .title .begin{border-color:#b9d9e077;background:linear-gradient(110deg,#92d4d51c,#ca91b020);box-shadow:0 0 22px #96d8df0e}
+  .three-d .title .learn-entry{border-radius:9px;box-shadow:none}.three-d .hud-duel{color:#cee5ed;border-color:#8ab9c455}
+  .three-d .three-buttons #btn-step{border-color:#8ad9dc9c;box-shadow:inset 0 1px #d4ffff17,0 0 16px #74c7d015}
+  .three-d .three-buttons #btn-kata{border-color:#a0d8c677;box-shadow:inset 0 1px #e9fff11a}
+  .three-d .three-buttons .btn:active{transform:translateY(1px) scale(.97)}
+}

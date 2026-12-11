@@ -70,7 +70,7 @@ export function createRainArt(host, { reduced, coarse, onLost }) {
   const ripples = Array.from({length:3},(_,i)=>{const m=mesh(scene,new THREE.RingGeometry(1,1.015,64),new THREE.MeshBasicMaterial({color:LOOK.cyan,transparent:true,opacity:.22,side:THREE.DoubleSide,depthWrite:false}),[2,.025,-6]);m.rotation.x=-Math.PI/2;m.scale.setScalar(1+i*.5);return m;});
   const stepRing = mesh(scene,new THREE.RingGeometry(.7,.72,48),new THREE.MeshBasicMaterial({color:LOOK.rose,transparent:true,opacity:0,side:THREE.DoubleSide}),[-1.65,.03,4.4]);stepRing.rotation.x=-Math.PI/2;
   const post = createPost({THREE,renderer,scene,camera,coarse,reduced,preserveBlack:true});
-  function resize(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.position.set(camera.aspect<.8?5:10,camera.aspect<.8?6:6,camera.aspect<.8?22:18);camera.lookAt(0,1,-2);camera.updateProjectionMatrix();post.resize();}
+  function resize(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.fov=w<=600?44:48;camera.position.set(w<=600?1.5:10,w<=600?4.8:6,w<=600?14:18);camera.lookAt(0,1,-2);camera.updateProjectionMatrix();post.resize();}
   const lost=e=>{e.preventDefault();onLost();};renderer.domElement.addEventListener('webglcontextlost',lost);resize();
   return { resize, render({beat,elapsed,time,still}) {
     const quiet=reduced||still, t=quiet?0:time, e=quiet?1:elapsed;

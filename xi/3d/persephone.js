@@ -80,7 +80,7 @@ function groundTexture() {
   for (let i = 0; i < 100000; i++) { seed = (seed * 1664525 + 1013904223) >>> 0; const x = seed % c.width; seed = (seed * 1664525 + 1013904223) >>> 0; const y = seed % c.height; g.fillStyle = i % 2 ? '#c2c9d00c' : '#00000020'; g.fillRect(x,y,1,1); }
   const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = renderer.capabilities.getMaxAnisotropy(); return tex;
 }
-const ground = new THREE.Mesh(new THREE.PlaneGeometry(WORLD, WORLD), new THREE.MeshLambertMaterial({ map: groundTexture(), emissive: '#ffffff', emissiveIntensity: .0 }));
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(WORLD, WORLD), new THREE.MeshLambertMaterial({ color: '#707888', map: groundTexture(), emissive: '#ffffff', emissiveIntensity: .0 }));
 ground.material.emissiveMap = ground.material.map; ground.material.emissiveIntensity = .12;
 ground.rotation.x = -Math.PI / 2; ground.position.set(WORLD / 2, 0, WORLD / 2); scene.add(ground);
 const sea = new THREE.Mesh(new THREE.PlaneGeometry(2000, 2000), new THREE.MeshBasicMaterial({ color: '#040b24' })); sea.rotation.x = -Math.PI / 2; sea.position.set(WORLD / 2, -.05, WORLD / 2); scene.add(sea);
