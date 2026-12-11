@@ -90,7 +90,7 @@ test('the 3D city: Persephone page, vendored three.js with its licence, and shar
   assert.match(page, /persephone\.js/);
   assert.match(page, /id="nogl"/, '2D fallback when WebGL is missing');
   assert.ok(existsSync(new URL('vendor/three.min.js', root)) && existsSync(new URL('vendor/LICENSE-three.txt', root)));
-  assert.match(engine, /'xi\.ilu\.save\.v1'/, 'threads held in 3D are held in 2D');
+  assert.match(engine, /createProgress/, 'threads and Àṣẹ use the shared city wallet');
   assert.match(readFileSync(new URL('../src/app/expansions.js', root), 'utf8'), /\.\/xi\/3d\//, 'Room XI opens the 3D city too');
 });
 

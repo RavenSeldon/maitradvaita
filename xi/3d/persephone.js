@@ -1,3 +1,4 @@
+import { createProgress, paintAse } from '../progress.js';
 // ÌLÚ in three dimensions: Persephone (Baracus, 2026-12-10 †). First 3D slice of Expansion XI.
 // Ben: "#3D please #3rdPerson expansion … #DAUGHTERPERSEPHONE I CROWN YOU #CANON". The hero is an original
 // character drawn in code: a Black futurist heroine, red-light seams on black techwear, a cyan visor, locs tipped
@@ -19,7 +20,7 @@ import { mountStepSchool } from './step-school.js';
 import { createStepEffects } from './step-effects.js';
 import { freshKata, beginKata, advanceKata, currentKata, kataHits, KATA_MOVES } from './light-kata-state.js';
 import { createKataFX } from './light-kata-fx.js';
-import { createPost } from './look.js';
+import { createPost, createInk, createNightSky } from './look.js';
 import { projectSigils } from '../../src/app/project-sigils.js';
 
 const $ = s => document.querySelector(s);
@@ -29,14 +30,9 @@ const HSCALE = 4;                                     // building height units �
 const coarse = matchMedia('(pointer: coarse)').matches;
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const TAU = Math.PI * 2, clamp = (v, a, b) => Math.max(a, Math.min(b, v)), lerp = (a, b, k) => a + (b - a) * k;
-const SAVE_KEY = 'xi.ilu.save.v1';
-
-// ── Shared progress with the 2D city: threads held here are held there.
-let save = {};
-try { save = JSON.parse(localStorage.getItem(SAVE_KEY) || '{}'); } catch {}
-save.threads ||= [];
-const held = new Set(save.threads);
-const persist = () => { try { const cur = JSON.parse(localStorage.getItem(SAVE_KEY) || '{}'); localStorage.setItem(SAVE_KEY, JSON.stringify({ ...cur, threads: [...held], persephone: { ...(cur.persephone || {}), seen: true } })); } catch {} };
+const progress = createProgress(undefined, window);
+const held = progress.threads;
+const persist = () => progress.patch({ persephone: { ...progress.snapshot().persephone, seen: true } });
 
 // ── Renderer, or the honest fallback.
 let renderer;
@@ -54,12 +50,7 @@ const camera = new THREE.PerspectiveCamera(62, 1, .1, 600);
 scene.add(new THREE.HemisphereLight('#8799c4', '#211a22', 1.5));
 const moon = new THREE.DirectionalLight('#eadcca', 2.1); moon.position.set(-40, 80, 30); scene.add(moon);
 
-// A black, moving starfield for the rooftop view too; still under reduced motion.
-const skyPositions = []; let skySeed = 4711;
-const skyRandom = () => { skySeed = (skySeed * 1664525 + 1013904223) >>> 0; return skySeed / 4294967296; };
-for (let i = 0; i < 1600; i++) { const a = skyRandom() * TAU, y = .08 + skyRandom() * .92, r = Math.sqrt(1 - y * y) * 320; skyPositions.push(Math.cos(a) * r, y * 320, Math.sin(a) * r); }
-const skyGeo = new THREE.BufferGeometry(); skyGeo.setAttribute('position', new THREE.Float32BufferAttribute(skyPositions, 3));
-const sky = new THREE.Points(skyGeo, new THREE.PointsMaterial({ color: '#d8d6ff', size: .35, fog: false, toneMapped: false })); scene.add(sky);
+const sky = createNightSky({ THREE, scene, camera, reduced, coarse, radius: 320 });
 
 // ── Height map: every BUILD tile knows how tall it is. Collision and roofs both read it.
 const heightAt = new Float32Array(N * N);
@@ -282,16 +273,18 @@ for (let i = 0; i < RAIN_N; i++) { rainPos[i * 6] = Math.random() * 60 - 30; rai
 const me = { x: city.spawn.x * S, y: 0, z: city.spawn.y * S, vy: 0, vx: 0, vz: 0, yaw: -Math.PI / 2, face: -Math.PI / 2, onGround: true, airJumps: 0, speed: 0, step: 0, coyote: 0, jumpBuf: 0, airStep: false, chain: 0, chainT: 0, shake: 0, lean: 0 };
 const cam = { yaw: Math.PI / 2, pitch: .3, dist: innerWidth < innerHeight ? 10 : 8, fov: 62 };
 let loopFrame = null;
-let clock = 0, running = false, started = false, paused = false, last = 0, ase = 0, flare = 0, stepCd = 0, redCd = 0, hitstop = 0, district = '', toastT = 0, dash = null;
+let clock = 0, running = false, started = false, paused = false, last = 0, flare = 0, stepCd = 0, redCd = 0, hitstop = 0, district = '', toastT = 0, dash = null;
 const projectiles = []; let selectedArt = 0, castCooldown = 0;
 // ── 念戦 · the Nen battle (./emperor.js) and her laser. #NOGUNSALLOWED #LASERSMUST: light only.
 let laserCd = 0, laserPose = 0;
 let kata = freshKata(), kataContacts = 0, kataMastered = false;
 const duel = createDuel({ THREE, scene, S, U, N, PITCH, heightAt, glowTex, reduced, coarse, me, $,
   note: (...a) => note(...a), buzz: ms => buzz(ms), say: (...a) => say(...a), cutIn: (...a) => cutIn(...a), wave: (...a) => wave(...a),
-  gainAse: n => gainAse(n), getAse: () => ase, setAse: v => { ase = v; renderHud(); }, hitstop: t => { if (!reduced) hitstop = Math.max(hitstop, t); },
+  gainAse: n => gainAse(n), getAse: () => progress.ase, setAse: v => { progress.ase = v; renderHud(); }, hitstop: t => { if (!reduced) hitstop = Math.max(hitstop, t); },
   dashing: () => !!dash && !dash.knock, knock: (dx, dz) => { kata = freshKata(); kataContacts = 0; dash = { t: 0, dur: .2, dx: dx * .6, dz: dz * .6, col: '#ff2a3a', knock: true }; },
-  onWin: () => { try { const cur = JSON.parse(localStorage.getItem(SAVE_KEY) || '{}'); localStorage.setItem(SAVE_KEY, JSON.stringify({ ...cur, persephone: { ...(cur.persephone || {}), seen: true, emperor: true } })); } catch {} ase = 100; renderHud(); } });
+  onWin: () => { progress.patch({ persephone: { ...progress.snapshot().persephone, seen: true, emperor: true } }); progress.ase = 100; renderHud(); } });
+
+const ink = createInk(THREE); ink.toonify(scene); ink.outline(duel.group, .035);
 const laserMat = (color, opacity) => new THREE.MeshBasicMaterial({ color, transparent: true, opacity, blending: THREE.AdditiveBlending, depthWrite: false });
 const beamGeo = r => { const g = new THREE.CylinderGeometry(r, r, 1, 10, 1, true); g.translate(0, .5, 0); g.rotateX(Math.PI / 2); return g; };
 const laser = new THREE.Group(), laserCore = new THREE.Mesh(beamGeo(.08), laserMat('#fff0f0', 0)), laserGlow = new THREE.Mesh(beamGeo(.38), laserMat('#ff2a3a', 0));
@@ -301,14 +294,14 @@ const angD = (a, b) => Math.atan2(Math.sin(a - b), Math.cos(a - b));
 function fireLaser() {
   if (!started || paused || kata.active || laserCd > 0) return;
   const cost = flare > 0 ? 0 : 10;
-  if (ase < cost) { say('', '', '<b style="color:#ff2a3a">LASER</b>A line of light costs 10 Àṣẹ. Run a roof, sky-step, or hold a thread.', 2200); return; }
+  if (progress.ase < cost) { say('', '', '<b style="color:#ff2a3a">LASER</b>A line of light costs 10 Àṣẹ. Run a roof, sky-step, or hold a thread.', 2200); return; }
   let to = duel.laserTarget(), lantern = null;
   if (!to) {
     let bd = 46; for (const l of lanterns) { const lx = l.x * S, lz = l.y * S, d = Math.hypot(lx - me.x, lz - me.z); if (d < bd && Math.abs(angD(Math.atan2(lx - me.x, lz - me.z), me.yaw)) < .6) { bd = d; lantern = l; } }
     if (lantern) to = new THREE.Vector3(lantern.x * S, lantern.altitude, lantern.y * S);
     else { const fx = Math.sin(me.yaw), fz = Math.cos(me.yaw); let k = 1; while (k < 45 && hAt(me.x + fx * k, me.z + fz * k) <= me.y + 1.3) k += .5; to = new THREE.Vector3(me.x + fx * k, me.y + 1.3, me.z + fz * k); }
   }
-  me.yaw = Math.atan2(to.x - me.x, to.z - me.z); ase -= cost; laserCd = flare > 0 ? .15 : .3; laserPose = .35;
+  me.yaw = Math.atan2(to.x - me.x, to.z - me.z); progress.ase -= cost; laserCd = flare > 0 ? .15 : .3; laserPose = .35;
   const rx = Math.cos(me.yaw), rz = -Math.sin(me.yaw), from = new THREE.Vector3(me.x - rx * .36 + Math.sin(me.yaw) * .5, me.y + 1.45, me.z - rz * .36 + Math.cos(me.yaw) * .5);
   laser.position.copy(from); laser.lookAt(to); laser.scale.set(1, 1, from.distanceTo(to)); laser.userData.t = clock; laserHit.position.copy(to);
   wave(to.x, Math.max(0, to.y - 1.2), to.z, '#ff2a3a', 4);
@@ -335,7 +328,7 @@ lookEl.addEventListener('pointermove', e => { if (e.pointerId !== look.id) retur
 const lrel = e => { if (e.pointerId === look.id) look.id = null; };
 lookEl.addEventListener('pointerup', lrel); lookEl.addEventListener('pointercancel', lrel);
 const tap = (sel, fn) => $(sel).addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); fn(); });
-tap('#btn-jump', () => (ase >= 100 && flare <= 0 && !me.onGround) ? flareUp() : jump()); tap('#btn-step', () => flashStep()); tap('#btn-red', () => redLight()); tap('#btn-pause', () => togglePause());
+tap('#btn-jump', () => (progress.ase >= 100 && flare <= 0 && !me.onGround) ? flareUp() : jump()); tap('#btn-step', () => flashStep()); tap('#btn-red', () => redLight()); tap('#btn-pause', () => togglePause());
 $('#btn-art').addEventListener('click', () => { selectedArt = (selectedArt + 1) % ARTS.length; renderHud(); });
 $('#btn-cast').addEventListener('click', castArt);
 tap('#btn-laser', () => fireLaser()); tap('#btn-kata', () => lightStrike());
@@ -362,13 +355,12 @@ function renderHud() {
   $('#btn-kata').dataset.phase = kata.active ? kata.elapsed < km.windup ? 'windup' : kata.elapsed < km.windup + km.active ? 'strike' : 'recovery' : 'ready';
   $('#btn-art').textContent = `${selectedArt + 1} · ${art.name.toUpperCase()} ↻`;
   $('#btn-cast').textContent = `CAST · ${art.cost} ÀṢẸ`;
-  $('#btn-cast').setAttribute('aria-disabled', String(ase < art.cost || castCooldown > 0));
+  $('#btn-cast').setAttribute('aria-disabled', String(progress.ase < art.cost || castCooldown > 0));
   $('#art-cost').textContent = `${art.speed === 800 ? 'Fast spark' : art.speed === 420 ? 'Medium pulse' : 'Slow disc'} · aim at the floating lanterns. Misses cost. F cast · 1–3 choose.`;
-  $('#ase').setAttribute('aria-valuenow', String(Math.round(ase)));
+  paintAse($('#ase'), progress.ase, { flare });
   $('#threads-count').textContent = `${held.size} / 13`;
-  $('#ase b').style.width = (flare > 0 ? flare / 10 * 100 : ase) + '%'; $('#ase').classList.toggle('full', ase >= 100 && flare <= 0);
-  $('#btn-red').classList.toggle('ready', ase >= 40 && redCd <= 0);
-  const jb = $('#btn-jump'); const fl = ase >= 100 && flare <= 0; jb.classList.toggle('flare', fl); jb.textContent = fl && !me.onGround ? 'ÀṢẸ!' : 'JUMP';
+  $('#btn-red').classList.toggle('ready', progress.ase >= 40 && redCd <= 0);
+  const jb = $('#btn-jump'); const fl = progress.ase >= 100 && flare <= 0; jb.classList.toggle('flare', fl); jb.textContent = fl && !me.onGround ? 'ÀṢẸ!' : 'JUMP';
 }
 function cutIn(kicker, name, gloss, col) { const el = $('#cutin'); el.style.setProperty('--cut', col); el.querySelector('small').textContent = kicker; el.querySelector('strong').textContent = name; el.querySelector('em').textContent = gloss; el.classList.remove('on'); void el.offsetWidth; el.classList.add('on'); }
 function showDistrict(id) { const d = DISTRICTS[id]; $('#district').textContent = d.name; $('#district-line').textContent = d.line; const box = $('#district').parentElement; box.classList.remove('on'); void box.offsetWidth; box.classList.add('on'); }
@@ -385,9 +377,9 @@ for (let i = 0; i < 3; i++) {
 }
 function castArt() {
   if (!started || paused || !running || kata.active) return;
-  const art = ARTS[selectedArt], result = launchArt(art, { x: me.x / S, y: me.z / S }, Math.atan2(Math.cos(me.yaw), Math.sin(me.yaw)), ase, castCooldown);
-  if (!result) { if (ase < art.cost) say('', '', `${art.name} needs ${art.cost} Àṣẹ. Run a roof, sky-step, or hold a thread to refill.`, 2200); return; }
-  ase = result.charge; castCooldown = result.cooldown; result.projectile.altitude = me.y + 1.2; projectiles.push(result.projectile);
+  const art = ARTS[selectedArt], result = launchArt(art, { x: me.x / S, y: me.z / S }, Math.atan2(Math.cos(me.yaw), Math.sin(me.yaw)), progress.ase, castCooldown);
+  if (!result) { if (progress.ase < art.cost) say('', '', `${art.name} needs ${art.cost} Àṣẹ. Run a roof, sky-step, or hold a thread to refill.`, 2200); return; }
+  progress.ase = result.charge; castCooldown = result.cooldown; result.projectile.altitude = me.y + 1.2; projectiles.push(result.projectile);
   const mesh = new THREE.Mesh(artGeometry[art.id], artMaterial[art.id]); scene.add(mesh); artMeshes.set(result.projectile, mesh);
   renderHud(); note(art.speed, .12, 'sine', .03);
 }
@@ -409,9 +401,9 @@ function updateArts(dt) {
 // Light kata: contact uses the same phase clock as the visible choreography.
 function lightStrike() {
   if (!started || paused || !running || dash || !me.onGround || (duel.active() && !duel.fighting())) return;
-  const next = beginKata(kata, ase);
+  const next = beginKata(kata, progress.ase);
   if (!next) { if (!kata.active) say('LIGHT KATA', '#a4f5ed', 'Build Àṣẹ with flash steps. Palm 8 → Elbow 10 → Crescent 14. J / LIGHT; let each strike recover. Misses still cost.', 4200); return; }
-  kata = next.state; ase = next.charge;
+  kata = next.state; progress.ase = next.charge;
   if (duel.fighting()) me.yaw = Math.atan2(duel.E.x-me.x,duel.E.z-me.z);
   me.face = me.yaw; me.vx *= .25; me.vz *= .25;
   note(240+kata.stage*110,.12,'triangle',.025);renderHud();
@@ -441,7 +433,7 @@ function updateKata(dt) {
 }
 
 // ── Moves.
-const gainAse = n => { if (flare <= 0) ase = Math.min(100, ase + n); };
+const gainAse = n => { if (flare <= 0) progress.ase = Math.min(100, progress.ase + n); };
 function jump() {
   if (!started || paused || kata.active) return;
   if (!me.onGround && me.coyote <= 0 && me.airJumps <= 0) { me.jumpBuf = .14; return; }
@@ -470,8 +462,8 @@ function flashStep() {
 }
 function redLight() {
   if (!started || paused || kata.active || redCd > 0) return;
-  if (ase < 40 && flare <= 0) { say('', '', '<b style="color:#ff2a3a">赤光</b>Red light needs 40 Àṣẹ. Run the roofs, take the threads.', 2400); return; }
-  if (flare <= 0) ase -= 40;
+  if (progress.ase < 40 && flare <= 0) { say('', '', '<b style="color:#ff2a3a">赤光</b>Red light needs 40 Àṣẹ. Run the roofs, take the threads.', 2400); return; }
+  if (flare <= 0) progress.ase -= 40;
   const d = moveDir() || { x: Math.sin(me.yaw), z: Math.cos(me.yaw) }, L = Math.hypot(d.x, d.z) || 1, dx = d.x / L, dz = d.z / L;
   me.yaw = Math.atan2(dx, dz); const len = 30;
   dash = { from: { x: me.x, z: me.z }, t: 0, dur: .16, dx: dx * len, dz: dz * len, col: '#ff2a3a', red: { x: me.x, y: me.y + 1.2, z: me.z } };
@@ -480,8 +472,8 @@ function redLight() {
   note(196, .3, 'sawtooth', .03); note(392, .35, 'square', .02, .04); buzz([15, 20, 30]);
 }
 function flareUp() {
-  if (!started || paused || kata.active || ase < 100 || flare > 0) return;
-  flare = 10; ase = 0; me.vy = Math.max(me.vy, 14); me.onGround = false; me.airJumps = 2; hitstop = reduced ? 0 : .14; cam.fov = 80;
+  if (!started || paused || kata.active || progress.ase < 100 || flare > 0) return;
+  flare = 10; progress.ase = 0; me.vy = Math.max(me.vy, 14); me.onGround = false; me.airJumps = 2; hitstop = reduced ? 0 : .14; cam.fov = 80;
   wave(me.x, me.y, me.z, '#f2c46d', 30); wave(me.x, me.y, me.z, '#ff2a3a', 22);
   for (const w of walkers) if (Math.hypot(w.x - me.x, w.z - me.z) < 30) w.dance = 3 + Math.random() * 2;
   cutIn('FLARE · PERSEPHONE', 'ÀṢẸ · 言出法随', 'Blue inside, red outside, gold all through.', '#f2c46d');
@@ -496,7 +488,7 @@ function begin() {
   resume();
 }
 function resume() { school?.tick({ paused: false }); if (running) return; running = true; last = performance.now(); loopFrame = requestAnimationFrame(loop); }
-function pause() { school?.tick({ paused: true }); running = false; cancelAnimationFrame(loopFrame); loopFrame = null; }
+function pause() { progress.flush(); school?.tick({ paused: true }); running = false; cancelAnimationFrame(loopFrame); loopFrame = null; }
 function togglePause(force) { if (!started) return; paused = force ?? !paused; $('#pause').hidden = !paused; if (paused) pause(); else resume(); }
 document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); else if (started && !paused) resume(); });
 
@@ -609,7 +601,7 @@ function animate(dt) {
   post.setPunch(reduced ? 0 : Math.min(.2, me.shake * .6));
   awningArt.render();
   const decorationDt = reduced ? 0 : dt, phase = reduced ? 0 : clock;
-  sky.position.set(me.x, 0, me.z); sky.rotation.y = phase * .001;
+  sky.update(clock);
   P.position.set(me.x, me.y, me.z);
   { const turn = Math.atan2(Math.sin(me.yaw - me.face), Math.cos(me.yaw - me.face)); me.face += turn * Math.min(1, dt * 16); me.lean = lerp(me.lean, clamp(-turn * me.speed * .05, -.35, .35), Math.min(1, dt * 8)); }
   P.rotation.y = me.face;
@@ -618,15 +610,15 @@ function animate(dt) {
   cityDetail.update({ time: clock, dt, player: me });
   { const d = moveDir() || { x: Math.sin(me.yaw), z: Math.cos(me.yaw) }, n = Math.hypot(d.x, d.z)||1; stepEffects.update({ dt, player: me, floor: roofAt(me.x,me.z), training: school?.active && !school.state.finished && !paused, aim: { x:d.x/n, z:d.z/n }, blocked: blockedAt, reach: (flare>0?19:13)*(me.chainT>0&&me.chain===2?1.35:1) }); }
   const pulse = 1 + Math.sin(phase * 3) * .15;
-  auraLight.intensity = (flare > 0 ? 50 : 1 + ase * .05) * pulse; auraLight.color.set(flare > 0 ? '#f2c46d' : dash?.red ? '#ff2a3a' : '#e9b9ce');
+  auraLight.intensity = (flare > 0 ? 50 : 1 + progress.ase * .05) * pulse; auraLight.color.set(flare > 0 ? '#f2c46d' : dash?.red ? '#ff2a3a' : '#e9b9ce');
   // Aura particles spiral up from her feet.
-  const level = flare > 0 ? 1.6 : .06 + ase / 200;
+  const level = flare > 0 ? 1.6 : .06 + progress.ase / 200;
   for (let i = 0; i < AURA_N; i++) {
     auraLife[i] += decorationDt * (.5 + level * .6); if (auraLife[i] > 1) { auraLife[i] -= 1; auraSeed[i] = Math.random() * TAU; }
     const l = auraLife[i], a = auraSeed[i] + l * 4 * (i % 2 ? 1 : -1), r = (i % 4 < 1 ? .35 : .7) * (1 + level * .6) * (1 - l * .4);
     auraPos[i * 3] = me.x + Math.cos(a) * r; auraPos[i * 3 + 1] = me.y + l * (2.4 + level * 2.2); auraPos[i * 3 + 2] = me.z + Math.sin(a) * r;
   }
-  auraGeo.attributes.position.needsUpdate = true; aura.visible = flare > 0 || Boolean(dash) || kata.active || ase >= 70; auraMat.size = .07 + level * .11; auraMat.opacity = dash ? .4 : flare > 0 ? .6 : kata.active ? .35 : .08 + ase / 400;
+  auraGeo.attributes.position.needsUpdate = true; aura.visible = flare > 0 || Boolean(dash) || kata.active || progress.ase >= 70; auraMat.size = .07 + level * .11; auraMat.opacity = dash ? .4 : flare > 0 ? .6 : kata.active ? .35 : .08 + progress.ase / 400;
   pillar.material.opacity = flare > 0 ? (.05 + Math.sin(clock * 10) * .015) * Math.min(1, flare / 1.5) : 0;
   for (const g of ghosts) { const age = clock - g.userData.t; g.userData.mat.opacity = age < .45 ? (reduced ? .05 : .14) * (1 - age / .45) : 0; }
   for (const w of waves) { const age = clock - w.userData.t; if (age < .7) { const k = age / .7, sz = (w.userData.size || 14) * (.15 + k); w.scale.set(sz, sz, sz); w.material.opacity = 1 - k; } else w.material.opacity = 0; }
@@ -686,4 +678,8 @@ cam.yaw = 0; me.yaw = Math.PI; cam.pitch = .22; animate(0.016); camera.position.
 $('#controls-hint').textContent = coarse ? 'Left thumb: run. Right thumb: look. JUMP twice to step on the sky. STEP: flash step. 赤光: red light (40 Àṣẹ). Full Àṣẹ: JUMP in the air to flare.' : 'WASD run · drag to look · Space jump, again to sky-step · Shift sprint · Q flash step · R red light · F cast · 1–3 art · G flare · Esc pause';
 renderHud();
 $('#begin-school').disabled = false; $('#begin').disabled = false; $('#begin').removeAttribute('aria-busy'); $('#begin').textContent = held.size ? `Run back in (${held.size}/13 held)` : 'Run in';
-window.__p = { get kata() { return { ...kata }; }, lightStrike, get kataContacts() { return kataContacts; }, get kataMastered() { return kataMastered; }, school, hero, inspect: () => ({ hero: hero.inspect(), calls: renderer.info.render.calls, triangles: renderer.info.render.triangles, streetLifeCalls: streetLife.drawCalls, cameraDistance: camera.position.distanceTo(target), cameraYaw: Math.atan2(camera.position.x-target.x,camera.position.z-target.z), post: post.enabled }), awning, duel, fireLaser, projectiles, castArt, lanterns, me, cam, city, jump, flashStep, redLight, flareUp, begin, set ase(v) { ase = v; renderHud(); }, get ase() { return ase; }, held, togglePause, threadObjs, take };
+window.__p = { get kata() { return { ...kata }; }, lightStrike, get kataContacts() { return kataContacts; }, get kataMastered() { return kataMastered; }, school, hero, inspect: () => ({ hero: hero.inspect(), calls: renderer.info.render.calls, triangles: renderer.info.render.triangles, streetLifeCalls: streetLife.drawCalls, cameraDistance: camera.position.distanceTo(target), cameraYaw: Math.atan2(camera.position.x-target.x,camera.position.z-target.z), post: post.enabled }), awning, duel, fireLaser, projectiles, castArt, lanterns, me, cam, city, jump, flashStep, redLight, flareUp, begin, set ase(v) { progress.ase = v; renderHud(); }, get ase() { return progress.ase; }, held, togglePause, threadObjs, take };
+
+progress.subscribe(() => { for (const o of threadObjs) o.grp.visible = !held.has(o.t.id); renderHud(); });
+
+for (const door of document.querySelectorAll('.rain-door')) for (const type of ['keydown', 'keyup']) door.addEventListener(type, e => e.stopPropagation());

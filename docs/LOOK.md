@@ -7,8 +7,8 @@
 | Export | What it gives you | Cost |
 |---|---|---|
 | `createPost({ THREE, renderer, scene, camera, coarse, onLinear })` | Neon bloom at 1/4 and 1/8 resolution, ACES tone curve, a violet-shadow / amber-highlight grade, vignette, a breath of edge colour split, fine grain. `render()` replaces `renderer.render(scene, camera)`; call `resize()` after `renderer.setSize`. `setPunch(0–1)` briefly pushes the bloom for hits. | 1 full-res scene target (4× MSAA on desktop, none on touch) and 8 tiny passes. |
-| `createInk(THREE)` → `{ toonify(root), outline(root, thickness), ramp }` | Swaps Lambert/Standard materials for three-step toon shading; adds inverted-hull ink outlines (a black shell pushed out along normals, drawn from behind). Use about 0.02 for a person, 0.1 for a colossus. `ramp` is the shared gradient map for your own `MeshToonMaterial`s. | One extra draw per outlined mesh. |
-| `createNightSky({ THREE, scene, camera, reduced })` | A sky dome that follows the camera: deep violet zenith, magenta horizon, a moon behind slow cloud lit from below by the city. `update(clock)` each frame. It sets `scene.background = null`. | One sphere. |
+| `createInk(THREE)` → `{ toonify(root), outline(root, thickness), ramp }` | Swaps Lambert/Standard materials for four-step toon shading; adds inverted-hull ink outlines (a black shell pushed out along normals, drawn from behind). Use about 0.02 for a person, 0.1 for a colossus. `ramp` is the shared gradient map for your own `MeshToonMaterial`s. | One extra draw per outlined mesh. |
+| `createNightSky({ THREE, scene, camera, reduced })` | Black sky with a seeded field of stars following the camera. `update(clock)` each frame. Optional `clouds: true` selects the earlier coloured dome. | One sphere. |
 | `createRibbon(THREE, scene, color, segs, width)` | A trailing ribbon of light (Persephone's red scarf). `update(anchorWorldPos, dt, droop)` each frame. | One small mesh. |
 | `createLook(ctx)` | The rooftop city's full set: the kit above plus North Shore mountains, a far skyline, setback towers, roof tanks/antennas with blinking red aviation lights, and wet-street neon streaks. Specific to `persephone.js`. | |
 
@@ -32,7 +32,7 @@ The one trap: with the post pass on, the scene is drawn into a **linear HDR** ta
 - Otherwise it watches frame times and switches itself off once if most frames take longer than about 38 ms.
 - Reduced motion stops cloud drift and blinking.
 
-## Wiring it into the rooftop view (held back on purpose)
+## Historical integration note · before the rebuild
 
 When this landed, Astra had a large uncommitted pass on `persephone.js` in progress (`hero.js`, `city-detail.js`, `street-life.js`, Step School). So `persephone.js` is **not** changed by this commit; the kit is opt-in. To switch it on there, after the scene, towers and duel exist:
 
@@ -46,10 +46,37 @@ looks.toonify(duel.group); looks.outline(duel.group, .12);   // hero.js already 
 
 and give `towerMat` a `linearOut` uniform with `if (linearOut > .5) col = pow(col, vec3(2.2));` at the end of its fragment shader. Name the handle `looks`, not `look`: `look` is already the camera-drag state. Two overlaps to choose between, not both: `createLook` adds roof clutter and setback towers (the setbacks write into `heightAt`, so they are walkable), while `city-detail.js` decorates façades and promises not to change heights. Use the post pass and sky from here with Astra's city detail, or drop `createLook`'s setbacks. The tested integration I used is kept outside the repo as a patch.
 
-## What I did not touch
+## Original kit scope · superseded by the coherence pass below
 
 Astra's street renderer (`xi/third-person.js`), `xi/battle/`, `xi/awning/` and the Dojo are unchanged. If you want them on the same look, the three lines above are the whole job; happy to do it on request.
 
 ## Rooftop integration · Codex
 
 The rooftop renderer now uses `createPost` directly alongside the new hero and city-detail modules. `preserveBlack: true` keeps the authored black starfield, removes edge colour splitting and shadow tint, and restrains grain; `reduced: true` disables grain. The original sky dome and extra roof geometry remain opt-in. The tower shader converts its display colours for the linear target. Existing `?lofi`, `?hifi` and adaptive fallback remain.
+
+## Coherence pass · Codex · 10 December 2026
+
+Baseline first: rebuild `9513b3c` is committed, main's Pages run `48678425967` succeeded, and its 198 tests/build passed before this pass began. **Ben pushes.** Subsequent commits are local handoffs, not deployments or CANON acceptance.
+
+The shared default sky is now **black with seeded moving stars**. `clouds: true` explicitly selects the older violet/cloud dome. This preserves Ben's black-sky instruction. Street 3D, Leto's Trial and the rooftop/duel use the same `createNightSky`, ink ramp and adaptive post pass. The Canvas Dojo imports `LOOK` and `drawNightSky` from the same kit: flat cel colours and ink, with its existing light effects; it does not load Three or simulate an HDR post pipeline. Its breath and guard-charge rules are unchanged.
+
+```js
+import { createInk, createNightSky, createPost } from './look.js';
+const ink = createInk(THREE); ink.toonify(character); ink.outline(character, .02);
+const sky = createNightSky({ THREE, scene, camera, coarse, reduced });
+const post = createPost({ THREE, renderer, scene, camera, coarse, reduced, preserveBlack: true });
+// frame: sky.update(time); post.render();  resize: renderer.setSize(w, h); post.resize();
+// teardown: post.dispose(); dispose the scene's geometry, materials and textures.
+```
+
+Consolidations:
+- The hero's four-band ramp is the shared ramp. Keep its authored silhouette shells; don't add duplicate outlines. Fixed the kit's `NormalBlending` check, which formerly skipped ordinary meshes, and made repeated outline calls idempotent. The duel now receives actual ink.
+- Removed the two separate city star generators. The Canvas Dojo uses the same seeded sky/palette without another renderer. `xi/vendor/three.min.js` remains the sole Three distribution, with its MIT licence.
+- `xi/progress.js` owns the single city Àṣẹ balance, thread set, save key and meter painting. `/xi/` (both views), `/xi/3d/` and the rooftop duel use it. Old saves migrate with zero Àṣẹ; new saves retain the current 0–100 balance. Collection merges preserve threads from other tabs. Storage events reconcile open tabs; reset is explicit. Writes are coalesced to 250 ms and flushed when hidden/leaving. A flare no longer disguises its countdown as a refilled Àṣẹ bar.
+- The Dojo's **breath** and Leto's finite trial **practice charge** remain bounded encounter resources, not extra city wallets. Restarting practice cannot refill city Àṣẹ. The trial labels that distinction. No move costs, laser attacks, vows, physical collisions or claim-acceptance states changed.
+
+Verification: 202 unit tests and static build pass; browser street/rooftop checks cover all three projectile costs, pause, lantern contact, double jump and shared threads. Further scene/layout checks are recorded with the final handoff. No real-device performance certification is implied.
+
+The shared cel material caps reflected light below the bright-pass threshold while preserving emissive light, so skin and clothing do not bloom like neon. It is used by Persephone, the shared ink conversion and After the Rain. Existing custom light shaders remain explicitly luminous.
+
+Final local checks also passed shared-wallet navigation in both directions, phone HDR Trial/overhead switching, the Canvas Dojo, and the original lagoon vignette on Chromium/WebKit. The vignette handoff is [AFTER-THE-RAIN.md](AFTER-THE-RAIN.md). Full physics and claim records remain the existing implementations; this pass consolidates presentation and city resources.

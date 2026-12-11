@@ -114,7 +114,7 @@ export function createDuel(ctx) {
   const D = { state: 'idle', hp: 1, hearts: 3, t: 0, invuln: 0, next: 0, queue: [], phase: 1, rise: 0, skyK: 0, flash: 0, won: false, target: null };
   // A target the shared aura arts can hit: the seat is a tall column, so it meets any height they fly at.
   D.target = { x: E.x / S, y: E.z / S, radius: 3.2 / S, get altitude() { return me.y + 1.2; }, until: 0, hits: 0, emperor: true };
-  const fog0 = scene.fog.color.clone(), bg0 = (scene.background || new THREE.Color('#010103')).clone(), FOG_D = new THREE.Color('#1c1003'), BG_D = new THREE.Color('#0a0502');
+  const fog0 = scene.fog.color.clone(), FOG_D = new THREE.Color('#1c1003');
   const hud = $('#duel-hud'), bar = $('#duel-bar b'), heartsEl = $('#duel-hearts'), endEl = $('#duel-end'), flashEl = $('#duel-flash'), titleEl = $('#duel-title');
 
   function renderHud() {
@@ -206,7 +206,7 @@ export function createDuel(ctx) {
     if (P !== D.phase) {
       D.phase = P; D.queue = []; D.next = 1.6; renderHud(); ctx.hitstop(.22);
       if (P === 2) ctx.cutIn('ỌBA AYÉRAYÉ · SECOND BREATH', 'THE EYES OPEN', 'He has seen you. He keeps looking.', '#f2c46d');
-      else ctx.cutIn('ỌBA AYÉRAYÉ · THIRD BREATH', 'EVERY THREAD AT ONCE', 'The sky goes gold. Run your own road.', '#ff2a3a');
+      else ctx.cutIn('ỌBA AYÉRAYÉ · THIRD BREATH', 'EVERY THREAD AT ONCE', 'The edges go gold. Run your own road.', '#ff2a3a');
       ctx.note(55, 1.8, 'sawtooth', .05); ctx.buzz([80, 40, 120]);
     }
     if (D.hp <= 0) end(true);
@@ -256,7 +256,7 @@ export function createDuel(ctx) {
     for (let i = 0; i < SN; i++) { if (sLife[i] > 0) { sLife[i] -= dt; sVel[i * 3 + 1] -= 20 * dt; for (let k = 0; k < 3; k++) sPos[i * 3 + k] += sVel[i * 3 + k] * dt; if (sLife[i] <= 0) sPos[i * 3 + 1] = -99; } }
     sGeo.attributes.position.needsUpdate = true;
     const on = active(); D.skyK = lerp(D.skyK, on ? (D.phase === 3 && D.state === 'fight' ? 1 : .7) : 0, Math.min(1, dt * 1.5));
-    scene.fog.color.copy(fog0).lerp(D.phase === 3 && on ? new THREE.Color('#2a0a06') : FOG_D, D.skyK); scene.background?.copy(bg0).lerp(BG_D, D.skyK);
+    scene.fog.color.copy(fog0).lerp(D.phase === 3 && on ? new THREE.Color('#2a0a06') : FOG_D, D.skyK); scene.background?.set('#000000');
     if (!on) return;
     const ph = reduced ? 0 : clock;
     // Rising from under the water, then seated, breathing very slowly.

@@ -1,3 +1,4 @@
+import { createProgress, paintAse } from './progress.js';
 // ÌLÚ, the city under the palace. Expansion XI, first playable slice (Baracus, 2026-12-10 †; working title).
 // An original top-down neon crime-world: walk the Long Street, ask a driver nicely for their ride, hold the
 // thirteen threads, outrun the Wardens or stand still until the wheel forgets you. The genre and the rain are
@@ -28,7 +29,7 @@ const city = generateCity();
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const coarse = matchMedia('(pointer: coarse)').matches;
 const TAU = Math.PI * 2, clamp = (v, a, b) => Math.max(a, Math.min(b, v)), wrap = a => Math.atan2(Math.sin(a), Math.cos(a));
-const SAVE_KEY = 'xi.ilu.save.v1';
+const progress = createProgress(undefined, window);
 let thirdPerson = null, view3d = false, awning = null;
 const projectiles = []; let selectedArt = 0, castCooldown = 0;
 const worldInput = (x, y) => view3d ? thirdPerson.move(x, y) : { x, y };
@@ -57,10 +58,10 @@ const SHOUTS = ['Olúwa ò!', 'Eyes up!', 'Ah-ah!', 'Easy, star child!', 'Whoa!'
 
 // ── Saved progress (only threads held and jobs done; nothing personal).
 let save = { threads: [], jobs: [], ending: false, golden: false, rank: 0, ledger: {}, vow: 'none', seen: [] };
-try { save = { ...save, ...JSON.parse(localStorage.getItem(SAVE_KEY) || '{}') }; } catch {}
+save = { ...save, ...progress.snapshot() };
 save.ledger = { asked: 0, bumps: 0, nearMisses: 0, wheels: 0, stillpoints: 0, ...save.ledger };
 const tally = k => { save.ledger[k] = (save.ledger[k] || 0) + 1; persist(); };
-const persist = () => { try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch {} };
+const persist = () => { const { jobs, ending, golden, rank, ledger, vow, seen } = save; progress.patch({ jobs, ending, golden, rank, ledger, vow, seen }); };
 
 // ── Glow sprites: radial gradients painted once, stamped many times with 'lighter'.
 const glowCache = new Map();
@@ -95,12 +96,12 @@ fetch('../data.json').then(r => r.ok ? r.json() : null).then(d => { for (const n
 let W = 0, H = 0, dpr = 1, running = false, started = false, last = 0, time = 0, frame = 0, loopFrame = null;
 const cam = { x: city.spawn.x, y: city.spawn.y, zoom: 1, shake: 0 };
 const player = { x: city.spawn.x, y: city.spawn.y, a: -Math.PI / 2, car: null, step: 0, r: 7 };
-let ase = 0, flare = 0, dashCd = 0, dance = 0, boost = 0, hitstop = 0, impact = 0, speedFx = 0, stillCharge = 0, chain = [], cutinT = 0;
+let flare = 0, dashCd = 0, dance = 0, boost = 0, hitstop = 0, impact = 0, speedFx = 0, stillCharge = 0, chain = [], cutinT = 0;
 const ghosts = [];
 let crownHour = 0, whisper = null, whisperAt = 40 + Math.random() * 40;
 const trail = [], skids = [];
 let dojoOpen = false, heat = 0, calmFor = 0, caught = 0, stillFor = 0, district = '', job = null, borrowed = 0, radio = 0, radioLine = 0, radioAt = 0, wheelAt = -99;
-const threadsHeld = new Set(save.threads);
+const threadsHeld = progress.threads;
 const cars = [], walkers = [], drones = [];
 
 function makeCar(type, x, y, a, npc) {
@@ -215,11 +216,11 @@ $('#radio').addEventListener('click', () => nextStation());
 $('#begin').addEventListener('click', () => begin());
 $('#resume').addEventListener('click', () => togglePause(false));
 $('#sound').addEventListener('click', e => { soundOn = !soundOn; e.currentTarget.setAttribute('aria-pressed', String(soundOn)); e.currentTarget.textContent = soundOn ? 'Sound: on' : 'Sound: off'; if (!soundOn) radioSet.stop(); });
-$('#again').addEventListener('click', () => { save = { threads: [], jobs: [], ending: false }; persist(); location.reload(); });
+$('#again').addEventListener('click', () => { progress.reset(); location.reload(); });
 $('#map').addEventListener('click', () => toggleMap(false));
 $('#thread-card').addEventListener('click', () => { hud.card.classList.remove('on'); });
 $('#ending-stay').addEventListener('click', () => { $('#ending').hidden = true; resume(); setTimeout(checkRank, 800); if (save.ending && !save.golden) setTimeout(() => say('leto', 'Thirteen was the bait. There is a fourteenth, and it is on no map. Ask the water. Bring something that floats.', 8000), 2600); });
-$('#ending-again').addEventListener('click', () => { save = { threads: [], jobs: [], ending: false }; persist(); location.reload(); });
+$('#ending-again').addEventListener('click', () => { progress.reset(); location.reload(); });
 
 function begin() {
   if (started) return;
@@ -251,7 +252,7 @@ function renderLedger() {
   </ul>`;
 }
 function resume() { if (running) return; running = true; last = performance.now(); if (player.car && STATIONS[radioSet.station].bpm) radioSet.start(); loopFrame = requestAnimationFrame(loop); }
-function pause() { running = false; cancelAnimationFrame(loopFrame); loopFrame = null; radioSet.stop(); }
+function pause() { progress.flush(); running = false; cancelAnimationFrame(loopFrame); loopFrame = null; radioSet.stop(); }
 let paused = false;
 function togglePause(force) {
   if (!started) return;
@@ -291,27 +292,27 @@ function leaveCar() {
 }
 // ── Àṣẹ: joy in, speed and light out.
 const JOY = ['Àṣẹ!', 'Okay, okay, I see you!', 'Again!', 'The street said yes!', 'Who taught you that?', 'E dey sweet!', 'Rain can’t stop this.'];
-function gainAse(n, kind = 'joy') { if (flare > 0) return; const v = vowById(save.vow); ase = Math.min(100, ase + n * (kind === 'answer' ? v.answerGain : v.gain)); }
+function gainAse(n, kind = 'joy') { if (flare > 0) return; const v = vowById(save.vow); progress.ase = Math.min(100, progress.ase + n * (kind === 'answer' ? v.answerGain : v.gain)); }
 function renderArt() {
   const art = ARTS[selectedArt];
   $('#btn-art').textContent = `${selectedArt + 1} · ${art.name.toUpperCase()} ↻`;
   $('#btn-art').setAttribute('aria-label', `${art.name}: ${art.description}. Select the next aura art.`);
   $('#btn-cast').textContent = `CAST · ${art.cost} ÀṢẸ`;
-  $('#btn-cast').setAttribute('aria-disabled', String(ase < art.cost || castCooldown > 0 || !!player.car));
+  $('#btn-cast').setAttribute('aria-disabled', String(progress.ase < art.cost || castCooldown > 0 || !!player.car));
   $('#art-cost').textContent = `${art.description}. Misses cost; casting draws attention. F casts · 1–3 choose.`;
 }
 function castArt() {
   if (!started || paused || !running) return;
   if (player.car) { say('', 'Step out of the ride to cast.', 1800); return; }
-  const art = ARTS[selectedArt], result = launchArt(art, player, player.a, ase, castCooldown);
-  if (!result) { if (ase < art.cost) say('', `${art.name} costs ${art.cost} Àṣẹ. Dance, find a thread, or breathe at a stillpoint to refill.`, 2400); return; }
-  ase = result.charge; castCooldown = result.cooldown; projectiles.push(result.projectile);
+  const art = ARTS[selectedArt], result = launchArt(art, player, player.a, progress.ase, castCooldown);
+  if (!result) { if (progress.ase < art.cost) say('', `${art.name} costs ${art.cost} Àṣẹ. Dance, find a thread, or breathe at a stillpoint to refill.`, 2400); return; }
+  progress.ase = result.charge; castCooldown = result.cooldown; projectiles.push(result.projectile);
   addHeat(.2, 'aura'); renderAse(); note(art.speed, .13, 'sine', .025); buzz(8);
 }
 function renderAse() {
   renderArt();
-  hudX.aseBar.style.width = (flare > 0 ? flare / vowById(save.vow).flare * 100 : ase) + '%'; hudX.ase.setAttribute('aria-valuenow', String(Math.round(ase)));
-  const full = ase >= 100 && flare <= 0; hudX.ase.classList.toggle('full', full); hudX.dash.classList.toggle('ready', full);
+  paintAse(hudX.ase, progress.ase, { flare, bar: hudX.aseBar });
+  const full = progress.ase >= 100 && flare <= 0; hudX.ase.classList.toggle('full', full); hudX.dash.classList.toggle('ready', full);
   hudX.dash.textContent = full ? 'ÀṢẸ!' : player.car ? 'BOOST' : 'STEP';
 }
 function startDance() {
@@ -323,7 +324,7 @@ function startDance() {
 }
 function flareUp() {
   const here = player.car || player;
-  const v = vowById(save.vow); flare = v.flare; ase = 0; cutIn('flare'); hit(.16, .5); heat = Math.max(0, heat - 2); renderWheel(); radioSet.flex(9); buzz([30, 30, 30, 30, 120]);
+  const v = vowById(save.vow); flare = v.flare; progress.ase = 0; cutIn('flare'); hit(.16, .5); heat = Math.max(0, heat - 2); renderWheel(); radioSet.flex(9); buzz([30, 30, 30, 30, 120]);
   for (const d of drones) { d.x += (d.x - here.x) * 1.5; d.y += (d.y - here.y) * 1.5; }
   note(392, .4, 'sawtooth', .03); note(587, .5, 'triangle', .05, .08); note(784, .7, 'triangle', .05, .16); note(1175, .9, 'sine', .04, .24);
   cam.shake = reduced ? 0 : 8;
@@ -332,7 +333,7 @@ function flareUp() {
 }
 function dash() {
   if (!started || paused) return;
-  if (ase >= 100 && flare <= 0) { flareUp(); return; }
+  if (progress.ase >= 100 && flare <= 0) { flareUp(); return; }
   if (dashCd > 0) return;
   const vow = vowById(save.vow);
   if (!player.car && vow.id === 'anchor' && flare <= 0) { say('', '<b style="color:#e8e3d6">STAND YOUR GROUND</b>Your vow keeps your feet on the street. Walk, ride, or fill your Àṣẹ.', 2400); dashCd = 1; return; }
@@ -344,7 +345,7 @@ function dash() {
   else { dx = Math.cos(player.a); dy = Math.sin(player.a); }
   const m = Math.hypot(dx, dy); dx /= m; dy /= m; player.a = Math.atan2(dy, dx);
   // Still, then Swift: stand still with half your Àṣẹ and the next step goes three times as far, and lands.
-  const swift = stillCharge >= 1.5 && ase >= 50 && rankOf(score()) >= 2;
+  const swift = stillCharge >= 1.5 && progress.ase >= 50 && rankOf(score()) >= 2;
   const dist = (flare > 0 ? 280 : 210) * vow.stepRange * (swift ? 3 : 1);
   speedFx = .45;
   let lastGhost = -1;
@@ -353,7 +354,7 @@ function dash() {
   });
   player.x = end.x; player.y = end.y;
   dashCd = (flare > 0 ? .13 : .4) * vow.stepCd; cam.shake = reduced ? 0 : 3; buzz(8);
-  if (swift) { ase -= 50; stillCharge = 0; heat = Math.max(0, heat - 1); renderWheel(); technique('swift'); shockwave(player.x, player.y, 220); }
+  if (swift) { progress.ase -= 50; stillCharge = 0; heat = Math.max(0, heat - 1); renderWheel(); technique('swift'); shockwave(player.x, player.y, 220); }
   // Three Steps, One Flash: three steps inside 1.2 seconds, and the third one cracks the air.
   chain = chain.filter(t => time - t < 1.2); chain.push(time);
   if (chain.length >= 3 && !swift) { chain = []; technique('three'); shockwave(player.x, player.y, 160); }
@@ -485,7 +486,7 @@ function update(dt) {
   dashCd = Math.max(0, dashCd - dt); boost = Math.max(0, boost - dt); speedFx = Math.max(boost > 0 || flare > 0 ? .25 : 0, speedFx - dt); bubbleT = Math.max(0, bubbleT - dt);
   const moving = player.car ? Math.abs(player.car.v) > 20 : (stick.mag > .12 || inp.keyboard);
   stillCharge = moving || player.car ? 0 : stillCharge + dt;
-  if (stillCharge >= 1.5 && stillCharge - dt < 1.5 && ase >= 50 && rankOf(score()) >= 2) { note(660, .25, 'sine', .03); buzz(10); }
+  if (stillCharge >= 1.5 && stillCharge - dt < 1.5 && progress.ase >= 50 && rankOf(score()) >= 2) { note(660, .25, 'sine', .03); buzz(10); }
   if (flare > 0) { flare = Math.max(0, flare - dt); for (const w of walkers) if (Math.hypot(w.x - here.x, w.y - here.y) < 240 && w.dance < .5) w.dance = 1.5 + Math.random(); if (frame % 4 === 0) ghosts.push({ x: here.x, y: here.y, a: player.car ? player.car.a : player.a, t: time, car: player.car }); if (!flare) renderAse(); }
   if (dance > 0) {
     dance = Math.max(0, dance - dt); player.a += dt * 9;
@@ -748,7 +749,7 @@ function draw() {
   // Expire presentation effects in both renderers.
   while (waves.length && time - waves[0].t > .6) waves.shift();
   if (view3d) {
-    thirdPerson.render({ player, cars, walkers, drones, time, ase, flare, dance, threadsHeld, save, job, ghosts, waves, projectiles });
+    thirdPerson.render({ player, cars, walkers, drones, time, ase: progress.ase, flare, dance, threadsHeld, save, job, ghosts, waves, projectiles });
     return;
   }
   const z = cam.zoom, sx = cam.shake ? (Math.random() - .5) * cam.shake : 0, sy = cam.shake ? (Math.random() - .5) * cam.shake : 0;
@@ -781,7 +782,7 @@ function draw() {
     else { g.beginPath(); g.ellipse(0, 0, p.art.radius, p.art.id === 'disc' ? p.art.radius * .45 : p.art.radius, time * 5, 0, TAU); g.stroke(); }
     g.restore();
   }
-  if (stillCharge > .3 && !player.car && ase >= 50 && rankOf(score()) >= 2) { const k = Math.min(1, stillCharge / 1.5); g.strokeStyle = k >= 1 ? '#fff3c4' : 'rgba(158,240,196,.8)'; g.lineWidth = 2.5; g.beginPath(); g.arc(player.x, player.y, 26, -Math.PI / 2, -Math.PI / 2 + TAU * k); g.stroke(); if (k >= 1) { g.font = '700 10px "Space Mono", monospace'; g.textAlign = 'center'; g.fillStyle = '#fff3c4'; g.fillText('如 → 疾', player.x, player.y - 34); } }
+  if (stillCharge > .3 && !player.car && progress.ase >= 50 && rankOf(score()) >= 2) { const k = Math.min(1, stillCharge / 1.5); g.strokeStyle = k >= 1 ? '#fff3c4' : 'rgba(158,240,196,.8)'; g.lineWidth = 2.5; g.beginPath(); g.arc(player.x, player.y, 26, -Math.PI / 2, -Math.PI / 2 + TAU * k); g.stroke(); if (k >= 1) { g.font = '700 10px "Space Mono", monospace'; g.textAlign = 'center'; g.fillStyle = '#fff3c4'; g.fillText('如 → 疾', player.x, player.y - 34); } }
   if (bubbleT > 0) bubble(player.x, player.y - 30, bubbleText);
   drawTrees(x0, y0, x1, y1);
   drawBuildings(x0, y0, x1, y1);
@@ -805,7 +806,7 @@ function drawGhosts() {
 }
 // The aura you can feel: petals of light that grow with Àṣẹ, and burn gold in a flare.
 function drawAura() {
-  const here = player.car || player, level = flare > 0 ? 1.6 : ase / 100; if (level < .05 && dance <= 0) return;
+  const here = player.car || player, level = flare > 0 ? 1.6 : progress.ase / 100; if (level < .05 && dance <= 0) return;
   const n = 16, base = (player.car ? player.car.len * .7 : 16) + level * 14;
   g.globalCompositeOperation = 'lighter';
   stamp(flare > 0 ? '#f2c46d' : '#e9b9ce', here.x, here.y, base * 2.4, .25 + level * .25);
@@ -1227,8 +1228,12 @@ document.body.classList.toggle('touch', coarse);
 $('#controls-hint').textContent = coarse ? 'Left thumb: move. Right thumb: look. ASK: borrow a ride. STEP: flash step.' : 'WASD move · Drag to look · C recenter · V change view · F cast · 1–3 art · Q flash step · X dance · E borrow a ride · Esc pause';
 $('#begin').textContent = threadsHeld.size ? `Walk back in (${threadsHeld.size}/13 held)` : 'Walk in';
 if (save.ending) $('#title-line').textContent = 'The crown remembers you. The city is still yours to walk.';
-window.__xi = { awning, projectiles, castArt, get selectedArt() { return selectedArt; }, get view3d() { return view3d; }, get renderer3d() { return thirdPerson?.inspect(); }, toggleView, city, player, cars, get heat() { return heat; }, set heat(v) { heat = v; renderWheel(); }, threadsHeld, begin, action, toggleMap, update, draw, get job() { return job; }, save, checkRank, radioSet, set crownHour(v) { crownHour = v; }, set whisperAt(v) { whisperAt = v; }, goldenEnding, togglePause, dash, startDance, get ase() { return ase; }, set ase(v) { ase = v; renderAse(); }, get flare() { return flare; }, technique, shockwave, set stillCharge(v) { stillCharge = v; }, get hitstop() { return hitstop; } };
+window.__xi = { awning, projectiles, castArt, get selectedArt() { return selectedArt; }, get view3d() { return view3d; }, get renderer3d() { return thirdPerson?.inspect(); }, toggleView, city, player, cars, get heat() { return heat; }, set heat(v) { heat = v; renderWheel(); }, threadsHeld, begin, action, toggleMap, update, draw, get job() { return job; }, save, checkRank, radioSet, set crownHour(v) { crownHour = v; }, set whisperAt(v) { whisperAt = v; }, goldenEnding, togglePause, dash, startDance, get ase() { return progress.ase; }, set ase(v) { progress.ase = v; renderAse(); }, get flare() { return flare; }, technique, shockwave, set stillCharge(v) { stillCharge = v; }, get hitstop() { return hitstop; } };
 
 // Enable entry only after the city and its input handlers are ready.
 $('#begin').disabled = false;
 $('#begin').removeAttribute('aria-busy');
+
+progress.subscribe(() => { Object.assign(save, progress.snapshot()); renderThreads(); renderAse(); });
+
+for (const door of document.querySelectorAll('.rain-door')) for (const type of ['keydown', 'keyup']) door.addEventListener(type, e => e.stopPropagation());

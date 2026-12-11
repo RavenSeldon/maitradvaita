@@ -1,3 +1,4 @@
+import { LOOK, drawNightSky } from '../../xi/3d/look.js';
 import { attackZone } from '../core/dojo.js';
 // Procedural original rooftop: no imported characters, brands, textures or media.
 export function makeRoof() {
@@ -49,7 +50,7 @@ export function makeRoof() {
   return bg;
 }
 export function drawDojo(canvas, roof, s, quiet=false) {
-  const c=canvas.getContext('2d'); c.clearRect(0,0,1000,650);c.drawImage(roof,0,0);
+  const c=canvas.getContext('2d'); c.clearRect(0,0,1000,650);drawNightSky(c,1000,270,s.time,quiet);c.drawImage(roof,0,0);
   const p=s.player,e=s.enemy;
   if(!quiet && s.phase==='playing'){
     c.strokeStyle='#df866777';c.lineWidth=1;
@@ -77,12 +78,12 @@ export function drawDojo(canvas, roof, s, quiet=false) {
     c.fillStyle='#0008';c.beginPath();c.ellipse(0,16,25,10,0,0,7);c.fill();
     if(player && p.dodge>0 && !quiet){c.strokeStyle='#9eddd177';c.lineWidth=8;c.beginPath();c.moveTo(-p.dx*45,-p.dy*45);c.lineTo(0,0);c.stroke();}
     c.strokeStyle=player?'#b9d6cc':'#d0a58f';c.lineWidth=1.5;
-    c.fillStyle=player?'#d8d1bb':'#232a39';
+    c.fillStyle=player?LOOK.cloth:'#232a39';
     c.beginPath();c.moveTo(-13,-15);c.lineTo(11,-17);c.lineTo(19,8);c.lineTo(5,16);c.lineTo(-6,12);c.lineTo(-19,8);c.closePath();c.fill();c.stroke();
     c.strokeStyle='#687d85';c.lineWidth=6;c.beginPath();c.moveTo(-7,10);c.lineTo(-13,24);c.moveTo(7,10);c.lineTo(12,23);c.stroke();
-    c.fillStyle=player?'#ad7555':'#927365';c.beginPath();c.arc(0,-18,8,0,7);c.fill();
+    c.fillStyle=player?LOOK.skin:'#927365';c.beginPath();c.arc(0,-18,8,0,7);c.fill();
     c.fillStyle=player?'#10171e':'#151820';c.beginPath();c.arc(0,-21,8,Math.PI,Math.PI*2);c.fill();
-    c.strokeStyle=player?'#f09573':'#91bdb6';c.lineWidth=5;c.beginPath();c.moveTo(-7,-9);c.lineTo(8,-7);c.lineTo(quiet?-22:-24-Math.sin(s.time*4)*4,-1);c.stroke();
+    c.strokeStyle=player?LOOK.rose:LOOK.cyan;c.lineWidth=5;c.beginPath();c.moveTo(-7,-9);c.lineTo(8,-7);c.lineTo(quiet?-22:-24-Math.sin(s.time*4)*4,-1);c.stroke();
     c.rotate(angle);
     c.strokeStyle=player?'#f0e2c2':'#9fb0c4';c.lineWidth=5;c.beginPath();c.moveTo(8,-6);c.lineTo(24,-5);c.stroke();
     if(player&&p.slash>0){c.strokeStyle='#fff1ce';c.lineWidth=3;c.beginPath();c.arc(0,0,72,-0.8,0.8);c.stroke();}

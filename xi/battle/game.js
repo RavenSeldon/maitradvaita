@@ -27,7 +27,7 @@ function direction() {
 function hud() {
   $('#round').textContent = `WAVE ${Math.max(1, state.wave)} / 3 · ${state.defeated} / 9 BROKEN`;
   $('#shield').textContent = `SHIELD ${state.shield}/4`; $('#beacon').textContent = `BEACON ${state.beacon}/6`;
-  $('#aura').textContent = `AURA ${Math.floor(state.aura)}`; $('#aura').setAttribute('aria-valuenow', Math.round(state.aura));
+  $('#aura').textContent = `PRACTICE ${Math.floor(state.aura)}`; $('#aura').setAttribute('aria-valuenow', Math.round(state.aura));
   $('#path').textContent = `PATH ${state.path}/100`;
   const remaining = Math.max(0, Math.ceil(180 - state.time)); $('#timer').textContent = `${Math.floor(remaining / 60)}:${String(remaining % 60).padStart(2, '0')}`;
   if ($('#message').textContent !== state.message) $('#message').textContent = state.message;

@@ -1,3 +1,4 @@
+import { createInk, createCelMaterial, createNightSky, createPost } from './3d/look.js';
 // Original procedural city presentation. Physics, saves, vows and authorship stay in game.js.
 // Three.js r187 is vendored with its MIT license; no CDN or remote asset requests.
 import * as THREE from './vendor/three.min.js';
@@ -21,7 +22,8 @@ export function createThirdPerson({ canvas, city, reduced, coarse, onLost, decor
   scene.add(new THREE.HemisphereLight('#b7c9f2', '#26121a', 1.7));
   const moonlight = new THREE.DirectionalLight('#d4d8ff', 2.5); moonlight.position.set(-25, 55, -30); scene.add(moonlight);
   const rim = new THREE.DirectionalLight('#ff244e', 1.0); rim.position.set(20, 12, 20); scene.add(rim);
-  const mat = (color, metalness = .25) => new THREE.MeshStandardMaterial({ color, roughness: .58, metalness, flatShading: true });
+  const ink = createInk(THREE);
+  const mat = color => createCelMaterial(THREE, { color, gradientMap: ink.ramp });
   const glow = color => new THREE.MeshBasicMaterial({ color, toneMapped: false });
   const cube = new THREE.BoxGeometry(1, 1, 1), sphere = new THREE.SphereGeometry(1, 10, 8);
   const metal = mat('#18202e', .7), red = glow('#ff2348'), gold = glow('#ffcb77'), white = glow('#c9f9ff');
@@ -111,13 +113,7 @@ export function createThirdPerson({ canvas, city, reduced, coarse, onLost, decor
   ring(crown, gold, 0, 18.5, 0, 3.15); ring(crown, gold, 0, 22, 0, 3.15);
   boxes.push({ min: { x: city.tower.x * S - 2.7, y: 0, z: city.tower.y * S - 2.7 }, max: { x: city.tower.x * S + 2.7, y: 18, z: city.tower.y * S + 2.7 } });
   const beacon = new THREE.Mesh(new THREE.CylinderGeometry(.055, .055, 100, 8), gold); beacon.position.set(0, 72, 0); crown.add(beacon);
-  // Stars remain on a black sky. No screen-filling light flash.
-  let seed = 7391; const random = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
-  const starsArray = [];
-  for (let i = 0; i < 1700; i++) { const a = random() * TAU, y = .08 + random() * .92, r = Math.sqrt(1 - y * y) * 240; starsArray.push(Math.cos(a) * r, y * 240, Math.sin(a) * r); }
-  const starGeo = new THREE.BufferGeometry(); starGeo.setAttribute('position', new THREE.Float32BufferAttribute(starsArray, 3));
-  const stars = new THREE.Points(starGeo, new THREE.PointsMaterial({ color: '#d7d9ff', size: .28, sizeAttenuation: true, fog: false, toneMapped: false })); scene.add(stars);
-  const moon = new THREE.Mesh(sphere, glow('#bd263c')); moon.scale.setScalar(5.5); scene.add(moon);
+  const sky = createNightSky({ THREE, scene, camera, reduced, coarse });
 
   // A Black original protagonist: cropped jacket, gold seams, locs, scarlet split coat.
   const avatar = new THREE.Group(); scene.add(avatar);
@@ -202,13 +198,15 @@ export function createThirdPerson({ canvas, city, reduced, coarse, onLost, decor
   const artMaterials = { spark: glow('#8cf4ff'), pulse: glow('#ff4668'), disc: glow('#ffd07b') };
   let yaw = -Math.PI / 2, pitch = .16, distance = 6.4, previousTime = null, dragUntil = 0, initialized = false;
   const target = new THREE.Vector3(), desired = new THREE.Vector3();
+  ink.toonify(scene); ink.outline(avatar, .015);
+  const post = createPost({ THREE, renderer, scene, camera, coarse, reduced, preserveBlack: true });
   const lost = e => { e.preventDefault(); onLost(); }; canvas.addEventListener('webglcontextlost', lost);
   return {
     move: (x, y) => relativeMove(x, y, yaw),
     orbit(dx, dy) { yaw -= dx * .006; pitch = clamp(pitch + dy * .004, -.08, .9); dragUntil = performance.now() + 4000; },
     zoom(delta) { distance = clamp(distance + delta * .007, 3.2, 10); },
     recenter(a) { yaw = a; pitch = .16; },
-    resize(w, h) { renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); },
+    resize(w, h) { renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); post.resize(); },
     render(state) {
       const { player, cars, walkers, drones, time, ase, flare, dance, threadsHeld, save, job, ghosts, waves, projectiles } = state;
       const here = player.car || player, dt = previousTime === null ? 1 : clamp(time - previousTime, 0, .05); previousTime = time;
@@ -271,12 +269,11 @@ export function createThirdPerson({ canvas, city, reduced, coarse, onLost, decor
         else if (p.art.id === 'disc') m.rotation.set(Math.PI / 2, 0, t * 8);
         else m.rotation.set(t * 2, t * 3, 0);
       }
-      stars.position.set(target.x, 0, target.z); stars.rotation.y = t * .001;
-      moon.position.set(target.x - 65, 60, target.z - 150);
+      sky.update(time);
       decoration?.render(state.battle);
-      renderer.render(scene, camera);
+      post.render();
     },
-    inspect: () => ({ yaw, pitch, distance, camera: camera.position.toArray(), calls: renderer.info.render.calls, triangles: renderer.info.render.triangles, geometries: renderer.info.memory.geometries }),
-    dispose() { canvas.removeEventListener('webglcontextlost', lost); const gs = new Set(), ms = new Set(), ts = new Set(); scene.traverse(o => { if (o.geometry) gs.add(o.geometry); if (o.material) for (const m of Array.isArray(o.material) ? o.material : [o.material]) { ms.add(m); if (m.map) ts.add(m.map); } }); Object.values(artGeometries).forEach(g => gs.add(g)); Object.values(artMaterials).forEach(m => ms.add(m)); gs.forEach(g => g.dispose()); ms.forEach(m => m.dispose()); ts.forEach(t => t.dispose()); renderer.dispose(); }
+    inspect: () => ({ post: post.enabled, yaw, pitch, distance, camera: camera.position.toArray(), calls: renderer.info.render.calls, triangles: renderer.info.render.triangles, geometries: renderer.info.memory.geometries }),
+    dispose() { post.dispose(); canvas.removeEventListener('webglcontextlost', lost); const gs = new Set(), ms = new Set(), ts = new Set(); scene.traverse(o => { if (o.geometry) gs.add(o.geometry); if (o.material) for (const m of Array.isArray(o.material) ? o.material : [o.material]) { ms.add(m); if (m.map) ts.add(m.map); if (m.gradientMap) ts.add(m.gradientMap); } }); Object.values(artGeometries).forEach(g => gs.add(g)); Object.values(artMaterials).forEach(m => ms.add(m)); gs.forEach(g => g.dispose()); ms.forEach(m => m.dispose()); ts.forEach(t => t.dispose()); renderer.dispose(); }
   };
 }

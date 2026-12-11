@@ -1,3 +1,4 @@
+import { createCelRamp, createCelMaterial } from './look.js';
 // Persephone · original character art and procedural rig, Codex, December 2026.
 // No external model, recording, likeness or character design is used.
 // createHero({THREE,scene}) -> {root,update(state),silhouette(material),inspect()}
@@ -5,9 +6,8 @@
 // Optional kata: {stage:0|1|2,elapsed,windup,active,recovery}; durations are seconds.
 export function createHero({ THREE, scene }) {
   const TAU = Math.PI * 2, clamp = (n, a, b) => Math.max(a, Math.min(b, n));
-  const ramp = new THREE.DataTexture(new Uint8Array([54, 112, 188, 255]), 4, 1, THREE.RedFormat);
-  ramp.minFilter = ramp.magFilter = THREE.NearestFilter; ramp.generateMipmaps = false; ramp.needsUpdate = true;
-  const toon = (color, emissive = '#000000') => new THREE.MeshToonMaterial({ color, gradientMap: ramp, emissive, emissiveIntensity: .12 });
+  const ramp = createCelRamp(THREE);
+  const toon = (color, emissive = '#000000') => createCelMaterial(THREE, { color, gradientMap: ramp, emissive, emissiveIntensity: .12 });
   const mats = {
     skin: toon('#965b3c', '#301107'), lip: toon('#6f3540'), ink: new THREE.MeshBasicMaterial({ color: '#070811', side: THREE.BackSide }),
     suit: toon('#19212c'), coat: toon('#34314a'), lining: toon('#681f36'), hair: toon('#16131d'), glove: toon('#292d39'), sole: toon('#a5a5b1'),
@@ -145,7 +145,7 @@ export function createHero({ THREE, scene }) {
   mesh(head,tube([[-.13,.14,.03],[-.09,.215,.025],[.045,.2,-.065],[.15,.08,-.1]],.032,8),mats.hair,[0,0,0],[1,1,1],false,true);
   // Batch static face, jewellery and loc details per joint. Their originals remain
   // hidden as transform sources for the silhouette capture, never as extra draws.
-  const detailToon = new THREE.MeshToonMaterial({ vertexColors: true, gradientMap: ramp });
+  const detailToon = createCelMaterial(THREE, { vertexColors: true, gradientMap: ramp });
   const detailBasic = new THREE.MeshBasicMaterial({ vertexColors: true });
   function batchDetails(parent) {
     const children = [...parent.children];

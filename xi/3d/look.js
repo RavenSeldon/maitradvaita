@@ -9,17 +9,42 @@
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 function rng(seed) { let s = seed >>> 0; return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296); }
 
+export const LOOK = Object.freeze({ black: '#000000', ink: '#070811', rose: '#ed4a61', cyan: '#8ee9ed', gold: '#d9aa66', star: '#d8d6ff', cloth: '#34314a', skin: '#965b3c' });
+export const CEL_BANDS = Object.freeze([54, 112, 188, 255]);
+export function createCelRamp(THREE) {
+  const ramp = new THREE.DataTexture(new Uint8Array(CEL_BANDS), CEL_BANDS.length, 1, THREE.RedFormat);
+  ramp.minFilter = ramp.magFilter = THREE.NearestFilter; ramp.generateMipmaps = false; ramp.needsUpdate = true; return ramp;
+}
+export function createCelMaterial(THREE, options) {
+  const material = new THREE.MeshToonMaterial(options);
+  // Lit cloth/skin stays below the bright-pass threshold; emissive light may bloom.
+  material.onBeforeCompile = shader => { shader.fragmentShader = shader.fragmentShader.replace('#include <opaque_fragment>', 'outgoingLight = min(max(outgoingLight - totalEmissiveRadiance, vec3(0.0)), vec3(.8)) + totalEmissiveRadiance;\n#include <opaque_fragment>'); };
+  material.customProgramCacheKey = () => 'ilu-cel-neon-only-v1'; return material;
+}
+export function starField(count = 1600) {
+  const random = rng(4711);
+  return Array.from({ length: count }, () => { const a = random() * Math.PI * 2, y = .08 + random() * .92, r = Math.sqrt(1 - y * y); return [Math.cos(a) * r, y, Math.sin(a) * r]; });
+}
+const flatStars = starField(100);
+// Canvas scenes share the same sky and palette without loading Three or a second renderer.
+export function drawNightSky(c, width, height, time = 0, reduced = false) {
+  c.save(); c.fillStyle = LOOK.black; c.fillRect(0, 0, width, height);
+  c.fillStyle = LOOK.star;
+  for (const [x, y, z] of flatStars) { const drift = reduced ? 0 : time * .35; c.globalAlpha = .35 + Math.abs(z) * .45; c.fillRect(((x + 1) * width / 2 + drift) % width, (1 - y) * height, 1.2, 1.2); }
+  c.restore();
+}
+
 // ── Shared kit. Astra (and anyone): these four are scene-agnostic. See docs/LOOK.md for how to plug in.
 
 // Toon shading and ink outlines for any group of meshes.
 export function createInk(THREE) {
-  const ramp = new THREE.DataTexture(new Uint8Array([70, 150, 255]), 3, 1, THREE.RedFormat); ramp.minFilter = ramp.magFilter = THREE.NearestFilter; ramp.needsUpdate = true;
+  const ramp = createCelRamp(THREE);
   const toonCache = new Map();
   function toonify(root) {
     root.traverse(o => {
       if (!o.isMesh || !o.material || o.userData.ink) return;
       const m = o.material; if (!(m.isMeshLambertMaterial || m.isMeshStandardMaterial)) return;
-      if (!toonCache.has(m)) toonCache.set(m, new THREE.MeshToonMaterial({ color: m.color, emissive: m.emissive, emissiveIntensity: m.emissiveIntensity ?? 1, map: m.map || null, gradientMap: ramp, side: m.side, transparent: m.transparent, opacity: m.opacity }));
+      if (!toonCache.has(m)) toonCache.set(m, createCelMaterial(THREE, { color: m.color, emissive: m.emissive, emissiveIntensity: m.emissiveIntensity ?? 1, map: m.map || null, gradientMap: ramp, side: m.side, transparent: m.transparent, opacity: m.opacity }));
       o.material = toonCache.get(m);
     });
   }
@@ -27,14 +52,21 @@ export function createInk(THREE) {
   const inkMat = t => { if (!inkMats.has(t)) { const m = new THREE.MeshBasicMaterial({ color: '#06030c', side: THREE.BackSide }); m.onBeforeCompile = sh => { sh.vertexShader = sh.vertexShader.replace('#include <begin_vertex>', `vec3 transformed = position + normal * ${t.toFixed(3)};`); }; inkMats.set(t, m); } return inkMats.get(t); };
   // Inverted hull: a black shell, pushed out along the normals, drawn from behind. Cheap, and it reads as ink.
   function outline(root, t = .025) {
-    const list = []; root.traverse(o => { if (o.isMesh && !o.isInstancedMesh && !o.userData.ink && !o.material.transparent && !o.material.blending && o.geometry.attributes.normal && !(o.material.isMeshBasicMaterial)) list.push(o); });
+    const list = []; root.traverse(o => { if (o.isMesh && !o.isInstancedMesh && !o.userData.ink && !o.children.some(c => c.userData.ink) && o.material && !o.material.transparent && o.material.blending === THREE.NormalBlending && o.geometry.attributes.normal && !(o.material.isMeshBasicMaterial)) list.push(o); });
     for (const o of list) { const h = new THREE.Mesh(o.geometry, inkMat(t)); h.userData.ink = true; h.frustumCulled = o.frustumCulled; o.add(h); }
   }
   return { ramp, toonify, outline };
 }
 
 // A night sky dome (gradient, moon, slow cloud) that follows the camera. Call update(clock) each frame.
-export function createNightSky({ THREE, scene, camera, reduced = false, linear = false }) {
+export function createNightSky({ THREE, scene, camera, reduced = false, linear = false, clouds = false, radius = 240, coarse = false }) {
+  if (!clouds) {
+    const geometry = new THREE.BufferGeometry();
+    geometry.setAttribute('position', new THREE.Float32BufferAttribute(starField(coarse ? 800 : 1600).flatMap(p => p.map(v => v * radius)), 3));
+    const material = new THREE.PointsMaterial({ color: LOOK.star, size: radius / 915, fog: false, toneMapped: false });
+    const dome = new THREE.Points(geometry, material); scene.add(dome); scene.background = new THREE.Color(LOOK.black);
+    return { dome, setLinear() {}, update(clock) { dome.position.copy(camera.position); dome.rotation.y = reduced ? 0 : clock * .001; }, dispose() { scene.remove(dome); geometry.dispose(); material.dispose(); } };
+  }
   const skyMat = new THREE.ShaderMaterial({
     uniforms: { time: { value: 0 }, linearOut: { value: linear ? 1 : 0 } }, side: THREE.BackSide, depthWrite: false, depthTest: false, fog: false,
     vertexShader: `varying vec3 vDir; void main() { vDir = normalize((modelMatrix * vec4(position, 1.0)).xyz - cameraPosition); gl_Position = projectionMatrix * viewMatrix * modelMatrix * vec4(position, 1.0); }`,
@@ -155,6 +187,7 @@ export function createPost({ THREE, renderer, scene, camera, coarse = false, red
     get enabled() { return L.post; },
     resize() { if (L.post) alloc(); },
     setPunch(v) { compMat.uniforms.punch.value = v; },
+    dispose() { [rtScene, rtA, rtB, rtC, rtD].forEach(r => r?.dispose()); [brightMat, blurMat, copyMat, compMat].forEach(m => m.dispose()); tri.dispose(); },
     render() {
       const now = performance.now(), ft = now - last; last = now;
       if (L.post && L.auto) { L.frames++; L.slow = ft > 38 ? L.slow + 1 : Math.max(0, L.slow - 1); if (L.frames > 90 && L.slow > 45) { L.post = false; onLinear(false); console.info('post pass off for speed'); } }
