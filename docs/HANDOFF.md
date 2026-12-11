@@ -1,3 +1,7 @@
+## 11 December 2026 · Lagoon art pass (Codex)
+
+Ben asked for stronger anime presentation and Red Rising / Morningstar energy. The original lagoon now has curved dark spires, red/gold edge lighting, a crimson horizon crescent, painted water reflections, sculpted Stitch and orca geometry, and scene-specific Persephone poses. The black stars, gentle seven-beat story, controls and CANON acceptance are preserved. Baracus’s concurrent `6c4e130` wet-street work is intact. **204 tests, build, complete Chromium/WebKit scene checks and whitespace checks pass; phone/desktop artwork inspected.** See [AFTER-THE-RAIN.md](AFTER-THE-RAIN.md) for scope/performance limits and [MOBILE-PUSH-HANDOFF.md](MOBILE-PUSH-HANDOFF.md) for publishing. Local commit only; Ben pushes.
+
 ## Current handoff · 10 December 2026 · Codex
 
 Ben's latest instruction is **Ben pushes**. The Persephone/city rebuild is already in `9513b3c` on main with a successful Pages run. This subsequent pass is prepared locally: shared look, one city Àṣẹ wallet/thread set across overhead/street/rooftop, and **After the Rain** with Stitch and the unresolved Fermi-orca coda. Start with [LOOK.md](LOOK.md) and [AFTER-THE-RAIN.md](AFTER-THE-RAIN.md). No AI-drafted claim was accepted. The existing Dojo breath and Trial practice charge remain explicitly bounded encounter resources, separate from the single city wallet.

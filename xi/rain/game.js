@@ -22,7 +22,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){sound.stop
 addEventListener('pagehide',e=>{sound.stop();cancelAnimationFrame(frame);frame=0;if(!e.persisted){dead=true;resize.disconnect();art?.dispose();sound.dispose();}});
 addEventListener('pageshow',()=>schedule());
 copy();schedule();
-window.__rain={get beat(){return beat;},get elapsed(){return elapsed;},get moving(){return !!frame;},get sound(){return sound.on;},get three(){return !!art;}};
+window.__rain={inspect:()=>art?.inspect?.(),get beat(){return beat;},get elapsed(){return elapsed;},get moving(){return !!frame;},get sound(){return sound.on;},get three(){return !!art;}};
 
 // Optional, original synthesis. No recording, voice imitation or remote service.
 function createSound(){

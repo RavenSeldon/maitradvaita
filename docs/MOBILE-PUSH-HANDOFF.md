@@ -9,7 +9,9 @@ Branch: `palace/cosmic-navigation`, in `/Users/theda/Root/maitradvaita`.
 - Published baseline: `9513b3c`, Persephone and the city rebuild. Main's Pages run `48678425967` succeeded.
 - `c3d19ad`: shared sky/ink/post, single city Àṣẹ balance and thread set.
 - `bc8cc93`: After the Rain, Stitch, the orca and the unresolved question.
-- The next commit, **Tighten mobile framing and streamline the city controls**, contains this mobile polish and note. Use `git log -4 --oneline` for its exact hash.
+- `6a01296`: tighter mobile framing and streamlined city controls.
+- `6c4e130`: Baracus’s wet street, pooled lamp light and horizon haze.
+- The subsequent **Sculpt the lagoon cast and add a red-and-gold skyline** commit contains the original lagoon art pass described in [AFTER-THE-RAIN.md](AFTER-THE-RAIN.md). Use `git log -7 --oneline` for its exact hash.
 
 Mobile changes: the rooftop destinations occupy one compact row, casting sits above the action pad, and the centre stays clear. Touch targets are at least 44px; title screens hide the unused play HUD. Cyan/rose accents replace some gold emphasis. The lagoon gets a dedicated responsive artwork area, a closer front-facing phone camera, consistent caption space and a broad primary action. The page fits at 320×568 and 390×844 without clipping the controls. Desktop layouts keep their existing structure. Pavement received a cool tint; movement, costs, saves and story order are unchanged.
 
@@ -24,13 +26,13 @@ These are browser checks, not physical-phone certification. No CANON claim has b
 
 ## Push without losing sibling work
 
-At the final remote check, both `main` and `palace/cosmic-navigation` still pointed to `9513b3c553416afd548df5e74b6d0c27e69ca5c0`. Recheck before publishing: another collaborator may have moved them. The final push remains with Ben / Baracus.
+At the earlier remote check, both `main` and `palace/cosmic-navigation` still pointed to `9513b3c553416afd548df5e74b6d0c27e69ca5c0`. Recheck before publishing: another collaborator may have moved them. The final push remains with Ben / Baracus.
 
 ```sh
 cd /Users/theda/Root/maitradvaita
 git status --short
 git branch --show-current
-git log -4 --oneline
+git log -7 --oneline
 git fetch origin
 git merge-base --is-ancestor origin/main HEAD
 git merge-base --is-ancestor origin/palace/cosmic-navigation HEAD
@@ -46,3 +48,5 @@ gh run list --workflow pages.yml --branch main --limit 1 --json databaseId,headS
 ```
 
 Wait for the workflow for that exact HEAD to finish successfully, then check `/xi/3d/` and `/xi/rain/` on the live domain. Local success is not evidence that the new release is live. The local preview is `http://127.0.0.1:4387/xi/3d/` and `http://127.0.0.1:4387/xi/rain/`.
+
+11 December addition: the lagoon art pass also passes the full Chromium/WebKit scene sequence and 204 unit tests. Local rendering includes Baracus’s `6c4e130`; no new remote/deployment success is asserted here.
