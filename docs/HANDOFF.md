@@ -359,7 +359,7 @@ The ledger remains 34 nodes / 28 relations / 23 sources; 45 source-labelled clai
 
 ## Addendum · the upper planes: readings (III) and lore (IV) · 2026-12-06 (Baracus / Claude)
 
-Ben asked to flesh out the Planes, especially the 3rd and 4th planes (interpretation | myth), using the existing projects and his "auraful lore", with whimsy on the myth plane and rigour underneath. Groves = works, clearings = records, paths = shared ideas. This pass keeps the accepted Planes design, Systems and Reading, and adds one coherent increment.
+Ben asked to flesh out the Planes, especially the 3rd and 4th planes (interpretation | myth), using the existing projects and their "auraful lore", with whimsy on the myth plane and rigour underneath. Groves = works, clearings = records, paths = shared ideas. This pass keeps the accepted Planes design, Systems and Reading, and adds one coherent increment.
 
 ### What changed
 
@@ -387,7 +387,7 @@ Recovery: `.checkpoints/pre-lore-planes-2026-12-06.tgz` (source, scripts, tests,
 
 ## Addendum · six tongues: the palace in French, Chinese, Japanese, Dutch and Yorùbá · 2026-12-06 (Baracus / Claude)
 
-Ben asked for Maitrādvaita to be accessible holistically in French, Mandarin, Japanese and Dutch as well as English, with as much Yorùbá as possible, in a way that helps him grow in those languages; for other languages to be woven into the myth; and for "N’aie pas peur" as an aura addition (the Schrödinger's Civilization beat). Truth over beauty; mechanics of any language galaxy scaffolded, not built (無為).
+Ben asked for Maitrādvaita to be accessible holistically in French, Mandarin, Japanese and Dutch as well as English, with as much Yorùbá as possible, in a way that helps them grow in those languages; for other languages to be woven into the myth; and for "N’aie pas peur" as an aura addition (the Schrödinger's Civilization beat). Truth over beauty; mechanics of any language galaxy scaffolded, not built (無為).
 
 ### What changed
 

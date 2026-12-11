@@ -6,9 +6,9 @@
 
 ## Central dogma
 
-**This project is an enduring, authored digital shrine to Ben Amuwo and his body of work, the CANON: an explorable mind palace with the character of a cosmic temple.**
+**This project is an enduring, authored digital shrine to Ben Amuwo and their body of work, the CANON: an explorable mind palace with the character of a cosmic temple.**
 
-The author is present through the architecture: the works, their relationships, their history and their intellectual development. The shrine never declares his greatness. It does not hide its purpose, and it does not apologise for it.
+The author is present through the architecture: the works, their relationships, their history and their intellectual development. The shrine never declares their greatness. It does not hide its purpose, and it does not apologise for it.
 
 > Think cosmically. Build soberly.
 

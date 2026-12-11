@@ -1,8 +1,8 @@
 // Raven Seldon · the Reckoner of ÌLÚ (Baracus, 2026-12-11 †). Ben: "make me look more like Hari Raven Seldon … #KILLUASTEPUP".
 // Ben's own figure in the city: a calm robed reckoner of probabilities. The look is original: no book cover, show or
 // film design is used. Its signs are Ben's own: the violet of benamuwo.com, the atom orbits of that site's mark,
-// and the 道 gold of the palace. In front of his hands floats the Reckoning, a small light-model of the city's
-// futures: a core of possibility inside three orbits, with a slow spiral of data rising round him.
+// and the 道 gold of the palace. In front of their hands floats the Reckoning, a small light-model of the city's
+// futures: a core of possibility inside three orbits, with a slow spiral of data rising round them.
 // createSeldon({THREE, scene, groundAt, x, z}) -> {group, update(dt, clock, me, say, note)}
 
 const LINES = [
@@ -63,7 +63,7 @@ export function createSeldon({ THREE, scene, groundAt = () => 0, x, z, reduced =
   const orbits = [0, 1, 2].map(i => { const o = add(new THREE.TorusGeometry(.2, .005, 4, 48), i === 1 ? mats.gold : mats.cyan, [0, 0, 0], null, R); o.rotation.set(Math.PI / 2 + i * 1.05, i * .6, 0); return o; });
   const glow = new THREE.PointLight('#7ef9ff', .9, 4, 2); R.add(glow);
 
-  // A slow spiral of data rising round him: one Points cloud.
+  // A slow spiral of data rising round them: one Points cloud.
   const n = 140, pos = new Float32Array(n * 3), col = new Float32Array(n * 3), seeds = [], c = new THREE.Color();
   for (let i = 0; i < n; i++) { seeds.push([i / n, (i * 2.399) % (Math.PI * 2)]); c.set(i % 4 ? '#7ef9ff' : '#f2c46d'); col.set([c.r, c.g, c.b], i * 3); }
   const pGeo = new THREE.BufferGeometry(); pGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3)); pGeo.setAttribute('color', new THREE.BufferAttribute(col, 3));
