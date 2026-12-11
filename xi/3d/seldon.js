@@ -72,11 +72,44 @@ export function createSeldon({ THREE, scene, groundAt = () => 0, x, z, reduced =
   const spiral = t => { for (let i = 0; i < n; i++) { const [f, a] = seeds[i], k = (f + t * .05) % 1, ang = a + t * .4 + k * 6; pos[i * 3] = Math.cos(ang) * (.7 + k * .35); pos[i * 3 + 1] = .1 + k * 2.6; pos[i * 3 + 2] = Math.sin(ang) * (.7 + k * .35); } pGeo.attributes.position.needsUpdate = true; };
   spiral(0);
 
+  // ── Aura (Ben: "make sure I look max auraful"). All additive, all one-draw pieces.
+  const add2 = o => { o.userData.ink = true; G.add(o); return o; };
+  const fx = (color, opacity) => new THREE.MeshBasicMaterial({ color, transparent: true, opacity, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide });
+  // A column of violet light rising from the ground, fading as it climbs.
+  const colTex = (() => { const c = document.createElement('canvas'); c.width = 4; c.height = 64; const g = c.getContext('2d'); const gr = g.createLinearGradient(0, 64, 0, 0); gr.addColorStop(0, 'rgba(196,181,226,.9)'); gr.addColorStop(.35, 'rgba(105,83,154,.45)'); gr.addColorStop(1, 'rgba(126,249,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, 4, 64); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })();
+  const column = add2(new THREE.Mesh(new THREE.CylinderGeometry(.55, 1.0, 3.4, 24, 1, true), new THREE.MeshBasicMaterial({ map: colTex, transparent: true, opacity: .55, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide })));
+  column.position.y = 1.7;
+  // A sigil on the ground: two rings and eight nodes, turning slowly.
+  const sigil = add2(new THREE.Group()); sigil.position.y = .03; sigil.rotation.x = -Math.PI / 2;
+  sigil.add(new THREE.Mesh(new THREE.RingGeometry(1.15, 1.2, 64), fx('#f2c46d', .9)), new THREE.Mesh(new THREE.RingGeometry(.78, .8, 48), fx('#7ef9ff', .7)));
+  for (let i = 0; i < 8; i++) { const a = i / 8 * Math.PI * 2, n = new THREE.Mesh(new THREE.CircleGeometry(.06, 12), fx(i % 2 ? '#7ef9ff' : '#f2c46d', .95)); n.position.set(Math.cos(a) * 1.175, Math.sin(a) * 1.175, 0); sigil.add(n);
+    const spoke = new THREE.Mesh(new THREE.PlaneGeometry(.012, .37), fx('#c4b5e2', .5)); spoke.position.set(Math.cos(a) * .99, Math.sin(a) * .99, 0); spoke.rotation.z = a - Math.PI / 2; sigil.add(spoke); }
+  // A halo behind the head: a gold ring and twelve beads of light.
+  const halo = new THREE.Group(); halo.position.set(0, 1.76, -.16); G.add(halo);
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(.3, .007, 4, 64), fx('#f2c46d', 1)); ring.userData.ink = true; halo.add(ring);
+  for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2, b = new THREE.Mesh(new THREE.SphereGeometry(.014, 6, 4), fx(i % 3 ? '#7ef9ff' : '#ffffff', 1)); b.position.set(Math.cos(a) * .36, Math.sin(a) * .36, 0); b.userData.ink = true; halo.add(b); }
+  // The radiant of futures: rays from the Reckoning that fork twice, like paths that branch.
+  const rv = [], rc = [], rr = rng2(1917), cA = new THREE.Color('#7ef9ff'), cB = new THREE.Color('#f2c46d');
+  const seg = (a, b, k) => { rv.push(...a, ...b); const c1 = cA.clone().lerp(cB, k), c2 = c1.clone().multiplyScalar(.15); rc.push(c1.r, c1.g, c1.b, c2.r, c2.g, c2.b); };
+  for (let i = 0; i < 18; i++) {
+    const yaw = (i / 18 - .5) * Math.PI * 1.5, pitch = (rr() - .35) * .9, L = .35 + rr() * .25;
+    const dir = [Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch)], p1 = dir.map(v => v * L);
+    seg([0, 0, 0], p1, 0);
+    for (const f of [-1, 1]) { const y2 = yaw + f * (.2 + rr() * .25), p2 = [p1[0] + Math.sin(y2) * L * .8, p1[1] + (rr() - .5) * .25, p1[2] + Math.cos(y2) * L * .8]; seg(p1, p2, .5);
+      if (rr() < .6) { const y3 = y2 + (rr() - .5) * .6; seg(p2, [p2[0] + Math.sin(y3) * L * .6, p2[1] + (rr() - .5) * .2, p2[2] + Math.cos(y3) * L * .6], 1); } }
+  }
+  const rGeo = new THREE.BufferGeometry(); rGeo.setAttribute('position', new THREE.Float32BufferAttribute(rv, 3)); rGeo.setAttribute('color', new THREE.Float32BufferAttribute(rc, 3));
+  const radiant = new THREE.LineSegments(rGeo, new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, opacity: .8, blending: THREE.AdditiveBlending, depthWrite: false }));
+  radiant.userData.ink = true; R.add(radiant);
+  const aura = new THREE.PointLight('#c4b5e2', .8, 5, 2); aura.position.set(0, 2.1, .3); G.add(aura);
+
   let near = false, line = 0, face = 0;
   function update(dt, clock, me, say, note) {
     const t = reduced ? 0 : clock;
     R.rotation.y = t * .5; core.rotation.x = t * .7; orbits.forEach((o, i) => { o.rotation.z = t * (.6 + i * .25); });
     R.position.y = 1.26 + (reduced ? 0 : Math.sin(clock * 1.3) * .025);
+    const breath = reduced ? .5 : .5 + .5 * Math.sin(clock * .9);
+    column.material.opacity = .22 + .18 * breath; radiant.material.opacity = .55 + .4 * breath; sigil.rotation.z = t * .12; halo.rotation.z = -t * .2;
     if (!reduced) spiral(clock);
     if (!me) return;
     const dx = me.x - G.position.x, dz = me.z - G.position.z, d = Math.hypot(dx, dz);
@@ -87,3 +120,4 @@ export function createSeldon({ THREE, scene, groundAt = () => 0, x, z, reduced =
   return { group: G, update, lines: LINES };
 }
 export const SELDON_LINES = LINES;
+function rng2(seed) { let x = seed >>> 0; return () => ((x = (x * 1664525 + 1013904223) >>> 0) / 4294967296); }
