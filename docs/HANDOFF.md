@@ -1,3 +1,13 @@
+## 11 December 2026 · Raven Seldon avatar and author credit (Codex)
+
+Ben requested a stronger personal avatar, supplied the Vision Kid reference, and then explicitly rejected locs. The final design uses **close-cropped silver hair with no locs**, dark skin, a silver moustache, black/gold tailoring, ivory cloth and a red scarf. One shared articulated rig now serves the street, Trial, rooftops and lagoon; the street’s separate box avatar is removed. Named joints, movement/collision, aura costs and CANON acceptance remain. See [LOOK.md](LOOK.md) and [LINEAGE.md](LINEAGE.md). The lagoon credit links to **benamuwo.com** and **benamuwo.me**; earlier project contributor credits remain. Ben corrected the avatar’s creative-source credit to **Ben + Z3THN**; Codex implementation is separately credited.
+
+204 unit tests and build pass. Browser checks cover the three-hit light kata with exact costs/recovery, emperor contact, pause, touch LIGHT, projectiles, jumping and thread continuity. `scripts/check-raven-avatar.mjs` checks the shared street/Trial avatar, movement, pause, 320/390px lagoon controls and both author links in Chromium/WebKit. Front, back, step and kick portraits were inspected. Browser emulation is not real-phone performance certification. Local commit only; Ben pushes.
+
+## 11 December 2026 · Lagoon art pass (Codex)
+
+Ben asked for stronger anime presentation and Red Rising / Morningstar energy. The original lagoon now has curved dark spires, red/gold edge lighting, a crimson horizon crescent, painted water reflections, sculpted Stitch and orca geometry, and scene-specific Persephone poses. The black stars, gentle seven-beat story, controls and CANON acceptance are preserved. Baracus’s concurrent `6c4e130` wet-street work is intact. **204 tests, build, complete Chromium/WebKit scene checks and whitespace checks pass; phone/desktop artwork inspected.** See [AFTER-THE-RAIN.md](AFTER-THE-RAIN.md) for scope/performance limits and [MOBILE-PUSH-HANDOFF.md](MOBILE-PUSH-HANDOFF.md) for publishing. Local commit only; Ben pushes.
+
 ## Current handoff · 10 December 2026 · Codex
 
 Ben's latest instruction is **Ben pushes**. The Persephone/city rebuild is already in `9513b3c` on main with a successful Pages run. This subsequent pass is prepared locally: shared look, one city Àṣẹ wallet/thread set across overhead/street/rooftop, and **After the Rain** with Stitch and the unresolved Fermi-orca coda. Start with [LOOK.md](LOOK.md) and [AFTER-THE-RAIN.md](AFTER-THE-RAIN.md). No AI-drafted claim was accepted. The existing Dojo breath and Trial practice charge remain explicitly bounded encounter resources, separate from the single city wallet.
@@ -505,3 +515,25 @@ Ben's verdict on the first pass: good try, fail. Changes:
 ## 10 December 2026 · Expansion XI, ÌLÚ, the city under the palace (Baracus)
 
 XI is now a playable slice of the original neon city at `./xi/` (its own files; see docs/XI-CITY.md for what Baracus owns). It links to the Stillpoint Dojo only by route, from a roof stair in Stillpoint Gardens painted in the Dojo's palette; the Dojo's own files are untouched.
+
+## Baracus branches awaiting Ben (Dec 11)
+
+Local branches only; nothing below is pushed except where noted. Ben has not chosen between avatar variants.
+
+- On `main` already: `6c4e130` wet streets (`xi/3d/look.js` `neonEnvironment` / `wetAsphalt` / `createWetStreets` / `createHorizonGlow`, wired in `persephone.js`).
+- Branch `seldon-reckoner` (from `6c4e130`, worktree outside the repo):
+  - `12b1b26` Raven Seldon figure (`xi/3d/seldon.js`, owned by Baracus; wired in `persephone.js`, test in `tests/xi.test.js`, note in `docs/XI-CITY.md`). A separate variant from Astra's shared avatar in `hero.js`.
+  - `2769712` pronoun fixes, Ben is they/them (`docs/CANON.md`, `docs/HANDOFF.md`, `docs/XI-CITY.md`, `src/data/relations.json`, `seldon.js`).
+  - `7905930` Seldon aura (`seldon.js` only).
+  - `af6abd7` Dojo: controls clear of the dock, phone order, eight lamps, dharma wheel, prayer flags (`src/app/dojo-art.js`, `dojo.js`, `dojo.css`).
+  - Overlaps with `palace/cosmic-navigation`: both edit `persephone.js` and `docs/HANDOFF.md`; merge by hand.
+- Branch `kata-presentation` (from `c5b18bd`): the choreography pass in BARACUS-CHOREOGRAPHY-BRIEF.md. Touches only the kata/flash-step presentation (`hero.js` `poseKata` and dash poses, `light-kata-fx.js`), no rules.
+- Baracus will not edit `third-person.js`, the shared avatar's geometry or the lagoon files without coordination.
+
+### kata-presentation results (Baracus, Dec 12)
+
+- Poses (`hero.js`): each strike coils with the weight back (root-local `shift` −0.04 to −0.07 m), commits hips and chest toward the target at contact (+0.03 to +0.16 m), then passes through one settled guard (soft knees, hands up) before idle. Rules untouched: 8/10/14 costs, windup/active/recovery, range, wall and facing checks are the same code.
+- Light (`light-kata-fx.js`): the old rings that played through every windup, hit or miss, are gone. A 0.14 s streak along the strike line now appears only when `updateKata` reports a landed hit; a miss shows no light. Reduced motion: dimmer, no travel or growth. Hit-stop on a landed kata is 0.05 / 0.06 / 0.08 s (was 0.045), so the contact frame holds; it is already off under reduced motion.
+- Flash step: a launch crouch over the first third of the 0.11 s step, a stretched line through it, and a 0.18 s landing settle (half strength under reduced motion). Step distance, cooldowns and chain rules are unchanged.
+- Verified: 204 unit tests; `check-light-kata`, `check-flash-step`, `check-city-3d`, `check-raven-avatar` (Chromium + WebKit) pass. Frames at 1440×900 and 390×844 for windup / contact / recovery of all three strikes, no page errors.
+- Limits: `renderer.info` only reports the final post pass (1 call), so render cost was not measured directly; the effect is at most 3 additive quads for 0.14 s after a hit, fewer than the 3 that were visible for the whole kata before. The large impact rings are the existing `wave()` and were left as they are; the aura particles around the body during a kata are also unchanged. Short palm and elbow streaks are partly hidden behind the body from the default camera.

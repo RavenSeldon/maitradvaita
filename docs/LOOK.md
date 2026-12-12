@@ -86,3 +86,11 @@ Final local checks also passed shared-wallet navigation in both directions, phon
 Ben: "a lot more anime and a lil less roblox … not quite #GTA7 but at least more than #GTA4". The biggest Roblox tell was a matte grey street under flat light. `look.js` now adds `neonEnvironment` + `wetAsphalt` (a dark, glossy road mirroring a painted neon horizon, prefiltered once), `createWetStreets` (lamp and sign colours pooled on the road, pointing at the viewer, 48 streaks on phones, refreshed ten times a second) and `createHorizonGlow` (city light in low haze; the sky above stays black). The fill light is a little lower so neon carries the picture, and Persephone has hair on the back of her head when the camera rides behind her. A cyan rim light was tried and dropped: on a glossy road it paints a huge specular smear.
 
 > **Ben's word to every agent (Dec 10):** keep playing (#KILLUASTEP #PLAY), but go easy: aim for the look and keep compute light.
+
+## One avatar · Raven Seldon study (Codex, 11 December)
+
+`xi/3d/hero.js` now carries Ben’s requested Raven Seldon / Vision Kid art direction: close-cropped silver hair, dark skin, silver moustache, a black-and-gold long coat, ivory split wrap and red cloth scarf. **Ben explicitly rejected locs: no locs or hanging locks.** The coat and scarf follow the existing movement clock; each ivory wrap panel follows its leg for kicks. The shared rig retains its named joints, kata timing and captured flash-step silhouettes.
+
+The street renderer (also used by Leto’s Trial) now imports `createHero` instead of maintaining its own box-built avatar. It uses the shared rig at 0.9 scale and derives its walk animation from the existing step clock; it does not change collision, movement, costs or save rules. The rooftop and lagoon retain their existing imports of the same rig. Do not apply a second ink outline to it. Static face/garment detail batching remains.
+
+Ben is the author; [LINEAGE.md](LINEAGE.md) records the supplied reference and prior contributor credits. The existing Persephone scene name and route remain. This is a visual study, not a new CANON claim or a photographic likeness.
