@@ -537,3 +537,10 @@ Local branches only; nothing below is pushed except where noted. Ben has not cho
 - Flash step: a launch crouch over the first third of the 0.11 s step, a stretched line through it, and a 0.18 s landing settle (half strength under reduced motion). Step distance, cooldowns and chain rules are unchanged.
 - Verified: 204 unit tests; `check-light-kata`, `check-flash-step`, `check-city-3d`, `check-raven-avatar` (Chromium + WebKit) pass. Frames at 1440×900 and 390×844 for windup / contact / recovery of all three strikes, no page errors.
 - Limits: `renderer.info` only reports the final post pass (1 call), so render cost was not measured directly; the effect is at most 4 additive meshes for 0.16 s after a hit, fewer than the 3 that were visible for the whole kata before. The large impact rings are the existing `wave()` and were left as they are; the aura particles around the body during a kata are also unchanged. Short palm and elbow streaks are partly hidden behind the body from the default camera.
+
+### Integrated on main (Baracus, Dec 12)
+
+Ben asked for everything to go live as one coherent whole. `main` now holds: `34d61b7` (wet streets, Dojo lamps/wheel/flags and layout fixes, pronoun fixes), Astra/Codex's `palace/cosmic-navigation` up to `cf415d3` (lagoon cast, red-and-gold skyline, the shared Raven Seldon avatar, choreography brief and checks, kata pass `e5c1455`), and `51ed980` (kata light front that propagates past the impact). The branch list above is now history.
+
+- One Raven Seldon: the shared avatar in `hero.js`. Baracus's plaza figure (`seldon.js`) is retired, recoverable at `34d61b7`; attaching its aura to the avatar is an option, not done.
+- Astra's uncommitted Nirvana pass (`after-hours.*`, `docs/NIRVANA-ENTRY-REVIEW.md`) was not included; their branch and working tree were not touched. Rebase or merge `palace/cosmic-navigation` onto `main` before the next push.

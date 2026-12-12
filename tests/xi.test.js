@@ -111,11 +111,3 @@ test('one look for the whole city: the shared ink, sky, ribbon and post kit is i
   const doc = readFileSync(new URL('../docs/LOOK.md', import.meta.url), 'utf8');
   assert.match(doc, /createPost/); assert.match(doc, /onLinear/);
 });
-
-test('Raven Seldon, Ben’s own figure: robed, unarmed, kind, and wired into the rooftop city', async () => {
-  const src = readFileSync(new URL('../xi/3d/seldon.js', import.meta.url), 'utf8');
-  assert.doesNotMatch(src, /\b(gun|pistol|rifle|bullet|firearm)s?\b/i);
-  const { SELDON_LINES } = await import('../xi/3d/seldon.js');
-  assert.ok(SELDON_LINES.length >= 3 && SELDON_LINES.every(l => l.length < 90));
-  assert.match(readFileSync(new URL('../xi/3d/persephone.js', import.meta.url), 'utf8'), /createSeldon\(/);
-});
