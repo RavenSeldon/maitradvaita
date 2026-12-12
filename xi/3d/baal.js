@@ -71,7 +71,7 @@ export function createBaal({ THREE, scene, x, y, z, reduced = false }) {
   const bc = document.createElement('canvas'); bc.width = 4; bc.height = 128; const bg = bc.getContext('2d'), grad = bg.createLinearGradient(0, 128, 0, 0);
   grad.addColorStop(0, 'rgba(155,107,255,.9)'); grad.addColorStop(.35, 'rgba(255,42,61,.35)'); grad.addColorStop(1, 'rgba(155,107,255,0)'); bg.fillStyle = grad; bg.fillRect(0, 0, 4, 128);
   const beaconMat = new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(bc), transparent: true, opacity: .75, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, toneMapped: false });
-  const beacon = new THREE.Mesh(new THREE.CylinderGeometry(.55, .9, 46, 12, 1, true), beaconMat); beacon.position.y = 23; G.add(beacon);
+  const beacon = new THREE.Mesh(new THREE.CylinderGeometry(.55, .9, 46, 12, 1, true), beaconMat); beacon.position.y = 26.6; G.add(beacon); // starts above its head, so the black body stays black inside the light
   const rimHome = new THREE.Color('#7a4cff'), rimDazed = new THREE.Color('#ff7ad9'), rimRed = new THREE.Color('#ff2a3a');
   let face = 0, mode = 'drift', fade = 1, spin = 0;
   return {
