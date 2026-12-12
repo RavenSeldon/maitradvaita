@@ -2,7 +2,7 @@
 // Read as the Red Light (赤光 · aka) of this city, not as anything for adults: a theatre-quarter street of red
 // paper lanterns, kabuki-style stage masks painted fresh (no real troupe, crest or film is copied) with an adire
 // band for the city they live in, and tall neon banners. The row runs from where you start, up the Long Street,
-// to the roof where Baal waits, so the lanterns are also the way there. Static: built once, no loop, one texture.
+// to the place where Baal waits, so the lanterns are also the way there. Static: built once, no loop, one texture.
 
 const MASKS = { aka: ['#ff2a3d', '#f2c46d'], kin: ['#f2c46d', '#ff2a3d'], kage: ['#9b6bff', '#ff2a3d'] };
 const BANNERS = ['赤光', '不二', '道', '愛'];

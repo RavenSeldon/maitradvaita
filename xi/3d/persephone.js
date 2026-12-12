@@ -290,14 +290,19 @@ const duel = createDuel({ THREE, scene, S, U, N, PITCH, heightAt, glowTex, reduc
 
 // Baal (xi/3d/baal.js): a shadow on the highest roof near the adé tower. Befuddle it with three flash
 // steps from different sides, then answer it with Red Light: it becomes red light (不二). Saved once done.
-const baalSpot = (() => { const tx0 = Math.floor(city.tower.x * S / U), tz0 = Math.floor(city.tower.y * S / U); let best = null;
+const baalRoof = (() => { const tx0 = Math.floor(city.tower.x * S / U), tz0 = Math.floor(city.tower.y * S / U); let best = null;
   for (let tz = tz0 - 16; tz <= tz0 + 16; tz++) for (let tx = tx0 - 16; tx <= tx0 + 16; tx++) { if (tx < 1 || tz < 1 || tx >= N - 1 || tz >= N - 1 || towerTiles.some(([a, b]) => a === tx && b === tz)) continue;
     const h = heightAt[tz * N + tx]; if (h > 0 && heightAt[tz * N + tx + 1] === h && heightAt[tz * N + tx - 1] === h && heightAt[(tz + 1) * N + tx] === h && heightAt[(tz - 1) * N + tx] === h && (!best || h > best.h)) best = { x: (tx + .5) * U, z: (tz + .5) * U, h }; }
   return best || { x: city.tower.x * S + 14, z: city.tower.y * S + 14, h: 0 }; })();
 const baalDone = () => Boolean(progress.snapshot().persephone?.baal);
+// Ben, 2026-12-12: "no Baal?" On its roof it could not be seen from the street. It now stands in the road where
+// the Aka Lantern Row ends, in front of its own masked house, so the lanterns from the start point straight at it.
+const baalSpot = (() => { const sx = Math.floor(city.spawn.x / TILE), rz = Math.floor(baalRoof.z / U);
+  for (let tz = rz + 1; tz < Math.min(N, rz + 8); tz++) if (city.tiles[tz * N + sx] === T.ROAD) return { x: (sx + .5) * U, z: (tz + .5) * U, h: 0 };
+  return baalRoof; })();
 const baal = createBaal({ THREE, scene, x: baalSpot.x, y: baalSpot.h, z: baalSpot.z, reduced }); baal.group.userData.floor = baalSpot.h; baal.group.visible = !baalDone();
 // Aka Lantern Row (xi/3d/kabuki.js): red lanterns, stage masks and banners from the start up to Baal's roof.
-const lanternRow = createLanternRow({ THREE, scene, city, heightAt, N, T, U, TILE, baalSpot, coarse });
+const lanternRow = createLanternRow({ THREE, scene, city, heightAt, N, T, U, TILE, baalSpot: baalRoof, coarse });
 let baalState = baalDone() ? { mode: 'converted', steps: [], until: 0 } : freshBaal(), redBoost = baalDone();
 function baalEvent(event) {
   if (!baal.group.visible || baalState.mode === 'converted') return;
@@ -681,6 +686,7 @@ function animate(dt) {
   { const b = started && !paused && Boolean(blueTarget()); if (b !== update.blue) { update.blue = b; const el = $('#btn-red'); el.classList.toggle('blue', b); el.textContent = b ? '青光' : '赤光'; el.setAttribute('aria-label', b ? 'Blue light pull' : 'Red light dash'); } }
   if (baal.group.visible) { baalEvent({ type: 'tick' }); baal.update(dt, clock, me);
     const bx = me.x - baal.position.x, bz = me.z - baal.position.z, bd = Math.hypot(bx, bz);
+    if (!update.baalHint && bd < 45) { update.baalHint = true; say('Baal', '#9b6bff', 'Where the lanterns end. Flash step past it from three sides, then answer with Red Light.', 6000); }
     if (baalState.mode === 'drift' && bd < BAAL_RULES.touchRadius && Math.abs(me.y - baal.position.y) < 2.5 && bd > .01) { me.vx += bx / bd * 6 * dt * 10; me.vz += bz / bd * 6 * dt * 10; } }
   P.position.set(me.x, me.y, me.z);
   { const turn = Math.atan2(Math.sin(me.yaw - me.face), Math.cos(me.yaw - me.face)); me.face += turn * Math.min(1, dt * 16); me.lean = lerp(me.lean, clamp(-turn * me.speed * .05, -.35, .35), Math.min(1, dt * 8)); }
@@ -758,7 +764,7 @@ cam.yaw = 0; me.yaw = Math.PI; cam.pitch = .22; animate(0.016); camera.position.
 $('#controls-hint').textContent = coarse ? 'Left thumb: run. Right thumb: look. JUMP twice to step on the sky. STEP: flash step. 赤光: red light (40 Àṣẹ). Full Àṣẹ: JUMP in the air to flare.' : 'WASD run · drag to look · Space jump, again to sky-step · Shift sprint · Q flash step · R red light · F cast · 1–3 art · G flare · Esc pause';
 renderHud();
 $('#begin-school').disabled = false; $('#begin').disabled = false; $('#begin').removeAttribute('aria-busy'); $('#begin').textContent = held.size ? `Run back in (${held.size}/13 held)` : 'Run in';
-window.__p = { blueLight: () => { const t = blueTarget(); if (t) blueLight(t); return t; }, get stillFor() { return stillFor; }, get pull() { return pull; }, baal, lanternRow, get baalState() { return baalState; }, baalSpot, get kata() { return { ...kata }; }, lightStrike, get kataContacts() { return kataContacts; }, get kataMastered() { return kataMastered; }, school, hero, inspect: () => ({ hero: hero.inspect(), calls: renderer.info.render.calls, triangles: renderer.info.render.triangles, streetLifeCalls: streetLife.drawCalls, cameraDistance: camera.position.distanceTo(target), cameraYaw: Math.atan2(camera.position.x-target.x,camera.position.z-target.z), post: post.enabled }), awning, duel, fireLaser, projectiles, castArt, lanterns, me, cam, city, jump, flashStep, redLight, flareUp, begin, set ase(v) { progress.ase = v; renderHud(); }, get ase() { return progress.ase; }, held, togglePause, threadObjs, take };
+window.__p = { blueLight: () => { const t = blueTarget(); if (t) blueLight(t); return t; }, get stillFor() { return stillFor; }, get pull() { return pull; }, baal, baalRoof, lanternRow, get baalState() { return baalState; }, baalSpot, get kata() { return { ...kata }; }, lightStrike, get kataContacts() { return kataContacts; }, get kataMastered() { return kataMastered; }, school, hero, inspect: () => ({ hero: hero.inspect(), calls: renderer.info.render.calls, triangles: renderer.info.render.triangles, streetLifeCalls: streetLife.drawCalls, cameraDistance: camera.position.distanceTo(target), cameraYaw: Math.atan2(camera.position.x-target.x,camera.position.z-target.z), post: post.enabled }), awning, duel, fireLaser, projectiles, castArt, lanterns, me, cam, city, jump, flashStep, redLight, flareUp, begin, set ase(v) { progress.ase = v; renderHud(); }, get ase() { return progress.ase; }, held, togglePause, threadObjs, take };
 
 progress.subscribe(() => { for (const o of threadObjs) o.grp.visible = !held.has(o.t.id); renderHud(); });
 

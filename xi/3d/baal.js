@@ -50,7 +50,7 @@ export function baalStep(state, event, baal) {
 }
 
 export function createBaal({ THREE, scene, x, y, z, reduced = false }) {
-  const G = new THREE.Group(); G.name = 'Baal'; G.position.set(x, y, z); scene.add(G);
+  const G = new THREE.Group(); G.name = 'Baal'; G.position.set(x, y, z); G.scale.setScalar(1.8); scene.add(G);
   const home = { x, z };
   const cloth = new THREE.MeshBasicMaterial({ color: '#040308' });
   const rim = new THREE.MeshBasicMaterial({ color: '#7a4cff', transparent: true, opacity: .55, side: THREE.BackSide, blending: THREE.AdditiveBlending, depthWrite: false });
@@ -66,6 +66,12 @@ export function createBaal({ THREE, scene, x, y, z, reduced = false }) {
   const emberMat = new THREE.MeshBasicMaterial({ color: '#ffd9a8' });
   const eyes = [-1, 1].map(s => { const e = new THREE.Mesh(new THREE.SphereGeometry(.055, 8, 6), emberMat); e.position.set(s * .12, 3.05, .36); G.add(e); return e; });
   const spirals = [-1, 1].map(s => { const sp = new THREE.Mesh(new THREE.TorusGeometry(.07, .012, 4, 18, Math.PI * 1.7), emberMat); sp.position.set(s * .12, 3.05, .37); sp.visible = false; G.add(sp); return sp; });
+  // Beacon (Ben, 2026-12-12: "no Baal?"): it stands taller now (about 6 m) and a thin violet shaft of light
+  // rises from it, fading upward, so it reads from the far end of the street. It goes when Baal does.
+  const bc = document.createElement('canvas'); bc.width = 4; bc.height = 128; const bg = bc.getContext('2d'), grad = bg.createLinearGradient(0, 128, 0, 0);
+  grad.addColorStop(0, 'rgba(155,107,255,.9)'); grad.addColorStop(.35, 'rgba(255,42,61,.35)'); grad.addColorStop(1, 'rgba(155,107,255,0)'); bg.fillStyle = grad; bg.fillRect(0, 0, 4, 128);
+  const beaconMat = new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(bc), transparent: true, opacity: .75, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, toneMapped: false });
+  const beacon = new THREE.Mesh(new THREE.CylinderGeometry(.55, .9, 46, 12, 1, true), beaconMat); beacon.position.y = 23; G.add(beacon);
   const rimHome = new THREE.Color('#7a4cff'), rimDazed = new THREE.Color('#ff7ad9'), rimRed = new THREE.Color('#ff2a3a');
   let face = 0, mode = 'drift', fade = 1, spin = 0;
   return {
@@ -77,12 +83,12 @@ export function createBaal({ THREE, scene, x, y, z, reduced = false }) {
       const t = reduced ? 0 : clock;
       for (let i = 0; i < tatters.length; i++) tatters[i].rotation.x = Math.sin(t * 1.6 + i * 1.3) * (mode === 'befuddled' ? .55 : .22);
       if (mode === 'converted') {
-        fade = Math.max(0, fade - dt / .6); G.scale.setScalar(.3 + fade * .7); rim.color.copy(rimRed); rim.opacity = fade * .9;
+        fade = Math.max(0, fade - dt / .6); G.scale.setScalar((.3 + fade * .7) * 1.8); beaconMat.opacity = fade * .75; rim.color.copy(rimRed); rim.opacity = fade * .9;
         if (fade <= 0) G.visible = false; return;
       }
       const dazed = mode === 'befuddled';
       eyes.forEach(e => { e.visible = !dazed; }); spirals.forEach((s, i) => { s.visible = dazed; s.rotation.z = reduced ? 0 : t * (i ? -9 : 9); });
-      rim.color.copy(dazed ? rimDazed : rimHome); rim.opacity = dazed ? .8 : .45 + (reduced ? 0 : Math.sin(t * 1.3) * .1);
+      rim.color.copy(dazed ? rimDazed : rimHome); rim.opacity = dazed ? .8 : .45 + (reduced ? 0 : Math.sin(t * 1.3) * .1); beaconMat.opacity = me && Math.hypot(me.x - G.position.x, me.z - G.position.z) < 8 ? .2 : .75;
       if (dazed) { if (!reduced) { spin += dt * 5; G.rotation.y = face + Math.sin(spin) * .9; G.rotation.z = Math.sin(spin * 1.7) * .12; } return; }
       G.rotation.z = 0;
       if (!me) return;
