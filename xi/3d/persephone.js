@@ -14,6 +14,7 @@ import { generateCity, districtAt, DISTRICTS, TILE, N, PITCH, BLOCKS, T } from '
 import { ARTS, launchArt, advanceArts } from '../projectiles.js';
 import { slideMove } from '../motion.js';
 import { createDuel } from './emperor.js';
+import { createBaal, freshBaal, baalStep, BAAL_RULES } from './baal.js';
 import { createStreetLife } from './street-life.js';
 import { createHero } from './hero.js';
 import { createCityDetail } from './city-detail.js';
@@ -285,6 +286,34 @@ const duel = createDuel({ THREE, scene, S, U, N, PITCH, heightAt, glowTex, reduc
   dashing: () => !!dash && !dash.knock, knock: (dx, dz) => { kata = freshKata(); kataContacts = 0; dash = { t: 0, dur: .2, dx: dx * .6, dz: dz * .6, col: '#ff2a3a', knock: true }; },
   onWin: () => { progress.patch({ persephone: { ...progress.snapshot().persephone, seen: true, emperor: true } }); progress.ase = 100; renderHud(); } });
 
+// Baal (xi/3d/baal.js): a shadow on the highest roof near the adé tower. Befuddle it with three flash
+// steps from different sides, then answer it with Red Light: it becomes red light (不二). Saved once done.
+const baalSpot = (() => { const tx0 = Math.floor(city.tower.x * S / U), tz0 = Math.floor(city.tower.y * S / U); let best = null;
+  for (let tz = tz0 - 16; tz <= tz0 + 16; tz++) for (let tx = tx0 - 16; tx <= tx0 + 16; tx++) { if (tx < 1 || tz < 1 || tx >= N - 1 || tz >= N - 1 || towerTiles.some(([a, b]) => a === tx && b === tz)) continue;
+    const h = heightAt[tz * N + tx]; if (h > 0 && heightAt[tz * N + tx + 1] === h && heightAt[tz * N + tx - 1] === h && heightAt[(tz + 1) * N + tx] === h && heightAt[(tz - 1) * N + tx] === h && (!best || h > best.h)) best = { x: (tx + .5) * U, z: (tz + .5) * U, h }; }
+  return best || { x: city.tower.x * S + 14, z: city.tower.y * S + 14, h: 0 }; })();
+const baalDone = () => Boolean(progress.snapshot().persephone?.baal);
+const baal = createBaal({ THREE, scene, x: baalSpot.x, y: baalSpot.h, z: baalSpot.z, reduced }); baal.group.userData.floor = baalSpot.h; baal.group.visible = !baalDone();
+let baalState = baalDone() ? { mode: 'converted', steps: [], until: 0 } : freshBaal(), redBoost = baalDone();
+function baalEvent(event) {
+  if (!baal.group.visible || baalState.mode === 'converted') return;
+  const r = baalStep(baalState, { ...event, t: clock }, { x: baal.position.x, z: baal.position.z }); baalState = r.state;
+  if (r.change) baal.setMode(baalState.mode);
+  if (r.change === 'befuddled') {
+    cutIn('BAAL · BEFUDDLED', 'THE SHADOW REELS', 'Three sides, one breath. Now answer it with Red Light.', '#ff7ad9');
+    if (!reduced) { hitstop = Math.max(hitstop, .08); me.shake = Math.max(me.shake, .14); post.impact({ color: '#ff7ad9', at: { x: .5, y: .55 } }); punchT = 0; }
+    note(330, .2, 'triangle', .03); note(247, .3, 'triangle', .025, .08); buzz([10, 20]);
+  } else if (r.change === 'recovered') say('BAAL', '#7a4cff', 'It gathers itself again. Three flash steps from three sides, then Red Light.', 2600);
+  else if (r.change === 'converted') {
+    progress.ase = Math.min(100, progress.ase + BAAL_RULES.reward); redBoost = true;
+    progress.patch({ persephone: { ...progress.snapshot().persephone, seen: true, baal: true } });
+    stepEffects.burst({ from: { x: baal.position.x, y: baal.position.y + 1.5, z: baal.position.z }, to: { x: me.x, y: me.y, z: me.z }, color: '#ff2a3a' });
+    cutIn('BAAL · AKA', 'SHADOW INTO LIGHT', 'Shadow into light. Aka.', '#ff2a3a');
+    if (!reduced) { hitstop = Math.max(hitstop, .1); post.impact({ color: '#ff2a3a', at: { x: .5, y: .55 } }); punchT = 0; }
+    note(392, .4, 'sine', .04); note(587, .5, 'sine', .03, .1); note(784, .7, 'sine', .025, .22); buzz([15, 25, 40]); renderHud();
+  }
+}
+
 const ink = createInk(THREE); ink.toonify(scene); ink.outline(duel.group, .035);
 // Wet street, level two (Baracus): glossy asphalt mirroring a neon horizon, lamp streaks, haze at the edge.
 ground.material = wetAsphalt(THREE, { map: ground.material.map, env: neonEnvironment(THREE), coarse });
@@ -527,7 +556,7 @@ function update(dt) {
   if (dash) {
     const k = Math.min(dash.dur - dash.t, dt) / dash.dur; mx = dash.dx * k; mz = dash.dz * k; dash.t += dt;
     if (Math.random() < .7) ghostAt(me.x, me.y, me.z, me.yaw, dash.col);
-    if (dash.t >= dash.dur) { if (dash.chain) finishedStep = dash; if (dash.chain) me.chainT = .45; if (dash.from && duel.fighting()) duel.strike(dash.red ? (flare > 0 ? 'redFlare' : 'red') : 'step', dash.from, { x: me.x + mx, z: me.z + mz }); if (dash.red) { const a = dash.red, b = { x: me.x + mx, y: me.y + 1.2, z: me.z + mz }, len = Math.hypot(b.x - a.x, b.y - a.y, b.z - a.z); redLine.position.set((a.x + b.x) / 2, (a.y + b.y) / 2, (a.z + b.z) / 2); redLine.scale.set(1, len, 1); redLine.lookAt(b.x, b.y, b.z); redLine.rotateX(Math.PI / 2); redLine.userData.t = clock; wave(b.x, me.y, b.z, '#ff2a3a', 12); } dash = null; }
+    if (dash.t >= dash.dur) { if (dash.chain) finishedStep = dash; if (dash.chain) me.chainT = .45; if (dash.from && duel.fighting()) duel.strike(dash.red ? (flare > 0 ? 'redFlare' : 'red') : 'step', dash.from, { x: me.x + mx, z: me.z + mz }); if (dash.red) { const a = dash.red, b = { x: me.x + mx, y: me.y + 1.2, z: me.z + mz }, len = Math.hypot(b.x - a.x, b.y - a.y, b.z - a.z); redLine.position.set((a.x + b.x) / 2, (a.y + b.y) / 2, (a.z + b.z) / 2); redLine.scale.set(redBoost ? 1.8 : 1, len, redBoost ? 1.8 : 1); redLine.lookAt(b.x, b.y, b.z); redLine.rotateX(Math.PI / 2); redLine.userData.t = clock; wave(b.x, me.y, b.z, '#ff2a3a', 12); baalEvent({ type: 'red', from: a, to: b }); } dash = null; }
   } else {
     // Momentum: quick to start, a short glide to stop, looser in the air.
     const d = moveDir(), sprint = d && (keys.has('shift') || d.mag > .85), sp = (sprint ? 17 : 10.5) * (flare > 0 ? 1.45 : 1) * (kata.active ? .25 : 1);
@@ -546,6 +575,7 @@ function update(dt) {
   if (!vaulted) { me.x = moved.x; me.z = moved.y; }
   me.x = clamp(me.x, 1, WORLD - 1); me.z = clamp(me.z, 1, WORLD - 1);
   if (finishedStep) stepEffects.burst({ from: finishedStep.from, to: { x: me.x, y: me.y, z: me.z }, color: finishedStep.col });
+  if (finishedStep) baalEvent({ type: 'step', at: { x: me.x, z: me.z } });
   if (finishedStep) school?.recordStep({ distance: Math.hypot(me.x - finishedStep.from.x, me.z - finishedStep.from.z), airborne: finishedStep.airborne, chain: finishedStep.chain, kind: 'flash' });
   updateKata(dt);
   duel.update(dt); laserCd = Math.max(0, laserCd - dt); laserPose = Math.max(0, laserPose - dt);
@@ -621,6 +651,9 @@ function animate(dt) {
   awningArt.render();
   const decorationDt = reduced ? 0 : dt, phase = reduced ? 0 : clock;
   sky.update(clock); wetStreets.update(dt);
+  if (baal.group.visible) { baalEvent({ type: 'tick' }); baal.update(dt, clock, me);
+    const bx = me.x - baal.position.x, bz = me.z - baal.position.z, bd = Math.hypot(bx, bz);
+    if (baalState.mode === 'drift' && bd < BAAL_RULES.touchRadius && Math.abs(me.y - baal.position.y) < 2.5 && bd > .01) { me.vx += bx / bd * 6 * dt * 10; me.vz += bz / bd * 6 * dt * 10; } }
   P.position.set(me.x, me.y, me.z);
   { const turn = Math.atan2(Math.sin(me.yaw - me.face), Math.cos(me.yaw - me.face)); me.face += turn * Math.min(1, dt * 16); me.lean = lerp(me.lean, clamp(-turn * me.speed * .05, -.35, .35), Math.min(1, dt * 8)); }
   P.rotation.y = me.face;
@@ -641,7 +674,7 @@ function animate(dt) {
   pillar.material.opacity = flare > 0 ? (.05 + Math.sin(clock * 10) * .015) * Math.min(1, flare / 1.5) : 0;
   for (const g of ghosts) { const age = clock - g.userData.t; g.userData.mat.opacity = age < .45 ? (reduced ? .05 : .14) * (1 - age / .45) : 0; }
   for (const w of waves) { const age = clock - w.userData.t; if (age < .7) { const k = age / .7, sz = (w.userData.size || 14) * (.15 + k); w.scale.set(sz, sz, sz); w.material.opacity = 1 - k; } else w.material.opacity = 0; }
-  { const age = clock - redLine.userData.t; redLine.material.opacity = age < 1.4 ? (1 - age / 1.4) * .9 : 0; }
+  { const age = clock - redLine.userData.t; const life = redBoost ? 2.4 : 1.4; redLine.material.opacity = age < life ? (1 - age / life) * (redBoost ? 1 : .9) : 0; }
   ade.userData.halo.rotation.z += decorationDt * .4; ade.userData.beam.material.opacity = (held.size === 13 ? .32 : .16) + Math.sin(clock * 1.3) * .03;
   dojo.userData.ember.rotation.z = clock * .9; dojo.userData.mint.rotation.z = clock * .9;
   dojo.userData.fighters.forEach((f, i) => { const a = clock * .7 + i * Math.PI; f.position.x = Math.cos(a) * 2.2; f.position.z = Math.sin(a) * 2.2; f.position.y = .9 + Math.abs(Math.sin(clock * 3 + i)) * .3; });
@@ -697,7 +730,7 @@ cam.yaw = 0; me.yaw = Math.PI; cam.pitch = .22; animate(0.016); camera.position.
 $('#controls-hint').textContent = coarse ? 'Left thumb: run. Right thumb: look. JUMP twice to step on the sky. STEP: flash step. 赤光: red light (40 Àṣẹ). Full Àṣẹ: JUMP in the air to flare.' : 'WASD run · drag to look · Space jump, again to sky-step · Shift sprint · Q flash step · R red light · F cast · 1–3 art · G flare · Esc pause';
 renderHud();
 $('#begin-school').disabled = false; $('#begin').disabled = false; $('#begin').removeAttribute('aria-busy'); $('#begin').textContent = held.size ? `Run back in (${held.size}/13 held)` : 'Run in';
-window.__p = { get kata() { return { ...kata }; }, lightStrike, get kataContacts() { return kataContacts; }, get kataMastered() { return kataMastered; }, school, hero, inspect: () => ({ hero: hero.inspect(), calls: renderer.info.render.calls, triangles: renderer.info.render.triangles, streetLifeCalls: streetLife.drawCalls, cameraDistance: camera.position.distanceTo(target), cameraYaw: Math.atan2(camera.position.x-target.x,camera.position.z-target.z), post: post.enabled }), awning, duel, fireLaser, projectiles, castArt, lanterns, me, cam, city, jump, flashStep, redLight, flareUp, begin, set ase(v) { progress.ase = v; renderHud(); }, get ase() { return progress.ase; }, held, togglePause, threadObjs, take };
+window.__p = { baal, get baalState() { return baalState; }, baalSpot, get kata() { return { ...kata }; }, lightStrike, get kataContacts() { return kataContacts; }, get kataMastered() { return kataMastered; }, school, hero, inspect: () => ({ hero: hero.inspect(), calls: renderer.info.render.calls, triangles: renderer.info.render.triangles, streetLifeCalls: streetLife.drawCalls, cameraDistance: camera.position.distanceTo(target), cameraYaw: Math.atan2(camera.position.x-target.x,camera.position.z-target.z), post: post.enabled }), awning, duel, fireLaser, projectiles, castArt, lanterns, me, cam, city, jump, flashStep, redLight, flareUp, begin, set ase(v) { progress.ase = v; renderHud(); }, get ase() { return progress.ase; }, held, togglePause, threadObjs, take };
 
 progress.subscribe(() => { for (const o of threadObjs) o.grp.visible = !held.has(o.t.id); renderHud(); });
 

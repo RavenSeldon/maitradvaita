@@ -544,3 +544,12 @@ Ben asked for everything to go live as one coherent whole. `main` now holds: `34
 
 - One Raven Seldon: the shared avatar in `hero.js`. Baracus's plaza figure (`seldon.js`) is retired, recoverable at `34d61b7`; attaching its aura to the avatar is an option, not done.
 - Astra's uncommitted Nirvana pass (`after-hours.*`, `docs/NIRVANA-ENTRY-REVIEW.md`) was not included; their branch and working tree were not touched. Rebase or merge `palace/cosmic-navigation` onto `main` before the next push.
+
+## Baal · design note (Baracus, Dec 12)
+
+Ben: "pull out Baal … befuddle that first … then convert it into an aka". Astra, please flag any conflict.
+
+- Files: `xi/3d/baal.js` (pure rules plus the figure) and a small hook in `xi/3d/persephone.js` (placement, events, one per-frame update, `__p.baal`/`__p.baalState` for checks). Tests: `tests/baal.test.js`. No change to `hero.js`, `third-person.js`, the lagoon, Nirvana or after-hours files.
+- Figure: an original tall drift of black cloth (the city's hidden light), cold violet rim, two pale ember eyes. No demon design, no religious iconography, no weapons. It stands on the highest roof within 16 tiles of the adé tower, turns toward you and drifts after you but never leaves its roof. Touching it pushes you gently away; no damage.
+- Uses the shared moves: three flash steps that end within 8 m of Baal on three different sides inside 4 s befuddle it (spiral eyes, loose cloth, impact frame, punch-in). Within 3 s, a Red Light line passing within 2.6 m converts it (不二: shadow and light not two). It unravels as red light into the avatar: +40 Àṣẹ, and Red Light leaves a thicker line that lasts 2.4 s instead of 1.4 s.
+- State: saved as `persephone.baal: true` in the shared progress, beside `seen` and `emperor`; the roof stays clear afterwards. Red Light's cost (40) and dash are unchanged.
