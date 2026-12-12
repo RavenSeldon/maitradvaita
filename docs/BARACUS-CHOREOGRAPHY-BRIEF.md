@@ -31,3 +31,13 @@ If an overlapping pass already exists, report its scope instead of starting a du
 Ben explicitly rejected locs: **no locs or hanging locks**. Preserve the latest corrected design unless Ben changes it. Ben’s author links are [benamuwo.com](https://benamuwo.com) and [benamuwo.me](https://benamuwo.me). The supplied creative-source credit for this avatar adaptation is **Ben + Z3THN**; implementation work and prior project contributions retain their separate credits. AI-drafted claims remain unaccepted until Ben accepts them.
 
 Keep updates brief and factual. No private archive, credential or unrelated profile material belongs in project files or this handoff.
+
+## Integration review · 11 December 2026 · Codex
+
+Baracus completed `e5c1455` on `kata-presentation`; Codex reviewed and fast-forwarded that commit into the local `palace/cosmic-navigation` branch. Both avatar alternatives remain preserved. Nothing was pushed by Codex.
+
+Independent checks on the integrated revision: all 204 unit tests, static build and `scripts/check-light-kata.mjs` pass. The browser check covers all three actual contacts, exact 8/10/14 costs, recovery lock, misses, insufficient charge, pause, emperor contact, keyboard LIGHT activation and the 390px reduced-motion touch control. The contact screenshot was inspected. A separate direct check of the actual Three.js effect verifies silent idle, all three stages, zero-delta clock freezing, expiration after resume and invalid-position rejection in both motion modes. This direct check does not substitute for real-phone performance testing.
+
+The landed-hit hold increases from 45 ms to 50/60/80 ms; the underlying combat windup, active and recovery durations remain unchanged. Baracus's own phone/desktop and Chromium/WebKit results and rendering limits are recorded in HANDOFF.md. Full-scene render cost was not independently measured. The local preview was rebuilt; publication remains Ben's step.
+
+The initial coordination message was verified delivered. A later UI follow-up timed out and its delivery was not confirmed; this shared record is the review handoff.
