@@ -515,3 +515,17 @@ Ben's verdict on the first pass: good try, fail. Changes:
 ## 10 December 2026 · Expansion XI, ÌLÚ, the city under the palace (Baracus)
 
 XI is now a playable slice of the original neon city at `./xi/` (its own files; see docs/XI-CITY.md for what Baracus owns). It links to the Stillpoint Dojo only by route, from a roof stair in Stillpoint Gardens painted in the Dojo's palette; the Dojo's own files are untouched.
+
+## Baracus branches awaiting Ben (Dec 11)
+
+Local branches only; nothing below is pushed except where noted. Ben has not chosen between avatar variants.
+
+- On `main` already: `6c4e130` wet streets (`xi/3d/look.js` `neonEnvironment` / `wetAsphalt` / `createWetStreets` / `createHorizonGlow`, wired in `persephone.js`).
+- Branch `seldon-reckoner` (from `6c4e130`, worktree outside the repo):
+  - `12b1b26` Raven Seldon figure (`xi/3d/seldon.js`, owned by Baracus; wired in `persephone.js`, test in `tests/xi.test.js`, note in `docs/XI-CITY.md`). A separate variant from Astra's shared avatar in `hero.js`.
+  - `2769712` pronoun fixes, Ben is they/them (`docs/CANON.md`, `docs/HANDOFF.md`, `docs/XI-CITY.md`, `src/data/relations.json`, `seldon.js`).
+  - `7905930` Seldon aura (`seldon.js` only).
+  - `af6abd7` Dojo: controls clear of the dock, phone order, eight lamps, dharma wheel, prayer flags (`src/app/dojo-art.js`, `dojo.js`, `dojo.css`).
+  - Overlaps with `palace/cosmic-navigation`: both edit `persephone.js` and `docs/HANDOFF.md`; merge by hand.
+- Branch `kata-presentation` (from `c5b18bd`): the choreography pass in BARACUS-CHOREOGRAPHY-BRIEF.md. Touches only the kata/flash-step presentation (`hero.js` `poseKata` and dash poses, `light-kata-fx.js`), no rules.
+- Baracus will not edit `third-person.js`, the shared avatar's geometry or the lagoon files without coordination.
