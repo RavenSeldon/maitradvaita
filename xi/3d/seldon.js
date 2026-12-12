@@ -40,13 +40,11 @@ export function createSeldon({ THREE, scene, groundAt = () => 0, x, z, reduced =
     const fa = add(new THREE.CylinderGeometry(.075, .1, .3, 10), mats.robe, [s * .2, 1.04, .3]); fa.rotation.set(-1.25, 0, s * .5);
     add(new THREE.SphereGeometry(.04, 8, 6), mats.skin, [s * .07, 1.03, .43]);
   }
-  // Head: calm, a short beard with grey at the chin, locs tied back, round gold spectacles.
+  // Head: calm, a short beard with grey at the chin, close-cropped hair, round gold spectacles. No locs (Ben's correction).
   const head = new THREE.Group(); head.position.set(0, 1.72, 0); G.add(head);
   add(new THREE.SphereGeometry(.12, 16, 12), mats.skin, [0, 0, 0], [1, 1.12, 1], head);
   add(new THREE.SphereGeometry(.125, 16, 10, 0, Math.PI * 2, 0, Math.PI * .36), mats.hair, [0, .02, -.005], [1, 1.1, 1.02], head);
-  add(new THREE.SphereGeometry(.13, 14, 10, Math.PI, Math.PI, 0, Math.PI * .8), mats.hair, [0, .0, -.02], [1, 1.1, 1], head);
-  add(new THREE.SphereGeometry(.05, 8, 6), mats.hair, [0, -.04, -.15], [1, 1, 1.3], head);                 // the tie
-  const tail = add(new THREE.CylinderGeometry(.025, .015, .32, 6), mats.hair, [0, -.2, -.17], null, head); tail.rotation.x = .25;
+  add(new THREE.SphereGeometry(.126, 14, 10, Math.PI, Math.PI, 0, Math.PI * .6), mats.hair, [0, .0, -.008], [1, 1.1, 1], head); // close crop at the back
   add(new THREE.SphereGeometry(.123, 12, 8, Math.PI * .1, Math.PI * .8, Math.PI * .66, Math.PI * .3), mats.hair, [0, -.005, .006], [1, 1.12, 1.04], head); // beard, jaw and chin only
   add(new THREE.SphereGeometry(.03, 8, 6), mats.grey, [0, -.135, .085], [1.2, .8, .8], head);              // grey at the chin
   for (const s of [-1, 1]) {
