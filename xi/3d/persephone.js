@@ -14,6 +14,7 @@ import { generateCity, districtAt, DISTRICTS, TILE, N, PITCH, BLOCKS, T } from '
 import { ARTS, launchArt, advanceArts } from '../projectiles.js';
 import { slideMove } from '../motion.js';
 import { createDuel } from './emperor.js';
+import { BLUE_RULES, blueReady, pickPullTarget, pullHeight, createBlueFX } from './blue-light.js';
 import { createBaal, freshBaal, baalStep, BAAL_RULES } from './baal.js';
 import { createStreetLife } from './street-life.js';
 import { createHero } from './hero.js';
@@ -275,7 +276,7 @@ for (let i = 0; i < RAIN_N; i++) { rainPos[i * 6] = Math.random() * 60 - 30; rai
 const me = { x: city.spawn.x * S, y: 0, z: city.spawn.y * S, vy: 0, vx: 0, vz: 0, yaw: -Math.PI / 2, face: -Math.PI / 2, onGround: true, airJumps: 0, speed: 0, step: 0, coyote: 0, jumpBuf: 0, airStep: false, chain: 0, chainT: 0, shake: 0, lean: 0 };
 const cam = { yaw: Math.PI / 2, pitch: .3, dist: innerWidth < innerHeight ? 10 : 8, fov: 62 };
 let loopFrame = null;
-let clock = 0, running = false, started = false, paused = false, last = 0, flare = 0, stepCd = 0, redCd = 0, hitstop = 0, district = '', toastT = 0, dash = null;
+let clock = 0, running = false, started = false, paused = false, last = 0, flare = 0, stepCd = 0, redCd = 0, hitstop = 0, district = '', toastT = 0, dash = null, pull = null, stillFor = 0;
 const projectiles = []; let selectedArt = 0, castCooldown = 0;
 // ── 念戦 · the Nen battle (./emperor.js) and her laser. #NOGUNSALLOWED #LASERSMUST: light only.
 let laserCd = 0, laserPose = 0;
@@ -496,7 +497,7 @@ function moveDir() {
   const k = Math.min(1, m); return { x: (rx * x - fx * y) / m * k, z: (rz * x - fz * y) / m * k, mag: k };
 }
 function flashStep() {
-  if (!started || paused || kata.active || stepCd > 0 || dash) return;
+  if (!started || paused || kata.active || stepCd > 0 || dash || pull) return;
   const d = moveDir() || { x: Math.sin(me.yaw), z: Math.cos(me.yaw) }, L = Math.hypot(d.x, d.z) || 1, dx = d.x / L, dz = d.z / L;
   // Killua-step rhythm (our own): step again inside the window to chain; the third is a flash.
   me.chain = me.chainT > 0 ? Math.min(3, me.chain + 1) : 1; me.chainT = 0;
@@ -508,8 +509,26 @@ function flashStep() {
   const pitch = [1320, 1568, 1976][me.chain - 1]; note(pitch, .07, 'sine', .03); note(pitch * 1.5, .09, 'sine', .02, .03); buzz(me.chain === 3 ? [10, 20, 30] : 8); gainAse(me.chain === 3 ? 8 : 2);
   if (me.chain === 3) { wave(me.x + dx * reach, me.y, me.z + dz * reach, '#fff3c4', 12); hitstop = reduced ? 0 : .05; cutIn('KILLUA STEP · 三歩一閃', 'THREE STEPS, ONE FLASH', 'Cyan, rose, gold. Lighter every time.', '#7ef9ff'); }
 }
+// BLUE LIGHT · 青光 (xi/3d/blue-light.js): stand still, and the Red Light control draws you to what you face.
+const blueFX = createBlueFX({ THREE, scene, reduced });
+const pullTargets = () => duel.fighting() ? [{ x: duel.E.x, z: duel.E.z, kind: 'duel' }] : lanterns.map(l => ({ x: l.x * S, z: l.y * S, kind: 'lantern' }));
+function blueTarget() {
+  if (!blueReady({ stillFor, ase: progress.ase, flare, redCd, busy: Boolean(dash || pull || kata.active) })) return null;
+  return pickPullTarget({ x: me.x, y: me.y, z: me.z, yaw: me.yaw }, pullTargets(), hAt);
+}
+function blueLight(to) {
+  if (flare <= 0) progress.ase -= BLUE_RULES.cost;
+  const d = Math.hypot(to.x - me.x, to.z - me.z);
+  pull = { from: { x: me.x, y: me.y, z: me.z }, to, t: 0, dur: .22 + d / 60 };
+  me.yaw = me.face = Math.atan2(to.x - me.x, to.z - me.z); me.vx = me.vz = me.vy = 0; redCd = BLUE_RULES.redLock; stillFor = 0;
+  blueFX.fire({ x: me.x, y: me.y, z: me.z }, to); wave(to.x, to.y, to.z, '#3a7bff', 10);
+  if (!reduced) hitstop = Math.max(hitstop, .05);
+  cutIn('TECHNIQUE · BLUELIGHT', 'BLUE LIGHT · 青光', to.kind === 'roof' ? 'Stillness first. The edge draws you in.' : 'Stillness first. The light draws you in.', '#7ef9ff');
+  note(784, .25, 'sine', .03); note(523, .35, 'sine', .025, .06); buzz([10, 30]); renderHud();
+}
 function redLight() {
   if (!started || paused || kata.active || redCd > 0) return;
+  { const blue = blueTarget(); if (blue) return blueLight(blue); }
   if (progress.ase < 40 && flare <= 0) { say('', '', '<b style="color:#ff2a3a">赤光</b>Red light needs 40 Àṣẹ. Run the roofs, take the threads.', 2400); return; }
   if (flare <= 0) progress.ase -= 40;
   const d = moveDir() || { x: Math.sin(me.yaw), z: Math.cos(me.yaw) }, L = Math.hypot(d.x, d.z) || 1, dx = d.x / L, dz = d.z / L;
@@ -553,7 +572,8 @@ function update(dt) {
   if (keys.has('arrowleft')) cam.yaw += dt * 2.2; if (keys.has('arrowright')) cam.yaw -= dt * 2.2;
   // Moving: run, sprint, or the dash in progress.
   let mx = 0, mz = 0, finishedStep = null;
-  if (dash) {
+  stillFor = (!moveDir() && !dash && !pull && me.onGround && !kata.active) ? stillFor + dt : 0;
+  if (pull) { /* position set after gravity */ } else if (dash) {
     const k = Math.min(dash.dur - dash.t, dt) / dash.dur; mx = dash.dx * k; mz = dash.dz * k; dash.t += dt;
     if (Math.random() < .7) ghostAt(me.x, me.y, me.z, me.yaw, dash.col);
     if (dash.t >= dash.dur) { if (dash.chain) finishedStep = dash; if (dash.chain) me.chainT = .45; if (dash.from && duel.fighting()) duel.strike(dash.red ? (flare > 0 ? 'redFlare' : 'red') : 'step', dash.from, { x: me.x + mx, z: me.z + mz }); if (dash.red) { const a = dash.red, b = { x: me.x + mx, y: me.y + 1.2, z: me.z + mz }, len = Math.hypot(b.x - a.x, b.y - a.y, b.z - a.z); redLine.position.set((a.x + b.x) / 2, (a.y + b.y) / 2, (a.z + b.z) / 2); redLine.scale.set(redBoost ? 1.8 : 1, len, redBoost ? 1.8 : 1); redLine.lookAt(b.x, b.y, b.z); redLine.rotateX(Math.PI / 2); redLine.userData.t = clock; wave(b.x, me.y, b.z, '#ff2a3a', 12); baalEvent({ type: 'red', from: a, to: b }); } dash = null; }
@@ -583,6 +603,10 @@ function update(dt) {
   me.vy -= (flare > 0 ? 34 : 44) * dt; me.y += me.vy * dt;
   let floor = 0; for (const [ox, oz] of [[0, 0], [R * .6, 0], [-R * .6, 0], [0, R * .6], [0, -R * .6]]) floor = Math.max(floor, Math.min(hAt(me.x + ox, me.z + oz), me.y + .45 + Math.max(0, -me.vy * dt)));
   if (me.y <= floor) { const landing = !me.onGround; if (landing && me.vy < -18) { wave(me.x, floor, me.z, floor > 0 ? '#e9b9ce' : '#7ef9ff', 8); buzz(12); me.shake = Math.max(me.shake, Math.min(.35, -me.vy * .01)); } me.y = floor; me.vy = 0; me.onGround = true; me.airJumps = 0; me.airStep = false; if (landing && me.jumpBuf > 0) { me.jumpBuf = 0; jump(); } } else { if (me.onGround && me.vy <= 0) me.coyote = .12; me.onGround = false; }
+  if (pull) { pull.t += dt; const p = Math.min(1, pull.t / pull.dur), e = p * p * (3 - 2 * p);
+    me.x = pull.from.x + (pull.to.x - pull.from.x) * e; me.z = pull.from.z + (pull.to.z - pull.from.z) * e; me.y = pullHeight(pull.from.y, pull.to.y, p); me.vx = me.vz = me.vy = 0;
+    if (!reduced && Math.random() < .6) ghostAt(me.x, me.y, me.z, me.yaw, '#3a7bff');
+    if (p >= 1) { me.y = Math.max(pull.to.y, hAt(me.x, me.z)); me.onGround = true; wave(me.x, me.y, me.z, '#7ef9ff', 6); pull = null; } else me.onGround = false; }
   if (me.onGround && me.y > .5 && me.speed > 0) gainAse(dt * 4);
   me.step += dt * me.speed * 1.1;
   // District, threads, the Dojo.
@@ -650,7 +674,8 @@ function animate(dt) {
   post.setPunch(reduced ? 0 : Math.min(.2, me.shake * .6));
   awningArt.render();
   const decorationDt = reduced ? 0 : dt, phase = reduced ? 0 : clock;
-  sky.update(clock); wetStreets.update(dt);
+  sky.update(clock); wetStreets.update(dt); blueFX.update(dt, me);
+  { const b = started && !paused && Boolean(blueTarget()); if (b !== update.blue) { update.blue = b; const el = $('#btn-red'); el.classList.toggle('blue', b); el.textContent = b ? '青光' : '赤光'; el.setAttribute('aria-label', b ? 'Blue light pull' : 'Red light dash'); } }
   if (baal.group.visible) { baalEvent({ type: 'tick' }); baal.update(dt, clock, me);
     const bx = me.x - baal.position.x, bz = me.z - baal.position.z, bd = Math.hypot(bx, bz);
     if (baalState.mode === 'drift' && bd < BAAL_RULES.touchRadius && Math.abs(me.y - baal.position.y) < 2.5 && bd > .01) { me.vx += bx / bd * 6 * dt * 10; me.vz += bz / bd * 6 * dt * 10; } }
@@ -730,7 +755,7 @@ cam.yaw = 0; me.yaw = Math.PI; cam.pitch = .22; animate(0.016); camera.position.
 $('#controls-hint').textContent = coarse ? 'Left thumb: run. Right thumb: look. JUMP twice to step on the sky. STEP: flash step. 赤光: red light (40 Àṣẹ). Full Àṣẹ: JUMP in the air to flare.' : 'WASD run · drag to look · Space jump, again to sky-step · Shift sprint · Q flash step · R red light · F cast · 1–3 art · G flare · Esc pause';
 renderHud();
 $('#begin-school').disabled = false; $('#begin').disabled = false; $('#begin').removeAttribute('aria-busy'); $('#begin').textContent = held.size ? `Run back in (${held.size}/13 held)` : 'Run in';
-window.__p = { baal, get baalState() { return baalState; }, baalSpot, get kata() { return { ...kata }; }, lightStrike, get kataContacts() { return kataContacts; }, get kataMastered() { return kataMastered; }, school, hero, inspect: () => ({ hero: hero.inspect(), calls: renderer.info.render.calls, triangles: renderer.info.render.triangles, streetLifeCalls: streetLife.drawCalls, cameraDistance: camera.position.distanceTo(target), cameraYaw: Math.atan2(camera.position.x-target.x,camera.position.z-target.z), post: post.enabled }), awning, duel, fireLaser, projectiles, castArt, lanterns, me, cam, city, jump, flashStep, redLight, flareUp, begin, set ase(v) { progress.ase = v; renderHud(); }, get ase() { return progress.ase; }, held, togglePause, threadObjs, take };
+window.__p = { blueLight: () => { const t = blueTarget(); if (t) blueLight(t); return t; }, get stillFor() { return stillFor; }, get pull() { return pull; }, baal, get baalState() { return baalState; }, baalSpot, get kata() { return { ...kata }; }, lightStrike, get kataContacts() { return kataContacts; }, get kataMastered() { return kataMastered; }, school, hero, inspect: () => ({ hero: hero.inspect(), calls: renderer.info.render.calls, triangles: renderer.info.render.triangles, streetLifeCalls: streetLife.drawCalls, cameraDistance: camera.position.distanceTo(target), cameraYaw: Math.atan2(camera.position.x-target.x,camera.position.z-target.z), post: post.enabled }), awning, duel, fireLaser, projectiles, castArt, lanterns, me, cam, city, jump, flashStep, redLight, flareUp, begin, set ase(v) { progress.ase = v; renderHud(); }, get ase() { return progress.ase; }, held, togglePause, threadObjs, take };
 
 progress.subscribe(() => { for (const o of threadObjs) o.grp.visible = !held.has(o.t.id); renderHud(); });
 

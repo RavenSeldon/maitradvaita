@@ -114,3 +114,5 @@ body.duel .trial-door { display: none; }
   .three-d .three-buttons #btn-kata{border-color:#a0d8c677;box-shadow:inset 0 1px #e9fff11a}
   .three-d .three-buttons .btn:active{transform:translateY(1px) scale(.97)}
 }
+
+.three-buttons #btn-red.blue { color: #7ef9ff; border-color: rgba(58,123,255,.8); box-shadow: 0 0 26px rgba(58,123,255,.8); background: radial-gradient(circle at 40% 35%, rgba(58,123,255,.4), rgba(10,9,30,.8) 70%); }
