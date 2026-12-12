@@ -16,6 +16,7 @@ import { slideMove } from '../motion.js';
 import { createDuel } from './emperor.js';
 import { BLUE_RULES, blueReady, pickPullTarget, pullHeight, createBlueFX } from './blue-light.js';
 import { createBaal, freshBaal, baalStep, BAAL_RULES } from './baal.js';
+import { createLanternRow } from './kabuki.js';
 import { createStreetLife } from './street-life.js';
 import { createHero } from './hero.js';
 import { createCityDetail } from './city-detail.js';
@@ -295,6 +296,8 @@ const baalSpot = (() => { const tx0 = Math.floor(city.tower.x * S / U), tz0 = Ma
   return best || { x: city.tower.x * S + 14, z: city.tower.y * S + 14, h: 0 }; })();
 const baalDone = () => Boolean(progress.snapshot().persephone?.baal);
 const baal = createBaal({ THREE, scene, x: baalSpot.x, y: baalSpot.h, z: baalSpot.z, reduced }); baal.group.userData.floor = baalSpot.h; baal.group.visible = !baalDone();
+// Aka Lantern Row (xi/3d/kabuki.js): red lanterns, stage masks and banners from the start up to Baal's roof.
+const lanternRow = createLanternRow({ THREE, scene, city, heightAt, N, T, U, TILE, baalSpot, coarse });
 let baalState = baalDone() ? { mode: 'converted', steps: [], until: 0 } : freshBaal(), redBoost = baalDone();
 function baalEvent(event) {
   if (!baal.group.visible || baalState.mode === 'converted') return;
@@ -755,7 +758,7 @@ cam.yaw = 0; me.yaw = Math.PI; cam.pitch = .22; animate(0.016); camera.position.
 $('#controls-hint').textContent = coarse ? 'Left thumb: run. Right thumb: look. JUMP twice to step on the sky. STEP: flash step. 赤光: red light (40 Àṣẹ). Full Àṣẹ: JUMP in the air to flare.' : 'WASD run · drag to look · Space jump, again to sky-step · Shift sprint · Q flash step · R red light · F cast · 1–3 art · G flare · Esc pause';
 renderHud();
 $('#begin-school').disabled = false; $('#begin').disabled = false; $('#begin').removeAttribute('aria-busy'); $('#begin').textContent = held.size ? `Run back in (${held.size}/13 held)` : 'Run in';
-window.__p = { blueLight: () => { const t = blueTarget(); if (t) blueLight(t); return t; }, get stillFor() { return stillFor; }, get pull() { return pull; }, baal, get baalState() { return baalState; }, baalSpot, get kata() { return { ...kata }; }, lightStrike, get kataContacts() { return kataContacts; }, get kataMastered() { return kataMastered; }, school, hero, inspect: () => ({ hero: hero.inspect(), calls: renderer.info.render.calls, triangles: renderer.info.render.triangles, streetLifeCalls: streetLife.drawCalls, cameraDistance: camera.position.distanceTo(target), cameraYaw: Math.atan2(camera.position.x-target.x,camera.position.z-target.z), post: post.enabled }), awning, duel, fireLaser, projectiles, castArt, lanterns, me, cam, city, jump, flashStep, redLight, flareUp, begin, set ase(v) { progress.ase = v; renderHud(); }, get ase() { return progress.ase; }, held, togglePause, threadObjs, take };
+window.__p = { blueLight: () => { const t = blueTarget(); if (t) blueLight(t); return t; }, get stillFor() { return stillFor; }, get pull() { return pull; }, baal, lanternRow, get baalState() { return baalState; }, baalSpot, get kata() { return { ...kata }; }, lightStrike, get kataContacts() { return kataContacts; }, get kataMastered() { return kataMastered; }, school, hero, inspect: () => ({ hero: hero.inspect(), calls: renderer.info.render.calls, triangles: renderer.info.render.triangles, streetLifeCalls: streetLife.drawCalls, cameraDistance: camera.position.distanceTo(target), cameraYaw: Math.atan2(camera.position.x-target.x,camera.position.z-target.z), post: post.enabled }), awning, duel, fireLaser, projectiles, castArt, lanterns, me, cam, city, jump, flashStep, redLight, flareUp, begin, set ase(v) { progress.ase = v; renderHud(); }, get ase() { return progress.ase; }, held, togglePause, threadObjs, take };
 
 progress.subscribe(() => { for (const o of threadObjs) o.grp.visible = !held.has(o.t.id); renderHud(); });
 
