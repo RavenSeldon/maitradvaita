@@ -429,7 +429,7 @@ function updateKata(dt) {
       if(wall)continue;
       if(target.emperor) landed=duel.strike(`kata${kata.stage+1}`);
       else {target.lantern.hits++;target.lantern.until=clock+.4;landed=true;}
-      if(landed){wave(target.x,Math.max(0,target.y-1.25),target.z,['#a4f5ed','#e9b9ce','#fff0c1'][kata.stage],kata.stage===2?5:2.5);if(!reduced){hitstop=Math.max(hitstop,.045);me.shake=Math.max(me.shake,.09);}note(540+kata.stage*180,.1,'sine',.04);buzz(10);break;}
+      if(landed){kataFX.contact({from:{x:me.x,y:me.y,z:me.z},to:{x:target.x,z:target.z},stage:kata.stage});wave(target.x,Math.max(0,target.y-1.25),target.z,['#a4f5ed','#e9b9ce','#fff0c1'][kata.stage],kata.stage===2?5:2.5);if(!reduced){hitstop=Math.max(hitstop,[.05,.06,.08][kata.stage]);me.shake=Math.max(me.shake,.09);}note(540+kata.stage*180,.1,'sine',.04);buzz(10);break;}
     }
     if(!duel.active()) {
       kataContacts=landed?(kata.stage===0?1:kataContacts===kata.stage?kataContacts+1:0):0;
@@ -614,7 +614,7 @@ function animate(dt) {
   { const turn = Math.atan2(Math.sin(me.yaw - me.face), Math.cos(me.yaw - me.face)); me.face += turn * Math.min(1, dt * 16); me.lean = lerp(me.lean, clamp(-turn * me.speed * .05, -.35, .35), Math.min(1, dt * 8)); }
   P.rotation.y = me.face;
   hero.update({ time: clock, dt, speed: me.speed, step: me.step, onGround: me.onGround, vy: me.vy, dash, laserPose, lean: me.lean, reduced, kata: kata.active ? { stage: kata.stage, elapsed: kata.elapsed, ...currentKata(kata) } : null });
-  kataFX.update({ player: me, kata, move: currentKata(kata) });
+  kataFX.update({ dt });
   cityDetail.update({ time: clock, dt, player: me });
   { const d = moveDir() || { x: Math.sin(me.yaw), z: Math.cos(me.yaw) }, n = Math.hypot(d.x, d.z)||1; stepEffects.update({ dt, player: me, floor: roofAt(me.x,me.z), training: school?.active && !school.state.finished && !paused, aim: { x:d.x/n, z:d.z/n }, blocked: blockedAt, reach: (flare>0?19:13)*(me.chainT>0&&me.chain===2?1.35:1) }); }
   const pulse = 1 + Math.sin(phase * 3) * .15;

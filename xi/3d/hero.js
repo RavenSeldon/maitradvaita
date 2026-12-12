@@ -173,7 +173,8 @@ export function createHero({ THREE, scene }) {
     }
   }
   batchDetails(rig);
-  let leanState=0, coatLag=0;
+  let leanState=0, coatLag=0, settleStep=0, wasStepping=false;
+  const SETTLE=.18;
   // Kata timing belongs to the combat controller. These authored joint poses only
   // visualise palm / elbow / crescent kick; they never move the world-space root.
   const kataJoints = {
@@ -189,28 +190,31 @@ export function createHero({ THREE, scene }) {
   // follow-through. The limb lines remain legible from the shoulder camera.
   const kataPoses = [
     {
-      ready: { hip:[0,.16,0], chest:[.08,.3,0], head:[-.04,-.2,0], leftHip:[-.11,0,0], rightHip:[.12,0,0], leftKnee:[.23,0,0], rightKnee:[.23,0,0], leftArm:[-.68,0,-.16], leftElbow:[-1.58,0,0], leftHand:[.28,0,0], rightArm:[-.6,0,.12], rightElbow:[-1.4,0,0], lower:-.032 },
-      contact: { hip:[0,-.16,0], chest:[.14,-.29,-.025], head:[-.08,.2,0], leftHip:[-.14,0,0], rightHip:[.16,0,0], leftKnee:[.12,0,0], rightKnee:[.2,0,0], leftArm:[-1.52,.1,-.04], leftElbow:[-.065,0,0], leftHand:[1.58,0,Math.PI], rightArm:[-.8,0,.1], rightElbow:[-1.5,0,0], lower:-.025 },
-      follow: { hip:[0,-.19,0], chest:[.15,-.34,-.025], head:[-.08,.22,0], leftHip:[-.14,0,0], rightHip:[.16,0,0], leftKnee:[.12,0,0], rightKnee:[.2,0,0], leftArm:[-1.56,.1,-.03], leftElbow:[-.05,0,0], leftHand:[1.58,0,Math.PI], rightArm:[-.8,0,.1], rightElbow:[-1.5,0,0], lower:-.025 },
+      ready: { hip:[0,.24,0], chest:[-.04,.42,0], head:[-.02,-.3,0], leftHip:[-.11,0,0], rightHip:[.18,0,0], leftKnee:[.23,0,0], rightKnee:[.34,0,0], leftArm:[-.68,0,-.16], leftElbow:[-1.58,0,0], leftHand:[.28,0,0], rightArm:[-.6,0,.12], rightElbow:[-1.4,0,0], lower:-.05, shift:-.07 },
+      contact: { hip:[0,-.22,0], chest:[.2,-.36,-.025], head:[-.1,.26,0], leftHip:[-.3,0,0], rightHip:[.26,0,0], leftKnee:[.3,0,0], rightKnee:[.1,0,0], leftArm:[-1.52,.1,-.04], leftElbow:[-.065,0,0], leftHand:[1.58,0,Math.PI], rightArm:[-.55,0,.2], rightElbow:[-1.75,0,0], lower:-.06, shift:.13 },
+      follow: { hip:[0,-.25,0], chest:[.22,-.4,-.025], head:[-.1,.28,0], leftHip:[-.3,0,0], rightHip:[.26,0,0], leftKnee:[.3,0,0], rightKnee:[.1,0,0], leftArm:[-1.56,.1,-.03], leftElbow:[-.05,0,0], leftHand:[1.58,0,Math.PI], rightArm:[-.55,0,.2], rightElbow:[-1.75,0,0], lower:-.065, shift:.15 },
     },
     {
-      ready: { hip:[0,-.22,0], chest:[.08,-.55,.035], head:[-.03,.35,0], leftHip:[-.08,0,0], rightHip:[.1,0,0], leftKnee:[.26,0,0], rightKnee:[.24,0,0], leftArm:[-.86,0,-.14], leftElbow:[-1.35,0,0], rightArm:[-1.1,-.15,.25], rightElbow:[-1.9,0,0], rightHand:[-.1,0,-.2], lower:-.045 },
-      contact: { hip:[0,.26,0], chest:[.12,.44,-.07], head:[-.06,-.3,0], leftHip:[-.1,.12,0], rightHip:[.15,-.12,0], leftKnee:[.17,0,0], rightKnee:[.22,0,0], leftArm:[-.95,0,-.16], leftElbow:[-1.45,0,0], rightArm:[-1.3,-.4,.5], rightElbow:[-2.15,0,0], rightHand:[-.1,0,-.2], lower:-.03 },
-      follow: { hip:[0,.3,0], chest:[.13,.54,-.08], head:[-.06,-.35,0], leftHip:[-.1,.12,0], rightHip:[.15,-.12,0], leftKnee:[.17,0,0], rightKnee:[.22,0,0], leftArm:[-.95,0,-.16], leftElbow:[-1.45,0,0], rightArm:[-1.35,-.38,.53], rightElbow:[-2.15,0,0], rightHand:[-.1,0,-.2], lower:-.03 },
+      ready: { hip:[0,-.22,0], chest:[.08,-.55,.035], head:[-.03,.35,0], leftHip:[-.08,0,0], rightHip:[.1,0,0], leftKnee:[.26,0,0], rightKnee:[.24,0,0], leftArm:[-.86,0,-.14], leftElbow:[-1.35,0,0], rightArm:[-1.1,-.15,.25], rightElbow:[-1.9,0,0], rightHand:[-.1,0,-.2], lower:-.055, shift:-.06 },
+      contact: { hip:[0,.3,0], chest:[.18,.5,-.07], head:[-.06,-.3,0], leftHip:[-.1,.12,0], rightHip:[.15,-.12,0], leftKnee:[.17,0,0], rightKnee:[.22,0,0], leftArm:[-.95,0,-.16], leftElbow:[-1.45,0,0], rightArm:[-1.3,-.4,.5], rightElbow:[-2.15,0,0], rightHand:[-.1,0,-.2], lower:-.06, shift:.14 },
+      follow: { hip:[0,.3,0], chest:[.13,.54,-.08], head:[-.06,-.35,0], leftHip:[-.1,.12,0], rightHip:[.15,-.12,0], leftKnee:[.17,0,0], rightKnee:[.22,0,0], leftArm:[-.95,0,-.16], leftElbow:[-1.45,0,0], rightArm:[-1.35,-.38,.53], rightElbow:[-2.15,0,0], rightHand:[-.1,0,-.2], lower:-.065, shift:.16 },
     },
     {
-      ready: { hip:[0,-.18,0], chest:[-.08,-.34,.1], head:[.02,.22,0], leftHip:[-.03,0,0], rightHip:[-.72,-.48,-.12], leftKnee:[.22,0,0], rightKnee:[1.45,0,0], leftFoot:[-.08,0,0], rightFoot:[-.22,0,0], leftArm:[-1.1,0,-.2], leftElbow:[-1.32,0,0], rightArm:[-.78,0,.33], rightElbow:[-1.5,0,0], lower:-.035 },
-      contact: { hip:[0,-.18,0], chest:[-.19,-.3,.16], head:[.06,.2,0], leftHip:[-.03,0,.025], rightHip:[-1.47,-.55,-.28], leftKnee:[.16,0,0], rightKnee:[.12,0,0], leftFoot:[-.08,.08,0], rightFoot:[-.16,0,0], leftArm:[-1.2,0,-.22], leftElbow:[-1.22,0,0], rightArm:[-.78,0,.38], rightElbow:[-1.5,0,0], lower:-.025 },
-      follow: { hip:[0,.24,0], chest:[-.17,.3,.12], head:[.05,-.2,0], leftHip:[-.03,0,.025], rightHip:[-1.16,.6,-.3], leftKnee:[.16,0,0], rightKnee:[.18,0,0], leftFoot:[-.08,.08,0], rightFoot:[-.16,0,0], leftArm:[-1.2,0,-.22], leftElbow:[-1.22,0,0], rightArm:[-.78,0,.38], rightElbow:[-1.5,0,0], lower:-.025 },
+      ready: { hip:[0,-.18,0], chest:[-.08,-.34,.1], head:[.02,.22,0], leftHip:[-.03,0,0], rightHip:[-.72,-.48,-.12], leftKnee:[.22,0,0], rightKnee:[1.45,0,0], leftFoot:[-.08,0,0], rightFoot:[-.22,0,0], leftArm:[-1.1,0,-.2], leftElbow:[-1.32,0,0], rightArm:[-.78,0,.33], rightElbow:[-1.5,0,0], lower:-.05, shift:-.04 },
+      contact: { hip:[0,-.18,0], chest:[-.19,-.3,.16], head:[.06,.2,0], leftHip:[-.03,0,.025], rightHip:[-1.47,-.55,-.28], leftKnee:[.16,0,0], rightKnee:[.12,0,0], leftFoot:[-.08,.08,0], rightFoot:[-.16,0,0], leftArm:[-1.2,0,-.22], leftElbow:[-1.22,0,0], rightArm:[-.78,0,.38], rightElbow:[-1.5,0,0], lower:-.03, shift:.03 },
+      follow: { hip:[0,.24,0], chest:[-.17,.3,.12], head:[.05,-.2,0], leftHip:[-.03,0,.025], rightHip:[-1.16,.6,-.3], leftKnee:[.16,0,0], rightKnee:[.18,0,0], leftFoot:[-.08,.08,0], rightFoot:[-.16,0,0], leftArm:[-1.2,0,-.22], leftElbow:[-1.22,0,0], rightArm:[-.78,0,.38], rightElbow:[-1.5,0,0], lower:-.03, shift:.05 },
     },
   ];
+  // Recovery: every strike passes through the same settled guard (knees soft, hands up, weight centred)
+  // before the body returns to idle, so the end of each move is as readable as its start.
+  const settle = { hip:[0,0,0], chest:[.1,0,0], head:[-.03,0,0], leftHip:[-.22,0,0], rightHip:[-.08,0,0], leftKnee:[.38,0,0], rightKnee:[.3,0,0], leftArm:[-.72,0,-.15], leftElbow:[-1.5,0,0], rightArm:[-.62,0,.12], rightElbow:[-1.4,0,0], lower:-.055, shift:.03 };
   const ease = v => { const t=clamp(v,0,1);return t*t*(3-2*t); };
   function poseKata(kata) {
     if(!kata || !Number.isInteger(kata.stage) || !kataPoses[kata.stage] || !Number.isFinite(kata.elapsed)) return;
     const duration=(n,fallback)=>Number.isFinite(n)?Math.max(.001,n):fallback;
     const windup=duration(kata.windup,.18),active=duration(kata.active,.12),recovery=duration(kata.recovery,.25),t=kata.elapsed;
     if(t<0 || t>=windup+active+recovery)return;
-    const poses=kataPoses[kata.stage],base={lower:rig.position.y};
+    const poses=kataPoses[kata.stage],base={lower:rig.position.y,shift:rig.position.z};
     for(const [name,joint] of Object.entries(kataJoints))base[name]=[joint.rotation.x,joint.rotation.y,joint.rotation.z];
     let from,to,k;
     const load=windup*.65;
@@ -220,14 +224,17 @@ export function createHero({ THREE, scene }) {
     else {
       const recover=(t-windup-active)/recovery;
       // A high kick rechambers before the foot returns; hands recoil directly.
-      if(kata.stage===2 && recover<.45){from=poses.follow;to=poses.ready;k=ease(recover/.45);}
-      else {from=kata.stage===2?poses.ready:poses.follow;to=base;k=ease(kata.stage===2?(recover-.45)/.55:recover);}
+      if(kata.stage===2 && recover<.4){from=poses.follow;to=poses.ready;k=ease(recover/.4);}
+      else if(kata.stage===2 && recover<.7){from=poses.ready;to=settle;k=ease((recover-.4)/.3);}
+      else if(kata.stage<2 && recover<.4){from=poses.follow;to=settle;k=ease(recover/.4);}
+      else {from=settle;to=base;k=ease((recover-.7+(kata.stage<2?.3:0))/(kata.stage<2?.6:.3));}
     }
     for(const [name,joint] of Object.entries(kataJoints)) {
       const a=from[name]||base[name],b=to[name]||base[name];
       joint.rotation.set(a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k,a[2]+(b[2]-a[2])*k);
     }
     rig.position.y=(from.lower??base.lower)+((to.lower??base.lower)-(from.lower??base.lower))*k;
+    rig.position.z=(from.shift??base.shift)+((to.shift??base.shift)-(from.shift??base.shift))*k;
   }
   function update({ time=0, dt=0, speed=0, step=0, onGround=true, vy=0, dash=null, laserPose=0, lean=0, reduced=false, kata=null }={}) {
     const elapsed=clamp(dt,0,.05), blend=1-Math.exp(-elapsed*12), moving=onGround&&speed>.1;
@@ -236,7 +243,7 @@ export function createHero({ THREE, scene }) {
     leanState+=(lean-leanState)*blend;
     rig.rotation.set(0,0,reduced?0:leanState*.7);
     pelvis.rotation.set(0,0,0);
-    rig.position.y=moving?Math.abs(Math.cos(step))*.035:Math.sin(phase*1.7)*.006;
+    rig.position.y=moving?Math.abs(Math.cos(step))*.035:Math.sin(phase*1.7)*.006;rig.position.z=0;
     torso.rotation.set(dash?.knock ? -.12 : dash?.red ? .65 : dash ? .42 : moving ? .1+pace*.05 : 0,moving?Math.sin(step)*.045:0,0);
     head.rotation.set(dash?-.17:moving?-.04:0,reduced?0:Math.sin(time*.65)*.025*(moving?0:1),0);
     for(let i=0;i<2;i++) {
@@ -253,6 +260,21 @@ export function createHero({ THREE, scene }) {
       legs[1].thigh.rotation.set(-.12,-.08,-.06);legs[1].knee.rotation.x=.19;
       arms[0].elbow.rotation.x=-.23;
       arms[1].shoulder.rotation.set(.12,0,.42);arms[1].elbow.rotation.set(-.6,0,-.9);
+    }
+    const stepping=Boolean(dash&&dash.chain&&!dash.knock&&!dash.red);
+    if(wasStepping&&!stepping&&onGround&&!kata)settleStep=SETTLE;
+    wasStepping=stepping;settleStep=Math.max(0,settleStep-elapsed);
+    if(stepping){
+      // Launch: knees load and the chest drops over the lead foot, then the body stretches along the line.
+      const p=Number.isFinite(dash.t)&&Number.isFinite(dash.dur)&&dash.dur>0?clamp(dash.t/dash.dur,0,1):1,crouch=1-ease(p/.35);
+      torso.rotation.x=.42+.36*crouch;head.rotation.x=-.17-.12*crouch;rig.position.y-=.12*crouch;
+      legs[0].thigh.rotation.x=-.75*crouch-.5*(1-crouch);legs[0].knee.rotation.x=1.05*crouch+.25*(1-crouch);
+      legs[1].thigh.rotation.x=-.45*crouch+.4*(1-crouch);legs[1].knee.rotation.x=.9*crouch+.35*(1-crouch);
+    } else if(settleStep>0&&!kata){
+      // Landing: absorb the stop through the knees, arms open for balance, then stand.
+      const k=ease(settleStep/SETTLE)*(reduced?.5:1);
+      rig.position.y-=.1*k;torso.rotation.x+=.32*k;head.rotation.x-=.1*k;
+      for(let i=0;i<2;i++){const side=i?1:-1;legs[i].thigh.rotation.x-=.5*k;legs[i].knee.rotation.x+=.95*k;legs[i].ankle.rotation.x+=.35*k;arms[i].shoulder.rotation.z+=side*.45*k;arms[i].shoulder.rotation.x-=.25*k;}
     }
     poseKata(kata);
     const targetLag=dash ? .85 : moving ? pace*.28 : Math.max(0,-vy)*.018;

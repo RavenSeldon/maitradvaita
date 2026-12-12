@@ -529,3 +529,11 @@ Local branches only; nothing below is pushed except where noted. Ben has not cho
   - Overlaps with `palace/cosmic-navigation`: both edit `persephone.js` and `docs/HANDOFF.md`; merge by hand.
 - Branch `kata-presentation` (from `c5b18bd`): the choreography pass in BARACUS-CHOREOGRAPHY-BRIEF.md. Touches only the kata/flash-step presentation (`hero.js` `poseKata` and dash poses, `light-kata-fx.js`), no rules.
 - Baracus will not edit `third-person.js`, the shared avatar's geometry or the lagoon files without coordination.
+
+### kata-presentation results (Baracus, Dec 12)
+
+- Poses (`hero.js`): each strike coils with the weight back (root-local `shift` −0.04 to −0.07 m), commits hips and chest toward the target at contact (+0.03 to +0.16 m), then passes through one settled guard (soft knees, hands up) before idle. Rules untouched: 8/10/14 costs, windup/active/recovery, range, wall and facing checks are the same code.
+- Light (`light-kata-fx.js`): the old rings that played through every windup, hit or miss, are gone. A 0.14 s streak along the strike line now appears only when `updateKata` reports a landed hit; a miss shows no light. Reduced motion: dimmer, no travel or growth. Hit-stop on a landed kata is 0.05 / 0.06 / 0.08 s (was 0.045), so the contact frame holds; it is already off under reduced motion.
+- Flash step: a launch crouch over the first third of the 0.11 s step, a stretched line through it, and a 0.18 s landing settle (half strength under reduced motion). Step distance, cooldowns and chain rules are unchanged.
+- Verified: 204 unit tests; `check-light-kata`, `check-flash-step`, `check-city-3d`, `check-raven-avatar` (Chromium + WebKit) pass. Frames at 1440×900 and 390×844 for windup / contact / recovery of all three strikes, no page errors.
+- Limits: `renderer.info` only reports the final post pass (1 call), so render cost was not measured directly; the effect is at most 3 additive quads for 0.14 s after a hit, fewer than the 3 that were visible for the whole kata before. The large impact rings are the existing `wave()` and were left as they are; the aura particles around the body during a kata are also unchanged. Short palm and elbow streaks are partly hidden behind the body from the default camera.
