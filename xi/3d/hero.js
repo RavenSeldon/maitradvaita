@@ -173,7 +173,8 @@ export function createHero({ THREE, scene }) {
     }
   }
   batchDetails(rig);
-  let leanState=0, coatLag=0, settleStep=0, wasStepping=false;
+  let leanState=0, coatLag=0, settleStep=0, wasStepping=false, heldFor=1, lastKey='';
+  const STEP_RATE=1/12;
   const SETTLE=.18;
   // Kata timing belongs to the combat controller. These authored joint poses only
   // visualise palm / elbow / crescent kick; they never move the world-space root.
@@ -209,7 +210,23 @@ export function createHero({ THREE, scene }) {
   // before the body returns to idle, so the end of each move is as readable as its start.
   const settle = { hip:[0,0,0], chest:[.1,0,0], head:[-.03,0,0], leftHip:[-.22,0,0], rightHip:[-.08,0,0], leftKnee:[.38,0,0], rightKnee:[.3,0,0], leftArm:[-.72,0,-.15], leftElbow:[-1.5,0,0], rightArm:[-.62,0,.12], rightElbow:[-1.4,0,0], lower:-.055, shift:.03 };
   const ease = v => { const t=clamp(v,0,1);return t*t*(3-2*t); };
-  function poseKata(kata) {
+  // Anime timing (see docs/ANIME-ACTION.md): ease into the coil, HOLD it, snap to contact in a few
+  // hundredths of a second, HOLD contact, then follow through. The limb that strikes is smeared
+  // (stretched along its line) only during the snap. Phase boundaries are exported so the
+  // limited-animation stepper always lands exactly on a key pose.
+  const smearLimb = [() => arms[0].elbow, () => arms[1].shoulder, () => legs[1].knee];
+  const SMEAR = [1.6, 1.35, 1.6];
+  function kataPhases(kata) {
+    const windup=Number.isFinite(kata.windup)?Math.max(.001,kata.windup):.18,active=Number.isFinite(kata.active)?Math.max(.001,kata.active):.12;
+    const snap=Math.min(.05,windup*.3),load=windup*.3;
+    return { load, hold:windup-snap, windup, active, contactHold:Math.min(active*.75,.08) };
+  }
+  function kataPhaseIndex(kata) {
+    if(!kata||!Number.isFinite(kata.elapsed))return -1;
+    const p=kataPhases(kata),t=kata.elapsed;
+    return t<p.load?0:t<p.hold?1:t<p.windup?2:t<p.windup+p.contactHold?3:t<p.windup+p.active?4:5;
+  }
+  function poseKata(kata, reduced=false) {
     if(!kata || !Number.isInteger(kata.stage) || !kataPoses[kata.stage] || !Number.isFinite(kata.elapsed)) return;
     const duration=(n,fallback)=>Number.isFinite(n)?Math.max(.001,n):fallback;
     const windup=duration(kata.windup,.18),active=duration(kata.active,.12),recovery=duration(kata.recovery,.25),t=kata.elapsed;
@@ -217,10 +234,13 @@ export function createHero({ THREE, scene }) {
     const poses=kataPoses[kata.stage],base={lower:rig.position.y,shift:rig.position.z};
     for(const [name,joint] of Object.entries(kataJoints))base[name]=[joint.rotation.x,joint.rotation.y,joint.rotation.z];
     let from,to,k;
-    const load=windup*.65;
-    if(t<load){from=base;to=poses.ready;k=ease(t/load);}
-    else if(t<windup){from=poses.ready;to=poses.contact;k=ease((t-load)/(windup-load));}
-    else if(t<windup+active){from=poses.contact;to=poses.follow;k=ease((t-windup)/active);}
+    const ph=kataPhases(kata);
+    if(t<ph.load){from=base;to=poses.ready;k=ease(t/ph.load);}
+    else if(t<ph.hold){from=poses.ready;to=poses.ready;k=1;}
+    else if(t<windup){from=poses.ready;to=poses.contact;k=(t-ph.hold)/(windup-ph.hold);
+      if(!reduced){const limb=smearLimb[kata.stage]();limb.scale.y=SMEAR[kata.stage];}}
+    else if(t<windup+ph.contactHold){from=poses.contact;to=poses.contact;k=1;}
+    else if(t<windup+active){from=poses.contact;to=poses.follow;k=ease((t-windup-ph.contactHold)/Math.max(.001,active-ph.contactHold));}
     else {
       const recover=(t-windup-active)/recovery;
       // A high kick rechambers before the foot returns; hands recoil directly.
@@ -238,6 +258,13 @@ export function createHero({ THREE, scene }) {
   }
   function update({ time=0, dt=0, speed=0, step=0, onGround=true, vy=0, dash=null, laserPose=0, lean=0, reduced=false, kata=null }={}) {
     const elapsed=clamp(dt,0,.05), blend=1-Math.exp(-elapsed*12), moving=onGround&&speed>.1;
+    // Limited animation: during a kata or a flash step the body is drawn on twos at 12 fps while the
+    // camera and world stay smooth. A new key phase always draws at once, so no key pose is skipped.
+    const actionStep=Boolean(dash&&dash.chain&&!dash.knock&&!dash.red), acting=Boolean(kata)||actionStep;
+    const key=kata?`k${kata.stage}:${kataPhaseIndex(kata)}`:actionStep?`d${dash.chain}:${dash.t<(dash.dur||.11)*.35?0:1}`:'';
+    if(acting){heldFor+=elapsed;if(heldFor<STEP_RATE&&key===lastKey)return;heldFor=0;}
+    lastKey=key;
+    arms[0].elbow.scale.y=arms[1].shoulder.scale.y=legs[1].knee.scale.y=1;
     const pace=clamp(speed/10,0,1.5), phase=reduced?0:time;
     const stride=moving?Math.sin(step)*(.52+pace*.23):0;
     leanState+=(lean-leanState)*blend;
@@ -276,7 +303,7 @@ export function createHero({ THREE, scene }) {
       rig.position.y-=.1*k;torso.rotation.x+=.32*k;head.rotation.x-=.1*k;
       for(let i=0;i<2;i++){const side=i?1:-1;legs[i].thigh.rotation.x-=.5*k;legs[i].knee.rotation.x+=.95*k;legs[i].ankle.rotation.x+=.35*k;arms[i].shoulder.rotation.z+=side*.45*k;arms[i].shoulder.rotation.x-=.25*k;}
     }
-    poseKata(kata);
+    poseKata(kata, reduced);
     const targetLag=dash ? .85 : moving ? pace*.28 : Math.max(0,-vy)*.018;
     coatLag+=(targetLag-coatLag)*(1-Math.exp(-elapsed*7));
     scarfTail.rotation.x=reduced?0:coatLag*.6+Math.sin(phase*2.2)*.025;

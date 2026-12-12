@@ -416,6 +416,17 @@ function lightStrike() {
   me.face = me.yaw; me.vx *= .25; me.vz *= .25;
   note(240+kata.stage*110,.12,'triangle',.025);renderHud();
 }
+// Anime impact (docs/ANIME-ACTION.md): one ink frame centred on the contact, and a quick punch-in of
+// the camera held with the contact, then eased back. Landed hits only; nothing under reduced motion.
+let punchT = 1;
+const impactAt = new THREE.Vector3();
+function impactFrame(target, stage) {
+  if (reduced) return;
+  impactAt.set(target.x, Math.max(me.y + 1.2, (target.y || 0)), target.z).project(camera);
+  post.impact({ color: ['#a4f5ed', '#e9b9ce', '#fff0c1'][stage], at: { x: impactAt.x * .5 + .5, y: impactAt.y * .5 + .5 } });
+  punchT = 0;
+}
+const punchFov = () => punchT < .1 ? 6 : 6 * Math.max(0, 1 - (punchT - .1) / .25);
 function updateKata(dt) {
   const previousWindow = kata.window, result = advanceKata(kata,dt);kata=result.state;
   if (result.strike) {
@@ -429,7 +440,7 @@ function updateKata(dt) {
       if(wall)continue;
       if(target.emperor) landed=duel.strike(`kata${kata.stage+1}`);
       else {target.lantern.hits++;target.lantern.until=clock+.4;landed=true;}
-      if(landed){kataFX.contact({from:{x:me.x,y:me.y,z:me.z},to:{x:target.x,z:target.z},stage:kata.stage});wave(target.x,Math.max(0,target.y-1.25),target.z,['#a4f5ed','#e9b9ce','#fff0c1'][kata.stage],kata.stage===2?5:2.5);if(!reduced){hitstop=Math.max(hitstop,[.05,.06,.08][kata.stage]);me.shake=Math.max(me.shake,.09);}note(540+kata.stage*180,.1,'sine',.04);buzz(10);break;}
+      if(landed){kataFX.contact({from:{x:me.x,y:me.y,z:me.z},to:{x:target.x,z:target.z},stage:kata.stage});impactFrame(target,kata.stage);wave(target.x,Math.max(0,target.y-1.25),target.z,['#a4f5ed','#e9b9ce','#fff0c1'][kata.stage],kata.stage===2?5:2.5);if(!reduced){hitstop=Math.max(hitstop,[.05,.06,.08][kata.stage]);me.shake=Math.max(me.shake,.09);}note(540+kata.stage*180,.1,'sine',.04);buzz(10);break;}
     }
     if(!duel.active()) {
       kataContacts=landed?(kata.stage===0?1:kataContacts===kata.stage?kataContacts+1:0):0;
@@ -655,7 +666,7 @@ function animate(dt) {
   if (me.shake > 0 && !reduced) { const k = me.shake * .6; camera.position.x += (Math.random() - .5) * k; camera.position.y += (Math.random() - .5) * k; }
   camera.lookAt(target); if (!reduced) camera.rotateZ(me.lean * .25);
   const fast = clamp((me.speed - 9) / 10, 0, 1);
-  cam.fov = lerp(cam.fov, (camera.aspect < 1 ? 72 : 62) + fast * 9 + (dash ? 14 : 0) + (flare > 0 ? 6 : 0), Math.min(1, dt * 6)); camera.fov = cam.fov; camera.updateProjectionMatrix();
+  cam.fov = lerp(cam.fov, (camera.aspect < 1 ? 72 : 62) + fast * 9 + (dash ? 14 : 0) + (flare > 0 ? 6 : 0), Math.min(1, dt * 6)); punchT += dt; camera.fov = cam.fov - (reduced ? 0 : punchFov()); camera.updateProjectionMatrix();
   speedLines.style.opacity = reduced ? 0 : Math.min(.85, fast * .5 + (dash ? .6 : 0)); speedLines.style.setProperty('--sl', dash?.col || (flare > 0 ? '#f2c46d' : '#e9b9ce'));
   // Sparks off her heels when she really runs.
   trailT -= dt; if (me.onGround && fast > .5 && trailT <= 0) { trailT = .035; const i = trailI++ % TRAIL_N, c = TRAIL_C[trailI % 3]; trailPos.set([me.x + (Math.random() - .5) * .4, me.y + .1, me.z + (Math.random() - .5) * .4], i * 3); trailVel.set([(Math.random() - .5) * 3, 2 + Math.random() * 3, (Math.random() - .5) * 3], i * 3); trailLife[i] = .45; trailCol.set([c.r, c.g, c.b], i * 3); }

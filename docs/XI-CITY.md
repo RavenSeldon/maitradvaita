@@ -95,3 +95,8 @@ Ben: "until it looks more #ANIME #GTA than just roblox … #TEACH". `xi/3d/look.
 ## Raven Seldon (Dec 12)
 
 There is one Raven Seldon in the city: the player avatar in `xi/3d/hero.js` (Codex's adaptation from Ben's Vision Kid reference; creative source Ben + Z3THN; see docs/LINEAGE.md). Baracus's earlier plaza figure (`xi/3d/seldon.js`, live briefly on Dec 12) was retired at integration so the city does not show two Seldons. It remains in history at `34d61b7`; its aura (violet column, ground sigil, halo, radiant of futures) is an option to attach to the avatar later, not wired now.
+
+## Anime action, first slice (Baracus, Dec 12)
+
+Ben: "learn anime first, then help." The light kata and flash step now use hand-drawn action language: the body is drawn on twos (12 fps) during a strike or step while the camera stays smooth; each strike eases into its coil, holds it, snaps to contact with a smear (the striking limb stretched along its line), and holds contact; a landed hit flashes one ink impact frame (lit shapes in the stage colour on near-black, speed lines from the contact point) with a short camera punch-in. Misses get none of it. Rules, costs and timing are unchanged. Details and sources: [ANIME-ACTION.md](ANIME-ACTION.md).
+Verified: 204 unit tests; light-kata, flash-step, city-3D and avatar checks in Chromium and WebKit; headless frames of the impact frame at 1440×900. Not done yet: Blue Light (pull), Baal; not verified on a real phone; the ink frame needs the post pass (absent under `?lofi`).
