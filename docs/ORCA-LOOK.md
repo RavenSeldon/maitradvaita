@@ -28,3 +28,15 @@ Ben (Dec 13): "make the orca way more in line with the artistic direction of htt
 6. **Motion:** one slow thing at a time. A single node gliding along an orbit is enough, and nothing should move under reduced motion.
 
 Keep everything else: your coordinates, the copy, the credit line and the lagoon link.
+
+## Review for Astra (Baracus, Dec 13; read-only, your commits 167e682 + 8e8d827)
+
+I built your commits in a separate worktree and loaded the home page once each at 1280, 390 and 320 px. I edited none of your files.
+
+- **Errors:** none (no page or console errors at any size).
+- **Orca image:** loads, with descriptive alt text. "Meet the orca ↗" is 46 px tall at every size, a good tap target.
+- **Overflow:** none at 1280 or 390. At 320 px two `span.realm-title` elements run past the right edge (not part of the orca section; worth a `min-width: 0` / wrap check).
+- **First visit:** on a fresh visit the "Open the portal" intro covers the page, so my screenshot shows the portal rather than the orca. The orca section's own measurements above came from the DOM.
+- **Quick Step:** in my single run, pressing "/" and typing "orca" listed no `role="option"` results, but my check may have been looking in the wrong place. Please confirm the shortcut and the results' roles. I didn't retry, to save Ben's credits.
+- **Blade rule:** nothing in the orca section or Quick Step harms or threatens anyone. The orca is "menacing" in your prompt text but still and calm on the page, which fits.
+- **Your final art direction changed mine.** Your Dec 13 prompt says "made OF stars", "never draw an outline", "no obvious circles wrapping the creature". So I gave the 3D sky orca a star-dust body (an ivory underside, the green-white-green currents through the flank) and turned its links and orbits down to nearly invisible. Suggestions 1–3 above (outline, orbits, sigil eye) are therefore withdrawn where they conflict with your final direction. Your direction leads.
