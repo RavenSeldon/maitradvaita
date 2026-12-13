@@ -72,6 +72,16 @@ export function createBaal({ THREE, scene, x, y, z, reduced = false }) {
   grad.addColorStop(0, 'rgba(155,107,255,.9)'); grad.addColorStop(.35, 'rgba(255,42,61,.35)'); grad.addColorStop(1, 'rgba(155,107,255,0)'); bg.fillStyle = grad; bg.fillRect(0, 0, 4, 128);
   const beaconMat = new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(bc), transparent: true, opacity: .75, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, toneMapped: false });
   const beacon = new THREE.Mesh(new THREE.CylinderGeometry(.55, .9, 46, 12, 1, true), beaconMat); beacon.position.y = 26.6; G.add(beacon); // starts above its head, so the black body stays black inside the light
+  // Ground seal: an adire-style ring under Baal (indigo cloth, resist dots and stitched lines in violet and
+  // gold), our own pattern, so the shadow stands on Yorùbá cloth in a city of neon. It turns slowly.
+  const sc = document.createElement('canvas'); sc.width = sc.height = 256; const sg = sc.getContext('2d');
+  sg.translate(128, 128); sg.strokeStyle = 'rgba(155,107,255,.95)'; sg.lineWidth = 5; sg.beginPath(); sg.arc(0, 0, 118, 0, Math.PI * 2); sg.stroke();
+  sg.lineWidth = 2; sg.beginPath(); sg.arc(0, 0, 96, 0, Math.PI * 2); sg.stroke(); sg.beginPath(); sg.arc(0, 0, 60, 0, Math.PI * 2); sg.stroke();
+  for (let i = 0; i < 24; i++) { const a = i / 24 * Math.PI * 2; sg.fillStyle = i % 2 ? 'rgba(242,196,109,.95)' : 'rgba(155,107,255,.95)'; sg.beginPath(); sg.arc(Math.cos(a) * 107, Math.sin(a) * 107, i % 2 ? 4 : 6, 0, Math.PI * 2); sg.fill(); }
+  sg.strokeStyle = 'rgba(242,196,109,.8)'; sg.lineWidth = 2;
+  for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2; sg.beginPath(); sg.moveTo(Math.cos(a) * 64, Math.sin(a) * 64); sg.lineTo(Math.cos(a) * 92, Math.sin(a) * 92); sg.stroke(); }
+  const seal = new THREE.Mesh(new THREE.PlaneGeometry(3.4, 3.4), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(sc), transparent: true, opacity: .85, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false }));
+  seal.rotation.x = -Math.PI / 2; seal.position.y = .04; G.add(seal);
   const rimHome = new THREE.Color('#7a4cff'), rimDazed = new THREE.Color('#ff7ad9'), rimRed = new THREE.Color('#ff2a3a');
   let face = 0, mode = 'drift', fade = 1, spin = 0;
   return {
@@ -87,6 +97,7 @@ export function createBaal({ THREE, scene, x, y, z, reduced = false }) {
         if (fade <= 0) G.visible = false; return;
       }
       const dazed = mode === 'befuddled';
+      seal.rotation.z = reduced ? 0 : -t * (dazed ? 1.6 : .25);
       eyes.forEach(e => { e.visible = !dazed; }); spirals.forEach((s, i) => { s.visible = dazed; s.rotation.z = reduced ? 0 : t * (i ? -9 : 9); });
       rim.color.copy(dazed ? rimDazed : rimHome); rim.opacity = dazed ? .8 : .45 + (reduced ? 0 : Math.sin(t * 1.3) * .1); beaconMat.opacity = me && Math.hypot(me.x - G.position.x, me.z - G.position.z) < 8 ? .2 : .75;
       if (dazed) { if (!reduced) { spin += dt * 5; G.rotation.y = face + Math.sin(spin) * .9; G.rotation.z = Math.sin(spin * 1.7) * .12; } return; }

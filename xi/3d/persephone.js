@@ -157,11 +157,13 @@ function signSprite(text, color) {
 }
 for (const b of city.buildings) if (b.sign) { const s = signSprite(b.sign, b.neon); s.position.set((b.x0 + b.x1) / 2 * S, b.h * HSCALE + 2, (b.y0 + b.y1) / 2 * S); scene.add(s); }
 // Street lamps: one Points cloud.
+let lampCloud = null;
 {
   const pos = [], col = [], c = new THREE.Color();
   for (const l of city.lamps) { pos.push(l.x * S, 3.2, l.y * S); c.set(l.c); col.push(c.r, c.g, c.b); }
   const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
   scene.add(new THREE.Points(geo, new THREE.PointsMaterial({ size: 2.2, map: glowTex, vertexColors: true, transparent: true, opacity: .8, blending: THREE.AdditiveBlending, depthWrite: false })));
+  lampCloud = { geo, base: Float32Array.from(col) };
 }
 
 // ── The adé tower: tiers of beads to a bird, a wheel of light, a gold beam at the sky.
@@ -303,6 +305,21 @@ const baalSpot = (() => { const sx = Math.floor(city.spawn.x / TILE), rz = Math.
 const baal = createBaal({ THREE, scene, x: baalSpot.x, y: baalSpot.h, z: baalSpot.z, reduced }); baal.group.userData.floor = baalSpot.h; baal.group.visible = !baalDone();
 // Aka Lantern Row (xi/3d/kabuki.js): red lanterns, stage masks and banners from the start up to Baal's roof.
 const lanternRow = createLanternRow({ THREE, scene, city, heightAt, N, T, U, TILE, baalSpot: baalRoof, coarse });
+// RAVEN MIDNIGHT: near Baal the lamps go out and the city grades to ink; only red and violet light remain.
+// Turn Baal into red light and the lamps come back brighter, warm gold, for good (it is saved with Baal).
+const MIDNIGHT = { far: 60, near: 18, reach: 70 }, gold = new THREE.Color('#f2c46d');
+let midnight = 0, midnightShown = -1, midnightSaid = false;
+const lampNear = l => Math.hypot(l.x - baalSpot.x, l.z - baalSpot.z) < MIDNIGHT.reach;
+function applyMidnight(m, freed) {
+  const k = freed ? 1.25 : 1 - m * .92;
+  for (const l of wetLamps) if (lampNear(l)) { l.c.copy(l.base); if (freed) l.c.lerp(gold, .35); l.c.multiplyScalar(k); }
+  if (lampCloud) { const a = lampCloud.geo.attributes.color, pos = lampCloud.geo.attributes.position;
+    for (let i = 0; i < a.count; i++) { const x = pos.getX(i), z = pos.getZ(i); if (Math.hypot(x - baalSpot.x, z - baalSpot.z) >= MIDNIGHT.reach) continue;
+      let r = lampCloud.base[i * 3], g = lampCloud.base[i * 3 + 1], b = lampCloud.base[i * 3 + 2]; if (freed) { r += (gold.r - r) * .35; g += (gold.g - g) * .35; b += (gold.b - b) * .35; }
+      a.setXYZ(i, r * k, g * k, b * k); }
+    a.needsUpdate = true; }
+  post.setMidnight?.(freed ? 0 : m);
+}
 let baalState = baalDone() ? { mode: 'converted', steps: [], until: 0 } : freshBaal(), redBoost = baalDone();
 function baalEvent(event) {
   if (!baal.group.visible || baalState.mode === 'converted') return;
@@ -314,6 +331,7 @@ function baalEvent(event) {
     note(330, .2, 'triangle', .03); note(247, .3, 'triangle', .025, .08); buzz([10, 20]);
   } else if (r.change === 'recovered') say('BAAL', '#7a4cff', 'It gathers itself again. Three flash steps from three sides, then Red Light.', 2600);
   else if (r.change === 'converted') {
+    midnight = 0; midnightShown = 0; applyMidnight(0, true);
     progress.ase = Math.min(100, progress.ase + BAAL_RULES.reward); redBoost = true;
     progress.patch({ persephone: { ...progress.snapshot().persephone, seen: true, baal: true } });
     stepEffects.burst({ from: { x: baal.position.x, y: baal.position.y + 1.5, z: baal.position.z }, to: { x: me.x, y: me.y, z: me.z }, color: '#ff2a3a' });
@@ -326,10 +344,14 @@ function baalEvent(event) {
 const ink = createInk(THREE); ink.toonify(scene); ink.outline(duel.group, .035);
 // Wet street, level two (Baracus): glossy asphalt mirroring a neon horizon, lamp streaks, haze at the edge.
 ground.material = wetAsphalt(THREE, { map: ground.material.map, env: neonEnvironment(THREE), coarse });
-const wetStreets = createWetStreets({ THREE, scene, camera, glowTex, coarse, lamps: [
+const wetLamps = [];
+const wetStreets = createWetStreets({ THREE, scene, camera, glowTex, coarse, lamps: wetLamps });
+wetLamps.push(...[
   ...city.lamps.map(l => ({ x: l.x * S, z: l.y * S, c: new THREE.Color(l.c) })),
   ...city.buildings.filter(b => b.sign).map(b => ({ x: (b.x0 + b.x1) / 2 * S, z: (b.y0 + b.y1) / 2 * S, c: new THREE.Color(b.neon) })),
-  { x: city.tower.x * S, z: city.tower.y * S + 8, c: new THREE.Color('#f2c46d'), big: true }] });
+  { x: city.tower.x * S, z: city.tower.y * S + 8, c: new THREE.Color('#f2c46d'), big: true }]);
+for (const l of wetLamps) l.base = l.c.clone();
+if (baalDone()) applyMidnight(0, true);
 createHorizonGlow({ THREE, scene, center: { x: WORLD / 2, z: WORLD / 2 }, radius: Math.min(300, WORLD * .9) });
 const laserMat = (color, opacity) => new THREE.MeshBasicMaterial({ color, transparent: true, opacity, blending: THREE.AdditiveBlending, depthWrite: false });
 const beamGeo = r => { const g = new THREE.CylinderGeometry(r, r, 1, 10, 1, true); g.translate(0, .5, 0); g.rotateX(Math.PI / 2); return g; };
@@ -686,6 +708,9 @@ function animate(dt) {
   { const b = started && !paused && Boolean(blueTarget()); if (b !== update.blue) { update.blue = b; const el = $('#btn-red'); el.classList.toggle('blue', b); el.textContent = b ? '青光' : '赤光'; el.setAttribute('aria-label', b ? 'Blue light pull' : 'Red light dash'); } }
   if (baal.group.visible) { baalEvent({ type: 'tick' }); baal.update(dt, clock, me);
     const bx = me.x - baal.position.x, bz = me.z - baal.position.z, bd = Math.hypot(bx, bz);
+    { const want = baalState.mode === 'converted' ? 0 : clamp((MIDNIGHT.far - bd) / (MIDNIGHT.far - MIDNIGHT.near), 0, 1); midnight += (want - midnight) * Math.min(1, dt * 2.5);
+      if (Math.abs(midnight - midnightShown) > .02) { midnightShown = midnight; applyMidnight(midnight, false); }
+      if (!midnightSaid && midnight > .6) { midnightSaid = true; cutIn('RAVEN · MIDNIGHT', 'THE LAMPS GO OUT', 'Only red light and the shadow remain.', '#9b6bff'); } }
     if (!update.baalHint && bd < 45) { update.baalHint = true; say('Baal', '#9b6bff', 'Where the lanterns end. Flash step past it from three sides, then answer with Red Light.', 6000); }
     if (baalState.mode === 'drift' && bd < BAAL_RULES.touchRadius && Math.abs(me.y - baal.position.y) < 2.5 && bd > .01) { me.vx += bx / bd * 6 * dt * 10; me.vz += bz / bd * 6 * dt * 10; } }
   P.position.set(me.x, me.y, me.z);
@@ -764,7 +789,7 @@ cam.yaw = 0; me.yaw = Math.PI; cam.pitch = .22; animate(0.016); camera.position.
 $('#controls-hint').textContent = coarse ? 'Left thumb: run. Right thumb: look. JUMP twice to step on the sky. STEP: flash step. 赤光: red light (40 Àṣẹ). Full Àṣẹ: JUMP in the air to flare.' : 'WASD run · drag to look · Space jump, again to sky-step · Shift sprint · Q flash step · R red light · F cast · 1–3 art · G flare · Esc pause';
 renderHud();
 $('#begin-school').disabled = false; $('#begin').disabled = false; $('#begin').removeAttribute('aria-busy'); $('#begin').textContent = held.size ? `Run back in (${held.size}/13 held)` : 'Run in';
-window.__p = { blueLight: () => { const t = blueTarget(); if (t) blueLight(t); return t; }, get stillFor() { return stillFor; }, get pull() { return pull; }, baal, baalRoof, lanternRow, get baalState() { return baalState; }, baalSpot, get kata() { return { ...kata }; }, lightStrike, get kataContacts() { return kataContacts; }, get kataMastered() { return kataMastered; }, school, hero, inspect: () => ({ hero: hero.inspect(), calls: renderer.info.render.calls, triangles: renderer.info.render.triangles, streetLifeCalls: streetLife.drawCalls, cameraDistance: camera.position.distanceTo(target), cameraYaw: Math.atan2(camera.position.x-target.x,camera.position.z-target.z), post: post.enabled }), awning, duel, fireLaser, projectiles, castArt, lanterns, me, cam, city, jump, flashStep, redLight, flareUp, begin, set ase(v) { progress.ase = v; renderHud(); }, get ase() { return progress.ase; }, held, togglePause, threadObjs, take };
+window.__p = { get midnight() { return midnight; }, blueLight: () => { const t = blueTarget(); if (t) blueLight(t); return t; }, get stillFor() { return stillFor; }, get pull() { return pull; }, baal, baalRoof, lanternRow, get baalState() { return baalState; }, baalSpot, get kata() { return { ...kata }; }, lightStrike, get kataContacts() { return kataContacts; }, get kataMastered() { return kataMastered; }, school, hero, inspect: () => ({ hero: hero.inspect(), calls: renderer.info.render.calls, triangles: renderer.info.render.triangles, streetLifeCalls: streetLife.drawCalls, cameraDistance: camera.position.distanceTo(target), cameraYaw: Math.atan2(camera.position.x-target.x,camera.position.z-target.z), post: post.enabled }), awning, duel, fireLaser, projectiles, castArt, lanterns, me, cam, city, jump, flashStep, redLight, flareUp, begin, set ase(v) { progress.ase = v; renderHud(); }, get ase() { return progress.ase; }, held, togglePause, threadObjs, take };
 
 progress.subscribe(() => { for (const o of threadObjs) o.grp.visible = !held.has(o.t.id); renderHud(); });
 
