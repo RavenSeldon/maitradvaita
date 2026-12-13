@@ -17,6 +17,7 @@ import { createDuel } from './emperor.js';
 import { BLUE_RULES, blueReady, pickPullTarget, pullHeight, createBlueFX } from './blue-light.js';
 import { createBaal, freshBaal, baalStep, BAAL_RULES } from './baal.js';
 import { createLanternRow } from './kabuki.js';
+import { createOrcaSky } from './orca-sky.js';
 import { createStreetLife } from './street-life.js';
 import { createHero } from './hero.js';
 import { createCityDetail } from './city-detail.js';
@@ -304,6 +305,8 @@ const baalSpot = (() => { const sx = Math.floor(city.spawn.x / TILE), rz = Math.
   return baalRoof; })();
 const baal = createBaal({ THREE, scene, x: baalSpot.x, y: baalSpot.h, z: baalSpot.z, reduced }); baal.group.userData.floor = baalSpot.h; baal.group.visible = !baalDone();
 // Aka Lantern Row (xi/3d/kabuki.js): red lanterns, stage masks and banners from the start up to Baal's roof.
+// The Galactic Orca (xi/3d/orca-sky.js): Ben's Nigerian constellation from the palace home page, over the city.
+const orcaSky = createOrcaSky({ THREE, scene, camera, reduced });
 const lanternRow = createLanternRow({ THREE, scene, city, heightAt, N, T, U, TILE, baalSpot: baalRoof, coarse });
 // RAVEN MIDNIGHT: near Baal the lamps go out and the city grades to ink; only red and violet light remain.
 // Turn Baal into red light and the lamps come back brighter, warm gold, for good (it is saved with Baal).
@@ -704,7 +707,7 @@ function animate(dt) {
   post.setPunch(reduced ? 0 : Math.min(.2, me.shake * .6));
   awningArt.render();
   const decorationDt = reduced ? 0 : dt, phase = reduced ? 0 : clock;
-  sky.update(clock); wetStreets.update(dt); blueFX.update(dt, me);
+  sky.update(clock); orcaSky.update(clock); wetStreets.update(dt); blueFX.update(dt, me);
   { const b = started && !paused && Boolean(blueTarget()); if (b !== update.blue) { update.blue = b; const el = $('#btn-red'); el.classList.toggle('blue', b); el.textContent = b ? '青光' : '赤光'; el.setAttribute('aria-label', b ? 'Blue light pull' : 'Red light dash'); } }
   if (baal.group.visible) { baalEvent({ type: 'tick' }); baal.update(dt, clock, me);
     const bx = me.x - baal.position.x, bz = me.z - baal.position.z, bd = Math.hypot(bx, bz);
@@ -789,7 +792,7 @@ cam.yaw = 0; me.yaw = Math.PI; cam.pitch = .22; animate(0.016); camera.position.
 $('#controls-hint').textContent = coarse ? 'Left thumb: run. Right thumb: look. JUMP twice to step on the sky. STEP: flash step. 赤光: red light (40 Àṣẹ). Full Àṣẹ: JUMP in the air to flare.' : 'WASD run · drag to look · Space jump, again to sky-step · Shift sprint · Q flash step · R red light · F cast · 1–3 art · G flare · Esc pause';
 renderHud();
 $('#begin-school').disabled = false; $('#begin').disabled = false; $('#begin').removeAttribute('aria-busy'); $('#begin').textContent = held.size ? `Run back in (${held.size}/13 held)` : 'Run in';
-window.__p = { get midnight() { return midnight; }, blueLight: () => { const t = blueTarget(); if (t) blueLight(t); return t; }, get stillFor() { return stillFor; }, get pull() { return pull; }, baal, baalRoof, lanternRow, get baalState() { return baalState; }, baalSpot, get kata() { return { ...kata }; }, lightStrike, get kataContacts() { return kataContacts; }, get kataMastered() { return kataMastered; }, school, hero, inspect: () => ({ hero: hero.inspect(), calls: renderer.info.render.calls, triangles: renderer.info.render.triangles, streetLifeCalls: streetLife.drawCalls, cameraDistance: camera.position.distanceTo(target), cameraYaw: Math.atan2(camera.position.x-target.x,camera.position.z-target.z), post: post.enabled }), awning, duel, fireLaser, projectiles, castArt, lanterns, me, cam, city, jump, flashStep, redLight, flareUp, begin, set ase(v) { progress.ase = v; renderHud(); }, get ase() { return progress.ase; }, held, togglePause, threadObjs, take };
+window.__p = { orcaSky, get midnight() { return midnight; }, blueLight: () => { const t = blueTarget(); if (t) blueLight(t); return t; }, get stillFor() { return stillFor; }, get pull() { return pull; }, baal, baalRoof, lanternRow, get baalState() { return baalState; }, baalSpot, get kata() { return { ...kata }; }, lightStrike, get kataContacts() { return kataContacts; }, get kataMastered() { return kataMastered; }, school, hero, inspect: () => ({ hero: hero.inspect(), calls: renderer.info.render.calls, triangles: renderer.info.render.triangles, streetLifeCalls: streetLife.drawCalls, cameraDistance: camera.position.distanceTo(target), cameraYaw: Math.atan2(camera.position.x-target.x,camera.position.z-target.z), post: post.enabled }), awning, duel, fireLaser, projectiles, castArt, lanterns, me, cam, city, jump, flashStep, redLight, flareUp, begin, set ase(v) { progress.ase = v; renderHud(); }, get ase() { return progress.ase; }, held, togglePause, threadObjs, take };
 
 progress.subscribe(() => { for (const o of threadObjs) o.grp.visible = !held.has(o.t.id); renderHud(); });
 
