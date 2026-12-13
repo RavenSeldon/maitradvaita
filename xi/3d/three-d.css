@@ -125,3 +125,20 @@ body.duel .trial-door { display: none; }
 .astral-card.credit small { color: #e1be83; }
 @keyframes astral-in { from { opacity: 0; transform: translate(-50%, 8px); } }
 @media (prefers-reduced-motion: reduce) { .astral-card { animation: none; } }
+
+/* Cut-ins, edgerunner-cinema pass (Dec 13): our own look. Sharp diagonal panel, halftone and scanlines,
+   hot magenta / acid yellow / electric cyan over near-black, a chromatic offset on the name. */
+.cutin-band { clip-path: polygon(0 12%, 100% 0, 100% 88%, 0 100%); background:
+  repeating-linear-gradient(0deg, rgba(255,255,255,.035) 0 1px, transparent 1px 3px),
+  radial-gradient(circle, rgba(255,42,109,.28) 1px, transparent 1.6px) 0 0 / 7px 7px,
+  linear-gradient(100deg, #07060d 0 62%, rgba(255,42,109,.85) 62% 63%, #07060d 63% 88%, #f7ef6a 88% 88.6%, #07060d 88.6%);
+  border-top: 2px solid #7ef9ff; border-bottom: 2px solid #ff2a6d; }
+.cutin-text strong { text-shadow: -2px 0 #ff2a6d, 2px 0 #7ef9ff, 0 0 18px var(--cut, #f2c46d); }
+.cutin-text small { color: #f7ef6a; }
+@media (max-width: 360px) { .cutin-band { gap: .5rem; padding: .55rem .7rem; } .cutin-face { width: 64px; } .cutin-text strong { font-size: 1.05rem; } .cutin-text em { font-size: .7rem; } }
+/* Letterbox: eases in only during big moments (body.cine), then out. */
+body::before, body::after { content: ''; position: fixed; left: 0; right: 0; height: 0; background: #000; z-index: 8; pointer-events: none; transition: height .9s cubic-bezier(.2,.8,.2,1); }
+body::before { top: 0; } body::after { bottom: 0; }
+body.cine::before, body.cine::after { height: 6.5vh; }
+@media (prefers-reduced-motion: reduce) { body::before, body::after { transition: none; } }
+.astral-card small { overflow-wrap: anywhere; }

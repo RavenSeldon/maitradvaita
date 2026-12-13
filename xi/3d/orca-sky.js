@@ -78,10 +78,13 @@ export function createOrcaSky({ THREE, scene, camera, reduced = false, distance 
     // Follow the camera (it is sky, not a building); drift slowly, and let one node ride each orbit.
     sky, home: { x: sky.position.x, y: height, z: sky.position.z },
     // Astral Tides takes the orca for a moment: pose = { x, y, z, s } in the same camera-relative frame.
-    pose: null,
+    pose: null, dipT: -1,
+    // When Baal turns to light, the orca dips once over the dawn, then returns.
+    dip() { if (!reduced) this.dipT = 0; },
     update(clock) { group.position.set(camera.position.x, 0, camera.position.z);
       if (this.pose) { const p = this.pose; sky.position.set(p.x, p.y, p.z); sky.scale.setScalar(p.s); if (!reduced) placeRiders(clock); return; }
       sky.scale.setScalar(1); sky.position.x = this.home.x; sky.position.z = this.home.z; sky.position.y = height; if (reduced) return;
+      if (this.dipT >= 0) { this.dipT += 1 / 60; sky.position.y -= Math.sin(Math.min(1, this.dipT / 3) * Math.PI) * 45; if (this.dipT > 3) this.dipT = -1; return; }
       sky.position.y = height + Math.sin(clock * .12) * 6; placeRiders(clock); },
   };
 }

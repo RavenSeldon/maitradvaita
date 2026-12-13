@@ -147,8 +147,8 @@ export function createPost({ THREE, renderer, scene, camera, coarse = false, red
         c += (texture2D(t, vUv + dir * 3.2308).rgb + texture2D(t, vUv - dir * 3.2308).rgb) * .0703;
         gl_FragColor = vec4(c, 1.0); }` });
   const copyMat = new THREE.ShaderMaterial({ uniforms: { t: { value: null } }, vertexShader: VS, depthTest: false, depthWrite: false, fragmentShader: 'uniform sampler2D t; varying vec2 vUv; void main() { gl_FragColor = texture2D(t, vUv); }' });
-  const compMat = new THREE.ShaderMaterial({ uniforms: { tScene: { value: null }, tA: { value: null }, tC: { value: null }, time: { value: 0 }, punch: { value: 0 }, aspect: { value: 1 }, keepBlack: { value: preserveBlack ? 1 : 0 }, grain: { value: reduced ? 0 : preserveBlack ? .1 : 1 }, ink: { value: 0 }, midnight: { value: 0 }, inkColor: { value: new THREE.Color('#fff0c1') }, inkAt: { value: new THREE.Vector2(.5, .5) } }, vertexShader: VS, depthTest: false, depthWrite: false,
-    fragmentShader: `uniform sampler2D tScene, tA, tC; uniform float time, punch, aspect, keepBlack, grain, ink, midnight; uniform vec3 inkColor; uniform vec2 inkAt; varying vec2 vUv;
+  const compMat = new THREE.ShaderMaterial({ uniforms: { tScene: { value: null }, tA: { value: null }, tC: { value: null }, time: { value: 0 }, punch: { value: 0 }, aspect: { value: 1 }, keepBlack: { value: preserveBlack ? 1 : 0 }, grain: { value: reduced ? 0 : preserveBlack ? .1 : 1 }, ink: { value: 0 }, midnight: { value: 0 }, cine: { value: 0 }, inkColor: { value: new THREE.Color('#fff0c1') }, inkAt: { value: new THREE.Vector2(.5, .5) } }, vertexShader: VS, depthTest: false, depthWrite: false,
+    fragmentShader: `uniform sampler2D tScene, tA, tC; uniform float time, punch, aspect, keepBlack, grain, ink, midnight, cine; uniform vec3 inkColor; uniform vec2 inkAt; varying vec2 vUv;
       vec3 aces(vec3 x) { return clamp((x * (2.51 * x + .03)) / (x * (2.43 * x + .59) + .14), 0.0, 1.0); }
       vec3 toSRGB(vec3 c) { return mix(c * 12.92, 1.055 * pow(c, vec3(1.0 / 2.4)) - .055, step(.0031308, c)); }
       void main() {
@@ -158,6 +158,9 @@ export function createPost({ THREE, renderer, scene, camera, coarse = false, red
         vec3 col = vec3(texture2D(tScene, vUv + q * ca).r, texture2D(tScene, vUv).g, texture2D(tScene, vUv - q * ca).b);
         vec3 bloom = texture2D(tA, vUv).rgb * .45 + texture2D(tC, vUv).rgb * .55;
         col += bloom * (1.0 + punch);
+        // Cinema (big moments only): an anamorphic horizontal streak from the bloom, no extra pass.
+        if (cine > .001) { vec3 st = vec3(0.0); for (int i = 1; i <= 4; i++) { float o = float(i) * .045; st += (texture2D(tC, vUv + vec2(o, 0.0)).rgb + texture2D(tC, vUv - vec2(o, 0.0)).rgb) / float(i); }
+          col += st * vec3(.55, .75, 1.0) * .22 * cine; }
         col = aces(col * mix(1.05, 1.3, keepBlack));
         // Grade: violet in the shadows, amber in the light, a little more colour everywhere.
         float l = dot(col, vec3(.2126, .7152, .0722));
@@ -167,6 +170,8 @@ export function createPost({ THREE, renderer, scene, camera, coarse = false, red
         col *= 1.0 - smoothstep(.18, .9, r2) * .55;
         col += (fract(sin(dot(vUv * (time + 1.0), vec2(12.9898, 78.233))) * 43758.5453) - .5) * .018 * grain * mix(1.0, smoothstep(.005,.04,l), keepBlack);
         if (keepBlack > .5 && l < .00015) col = vec3(0.0);
+        // Warm-cool split for big moments: teal shadows, amber highlights.
+        if (cine > .001) { float lc = dot(col, vec3(.2126, .7152, .0722)); col = mix(col, col * mix(vec3(.86, 1.0, 1.1), vec3(1.12, 1.0, .84), smoothstep(.15, .7, lc)), cine * .8); }
         // Raven Midnight (near Baal): the city goes to ink. Shadows crush to black, colour drains to a cold
         // violet-grey, and only red and violet light survive at full strength.
         if (midnight > .001) {
@@ -206,6 +211,7 @@ export function createPost({ THREE, renderer, scene, camera, coarse = false, red
     resize() { if (L.post) alloc(); },
     setPunch(v) { compMat.uniforms.punch.value = v; },
     setMidnight(v) { compMat.uniforms.midnight.value = v; },
+    setCine(v) { compMat.uniforms.cine.value = v; },
     // One ink frame (two render frames) centred on a screen point in 0..1 uv. No effect when the post pass is off.
     impact({ color = '#fff0c1', at = { x: .5, y: .5 }, frames = 2 } = {}) { if (!L.post) return false; inkFrames = frames; compMat.uniforms.inkColor.value.set(color); compMat.uniforms.inkAt.value.set(at.x, at.y); return true; },
     dispose() { [rtScene, rtA, rtB, rtC, rtD].forEach(r => r?.dispose()); [brightMat, blurMat, copyMat, compMat].forEach(m => m.dispose()); tri.dispose(); },

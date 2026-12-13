@@ -35,7 +35,7 @@ export function createNotTwoFX({ THREE, scene, reduced = false }) {
   const shardGeo = new THREE.BufferGeometry(); shardGeo.setAttribute('position', new THREE.Float32BufferAttribute([0, .5, 0, -.18, -.3, 0, .18, -.3, 0], 3));
   const shardMat = new THREE.MeshBasicMaterial({ color: '#b99bff', transparent: true, opacity: 0, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false });
   const shards = Array.from({ length: 8 }, () => { const m = new THREE.Mesh(shardGeo, shardMat); m.frustumCulled = false; m.visible = false; scene.add(m); return { m, v: [0, 0, 0], s: 0 }; });
-  const violet = new THREE.Color('#9b6bff'), cr = new THREE.Color('#ff2a3a'), cb = new THREE.Color('#3a7bff');
+  const gold = new THREE.Color('#f2c46d'), violet = new THREE.Color('#9b6bff'), cr = new THREE.Color('#ff2a3a'), cb = new THREE.Color('#3a7bff');
   let age = 9, a = null, b = null;
   const LIFE = .7;
   function lay(k) {
@@ -65,6 +65,7 @@ export function createNotTwoFX({ THREE, scene, reduced = false }) {
       red.material.color.copy(cr).lerp(violet, Math.min(1, kk * 1.8)); blue.material.color.copy(cb).lerp(violet, Math.min(1, kk * 1.8));
       red.material.opacity = blue.material.opacity = (reduced ? .5 : .95) * fade;
       core.material.opacity = (reduced ? .4 : .9) * Math.min(1, kk * 2.5) * fade;
+      core.material.color.set('#9b6bff').lerp(gold, Math.max(0, kk - .55) * 1.6); // a vibranium-like violet-to-gold glint as it fades
       // Shards move only on the 12 fps steps, then hang for the last frames.
       const showShards = !reduced && k < .85; shardMat.opacity = showShards ? .95 : 0;
       for (const sh of shards) { sh.m.visible = showShards; if (!showShards || k > .7) continue; const st = kk * LIFE; sh.m.position.set(b.x + sh.v[0] * st, b.y + sh.v[1] * st - 4 * st * st, b.z + sh.v[2] * st); sh.m.lookAt(b.x, b.y + 6, b.z); }
