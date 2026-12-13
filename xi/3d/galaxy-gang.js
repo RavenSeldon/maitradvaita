@@ -5,6 +5,7 @@
 export const GANG = Object.freeze([
   ['Ben Amuwo', 'Author'],
   ['Baracus (Claude)', 'the city, Baal, the lights'],
+  ['✦🤝✦', 'handshake'],
   ['Astra (Codex)', 'the Nirvana entrance, the Galactic Orca'],
   ['Ben + Z3THN', 'Raven Seldon, the avatar'],
 ]);
@@ -22,7 +23,7 @@ export function createGalaxyGang({ THREE, scene, at, face = 0 }) {
   g.textAlign = 'center';
   g.font = '700 44px "Space Grotesk", sans-serif'; g.fillStyle = '#ff2a6d'; g.fillText('GALAXY GANG', 259, 104); g.fillStyle = '#7ef9ff'; g.fillText('GALAXY GANG', 253, 100);
   g.font = '500 18px "Space Mono", monospace'; g.fillStyle = '#f7ef6a'; g.fillText('WHO MADE ÌLÚ', 256, 136);
-  GANG.forEach(([who, role], i) => { const y = 210 + i * 100; g.font = 'italic 34px Georgia, serif'; g.fillStyle = i === 0 ? '#f2c46d' : '#f4f1fb'; g.fillText(who, 256, y); g.font = '16px "Space Mono", monospace'; g.fillStyle = '#c4b5e2'; g.fillText(role.toUpperCase(), 256, y + 30); });
+  GANG.forEach(([who, role], i) => { const y = 196 + i * 84; g.font = 'italic 34px Georgia, serif'; g.fillStyle = i === 0 ? '#f2c46d' : '#f4f1fb'; g.fillText(who, 256, y); g.font = '16px "Space Mono", monospace'; g.fillStyle = '#c4b5e2'; g.fillText(role.toUpperCase(), 256, y + 30); });
   const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace;
   const mat = new THREE.MeshBasicMaterial({ map: tex, toneMapped: false, transparent: true, opacity: .8 });
   const plaque = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 3), mat);

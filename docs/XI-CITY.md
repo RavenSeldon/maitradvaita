@@ -148,3 +148,7 @@ Ben: "i'm an orca", "#ASTRALTIDES. #AUTHORSHIP". The orca is the Author. Once ea
 ## The Eight-Ball Oracle: an Author's mischief · Ben Amuwo (Baracus, Dec 13)
 
 Ben: "do smth a lil naughty". Just past the AKA gate on the right is a small neon 8-ball shrine. Walk up and it gives you a cheeky fortune ("Ask Baal. Oh wait."). The secret: flash step around it three times within ten seconds. For eight seconds the moon becomes a winking 8-ball, every red lantern grows tiny glowing devil horns, and a rainbow cut-in reads "NAUGHTY · 8 · ∞ · Not two, not one, not zero." Then it all resets. The first time you find it, +8 Àṣẹ. It's kid-safe, has no faith symbols, and harms nothing. `xi/3d/oracle.js`. (The gate mask's wink isn't done: that mask lives in the lantern row's shared texture.)
+
+## 愛 Love Beacon (Ben's image; Baracus, Dec 13)
+
+Ben: "love beacon at blackest midnight type beat". When Raven Midnight is at its blackest, one light still burns: a thin rose-to-gold shaft rising from Persephone, a small 愛 glinting at the top, and the line "Love stays lit." It fades as the dark lifts. It's the one light Midnight can't take. It uses Baal's beacon technique, with no new lights. `xi/3d/love-beacon.js`. Big moments are now also broadcast for other scenes (`xi/3d/moments.js`; see "Handshake · Baracus × Astra" in HANDOFF.md).

@@ -18,6 +18,8 @@ import { BLUE_RULES, blueReady, pickPullTarget, pullHeight, createBlueFX } from 
 import { createBaal, freshBaal, baalStep, BAAL_RULES } from './baal.js';
 import { createLanternRow } from './kabuki.js';
 import { GANG, nearGang, createGalaxyGang } from './galaxy-gang.js';
+import { emit } from './moments.js';
+import { LOVE, createLoveBeacon } from './love-beacon.js';
 import { ORACLE, fortuneFor, oracleSecret, createOracle } from './oracle.js';
 import { createOrcaSky } from './orca-sky.js';
 import { TIDES, TIDE_BEATS, tidesShouldStart, lookingUp, tidePhase, orcaPose, createAstralTides } from './astral-tides.js';
@@ -319,7 +321,7 @@ function tidesTick(dt) {
     const onScreen = tideV.z < 1 && Math.abs(tideV.x) < .85 && Math.abs(tideV.y) < .9;
     tideLook = lookingUp({ pitch: cam.pitch, still: stillFor > .3, onScreen }) ? tideLook + dt : 0;
     if (!tidesShouldStart({ lookFor: tideLook, played: tidesPlayed, duel: duel.fighting(), midnight, busy: Boolean(dash || pull || kata.active) })) return;
-    tidesPlayed = true; tideT = 0; hitstop = reduced ? 0 : .25; note(55, 2.6, 'sine', .06); note(110, 2.2, 'triangle', .025, .1);
+    tidesPlayed = true; tideT = 0; emit('tides', { authored: 'Ben Amuwo' }); hitstop = reduced ? 0 : .25; note(55, 2.6, 'sine', .06); note(110, 2.2, 'triangle', .025, .1);
   }
   const before = tidePhase(tideT).name; tideT += dt; const ph = tidePhase(tideT);
   tides.update(tideT, Math.PI);
@@ -336,6 +338,7 @@ const lanternRow = createLanternRow({ THREE, scene, city, heightAt, N, T, U, TIL
 // Galaxy Gang credits wall (xi/3d/galaxy-gang.js), by the AKA gate on the near-left side, facing you.
 const gangAt = (() => { const s0 = lanternRow.plan.strings[1] || lanternRow.plan.strings[0]; return s0 ? { x: s0.x0 + 1.4, y: 2.2, z: s0.z + 4 } : { x: me.x - 3, y: 2.2, z: me.z - 14 }; })();
 const gang = createGalaxyGang({ THREE, scene, at: gangAt, face: Math.PI / 2 }); let gangSaid = false;
+const loveBeacon = createLoveBeacon({ THREE, scene, reduced }); let loveSaid = false, midnightSent = false;
 // The Eight-Ball Oracle (xi/3d/oracle.js): an Author's mischief, just past the gate on the right.
 const oracleAt = (() => { const s0 = lanternRow.plan.strings[1] || lanternRow.plan.strings[0]; return s0 ? { x: s0.x1 - 1.6, z: s0.z - 6 } : { x: me.x + 3, z: me.z - 26 }; })();
 const oracle = createOracle({ THREE, scene, camera, at: oracleAt, strings: lanternRow.plan.strings, per: coarse ? 5 : 7 });
@@ -367,7 +370,7 @@ function baalEvent(event) {
   } else if (r.change === 'recovered') say('BAAL', '#7a4cff', 'It gathers itself again. Three flash steps from three sides, then Red Light.', 2600);
   else if (r.change === 'converted') {
     midnight = 0; midnightShown = 0; applyMidnight(0, true);
-    dawnT = 4; orcaSky.dip(); note(392, 1.6, 'sine', .04, .6); note(587, 1.8, 'sine', .03, 1.1); // the orca answers Baal
+    dawnT = 4; emit('dawn', { by: 'baal' }); orcaSky.dip(); note(392, 1.6, 'sine', .04, .6); note(587, 1.8, 'sine', .03, 1.1); // the orca answers Baal
     progress.ase = Math.min(100, progress.ase + BAAL_RULES.reward); redBoost = true;
     progress.patch({ persephone: { ...progress.snapshot().persephone, seen: true, baal: true } });
     stepEffects.burst({ from: { x: baal.position.x, y: baal.position.y + 1.5, z: baal.position.z }, to: { x: me.x, y: me.y, z: me.z }, color: '#ff2a3a' });
@@ -565,7 +568,7 @@ function moveDir() {
 function flashStep() {
   if (!started || paused || kata.active || stepCd > 0 || dash || pull) return;
   if (Math.hypot(me.x - oracleAt.x, me.z - oracleAt.z) < ORACLE.loop && mischiefT <= 0) { oracleSteps = [...oracleSteps, clock].slice(-ORACLE.steps);
-    if (oracleSecret(oracleSteps, clock)) { oracleSteps = []; mischiefT = ORACLE.mischief; cutIn(...ORACLE.cut, '#ff2a6d'); document.body.classList.add('naughty'); note(440, .12, 'square', .03); note(554, .12, 'square', .03, .1); note(659, .2, 'square', .03, .2); note(880, .3, 'sine', .03, .32);
+    if (oracleSecret(oracleSteps, clock)) { oracleSteps = []; mischiefT = ORACLE.mischief; emit('oracle', { secret: true }); cutIn(...ORACLE.cut, '#ff2a6d'); document.body.classList.add('naughty'); note(440, .12, 'square', .03); note(554, .12, 'square', .03, .1); note(659, .2, 'square', .03, .2); note(880, .3, 'sine', .03, .32);
       try { if (!localStorage.getItem(ORACLE.key)) { localStorage.setItem(ORACLE.key, '1'); gainAse(ORACLE.gift); renderHud(); } } catch {} } }
   const d = moveDir() || { x: Math.sin(me.yaw), z: Math.cos(me.yaw) }, L = Math.hypot(d.x, d.z) || 1, dx = d.x / L, dz = d.z / L;
   // Killua-step rhythm (our own): step again inside the window to chain; the third is a flash.
@@ -604,7 +607,7 @@ function notTwoLight() {
   me.yaw = me.face = Math.atan2(dx, dz); blueEnd = -9; ntCd = NOT_TWO.cooldown; redCd = .9;
   dash = { from: { x: me.x, z: me.z }, t: 0, dur: .2, dx: dx * len, dz: dz * len, col: '#9b6bff', red: { x: me.x, y: me.y + 1.2, z: me.z }, notTwo: true };
   me.vy = Math.max(me.vy, 2); hitstop = reduced ? 0 : .12; // the held key pose before the release
-  cutIn('TECHNIQUE · 不二光', 'NOT-TWO LIGHT', 'Red and blue, not two.', '#9b6bff');
+  emit('not-two', { x: me.x, z: me.z }); cutIn('TECHNIQUE · 不二光', 'NOT-TWO LIGHT', 'Red and blue, not two.', '#9b6bff');
   note(196, .4, 'sawtooth', .03); note(523, .45, 'sine', .03, .05); note(784, .6, 'sine', .025, .12); buzz([20, 30, 50]); renderHud();
 }
 function redLight() {
@@ -764,6 +767,9 @@ function animate(dt) {
   ntCd = Math.max(0, ntCd - dt); notTwoFX.update(dt); if (started && !paused) tidesTick(dt);
   // Cinema for big moments only (Astral Tides, Not-Two Light, Baal's dawn): letterbox, streak, split grade.
   dawnT = Math.max(0, dawnT - dt); cineV += (((tideT >= 0 || notTwoFX.active || dawnT > 0) ? 1 : 0) - cineV) * Math.min(1, dt * 3); post.setCine(cineV); document.body.classList.toggle('cine', cineV > .5);
+  loveBeacon.update(me, midnight, clock);
+  if (midnight > LOVE.at && !loveSaid) { loveSaid = true; say('愛 · Love Beacon', '#e9b9ce', LOVE.line); } if (midnight < .3) loveSaid = false;
+  if (midnight > .6 && !midnightSent) { midnightSent = true; emit('midnight', { dark: midnight }); } if (midnight < .2) midnightSent = false;
   mischiefT = Math.max(0, mischiefT - dt); if (mischiefT <= 0) document.body.classList.remove('naughty'); oracle.update(clock, mischiefT, reduced);
   { const nearO = started && Math.hypot(me.x - oracleAt.x, me.z - oracleAt.z) < ORACLE.near; if (nearO && !oracleSaid && tideT < 0) { oracleSaid = true; tides.say(fortuneFor(oracleN++), 'The Eight-Ball Oracle'); setTimeout(() => { if (tideT < 0) tides.hide(); }, 4500); } if (!nearO) oracleSaid = false; }
   { const near = started && nearGang(me, gangAt); gang.update(near); if (near && !gangSaid && tideT < 0) { gangSaid = true; tides.say('Galaxy Gang', `${GANG[0][0]} · ${GANG[0][1]} · and friends`); setTimeout(() => { if (tideT < 0) tides.hide(); }, 6000); } if (!near) gangSaid = false; }

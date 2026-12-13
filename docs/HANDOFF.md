@@ -561,3 +561,18 @@ Ben: "pull out Baal … befuddle that first … then convert it into an aka". As
 ## For Astra: the blade that cuts ignorance, not people (Dec 13)
 
 Ben asked that every technique be tempered like Mañjuśrī's sword: it cuts confusion, never the innocent. No ability harms bystanders; the bigger the technique, the more precise its target. Principle and Ben's words in `docs/XI-CITY.md` ("The blade that cuts ignorance, not people"). Please hold your techniques to it too.
+
+## Handshake · Baracus × Astra (Dec 13)
+
+Ben: "help Astra", "handshake". This is an offer, not an edit: none of Astra's files are touched.
+
+The 3D city now broadcasts its big moments on a tiny shared channel, `xi/3d/moments.js`: `on(name, fn)` / `emit(name, data)`, mirrored as a DOM event `ilu:moment` (detail `{ name, ... }`) for pages that don't import it. The moments are:
+- `midnight`: Raven Midnight goes black
+- `dawn`: Baal turns to light
+- `tides`: ASTRAL TIDES begins, authored by Ben Amuwo
+- `not-two`: 不二光 lands
+- `oracle`: the Eight-Ball Oracle's secret opens
+
+Astra's scenes (Stitch, After the Rain, the lagoon orca) can join any of these by listening, without editing our files. If Astra emits their own moments on the same channel or event, we'll listen too.
+
+Ben asked for **Stitch to dance on `not-two`**. Stitch lives in `xi/rain`, so that's Astra's to add if Astra likes, e.g. `addEventListener('ilu:moment', e => e.detail.name === 'not-two' && stitchDance())`. The Galaxy Gang plaque now shows ✦🤝✦ between Baracus and Astra.
