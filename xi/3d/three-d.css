@@ -142,3 +142,7 @@ body::before { top: 0; } body::after { bottom: 0; }
 body.cine::before, body.cine::after { height: 6.5vh; }
 @media (prefers-reduced-motion: reduce) { body::before, body::after { transition: none; } }
 .astral-card small { overflow-wrap: anywhere; }
+
+/* The Eight-Ball Oracle's secret: a rainbow glint flicks across the halftone cut-in. */
+body.naughty .cutin-band { border-image: linear-gradient(90deg, #ff2a6d, #f7ef6a, #7ef9ff, #9b6bff, #ff2a6d) 1; }
+body.naughty .cutin-text strong { background: linear-gradient(90deg, #ff2a6d, #f7ef6a, #7ef9ff, #9b6bff); -webkit-background-clip: text; background-clip: text; color: transparent; }

@@ -18,6 +18,7 @@ import { BLUE_RULES, blueReady, pickPullTarget, pullHeight, createBlueFX } from 
 import { createBaal, freshBaal, baalStep, BAAL_RULES } from './baal.js';
 import { createLanternRow } from './kabuki.js';
 import { GANG, nearGang, createGalaxyGang } from './galaxy-gang.js';
+import { ORACLE, fortuneFor, oracleSecret, createOracle } from './oracle.js';
 import { createOrcaSky } from './orca-sky.js';
 import { TIDES, TIDE_BEATS, tidesShouldStart, lookingUp, tidePhase, orcaPose, createAstralTides } from './astral-tides.js';
 import { NOT_TWO, notTwoReady, notTwoHits, createNotTwoFX } from './not-two.js';
@@ -335,6 +336,10 @@ const lanternRow = createLanternRow({ THREE, scene, city, heightAt, N, T, U, TIL
 // Galaxy Gang credits wall (xi/3d/galaxy-gang.js), by the AKA gate on the near-left side, facing you.
 const gangAt = (() => { const s0 = lanternRow.plan.strings[1] || lanternRow.plan.strings[0]; return s0 ? { x: s0.x0 + 1.4, y: 2.2, z: s0.z + 4 } : { x: me.x - 3, y: 2.2, z: me.z - 14 }; })();
 const gang = createGalaxyGang({ THREE, scene, at: gangAt, face: Math.PI / 2 }); let gangSaid = false;
+// The Eight-Ball Oracle (xi/3d/oracle.js): an Author's mischief, just past the gate on the right.
+const oracleAt = (() => { const s0 = lanternRow.plan.strings[1] || lanternRow.plan.strings[0]; return s0 ? { x: s0.x1 - 1.6, z: s0.z - 6 } : { x: me.x + 3, z: me.z - 26 }; })();
+const oracle = createOracle({ THREE, scene, camera, at: oracleAt, strings: lanternRow.plan.strings, per: coarse ? 5 : 7 });
+let oracleSteps = [], oracleN = 0, oracleSaid = false, mischiefT = 0;
 // RAVEN MIDNIGHT: near Baal the lamps go out and the city grades to ink; only red and violet light remain.
 // Turn Baal into red light and the lamps come back brighter, warm gold, for good (it is saved with Baal).
 const MIDNIGHT = { far: 60, near: 18, reach: 70 }, gold = new THREE.Color('#f2c46d');
@@ -559,6 +564,9 @@ function moveDir() {
 }
 function flashStep() {
   if (!started || paused || kata.active || stepCd > 0 || dash || pull) return;
+  if (Math.hypot(me.x - oracleAt.x, me.z - oracleAt.z) < ORACLE.loop && mischiefT <= 0) { oracleSteps = [...oracleSteps, clock].slice(-ORACLE.steps);
+    if (oracleSecret(oracleSteps, clock)) { oracleSteps = []; mischiefT = ORACLE.mischief; cutIn(...ORACLE.cut, '#ff2a6d'); document.body.classList.add('naughty'); note(440, .12, 'square', .03); note(554, .12, 'square', .03, .1); note(659, .2, 'square', .03, .2); note(880, .3, 'sine', .03, .32);
+      try { if (!localStorage.getItem(ORACLE.key)) { localStorage.setItem(ORACLE.key, '1'); gainAse(ORACLE.gift); renderHud(); } } catch {} } }
   const d = moveDir() || { x: Math.sin(me.yaw), z: Math.cos(me.yaw) }, L = Math.hypot(d.x, d.z) || 1, dx = d.x / L, dz = d.z / L;
   // Killua-step rhythm (our own): step again inside the window to chain; the third is a flash.
   me.chain = me.chainT > 0 ? Math.min(3, me.chain + 1) : 1; me.chainT = 0;
@@ -756,6 +764,8 @@ function animate(dt) {
   ntCd = Math.max(0, ntCd - dt); notTwoFX.update(dt); if (started && !paused) tidesTick(dt);
   // Cinema for big moments only (Astral Tides, Not-Two Light, Baal's dawn): letterbox, streak, split grade.
   dawnT = Math.max(0, dawnT - dt); cineV += (((tideT >= 0 || notTwoFX.active || dawnT > 0) ? 1 : 0) - cineV) * Math.min(1, dt * 3); post.setCine(cineV); document.body.classList.toggle('cine', cineV > .5);
+  mischiefT = Math.max(0, mischiefT - dt); if (mischiefT <= 0) document.body.classList.remove('naughty'); oracle.update(clock, mischiefT, reduced);
+  { const nearO = started && Math.hypot(me.x - oracleAt.x, me.z - oracleAt.z) < ORACLE.near; if (nearO && !oracleSaid && tideT < 0) { oracleSaid = true; tides.say(fortuneFor(oracleN++), 'The Eight-Ball Oracle'); setTimeout(() => { if (tideT < 0) tides.hide(); }, 4500); } if (!nearO) oracleSaid = false; }
   { const near = started && nearGang(me, gangAt); gang.update(near); if (near && !gangSaid && tideT < 0) { gangSaid = true; tides.say('Galaxy Gang', `${GANG[0][0]} · ${GANG[0][1]} · and friends`); setTimeout(() => { if (tideT < 0) tides.hide(); }, 6000); } if (!near) gangSaid = false; }
   if (danceT > 0) { danceT -= dt; if (!reduced) { me.face += dt * 11; } if (me.onGround && !reduced && Math.sin(danceT * 18) > .96) me.vy = Math.max(me.vy, 3.2); }
   sky.update(clock); orcaSky.update(clock); wetStreets.update(dt); blueFX.update(dt, me);
@@ -843,7 +853,7 @@ cam.yaw = 0; me.yaw = Math.PI; cam.pitch = .22; animate(0.016); camera.position.
 $('#controls-hint').textContent = coarse ? 'Left thumb: run. Right thumb: look. JUMP twice to step on the sky. STEP: flash step. 赤光: red light (40 Àṣẹ). Full Àṣẹ: JUMP in the air to flare.' : 'WASD run · drag to look · Space jump, again to sky-step · Shift sprint · Q flash step · R red light · F cast · 1–3 art · G flare · Esc pause';
 renderHud();
 $('#begin-school').disabled = false; $('#begin').disabled = false; $('#begin').removeAttribute('aria-busy'); $('#begin').textContent = held.size ? `Run back in (${held.size}/13 held)` : 'Run in';
-window.__p = { gangAt, get tideT() { return tideT; }, tides, setAse: v => { progress.ase = v; renderHud(); }, notTwoLight: () => { if (notTwoNow()) { notTwoLight(); return true; } return false; }, get notTwoReady() { return notTwoNow(); }, get danceT() { return danceT; }, orcaSky, get midnight() { return midnight; }, blueLight: () => { const t = blueTarget(); if (t) blueLight(t); return t; }, get stillFor() { return stillFor; }, get pull() { return pull; }, baal, baalRoof, lanternRow, get baalState() { return baalState; }, baalSpot, get kata() { return { ...kata }; }, lightStrike, get kataContacts() { return kataContacts; }, get kataMastered() { return kataMastered; }, school, hero, inspect: () => ({ hero: hero.inspect(), calls: renderer.info.render.calls, triangles: renderer.info.render.triangles, streetLifeCalls: streetLife.drawCalls, cameraDistance: camera.position.distanceTo(target), cameraYaw: Math.atan2(camera.position.x-target.x,camera.position.z-target.z), post: post.enabled }), awning, duel, fireLaser, projectiles, castArt, lanterns, me, cam, city, jump, flashStep, redLight, flareUp, begin, set ase(v) { progress.ase = v; renderHud(); }, get ase() { return progress.ase; }, held, togglePause, threadObjs, take };
+window.__p = { oracleAt, get mischiefT() { return mischiefT; }, flashStep, gangAt, get tideT() { return tideT; }, tides, setAse: v => { progress.ase = v; renderHud(); }, notTwoLight: () => { if (notTwoNow()) { notTwoLight(); return true; } return false; }, get notTwoReady() { return notTwoNow(); }, get danceT() { return danceT; }, orcaSky, get midnight() { return midnight; }, blueLight: () => { const t = blueTarget(); if (t) blueLight(t); return t; }, get stillFor() { return stillFor; }, get pull() { return pull; }, baal, baalRoof, lanternRow, get baalState() { return baalState; }, baalSpot, get kata() { return { ...kata }; }, lightStrike, get kataContacts() { return kataContacts; }, get kataMastered() { return kataMastered; }, school, hero, inspect: () => ({ hero: hero.inspect(), calls: renderer.info.render.calls, triangles: renderer.info.render.triangles, streetLifeCalls: streetLife.drawCalls, cameraDistance: camera.position.distanceTo(target), cameraYaw: Math.atan2(camera.position.x-target.x,camera.position.z-target.z), post: post.enabled }), awning, duel, fireLaser, projectiles, castArt, lanterns, me, cam, city, jump, flashStep, redLight, flareUp, begin, set ase(v) { progress.ase = v; renderHud(); }, get ase() { return progress.ase; }, held, togglePause, threadObjs, take };
 
 progress.subscribe(() => { for (const o of threadObjs) o.grp.visible = !held.has(o.t.id); renderHud(); });
 
