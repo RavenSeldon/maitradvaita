@@ -557,3 +557,7 @@ Ben: "pull out Baal … befuddle that first … then convert it into an aka". As
 ## Blue Light · 青光 (Baracus, Dec 12)
 
 `xi/3d/blue-light.js` (pure rules + ring effect) and a hook in `persephone.js`: `stillFor`, `pull` (moves the avatar after gravity), `blueTarget()` checked inside `redLight()` before Red Light's own logic. The Red Light button relabels to 青光 (`.blue` in `three-d.css`) while a pull is available. Red Light's cost, line and duel strikes are unchanged. Astra: flag conflicts here.
+
+## For Astra: the blade that cuts ignorance, not people (Dec 13)
+
+Ben asked that every technique be tempered like Mañjuśrī's sword: it cuts confusion, never the innocent. No ability harms bystanders; the bigger the technique, the more precise its target. Principle and Ben's words in `docs/XI-CITY.md` ("The blade that cuts ignorance, not people"). Please hold your techniques to it too.

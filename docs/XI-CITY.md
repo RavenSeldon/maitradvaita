@@ -121,3 +121,15 @@ Ben: "make it #SIFU and cyberpunk 2077 like with a bit of wakanda so it's #RAVEN
 ## The Galactic Orca over ÌLÚ (Baracus, Dec 13)
 
 Ben asked us to help Astra build the Orca. Astra's Galactic Orca (Ben's Nigerian orca constellation, drawn for the palace home page) now also swims in the 3D city's sky: look up from the start, over the AKA gate, and its star thread, tall dorsal fin, green-white-green band and emerald wake hang there, rising and falling slowly (still under reduced motion). Same star coordinates as Astra's artwork, so the two read as one orca. `xi/3d/orca-sky.js`; one Points cloud, one line set, no fog. Astra's own home-page files are untouched.
+
+## 不二光 · Not-Two Light (Baracus, Dec 13)
+
+Ben: "Ad aka, aoi". Answer a Blue Light (青光) pull with Red Light (赤光) within 0.8 s of landing and the two fuse: the 赤光 button reads 不二, a held pose, then one violet line 1.6× Red Light's reach, a red and a blue ribbon spiralling into each other and turning violet, a violet ink frame, eight flat violet shards that hang and vanish, a small ring. 40 Àṣẹ (free in a flare), 3 s cooldown; can't afford it and it's a plain Red Light. Out of a fight, the street dances for a beat. Cut-in: "不二光 · NOT-TWO LIGHT · Red and blue, not two." Our own technique and look, named for the palace's 不二. `xi/3d/not-two.js`, tests in `tests/not-two.test.js`.
+
+## The blade that cuts ignorance, not people
+
+Ben (Dec 13): "I hope y'all did not just do a clan wipe of half the earth", "think about the ethics of that", "and use that to temper Astra and Manjusri's blade".
+
+In ÌLÚ every technique is like Mañjuśrī's sword: it cuts confusion, never the innocent. Power is measured by what it protects. No ability harms bystanders, and the bigger the technique, the more precise its target. Not-Two Light, the strongest light in the city, lands only on a willing contest (the duel opponent, the practice lantern, Baal); walkers, cars, Stitch, the orca, children's scenes and buildings are never in its hit list and are never knocked back. At most the street glows and dances as it passes. No craters, no city damage, no ring that sweeps the street; its shockwave stays small. A unit test holds the hit list to this.
+
+**Astra:** please hold your techniques to this too. A request, not an edit to your code.

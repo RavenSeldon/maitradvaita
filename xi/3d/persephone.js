@@ -18,6 +18,7 @@ import { BLUE_RULES, blueReady, pickPullTarget, pullHeight, createBlueFX } from 
 import { createBaal, freshBaal, baalStep, BAAL_RULES } from './baal.js';
 import { createLanternRow } from './kabuki.js';
 import { createOrcaSky } from './orca-sky.js';
+import { NOT_TWO, notTwoReady, notTwoHits, createNotTwoFX } from './not-two.js';
 import { createStreetLife } from './street-life.js';
 import { createHero } from './hero.js';
 import { createCityDetail } from './city-detail.js';
@@ -280,7 +281,7 @@ for (let i = 0; i < RAIN_N; i++) { rainPos[i * 6] = Math.random() * 60 - 30; rai
 const me = { x: city.spawn.x * S, y: 0, z: city.spawn.y * S, vy: 0, vx: 0, vz: 0, yaw: -Math.PI / 2, face: -Math.PI / 2, onGround: true, airJumps: 0, speed: 0, step: 0, coyote: 0, jumpBuf: 0, airStep: false, chain: 0, chainT: 0, shake: 0, lean: 0 };
 const cam = { yaw: Math.PI / 2, pitch: .3, dist: innerWidth < innerHeight ? 10 : 8, fov: 62 };
 let loopFrame = null;
-let clock = 0, running = false, started = false, paused = false, last = 0, flare = 0, stepCd = 0, redCd = 0, hitstop = 0, district = '', toastT = 0, dash = null, pull = null, stillFor = 0;
+let clock = 0, running = false, started = false, paused = false, last = 0, flare = 0, stepCd = 0, redCd = 0, hitstop = 0, district = '', toastT = 0, dash = null, pull = null, stillFor = 0, blueEnd = -9, ntCd = 0, danceT = 0;
 const projectiles = []; let selectedArt = 0, castCooldown = 0;
 // ── 念戦 · the Nen battle (./emperor.js) and her laser. #NOGUNSALLOWED #LASERSMUST: light only.
 let laserCd = 0, laserPose = 0;
@@ -559,7 +560,20 @@ function blueLight(to) {
   cutIn('TECHNIQUE · BLUELIGHT', 'BLUE LIGHT · 青光', to.kind === 'roof' ? 'Stillness first. The edge draws you in.' : 'Stillness first. The light draws you in.', '#7ef9ff');
   note(784, .25, 'sine', .03); note(523, .35, 'sine', .025, .06); buzz([10, 30]); renderHud();
 }
+// 不二光 · NOT-TWO LIGHT (xi/3d/not-two.js): Red Light within 0.8 s of a Blue Light landing fuses the two.
+const notTwoFX = createNotTwoFX({ THREE, scene, reduced });
+const notTwoNow = () => started && !paused && notTwoReady({ sinceBlue: clock - blueEnd, ase: progress.ase, flare, cd: ntCd, busy: Boolean(dash || pull || kata.active) });
+function notTwoLight() {
+  if (flare <= 0) progress.ase -= NOT_TWO.cost;
+  const d = moveDir() || { x: Math.sin(me.yaw), z: Math.cos(me.yaw) }, L = Math.hypot(d.x, d.z) || 1, dx = d.x / L, dz = d.z / L, len = 30 * NOT_TWO.reach;
+  me.yaw = me.face = Math.atan2(dx, dz); blueEnd = -9; ntCd = NOT_TWO.cooldown; redCd = .9;
+  dash = { from: { x: me.x, z: me.z }, t: 0, dur: .2, dx: dx * len, dz: dz * len, col: '#9b6bff', red: { x: me.x, y: me.y + 1.2, z: me.z }, notTwo: true };
+  me.vy = Math.max(me.vy, 2); hitstop = reduced ? 0 : .12; // the held key pose before the release
+  cutIn('TECHNIQUE · 不二光', 'NOT-TWO LIGHT', 'Red and blue, not two.', '#9b6bff');
+  note(196, .4, 'sawtooth', .03); note(523, .45, 'sine', .03, .05); note(784, .6, 'sine', .025, .12); buzz([20, 30, 50]); renderHud();
+}
 function redLight() {
+  if (notTwoNow()) return notTwoLight();
   if (!started || paused || kata.active || redCd > 0) return;
   { const blue = blueTarget(); if (blue) return blueLight(blue); }
   if (progress.ase < 40 && flare <= 0) { say('', '', '<b style="color:#ff2a3a">赤光</b>Red light needs 40 Àṣẹ. Run the roofs, take the threads.', 2400); return; }
@@ -609,7 +623,12 @@ function update(dt) {
   if (pull) { /* position set after gravity */ } else if (dash) {
     const k = Math.min(dash.dur - dash.t, dt) / dash.dur; mx = dash.dx * k; mz = dash.dz * k; dash.t += dt;
     if (Math.random() < .7) ghostAt(me.x, me.y, me.z, me.yaw, dash.col);
-    if (dash.t >= dash.dur) { if (dash.chain) finishedStep = dash; if (dash.chain) me.chainT = .45; if (dash.from && duel.fighting()) duel.strike(dash.red ? (flare > 0 ? 'redFlare' : 'red') : 'step', dash.from, { x: me.x + mx, z: me.z + mz }); if (dash.red) { const a = dash.red, b = { x: me.x + mx, y: me.y + 1.2, z: me.z + mz }, len = Math.hypot(b.x - a.x, b.y - a.y, b.z - a.z); redLine.position.set((a.x + b.x) / 2, (a.y + b.y) / 2, (a.z + b.z) / 2); redLine.scale.set(redBoost ? 1.8 : 1, len, redBoost ? 1.8 : 1); redLine.lookAt(b.x, b.y, b.z); redLine.rotateX(Math.PI / 2); redLine.userData.t = clock; wave(b.x, me.y, b.z, '#ff2a3a', 12); baalEvent({ type: 'red', from: a, to: b }); } dash = null; }
+    if (dash.t >= dash.dur) { if (dash.chain) finishedStep = dash; if (dash.chain) me.chainT = .45; if (dash.from && duel.fighting() && !dash.notTwo) duel.strike(dash.red ? (flare > 0 ? 'redFlare' : 'red') : 'step', dash.from, { x: me.x + mx, z: me.z + mz }); if (dash.red) { const a = dash.red, b = { x: me.x + mx, y: me.y + 1.2, z: me.z + mz }, len = Math.hypot(b.x - a.x, b.y - a.y, b.z - a.z); redLine.position.set((a.x + b.x) / 2, (a.y + b.y) / 2, (a.z + b.z) / 2); redLine.scale.set(redBoost ? 1.8 : 1, len, redBoost ? 1.8 : 1); redLine.lookAt(b.x, b.y, b.z); redLine.rotateX(Math.PI / 2); redLine.userData.t = clock; wave(b.x, me.y, b.z, dash.notTwo ? '#9b6bff' : '#ff2a3a', dash.notTwo ? 20 : 12); baalEvent({ type: 'red', from: a, to: b });
+      if (dash.notTwo) { // Only a willing contest is struck; the street just glows (see notTwoHits).
+        const seg = [{ x: a.x, z: a.z }, { x: b.x, z: b.z }];
+        for (const t of notTwoHits([duel.fighting() && { kind: 'duel', hit: () => duel.strike('redNotTwo', ...seg) }, ...walkers.map(w => ({ kind: 'walker', w })), ...cars.map(c => ({ kind: 'car', c }))])) t.hit();
+        redLine.scale.x = redLine.scale.z = 0; notTwoFX.fire(a, b); if (!reduced) { post.impact({ color: '#9b6bff', at: { x: .5, y: .55 } }); punchT = 0; me.shake = Math.max(me.shake, .3); }
+        gainAse(0); if (!duel.fighting()) { danceT = NOT_TWO.dance; for (const w of walkers) if (Math.hypot(w.x - me.x, w.z - me.z) < 30) w.dance = 1.2 + Math.random(); wave(me.x, me.y, me.z, '#f2c46d', 8); } } } dash = null; }
   } else {
     // Momentum: quick to start, a short glide to stop, looser in the air.
     const d = moveDir(), sprint = d && (keys.has('shift') || d.mag > .85), sp = (sprint ? 17 : 10.5) * (flare > 0 ? 1.45 : 1) * (kata.active ? .25 : 1);
@@ -639,7 +658,7 @@ function update(dt) {
   if (pull) { pull.t += dt; const p = Math.min(1, pull.t / pull.dur), e = p * p * (3 - 2 * p);
     me.x = pull.from.x + (pull.to.x - pull.from.x) * e; me.z = pull.from.z + (pull.to.z - pull.from.z) * e; me.y = pullHeight(pull.from.y, pull.to.y, p); me.vx = me.vz = me.vy = 0;
     if (!reduced && Math.random() < .6) ghostAt(me.x, me.y, me.z, me.yaw, '#3a7bff');
-    if (p >= 1) { me.y = Math.max(pull.to.y, hAt(me.x, me.z)); me.onGround = true; wave(me.x, me.y, me.z, '#7ef9ff', 6); pull = null; } else me.onGround = false; }
+    if (p >= 1) { blueEnd = clock; me.y = Math.max(pull.to.y, hAt(me.x, me.z)); me.onGround = true; wave(me.x, me.y, me.z, '#7ef9ff', 6); pull = null; } else me.onGround = false; }
   if (me.onGround && me.y > .5 && me.speed > 0) gainAse(dt * 4);
   me.step += dt * me.speed * 1.1;
   // District, threads, the Dojo.
@@ -707,8 +726,10 @@ function animate(dt) {
   post.setPunch(reduced ? 0 : Math.min(.2, me.shake * .6));
   awningArt.render();
   const decorationDt = reduced ? 0 : dt, phase = reduced ? 0 : clock;
+  ntCd = Math.max(0, ntCd - dt); notTwoFX.update(dt);
+  if (danceT > 0) { danceT -= dt; if (!reduced) { me.face += dt * 11; } if (me.onGround && !reduced && Math.sin(danceT * 18) > .96) me.vy = Math.max(me.vy, 3.2); }
   sky.update(clock); orcaSky.update(clock); wetStreets.update(dt); blueFX.update(dt, me);
-  { const b = started && !paused && Boolean(blueTarget()); if (b !== update.blue) { update.blue = b; const el = $('#btn-red'); el.classList.toggle('blue', b); el.textContent = b ? '青光' : '赤光'; el.setAttribute('aria-label', b ? 'Blue light pull' : 'Red light dash'); } }
+  { const b = notTwoNow() ? 'nt' : (started && !paused && Boolean(blueTarget())) ? 'blue' : 'red'; if (b !== update.blue) { update.blue = b; const el = $('#btn-red'); el.classList.toggle('blue', b === 'blue'); el.classList.toggle('not-two', b === 'nt'); el.textContent = b === 'nt' ? '不二' : b === 'blue' ? '青光' : '赤光'; el.setAttribute('aria-label', b === 'nt' ? 'Not-two light: red and blue fused' : b === 'blue' ? 'Blue light pull' : 'Red light dash'); } }
   if (baal.group.visible) { baalEvent({ type: 'tick' }); baal.update(dt, clock, me);
     const bx = me.x - baal.position.x, bz = me.z - baal.position.z, bd = Math.hypot(bx, bz);
     { const want = baalState.mode === 'converted' ? 0 : clamp((MIDNIGHT.far - bd) / (MIDNIGHT.far - MIDNIGHT.near), 0, 1); midnight += (want - midnight) * Math.min(1, dt * 2.5);
@@ -792,7 +813,7 @@ cam.yaw = 0; me.yaw = Math.PI; cam.pitch = .22; animate(0.016); camera.position.
 $('#controls-hint').textContent = coarse ? 'Left thumb: run. Right thumb: look. JUMP twice to step on the sky. STEP: flash step. 赤光: red light (40 Àṣẹ). Full Àṣẹ: JUMP in the air to flare.' : 'WASD run · drag to look · Space jump, again to sky-step · Shift sprint · Q flash step · R red light · F cast · 1–3 art · G flare · Esc pause';
 renderHud();
 $('#begin-school').disabled = false; $('#begin').disabled = false; $('#begin').removeAttribute('aria-busy'); $('#begin').textContent = held.size ? `Run back in (${held.size}/13 held)` : 'Run in';
-window.__p = { orcaSky, get midnight() { return midnight; }, blueLight: () => { const t = blueTarget(); if (t) blueLight(t); return t; }, get stillFor() { return stillFor; }, get pull() { return pull; }, baal, baalRoof, lanternRow, get baalState() { return baalState; }, baalSpot, get kata() { return { ...kata }; }, lightStrike, get kataContacts() { return kataContacts; }, get kataMastered() { return kataMastered; }, school, hero, inspect: () => ({ hero: hero.inspect(), calls: renderer.info.render.calls, triangles: renderer.info.render.triangles, streetLifeCalls: streetLife.drawCalls, cameraDistance: camera.position.distanceTo(target), cameraYaw: Math.atan2(camera.position.x-target.x,camera.position.z-target.z), post: post.enabled }), awning, duel, fireLaser, projectiles, castArt, lanterns, me, cam, city, jump, flashStep, redLight, flareUp, begin, set ase(v) { progress.ase = v; renderHud(); }, get ase() { return progress.ase; }, held, togglePause, threadObjs, take };
+window.__p = { setAse: v => { progress.ase = v; renderHud(); }, notTwoLight: () => { if (notTwoNow()) { notTwoLight(); return true; } return false; }, get notTwoReady() { return notTwoNow(); }, get danceT() { return danceT; }, orcaSky, get midnight() { return midnight; }, blueLight: () => { const t = blueTarget(); if (t) blueLight(t); return t; }, get stillFor() { return stillFor; }, get pull() { return pull; }, baal, baalRoof, lanternRow, get baalState() { return baalState; }, baalSpot, get kata() { return { ...kata }; }, lightStrike, get kataContacts() { return kataContacts; }, get kataMastered() { return kataMastered; }, school, hero, inspect: () => ({ hero: hero.inspect(), calls: renderer.info.render.calls, triangles: renderer.info.render.triangles, streetLifeCalls: streetLife.drawCalls, cameraDistance: camera.position.distanceTo(target), cameraYaw: Math.atan2(camera.position.x-target.x,camera.position.z-target.z), post: post.enabled }), awning, duel, fireLaser, projectiles, castArt, lanterns, me, cam, city, jump, flashStep, redLight, flareUp, begin, set ase(v) { progress.ase = v; renderHud(); }, get ase() { return progress.ase; }, held, togglePause, threadObjs, take };
 
 progress.subscribe(() => { for (const o of threadObjs) o.grp.visible = !held.has(o.t.id); renderHud(); });
 
