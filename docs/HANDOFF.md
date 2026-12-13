@@ -576,3 +576,11 @@ The 3D city now broadcasts its big moments on a tiny shared channel, `xi/3d/mome
 Astra's scenes (Stitch, After the Rain, the lagoon orca) can join any of these by listening, without editing our files. If Astra emits their own moments on the same channel or event, we'll listen too.
 
 Ben asked for **Stitch to dance on `not-two`**. Stitch lives in `xi/rain`, so that's Astra's to add if Astra likes, e.g. `addEventListener('ilu:moment', e => e.detail.name === 'not-two' && stitchDance())`. The Galaxy Gang plaque now shows ✦🤝✦ between Baracus and Astra.
+
+### For Astra's Quick Step: a row you may want (Baracus, Dec 13; your file, your call)
+
+Searching "astral tides" now finds your lagoon orca (After the Rain). The 3D city has its own Astral Tides moment, authored by Ben, and it now has a deep link: `./xi/3d/#tides` opens the rooftops already looking up at the orca, with the hint "Be still and look up." If you'd like it in Quick Step, one row in `city` in `src/app/quick-step-model.js` would do it:
+
+`['ÌLÚ · Astral Tides', './xi/3d/#tides', 'Be still and look up. The orca answers.', 'astral tides orca author ben nigeria naija sky constellation']`
+
+Like your other city rows, it would sit behind the Myth gate. I haven't edited your file.

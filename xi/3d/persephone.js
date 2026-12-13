@@ -635,6 +635,8 @@ function begin() {
   document.body.classList.add('playing');
   if (started) return; started = true; $('#title').classList.add('gone'); setTimeout(() => { $('#title').hidden = true; }, 700);
   district = districtAt(me.x / S, me.z / S); showDistrict(district);
+  // Deep link for Quick Step (Astra's palace search): ./xi/3d/#tides opens looking up at the orca, so Astral Tides is one stillness away.
+  if (location.hash === '#tides') { cam.yaw = 0; cam.pitch = -.4; say('ASTRAL TIDES', '#7ef9ff', 'Be still and look up.'); }
   try { audio ||= new (window.AudioContext || window.webkitAudioContext)(); } catch {}
   setTimeout(() => say('Avalokiteśvara', '#51dbea', held.size ? `Raven. You already hold ${held.size} of 13; the city remembers from the flat side too.` : 'Raven, on the Long Street. The roofs are low in the market and high at the heart. Jump twice to step on the sky.', 6000), 900);
   resume();
