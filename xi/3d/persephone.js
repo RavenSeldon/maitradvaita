@@ -19,6 +19,7 @@ import { createBaal, freshBaal, baalStep, BAAL_RULES } from './baal.js';
 import { createLanternRow } from './kabuki.js';
 import { GANG, nearGang, createGalaxyGang } from './galaxy-gang.js';
 import { emit } from './moments.js';
+import { DISCO, beatAt, flipped, discoOn, createDisco } from './disco.js';
 import { LOVE, createLoveBeacon } from './love-beacon.js';
 import { ORACLE, fortuneFor, oracleSecret, createOracle } from './oracle.js';
 import { createOrcaSky } from './orca-sky.js';
@@ -338,7 +339,11 @@ const lanternRow = createLanternRow({ THREE, scene, city, heightAt, N, T, U, TIL
 // Galaxy Gang credits wall (xi/3d/galaxy-gang.js), by the AKA gate on the near-left side, facing you.
 const gangAt = (() => { const s0 = lanternRow.plan.strings[1] || lanternRow.plan.strings[0]; return s0 ? { x: s0.x0 + 1.4, y: 2.2, z: s0.z + 4 } : { x: me.x - 3, y: 2.2, z: me.z - 14 }; })();
 const gang = createGalaxyGang({ THREE, scene, at: gangAt, face: Math.PI / 2 }); let gangSaid = false;
-const loveBeacon = createLoveBeacon({ THREE, scene, reduced }); let loveSaid = false, midnightSent = false;
+const loveBeacon = createLoveBeacon({ THREE, scene, reduced });
+// Cyberdigital Disco (xi/3d/disco.js), authored by Ben Amuwo: dance (♪ / X) two seconds and the street remixes.
+const disco = createDisco({ THREE, scene, camera, reduced, lanterns: lanternRow.group.children.find(o => o.isInstancedMesh && o.instanceColor) });
+let danceOn = false, danceFor = 0, discoFor = 0, discoLevel = 0, discoTagged = false, discoFlip = false, discoSent = false, discoTurn = 0;
+function toggleDance() { if (!started || paused) return; danceOn = !danceOn; $('#btn-dance')?.setAttribute('aria-pressed', String(danceOn)); if (!danceOn) { danceFor = discoFor = 0; } } let loveSaid = false, midnightSent = false;
 // The Eight-Ball Oracle (xi/3d/oracle.js): an Author's mischief, just past the gate on the right.
 const oracleAt = (() => { const s0 = lanternRow.plan.strings[1] || lanternRow.plan.strings[0]; return s0 ? { x: s0.x1 - 1.6, z: s0.z - 6 } : { x: me.x + 3, z: me.z - 26 }; })();
 const oracle = createOracle({ THREE, scene, camera, at: oracleAt, strings: lanternRow.plan.strings, per: coarse ? 5 : 7 });
@@ -420,7 +425,7 @@ const keys = new Set(), stick = { id: null, ox: 0, oy: 0, dx: 0, dy: 0, mag: 0 }
 addEventListener('keydown', e => {
   if (!started) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); begin(); } return; }
   const k = e.key.toLowerCase(); keys.add(k); if ([' ', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright'].includes(k)) e.preventDefault(); if (e.repeat) return;
-  if (k === ' ') jump(); if (k === 'q') flashStep(); if (k === 'r') redLight(); if (k === 'f') castArt(); if (k === 'g') flareUp(); if (k === 'l') fireLaser(); if (k === 'j') lightStrike(); if (k === 'b') toggleDuel(); if (['1', '2', '3'].includes(k)) { selectedArt = Number(k) - 1; renderHud(); } if (k === 'escape' || k === 'p') togglePause();
+  if (k === ' ') jump(); if (k === 'q') flashStep(); if (k === 'r') redLight(); if (k === 'f') castArt(); if (k === 'g') flareUp(); if (k === 'l') fireLaser(); if (k === 'j') lightStrike(); if (k === 'b') toggleDuel(); if (k === 'x') toggleDance(); if (['1', '2', '3'].includes(k)) { selectedArt = Number(k) - 1; renderHud(); } if (k === 'escape' || k === 'p') togglePause();
 });
 addEventListener('keyup', e => keys.delete(e.key.toLowerCase())); addEventListener('blur', () => keys.clear());
 const pad = $('#pad'), ring = $('#ring'), knob = $('#knob'), lookEl = $('#look');
@@ -435,7 +440,7 @@ lookEl.addEventListener('pointermove', e => { if (e.pointerId !== look.id) retur
 const lrel = e => { if (e.pointerId === look.id) look.id = null; };
 lookEl.addEventListener('pointerup', lrel); lookEl.addEventListener('pointercancel', lrel);
 const tap = (sel, fn) => $(sel).addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); fn(); });
-tap('#btn-jump', () => (progress.ase >= 100 && flare <= 0 && !me.onGround) ? flareUp() : jump()); tap('#btn-step', () => flashStep()); tap('#btn-red', () => redLight()); tap('#btn-pause', () => togglePause());
+tap('#btn-dance', () => toggleDance()); tap('#btn-jump', () => (progress.ase >= 100 && flare <= 0 && !me.onGround) ? flareUp() : jump()); tap('#btn-step', () => flashStep()); tap('#btn-red', () => redLight()); tap('#btn-pause', () => togglePause());
 $('#btn-art').addEventListener('click', () => { selectedArt = (selectedArt + 1) % ARTS.length; renderHud(); });
 $('#btn-cast').addEventListener('click', castArt);
 tap('#btn-laser', () => fireLaser()); tap('#btn-kata', () => lightStrike());
@@ -774,6 +779,15 @@ function animate(dt) {
   // Cinema for big moments only (Astral Tides, Not-Two Light, Baal's dawn): letterbox, streak, split grade.
   dawnT = Math.max(0, dawnT - dt); cineV += (((tideT >= 0 || notTwoFX.active || dawnT > 0) ? 1 : 0) - cineV) * Math.min(1, dt * 3); post.setCine(cineV); document.body.classList.toggle('cine', cineV > .5);
   loveBeacon.update(me, midnight, clock);
+  { const moving = Boolean(moveDir()) || dash || pull; if (danceOn && moving) { danceOn = false; danceFor = discoFor = 0; $('#btn-dance')?.setAttribute('aria-pressed', 'false'); }
+    danceFor = danceOn ? danceFor + dt : 0; const on = danceOn && !duel.fighting() && discoOn(danceFor, discoFor); discoFor = on ? discoFor + dt : danceOn ? discoFor : 0;
+    if (danceOn && discoFor >= DISCO.max) { danceOn = false; $('#btn-dance')?.setAttribute('aria-pressed', 'false'); }
+    discoLevel += ((on ? 1 : 0) - discoLevel) * Math.min(1, dt * 2.5); disco.update(me, discoFor, discoLevel);
+    if (on && !discoSent) { discoSent = true; emit('disco', { bpm: DISCO.bpm }); } if (!on) discoSent = false;
+    if (danceOn) { const { beat } = beatAt(discoFor), fl = flipped(beat);
+      if (!reduced) { me.face += dt * 7 * (fl ? -1 : 1); if (me.onGround && on && beatAt(discoFor).phase < .08) me.vy = Math.max(me.vy, 2.4); }
+      if (on && fl !== discoFlip) { discoFlip = fl; if (!reduced) discoTurn = Math.PI / 2; if (!discoTagged) { discoTagged = true; cutIn(...DISCO.tag, '#ff2a6d'); } } }
+    if (discoTurn > 0) { const step = Math.min(discoTurn, dt * Math.PI / 2 / (4 * 60 / DISCO.bpm)); cam.yaw += step; discoTurn -= step; } }
   if (midnight > LOVE.at && !loveSaid) { loveSaid = true; say('愛 · Love Beacon', '#e9b9ce', LOVE.line); } if (midnight < .3) loveSaid = false;
   if (midnight > .6 && !midnightSent) { midnightSent = true; emit('midnight', { dark: midnight }); } if (midnight < .2) midnightSent = false;
   mischiefT = Math.max(0, mischiefT - dt); if (mischiefT <= 0) document.body.classList.remove('naughty'); oracle.update(clock, mischiefT, reduced);
@@ -882,7 +896,7 @@ cam.yaw = 0; me.yaw = Math.PI; cam.pitch = .22; animate(0.016); camera.position.
 $('#controls-hint').textContent = coarse ? 'Left thumb: run. Right thumb: look. JUMP twice to step on the sky. STEP: flash step. 赤光: red light (40 Àṣẹ). Full Àṣẹ: JUMP in the air to flare.' : 'WASD run · drag to look · Space jump, again to sky-step · Shift sprint · Q flash step · R red light · F cast · 1–3 art · G flare · Esc pause';
 renderHud();
 $('#begin-school').disabled = false; $('#begin').disabled = false; $('#begin').removeAttribute('aria-busy'); $('#begin').textContent = held.size ? `Run back in (${held.size}/13 held)` : 'Run in';
-window.__p = { oracleAt, get mischiefT() { return mischiefT; }, flashStep, gangAt, get tideT() { return tideT; }, tides, setAse: v => { progress.ase = v; renderHud(); }, notTwoLight: () => { if (notTwoNow()) { notTwoLight(); return true; } return false; }, get notTwoReady() { return notTwoNow(); }, get danceT() { return danceT; }, orcaSky, get midnight() { return midnight; }, blueLight: () => { const t = blueTarget(); if (t) blueLight(t); return t; }, get stillFor() { return stillFor; }, get pull() { return pull; }, baal, baalRoof, lanternRow, get baalState() { return baalState; }, baalSpot, get kata() { return { ...kata }; }, lightStrike, get kataContacts() { return kataContacts; }, get kataMastered() { return kataMastered; }, school, hero, inspect: () => ({ hero: hero.inspect(), calls: renderer.info.render.calls, triangles: renderer.info.render.triangles, streetLifeCalls: streetLife.drawCalls, cameraDistance: camera.position.distanceTo(target), cameraYaw: Math.atan2(camera.position.x-target.x,camera.position.z-target.z), post: post.enabled }), awning, duel, fireLaser, projectiles, castArt, lanterns, me, cam, city, jump, flashStep, redLight, flareUp, begin, set ase(v) { progress.ase = v; renderHud(); }, get ase() { return progress.ase; }, held, togglePause, threadObjs, take };
+window.__p = { toggleDance, get discoLevel() { return discoLevel; }, oracleAt, get mischiefT() { return mischiefT; }, flashStep, gangAt, get tideT() { return tideT; }, tides, setAse: v => { progress.ase = v; renderHud(); }, notTwoLight: () => { if (notTwoNow()) { notTwoLight(); return true; } return false; }, get notTwoReady() { return notTwoNow(); }, get danceT() { return danceT; }, orcaSky, get midnight() { return midnight; }, blueLight: () => { const t = blueTarget(); if (t) blueLight(t); return t; }, get stillFor() { return stillFor; }, get pull() { return pull; }, baal, baalRoof, lanternRow, get baalState() { return baalState; }, baalSpot, get kata() { return { ...kata }; }, lightStrike, get kataContacts() { return kataContacts; }, get kataMastered() { return kataMastered; }, school, hero, inspect: () => ({ hero: hero.inspect(), calls: renderer.info.render.calls, triangles: renderer.info.render.triangles, streetLifeCalls: streetLife.drawCalls, cameraDistance: camera.position.distanceTo(target), cameraYaw: Math.atan2(camera.position.x-target.x,camera.position.z-target.z), post: post.enabled }), awning, duel, fireLaser, projectiles, castArt, lanterns, me, cam, city, jump, flashStep, redLight, flareUp, begin, set ase(v) { progress.ase = v; renderHud(); }, get ase() { return progress.ase; }, held, togglePause, threadObjs, take };
 
 progress.subscribe(() => { for (const o of threadObjs) o.grp.visible = !held.has(o.t.id); renderHud(); });
 

@@ -163,3 +163,11 @@ Live guidance covers charge, facing a lantern, stillness, the pull and the answe
 The three practice lanterns are faceted crystals with cyan/rose rings. Original flash
 step lessons remain available. See the 14 December weight-shift / light-course section
 in HANDOFF.md for verification. Preview only, pending Ben's approval.
+## Cyberdigital Disco: authored by Ben Amuwo (Baracus, Dec 13)
+
+Ben: "flip it, spin it, skin it, and keep the cyberdigital disco going". Tap ♪ (or press X) and dance in place for 2 s on the Long Street:
+- **Spin:** the moon becomes a turning disco ball that sweeps hairline beams across the street.
+- **Skin:** a 12 m dance floor of beat squares lights up under you, and the lanterns pulse magenta, acid yellow and cyan at 112 BPM.
+- **Flip:** every 8 beats the dance mirrors and the camera turns a quarter round you. The first flip shows "ON THE BEAT · Ọjà Disco".
+- **Stop:** moving stops it, and it lasts 20 s at most. It sends 'disco' on the moments channel.
+- **Safety:** under 2 pulses a second, no strobe, and still colours under reduced motion. `xi/3d/disco.js`.
