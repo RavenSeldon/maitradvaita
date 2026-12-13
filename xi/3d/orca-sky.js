@@ -38,14 +38,14 @@ export function createOrcaSky({ THREE, scene, camera, reduced = false, distance 
 
   const pts = ORCA_STARS.map(p => skyPoint(p)), nodes = pts.slice(0, -1);
   // Hairline links between stars, lavender, quiet.
-  for (let i = 0; i < pts.length - 1; i++) seg(pts[i], pts[i + 1], L.link, .55);
+  for (let i = 0; i < pts.length - 1; i++) seg(pts[i], pts[i + 1], L.link, .3);
   // Key stars (every third) are ringed nodes, like the sigils on schrodingers_civ.
   nodes.forEach((p, i) => { if (i % 3 === 0) ring(p.x, p.y, 3.4, 3.4, 0, L.link, .6, 20); });
   // Nigerian band: three thin parallel lines of light, tilted like Astra's artwork.
   const tilt = -12 * Math.PI / 180, rot = (x, y, ox, oy) => [ox + (x - ox) * Math.cos(tilt) - (y - oy) * Math.sin(tilt), oy + (x - ox) * Math.sin(tilt) + (y - oy) * Math.cos(tilt)];
   BAND_X.forEach((bx, i) => seg(skyPoint(rot(bx, 128, 480, 170)), skyPoint(rot(bx, 222, 480, 170)), BAND_COL[i], .8));
   // Atom orbits (benamuwo.com): three fine ellipses around the body's centre, crossing.
-  const body = skyPoint([405, 190]), orbits = [[230, 70, -.2], [210, 82, .55], [190, 60, -.85]].map(([rx, ry, r]) => ring(body.x, body.y, rx, ry, r, L.orbit, .9, 96));
+  const body = skyPoint([405, 190]), orbits = [[230, 70, -.2], [210, 82, .55], [190, 60, -.85]].map(([rx, ry, r]) => ring(body.x, body.y, rx, ry, r, L.orbit, .35, 96));
   // The eye: an eight-node ring sigil in gold (schrodingers_civ), with a cross of hairlines.
   const eye = skyPoint([163, 166]), eyeR = 9;
   ring(eye.x, eye.y, eyeR, eyeR, 0, L.sigil, .9, 40); ring(eye.x, eye.y, eyeR * .45, eyeR * .45, 0, L.sigil, .7, 24);
@@ -58,6 +58,16 @@ export function createOrcaSky({ THREE, scene, camera, reduced = false, distance 
   cloud(nodes.map((p, i) => [p, i % 2 ? L.halo : L.glow, .5]), 16, .5);
   cloud(nodes.map((p, i) => [p, L.node, i % 3 === 0 ? 1 : .8]), 5, 1);
   cloud(Array.from({ length: 8 }, (_, i) => [{ x: eye.x + Math.cos(i / 8 * Math.PI * 2) * eyeR, y: eye.y + Math.sin(i / 8 * Math.PI * 2) * eyeR }, L.sigil, 1]), 4.5, 1);
+  // Made OF stars (Astra's final Astral Tides direction): fine dust inside the silhouette, ivory underside,
+  // green-white-green currents through the flank. Deterministic, so it is the same orca every night.
+  let sd = 11; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
+  const inside = (x, y) => { let c2 = false; for (let i = 0, j = ORCA_STARS.length - 2; i < ORCA_STARS.length - 1; j = i++) { const [xi, yi] = ORCA_STARS[i], [xj, yj] = ORCA_STARS[j]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c2 = !c2; } return c2; };
+  const dust = [];
+  for (let n = 0; n < 4000 && dust.length < 700; n++) { const x = 110 + rnd() * 590, y = 20 + rnd() * 280; if (!inside(x, y)) continue;
+    const [bx] = rot(x, y, 480, 170), band = BAND_X.findIndex(b => Math.abs(bx - b) < 8) , under = y > 225;
+    const hex = band >= 0 ? BAND_COL[band] : under ? '#f4f1fb' : rnd() < .5 ? L.link : L.halo;
+    dust.push([{ ...skyPoint([x, y]), z: (rnd() - .5) * 6 }, hex, band >= 0 ? .9 : under ? .55 : .22 + rnd() * .3]); }
+  cloud(dust, 2.6, .9);
   // A node riding each orbit, the only thing that moves besides the slow drift.
   const riders = cloud(orbits.map(() => [{ x: 0, y: 0 }, L.halo, 1]), 6, 1), rp = riders.geometry.attributes.position;
   const placeRiders = t => { orbits.forEach((at, i) => { const p = at(t * (.05 + i * .017) + i * 2.1); rp.setXYZ(i, p.x, p.y, 0); }); rp.needsUpdate = true; };
@@ -66,7 +76,12 @@ export function createOrcaSky({ THREE, scene, camera, reduced = false, distance 
   return {
     group,
     // Follow the camera (it is sky, not a building); drift slowly, and let one node ride each orbit.
-    update(clock) { group.position.set(camera.position.x, 0, camera.position.z); if (reduced) return;
+    sky, home: { x: sky.position.x, y: height, z: sky.position.z },
+    // Astral Tides takes the orca for a moment: pose = { x, y, z, s } in the same camera-relative frame.
+    pose: null,
+    update(clock) { group.position.set(camera.position.x, 0, camera.position.z);
+      if (this.pose) { const p = this.pose; sky.position.set(p.x, p.y, p.z); sky.scale.setScalar(p.s); if (!reduced) placeRiders(clock); return; }
+      sky.scale.setScalar(1); sky.position.x = this.home.x; sky.position.z = this.home.z; sky.position.y = height; if (reduced) return;
       sky.position.y = height + Math.sin(clock * .12) * 6; placeRiders(clock); },
   };
 }

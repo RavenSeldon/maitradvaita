@@ -117,3 +117,11 @@ body.duel .trial-door { display: none; }
 
 .three-buttons #btn-red.blue { color: #7ef9ff; border-color: rgba(58,123,255,.8); box-shadow: 0 0 26px rgba(58,123,255,.8); background: radial-gradient(circle at 40% 35%, rgba(58,123,255,.4), rgba(10,9,30,.8) 70%); }
 .three-buttons #btn-red.not-two { color: #e3d6ff; border-color: rgba(155,107,255,.9); box-shadow: 0 0 28px rgba(155,107,255,.9), 0 0 10px rgba(255,42,58,.6) inset; background: radial-gradient(circle at 40% 35%, rgba(155,107,255,.5), rgba(10,9,30,.8) 70%); }
+
+/* ASTRAL TIDES (astral-tides.js): the line and the author credit. */
+.astral-card { position: fixed; left: 50%; top: 22%; transform: translateX(-50%); z-index: 30; max-width: min(88vw, 620px); text-align: center; pointer-events: none; color: #f4f1fb; text-shadow: 0 0 18px rgba(126,249,255,.45); animation: astral-in 1.2s ease both; }
+.astral-card em { display: block; font: italic 400 clamp(1.25rem, 4.6vw, 2.2rem)/1.25 Georgia, 'Times New Roman', serif; color: #d0bce9; }
+.astral-card small { display: block; margin-top: .8rem; font: 500 .72rem/1.5 'Space Grotesk', 'Space Mono', ui-monospace, sans-serif; letter-spacing: .22em; text-transform: uppercase; color: #7ef9ff; }
+.astral-card.credit small { color: #e1be83; }
+@keyframes astral-in { from { opacity: 0; transform: translate(-50%, 8px); } }
+@media (prefers-reduced-motion: reduce) { .astral-card { animation: none; } }
