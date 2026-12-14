@@ -425,28 +425,36 @@ function fireLaser() {
   note(1760, .1, 'square', .012); note(880, .16, 'sawtooth', .018); buzz(6); renderHud();
 }
 const keys = new Set(), stick = { id: null, ox: 0, oy: 0, dx: 0, dy: 0, mag: 0 }, look = { id: null, x: 0, y: 0 };
-const pauseMenu = mountPauseMenu({ panel: $('#pause'), trigger: $('#btn-pause'), onToggle: () => togglePause(), clearInput: () => {
-  keys.clear(); stick.id = null; stick.mag = stick.dx = stick.dy = 0;
-  $('#ring').classList.remove('on'); $('#knob').style.transform = 'translate(0px, 0px)';
-  look.id = null;
-} });
+function clearInput() {
+  const moveId = stick.id, lookId = look.id;
+  keys.clear(); stick.id = look.id = null;
+  stick.mag = stick.dx = stick.dy = 0; stick.t0 = 0;
+  $('#ring').classList.remove('on'); $('#knob').style.transform = '';
+  // Clear ownership before releasing capture: a late lost-capture event must
+  // never revive a drag. Physics momentum still belongs to the simulation.
+  for (const [selector, id] of [['#pad', moveId], ['#look', lookId]]) {
+    const surface = $(selector);
+    if (id !== null && surface.hasPointerCapture(id)) surface.releasePointerCapture(id);
+  }
+}
+const pauseMenu = mountPauseMenu({ panel: $('#pause'), trigger: $('#btn-pause'), onToggle: () => togglePause(), clearInput });
 addEventListener('keydown', e => {
   if (!started) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); begin(); } return; }
   const k = e.key.toLowerCase(); keys.add(k); if ([' ', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright'].includes(k)) e.preventDefault(); if (e.repeat) return;
   if (k === ' ') jump(); if (k === 'q') flashStep(); if (k === 'r') redLight(); if (k === 'f') castArt(); if (k === 'g') flareUp(); if (k === 'l') fireLaser(); if (k === 'j') lightStrike(); if (k === 'b') toggleDuel(); if (k === 'x') toggleDance(); if (['1', '2', '3'].includes(k)) { selectedArt = Number(k) - 1; renderHud(); } if (k === 'escape' || k === 'p') togglePause();
 });
-addEventListener('keyup', e => keys.delete(e.key.toLowerCase())); addEventListener('blur', () => keys.clear());
+addEventListener('keyup', e => keys.delete(e.key.toLowerCase())); addEventListener('blur', clearInput);
 const pad = $('#pad'), ring = $('#ring'), knob = $('#knob'), lookEl = $('#look');
 pad.addEventListener('pointerdown', e => { if (stick.id !== null) return; stick.id = e.pointerId; stick.ox = e.clientX; stick.oy = e.clientY; pad.setPointerCapture(e.pointerId); ring.style.transform = `translate(${e.clientX - 60}px, ${e.clientY - 60}px)`; ring.classList.add('on'); });
 pad.addEventListener('pointermove', e => { if (e.pointerId !== stick.id) return; let dx = e.clientX - stick.ox, dy = e.clientY - stick.oy; const m = Math.hypot(dx, dy), max = 52, now = performance.now();
   // A fast flick of the thumb is a flash step in that direction.
   if (m > max * 1.6 && stick.mag < .45 && now - (stick.t0 || 0) < 140) { stick.dx = dx / m; stick.dy = dy / m; stick.mag = 1; flashStep(); } if (m < max * .35) stick.t0 = now; if (m > max) { dx *= max / m; dy *= max / m; } stick.dx = dx / max; stick.dy = dy / max; stick.mag = Math.min(1, m / max); knob.style.transform = `translate(${dx}px, ${dy}px)`; });
 const rel = e => { if (e.pointerId !== stick.id) return; stick.id = null; stick.mag = stick.dx = stick.dy = 0; ring.classList.remove('on'); knob.style.transform = ''; };
-pad.addEventListener('pointerup', rel); pad.addEventListener('pointercancel', rel);
-lookEl.addEventListener('pointerdown', e => { look.id = e.pointerId; look.x = e.clientX; look.y = e.clientY; lookEl.setPointerCapture(e.pointerId); });
+pad.addEventListener('pointerup', rel); pad.addEventListener('pointercancel', rel); pad.addEventListener('lostpointercapture', rel);
+lookEl.addEventListener('pointerdown', e => { if (look.id !== null) return; look.id = e.pointerId; look.x = e.clientX; look.y = e.clientY; lookEl.setPointerCapture(e.pointerId); });
 lookEl.addEventListener('pointermove', e => { if (e.pointerId !== look.id) return; cam.yaw -= (e.clientX - look.x) * .006; cam.pitch = clamp(cam.pitch + (e.clientY - look.y) * .004, -.55, 1.2); look.x = e.clientX; look.y = e.clientY; });
 const lrel = e => { if (e.pointerId === look.id) look.id = null; };
-lookEl.addEventListener('pointerup', lrel); lookEl.addEventListener('pointercancel', lrel);
+lookEl.addEventListener('pointerup', lrel); lookEl.addEventListener('pointercancel', lrel); lookEl.addEventListener('lostpointercapture', lrel);
 const tap = (sel, fn) => $(sel).addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); fn(); });
 tap('#btn-dance', () => toggleDance()); tap('#btn-jump', () => (progress.ase >= 100 && flare <= 0 && !me.onGround) ? flareUp() : jump()); tap('#btn-step', () => flashStep()); tap('#btn-red', () => redLight());
 $('#btn-art').addEventListener('click', () => { selectedArt = (selectedArt + 1) % ARTS.length; renderHud(); });
@@ -659,7 +667,7 @@ function begin() {
   resume();
 }
 function resume() { school?.tick({ paused: false }); if (running) return; running = true; last = performance.now(); loopFrame = requestAnimationFrame(loop); }
-function pause() { progress.flush(); school?.tick({ paused: true }); running = false; cancelAnimationFrame(loopFrame); loopFrame = null; }
+function pause() { clearInput(); progress.flush(); school?.tick({ paused: true }); running = false; cancelAnimationFrame(loopFrame); loopFrame = null; }
 function togglePause(force) { if (!started) return; paused = force ?? !paused; $('#pause').hidden = !paused; pauseMenu.setOpen(paused); if (paused) pause(); else resume(); }
 document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); else if (started && !paused) resume(); });
 

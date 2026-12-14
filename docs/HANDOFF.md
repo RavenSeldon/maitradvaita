@@ -2351,3 +2351,23 @@ flash-step regression preserves street 210-unit reach/Anchor restriction and roo
 phone or frame-rate certification. Test-only stepping hooks are injected by the test.
 Home and its assets are unchanged. Authorship remains Ben + Z3THN; this pass adds
 implementation by Codex with the documented read-only choreography review by Baracus.
+
+
+### 2026-12-14 — Interrupted phone gestures release cleanly
+
+Continuing Ben's city polish request, Codex reproduced stale rooftop thumbstick input
+after window blur, page hiding and lost pointer capture. The same cancellation gaps
+also affected camera drags. A shared local `clearInput()` now releases keys, gesture
+ownership, pointer capture and joystick visuals on pause/backgrounding and blur.
+Each drag also handles lost capture. A second camera finger cannot replace the active
+one. Explicit pause remains open after returning to the app; ordinary backgrounding
+retains the existing automatic-resume behavior. World momentum and all movement,
+combat and camera rules remain owned by their existing simulation.
+
+293 unit tests and build pass (10 existing data warnings). New
+`scripts/check-city-input.mjs` passes Chromium and WebKit: move/look blur, capture loss,
+cancel and page hiding; fresh-gesture recovery; camera ownership; held-key release;
+explicit pause preservation and desktop focus loss. The full city-travel browser
+regression also passes both engines, including exact jump/double-jump/drop physics,
+analog controls and phone/landscape/desktop bounds. These are simulated browser
+events, not a physical-device certification. Home, art and other rooms are unchanged.
