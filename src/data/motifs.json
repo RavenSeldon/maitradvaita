@@ -3,10 +3,10 @@
     {
       "id": "motif-nirvana",
       "kind": "motif",
-      "title": "Nirvana",
-      "summary": "Expansion X · Ben’s invitation to curiosity tempered with wisdom, joy + 愛, and a little cosmic theatre. An authored imaginative room with references to explore.",
+      "title": "Wakanda Dojo",
+      "summary": "Expansion X · Wakanda Dojo, the Fermi Point of Ben’s fictional digital hall. Curiosity tempered with wisdom; power with judgment. Enter, practise, choose what you carry.",
       "lore": [
-        "Gold at the threshold. A laugh somewhere beyond the stars.",
+        "Violet at the threshold. A deep-red point named HEL. A laugh somewhere beyond the stars.",
         "Bring the swagger. Keep the open hand.",
         "Curiosity asks. Wisdom listens. Care decides what happens next.",
         "Lucifer, Naruto, Sasuke and Rimuru wait in the wings; every imagined world may bring a chair.",
@@ -96,7 +96,7 @@
           "url": "https://en.wikipedia.org/wiki/Nirvana_(Buddhism)",
           "source": "nirvana-nirvana-buddhism",
           "group": "Compassion & discernment",
-          "note": "Buddhist accounts concern liberation from suffering and the ending of greed, aversion and ignorance. Nirvana is also Ben’s chosen title for this creative expansion."
+          "note": "Buddhist accounts concern liberation from suffering and the ending of greed, aversion and ignorance. Nirvana was the original title of this creative expansion; Ben renamed the room Wakanda Dojo on 13 December 2026."
         },
         {
           "title": "The Three Pure Land Sutras · English translation",
@@ -259,8 +259,8 @@
       "asOf": "2026-12-08",
       "reviewedAt": "2026-12-08",
       "encounter": {
-        "kicker": "EXPANSION X · THE INNER PALACE",
-        "title": "NIRVANA",
+        "kicker": "DIGIHALLA · EXPANSION X",
+        "title": "Wakanda Dojo",
         "intro": "The city ends at a wall of black glass. Beyond it, dunes cover the lower observatory; only the crown of its antenna remains above the sand. You enter through a seam of cold light. Inside: water, a mirror, a gate. The instruments still respond. There is no attendant.",
         "voices": [
           {
@@ -632,7 +632,7 @@
       "id": "motif-council-threshold",
       "kind": "motif",
       "title": "The Council at the Threshold",
-      "summary": "Expansion X · a playable door at Schrödinger's Civilization. Your inner council argues before you enter; you pass a check by what you carry, every failure turns the wheel, and the tenth door opens onto Nirvana.",
+      "summary": "Expansion X · a playable door at Schrödinger's Civilization. Your inner council argues before you enter; you pass a check by what you carry, every failure turns the wheel, and the tenth door opens onto Wakanda Dojo.",
       "lore": [
         "No dice. No numbers. Only what you carry.",
         "Failing is where the best sentences live.",
@@ -1064,7 +1064,7 @@
                     },
                     {
                       "voice": "luffy",
-                      "text": "Nirvana?! Is there food?"
+                      "text": "Wakanda Dojo?! Is there food?"
                     },
                     {
                       "voice": "lucifer",

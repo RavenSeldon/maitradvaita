@@ -1,0 +1,46 @@
+.wakanda-hero { margin:24px 0 40px; text-align:center; padding:24px; border:1px solid #9b58e94f; background:radial-gradient(ellipse at 50% 20%,#30114555,transparent 65%),#030307; clip-path:polygon(14px 0,calc(100% - 14px) 0,100% 14px,100% calc(100% - 14px),calc(100% - 14px) 100%,14px 100%,0 calc(100% - 14px),0 14px); }
+.wakanda-kicker { color:#b8a5dc; font:10px/1.7 var(--hud); letter-spacing:.2em; }
+.wakanda-hero h1 { color:#f1e3ff; font:400 clamp(24px,4vw,48px)/1.5 'Dune Rise',sans-serif; letter-spacing:.02em; margin:16px 0; text-shadow:0 0 22px #b343ff60; }
+.wakanda-motto { color:#cfccd8; font:400 18px/1.6 var(--serif); }
+.wakanda-mural { margin:28px 0 0; }
+.wakanda-mural img { display:block; width:100%; height:auto; border:1px solid #bd7eff3b; }
+.wakanda-mural figcaption { display:flex; flex-wrap:wrap; justify-content:center; gap:8px 24px; padding:15px 4px; color:#c6d9e6; font:11px/1.6 var(--hud); }
+.fermi-practice { margin:20px auto 0; max-width:760px; border-top:1px solid #a28acb48; padding-top:20px; }
+.fermi-heading { display:flex; align-items:center; justify-content:space-between; gap:16px; text-align:left; }
+.fermi-heading h2 { margin:0; font:400 27px/1.4 var(--serif); color:#e1c5ff; }
+.fermi-heading > span { color:#91d9e9; font:10px/1.6 var(--hud); }
+.fermi-track { position:relative; height:110px; margin:16px 0; isolation:isolate; }
+.fermi-track::before { content:''; position:absolute; left:10%; right:10%; top:44%; height:1px; background:linear-gradient(90deg,#e63169,#b75aff,#70efff); box-shadow:0 0 9px #a945ee80; }
+.fermi-point { position:absolute; top:44%; transform:translate(-50%,-5px); display:grid; justify-items:center; gap:16px; color:#bfc8da; font:9px/1.4 var(--hud); white-space:nowrap; }
+.fermi-point i { width:10px; height:10px; border:1px solid currentColor; border-radius:50%; background:#080611; }
+.fermi-hel { left:10%; color:#fc7099; }
+.fermi-centre { left:50%; color:#deafff; }
+.fermi-beyond { left:90%; color:#89efff; }
+.fermi-orb { position:absolute; left:10%; top:44%; width:16px; height:16px; transform:translate(-50%,-50%); border:1px solid #f3e4ff; border-radius:50%; background:#d38aff; box-shadow:0 0 10px #c65aff,0 0 28px 5px #862ce894; }
+.fermi-actions { display:flex; justify-content:center; flex-wrap:wrap; gap:12px; }
+.fermi-actions button { min-height:48px; padding:12px 20px; border:1px solid #ad6df28c; background:#1f1032; color:#f2e5ff; font:11px/1.5 var(--hud); cursor:pointer; }
+.fermi-actions button+button { background:#06121b; border-color:#76d6e366; color:#bceef7; }
+.fermi-actions button:disabled { opacity:.6; cursor:wait; }
+.fermi-actions button:focus-visible { outline:2px solid #9eefff; outline-offset:4px; }
+.fermi-status { min-height:2.8em; color:#d2d5e7; font:15px/1.5 var(--serif); margin:20px 0 0; }
+.fermi-note { color:#a0a6bc; font:9px/1.6 var(--hud); }
+.author-hel-point { pointer-events:auto; min-height:44px; min-width:44px; text-decoration:none; }
+.author-hel-point:focus-visible { outline:2px solid #ffb5ce; outline-offset:4px; }
+@media(max-width:600px) {
+ .wakanda-hero { padding:16px 10px; margin-inline:-6px; }
+ .wakanda-hero h1 { font-size:clamp(20px,6vw,30px); }
+ .wakanda-motto { font-size:16px; }
+ .wakanda-mural figcaption { font-size:9px; gap:6px 14px; }
+ .fermi-heading { display:block; text-align:center; }
+ .fermi-actions button { width:100%; }
+}
+@media(forced-colors:active) {
+ .wakanda-hero { clip-path:none; border-color:CanvasText; }
+ .fermi-orb { background:Highlight; box-shadow:none; border-color:CanvasText; }
+ .fermi-track::before { background:CanvasText; }
+}
+
+.encounter:has([data-wakanda-dojo]) .encounter-choices button { background:#100b1b; border-color:#a568d847; color:#e8dcf6; }
+.encounter:has([data-wakanda-dojo]) .encounter-choices button:hover,
+.encounter:has([data-wakanda-dojo]) .encounter-choices button[aria-pressed=true] { background:#241038; border-color:#b276e8; }
+.encounter:has([data-wakanda-dojo]) .encounter-objects button[aria-pressed=true] { color:#dbb8ff; background:#a34be81b; border-color:#b276e8; }

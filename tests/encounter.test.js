@@ -41,7 +41,8 @@ test('encounter contract refuses record placement, dangling voices, duplicate sc
 test('the vignette shell escapes text and keeps its original language explicit', () => {
   const bad = structuredClone(node); bad.encounter.title = '<img src=x onerror=alert(1)>';
   const html = encounterPage({ nodes: [bad] }, bad.id);
-  assert.ok(html.includes('&lt;img')); assert.ok(!html.includes('<img'));
+  assert.ok(html.includes('&lt;img')); assert.ok(!html.includes('<img src=x'));
+  assert.ok(!/<img[^>]*onerror=/.test(html));
   assert.ok(html.includes('lang="en" translate="no"'));
   assert.equal((html.match(/data-scene=/g) || []).length, 3);
 });

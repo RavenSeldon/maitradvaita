@@ -1,3 +1,35 @@
+## 13 December 2026 · Violet neon, HEL and Wakanda Dojo (Codex)
+
+Ben requested a stronger violet/cyan neon treatment, a deep-red HEL point and a
+Wakandadojo aesthetic. They clarified that **Nirvana becomes Wakanda Dojo**. The existing
+route and session keys remain stable; current destination labels, expansion title,
+Council door and data title are updated. DIGIHALLA is the hall’s eyebrow label.
+Historical citations and Buddhist reference titles remain intact.
+
+Front-page wheel: luminous ring, ten CSS sparkles, brighter portraits/Orca, geometric
+banner edges, red HEL link to the room. Stillness/reduced motion stop the sparkle.
+Found and fixed pointer capture intercepting the HEL link: interactive descendants
+are now excluded from swipe capture.
+
+The room includes a generated fan-art mural with Sifu, Wakanda, Hunter × Hunter and
+Witch Hat Atelier labels, and a working GOJOKUNA dash between HEL, Fermi Point and
+Beyond. The dash respects motion preferences and cleans up on navigation. Existing
+choice outcomes and saves remain. New original motto: “Power with judgment. Curiosity
+with restraint.” See [WAKANDA-DOJO.md](WAKANDA-DOJO.md) for behavior, provenance and the
+exact image prompt. Mural is approximately 324 KiB in web delivery form.
+
+Validation: 230 unit tests pass; build passes with the existing 10 data warnings.
+Wakanda browser checks pass HEL navigation, all four artwork labels, dash progression,
+animated/Stillness/reduced motion, cancellation during movement, retained choices,
+route teardown and 1440/390/320 layouts with no page errors or remote requests.
+The existing room regression passes 32 reference links, keyboard disclosures, saved
+places, Myth filtering, six languages and renamed search. The image-escaping assertion
+was narrowed to reject the malicious injected image, while allowing the authored mural.
+The room regression now opens the existing record disclosure before using Save.
+Mobile room and front-page screenshots inspected. No physical S23 test claimed.
+
+Local preview only: http://127.0.0.1:4392/. Production has not been published.
+
 ## 13 December 2026 · Mobile anime constellation wheel (Codex)
 
 Ben requested a mobile carousel wheel and reiterated that the anime faces, Galactic

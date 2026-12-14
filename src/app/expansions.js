@@ -4,7 +4,7 @@
 import { esc } from './constellation.js';
 
 export const expansions = Object.freeze([
-  { numeral: 'X', id: 'nirvana', title: 'Nirvana', subtitle: 'Curiosity tempered with wisdom', color: '#f3d58a', symbol: '☸',
+  { numeral: 'X', id: 'nirvana', title: 'Wakanda Dojo', subtitle: 'Curiosity tempered with wisdom', color: '#f3d58a', symbol: '☸',
     description: 'The tenth expansion. A room after hours, a council at a door, and Mañjuśrī’s blade on the myth plane. Play rewards; it never obliges.',
     rooms: ['motif-council-threshold', 'motif-manjushri', 'motif-nirvana'] },
   { numeral: 'XI', id: 'blank-space', title: 'ÌLÚ', subtitle: 'The city under the palace', color: '#e9b9ce', symbol: '✦',

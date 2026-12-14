@@ -49,7 +49,7 @@ export function mountConstellationWheel(root) {
     turn(event.key === 'Home' ? 0 : event.key === 'End' ? slides.length - 1 : index + (event.key === 'ArrowRight' ? 1 : -1));
   }, options);
   track.addEventListener('pointerdown', event => {
-    if (!mobile.matches || !event.isPrimary || event.button !== 0) return;
+    if (!mobile.matches || !event.isPrimary || event.button !== 0 || event.target.closest('a, button, input, select, textarea')) return;
     gesture = { id: event.pointerId, x: event.clientX, y: event.clientY };
     track.setPointerCapture(event.pointerId);
   }, options);
