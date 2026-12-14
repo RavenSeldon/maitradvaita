@@ -23,6 +23,26 @@ try {
     for (const selector of ['.threshold .author-neon','.cosmos-intro .author-neon']) {
       if (selector.startsWith('.cosmos')) { await page.keyboard.press('Escape'); await page.reload(); await page.locator(selector).waitFor(); }
       const root = page.locator(selector);
+      const portraits=root.locator('.author-star img');
+      assert.equal(await portraits.count(),7);
+      for(const portrait of await portraits.all()) {
+        await portrait.evaluate(img=>img.decode());
+        assert(await portrait.evaluate(img=>img.naturalWidth>300 && getComputedStyle(img).opacity==='1'));
+        assert.equal(await portrait.evaluate(img=>getComputedStyle(img).animationName),'none');
+      }
+      const banner=root.locator('.author-music-banner');
+      assert(await banner.isVisible());
+      for(const name of ['FKA twigs','Esdeekid','Z3than','420','4raws','SDZ!']) assert((await banner.textContent()).includes(name));
+      assert.equal(await banner.locator('details').count(),0);
+      const bannerBox=await banner.boundingBox(); assert(bannerBox.y+bannerBox.height<height);
+      assert((await root.locator('.author-star-central').textContent()).includes('Raven Seldon | DJ Ben.MD'));
+      assert((await root.locator('.author-star-beyond-netero').textContent()).includes('Beyond Netero'));
+      const clock=root.locator('[data-nenoclock]'); await clock.scrollIntoViewIfNeeded();
+      const before=await clock.locator('time').first().textContent();
+      await page.waitForFunction(({selector,before})=>document.querySelector(selector+' time').textContent!==before,{selector:selector+' [data-nenoclock]',before});
+      assert.equal(await clock.locator('[role=timer]').getAttribute('aria-live'),'off');
+      await root.scrollIntoViewIfNeeded();
+
       assert(await page.locator('body').evaluate(el => el.classList.contains('still')));
       assert.equal(await root.locator('.author-dojo-still').getAttribute('aria-pressed'),'true');
       assert.equal(await root.locator('.author-dojo-personal').getAttribute('open'),null);
@@ -32,8 +52,9 @@ try {
       assert((await root.locator('.author-dojo-subtitle').evaluate(el=>getComputedStyle(el).fontFamily)).includes('Space Mono'));
       assert((await root.locator('.author-dojo-note').evaluate(el=>getComputedStyle(el).fontFamily)).includes('Fraunces'));
       const art=root.locator('.author-night-orca img'); await art.evaluate(img=>img.decode());
-      const box=await art.boundingBox(); assert(box.width>width*.25 && box.x>=0 && box.x+box.width<=width+1 && box.y+box.height<=height,JSON.stringify({width,box}));
+      const box=await art.boundingBox(); assert(box.width>width*.25 && box.x>=0 && box.x+box.width<=width+1,JSON.stringify({width,box}));
       assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+      await page.evaluate(()=>{const t=document.querySelector('.threshold');if(t)t.scrollTop=0;window.scrollTo(0,0)});
       await page.screenshot({path:join(shots,`${selector.startsWith('.threshold')?'entry':'home'}-${width}.png`)});
       await root.locator('summary').click();
       assert(await root.locator('.author-neon-statement').isVisible());
@@ -50,5 +71,5 @@ try {
     await page.close();
   }
   assert.deepEqual(errors,[]); assert.deepEqual(remote,[]);
-  console.log(`PASS: local fonts, calm default, optional signatures, Stillness persistence, reduced motion, full Orca, desktop/mobile; ${shots}`);
+  console.log(`PASS: local fonts, calm default, optional signatures, Stillness persistence, reduced motion, seven loaded portraits, visible artist banner, ticking clock, full Orca, desktop/mobile; ${shots}`);
 } finally { await browser.close(); }

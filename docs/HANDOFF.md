@@ -1,3 +1,41 @@
+## 13 December 2026 · Raven Seldon constellation cast and visible music banner (Codex)
+
+Ben requested seven recognizable anime constellation portraits, a central author lore
+avatar, Beyond Netero’s cheeky grin, the Orca, NENOCLOCK and clearly visible music labels.
+The shared entrance/home now shows all seven named portraits at full opacity. Itachi is
+the central **Raven Seldon | DJ Ben.MD** lore avatar, with Ben Amuwo credited as AUTHOR.
+Chrollo, Gojo, Eren, Tanjiro, Urek and Beyond surround it. On mobile the central portrait
+leads a two-column gallery; the full Orca and clock follow on scroll.
+
+A dedicated banner reads **I LOVE / FKA twigs · Esdeekid · Z3than / 420 · 4raws · SDZ!**.
+The final steering made it sleeker and darker: near-black fill, fine rules, no text glow,
+and Raven Seldon / Midnight Edition. Artist names remain above the fold at tested widths.
+Dune Rise titles, Space Mono metadata, Fraunces and Stillness controls remain.
+
+Restored the tested device-local/Lagos/UTC clock from commit 38b026f. Its observer and
+wall-time-aligned timer pause offscreen/hidden and dispose on route/portal closure.
+Clock seconds remain functional during Stillness and do not create live announcements.
+
+**Validation:** 230 unit tests pass; build passes with the existing 10 data warnings.
+Focused browser checks pass at 1440, 390 and 320px: seven decoded portraits, visible
+artist banner, font loading, clock ticking, Stillness persistence, reduced motion,
+optional signatures, image bounds, no horizontal overflow, errors or external requests.
+Full portal regression passes five sizes, destinations, keyboard containment, Escape,
+storage denial and reduced motion. Mobile scrolled portraits/Orca inspected after decode.
+Navigation check confirms zero clock nodes away from home and one on return. An auxiliary
+inspection initially used the wrong reading-page selector; corrected to archive-page and
+reran successfully. No physical S23 result is claimed by these browser checks.
+
+Generated portraits were encoded for web delivery: 17,618,599 → 3,581,910 bytes (79.7%
+smaller), original dimensions/alpha retained. Original generated PNGs remain outside the
+public project. See [DOJO-CONSTELLATIONS.md](DOJO-CONSTELLATIONS.md) for provenance,
+Beyond’s exact prompt, asset hashes and layout notes. No private pasted attachment or
+memory content was copied into the website.
+
+**Local preview only:** http://127.0.0.1:4392/. No push attempted in this pass. Earlier
+production pushes were rejected by automatic approval review pending explicit production
+confirmation. Preserve the separate original checkout and its unfinished work.
+
 ## 13 December 2026 · Calm Cyberwakanda dojo and font hierarchy (Codex)
 
 Ben requested a sleeker dojo where they can think, specifically **Dune-style titles,

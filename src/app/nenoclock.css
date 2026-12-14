@@ -1,0 +1,28 @@
+.nenoclock { max-width:1152px; margin:32px auto 0; padding:22px 26px 16px; text-align:left; color:#d8dfec; border:1px solid #aebedb30; border-radius:3px; background:radial-gradient(ellipse at 80% 110%,#55508225,transparent 65%),linear-gradient(120deg,#071015c9,#0c0b15d9); }
+.nenoclock-heading { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; color:#a9b7c9; font:9px/1.5 var(--sans); letter-spacing:.17em; }
+.nenoclock-name { color:#dcf3ee; font-weight:600; letter-spacing:.22em; }
+.nenoclock-name i { color:#9fd3cf; font-style:normal; margin-right:8px; }
+.nenoclock-zones { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); margin:22px 0 18px; gap:20px; }
+.nenoclock-zone { display:grid; gap:5px; min-width:0; }
+.nenoclock-zone + .nenoclock-zone { border-left:1px solid #b4b6df29; padding-left:24px; }
+.nenoclock-place { color:#b4c6d5; font:10px/1.5 var(--sans); letter-spacing:.12em; text-transform:uppercase; }
+.nenoclock time { color:#edf5f4; font:400 clamp(22px,3vw,38px)/1.2 var(--sans); font-variant-numeric:tabular-nums; letter-spacing:.025em; }
+.nenoclock-zone:nth-child(2) time { color:#c2dbd2; }
+.nenoclock-zone:nth-child(3) time { color:#d0c9e7; }
+.nenoclock-date { color:#aab5c5; font:10px/1.5 var(--sans); }
+.nenoclock-note { display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; margin:0; padding-top:12px; border-top:1px solid #b4b6df20; color:#aebcce; font:italic 12px/1.6 Georgia,serif; }
+.nenoclock-note span { font:9px/1.6 var(--sans); color:#aab3c4; letter-spacing:.04em; }
+.nenoclock-compact { margin:12px 0 20px; padding:14px 16px 10px; }
+.nenoclock-compact .nenoclock-zones { margin:12px 0; }
+.nenoclock-compact time { font-size:24px; }
+.nenoclock-compact .nenoclock-note { display:none; }
+@media(max-width:700px) {
+ .cosmos-page > .nenoclock { margin:26px 18px 0; }
+ .nenoclock { padding:16px 14px 12px; }
+ .nenoclock-zones { gap:8px; margin:16px 0; }
+ .nenoclock-zone + .nenoclock-zone { padding-left:8px; }
+ .nenoclock time,.nenoclock-compact time { font-size:clamp(17px,4.7vw,26px); letter-spacing:0; }
+ .nenoclock-date { font-size:9px; }
+ .nenoclock-heading { font-size:8px; letter-spacing:.1em; }
+ .nenoclock-compact { padding:12px; }
+}

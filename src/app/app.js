@@ -1,3 +1,4 @@
+import { mountNenoclock } from './nenoclock.js';
 import { authorNeon } from './author-neon.js';
 import { buildGraph, view, nodeDate, relTier } from '../core/graph.js';
 import { realms, realmWorks, realmFor } from './realms.js';
@@ -42,6 +43,7 @@ document.addEventListener('click', e => { if (e.target.closest('[data-threshold-
 const motion = mountMotion(main);
 const layers = new Set(['record', 'relation', 'interpretation', 'myth']);
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+let heroClock;
 let data, graph, current, strataView, systemsView, chamberFigure, ambientView, cosmosView, encounterView, councilView, dojoView, lastHash = '', still = reduced.matches;
 try {
   still ||= localStorage.getItem('palace-still') === 'true';
@@ -203,6 +205,7 @@ main.addEventListener('click', event => {
   if (button) { setStill(true); button.innerHTML = 'Stillness is on <span>◌</span>'; $('#announcement').textContent = 'Stillness is on. Decorative motion has stopped.'; }
 });
 function render({ focus = false } = {}) {
+  heroClock?.destroy(); heroClock = null;
   if (!graph) return;
   journey.capture();
   encounterView?.destroy(); encounterView = null;
@@ -250,6 +253,7 @@ function render({ focus = false } = {}) {
   journey.restore(current, screen, id, layers);
   $('#announcement').textContent = `${main.querySelector('h1')?.innerText.replace(/\s+/g, ' ').trim().replace(/[.。]$/, '') || 'Palace view'}.`;
   motion.enter({ animate:!withinSystems });
+  heroClock = mountNenoclock(main.querySelector('[data-nenoclock]'));
   ambientView = mountAmbient(main);
   cosmosView = mountCosmosOrbit(main);
   if (screen === 'cosmos') openThreshold();
