@@ -1,3 +1,4 @@
+import { mountConstellationWheel } from './constellation-wheel.js';
 import { mountNenoclock } from './nenoclock.js';
 import { authorNeon } from './author-neon.js';
 import { buildGraph, view, nodeDate, relTier } from '../core/graph.js';
@@ -43,7 +44,7 @@ document.addEventListener('click', e => { if (e.target.closest('[data-threshold-
 const motion = mountMotion(main);
 const layers = new Set(['record', 'relation', 'interpretation', 'myth']);
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-let heroClock;
+let heroClock, heroWheel;
 let data, graph, current, strataView, systemsView, chamberFigure, ambientView, cosmosView, encounterView, councilView, dojoView, lastHash = '', still = reduced.matches;
 try {
   still ||= localStorage.getItem('palace-still') === 'true';
@@ -206,6 +207,7 @@ main.addEventListener('click', event => {
 });
 function render({ focus = false } = {}) {
   heroClock?.destroy(); heroClock = null;
+  heroWheel?.destroy(); heroWheel = null;
   if (!graph) return;
   journey.capture();
   encounterView?.destroy(); encounterView = null;
@@ -254,6 +256,7 @@ function render({ focus = false } = {}) {
   $('#announcement').textContent = `${main.querySelector('h1')?.innerText.replace(/\s+/g, ' ').trim().replace(/[.。]$/, '') || 'Palace view'}.`;
   motion.enter({ animate:!withinSystems });
   heroClock = mountNenoclock(main.querySelector('[data-nenoclock]'));
+  heroWheel = mountConstellationWheel(main.querySelector('.author-wheel'));
   ambientView = mountAmbient(main);
   cosmosView = mountCosmosOrbit(main);
   if (screen === 'cosmos') openThreshold();

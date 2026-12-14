@@ -1,3 +1,4 @@
+import { mountConstellationWheel } from './constellation-wheel.js';
 import { mountNenoclock } from './nenoclock.js';
 import { authorNeon } from './author-neon.js';
 import { mountSkyline } from './skyline.js';
@@ -99,12 +100,13 @@ export function openThreshold({ force = false } = {}) {
   const root = document.querySelector('.threshold'), card = root.querySelector('.threshold-card');
   const portal = mountPortal(root.querySelector('.portal-art'));
   const clock = mountNenoclock(root.querySelector('[data-nenoclock]'));
+  const wheel = mountConstellationWheel(root.querySelector('.author-wheel'));
   const lifetime = new AbortController(), timers = new Set();
   const later = (fn, ms) => { const id = setTimeout(() => { timers.delete(id); if (root.isConnected) fn(); }, ms); timers.add(id); };
   const background = [...document.body.children].filter(el => el !== root && !['SCRIPT', 'STYLE'].includes(el.tagName));
   const inertBefore = background.map(el => el.inert);
   background.forEach(el => { el.inert = true; });
-  const cleanup = () => { clock.destroy(); timers.forEach(clearTimeout); timers.clear(); portal.destroy(); lifetime.abort(); background.forEach((el, i) => { el.inert = inertBefore[i]; }); };
+  const cleanup = () => { wheel.destroy(); clock.destroy(); timers.forEach(clearTimeout); timers.clear(); portal.destroy(); lifetime.abort(); background.forEach((el, i) => { el.inert = inertBefore[i]; }); };
   let city;
   const streetCity = () => city ||= mountSkyline(root, { seed: 7, horizon: .74, className: 'skyline-knock', frame: true, wake: true, spire: W => W < 560 ? .8 : (3 + Math.min(720, W - 48) / W) / 4 });
   const close = (door = null) => {

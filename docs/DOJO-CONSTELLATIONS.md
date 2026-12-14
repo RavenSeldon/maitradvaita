@@ -47,11 +47,19 @@ has timezone unit tests, pauses while hidden/offscreen and destroys its timer/ob
 on route changes or portal dismissal. Stillness does not freeze time. The timer uses
 `aria-live="off"` so a screen reader is not interrupted every second.
 
-Portraits are static, named figures with descriptive alt text. On a phone the author
-portrait comes first, followed by a two-column cast; scrolling keeps faces readable.
-The Orca and clock follow the cast. This deliberately does not shrink the entire gallery
-into a single phone viewport. Portrait animation, flashing lights and autoplay audio
-were not added.
+Portraits are static, named figures with descriptive alt text. On a phone the author portrait starts a user-controlled constellation wheel. Swipe
+horizontally or use previous/next; both wrap through all seven portraits. Arrow keys,
+Home and End work while a wheel control is focused. Vertical swipes continue scrolling
+the page. Only the selected slide is exposed to assistive technology; the status announces
+user-initiated changes politely. Desktop retains the full cast.
+
+There is no autoplay. Stillness and reduced-motion preferences disable slide transitions.
+The controller removes event/media listeners when its view closes. Chrollo has a mobile
+face crop; all original artwork remains unchanged. The extra personal lines remain
+visible below the Orca/clock area so the artist banner and artwork have room. At the
+tested 390 × 844 viewport, the complete Orca clears the fixed navigation on home.
+Smaller/shorter viewports can scroll naturally. This is browser verification, not a
+physical S23 test.
 
 ## Delivery inventory
 

@@ -1,3 +1,31 @@
+## 13 December 2026 · Mobile anime constellation wheel (Codex)
+
+Ben requested a mobile carousel wheel and reiterated that the anime faces, Galactic
+Orca and **FKA twigs · Esdeekid · Z3than** banner must be clear on the front page.
+At widths up to 700px, the shared entrance/home now shows a circular constellation
+frame with one large selected portrait, cyclic previous/next arrows and seven progress
+stars. Itachi / Raven Seldon starts first. Horizontal pointer swipes rotate the cast;
+vertical gestures keep page scrolling. Keyboard arrows, Home and End also work.
+Desktop retains all seven portraits. Chrollo’s mobile frame crops closer to the face.
+
+No autoplay. Stillness/reduced-motion remove transitions. Hidden slides are excluded
+from the accessibility tree, and a polite status announces selection. Both home and
+portal dispose the controller on closure; breakpoint changes restore the desktop
+semantics. The existing focus-trap regression now targets the new first carousel button.
+
+Compact mobile spacing preserves the artist banner and full Orca. A screenshot caught
+home’s fixed dock covering the Orca; corrected spacing and added a regression assertion
+that its full figure clears the dock at 390 × 844. Smaller/shorter screens still scroll.
+The previous uncommitted literal copy request is included: **4 peace**, **and sweet
+silence!**, **finally....women? nah just me**. The last two lines sit below the artwork.
+
+Validation: build passes (existing 10 data warnings); 230 unit tests pass. New
+`scripts/check-constellation-wheel.mjs` passes seven-face navigation, wraparound,
+keyboard, browser touch input, vertical scrolling, desktop/mobile resizing,
+reduced motion and repeated route re-entry at 390 and 320px. Existing portal and
+focused dojo regressions pass. Mobile screenshots inspected. No physical-phone test
+or production deployment is claimed. Local preview: http://127.0.0.1:4392/.
+
 ## 13 December 2026 · Raven Seldon constellation cast and visible music banner (Codex)
 
 Ben requested seven recognizable anime constellation portraits, a central author lore
