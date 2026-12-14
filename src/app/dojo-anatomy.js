@@ -5,11 +5,13 @@ import * as THREE from '../../xi/vendor/three.min.js';
 export function createLimb(parent,{name,upper,lower,rings,materials,split=1,outline=null}) {
   const radial=16,length=upper+lower,joint=upper/length;
   const positions=[],uv=[],indices=[],skinIndex=[],skinWeight=[];
-  for(const [t,width,depth] of rings){
+  // Optional exponent flattens cloth panels without adding geometry.
+  for(const [t,width,depth,exponent=2] of rings){
     const blend=THREE.MathUtils.smoothstep(t,joint-.085,joint+.085);
     for(let i=0;i<=radial;i++){
       const angle=i/radial*Math.PI*2;
-      positions.push(Math.sin(angle)*width,t*length,Math.cos(angle)*depth);
+      const sin=Math.sin(angle),cos=Math.cos(angle);
+      positions.push(Math.sign(sin)*Math.abs(sin)**(2/exponent)*width,t*length,Math.sign(cos)*Math.abs(cos)**(2/exponent)*depth);
       uv.push(i/radial,t);skinIndex.push(0,1,0,0);skinWeight.push(1-blend,blend,0,0);
     }
   }
@@ -32,6 +34,14 @@ export function createLimb(parent,{name,upper,lower,rings,materials,split=1,outl
   geometry.setAttribute('skinIndex',new THREE.Uint16BufferAttribute(skinIndex,4));
   geometry.setAttribute('skinWeight',new THREE.Float32BufferAttribute(skinWeight,4));
   geometry.setIndex(indices);geometry.computeVertexNormals();
+  // The UV seam duplicates one position. Share its normal so the toon light
+  // and ink outline do not draw a false crease down the front of the limb.
+  const normals=geometry.attributes.normal,seamNormal=new THREE.Vector3();
+  for(let row=0;row<rings.length;row++){
+    const first=row*(radial+1),last=first+radial;
+    seamNormal.set(normals.getX(first)+normals.getX(last),normals.getY(first)+normals.getY(last),normals.getZ(first)+normals.getZ(last)).normalize();
+    normals.setXYZ(first,...seamNormal.toArray());normals.setXYZ(last,...seamNormal.toArray());
+  }
   const mesh=new THREE.SkinnedMesh(geometry,materials);mesh.name=name;
   // Bounds would otherwise describe the straight bind pose during a deep dodge.
   mesh.frustumCulled=false;mesh.castShadow=true;mesh.receiveShadow=true;
@@ -77,4 +87,46 @@ export function palmGeometry(){
   }
   for(let i=1;i<7;i++){indices.push(0,i,i+1);const end=(rings.length-1)*8;indices.push(end,end+i+1,end+i);}
   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));g.setIndex(indices);g.computeVertexNormals();return g;
+}
+
+// Tailored shoulder and chest planes, with a softer waist and a distinct trapezius.
+// Three bones let the garment follow the arm sockets rather than remaining a
+// rigid oval while the shoulders move. All deformation stays on the GPU.
+export function createTorso(parent,{material,outline}){
+  const rings=[[-.13,.185,.122,2],[-.05,.195,.130,2],[.12,.202,.138,2.5],
+    [.30,.258,.143,3],[.40,.282,.128,3.4],[.44,.270,.120,3.4],
+    [.49,.185,.095,2.8],[.54,.092,.075,2]];
+  const radial=16,positions=[],indices=[];
+  for(const [y,w,d,p] of rings)for(let i=0;i<radial;i++){
+    const angle=i/radial*Math.PI*2,s=Math.sin(angle),c=Math.cos(angle);
+    positions.push(Math.sign(s)*Math.abs(s)**(2/p)*w,y,Math.sign(c)*Math.abs(c)**(2/p)*d);
+  }
+  for(let r=0;r<rings.length-1;r++)for(let i=0;i<radial;i++){
+    const a=r*radial+i,b=r*radial+(i+1)%radial,c=a+radial,d=b+radial;
+    indices.push(a,b,d,a,d,c);
+  }
+  for(let i=1;i<radial-1;i++){
+    indices.push(0,i+1,i);const end=(rings.length-1)*radial;indices.push(end,end+i,end+i+1);
+  }
+  const geometry=new THREE.BufferGeometry();geometry.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));geometry.setIndex(indices);geometry.computeVertexNormals();
+  function weights(g){
+    const p=g.attributes.position,indices=[],weights=[];
+    for(let i=0;i<p.count;i++){
+      const x=p.getX(i),y=p.getY(i);
+      const amount=THREE.MathUtils.smoothstep(Math.abs(x),.15,.265)*THREE.MathUtils.smoothstep(y,.22,.37);
+      indices.push(0,x<0?1:2,0,0);weights.push(1-amount,amount,0,0);
+    }
+    g.setAttribute('skinIndex',new THREE.Uint16BufferAttribute(indices,4));g.setAttribute('skinWeight',new THREE.Float32BufferAttribute(weights,4));
+  }
+  weights(geometry);
+  const mesh=new THREE.SkinnedMesh(geometry,material);mesh.name='tailored moving torso';
+  mesh.frustumCulled=false;mesh.castShadow=true;mesh.receiveShadow=true;
+  const spine=new THREE.Bone(),left=new THREE.Bone(),right=new THREE.Bone();spine.add(left,right);mesh.add(spine);parent.add(mesh);
+  mesh.bind(new THREE.Skeleton([spine,left,right]));
+  function bindPanel(g,m,name){
+    weights(g);const panel=new THREE.SkinnedMesh(g,m);panel.name=name;panel.frustumCulled=false;
+    panel.bind(mesh.skeleton,mesh.bindMatrix);parent.add(panel);return panel;
+  }
+  if(outline)bindPanel(geometry,outline,'tailored torso ink');
+  return {mesh,bindPanel,update(side,y,z){(side<0?left:right).position.set(0,y,z);}};
 }

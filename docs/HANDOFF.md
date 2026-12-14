@@ -1,3 +1,34 @@
+## 14 December 2026 · Approved Dojo polish and mobile release
+
+Ben explicitly requested finishing the chin/neck polish with Baracus, mobile
+verification and publication, while leaving the home page unchanged. Integrated
+the approved Dojo preview from neon-front-door into the current main release:
+continuous tailored torso and shoulder deformation, flatter fabric profiles,
+belt-hinged hems, forward-loaded dodge, original Laugh expression and pose-aware
+camera framing. Combat rules and CANON acceptance state are unchanged.
+
+Baracus flagged the head-counter sign during read-only coordination. Measurement
+confirmed that lowering .20 to .16 would tuck the face farther down. Kept .20 and
+added a small .020 * hipLoad head lift instead. The jaw retains neck overlap and
+settles on recovery; the same bout clock owns it. Short portrait and landscape
+Dojo layouts now keep the floor, Pause and 44px touch controls within the viewport.
+
+Validation: 285 unit tests; build; Chromium and WebKit mobile checks at 320x568,
+390x844 and 844x390; full geometry framing at those widths and 1440px desktop;
+three-round bout, pause/resume, context-loss fallback and single-renderer re-entry.
+The neck test covers four dodge directions at 30/60/120 fps, recovery and pause.
+These are browser checks, not physical-phone frame-rate certification.
+
+Actual-control before/after captures: scripts/capture-dojo-neck.mjs. Motion is
+explicitly enabled for comparison; the site's quiet-arrival default is preserved.
+The before variant removes only the new head lift through test request routing.
+Baracus reviewed the four final dodge/recovery/strike frames read-only and found
+no visible neck gap, floating head or HUD overlap. The lift is subtle at phone
+scale; Baracus reviewed 390px frames, while Codex checked the smaller viewports.
+Review frames: /Users/theda/Root/output/dojo-neck-finish-2026-12-14/.
+Homepage entry, artwork, styles, shared app shell, public assets and source data
+are unchanged from main 6ff07fd. Earlier preview-only notes below are historical.
+
 ## 14 December 2026 · Distinct fighter silhouettes and hip-led guard · preview only
 
 Ben rejected the remaining procedural look and requested a larger silhouette and

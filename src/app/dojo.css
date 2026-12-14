@@ -168,3 +168,14 @@ body.dojo-active:has(.dojo[data-phase=playing]) .dojo-page,body.dojo-active:has(
 .dojo-hud [data-dojo-breath-value] { float:right; margin-left:8px; color:#d6eadc; font-variant-numeric:tabular-nums; letter-spacing:0; }
 .dojo[data-low-breath=true] .dojo-hud [data-dojo-breath-value] { color:#efb79a; }
 @media(forced-colors:active) { .dojo-hud [data-dojo-breath-value],.dojo[data-low-breath=true] .dojo-hud [data-dojo-breath-value] { color:CanvasText; } }
+
+/* Keep the pause row within reach on short portrait phones. The camera fits
+   the same complete fighters to this smaller floor; touch targets stay 44px. */
+@media(max-width:600px) and (max-height:650px) {
+ .dojo-webgl,.dojo-canvas { max-height:max(200px,calc(100svh - 355px)); }
+}
+
+@media(max-height:500px) and (min-width:600px) and (max-width:900px) {
+ .dojo-controls kbd { display:none; }
+ .dojo-actions button { min-height:44px; padding:6px 3px; font-size:10px; }
+}

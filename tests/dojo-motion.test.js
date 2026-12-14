@@ -419,11 +419,68 @@ test('a dodge feeds the counter wind-up before contact while the knees retain lo
    if(Math.abs(elapsed-.1)<1e-8){
     sampled=true;
     assert((chest.rotation.z-landing.root.getObjectByName('chest').rotation.z)*side>.025,'ribs must start unwinding before impact');
-    assert(body.position.y<.82,'wind-up keeps the landing loaded through the knees');
+    assert(body.position.y<.85,'wind-up retains knee load in the shallower evasion stance');
     const held=chest.rotation.toArray();counter.update(input);assert.deepEqual(chest.rotation.toArray(),held,'pause freezes the counter wind-up');
    }
    previous=chest.rotation.z;
   }
   assert(sampled);assert(peakVelocity<1.6,`${fps}fps counter uncoil pops: ${peakVelocity}`);
+ }
+});
+
+
+test('dodges hinge over a shallower support stance without moving the root or drifting on pause',async()=>{
+ const {createDojoFighter}=await import('../src/app/dojo-rig.js');
+ const {Scene,Vector3}=await import('../xi/vendor/three.min.js');
+ for(const fps of [30,60,120])for(const [dx,dz] of [[0,-1],[0,1],[1,0],[-1,0]]){
+  const rig=createDojoFighter(new Scene()),legs=[];
+  rig.root.traverse(o=>{if(o.name==='continuous tailored trouser')legs.push(o);});
+  for(let i=0;i<=fps;i++){
+   const time=i/fps,travel=Math.min(time,.24)*4;
+   rig.root.position.set(dx*travel,0,dz*travel);
+   const input={time,speed:time<.24?4:0,dash:time<.24?{x:dx,z:dz,t:time}:null};
+   rig.update(input);rig.root.updateMatrixWorld(true);
+   assert.deepEqual(rig.root.position.toArray(),[dx*travel,0,dz*travel],'pose cannot change simulation displacement');
+   for(const leg of legs){
+    const hip=leg.skeleton.bones[0].getWorldPosition(new Vector3());
+    const foot=new Vector3(0,.49,0).applyMatrix4(leg.skeleton.bones[1].matrixWorld);
+    assert(hip.distanceTo(foot)<.981,'evasion must remain within two-bone anatomical reach');
+   }
+   if(Math.abs(time-.2)<1e-8){
+    const body=rig.root.getObjectByName('body'),chest=rig.root.getObjectByName('chest');
+    assert(body.position.y>.74&&body.position.y<.81,'loaded dodge remains athletic rather than seated or bolt upright');
+    assert(chest.rotation.x>.20,'ribs hinge forward over the loaded stance, including a backward dodge');
+    const headOverHip=body.worldToLocal(rig.root.getObjectByName('head').getWorldPosition(new Vector3()));
+    assert(headOverHip.z>.25&&headOverHip.z<.50,'head carries forward from the pelvis without folding the torso flat');
+    assert(headOverHip.y>.55,'loaded guard keeps its head above the chest');
+    const before=[];rig.root.traverse(o=>before.push(o.matrixWorld.elements.slice()));
+    rig.update(input);rig.root.updateMatrixWorld(true);
+    const after=[];rig.root.traverse(o=>after.push(o.matrixWorld.elements.slice()));
+    assert.deepEqual(after,before,'paused repaint does not shift the support hip');
+   }
+  }
+  assert(rig.root.getObjectByName('body').position.y>.88,'stance rises naturally after landing');
+ }
+});
+
+
+test('the loaded dodge keeps chin clearance without separating the neck, and settles on recovery',async()=>{
+ const {createDojoFighter}=await import('../src/app/dojo-rig.js');
+ const {Scene,Vector3}=await import('../xi/vendor/three.min.js');
+ for(const fps of [30,60,120])for(const [x,z]of [[0,-1],[0,1],[1,0],[-1,0]]){
+  const rig=createDojoFighter(new Scene()),head=rig.root.getObjectByName('head');
+  rig.update({time:0});const rest=head.position.clone();
+  for(let i=1;i<=fps;i++){
+   const time=i/fps,input={time,speed:time<.24?4:0,dash:time<.24?{t:time,x,z}:null};
+   rig.update(input);rig.root.updateMatrixWorld(true);
+   if(Math.abs(time-.2)<1e-8){
+    const chin=new Vector3(0,-.163,.09).applyMatrix4(head.matrix);
+    assert(chin.y-.54>.07,'jaw remains visibly above the collar during loaded evasion');
+    assert(chin.y<.635,'jaw still overlaps the neck surface rather than floating');
+    const held=head.matrixWorld.elements.slice();rig.update(input);rig.root.updateMatrixWorld(true);
+    assert.deepEqual(head.matrixWorld.elements,held,'paused pose holds the neck exactly');
+   }
+  }
+  assert(head.position.distanceTo(rest)<.001,'head returns to its resting height');
  }
 });

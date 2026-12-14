@@ -1,7 +1,7 @@
 import * as THREE from '../../xi/vendor/three.min.js';
 import { createAnimeHead } from './dojo-character.js';
 import { createDojoPalette, createDojoInk } from './dojo-materials.js';
-import { createLimb, bootGeometry, palmGeometry } from './dojo-anatomy.js';
+import { createLimb, createTorso, bootGeometry, palmGeometry } from './dojo-anatomy.js';
 import { createFootwork, createWeightShift, damp, smooth, strikePose, solveKnee, solveArm, readyPose, createDodgeFlow, strikeReturnArc, strikeTorsoReach, createStrideFlow, createClothFlow, strikeWeight, bootPivotOffset } from './dojo-motion.js';
 
 // Original dojo-only training rig. Shared city avatars and bout rules stay independent.
@@ -36,7 +36,7 @@ export function createDojoFighter(scene, rival=false) {
   }
   const up=new THREE.Vector3(0,1,0),direction=new THREE.Vector3(),wristTurn=new THREE.Quaternion();
   const body=group(root,'body'),chest=group(body,'chest');
-  loft(chest,[[-.13,.190,.125],[-.05,.205,.135],[.12,.207,.138],[.30,.265,.153],[.40,.282,.128],[.465,.232,.103],[.54,.092,.075]],cloth);
+  const torsoSurface=createTorso(chest,{material:cloth,outline:limbInk});
   const lapel=panel(chest,[[-.09,.53],[-.155,.43],[-.045,.18],[.045,-.035],[.074,.015],[-.014,.30]],lining);lapel.position.z=.148;
   const overlap=panel(chest,[[.10,.52],[.18,.44],[.08,.25],[-.015,.15],[-.05,.22]],cloth);overlap.position.z=.165;
   for(const y of [.10,.19,.28]){const frog=panel(chest,[[.075,y],[.14,y],[.145,y+.009],[.075,y+.009]],trim);frog.position.z=.151;}
@@ -57,7 +57,7 @@ export function createDojoFighter(scene, rival=false) {
   const mantleGeometry=new THREE.BufferGeometry(),mantleIndices=[];
   for(let i=0;i<7;i++){const a=i*2;mantleIndices.push(a,a+1,a+2,a+1,a+3,a+2);}
   mantleGeometry.setAttribute('position',new THREE.Float32BufferAttribute(mantlePoints.flat(),3));mantleGeometry.setIndex(mantleIndices);mantleGeometry.computeVertexNormals();
-  mesh(chest,mantleGeometry,cel(rival?'#bd8e8d':'#cedcd5',{side:THREE.DoubleSide})).name='continuous ivory shoulder wrap';
+  torsoSurface.bindPanel(mantleGeometry,cel(rival?'#bd8e8d':'#cedcd5',{side:THREE.DoubleSide}),'continuous ivory shoulder wrap');
   for(const side of [-1,1]){
     const dart=panel(chest,[[side*.21,.26],[side*.16,.20],[side*.14,.04],[side*.155,.10]],lining,.001);dart.position.z=.144;
   }
@@ -105,11 +105,14 @@ export function createDojoFighter(scene, rival=false) {
       for(let i=0;i<columns-1;i++){const a=r*columns+i,b=a+1,c=a+columns,d=c+1;indices.push(a,b,d,a,d,c);}
     }
     g.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));g.setIndex(indices);g.computeVertexNormals();
-    const hem=mesh(body,g,fabric);hem.name=back?'trailing split hem':'front split hem';return hem;
+    // Hinge at the belt line, not the body's centre, so the top edge stays sewn
+    // to the garment when the lower panel sweeps away from the bent legs.
+    const beltZ=back?-.14:.13;g.translate(0,0,-beltZ);
+    const hem=mesh(body,g,fabric,[0,0,beltZ]);hem.name=back?'trailing split hem':'front split hem';return hem;
   }
   const hems=[];for(const side of [-1,1]){
-    hems.push({hem:drape(side,rival?(side<0?.17:.13):(side<0?.30:.20),false),side});
-    hems.push({hem:drape(side,rival?(side<0?.25:.22):(side<0?.44:.36),true),side});
+    hems.push({hem:drape(side,rival?(side<0?.17:.13):(side<0?.30:.20),false),side,back:false});
+    hems.push({hem:drape(side,rival?(side<0?.25:.22):(side<0?.44:.36),true),side,back:true});
   }
   profile(body,[[-.055,.228],[.055,.228]],wrap,[0,0,0],[1,1,.72]);
   const clasp=panel(body,[[.07,-.025],[.105,-.035],[.135,-.015],[.125,.028],[.085,.032]],trim,.008);clasp.position.z=.165;
@@ -120,7 +123,7 @@ export function createDojoFighter(scene, rival=false) {
 
   const arms=[-1,1].map(side=>{
     const surface=createLimb(chest,{name:'continuous sleeve and forearm',upper:.31,lower:.30,outline:limbInk,materials:[cloth,skin],split:rival?.24:side<0?.43:.30,
-      rings:[[0,.085,.080],[.10,.094,.085],[.24,.083,.075],[.30,.073,.068],[.36,.067,.061],[.43,.056,.054],[.49,.051,.052],[.56,.057,.057],[.66,.061,.055],[.81,.049,.044],[1,.037,.036]]});
+      rings:[[0,.085,.080],[.10,.097,.083,2.4],[.24,.085,.072,2.4],[.30,.074,.065,2.5],[.36,.067,.059,2.2],[.43,.056,.052],[.49,.051,.052],[.56,.057,.057],[.66,.064,.052,2.2],[.81,.049,.041],[1,.037,.036]]});
     const cuff=group(chest,'woven bracer'),fist=group(chest,'wrapped fist');fist.scale.setScalar(.92);
     profile(cuff,[[-.055,.044],[-.035,.050],[.035,.052],[.055,.046]],armor,[0,0,0]);
     profile(cuff,[[-.042,.051],[-.034,.051]],trim,[0,0,0]);
@@ -133,23 +136,31 @@ export function createDojoFighter(scene, rival=false) {
       ellipsoid(finger,skin,[0,length/2,0],[.0105,length/2,.0115]);fingers.push(finger);
     }
     const thumb=ellipsoid(fist,skin,[side*.043,-.006,.028],[.018,.031,.016]);
-    return {side,surface,cuff,fist,fingers,thumb,open:0,reach:0,coil:0,returning:0,style:0};
+    return {side,surface,cuff,fist,fingers,thumb,open:0,reach:0,coil:0,returning:0,tail:0,style:0};
   });
   profile(body,[[-.12,.19],[0,.21],[.06,.19]],pants,[0,-.065,0],[1,1,.8]);
   const boot=bootGeometry(),outsole=bootGeometry(true);
   const legs=[-1,1].map(side=>({side,
-    surface:createLimb(root,{name:'continuous tailored trouser',upper:.49,lower:.49,outline:limbInk,materials:[pants],
-      rings:[[0,.125,.120],[.12,.139,.128],[.27,.126,.112],[.39,.100,.090],[.49,.080,.081],[.56,.079,.079],[.66,.076,.079],[.80,.063,.064],[.91,.056,.055],[1,.052,.050]]}),
+    // Room through the thigh, then a fitted calf: a clothing silhouette rather
+    // than a uniformly tight leg. Ivory ankle wraps reveal each planted step
+    // against the floor at phone scale, using the existing skinned surface.
+    surface:createLimb(root,{name:'continuous tailored trouser',upper:.49,lower:.49,outline:limbInk,materials:[pants,glove],split:.9,
+      rings:[[0,.125,.120],[.12,.158,.132,2.6],[.27,.143,.119,2.6],[.39,.108,.093,2.2],[.49,.080,.081],[.56,.079,.079],[.66,.079,.076,2.5],[.80,.063,.061,2.5],[.91,.056,.055,2.2],[1,.052,.050]]}),
     foot:mesh(root,boot,shoe),sole:mesh(root,outsole,lining)
   }));
   legs.forEach(leg=>{leg.sole.name='contact-sole';leg.foot.rotation.order=leg.sole.rotation.order='YXZ';});
   const footwork=createFootwork(),weightShift=createWeightShift(),dodgeFlow=createDodgeFlow(),strideFlow=createStrideFlow(),clothFlow=createClothFlow();
+  let smileBlend=0,dodgeSupport=0;
+  const grin=head.getObjectByName('SDZ grin'),quietMouth=head.getObjectByName('quiet mouth'),lowerLip=head.getObjectByName('lower lip plane');
   let previousTime=null,hipLoad=0,counterBlend=0,guardBlend=0,evadeSideBlend=0,evadeForwardBlend=0,evadeUpperBlend=0,hurtBlend=0,movingBlend=0,extensionBlend=0,pelvisBlend=0,torsoBlend=0,returnBlend=0,coilBlend=0,kickBlend=0,sashTilt=.12,poseHand=-1,turnSign=1;
-  function update({time=0,speed=0,reduced=false,kata=null,dash=null,guard=false,hurt=false}){
+  function update({time=0,speed=0,reduced=false,kata=null,dash=null,guard=false,hurt=false,laugh=false}){
     const dt=previousTime===null?0:Math.max(0,Math.min(.1,time-previousTime));
     const reset=previousTime===null||time<previousTime;previousTime=time;
     const blend=(v,target,rate=24)=>reset||reduced?target:damp(v,target,dt,rate);
     guardBlend=blend(guardBlend,guard?1:0,38);
+    smileBlend=blend(smileBlend,laugh?1:0,20);
+    grin.visible=smileBlend>.05;grin.scale.y=Math.max(.05,smileBlend);
+    quietMouth.visible=lowerLip.visible=!grin.visible;
     const evade=dodgeFlow({time,dash,heading:root.rotation.y,reduced});
     // A legal counter takes over the landing progressively. Carry the stored evade
     // direction through the ribs while the new support/strike brings the hips home.
@@ -172,11 +183,18 @@ export function createDojoFighter(scene, rival=false) {
     const c=Math.cos(root.rotation.y),s=Math.sin(root.rotation.y),scale=root.scale.x;
     const localFeet=feet.map(foot=>{const dx=(foot.x-root.position.x)/scale,dz=(foot.z-root.position.z)/scale;return{...foot,x:dx*c-dz*s,z:dx*s+dz*c};});
     const balance=weightShift({time,x:root.position.x,z:root.position.z,heading:root.rotation.y,feet:localFeet,reduced});
+    // Transfer the dodge load between real contacts. Flight unloads a foot;
+    // when both are down, favour the foot on the evasion side. Smooth the
+    // transfer so the pelvis never switches sides on a single contact frame.
+    const contactLoads=localFeet.map(f=>f.planted?1:1-smooth(Math.min(f.swing,1-f.swing)/.22));
+    const scores=localFeet.map((f,i)=>contactLoads[i]*(1+Math.max(-.65,Math.min(.65,(f.x*evade.side+f.z*evade.forward)*2))));
+    const support=(scores[1]-scores[0])/Math.max(.001,scores[0]+scores[1]);
+    dodgeSupport=blend(dodgeSupport,support*hipLoad,14);
     const ready=readyPose(time,{guard:guardBlend,moving,reduced,rival});
     const stride=strideFlow({time,feet:localFeet.map(f=>({...f,y:f.y/scale})),moving,reduced});
     // The counter releases the hands and ribs before it rises out of the legs.
     // Keeping the landing load in the pelvis avoids an upright snap into a punch.
-    const hip=.885-hipLoad*.14+breath-balance.drop-guardBlend*.025;
+    const hip=.885-hipLoad*.095+breath-balance.drop-guardBlend*.025;
     let extension=0,coil=0,kick=0;
     if(kata){const pose=strikePose(kata);coil=pose.coil;extension=pose.reach;
       if(kata.stage===2){kick=extension;extension*=.25;}
@@ -203,17 +221,23 @@ export function createDojoFighter(scene, rival=false) {
     const sign=turnSign,travel=(1-extension)*(1-dodgeBlend)*(1-guardBlend*.85);
     body.position.set(balance.x+ready.shift-.05*drive*sign+kick*.045+evade.side*hipCarry*.08,hip-drive*.055*(1-hipLoad*.85),balance.z+drive*.16-coil*.055+evade.forward*hipCarry*.055);
     body.rotation.y=balance.twist+ready.turn+stride.twist*travel*.45+(coil*.20-drive*.27)*sign;
-    chest.rotation.set(.10+balance.pitch+torso*.07+evadeUpperBlend*.10+evadeForwardBlend*.13-hurtBlend*.24-kick*.16,(rival?.16:-.20)*(1-torso*.7)+(coil*.30-torso*.38)*sign-balance.twist*.6-stride.twist*travel,balance.roll-evadeSideBlend*.24+ready.shift*.7);
+    // The hips stay higher, move over the loaded leg, and hinge forward.
+    body.position.x+=Math.cos(body.rotation.y)*dodgeSupport*.075;
+    body.position.z-=Math.sin(body.rotation.y)*dodgeSupport*.075;
+    chest.rotation.set(.10+balance.pitch+hipLoad*.32+torso*.07+evadeUpperBlend*.10+evadeForwardBlend*.08+Math.abs(evadeForwardBlend)*.08-hurtBlend*.24-kick*.16,(rival?.16:-.20)*(1-torso*.7)+(coil*.30-torso*.38)*sign-balance.twist*.6-stride.twist*travel,balance.roll-evadeSideBlend*.24+ready.shift*.7);
     sashTilt=blend(sashTilt,.12+moving*Math.sin(cycle-.6)*.12+extension*.35+balance.pitch*.8,10);
     sash.rotation.x=reduced?.12:sashTilt;sash.rotation.z=reduced?0:-balance.roll*.6;
     const clothPose=clothFlow({time,pitch:balance.pitch*.45+extension*.12+evadeUpperBlend*.10+moving*.035,turn:-chest.rotation.y*.22,roll:-balance.roll*.3,reduced});
-    for(const {hem,side} of hems){
+    for(const {hem,side,back} of hems){
       const legFollow=(side<0?stride.right:stride.left)*travel;
-      hem.rotation.x=clothPose.pitch+(reduced?0:side*moving*Math.sin(cycle-.65)*.018-legFollow*.45);
+      hem.rotation.x=clothPose.pitch+(reduced?0:side*moving*Math.sin(cycle-.65)*.018-legFollow*.45+(back?hipLoad*.60:0));
       hem.rotation.y=clothPose.turn;hem.rotation.z=clothPose.roll;
     }
     if(authorComet)authorComet.path.getPointAt(reduced?.35:(time*.16)%1,authorComet.light.position);
-    head.rotation.y=-chest.rotation.y*.7-body.rotation.y*.6;head.rotation.x=.10+torso*.045+Math.max(0,coil)*.035-balance.pitch*.45-evadeForwardBlend*.045;head.rotation.z=-balance.roll*.35+evadeSideBlend*.065;
+    // A small, load-driven lift keeps the jaw clear of the raised collar without
+    // changing the forward-balanced torso or adding a separate animation clock.
+    head.position.y=.75+hipLoad*.020;
+    head.rotation.y=-chest.rotation.y*.7-body.rotation.y*.6;head.rotation.x=.10-hipLoad*.20+torso*.045+Math.max(0,coil)*.035-balance.pitch*.45-evadeForwardBlend*.045-Math.abs(evadeForwardBlend)*.05;head.rotation.z=-balance.roll*.35+evadeSideBlend*.065;
     for(const arm of arms){const side=arm.side,lead=side===-1,attacking=side===striking;
       // Each hand finishes its own recovery when the next punch changes sides.
       // Sharing one extension value made alternating punches swap arms abruptly.
@@ -230,7 +254,11 @@ export function createDojoFighter(scene, rival=false) {
       if(!attacking){hand[1]+=.14*extension*(1-reach);hand[2]-=.03*extension*(1-reach);e[0]-=side*.07*extension*(1-reach);}
       if(arm.style===1){hand[0]+=(-.03-hand[0])*reach;hand[2]-=.25*reach;e[0]-=.12*reach;e[2]+=.17*reach;}
       hand[0]-=side*arc*.035;hand[1]+=arc*.075;hand[2]-=arc*.045;e[0]-=side*arc*.035;e[1]-=arc*.035;
-      hand[1]+=dodgeBlend*.12;hand[2]-=dodgeBlend*.07;e[0]-=side*dodgeBlend*.035;
+      // Carry the guard forward with the loaded ribs, rather than folding both
+      // hands back above a seated pelvis. Existing evade/counter envelopes own
+      // the transition so this releases into the strike without another timer.
+      hand[1]+=dodgeBlend*.07;hand[2]+=dodgeBlend*(lead?.045:.02);
+      e[2]+=dodgeBlend*.045;e[0]-=side*dodgeBlend*.035;
       const strideReach=(lead?stride.left:stride.right)*travel;
       hand[2]+=strideReach;hand[1]+=(lead?stride.leftLift:stride.rightLift)*travel;
       e[2]+=strideReach*.65;start[2]-=strideReach*.22;
@@ -240,7 +268,18 @@ export function createDojoFighter(scene, rival=false) {
         finger.rotation.z=arm.open*(i-1.5)*-.045;
       }
       arm.thumb.rotation.z=side*arm.open*.45;
-      const solved=solveArm(start,hand,e);e.splice(0,3,...solved.elbow);hand.splice(0,3,...solved.hand);
+      // Establish the existing contact target before articulating the shoulder.
+      // The striking shoulder rolls through; the opposite side draws back.
+      // Re-solving to the same hand keeps the contact point and timing intact.
+      const target=solveArm(start,hand,e).hand;
+      // The shoulder finishes settling just after the returning hand, using
+      // the same authored recovery curve as the ribs, never another timer.
+      arm.tail=attacking?Math.max(0,torso-extension):blend(arm.tail,0,28);
+      const shoulderTail=arm.tail;
+      start[1]-=reach*.04+shoulderTail*.014;
+      start[2]+=reach*.042+shoulderTail*.09-(attacking?0:extension*(1-reach)*.028);
+      torsoSurface.update(side,start[1]-(lead?.366:.397),start[2]);
+      const solved=solveArm(start,target,e);e.splice(0,3,...solved.elbow);hand.splice(0,3,...solved.hand);
       arm.surface.update(start,e,hand);arm.fist.position.set(...hand);direction.set(hand[0]-e[0],hand[1]-e[1],hand[2]-e[2]).normalize();arm.fist.quaternion.setFromUnitVectors(up,direction);
       // Pronate into contact; unwind along the return arc while the elbow folds.
       wristTurn.setFromAxisAngle(up,side*(.18+reach*.85-arc*.16));arm.fist.quaternion.multiply(wristTurn);arm.cuff.quaternion.copy(arm.fist.quaternion);arm.cuff.position.set(e[0]*.15+hand[0]*.85,e[1]*.15+hand[1]*.85,e[2]*.15+hand[2]*.85);
@@ -253,7 +292,7 @@ export function createDojoFighter(scene, rival=false) {
       const offset=bootPivotOffset(baseYaw,yaw,roll),planted=foot.planted&&!(side<0&&kick>.01);
       const fx=dx*c-footZ*s+(planted?offset.x:0),fz=dx*s+footZ*c+(side<0?kick*.72:0)+(planted?offset.z:0);
       const fy=foot.y/scale+(side<0?kick*.48:0)+offset.y;
-      const hz=body.position.z-Math.sin(body.rotation.y)*side*.15+(side<0?kick*.05:0),hy=body.position.y-.04,hx=body.position.x+Math.cos(body.rotation.y)*side*.15;
+      const hz=body.position.z-Math.sin(body.rotation.y)*side*.15+(side<0?kick*.05:0),hy=body.position.y-.04+side*dodgeSupport*.018,hx=body.position.x+Math.cos(body.rotation.y)*side*.15;
       // The ankle and skin follow the boot pivot; its planted toe remains anchored.
       const kneeYaw=body.rotation.y+Math.atan2(Math.sin(yaw-body.rotation.y),Math.cos(yaw-body.rotation.y))*.75;
       const knee=solveKnee([hx,hy,hz],[fx,fy,fz],.49,[Math.sin(kneeYaw),0,Math.cos(kneeYaw)]);
@@ -262,5 +301,27 @@ export function createDojoFighter(scene, rival=false) {
       leg.foot.rotation.set(roll,yaw,0);leg.sole.rotation.copy(leg.foot.rotation);
     }
   }
-  return {root,update};
+  // Small reusable envelopes cover the moving anatomy and cloth. These are
+  // camera inputs only: no visible helpers, extra geometry or GPU work.
+  const framing=[
+    {node:head,offset:new THREE.Vector3(0,.035,0),size:.31},
+    {node:chest,offset:new THREE.Vector3(0,.30,0),size:.36},
+    {node:body,offset:new THREE.Vector3(0,-.10,0),size:.46},
+    ...arms.flatMap(arm=>[
+      {node:arm.surface.mesh.skeleton.bones[0],size:.115},
+      {node:arm.surface.mesh.skeleton.bones[1],size:.095},
+      {node:arm.fist,size:.14}]),
+    ...legs.flatMap(leg=>[
+      {node:leg.surface.mesh.skeleton.bones[1],size:.12},
+      {node:leg.foot,offset:new THREE.Vector3(0,.025,.04),size:.23}])
+  ].map(p=>({...p,center:new THREE.Vector3(),radius:0}));
+  const worldScale=new THREE.Vector3();
+  function framingEnvelopes(){
+    root.updateMatrixWorld(true);root.getWorldScale(worldScale);
+    const scale=Math.max(worldScale.x,worldScale.y,worldScale.z);
+    for(const p of framing){p.center.copy(p.offset??zero).applyMatrix4(p.node.matrixWorld);p.radius=p.size*scale;}
+    return framing;
+  }
+  const zero=new THREE.Vector3();
+  return {root,update,framingEnvelopes};
 }

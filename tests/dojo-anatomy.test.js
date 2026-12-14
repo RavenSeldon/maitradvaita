@@ -165,3 +165,97 @@ test('every closed hair wedge has outward faces, including downward fringe',asyn
   assert.equal(open,1);assert.equal(closed,rival?5:10);g.dispose();
  }
 });
+
+test('punch shoulders counter-rotate without a shrug or a paused-pose drift',async()=>{
+ const {createDojoFighter}=await import('../src/app/dojo-rig.js');
+ for(const fps of [30,60,120]){
+  const rig=createDojoFighter(new THREE.Scene()),arms=[];
+  rig.root.traverse(o=>{if(o.name==='continuous sleeve and forearm')arms.push(o);});
+  rig.update({time:0});
+  const guard=arms.map(a=>a.skeleton.bones[0].position.clone());
+  for(let i=1;i<=Math.round(.2*fps);i++)rig.update({time:i/fps,kata:{stage:0,hand:-1,elapsed:i/fps,windup:.12,active:.18,recovery:.2}});
+  const [lead,rear]=arms.map(a=>a.skeleton.bones[0].position);
+  assert(lead.z>guard[0].z+.08,'striking shoulder drives through the chest');
+  assert(lead.y<guard[0].y,'shoulder settles rather than shrugging upward');
+  assert(rear.z<guard[1].z-.025,'opposite shoulder draws back');
+  const positions=arms.map(a=>a.skeleton.bones[0].position.toArray());
+  rig.update({time:.2,kata:{stage:0,hand:-1,elapsed:.2,windup:.12,active:.18,recovery:.2}});
+  assert.deepEqual(arms.map(a=>a.skeleton.bones[0].position.toArray()),positions,'paused frame is unchanged');
+ }
+});
+
+test('the tailored torso and shoulder wrap share deformation while the waist stays anchored',async()=>{
+ const {createTorso}=await import('../src/app/dojo-anatomy.js');
+ const parent=new THREE.Group(),material=new THREE.MeshBasicMaterial(),torso=createTorso(parent,{material,outline:material});
+ parent.rotation.y=.4;parent.scale.setScalar(1.15);parent.updateMatrixWorld(true);
+ const g=torso.mesh.geometry,p=g.attributes.position,before=[];
+ for(let i=0;i<p.count;i++){const v=new THREE.Vector3();torso.mesh.getVertexPosition(i,v);before.push(v);}
+ torso.update(-1,-.014,.09);parent.updateMatrixWorld(true);
+ let moved=0;
+ for(let i=0;i<p.count;i++){
+  const v=new THREE.Vector3();torso.mesh.getVertexPosition(i,v);assert(v.toArray().every(Number.isFinite));
+  const weights=g.attributes.skinWeight;assert(Math.abs(weights.getX(i)+weights.getY(i)-1)<1e-7);
+  if(p.getY(i)<.22||Math.abs(p.getX(i))<.15)assert(v.distanceTo(before[i])<1e-8,'waist and collar stay anchored');
+  if(p.getX(i)<-.265&&p.getY(i)>.37){assert(v.z-before[i].z>.085);moved++;}
+  const edge=parent.getObjectByName('tailored torso ink'),inkV=new THREE.Vector3();edge.getVertexPosition(i,inkV);assert(inkV.distanceTo(v)<1e-8,'ink follows the same skeleton');
+ }
+ assert(moved>0);
+ assert.equal(torso.mesh.skeleton.bones.length,3);
+});
+
+test('SDZ grin follows Laugh, freezes on pause and closes again',async()=>{
+ const {createDojoFighter}=await import('../src/app/dojo-rig.js');
+ const rig=createDojoFighter(new THREE.Scene()),grin=rig.root.getObjectByName('SDZ grin'),mouth=rig.root.getObjectByName('quiet mouth');
+ rig.update({time:0});assert(!grin.visible&&mouth.visible);
+ for(let i=1;i<=18;i++)rig.update({time:i/60,laugh:true});
+ assert(grin.visible&&!mouth.visible);assert(grin.scale.y>.99);
+ const held=grin.scale.y;rig.update({time:.3});assert.equal(grin.scale.y,held);
+ for(let i=19;i<=60;i++)rig.update({time:i/60});assert(!grin.visible&&mouth.visible);
+});
+
+test('tailored limb surfaces keep outward shading, a smooth UV seam and centred end joints',async()=>{
+ const {createDojoFighter}=await import('../src/app/dojo-rig.js');
+ const rig=createDojoFighter(new THREE.Scene()),surfaces=[];
+ rig.root.traverse(o=>{if(['continuous sleeve and forearm','continuous tailored trouser'].includes(o.name))surfaces.push(o);});
+ for(const surface of surfaces){
+  const p=surface.geometry.attributes.position,n=surface.geometry.attributes.normal;
+  for(let row=0;row<p.count/17;row++){
+   const first=row*17,last=first+16;
+   assert(new THREE.Vector3().fromBufferAttribute(n,first).distanceTo(new THREE.Vector3().fromBufferAttribute(n,last))<1e-7,'UV seam cannot split its light or ink contour');
+   for(let i=first;i<=last;i++)assert(p.getX(i)*n.getX(i)+p.getZ(i)*n.getZ(i)>0,'surface normals face away from the limb axis');
+  }
+ }
+ for(let i=0;i<40;i++){
+  const time=i/60;rig.update({time,guard:i>25,dash:i<12?{t:time,x:1,z:0}:null,kata:i>=12&&i<26?{stage:0,hand:-1,elapsed:time-.2,windup:.12,active:.18,recovery:.2}:null});rig.root.updateMatrixWorld(true);
+  for(const surface of surfaces){
+   const p=surface.geometry.attributes.position,centre=new THREE.Vector3();
+   for(let v=0;v<p.count;v++){
+    const point=new THREE.Vector3();surface.getVertexPosition(v,point);assert(point.toArray().every(Number.isFinite));
+    if(v>=p.count-17&&v<p.count-1)centre.add(point);
+   }
+   centre.divideScalar(16).applyMatrix4(surface.matrixWorld);
+   const length=surface.name==='continuous tailored trouser'?.49:.30;
+   const joint=new THREE.Vector3(0,length,0).applyMatrix4(surface.skeleton.bones[1].matrixWorld);
+   assert(centre.distanceTo(joint)<1e-6,'wrist and ankle stay centred on their existing joint');
+  }
+ }
+});
+
+test('rear coat panels sweep behind the dodge from a fixed belt hinge and recover without pause drift',async()=>{
+ const {createDojoFighter}=await import('../src/app/dojo-rig.js');
+ for(const fps of [30,60,120]){
+  const rig=createDojoFighter(new THREE.Scene()),body=rig.root.getObjectByName('body'),hems=[];
+  rig.root.traverse(o=>{if(o.name==='trailing split hem')hems.push(o);});
+  const tip=hem=>{const p=hem.geometry.attributes.position;let index=0;for(let i=1;i<p.count;i++)if(p.getY(i)<p.getY(index))index=i;return new THREE.Vector3().fromBufferAttribute(p,index).applyMatrix4(hem.matrix);};
+  rig.update({time:0});rig.root.updateMatrixWorld(true);const rest=hems.map(tip);
+  for(let i=1;i<=fps*1.5;i++){
+   const time=i/fps,input={time,dash:time<.24?{t:time,x:0,z:-1}:null};rig.update(input);rig.root.updateMatrixWorld(true);
+   for(const hem of hems)assert(Math.abs(hem.position.z+.14)<1e-8,'belt hinge remains attached');
+   if(Math.abs(time-.2)<1e-8){
+    hems.forEach((hem,index)=>{const current=tip(hem);assert(current.z<rest[index].z-.1,'trailing panel clears behind the legs');assert(current.y>rest[index].y+.04,'trailing tip lifts instead of drawing a vertical chair leg');});
+    const held=hems.map(h=>h.matrixWorld.elements.slice());rig.update(input);rig.root.updateMatrixWorld(true);assert.deepEqual(hems.map(h=>h.matrixWorld.elements.slice()),held);
+   }
+  }
+  hems.forEach((hem,index)=>assert(tip(hem).distanceTo(rest[index])<.025,'panels settle back into the resting silhouette'));
+ }
+});

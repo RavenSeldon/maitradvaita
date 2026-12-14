@@ -88,9 +88,16 @@ export function createAnimeHead(parent,{cel,rival=false}){
   }
   const nose=geometry([-.012,.025,.108,.012,.025,.108,-.016,-.049,.123,0,-.045,.144,.016,-.049,.123],[0,2,3,0,3,1,1,3,4,2,4,3]);mesh(nose,skin);
   mesh(plane([[-.016,-.052],[0,-.056],[.012,-.051],[0,-.053]]),ink,[0,0,.125]);
-  mesh(plane([[-.033,-.101],[-.007,-.098],[.015,-.101],[.033,-.096],[.017,-.104],[-.009,-.102]]),ink,[0,0,.105]);
+  const mouth=mesh(plane([[-.033,-.101],[-.007,-.098],[.015,-.101],[.033,-.096],[.017,-.104],[-.009,-.102]]),ink,[0,0,.105]);mouth.name='quiet mouth';
   const lip=mesh(plane([[-.014,-.113],[.016,-.112],[.006,-.115]]),cel('#b78065',{skin:true}),[0,0,.105]);
   lip.name='lower lip plane';
+  // An original, restrained toothy grin belongs to the existing Laugh action.
+  // Kept on the face plane; this is not a glow or a floating badge.
+  const grin=new THREE.Group();grin.name='SDZ grin';grin.position.set(0,-.097,.113);grin.visible=false;head.add(grin);
+  mesh(plane([[-.045,.009],[-.017,.001],[.018,.004],[.045,.018],[.032,-.014],[.006,-.027],[-.023,-.018]]),ink,[0,0,0],grin);
+  mesh(plane([[-.037,.004],[-.015,-.003],[.018,0],[.037,.011],[.026,-.010],[.006,-.018],[-.020,-.012]]),white,[0,0,.001],grin);
+  for(const x of [-.013,.011])mesh(plane([[x,-.002],[x+.001,-.002],[x+.001,-.014],[x,-.014]]),ink,[0,0,.002],grin);
+
   const hair=mesh(animeHairGeometry(rival),rival?dark:[dark,silver]);hair.name='swept anime hair';
   const hairContour=new THREE.Mesh(hair.geometry,new THREE.MeshBasicMaterial({color:'#060b16',side:THREE.BackSide}));hairContour.scale.set(1.018,1.015,1.018);hair.add(hairContour);
   // A single tapered temple inlay, integrated into the face silhouette.
