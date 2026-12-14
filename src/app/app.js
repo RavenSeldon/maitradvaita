@@ -1,6 +1,6 @@
-import { mountConstellationWheel } from './constellation-wheel.js';
+import { mountConstellationWheel } from './constellation-wheel.js?v=astral-20261214';
 import { mountNenoclock } from './nenoclock.js';
-import { authorNeon } from './author-neon.js';
+import { authorNeon } from './author-neon.js?v=astral-20261214';
 import { buildGraph, view, nodeDate, relTier } from '../core/graph.js';
 import { realms, realmWorks, realmFor } from './realms.js';
 import { drawPalace, drawRealm, ornament } from './sky.js';
@@ -25,7 +25,7 @@ import { loreReferences } from './lore-references.js';
 import { encounterPage, mountEncounter } from './encounter.js';
 import { councilPage, mountCouncil, arielaLight, nirvanaArrival } from './council.js';
 import { expansionsPage } from './expansions.js';
-import { openThreshold } from './threshold.js';
+import { openThreshold } from './threshold.js?v=astral-20261214';
 import { afterHours, nightDoors } from './after-hours.js';
 import { dojoPage, mountDojo } from './dojo.js';
 import { dojoFor } from '../core/dojo.js';

@@ -1,6 +1,6 @@
-import { mountConstellationWheel } from './constellation-wheel.js';
+import { mountConstellationWheel } from './constellation-wheel.js?v=astral-20261214';
 import { mountNenoclock } from './nenoclock.js';
-import { authorNeon } from './author-neon.js';
+import { authorNeon } from './author-neon.js?v=astral-20261214';
 import { mountSkyline } from './skyline.js';
 import { mountPortal } from './portal.js';
 // The Threshold (Baracus, 2026-12-09 †). A first visit knocks; the door answers why to enter,
