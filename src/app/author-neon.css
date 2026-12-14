@@ -296,3 +296,22 @@ body.still .wheel-ready .author-star { transition:none; }
  .author-neon::before,.author-tide-lines,.wheel-ready .author-constellation-cast::after { display:none; }
  .author-wheel-hint,.author-night-orca figcaption,.author-neon .author-dojo-note { color:CanvasText; }
 }
+
+/* CyberWakanda: an original 22-crow flock in four feathered constellation poses. */
+.astral-crows { position:absolute; inset:0; z-index:0; overflow:hidden; pointer-events:none; user-select:none; }
+.astral-crow { display:block; position:absolute; left:var(--crow-x); top:var(--crow-y); width:var(--crow-width); aspect-ratio:2; transform:translate(-50%,-50%) rotate(var(--crow-angle)); opacity:var(--crow-opacity); background-image:url('../../public/artwork/astral-crows-sprite.webp'); background-size:200% 200%; background-repeat:no-repeat; filter:brightness(1.75) saturate(.85); }
+.crow-pose-0 { background-position:0 0; }
+.crow-pose-1 { background-position:100% 0; }
+.crow-pose-2 { background-position:0 100%; }
+.crow-pose-3 { background-position:100% 100%; }
+.author-night-orca { position:relative; isolation:isolate; }
+.author-night-orca > img,.author-night-orca > figcaption { position:relative; z-index:1; }
+.author-night-orca .astral-crows { bottom:24px; }
+@media(min-width:701px) {
+ .astral-crow { width:calc(var(--crow-width) * 1.3); }
+ .astral-crows-sea .astral-crow { width:calc(var(--crow-width) * 1.55); }
+}
+@media(max-width:700px) {
+ .astral-crow { left:var(--crow-mx); top:var(--crow-my); }
+}
+@media(forced-colors:active) { .astral-crows { display:none; } }

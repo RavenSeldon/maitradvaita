@@ -15,6 +15,10 @@ for (const [engine,type] of Object.entries({chromium,webkit})) {
    for(const prefix of ['.threshold','.cosmos-intro']) {
     if(prefix==='.cosmos-intro'){await page.keyboard.press('Escape');await page.reload();}
     const root=page.locator(prefix+' .author-neon');await root.waitFor();
+    assert.equal(await root.locator('.astral-crow').count(),22);
+    assert.equal(await root.locator('.astral-crows[aria-hidden=true]').count(),2);
+    assert(await root.locator('.astral-crow').evaluateAll(nodes=>nodes.every(n=>getComputedStyle(n).pointerEvents==='none'&&getComputedStyle(n).animationName==='none')));
+    await page.evaluate(async()=>{const image=new Image();image.src='./public/artwork/astral-crows-sprite.webp';await image.decode();});
     await root.locator('img').evaluateAll(imgs=>Promise.all(imgs.map(img=>img.decode())));await page.evaluate(()=>document.fonts.ready);
     const next=root.getByRole('button',{name:'Next anime portrait'});
     const box=await next.boundingBox();assert(box.width>=44 && box.height>=44,`${engine} ${width} ${prefix}: small tap target ${JSON.stringify(box)}`);

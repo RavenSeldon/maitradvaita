@@ -1,3 +1,20 @@
+## 13 December 2026 · Astral crow flock (Codex)
+
+Ben requested many more astral crows and CyberWakanda Dojo mode. Added original generated
+crow artwork with four poses, used as 22 birds framing the portrait carousel and Orca.
+The flock has detailed feathers and cyan/violet constellation markings, dedicated
+mobile positions, and no new motion, input interception or layout height. Artwork is
+one 156,296-byte transparent WebP shared by all instances. Exact prompt and asset
+provenance: ASTRAL-CROWS.md. Existing anime portraits, banner, clock and Orca remain.
+
+Build passes with the existing 10 data warnings. Browser verification covers both
+engines, desktop and mobile, loaded crow artwork, 22 birds, decorative semantics,
+no added animation, carousel controls and page overflow. Screenshots inspected.
+The five-size mobile regression also checks the flock on first and returning visits.
+
+This pass and preceding Astral Tides refinement remain local. Production currently
+serves 8e3e6dc; no further push was requested or attempted in this pass.
+
 ## 13 December 2026 · Astral Tides visual refinement (Codex)
 
 Ben requested finer, sharper visual detail in the Astral Tides direction. The shared
