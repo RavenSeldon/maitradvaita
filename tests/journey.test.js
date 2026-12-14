@@ -5,6 +5,39 @@ import { loadData } from '../src/core/load.js';
 import { buildGraph, view } from '../src/core/graph.js';
 
 const memory = () => { const values = new Map(); return { getItem: key => values.get(key), setItem: (key, value) => values.set(key, value) }; };
+test('undo restores bookmark order and storage without exposing filtered records', () => {
+  const storage = memory(), saved = createSavedPlaces(storage);
+  const all = { nodes: ['first', 'hidden', 'last'].map(id => ({ id })) };
+  const filtered = { nodes: [all.nodes[0], all.nodes[2]] };
+  for (const n of all.nodes) saved.toggle(n.id, all);
+  saved.toggle('first', filtered);
+  assert.equal(saved.canUndo, true);
+  assert.equal(saved.undo(), true);
+  assert.deepEqual(saved.visible(filtered).map(n => n.id), ['first', 'last']);
+  assert.deepEqual(createSavedPlaces(storage).visible(all), all.nodes);
+  assert.equal(saved.undo(), false);
+  saved.clear();
+  assert.equal(saved.size, 0);
+  saved.clear(); // An empty clear must not discard the existing undo.
+  saved.undo();
+  assert.deepEqual(saved.visible(all), all.nodes);
+  assert.equal(saved.size, 3);
+});
+test('undo is session-only, works without storage, and never overwrites a later addition', () => {
+  const storage = memory(), saved = createSavedPlaces(storage);
+  const all = { nodes: ['first', 'second'].map(id => ({ id })) };
+  saved.toggle('first', all); saved.clear();
+  assert.equal(createSavedPlaces(storage).canUndo, false);
+  assert.equal(saved.toggle('missing', all), false);
+  assert.equal(saved.canUndo, true);
+  saved.toggle('second', all);
+  assert.equal(saved.undo(), false);
+  assert.deepEqual(saved.visible(all), [all.nodes[1]]);
+  const denied = createSavedPlaces(null);
+  denied.toggle('first', all); denied.clear(); denied.undo();
+  assert.equal(denied.has('first'), true);
+  assert.equal(denied.persistent, false);
+});
 test('saved places persist IDs only and never recover a hidden record in any layer combination', () => {
   const storage = memory(), saved = createSavedPlaces(storage), graph = buildGraph(loadData()), all = view(graph);
   for (const node of all.nodes) assert.equal(saved.toggle(node.id, all), true);

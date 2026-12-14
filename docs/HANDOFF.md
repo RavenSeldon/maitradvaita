@@ -2157,3 +2157,25 @@ commentary. The opinion label replaces the prior personal-commentary label.
 This supersedes preview-only status for this reviewed iteration, not for future
 changes. No other front-page change is authorized. Codex owns this release;
 production’s separate Cyberdigital Disco commit is preserved.
+
+
+### 2026-12-14 — Saved places undo, internal release
+
+Ben requested continued internal work with the home page preserved, then explicitly
+asked to push. Codex based this isolated release on current production `246c38f`;
+no older homepage, uncommitted clock/ball experiments or another chat's ongoing
+Dojo work is included. Only the Reading room implementation/styles and its checks
+change, alongside this handoff.
+
+Saved places offers one-step Undo after removing a place or clearing all saved places.
+It restores order and browser persistence; the undo snapshot itself is page-session-only
+and expires after a new addition. Layer filtering still applies, and denied storage
+continues to work in memory. Keyboard focus stays beside a removal, moves to Undo
+when the shelf empties, and returns to the restored item. Empty Clear is disabled.
+
+Validation on the integrated release: 276 unit tests and build pass (10 existing data
+warnings). Journey browser regression passes keyboard undo/focus, reload, saved reading
+position/disclosures, chamber return, filtering, denied storage, language switching and
+320/390/1440px layouts. The home/entrance files and all artwork are byte-identical to
+the production base; added CSS is scoped to Saved places. No physical-device claim.
+Verify the Pages run and live assets for the resulting commit before reporting it live.

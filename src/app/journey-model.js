@@ -2,7 +2,7 @@
 const validId = id => typeof id === 'string' && /^[a-z0-9][a-z0-9-]*$/.test(id);
 export function createSavedPlaces(storage) {
   const key = 'palace-saved-places-v1';
-  let ids = [], persistent = true;
+  let ids = [], persistent = true, beforeRemoval = null;
   try {
     const stored = JSON.parse(storage?.getItem(key) || '[]');
     if (Array.isArray(stored)) ids = [...new Set(stored.filter(validId))].slice(0, 100);
@@ -17,11 +17,17 @@ export function createSavedPlaces(storage) {
     visible: view => ids.map(id => view.nodes.find(n => n.id === id)).filter(Boolean),
     toggle(id, view) {
       if (!validId(id) || !view.nodes.some(n => n.id === id)) return false;
-      if (ids.includes(id)) ids = ids.filter(saved => saved !== id);
-      else { if (ids.length >= 100) return false; ids.push(id); }
+      if (ids.includes(id)) { beforeRemoval = [...ids]; ids = ids.filter(saved => saved !== id); }
+      else { if (ids.length >= 100) return false; beforeRemoval = null; ids.push(id); }
       save(); return true;
     },
-    clear() { ids = []; save(); },
+    clear() { if (ids.length) { beforeRemoval = [...ids]; ids = []; save(); } },
+    undo() {
+      if (!beforeRemoval) return false;
+      ids = beforeRemoval; beforeRemoval = null; save(); return true;
+    },
+    get canUndo() { return beforeRemoval !== null; },
+    get size() { return ids.length; },
     get persistent() { return persistent; },
   };
 }

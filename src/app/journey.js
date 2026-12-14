@@ -5,7 +5,7 @@ const storage = kind => { try { return window[kind]; } catch { return null; } };
 export function mountJourney(main) {
   const saved = createSavedPlaces(storage('localStorage'));
   const places = createReadingPlaces(storage('sessionStorage'));
-  let key = null, visible = { nodes: [] }, active = null, frame = 0, pending = null;
+  let key = null, visible = { nodes: [] }, active = null, frame = 0, pending = null, undoFocusId = null;
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   const disclosures = () => [...main.querySelectorAll('details')].map((el, i) => [el.dataset.place || el.id || `detail-${i}`, el]);
   function capture() {
@@ -17,7 +17,7 @@ export function mountJourney(main) {
   }
   function shelf() {
     const nodes = saved.visible(visible);
-    return `<div class="saved-heading"><h2 id="saved-places-title">Saved places</h2><button type="button" data-clear-places>Clear saved places</button></div><p>${saved.persistent ? 'Kept in this browser. Yours to return to.' : 'Browser storage is unavailable. Places last only while this page stays open.'}</p><ul>${nodes.map(n => `<li><a href="${recordLink(n.id)}"><span translate="no">${esc(recordName(n))}</span><small>${esc(n.kind)}</small></a><button type="button" data-save-place="${esc(n.id)}" aria-label="Remove ${esc(recordName(n))} from saved places">×</button></li>`).join('')}</ul>${nodes.length ? '' : '<p class="saved-empty">No saved places in the current layers. Open a record and choose “Save this place”.</p>'}`;
+    return `<div class="saved-heading"><h2 id="saved-places-title">Saved places</h2><button type="button" data-clear-places${saved.size ? '' : ' disabled'}>Clear all saved places</button></div><p>${saved.persistent ? 'Kept in this browser. Yours to return to.' : 'Browser storage is unavailable. Places last only while this page stays open.'}</p>${saved.canUndo ? '<div class="saved-undo"><span>Last removal can be undone.</span><button type="button" data-undo-places>Undo</button></div>' : ''}<ul>${nodes.map(n => `<li><a href="${recordLink(n.id)}"><span translate="no">${esc(recordName(n))}</span><small>${esc(n.kind)}</small></a><button type="button" data-save-place="${esc(n.id)}" aria-label="Remove ${esc(recordName(n))} from saved places">×</button></li>`).join('')}</ul>${nodes.length ? '' : '<p class="saved-empty">No saved places in the current layers. Open a record and choose “Save this place”.</p>'}`;
   }
   function refresh() {
     const button = main.querySelector('.place-actions [data-save-place]');
@@ -26,7 +26,7 @@ export function mountJourney(main) {
     if (host) host.innerHTML = shelf();
   }
   main.addEventListener('click', event => {
-    const button = event.target.closest('[data-save-place], [data-clear-places], [data-read-start]');
+    const button = event.target.closest('[data-save-place], [data-clear-places], [data-undo-places], [data-read-start]');
     if (!button) return;
     if (button.hasAttribute('data-read-start')) {
       cancelAnimationFrame(frame); pending = null;
@@ -34,13 +34,31 @@ export function mountJourney(main) {
       window.scrollTo({ top: 0, behavior: 'instant' }); capture(); return;
     }
     const shelfButton = !!button.closest('.saved-places');
-    if (button.hasAttribute('data-clear-places')) saved.clear();
-    else if (!saved.toggle(button.dataset.savePlace, visible)) {
-      document.getElementById('announcement').textContent = 'Saved places is full. Remove a place before adding another.'; return;
+    const undo = button.hasAttribute('data-undo-places');
+    const clear = button.hasAttribute('data-clear-places');
+    const shelfIds = saved.visible(visible).map(n => n.id);
+    const index = shelfIds.indexOf(button.dataset.savePlace);
+    if (undo) {
+      if (!saved.undo()) return;
+    } else if (clear) {
+      undoFocusId = shelfIds[0] || null;
+      saved.clear();
+    } else {
+      const removing = saved.has(button.dataset.savePlace);
+      if (!saved.toggle(button.dataset.savePlace, visible)) {
+        document.getElementById('announcement').textContent = 'Saved places is full. Remove a place before adding another.'; return;
+      }
+      undoFocusId = removing ? button.dataset.savePlace : null;
     }
     refresh();
-    if (shelfButton) main.querySelector('[data-clear-places]')?.focus({ preventScroll: true });
-    document.getElementById('announcement').textContent = button.hasAttribute('data-clear-places') ? 'Saved places cleared.' : saved.persistent ? 'Saved places updated in this browser.' : 'Saved places updated for this page only; browser storage is unavailable.';
+    if (shelfButton) {
+      const remaining = [...main.querySelectorAll('.saved-places [data-save-place]')];
+      const target = undo ? remaining.find(el => el.dataset.savePlace === undoFocusId)
+        : clear ? null : remaining[Math.min(index, remaining.length - 1)];
+      (target || main.querySelector('[data-undo-places]') || main.querySelector('[data-clear-places]'))?.focus({ preventScroll: true });
+    }
+    const action = undo ? 'Saved places restored.' : clear ? 'All saved places cleared. Undo is available.' : saved.canUndo ? 'Place removed. Undo is available in Saved places.' : 'Place saved.';
+    document.getElementById('announcement').textContent = `${action} ${saved.persistent ? 'Kept in this browser.' : 'For this page only; browser storage is unavailable.'}`;
   });
   window.addEventListener('pagehide', capture);
   return {

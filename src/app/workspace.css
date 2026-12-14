@@ -141,6 +141,9 @@ body.workspace-active { --pane-bg: #080a0deb; }
 .saved-heading h2 { font: 25px/1.3 var(--serif); color: #e3d7bd; margin: 0; }
 .saved-heading button { color: #b9b5aa; min-height: 44px; font: 12px var(--sans); }
 .saved-places > p { font: 12px/1.7 var(--sans); color: #a5a8af; }
+.saved-heading button:disabled { opacity: .5; cursor: default; }
+.saved-undo { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; border-top: 1px solid var(--line); font: 12px/1.7 var(--sans); color: #cbbd9e; }
+.saved-undo button { min-width: 44px; min-height: 44px; color: #eddaa8; text-decoration: underline; text-underline-offset: 4px; }
 .saved-places ul { list-style: none; padding: 0; margin: 14px 0 0; display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,260px),1fr)); gap: 8px 24px; }
 .saved-places li { min-width: 0; display: flex; border-top: 1px solid #ffffff12; }
 .saved-places li a { display: flex; flex: 1; min-width: 0; flex-direction: column; justify-content: center; padding: 12px 0; overflow-wrap: anywhere; color: #e0d8c7; font: 18px/1.5 var(--serif); }

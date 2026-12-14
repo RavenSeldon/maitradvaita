@@ -46,7 +46,19 @@ try {
   await page.locator('#layers-close').click();
   await page.locator('.saved-places [data-save-place="motif-black-dialectics"]').click();
   assert.equal(await page.locator('.saved-places li').count(), 1);
-  assert.equal(await page.locator('[data-clear-places]').evaluate(el => el === document.activeElement), true);
+  assert.equal(await page.locator('.saved-places [data-save-place="sidus-e1"]').evaluate(el => el === document.activeElement), true);
+  await page.locator('[data-undo-places]').focus(); await page.keyboard.press('Enter');
+  assert.equal(await page.locator('.saved-places li').count(), 2);
+  assert.equal(await page.locator('.saved-places [data-save-place="motif-black-dialectics"]').evaluate(el => el === document.activeElement), true);
+  await page.locator('[data-clear-places]').click();
+  assert.equal(await page.locator('.saved-places li').count(), 0);
+  assert.equal(await page.locator('[data-clear-places]').isDisabled(), true);
+  assert.equal(await page.locator('[data-undo-places]').evaluate(el => el === document.activeElement), true);
+  await page.keyboard.press('Enter');
+  assert.equal(await page.locator('.saved-places li').count(), 2);
+  await page.reload(); await page.locator('.saved-places').waitFor();
+  assert.equal(await page.locator('.saved-places li').count(), 2);
+  await page.locator('.saved-places [data-save-place="motif-black-dialectics"]').click();
   // Chamber disclosures and room routes participate in the same return journey.
   await route('#/chamber/sidus/e1');
   await page.locator('.chamber-words > summary').click();
@@ -76,6 +88,9 @@ try {
   await denied.locator('.place-actions a').click(); await denied.locator('.saved-places').waitFor();
   assert.equal(await denied.locator('.saved-places li').count(), 1);
   assert.match(await denied.locator('.saved-places').textContent(), /storage is unavailable/);
+  await denied.locator('[data-clear-places]').click();
+  await denied.locator('[data-undo-places]').click();
+  assert.equal(await denied.locator('.saved-places li').count(), 1);
   await denied.close();
   assert.deepEqual(errors, []);
   console.log(`Journey: keyboard save, typed-neighbour Back, scroll/disclosures, reload, start, chamber return, removal/clear, layer isolation, storage denial, language switch and 1440/390/320 layouts pass. Screenshots: ${screenshots}`);
