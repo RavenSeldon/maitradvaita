@@ -465,6 +465,15 @@ function toggleDuel() { school?.stop(); kata = freshKata(); kataContacts = 0; if
 $('#btn-duel').addEventListener('click', () => { toggleDuel(); $('#btn-duel').blur(); });
 $('#duel-again').addEventListener('click', () => duel.start()); $('#duel-leave').addEventListener('click', () => duel.stop());
 for (const type of ['keydown','keyup']) $('#begin-school').addEventListener(type, e => { if (e.key === 'Enter' || e.key === ' ') e.stopPropagation(); });
+$('#pause-school').addEventListener('click', () => {
+  if (duel.active() || awning.opened) return;
+  const continuing = school.active;
+  togglePause(false);
+  if (continuing || school.start()) {
+    const heading = document.querySelector('#step-school-title');
+    heading.tabIndex = -1; heading.focus({ preventScroll: true });
+  }
+});
 $('#begin').addEventListener('click', () => begin()); $('#begin-school').addEventListener('click', () => { begin(); school.start(); $('#begin-school').blur(); }); $('#resume').addEventListener('click', () => togglePause(false));
 $('#thread-card').addEventListener('click', () => $('#thread-card').classList.remove('on'));
 
@@ -668,7 +677,18 @@ function begin() {
 }
 function resume() { school?.tick({ paused: false }); if (running) return; running = true; last = performance.now(); loopFrame = requestAnimationFrame(loop); }
 function pause() { clearInput(); progress.flush(); school?.tick({ paused: true }); running = false; cancelAnimationFrame(loopFrame); loopFrame = null; }
-function togglePause(force) { if (!started) return; paused = force ?? !paused; $('#pause').hidden = !paused; pauseMenu.setOpen(paused); if (paused) pause(); else resume(); }
+function togglePause(force) {
+  if (!started) return;
+  paused = force ?? !paused;
+  if (paused) {
+    const busy = duel.active() || awning.opened, button = $('#pause-school');
+    button.disabled = busy;
+    button.querySelector('strong').textContent = school.active ? 'Continue Step School' : 'Step School';
+    $('#pause-school-note').textContent = busy ? 'Available after your current encounter.' : school.active ? 'Pick up your current lesson.' : 'Footwork and light. No clock to beat.';
+  }
+  $('#pause').hidden = !paused; pauseMenu.setOpen(paused);
+  if (paused) pause(); else resume();
+}
 document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); else if (started && !paused) resume(); });
 
 // ── Simulation.

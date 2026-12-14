@@ -2371,3 +2371,26 @@ explicit pause preservation and desktop focus loss. The full city-travel browser
 regression also passes both engines, including exact jump/double-jump/drop physics,
 analog controls and phone/landscape/desktop bounds. These are simulated browser
 events, not a physical-device certification. Home, art and other rooms are unchanged.
+
+
+### 2026-12-14 — Explore at your pace from Pause
+
+Ben asked to keep building a place to explore, with play and joy. Codex added a small
+exploration shelf inside the rooftop city's existing Pause dialog: Step School,
+Stillpoint Dojo, and After the Rain, each with a short description. The practice door
+starts the existing coach or continues its current lesson without resetting progress,
+teleporting or spending Àṣẹ. It yields to an active encounter. Keyboard activation
+resumes the simulation before focusing the lesson heading, without triggering Jump.
+The lagoon keeps its existing rooftop return link. No new story or CANON was added.
+
+City voices stays available below the doors. Street/palace exits remain native links;
+keyboard instructions now use a disclosure to keep the phone menu compact. Home,
+artwork, movement physics and combat rules are unchanged.
+
+293 unit tests, build and whitespace checks pass (10 existing data warnings).
+`scripts/check-city-explore.mjs` passes Chromium and WebKit at 320×568, 390×844,
+844×390 and 1440×900: reachable 44px-or-larger doors, no horizontal overflow,
+contained keyboard focus, paused input isolation, native Space/touch practice entry,
+real lesson progress and continuation, encounter guard, history/help disclosures,
+the actual lagoon return and Dojo destination. Phone screenshots were inspected.
+Browser emulation is not physical-device certification.

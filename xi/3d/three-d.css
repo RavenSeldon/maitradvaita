@@ -190,3 +190,21 @@ body.three-d .city-voices .city-voices-note, body.three-d .city-voices .city-voi
 @media(max-height:500px) and (orientation:landscape) {
  body.three-d .toast { top:calc(64px + var(--safe-t)); width:calc(43vw - 24px); }
 }
+
+/* Pause is also a small, readable map of things to try. */
+body.three-d .city-explore { width:100%; display:grid; gap:7px; margin:4px 0; text-align:left; }
+body.three-d .city-explore h3 { margin:0 0 3px; color:#e6d9e4; font:400 15px/1.4 Georgia,serif; }
+body.three-d .city-explore .city-door { display:grid; grid-template-columns:22px 1fr 12px; align-items:center; gap:9px; width:100%; min-height:64px; margin:0; padding:10px; border:1px solid #bfa0b342; border-radius:9px; background:linear-gradient(110deg,#291d2b99,#0b0b14cc); color:#eee4ec; text-decoration:none; text-align:left; font:inherit; cursor:pointer; }
+body.three-d .city-door-number { color:#cbb7cc; font-size:10px; letter-spacing:.05em; }
+body.three-d .city-door-copy { display:grid; gap:4px; min-width:0; }
+body.three-d .city-door-copy strong { color:#f0e2eb; font-size:13px; font-weight:500; }
+body.three-d .city-door-copy > span { color:#bfb4c4; font-size:11px; line-height:1.5; }
+body.three-d .city-door:focus-visible { outline:2px solid #9fdcdd; outline-offset:2px; }
+body.three-d .city-door:not(:disabled):hover { border-color:#d6b4c291; background:#302131; }
+body.three-d .city-door:disabled { opacity:.65; cursor:default; }
+body.three-d .city-exits { display:flex; gap:10px; width:100%; }
+body.three-d .city-exits a { flex:1; display:grid; place-items:center; min-height:44px; margin:0; padding:7px 3px; font-size:10px; }
+body.three-d .city-help { width:100%; text-align:left; color:#bfb4c4; }
+body.three-d .city-help summary { min-height:44px; padding:12px 4px; font-size:12px; cursor:pointer; }
+body.three-d .city-help summary:focus-visible { outline:2px solid #9fdcdd; outline-offset:2px; }
+body.three-d .city-help .fine { padding:0 4px 10px; }
