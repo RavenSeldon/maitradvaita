@@ -180,3 +180,17 @@ test('planted toes hold world heading while hips turn, then the next step carrie
   assert(landed.every(f=>Math.abs(Math.atan2(Math.sin(f.heading+Math.PI/2),Math.cos(f.heading+Math.PI/2)))<1e-6));
   assert.deepEqual(move({time:1.1,x:0,z:0,heading:-Math.PI/2}),landed,'paused repaint does not rotate the feet');
 });
+
+
+test('travel follows opposing foot contact, settles at rest and freezes with bout time',async()=>{
+ const {createStrideFlow}=await import('../src/app/dojo-motion.js');const flow=createStrideFlow();
+ const feet=[{x:-.18,z:.24,y:.075},{x:.18,z:-.45,y:.11}];flow({time:0,feet,moving:1});
+ let pose;for(let i=1;i<=30;i++)pose=flow({time:i/60,feet,moving:1});
+ assert(pose.left<-.07&&Math.abs(pose.right)<1e-12,'right trailing foot draws the left arm back');
+ assert(pose.leftLift>0&&pose.rightLift===0);assert(pose.twist>0);
+ assert.deepEqual(flow({time:.5,feet,moving:0}),pose,'repainting a paused frame cannot change travel');
+ for(let i=31;i<=120;i++)pose=flow({time:i/60,feet,moving:0});
+ assert(Object.values(pose).every(n=>Math.abs(n)<1e-6),'stop returns to guard without a new gait cycle');
+ assert(Object.values(flow({time:3,feet,moving:1,reduced:true})).every(n=>n===0));
+ assert(Object.values(flow({time:0,feet,moving:1})).every(n=>n===0));
+});

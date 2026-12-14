@@ -143,3 +143,31 @@ export function strikeReturnArc(kata){
   const phase=(kata.elapsed-kata.windup-kata.active)/kata.recovery;
   return phase<=0||phase>=1?0:Math.sin(Math.PI*smooth(phase));
 }
+
+
+// Upper-body travel follows the real stance rather than a looping walk animation.
+// A trailing foot draws the opposite elbow back; lifted steps softly counter-turn
+// the ribs. Guard, strike and evade poses can take over without discontinuities.
+export function createStrideFlow(){
+  let previous=null,pose={left:0,right:0,leftLift:0,rightLift:0,twist:0};
+  const clamp=(n,limit)=>Math.max(-limit,Math.min(limit,n));
+  return ({time,feet,moving=0,reduced=false})=>{
+    const reset=previous===null||time<previous,dt=reset?0:Math.max(0,Math.min(.1,time-previous));
+    if(reset||reduced)pose={left:0,right:0,leftLift:0,rightLift:0,twist:0};
+    else if(dt>0){
+      const amount=Math.max(0,Math.min(1,moving)),[left,right]=feet;
+      const target={left:clamp((right.z+.24)*.6,.075)*amount,right:clamp((left.z-.24)*.6,.075)*amount,
+        leftLift:Math.max(0,right.y-.075)*.25*amount,rightLift:Math.max(0,left.y-.075)*.25*amount,
+        twist:clamp((left.z-.24)-(right.z+.24),.45)*.17*amount};
+      for(const key of Object.keys(pose))pose[key]=damp(pose[key],target[key],dt,14);
+    }
+    previous=time;return {...pose};
+  };
+}
+
+
+// Keep the lowest edge of a rolling boot at its existing contact height.
+// Heel lift changes the ankle position, so both the shoe and leg IK agree.
+export function bootRollLift(angle){
+  return .055*(Math.cos(angle)-1)+(angle>=0?.215:-.13)*Math.sin(angle);
+}

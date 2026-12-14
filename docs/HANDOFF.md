@@ -1,3 +1,38 @@
+## 14 December 2026 · Continuous fighter surfaces and linked recovery · approved release
+
+Ben requested this pass in preview first, then explicitly approved publication
+with “push 4 kobe <3” after the preview summary and quality limitation. This
+release includes only the tested dojo refinement; portrait-viewer work stays local.
+
+The dojo now uses original two-bone skinned arm/leg surfaces instead of separate
+limb pieces and exposed joint spheres. Sleeve/forearm material regions share one
+surface; adjacent material groups are consolidated. Sculpted boots have a flat
+sole, heel, instep and toe box. The silver crop is one swept surface, eliminating
+overlapping hair geometry. This is a refinement of the original procedural art,
+not imported Sifu assets or a claim of commercial-game fidelity.
+
+Travel shifts the opposing elbow and ribs from actual foot positions. Each hand
+now keeps its own extension/recovery when alternating punches; torso rotation
+blends through the handover. Hip attachment points follow pelvis rotation. A
+rolling sole raises the ankle used by IK so its lowest edge stays on the same
+contact plane. All motion remains driven by bout time; pause and reduced motion
+remain supported. Game costs, damage, hit timing and controls are unchanged.
+
+Validation: 252 unit tests pass, including skinned-vertex integrity/wrist reach,
+flat sole contact, stride settling and alternating-hand discontinuity checks.
+Build and diff checks pass. Full 3D bout, pause, context-loss fallback and route
+re-entry pass. Chromium/WebKit movement checks pass at 320/390px and 844px
+landscape. Six actual rig poses were rendered and inspected, plus mobile combat
+screenshots. Isolated fighter rendering uses 77 draws / 13,084 triangles versus
+104 draws / 19,180 triangles in the published rig (excludes room/shadow pass;
+not a phone FPS measurement). Skeleton resources dispose with the scene.
+
+Logs: /private/tmp/dojo-anatomy-*.log; visual review:
+/private/tmp/dojo-pose-review/poses.png and system-temp dojo-three-pZUuXx.
+New files: src/app/dojo-anatomy.js, tests/dojo-anatomy.test.js,
+scripts/check-dojo-poses.mjs. The unrelated local portrait-viewer preview remains
+in place; do not include it accidentally in a future internal release.
+
 ## 14 December 2026 · Internal dojo and light-school refinement (Codex)
 
 Ben redirected work from the front door to the internals: Edgerunners expression,
@@ -29,6 +64,15 @@ duel/awning exclusion pass; touch checks pass at 320/390/768px and WebKit.
 Combat screenshots inspected at 320px, 390px, landscape and desktop. Local logs
 /private/tmp/internal-*.log; screenshots /private/tmp/light-school-review and
 /tmp/dojo-three-* (system temporary directory). No physical-phone FPS claim.
+
+Published with Ben’s explicit “Publish this iteration” approval after explaining
+that the fighters remain procedural: **d988086d086faf0de48b1b60bab7cca475556080**.
+Pages run **49304238395** succeeded. All eight changed application files match
+live byte-for-byte; both front-page files match their unchanged committed version.
+Live dojo completes all rounds and passes pause, context fallback and re-entry.
+Live Chromium 390px / WebKit 320px Blue → Red checks pass, including pause timing,
+real fusion, costs, saves and compact layout. Logs /private/tmp/internal-live-*.log.
+This deployment verification is a local handoff note; the implementation is live.
 
 The separately completed portrait-viewer swipe/loading work remains LOCAL ONLY
 in constellation-wheel.js, author-neon.css and the portrait check scripts. Do not

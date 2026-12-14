@@ -1,5 +1,6 @@
 import * as THREE from '../../xi/vendor/three.min.js';
-import { createFootwork, createWeightShift, damp, strikePose, solveKnee, solveArm, readyPose, createDodgeFlow, strikeReturnArc } from './dojo-motion.js';
+import { createLimb, bootGeometry } from './dojo-anatomy.js';
+import { createFootwork, createWeightShift, damp, strikePose, solveKnee, solveArm, readyPose, createDodgeFlow, strikeReturnArc, createStrideFlow, bootRollLift } from './dojo-motion.js';
 
 // Original dojo-only training rig. Shared city avatars and bout rules stay independent.
 // Tailored, faceted training silhouettes with planted legs; animation uses bout time only.
@@ -23,19 +24,12 @@ export function createDojoFighter(scene, rival=false) {
   }
   function loft(parent,rings,m){
     const positions=[],indices=[],n=16;
-    for(const [y,w,d,z=0] of rings)for(let i=0;i<n;i++){const t=i/n*Math.PI*2;positions.push(Math.sin(t)*w,y,Math.cos(t)*d+z);}
+    for(const [y,w,d,z=0,x=0] of rings)for(let i=0;i<n;i++){const t=i/n*Math.PI*2;positions.push(Math.sin(t)*w+x,y,Math.cos(t)*d+z);}
     for(let r=0;r<rings.length-1;r++)for(let i=0;i<n;i++){const a=r*n+i,b=r*n+(i+1)%n,c=(r+1)*n+i,d=(r+1)*n+(i+1)%n;indices.push(a,b,d,a,d,c);}
     for(let i=1;i<n-1;i++){indices.push(0,i+1,i);const top=(rings.length-1)*n;indices.push(top,top+i,top+i+1);}
     const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));g.setIndex(indices);g.computeVertexNormals();return outline(mesh(parent,g,m));
   }
-  const up=new THREE.Vector3(0,1,0),a=new THREE.Vector3(),b=new THREE.Vector3(),direction=new THREE.Vector3();
-  function bone(parent,m,r1,r2){const o=outline(mesh(parent,new THREE.LatheGeometry([new THREE.Vector2(r2,-.5),new THREE.Vector2(r2*1.08,-.36),new THREE.Vector2((r1+r2)*.52,-.05),new THREE.Vector2(r1,.36),new THREE.Vector2(r1*.86,.5)],16),m));
-    // Long fabric folds taper into the joint instead of exposing round toy-like cuffs.
-    if(m===pants||m===cloth){
-      const fold=new THREE.Mesh(new THREE.LatheGeometry([new THREE.Vector2(r2*1.02,-.47),new THREE.Vector2(r2*1.16,-.29),new THREE.Vector2(r1*1.02,.18),new THREE.Vector2(r1*.89,.46)],8,0,.28),m);
-      fold.rotation.y=m===pants?.55:1.1;o.add(fold);
-    }
-    return (start,end)=>{a.set(...start);b.set(...end);direction.subVectors(b,a);o.position.copy(a).add(b).multiplyScalar(.5);o.scale.y=direction.length();o.quaternion.setFromUnitVectors(up,direction.normalize());};}
+  const up=new THREE.Vector3(0,1,0),direction=new THREE.Vector3();
   const body=group(root,'body'),chest=group(body,'chest');
   loft(chest,[[-.13,.205,.13],[-.05,.225,.145],[.12,.215,.138],[.32,.273,.155],[.43,.302,.13],[.49,.22,.105],[.54,.098,.08]],cloth);
   const lapel=panel(chest,[[-.11,.53],[-.19,.43],[-.07,.18],[.05,-.05],[.10,.01],[-.025,.30]],lining);lapel.position.z=.148;
@@ -48,7 +42,7 @@ export function createDojoFighter(scene, rival=false) {
   const armor=material(rival?'#71465c':'#3e5968',.48,.32);
   const collar=loft(chest,[[.44,.14,.09],[.53,.12,.085],[.61,.095,.078]],cloth);
   collar.position.z=-.025;
-  const mantle=loft(chest,[[.27,.23,.12],[.37,.31,.15],[.46,.32,.14],[.51,.24,.10]],armor);
+  const mantle=loft(chest,[[.28,.20,.105],[.37,.28,.13],[.44,.30,.125],[.49,.23,.09]],armor);
   mantle.scale.x=.53;mantle.position.set(-.17,0,-.04);
   for(let i=0;i<3;i++){
     const stitch=panel(chest,[[-.31+i*.038,.43],[-.28+i*.038,.45],[-.25+i*.038,.34],[-.26+i*.038,.32]],trim,.002);
@@ -84,15 +78,12 @@ export function createDojoFighter(scene, rival=false) {
   const noseGeometry=new THREE.BufferGeometry();noseGeometry.setAttribute('position',new THREE.Float32BufferAttribute([-.015,.027,.110,.015,.027,.110,0,-.055,.150,-.024,-.057,.117,.024,-.057,.117],3));noseGeometry.setIndex([0,2,1,0,3,2,1,2,4,3,4,2]);noseGeometry.computeVertexNormals();mesh(head,noseGeometry,skin);
   ellipsoid(head,skinShade,[0,-.106,.100],[.037,.005,.004]);
   loft(head,[[-.176,.045,.049,.026],[-.14,.085,.070,.017],[-.115,.105,.081,.008]],ink);
-  // Swept crown with shallow volume ridges, avoiding upright cardboard-like spikes.
-  loft(head,[[.075,.137,.105,-.015],[.15,.127,.108,-.025],[.195,.082,.075,-.045],[.214,.025,.022,-.065]],hair);
-  for(let i=0;i<5;i++){
-    const lock=ellipsoid(head,hair,[-.08+i*.04,.169,-.045],[.025,.035,.10]);lock.rotation.x=-.23;
-  }
+  // One swept cropped crown avoids overlapping locks flickering at phone scale.
+  loft(head,[[.075,.137,.105,-.015],[.15,.127,.108,-.025,.01],[.198,.082,.075,-.045,.025],[.225,.014,.018,-.055,.045]],hair);
   const temple=panel(head,[[-.136,.06],[-.129,.06],[-.126,-.01],[-.133,-.02]],trim,.003);temple.position.z=.038;
   const arms=[-1,1].map(side=>{
-    const shoulder=ellipsoid(chest,cloth,[side*.28,.4,0],[.097,.105,.091]);
-    const upper=bone(chest,cloth,.097,.068),fore=bone(chest,skin,.068,.047),elbow=ellipsoid(chest,skin,[0,0,0],[.065,.065,.065]);
+    const surface=createLimb(chest,{name:'continuous sleeve and forearm',upper:.31,lower:.30,materials:[cloth,skin],split:.43,
+      rings:[[0,.078,.080],[.10,.091,.085],[.24,.087,.077],[.36,.072,.064],[.43,.062,.060],[.49,.055,.057],[.56,.059,.062],[.66,.066,.060],[.81,.054,.046],[1,.040,.038]]});
     const cuff=group(chest,'woven bracer'),fist=group(chest,'wrapped fist');
     profile(cuff,[[-.065,.049],[-.04,.055],[.04,.058],[.07,.052]],armor,[0,0,0]);
     profile(cuff,[[-.047,.057],[-.039,.057]],trim,[0,0,0]);
@@ -100,13 +91,18 @@ export function createDojoFighter(scene, rival=false) {
     ellipsoid(fist,glove,[0,0,0],[.051,.061,.048]);
     for(let i=0;i<4;i++)ellipsoid(fist,skin,[-.033+i*.021,.038,.025],[.012,.023,.022]);
     ellipsoid(fist,skin,[side*.043,-.006,.035],[.020,.034,.021]);
-    return {side,shoulder,upper,fore,elbow,cuff,fist};
+    return {side,surface,cuff,fist,reach:0,coil:0,returning:0,style:0};
   });
   profile(body,[[-.12,.19],[0,.21],[.06,.19]],pants,[0,-.065,0],[1,1,.8]);
-  const legs=[-1,1].map(side=>({side,upper:bone(root,pants,.127,.092),lower:bone(root,pants,.092,.067),knee:ellipsoid(root,pants,[0,0,0],[.091,.10,.089]),foot:ellipsoid(root,shoe,[0,0,0],[.092,.067,.18]),sole:ellipsoid(root,trim,[0,0,0],[.095,.016,.18])}));
+  const boot=bootGeometry(),outsole=bootGeometry(true);
+  const legs=[-1,1].map(side=>({side,
+    surface:createLimb(root,{name:'continuous tailored trouser',upper:.49,lower:.49,materials:[pants],
+      rings:[[0,.117,.119],[.12,.127,.115],[.27,.111,.102],[.39,.089,.084],[.49,.081,.085],[.56,.082,.085],[.66,.091,.090],[.80,.073,.068],[.91,.059,.057],[1,.054,.052]]}),
+    foot:mesh(root,boot,shoe),sole:mesh(root,outsole,trim)
+  }));
   legs.forEach(leg=>{leg.sole.name='contact-sole';});
-  const footwork=createFootwork(),weightShift=createWeightShift(),dodgeFlow=createDodgeFlow();
-  let previousTime=null,guardBlend=0,evadeSideBlend=0,evadeForwardBlend=0,evadeUpperBlend=0,hurtBlend=0,movingBlend=0,extensionBlend=0,torsoBlend=0,returnBlend=0,coilBlend=0,kickBlend=0,sashTilt=.12,poseHand=-1;
+  const footwork=createFootwork(),weightShift=createWeightShift(),dodgeFlow=createDodgeFlow(),strideFlow=createStrideFlow();
+  let previousTime=null,guardBlend=0,evadeSideBlend=0,evadeForwardBlend=0,evadeUpperBlend=0,hurtBlend=0,movingBlend=0,extensionBlend=0,torsoBlend=0,returnBlend=0,coilBlend=0,kickBlend=0,sashTilt=.12,poseHand=-1,turnSign=1;
   function update({time=0,speed=0,reduced=false,kata=null,dash=null,guard=false,hurt=false}){
     const dt=previousTime===null?0:Math.max(0,Math.min(.1,time-previousTime));
     const reset=previousTime===null||time<previousTime;previousTime=time;
@@ -127,6 +123,7 @@ export function createDojoFighter(scene, rival=false) {
     const localFeet=feet.map(foot=>{const dx=(foot.x-root.position.x)/scale,dz=(foot.z-root.position.z)/scale;return{...foot,x:dx*c-dz*s,z:dx*s+dz*c};});
     const balance=weightShift({time,x:root.position.x,z:root.position.z,heading:root.rotation.y,feet:localFeet,reduced});
     const ready=readyPose(time,{guard:guardBlend,moving,reduced,rival});
+    const stride=strideFlow({time,feet:localFeet.map(f=>({...f,y:f.y/scale})),moving,reduced});
     const hip=.91-dodgeBlend*.14+breath-balance.drop-guardBlend*.025;
     let extension=0,coil=0,kick=0;
     if(kata){const pose=strikePose(kata);coil=pose.coil;extension=pose.reach;
@@ -143,35 +140,47 @@ export function createDojoFighter(scene, rival=false) {
     coilBlend=blend(coilBlend,coil,30);kickBlend=blend(kickBlend,kick,45);
     extension=extensionBlend*(1-dodgeBlend*.85);coil=coilBlend*(1-dodgeBlend*.85);kick=kickBlend*(1-dodgeBlend*.85);
     if(reset)poseHand=-1;if(kata)poseHand=kata.hand===1?1:-1;
-    const striking=poseHand,sign=-striking;
+    const striking=poseHand;turnSign=blend(turnSign,-striking,16);
+    const sign=turnSign,travel=(1-extension)*(1-dodgeBlend)*(1-guardBlend*.85);
     body.position.set(balance.x+ready.shift-.045*torso*sign+kick*.045+evade.side*.065,hip-torso*.045,balance.z+torso*.12-coil*.045+evade.forward*.055);
-    body.rotation.y=balance.twist+ready.turn+(coil*.17-torso*.21)*sign;
-    chest.rotation.set(.07+balance.pitch+torso*.07+evadeUpperBlend*.10+evadeForwardBlend*.13-hurtBlend*.24-kick*.16,(coil*.30-torso*.38)*sign-balance.twist*.6,balance.roll-evadeSideBlend*.19+ready.shift*.7);
+    body.rotation.y=balance.twist+ready.turn+stride.twist*travel*.45+(coil*.17-torso*.21)*sign;
+    chest.rotation.set(.07+balance.pitch+torso*.07+evadeUpperBlend*.10+evadeForwardBlend*.13-hurtBlend*.24-kick*.16,(coil*.30-torso*.38)*sign-balance.twist*.6-stride.twist*travel,balance.roll-evadeSideBlend*.19+ready.shift*.7);
     sashTilt=blend(sashTilt,.12+moving*Math.sin(cycle-.6)*.12+extension*.35+balance.pitch*.8,10);
     sash.rotation.x=reduced?.12:sashTilt;sash.rotation.z=reduced?0:-balance.roll*.6;
     for(const {hem,side} of hems){hem.rotation.x=reduced?0:balance.pitch*.45+Math.max(0,extension*.12+side*moving*Math.sin(cycle-.4)*.035);hem.rotation.z=reduced?0:-balance.roll*.3;}
     head.rotation.y=-chest.rotation.y*.65;head.rotation.x=-balance.pitch*.45-evadeForwardBlend*.045;head.rotation.z=-balance.roll*.35+evadeSideBlend*.065;
     for(const arm of arms){const side=arm.side,lead=side===-1,attacking=side===striking;
-      const start=[side*.29,.40+ready.shoulder*(lead?1:.65)+extension*(attacking?.025:-.01),0];arm.shoulder.position.set(...start);
+      // Each hand finishes its own recovery when the next punch changes sides.
+      // Sharing one extension value made alternating punches swap arms abruptly.
+      arm.reach=blend(arm.reach,attacking?extension:0,attacking?65:guardBlend>.5?38:23);
+      arm.coil=blend(arm.coil,attacking?coil:0,30);
+      arm.returning=blend(arm.returning,attacking?returning:4*arm.reach*(1-arm.reach)*.35,28);
+      if(reset)arm.style=0;if(attacking&&kata)arm.style=kata.stage;
+      const reach=arm.reach,wind=arm.coil,arc=arm.returning;
+      const start=[side*.29,.40+ready.shoulder*(lead?1:.65)+extension*(attacking?.025:-.01),0];
       const e=[side*(lead?.32:.34),.13+guardBlend*.15,lead?.28:.16];
       const hand=[side*(.17-guardBlend*.045),(lead?.40:.37)+guardBlend*(lead?.19:.22)+(lead?ready.lead:ready.rear),(lead?.40:.28)-guardBlend*(lead?.13:.055)];
-      if(attacking){e[0]+=.14*coil*sign;e[2]-=.18*coil;hand[2]-=.22*coil;e[1]+=.18*extension;e[2]+=.24*extension;hand[0]=hand[0]*(1-extension);hand[1]+=.06*extension;hand[2]+=(lead?.32:.43)*extension;}
-      if(!attacking){hand[1]+=.14*extension;hand[2]-=.03*extension;e[0]-=side*.07*extension;}
-      if(attacking&&kata?.stage===1){hand[0]+=(-.03-hand[0])*extension;hand[2]-=.25*extension;e[0]-=.12*extension;e[2]+=.17*extension;}
-      if(attacking){hand[0]-=side*returning*.035;hand[1]+=returning*.075;hand[2]-=returning*.045;e[0]-=side*returning*.035;e[1]-=returning*.035;}
+      e[0]-=.14*wind*side;e[2]-=.18*wind;hand[2]-=.22*wind;e[1]+=.18*reach;e[2]+=.24*reach;hand[0]*=1-reach;hand[1]+=.06*reach;hand[2]+=(lead?.32:.43)*reach;
+      if(!attacking){hand[1]+=.14*extension*(1-reach);hand[2]-=.03*extension*(1-reach);e[0]-=side*.07*extension*(1-reach);}
+      if(arm.style===1){hand[0]+=(-.03-hand[0])*reach;hand[2]-=.25*reach;e[0]-=.12*reach;e[2]+=.17*reach;}
+      hand[0]-=side*arc*.035;hand[1]+=arc*.075;hand[2]-=arc*.045;e[0]-=side*arc*.035;e[1]-=arc*.035;
       hand[1]+=dodgeBlend*.12;hand[2]-=dodgeBlend*.07;e[0]-=side*dodgeBlend*.035;
+      const strideReach=(lead?stride.left:stride.right)*travel;
+      hand[2]+=strideReach;hand[1]+=(lead?stride.leftLift:stride.rightLift)*travel;
+      e[2]+=strideReach*.65;start[2]-=strideReach*.22;
       const solved=solveArm(start,hand,e);e.splice(0,3,...solved.elbow);hand.splice(0,3,...solved.hand);
-      arm.upper(start,e);arm.fore(e,hand);arm.elbow.position.set(...e);arm.fist.position.set(...hand);direction.set(hand[0]-e[0],hand[1]-e[1],hand[2]-e[2]).normalize();arm.fist.quaternion.setFromUnitVectors(up,direction);arm.cuff.quaternion.copy(arm.fist.quaternion);arm.cuff.position.set(e[0]*.15+hand[0]*.85,e[1]*.15+hand[1]*.85,e[2]*.15+hand[2]*.85);
+      arm.surface.update(start,e,hand);arm.fist.position.set(...hand);direction.set(hand[0]-e[0],hand[1]-e[1],hand[2]-e[2]).normalize();arm.fist.quaternion.setFromUnitVectors(up,direction);arm.cuff.quaternion.copy(arm.fist.quaternion);arm.cuff.position.set(e[0]*.15+hand[0]*.85,e[1]*.15+hand[1]*.85,e[2]*.15+hand[2]*.85);
     }
     for(const [index,leg] of legs.entries()){const side=leg.side,foot=feet[index];
       const dx=(foot.x-root.position.x)/scale,footZ=(foot.z-root.position.z)/scale;
       const pivot=side===1&&striking===1?extension:0;
-      const fx=dx*c-footZ*s,fz=dx*s+footZ*c+(side<0?kick*.72:0),fy=foot.y/scale+(side<0?kick*.48:0)+pivot*.025;
-      const hz=body.position.z+(side<0?kick*.05:0),hy=body.position.y-.04,hx=body.position.x+side*.15;
+      const roll=-kick*.45*(side<0?1:0)+pivot*.16+(foot.planted?0:Math.sin(foot.swing*Math.PI*2)*.14);
+      const fx=dx*c-footZ*s,fz=dx*s+footZ*c+(side<0?kick*.72:0),fy=foot.y/scale+(side<0?kick*.48:0)+bootRollLift(roll);
+      const hz=body.position.z-Math.sin(body.rotation.y)*side*.15+(side<0?kick*.05:0),hy=body.position.y-.04,hx=body.position.x+Math.cos(body.rotation.y)*side*.15;
       // Two equal limb lengths, knee bends toward the opponent; soles stay on the mat at rest.
       const knee=solveKnee([hx,hy,hz],[fx,fy,fz]);
-      leg.upper([hx,hy,hz],knee);leg.lower(knee,[fx,fy,fz]);leg.knee.position.set(...knee);
-      leg.foot.position.set(fx,fy,fz+.065);leg.sole.position.set(fx,fy-.052,fz+.065);leg.foot.rotation.x=-kick*.45*(side<0?1:0)+pivot*.16+(foot.planted?0:Math.sin(foot.swing*Math.PI*2)*.14);leg.sole.rotation.x=leg.foot.rotation.x;
+      leg.surface.update([hx,hy,hz],knee,[fx,fy,fz]);
+      leg.foot.position.set(fx,fy,fz+.02);leg.sole.position.set(fx,fy,fz+.02);leg.foot.rotation.x=roll;leg.sole.rotation.x=leg.foot.rotation.x;
       // A planted sole keeps its world heading while the hips turn above it.
       // The lifted foot catches up during its next step; the rear heel drives a cross.
       leg.foot.rotation.y=leg.sole.rotation.y=foot.heading-root.rotation.y-pivot*.25;
