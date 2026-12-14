@@ -9,7 +9,7 @@ for(const [name,engine] of Object.entries({chromium,webkit})){
   const page=await browser.newPage({viewport:{width,height},hasTouch:true,isMobile:width<700});page.on('pageerror',e=>errors.push(e.message));
   await page.addInitScript(()=>localStorage.setItem('palace-welcomed-v1','yes'));
   await page.goto(origin+'/#/');const root=page.locator('.cosmos-intro .author-neon'),crowns=root.locator('.author-crowns'),wheel=root.locator('.author-wheel');
-  await wheel.locator('.author-star').first().waitFor();await wheel.locator('img').evaluateAll(imgs=>Promise.all(imgs.map(i=>{i.loading='eager';return i.decode();})));
+  await wheel.locator('.author-star').first().waitFor();await wheel.locator('img').evaluateAll(imgs=>Promise.all(imgs.map(i=>{if(!i.getAttribute('src')&&i.dataset.portraitSrc)i.src=i.dataset.portraitSrc;i.loading='eager';return i.decode();})));
   await page.evaluate(()=>document.fonts.ready);
   assert.equal(await root.locator('[data-crown-portrait]').count(),2);assert.equal(await wheel.locator('.author-star').count(),22);
   const crownBounds=await crowns.boundingBox(),trackBounds=await wheel.locator('.author-constellation-cast').boundingBox();assert(crownBounds.y+crownBounds.height<=trackBounds.y,'the two crowns sit atop the orbit');assert(await crowns.evaluate(e=>e.closest('.author-wheel')!==null));
@@ -43,7 +43,7 @@ for(const [name,engine] of Object.entries({chromium,webkit})){
   await page.keyboard.press('Escape');assert(await opener.evaluate(e=>e===document.activeElement));
   if(width===390){
    const alpha=await wheel.locator('[data-portrait-cutout] img').evaluateAll(async imgs=>Promise.all(imgs.map(async img=>{
-    img.loading="eager";await img.decode();const canvas=document.createElement('canvas');canvas.width=img.naturalWidth;canvas.height=img.naturalHeight;const ctx=canvas.getContext('2d');ctx.drawImage(img,0,0);const d=ctx.getImageData(0,0,canvas.width,canvas.height).data;let clear=0;for(let j=3;j<d.length;j+=4)clear+=d[j]===0;
+    if(!img.getAttribute("src")&&img.dataset.portraitSrc)img.src=img.dataset.portraitSrc;img.loading="eager";await img.decode();const canvas=document.createElement('canvas');canvas.width=img.naturalWidth;canvas.height=img.naturalHeight;const ctx=canvas.getContext('2d');ctx.drawImage(img,0,0);const d=ctx.getImageData(0,0,canvas.width,canvas.height).data;let clear=0;for(let j=3;j<d.length;j+=4)clear+=d[j]===0;
     const css=getComputedStyle(img);return{src:img.src.split('/').pop(),clear:clear/(d.length/4),corners:[d[3],d[canvas.width*4-1],d[d.length-canvas.width*4+3],d[d.length-1]],filter:css.filter,mask:css.maskImage,blend:css.mixBlendMode};
    })));
    assert.equal(alpha.length,15);for(const a of alpha){assert(a.clear>.2,`${a.src}: transparent background`);assert(a.corners.every(v=>v<=1),`${a.src}: no opaque corner`);assert.equal(a.filter,'none');assert.equal(a.mask,'none');assert.equal(a.blend,'normal');}

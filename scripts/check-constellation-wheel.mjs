@@ -17,7 +17,7 @@ try {
    const root=page.locator(prefix+' .author-neon');
    if(prefix==='.cosmos-intro') { await page.keyboard.press('Escape'); await page.reload(); }
    await root.waitFor();
-   await root.locator('img').evaluateAll(images=>Promise.all(images.map(i=>{i.loading="eager";return i.decode();})));
+   await root.locator('img').evaluateAll(images=>Promise.all(images.map(i=>{if(!i.getAttribute("src")&&i.dataset.portraitSrc)i.src=i.dataset.portraitSrc;i.loading="eager";return i.decode();})));
    const wheel=root.locator('.author-wheel'), next=wheel.getByRole('button',{name:'Next constellation portrait'}), prev=wheel.getByRole('button',{name:'Previous constellation portrait'});
    const nextBounds=await next.boundingBox();
    assert(nextBounds.width>=44 && nextBounds.height>=44, 'next portrait must retain a 44px tap target');

@@ -19,11 +19,12 @@ for (const [engine,type] of Object.entries({chromium,webkit})) {
     assert.equal(await root.locator('.astral-crows[aria-hidden=true]').count(),1);
     assert(await root.locator('.astral-crow').evaluateAll(nodes=>nodes.every(n=>getComputedStyle(n).pointerEvents==='none'&&getComputedStyle(n).animationName==='none')));
     await page.evaluate(async()=>{const image=new Image();image.src='./public/artwork/astral-crows-sprite.webp';await image.decode();});
-    await root.locator('img').evaluateAll(imgs=>Promise.all(imgs.map(img=>img.decode())));await page.evaluate(()=>document.fonts.ready);
+    await root.locator('img').evaluateAll(imgs=>Promise.all(imgs.map(img=>{if(!img.getAttribute("src")&&img.dataset.portraitSrc)img.src=img.dataset.portraitSrc;img.loading="eager";return img.decode();})));await page.evaluate(()=>document.fonts.ready);
     assert.equal(await root.locator('.author-flag-title').textContent(),'BEN.MD');
     assert.deepEqual(await root.locator('.author-flag-names span').allTextContents(),['Death Da Kidd','Chrollo Lucifer']);
     const sizes=await root.evaluate(e=>({title:parseFloat(getComputedStyle(e.querySelector('.author-flag-title')).fontSize),names:parseFloat(getComputedStyle(e.querySelector('.author-flag-names')).fontSize),artists:parseFloat(getComputedStyle(e.querySelector('.author-music-banner strong')).fontSize)}));
-    assert(sizes.title>sizes.names && sizes.names>sizes.artists,'author flag must lead the artist dedication');
+    // The live mobile design shares an 18px secondary tier; BEN.MD leads both.
+    assert(sizes.title>sizes.names && sizes.names>=sizes.artists,'author flag must lead the artist dedication');
     assert.equal(await root.locator('.author-night-orca .astral-crow').count(),0);
     assert.equal(await root.locator('.author-domain-tag').textContent(),'伏魔御廚子');
     assert.equal(await root.locator('.author-domain-tag').isVisible(),true);

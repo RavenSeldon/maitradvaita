@@ -1,3 +1,49 @@
+## 14 December 2026 · Lighter mobile constellation loading (Codex)
+
+Ben asked to make the live site “only better” under their existing publishing
+approval. The carousel now loads its nearby arc first: five portraits on phones,
+seven on desktop. The crowned pair and active Itachi remain immediate. Distant
+faces load as the wheel turns or a character is selected; gallery thumbnails load
+when visible. All 22 characters and the original full-resolution assets remain.
+
+A delayed face keeps its frame and name, with a loading status; failed artwork
+reports unavailable without blocking navigation. Image listeners and thumbnail
+observers are released on route exit. No portrait filters, alpha, layout, dojo
+rules or artwork were changed.
+
+Fresh mobile checks measured initial artwork at 3,582,271 bytes versus 9,667,601
+bytes on the prior live release (about 63% less). This measures initial artwork
+transfer, not a claimed page-load-time improvement; browsing eventually fetches
+additional original assets. Chromium/WebKit checks cover delayed/failed requests,
+all 22 selections, first/return visits, desktop preload radius, enlargement and
+route re-entry. Full carousel drag/twist, keyboard, portrait viewer, comet travel,
+Stillness/reduced motion and NENOCLOCK synchronization pass. Build and 247 unit
+tests pass. Logs and screenshots: /private/tmp/portrait-loading-*.
+
+The older mobile typography assertion expected unequal secondary text sizes;
+360px live and preview both use 32px BEN.MD with 18px names/artists. Updated the
+check to preserve that existing hierarchy; no typography change was made.
+
+Publishing is authorized. Verify the exact Pages release and live loading behavior
+before marking this pass deployed.
+
+## 14 December 2026 · Orbiting comet and fluid recovery live (Codex)
+
+Published **c9ce31e5a70a25f94505301f363c0796914a2551** to origin/main with Ben's
+“keep pushing” authorization and requested orbiting red light. Pages run
+**49295294453** completed successfully:
+https://github.com/RavenSeldon/maitradvaita/actions/runs/49295294453 .
+Live red-comet.js, constellation-wheel.js, dojo-motion.js and dojo-rig.js match this
+release byte-for-byte. Live Chromium/WebKit comet travel, motion toggle, reduced
+motion, modal/offscreen pause, touch-through and NENOCLOCK synchronization passed.
+Live full 3D bout, pause/resume, blur, context-loss fallback and route re-entry passed.
+The three clean portrait assets remain intact. 247 unit tests and build passed.
+
+Visible motion respects Stillness: the new 44px comet icon next to portrait enlargement
+can enable the existing shared motion preference; OS reduced motion remains honored.
+No further application changes remain unpublished after this release. This confirmation
+note is local only. Logs: /private/tmp/comet-release-{deploy,live,clock,live-dojo}.log.
+
 ## 14 December 2026 · Orbiting red light and recovery refinement approved (Codex)
 
 After the verified 4e617c9 release, Ben requested “keep pushing”, then specifically

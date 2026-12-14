@@ -9,7 +9,7 @@ for(const [name,engine] of Object.entries({chromium,webkit})){
   const page=await browser.newPage({viewport:{width:390,height:844},hasTouch:true,isMobile:true});page.on('pageerror',e=>errors.push(e.message));
   await page.addInitScript(()=>localStorage.setItem('palace-welcomed-v1','yes'));
   await page.goto(origin+'/#/');const root=page.locator('.cosmos-intro .author-neon'),wheel=root.locator('.author-wheel'),flight=wheel.locator('.author-comet-flight');
-  await wheel.waitFor();await root.locator('img').evaluateAll(images=>Promise.all(images.map(i=>{i.loading='eager';return i.decode();})));await page.evaluate(()=>document.fonts.ready);
+  await wheel.waitFor();await root.locator('img').evaluateAll(images=>Promise.all(images.map(i=>{if(!i.getAttribute('src')&&i.dataset.portraitSrc)i.src=i.dataset.portraitSrc;i.loading='eager';return i.decode();})));await page.evaluate(()=>document.fonts.ready);
   assert.equal(await wheel.locator('.author-comet').getAttribute('aria-hidden'),'true');
   assert.equal(await wheel.locator('.author-comet').evaluate(e=>getComputedStyle(e).pointerEvents),'none');
   assert.equal(await flight.evaluate(e=>getComputedStyle(e).animationName),'none');

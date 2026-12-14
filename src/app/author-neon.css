@@ -786,3 +786,10 @@ body.still .author-comet-orbit path { animation:none; }
 @keyframes comet-orbit-head { from { stroke-dashoffset:-16.2; } to { stroke-dashoffset:-116.2; } }
 @media(prefers-reduced-motion:reduce) { .author-comet-orbit path { animation:none!important; } }
 @media(forced-colors:active) { .author-comet-orbit { display:none; } .author-wheel-motion { color:ButtonText; border-color:ButtonText; background:Canvas; } }
+
+
+/* Reserve the existing frame while a newly selected distant portrait arrives. */
+.author-wheel.wheel-ready .author-star[data-portrait-state=loading] img { opacity:0; }
+.author-wheel.wheel-ready .author-star[data-wheel-position=active][data-portrait-state=loading]::after,
+.author-wheel.wheel-ready .author-star[data-wheel-position=active][data-portrait-state=error]::after { content:'Loading portrait…'; position:absolute; top:42%; left:0; width:100%; color:#e1d6e9; font:10px/1.5 var(--hud); text-align:center; }
+.author-wheel.wheel-ready .author-star[data-wheel-position=active][data-portrait-state=error]::after { content:'Portrait unavailable'; }

@@ -26,7 +26,7 @@ try {
       const portraits=root.locator('.author-star img');
       assert.equal(await portraits.count(),22);
       for(const portrait of await portraits.all()) {
-        await portrait.evaluate(img=>img.decode());
+        await portrait.evaluate(img=>{if(!img.getAttribute("src")&&img.dataset.portraitSrc)img.src=img.dataset.portraitSrc;img.loading="eager";return img.decode();});
         assert(await portrait.evaluate(img=>img.naturalWidth>300 && getComputedStyle(img).opacity==='1'));
         assert.equal(await portrait.evaluate(img=>getComputedStyle(img).animationName),'none');
       }

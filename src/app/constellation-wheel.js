@@ -1,4 +1,4 @@
-// Hand-driven portrait orbit. No autoplay, inertia timer or network work.
+// Hand-driven portrait orbit with nearby artwork preloading. No autoplay or inertia timer.
 export function mountConstellationWheel(root) {
   if (!root) return { destroy() {} };
   const lifetime = new AbortController(), options = { signal: lifetime.signal };
@@ -7,6 +7,25 @@ export function mountConstellationWheel(root) {
   const all = [...track.querySelectorAll('.author-star')];
   const author = all.find(figure => figure.classList.contains('author-star-central'));
   const slides = [author, ...all.filter(figure => figure !== author)];
+  function loadImage(image,priority='low'){
+    if(!image.hasAttribute('src')&&image.dataset.portraitSrc){
+      image.loading='eager';image.fetchPriority=priority;image.src=image.dataset.portraitSrc;
+    }
+  }
+  for(const slide of slides){
+    const image=slide.querySelector('img');
+    const settled=()=>{slide.dataset.portraitState=image.naturalWidth?'ready':'error';slide.setAttribute('aria-busy','false');};
+    image.addEventListener('load',settled,options);image.addEventListener('error',settled,options);
+    if(image.complete&&image.naturalWidth)settled();
+  }
+  function loadSlide(slide,priority='low'){
+    const image=slide.querySelector('img');
+    const settled=image.hasAttribute('src')&&image.complete;
+    slide.dataset.portraitState=settled?(image.naturalWidth?'ready':'error'):'loading';
+    slide.setAttribute('aria-busy',String(!settled));
+    loadImage(image,priority);
+    return image;
+  }
   const names = slides.map(slide => slide === author ? 'Itachi · Author' : slide.querySelector('figcaption strong').textContent.trim().replace(/ · Author lore$/, ''));
   const status = root.querySelector('.author-wheel-status'), dial = root.querySelector('[data-wheel-dial]');
   const choice=root.querySelector('[data-wheel-choice]');
@@ -33,11 +52,13 @@ export function mountConstellationWheel(root) {
   const thumbnails=slides.map((slide,i)=>{
     const button=document.createElement('button');button.type='button';button.dataset.portraitSelect=String(i);
     button.setAttribute('aria-label',`View ${names[i]} portrait`);button.setAttribute('aria-pressed','false');button.title=names[i];
-    const image=slide.querySelector('img').cloneNode();image.alt='';image.draggable=false;image.width=44;image.height=44;
+    const image=slide.querySelector('img').cloneNode();image.alt='';image.draggable=false;image.width=44;image.height=44;image.loading='lazy';image.removeAttribute('fetchpriority');
     button.append(image);strip.append(button);return button;
   });
+  const thumbObserver=new IntersectionObserver(entries=>{for(const entry of entries)if(entry.isIntersecting){loadImage(entry.target);thumbObserver.unobserve(entry.target);}}, {root:strip,rootMargin:'0px 100px'});
+  thumbnails.forEach(button=>thumbObserver.observe(button.querySelector('img')));
   function refreshFocus(){
-    const source=slides[index].querySelector('img'),img=focus.querySelector('img');
+    const source=loadSlide(slides[index],'high'),img=focus.querySelector('img');
     img.src=source.src;img.alt=source.alt;focus.dataset.cutout=String(slides[index].hasAttribute('data-portrait-cutout'));
     focus.dataset.framing=slides[index].classList.contains('author-star-beyond-netero')?'wide':slides[index].classList.contains('author-star-chrollo')?'chrollo':'portrait';
     focus.querySelector('figcaption').textContent=slides[index].querySelector('figcaption strong').textContent;
@@ -87,6 +108,8 @@ export function mountConstellationWheel(root) {
       // Keep the visible arc spacious even as more portraits join the roster.
       const angle = offset * Math.PI * 2 / 11, distance = Math.abs(offset);
       const shown = distance < (mobile.matches ? 1.65 : 2.65);
+      // Preload beyond the visible arc so dragging has the next face ready.
+      if(distance<=(mobile.matches?2:3))loadSlide(slide,distance<.5?'high':'low');
       slide.style.setProperty('--orbit-x', `${Math.sin(angle) * width * (mobile.matches ? 1.25 : .40)}px`);
       slide.style.setProperty('--orbit-y', `${(1 - Math.cos(angle)) * (mobile.matches ? 14 : -55)}px`);
       slide.style.setProperty('--orbit-scale', Math.max(.40, 1 - distance * (mobile.matches ? .30 : .19)));
@@ -187,5 +210,5 @@ export function mountConstellationWheel(root) {
   document.addEventListener('visibilitychange',()=>{ if(document.hidden) finish(true);root.dataset.pageVisible=String(!document.hidden); },options);
   announce();refreshFocus();
   const jump=requested&&initial>0?requestAnimationFrame(()=>root.scrollIntoView({block:'center',behavior:'instant'})):null;
-  return { destroy() { cancelAnimationFrame(resizeFrame);if(jump!==null)cancelAnimationFrame(jump);finish(true); lifetime.abort(); observer.disconnect(); cometVisibility.disconnect(); if(focus.open)focus.close();focus.remove(); } };
+  return { destroy() { cancelAnimationFrame(resizeFrame);if(jump!==null)cancelAnimationFrame(jump);finish(true); lifetime.abort(); observer.disconnect(); thumbObserver.disconnect(); cometVisibility.disconnect(); if(focus.open)focus.close();focus.remove(); } };
 }

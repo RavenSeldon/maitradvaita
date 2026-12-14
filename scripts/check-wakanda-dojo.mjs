@@ -51,7 +51,7 @@ try {
  }
  await page.goto(origin+'/#/'); await page.locator('.author-hel-point').waitFor();
  await page.setViewportSize({width:390,height:844});
- await page.locator('.author-neon img').evaluateAll(images=>Promise.all(images.map(i=>i.decode())));
+ await page.locator('.author-neon img').evaluateAll(images=>Promise.all(images.map(i=>{if(!i.getAttribute("src")&&i.dataset.portraitSrc)i.src=i.dataset.portraitSrc;i.loading="eager";return i.decode();})));
  await page.screenshot({path:join(shots,'neon-home-390.png')});
  assert.equal(await spark.evaluate(e=>getComputedStyle(e).animationName),'dojo-starlight');
  await page.emulateMedia({reducedMotion:'reduce'});
