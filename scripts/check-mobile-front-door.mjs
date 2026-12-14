@@ -16,10 +16,17 @@ for (const [engine,type] of Object.entries({chromium,webkit})) {
     if(prefix==='.cosmos-intro'){await page.keyboard.press('Escape');await page.reload();}
     const root=page.locator(prefix+' .author-neon');await root.waitFor();
     assert.equal(await root.locator('.astral-crow').count(),22);
-    assert.equal(await root.locator('.astral-crows[aria-hidden=true]').count(),2);
+    assert.equal(await root.locator('.astral-crows[aria-hidden=true]').count(),1);
     assert(await root.locator('.astral-crow').evaluateAll(nodes=>nodes.every(n=>getComputedStyle(n).pointerEvents==='none'&&getComputedStyle(n).animationName==='none')));
     await page.evaluate(async()=>{const image=new Image();image.src='./public/artwork/astral-crows-sprite.webp';await image.decode();});
     await root.locator('img').evaluateAll(imgs=>Promise.all(imgs.map(img=>img.decode())));await page.evaluate(()=>document.fonts.ready);
+    assert.equal(await root.locator('.author-flag-title').textContent(),'BEN.MD');
+    assert.deepEqual(await root.locator('.author-flag-names span').allTextContents(),['Death Da Kidd','Chrollo Lucifer']);
+    const sizes=await root.evaluate(e=>({title:parseFloat(getComputedStyle(e.querySelector('.author-flag-title')).fontSize),names:parseFloat(getComputedStyle(e.querySelector('.author-flag-names')).fontSize),artists:parseFloat(getComputedStyle(e.querySelector('.author-music-banner strong')).fontSize)}));
+    assert(sizes.title>sizes.names && sizes.names>sizes.artists,'author flag must lead the artist dedication');
+    assert.equal(await root.locator('.author-night-orca .astral-crow').count(),0);
+    assert.equal(await root.locator('.author-constellation-cast .astral-crow').count(),22);
+    assert.equal(await root.locator('.author-dojo-gateway').getAttribute('href'),'#/node/motif-nirvana');
     const next=root.getByRole('button',{name:'Next anime portrait'});
     const box=await next.boundingBox();assert(box.width>=44 && box.height>=44,`${engine} ${width} ${prefix}: small tap target ${JSON.stringify(box)}`);
     const artists=await root.locator('.author-music-banner strong').allTextContents();assert.deepEqual(artists,['FKA twigs','Esdeekid','Z3than']);

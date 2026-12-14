@@ -84,3 +84,7 @@
 /* Outrank the workspace’s generic page heading scale. */
 .wakanda-hero .wakanda-intro h1 { font-size:clamp(24px,3vw,42px); line-height:1.45; }
 @media(max-width:760px) { .wakanda-hero .wakanda-intro h1 { font-size:clamp(18px,5.3vw,26px); } }
+
+/* A precise, angled edge connects the author flag to the practice room. */
+.fermi-actions button { border-radius:0; clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,8px 100%,0 calc(100% - 8px)); }
+.fermi-actions button:focus-visible { clip-path:none; }

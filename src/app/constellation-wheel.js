@@ -8,10 +8,10 @@ export function mountConstellationWheel(root) {
   const all = [...track.querySelectorAll('.author-star')];
   const author = all.find(figure => figure.classList.contains('author-star-central'));
   const slides = [author, ...all.filter(figure => figure !== author)];
-  const names = ['Itachi · Author', 'Chrollo', 'Gojo', 'Eren', 'Tanjiro', 'Urek', 'Beyond Netero'];
+  const names = ['Itachi · Author', 'Chrollo Lucifer', 'Gojo', 'Eren', 'Tanjiro', 'Urek', 'Beyond Netero'];
   const status = root.querySelector('.author-wheel-status');
   const dots = [...root.querySelectorAll('.author-wheel-dots i')];
-  let index = 0, gesture = null;
+  let index = 0, rotation = -25, gesture = null;
   function paint() {
     root.classList.toggle('wheel-ready', mobile.matches);
     if (mobile.matches) root.setAttribute('aria-roledescription', 'carousel');
@@ -33,9 +33,11 @@ export function mountConstellationWheel(root) {
     });
     status.textContent = `${index + 1} / ${slides.length} · ${names[index]}`;
     root.dataset.wheelIndex = index;
+    root.style.setProperty('--wheel-angle', `${rotation}deg`);
   }
   function turn(next) {
     if (!mobile.matches) return;
+    rotation += (next - index) * 360 / slides.length;
     index = (next + slides.length) % slides.length;
     paint();
   }

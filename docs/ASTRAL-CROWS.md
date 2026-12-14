@@ -5,8 +5,8 @@ Original crow artwork was generated with the built-in OpenAI image-generation to
 with transparency enabled. This is fictional art, not an astronomical claim.
 
 `public/artwork/astral-crows-sprite.webp` contains four flight poses. The shared entrance
-and home each arrange 22 decorative birds: ten around the portraits, twelve around
-the Orca. Mobile uses dedicated positions; no additional layout height or animation.
+and home each arrange 22 decorative birds around the anime portraits. Ben’s later
+instruction explicitly cleared all crows from the Orca. Mobile uses dedicated positions; the flock adds no layout height or animation.
 The flock cannot receive pointer events and is hidden from assistive technology and
 forced-colors mode. All foreground text and controls remain independent.
 

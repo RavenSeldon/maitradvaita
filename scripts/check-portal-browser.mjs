@@ -36,9 +36,9 @@ try {
   assert.equal(await p.locator('body').evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(0, 0, 0)');
   assert.equal(await p.locator('body').evaluate(e=>getComputedStyle(e,'::before').backgroundImage),'none');
   assert.equal(await p.locator('#main').evaluate(e=>!!e.closest('[inert]')),true);
-  await p.locator('.threshold .author-hel-point').focus();await p.keyboard.press('Shift+Tab');
+  await p.locator('.threshold .author-dojo-gateway').focus();await p.keyboard.press('Shift+Tab');
   assert.equal(await p.evaluate(()=>document.activeElement.className),'portal-mouth');
-  await p.keyboard.press('Tab');assert.equal(await p.evaluate(()=>document.activeElement.classList.contains('author-hel-point')),true);
+  await p.keyboard.press('Tab');assert.equal(await p.evaluate(()=>document.activeElement.classList.contains('author-dojo-gateway')),true);
   await p.locator('.threshold-primary[data-knock]').focus();
   // Closing during the crossing must cancel delayed focus/DOM work.
   await p.keyboard.press('Enter');await p.keyboard.press('Escape');await p.waitForTimeout(1700);
@@ -46,7 +46,7 @@ try {
   await reopen(p);await p.locator('[data-threshold-wander]').click();
   await p.locator('.threshold-street a').focus();await p.keyboard.press('Tab');
   assert.equal(await p.evaluate(()=>document.activeElement.hasAttribute('data-threshold-strive')),true,'street link participates in focus order');
-  await p.locator('.threshold .author-hel-point').focus();await p.keyboard.press('Shift+Tab');
+  await p.locator('.threshold .author-dojo-gateway').focus();await p.keyboard.press('Shift+Tab');
   assert.equal(await p.evaluate(()=>document.activeElement.hasAttribute('data-threshold-drift')),true,'street focus stays contained');
   await p.locator('[data-threshold-turn]').click();await p.locator('.portal-mouth').click();
   await p.locator('.threshold-answer').waitFor({state:'visible'});await p.waitForTimeout(750);

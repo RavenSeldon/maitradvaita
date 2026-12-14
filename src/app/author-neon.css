@@ -181,7 +181,7 @@ body { font-optical-sizing: auto; }
  .author-neon .author-music-banner p { font-size:10px; letter-spacing:.08em; margin-top:4px; }
  .author-wheel.wheel-ready { position:relative; }
  .wheel-ready .author-constellation-cast { position:relative; display:block; height:220px; overflow:hidden; touch-action:pan-y pinch-zoom; user-select:none; isolation:isolate; }
- .wheel-ready .author-constellation-cast::before { content:''; position:absolute; pointer-events:none; width:200px; height:200px; left:50%; top:3px; transform:translateX(-50%) rotate(-25deg); border:1px solid #8e98c633; border-radius:50%; box-shadow:0 0 0 14px #818bc507; }
+ .wheel-ready .author-constellation-cast::before { content:''; position:absolute; pointer-events:none; width:200px; height:200px; left:50%; top:3px; transform:translateX(-50%) rotate(var(--wheel-angle,-25deg)); transition:transform 650ms cubic-bezier(.2,.8,.2,1); border:1px solid #8e98c633; border-radius:50%; box-shadow:0 0 0 14px #818bc507; }
  .wheel-ready .author-star { position:absolute; left:50%; top:0; width:72%; margin:0; transform:translateX(calc(-50% + var(--wheel-offset) * 92%)) scale(.6); opacity:.3; transition:transform 240ms ease, opacity 240ms ease; }
  .wheel-ready .author-star[data-wheel-position=active] { transform:translateX(-50%) scale(1); opacity:1; z-index:1; }
  .wheel-ready .author-star[data-wheel-position=far] { visibility:hidden; }
@@ -288,7 +288,7 @@ body.still .wheel-ready .author-star { transition:none; }
 .author-night-orca figcaption { color:#b9cbd5; }
 @media(max-width:700px) {
  .wheel-ready .author-star[data-wheel-position=near] { opacity:.16; }
- .wheel-ready .author-constellation-cast::after { content:''; position:absolute; pointer-events:none; left:50%; top:9px; width:218px; height:184px; transform:translateX(-50%) rotate(27deg); border:1px solid #a4c8df24; border-radius:50%; z-index:0; }
+ .wheel-ready .author-constellation-cast::after { content:''; position:absolute; pointer-events:none; left:50%; top:9px; width:218px; height:184px; transform:translateX(-50%) rotate(calc(2deg - var(--wheel-angle,-25deg))); transition:transform 650ms cubic-bezier(.2,.8,.2,1); border:1px solid #a4c8df24; border-radius:50%; z-index:0; }
  .author-tide-lines { opacity:.18; }
  .author-wheel-hint { color:#c2d9e1; letter-spacing:.14em; }
 }
@@ -306,12 +306,44 @@ body.still .wheel-ready .author-star { transition:none; }
 .crow-pose-3 { background-position:100% 100%; }
 .author-night-orca { position:relative; isolation:isolate; }
 .author-night-orca > img,.author-night-orca > figcaption { position:relative; z-index:1; }
-.author-night-orca .astral-crows { bottom:24px; }
+
 @media(min-width:701px) {
  .astral-crow { width:calc(var(--crow-width) * 1.3); }
- .astral-crows-sea .astral-crow { width:calc(var(--crow-width) * 1.55); }
+
 }
 @media(max-width:700px) {
  .astral-crow { left:var(--crow-mx); top:var(--crow-my); }
 }
 @media(forced-colors:active) { .astral-crows { display:none; } }
+
+/* BEN.MD leads the flag; the artist dedication remains a distinct smaller voice. */
+.author-neon .author-flag-title { font-size:clamp(42px,5vw,64px); line-height:1.15; margin:12px 0 8px; letter-spacing:.035em; text-shadow:0 0 18px #c7b0f44d; }
+.author-flag-names { display:flex; justify-content:center; gap:16px 44px; flex-wrap:wrap; color:#e9e1f7; font:500 28px/1.25 var(--serif); margin:0 0 12px; }
+.author-dojo-subtitle a { color:#b6f0eb; text-decoration:none; border-bottom:1px solid #9bd5df55; padding:8px 0; }
+.author-dojo-subtitle a:hover { color:#fff; border-color:#d4b7ff; text-shadow:0 0 12px #bf92ff70; }
+.author-dojo-subtitle a:focus-visible { outline:2px solid #b9ecf6; outline-offset:5px; }
+.author-music-banner strong { font-size:22px; }
+.author-music-banner > div { align-items:baseline; gap:4px 18px; }
+.author-music-and { color:#aebdce; font:italic 14px/1.3 var(--serif); }
+@media(min-width:701px) {
+ .author-constellation-cast { background:radial-gradient(ellipse at 50% 43%,#523d7350,transparent 62%),radial-gradient(ellipse at 18% 52%,#1c648027,transparent 35%); }
+ .author-star img { filter:brightness(1.38) contrast(1.12) saturate(1.12) drop-shadow(0 0 7px #a68bdc55); }
+ .author-wheel { border-top:1px solid #b09adb25; padding-top:8px; }
+}
+@media(max-width:700px) {
+ .author-neon .author-flag-title { font-size:32px; line-height:1.1; margin:6px 0; }
+ .author-flag-names { font-size:18px; gap:6px 20px; margin-bottom:5px; }
+ .author-neon { gap:6px; }
+ .author-music-banner { padding:6px 5px; }
+ .author-music-banner > div { margin:2px 0; gap:2px 9px; }
+ .author-music-banner strong { font-size:16px; }
+ .author-music-and { font-size:12px; }
+ .author-neon .author-dojo-subtitle { font-size:8px; letter-spacing:.03em; }
+ .wheel-ready .author-star { transform:translateX(calc(-50% + var(--wheel-offset) * 92%)) scale(.6) rotate(calc(var(--wheel-offset) * 7deg)); }
+ .wheel-ready .author-star[data-wheel-position=active] { transform:translateX(-50%) scale(1) rotate(0deg); }
+ body.still .wheel-ready .author-constellation-cast::before,body.still .wheel-ready .author-constellation-cast::after { transition:none; }
+}
+@media(prefers-reduced-motion:reduce) {
+ .wheel-ready .author-constellation-cast::before,.wheel-ready .author-constellation-cast::after { transition:none; }
+}
+@media(forced-colors:active) { .author-dojo-subtitle a { color:LinkText; } .author-flag-names,.author-music-and { color:CanvasText; } }

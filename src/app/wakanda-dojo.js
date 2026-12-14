@@ -1,7 +1,7 @@
 import { dojoSong, mountDojoSong } from './dojo-song.js';
 export function wakandaDojoHero() {
   return `<header class="wakanda-hero" data-wakanda-dojo lang="en" translate="no">
-    <div class="wakanda-intro"><p class="wakanda-kicker">DIGIHALLA / EXPANSION X</p><h1>CyberWakanda <span>Dojo</span></h1>
+    <div class="wakanda-intro"><p class="wakanda-kicker">BEN.MD / DIGIHALLA / EXPANSION X</p><h1>CyberWakanda <span>Dojo</span></h1>
     <p class="wakanda-motto">Read the room. Move with intent.</p></div>
     <figure class="wakanda-mural"><img src="./public/artwork/wakanda-dojo-mural.webp" width="1536" height="1024" decoding="async" fetchpriority="high" alt="A violet-lit training hall: Sifu’s martial artist, a Wakandan panther monument, Gon and Killua, and Coco and Qifrey drawing a luminous spell circle."><figcaption><span>Sifu</span><span>Wakanda</span><span>Hunter × Hunter</span><span>Witch Hat Atelier</span></figcaption></figure>
     <section class="fermi-practice" aria-label="GOJOKUNA dash practice">

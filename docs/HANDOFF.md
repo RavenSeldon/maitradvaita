@@ -1,3 +1,30 @@
+## 13 December 2026 · BEN.MD author flag and connected dojo (Codex)
+
+Ben asked for BEN.MD, Death Da Kidd and Chrollo Lucifer as the central, larger text,
+above the smaller literal dedication to FKA twigs, Esdeekid and Z3than. BEN.MD now leads
+in Dune Rise, the two names sit below it, and the artist dedication follows. All names
+are selectable text. The clearly labelled CyberWakanda Dojo link opens the existing
+room; the room eyebrow now includes BEN.MD. Chrollo’s caption/status uses the full name.
+
+Ben explicitly requested zero crows around the Orca: all 22 are now around the anime
+carousel. No additional image asset. The mobile wheel’s two fine orbit rings turn with
+swipes/arrows; the portraits have a slight angled arrival. No autoplay; Stillness and
+reduced motion remove transitions. Desktop has stronger violet/cyan depth and portrait
+glow. The dojo retains its existing practice/save mechanics with angled control edges.
+NENOCLOCK remains the device-based local/Lagos/UTC display.
+
+Fixed an 8px mobile Orca/dock overlap introduced by the larger flag through compact
+spacing; full Orca clearance passes at 390 × 844. Build and whitespace checks pass.
+The five-size mobile matrix passes Chromium/WebKit with explicit name-size hierarchy,
+22 carousel crows and zero Orca crows. Wheel gestures, keyboard/wraparound, reduced
+motion, room controls/save continuity and full entrance focus/navigation regression
+pass. Focus expectations now use the new first doorway. First-visit doorway closure,
+650ms orbital transitions and Stillness/reduced-motion cancellation checked directly.
+Desktop and mobile screenshots inspected. No physical-phone certification claimed.
+
+Local preview http://127.0.0.1:4392/. This author-flag pass plus the previous visual
+refinement and crow artwork remain unpublished; production is still 8e3e6dc.
+
 ## 13 December 2026 · Astral crow flock (Codex)
 
 Ben requested many more astral crows and CyberWakanda Dojo mode. Added original generated
