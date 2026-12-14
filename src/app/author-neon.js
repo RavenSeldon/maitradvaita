@@ -7,5 +7,6 @@ export function authorNeon() {
     <div class="author-neon-symbols" role="img" aria-label="Ben Amuwo’s symbols: clown, infinity, United States flag, cross, black heart, disguised face, sparkles, eight ball, Om, rainbow, smiling devil.">${symbols.map(symbol => `<span aria-hidden="true">${symbol}</span>`).join('')}</div>
     <p class="author-neon-statement">I love <span>420</span></p>
     <div class="author-neon-dedications"><span>I love FKA twigs</span><span>I love Esdeekid</span><span>I love Z3than</span></div>
+    <p class="author-neon-signoff"><span>swerve...4raws</span><strong>SDZ</strong></p>
   </section>`;
 }

@@ -10,8 +10,11 @@ Ben then renewed the push request and added a giant **“I love 420”**, with e
 **Raven Twilight / Midnight Edition** styling and the exact lines **“I love FKA twigs”**,
 **“I love Esdeekid”** and **“I love Z3than”**. The final panel uses ivory/lilac serif type,
 a midnight ground, fine neon edges and selectable text. The symbol label remains separate
-so assistive technology can read the actual headline and dedications. All listed browser
-checks and the 227-test suite were repeated for this final version.
+so assistive technology can read the actual headline and dedications. Ben’s follow-up
+adds the exact sign-off **“swerve...4raws”** and **“SDZ”** below the love lines. The full
+227-test and portal checks passed for the Midnight styling; the subsequent sign-off
+passes the build and focused 1440/390/320px entrance/home visibility checks, with a
+320px screenshot inspected. Publication remains blocked pending explicit push approval.
 
 Prepared in an isolated checkout based on live `2e4da3c`, preserving the newer city work.
 The separate uncommitted NENOCLOCK/author/disco-ball draft remains in the original checkout
