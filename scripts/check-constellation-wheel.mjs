@@ -19,6 +19,8 @@ try {
    await root.waitFor();
    await root.locator('img').evaluateAll(images=>Promise.all(images.map(i=>i.decode())));
    const wheel=root.locator('.author-wheel'), next=wheel.getByRole('button',{name:'Next anime portrait'}), prev=wheel.getByRole('button',{name:'Previous anime portrait'});
+   const nextBounds=await next.boundingBox();
+   assert(nextBounds.width>=44 && nextBounds.height>=44, 'next portrait must retain a 44px tap target');
    assert.equal(await wheel.getAttribute('data-wheel-index'),'0');
    assert.equal(await wheel.locator('.author-star[aria-hidden=false]').count(),1);
    const name=()=>wheel.locator('[data-wheel-position=active] figcaption').textContent();

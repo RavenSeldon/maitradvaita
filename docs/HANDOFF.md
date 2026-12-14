@@ -1,3 +1,37 @@
+## 13 December 2026 · CyberWakanda Dojo, song and mobile polish (Codex)
+
+Ben specified the exact name **CyberWakanda Dojo**, a tighter Sifu-inspired layout,
+and YouTube video `PtvlmOsNV4E` (Frank Ocean — In My Room). Current destination names
+now match; the existing route, storage and historical reference names remain stable.
+The mural and compact practice panel sit side by side on desktop and stack on phones.
+A scoped Dune Rise heading fixes generic workspace typography overriding mobile sizing.
+The dash takes 300ms with motion enabled; Stillness/reduced motion remain immediate.
+
+The new song card loads YouTube only after a click, without autoplay. Loading it pauses
+native music; starting native music unloads it. Close restores focus, navigation removes
+the iframe, and the listening panel links to the room. Open on YouTube remains available.
+No song media was downloaded. See SOUNDTRACK.md and WAKANDA-DOJO.md for provenance.
+
+Ben’s follow-up requested all changes work neatly with the mobile sparkly anime wheel.
+Found and fixed arrows shrinking to about 40px in the narrow first-visit portal; they
+now retain 44px tap targets while the status label flexes. Seven portraits, violet/cyan
+ring, ten stars, artist banner, Orca and HEL doorway are retained. The 390px screenshots
+show the full Orca above the dock. Smaller screens scroll normally.
+
+Validation: 230 unit tests passed; final build passes with the existing 10 data warnings.
+Song integration checks pass consent/lifecycle, URL, focus, mutual audio exclusion,
+route cleanup and responsive layout using a controlled YouTube iframe fixture. This
+is not a claim of actual provider playback. Mobile front-door checks pass Chromium
+and WebKit at 320/360/390/412/430px: first and returning visits, all portrait taps,
+44px arrows, artist labels, sparkle visibility, HEL navigation, song card, no overflow
+or page errors. Mobile screenshots inspected in both engines. Existing wheel checks
+cover swipes, vertical scrolling, keyboard, resize, reduced motion and route re-entry.
+These are browser checks, not physical S23 certification.
+
+Local preview: http://127.0.0.1:4392/. No production publication or push attempted.
+Earlier automatic approval review requires explicit commit-specific production approval.
+Preserve the separate original checkout’s unfinished work.
+
 ## 13 December 2026 · Violet neon, HEL and Wakanda Dojo (Codex)
 
 Ben requested a stronger violet/cyan neon treatment, a deep-red HEL point and a

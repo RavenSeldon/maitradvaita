@@ -8,7 +8,7 @@ export function afterHours(visible) {
   const rooms = [
     { id: 'motif-stillpoint-dojo', title: 'Stillpoint Dojo', cue: 'Find your feet', line: 'Three vows. One earned release. Room to laugh.' },
     { id: 'motif-council-threshold', title: 'The Council', cue: 'A little friction', line: 'Bring a thought. See what survives.' },
-    { id: 'motif-nirvana', title: 'Wakanda Dojo', cue: 'Leave it on the table', line: 'Water, witness, passage. Choose what you carry.' },
+    { id: 'motif-nirvana', title: 'CyberWakanda Dojo', cue: 'Leave it on the table', line: 'Water, witness, passage. Choose what you carry.' },
   ].filter(room => visible.nodes.some(n => n.id === room.id));
   if (!rooms.length) return '';
   const links = rooms.map(room => ({ ...room, href: `#/node/${room.id}` }));

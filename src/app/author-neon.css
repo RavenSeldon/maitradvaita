@@ -192,9 +192,9 @@ body { font-optical-sizing: auto; }
  .wheel-ready .author-star-central figcaption small { font-size:8px; }
  .wheel-ready .author-star-beyond-netero img { width:180px; }
  .wheel-ready .author-wheel-controls { display:flex; justify-content:center; align-items:center; gap:12px; min-height:44px; }
- .author-wheel-controls button { width:44px; height:44px; border:1px solid #9aabc538; border-radius:50%; background:#080a13; color:#e0e5f1; font:20px/1 var(--hud); }
+ .author-wheel-controls button { flex:0 0 44px; width:44px; height:44px; border:1px solid #9aabc538; border-radius:50%; background:#080a13; color:#e0e5f1; font:20px/1 var(--hud); }
  .author-wheel-controls button:focus-visible { outline:2px solid #c9c2ed; outline-offset:3px; }
- .author-wheel-controls > div { width:190px; text-align:center; }
+ .author-wheel-controls > div { flex:0 1 190px; min-width:0; text-align:center; }
  .author-wheel-status { color:#c7cedd; font:9px/1.6 var(--hud); }
  .author-wheel-dots { display:flex; justify-content:center; gap:8px; margin-top:6px; }
  .author-wheel-dots i { width:3px; height:3px; border-radius:50%; background:#596475; }

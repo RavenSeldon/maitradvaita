@@ -94,7 +94,10 @@ export function mountSoundtrack(manifest) {
   for (const [i, track] of manifest.tracks.entries()) {
     const option = document.createElement('option'); option.value = i; option.textContent = `${String(i + 1).padStart(2, '0')} · ${track.title}`; choices.append(option);
   }
+  let wasPlaying = false;
   player.subscribe(s => {
+    if (s.playing && !wasPlaying) document.dispatchEvent(new Event('palace-soundtrack-play'));
+    wasPlaying = s.playing;
     toggle.disabled = !s.count;
     toggle.setAttribute('aria-pressed', String(s.playing));
     toggle.setAttribute('aria-label', s.pending ? 'Cancel music loading' : s.playing ? 'Pause background music' : 'Play background music');
@@ -120,6 +123,7 @@ export function mountSoundtrack(manifest) {
   open.addEventListener('click', () => { panel.hidden = !panel.hidden; open.setAttribute('aria-expanded', String(!panel.hidden)); });
   function close() { panel.hidden = true; open.setAttribute('aria-expanded', 'false'); }
   $('music-close').addEventListener('click', () => { close(); open.focus(); });
+  panel.querySelector('.dojo-song-shortcut')?.addEventListener('click', close);
   document.addEventListener('click', e => { if (!e.target.closest('#music-panel, .music-controls')) close(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !panel.hidden) { close(); open.focus(); } });
   addEventListener('pagehide', player.save);

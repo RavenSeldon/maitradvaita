@@ -1,13 +1,13 @@
-# Wakanda Dojo · DIGIHALLA
+# CyberWakanda Dojo · DIGIHALLA
 
 Source: Ben’s direct requests on 13 December 2026. They asked for violet neon and
 sparkles, a deep-red point named HEL, sharper Wakandadojo architecture, and clarified
-that the room formerly named Nirvana should become **Wakanda Dojo**. DIGIHALLA labels
+that the room formerly named Nirvana should become **CyberWakanda Dojo**. DIGIHALLA labels
 the fictional hall. The existing `#/node/motif-nirvana` route, node ID and session
 storage key remain stable so saved links and choices continue working. Historical
 citations and references to the Buddhist concept retain their original wording.
 The room title, encounter, Council doorway, expansions list, after-hours card and
-search record now use Wakanda Dojo. New lore translations remain machine drafts.
+search record now use CyberWakanda Dojo. New lore translations remain machine drafts.
 
 ## Visual direction
 
@@ -22,7 +22,7 @@ visible HTML labels. It is generated fan art, not official artwork or an endorse
 The reading room’s existing 32 attributed reference links remain available.
 
 The original encounter’s choices, consequences and pocketed thoughts remain. The new
-copy, “Power with judgment. Curiosity with restraint.”, is original interface prose
+copy, “Read the room. Move with intent.”, is original interface prose
 in response to Ben’s request for discernment; it is not a quotation attributed to
 Mañjuśrī, Solomon or a fictional character.
 
@@ -30,10 +30,18 @@ Mañjuśrī, Solomon or a fictional character.
 
 A user-triggered dash moves one luminous marker through HEL → Fermi Point → Beyond
 and back. It is a fictional interface mechanic, not a physics simulation. Each press
-updates an accessible status. Normal motion uses a 440 ms Web Animation; Stillness
+updates an accessible status. Normal motion uses a 300 ms Web Animation; Stillness
 and reduced motion move immediately. The button is disabled during a dash. Enabling
 Stillness cancels the animation at its destination; route teardown cancels it and
 removes listeners. No autoplay, score, payment, remote service or persistent counter.
+
+## Layout and listening
+
+Desktop pairs the mural with a compact practice panel; phones stack them with a
+scoped Dune Rise title size that fits at 320px. The song card spans the room below.
+Ben’s selected Frank Ocean — In My Room loads through an opt-in YouTube embed; see
+[SOUNDTRACK.md](SOUNDTRACK.md). Loading it pauses native music. Starting native
+music closes the embed. Leaving the room removes it. No autoplay or media download.
 
 ## Artwork generation
 

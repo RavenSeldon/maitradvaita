@@ -18,7 +18,7 @@ try {
  await page.locator('.author-hel-point').click();
  const hero=page.locator('[data-wakanda-dojo]'), dash=page.locator('[data-gojokuna-dash]');
  await hero.waitFor();
- assert.equal(await page.locator('h1').textContent(),'Wakanda Dojo');
+ assert.equal(await page.locator('h1').textContent(),'CyberWakanda Dojo');
  await hero.locator('img').evaluate(i=>i.decode());
  for(const title of ['Sifu','Wakanda','Hunter × Hunter','Witch Hat Atelier'])assert((await hero.locator('figcaption').textContent()).includes(title));
  for(const index of [1,2,0]) {await dash.click();assert.equal(await hero.getAttribute('data-fermi-point'),String(index));assert.equal(await hero.locator('.fermi-orb').evaluate(e=>e.getAnimations().length),0);}

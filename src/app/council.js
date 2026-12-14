@@ -41,7 +41,7 @@ function beatHTML(b, c) {
   if (b.kind === 'eased') return '<p class="council-mark gain">Mastered where you once fell. The years weigh a little less.</p>';
   if (b.kind === 'cleared') return '<p class="council-mark">Everything you carried is set down. You leave young again. The wheel remembers.</p>';
   if (b.kind === 'gain') return `<p class="council-mark gain">Thought gained · ${esc(c.thoughts[b.thought].name)}</p>`;
-  if (b.kind === 'door') return `<p class="council-exit"><a href="${esc(b.href)}" data-council-through>Enter Wakanda Dojo <span aria-hidden="true">↗</span></a></p>`;
+  if (b.kind === 'door') return `<p class="council-exit"><a href="${esc(b.href)}" data-council-through>Enter CyberWakanda Dojo <span aria-hidden="true">↗</span></a></p>`;
   if (b.kind === 'you') return `<p class="council-you">${esc(b.text)}</p>`;
   return '';
 }
@@ -56,7 +56,7 @@ const plain = (b, c) => {
   if (b.kind === 'level') return `[LEVEL UP · ${(c.levels || []).find(x => x.id === b.level)?.name || ''}]`;
   if (b.kind === 'cleared') return '[Everything carried is set down.]';
   if (b.kind === 'gain') return `[Thought gained · ${c.thoughts[b.thought].name}]`;
-  if (b.kind === 'door') return '[The tenth door opens onto Wakanda Dojo.]';
+  if (b.kind === 'door') return '[The tenth door opens onto CyberWakanda Dojo.]';
   if (b.kind === 'you') return `> ${b.text}`;
   return '';
 };
@@ -97,7 +97,7 @@ function revealHTML(l) {
 
 export function councilPage(visible, id) {
   const c = councilFor(visible, id); if (!c) return '';
-  return `<section class="council" data-council="${esc(id)}" aria-label="${esc(c.title)}" lang="en" translate="no"><header class="council-heading"><p class="council-eyebrow">Expansion X · Wakanda Dojo · a playable door · †</p><h2>The Council at the <em>Threshold.</em></h2><p>${esc(c.intro)}</p></header><div class="council-stage"><figure class="council-picture"><div class="council-wheel-slot"></div><div class="council-plaque">${sigilIcon('schrodingers-civilization', 'council-sigil')}<span>Schrödinger’s<br><em>Civilization.</em></span></div><figcaption><span>Reflection · <b class="council-age"></b></span><span class="council-turns"></span></figcaption></figure><div class="council-script"><div class="council-log" aria-live="polite"></div><div class="council-choices" role="group" aria-label="What do you do?"></div></div><aside class="council-cabinet" aria-label="Thoughts you carry"></aside></div><footer class="council-footer"><button type="button" data-council-copy>Copy my supercut <span aria-hidden="true">↘</span></button><button type="button" data-council-reset>Begin again</button><button type="button" data-council-sound aria-pressed="false">Sound ○</button><span class="council-note" role="status"></span><span class="council-motto">Per Aspera, Ad Astra.</span></footer></section>`;
+  return `<section class="council" data-council="${esc(id)}" aria-label="${esc(c.title)}" lang="en" translate="no"><header class="council-heading"><p class="council-eyebrow">Expansion X · CyberWakanda Dojo · a playable door · †</p><h2>The Council at the <em>Threshold.</em></h2><p>${esc(c.intro)}</p></header><div class="council-stage"><figure class="council-picture"><div class="council-wheel-slot"></div><div class="council-plaque">${sigilIcon('schrodingers-civilization', 'council-sigil')}<span>Schrödinger’s<br><em>Civilization.</em></span></div><figcaption><span>Reflection · <b class="council-age"></b></span><span class="council-turns"></span></figcaption></figure><div class="council-script"><div class="council-log" aria-live="polite"></div><div class="council-choices" role="group" aria-label="What do you do?"></div></div><aside class="council-cabinet" aria-label="Thoughts you carry"></aside></div><footer class="council-footer"><button type="button" data-council-copy>Copy my supercut <span aria-hidden="true">↘</span></button><button type="button" data-council-reset>Begin again</button><button type="button" data-council-sound aria-pressed="false">Sound ○</button><span class="council-note" role="status"></span><span class="council-motto">Per Aspera, Ad Astra.</span></footer></section>`;
 }
 
 export function mountCouncil(visible, id) {
