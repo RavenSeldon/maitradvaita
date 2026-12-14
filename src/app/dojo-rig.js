@@ -1,3 +1,4 @@
+import { createTurnFlow } from '../../xi/3d/motion-flow.js';
 import * as THREE from '../../xi/vendor/three.min.js';
 import { createAnimeHead } from './dojo-character.js';
 import { createDojoPalette, createDojoInk } from './dojo-materials.js';
@@ -149,7 +150,7 @@ export function createDojoFighter(scene, rival=false) {
     foot:mesh(root,boot,shoe),sole:mesh(root,outsole,lining)
   }));
   legs.forEach(leg=>{leg.sole.name='contact-sole';leg.foot.rotation.order=leg.sole.rotation.order='YXZ';});
-  const footwork=createFootwork(),weightShift=createWeightShift(),dodgeFlow=createDodgeFlow(),strideFlow=createStrideFlow(),clothFlow=createClothFlow();
+  const turnFlow=createTurnFlow(),footwork=createFootwork(),weightShift=createWeightShift(),dodgeFlow=createDodgeFlow(),strideFlow=createStrideFlow(),clothFlow=createClothFlow();
   let smileBlend=0,dodgeSupport=0;
   const grin=head.getObjectByName('SDZ grin'),quietMouth=head.getObjectByName('quiet mouth'),lowerLip=head.getObjectByName('lower lip plane');
   let previousTime=null,hipLoad=0,counterBlend=0,guardBlend=0,evadeSideBlend=0,evadeForwardBlend=0,evadeUpperBlend=0,hurtBlend=0,movingBlend=0,extensionBlend=0,pelvisBlend=0,torsoBlend=0,returnBlend=0,coilBlend=0,kickBlend=0,sashTilt=.12,poseHand=-1,turnSign=1;
@@ -161,6 +162,7 @@ export function createDojoFighter(scene, rival=false) {
     smileBlend=blend(smileBlend,laugh?1:0,20);
     grin.visible=smileBlend>.05;grin.scale.y=Math.max(.05,smileBlend);
     quietMouth.visible=lowerLip.visible=!grin.visible;
+    const turn=turnFlow({time,yaw:root.rotation.y,reduced})*(!kata&&!dash&&!hurt?1-guardBlend:0);
     const evade=dodgeFlow({time,dash,heading:root.rotation.y,reduced});
     // A legal counter takes over the landing progressively. Carry the stored evade
     // direction through the ribs while the new support/strike brings the hips home.
@@ -225,6 +227,9 @@ export function createDojoFighter(scene, rival=false) {
     body.position.x+=Math.cos(body.rotation.y)*dodgeSupport*.075;
     body.position.z-=Math.sin(body.rotation.y)*dodgeSupport*.075;
     chest.rotation.set(.10+balance.pitch+hipLoad*.32+torso*.07+evadeUpperBlend*.10+evadeForwardBlend*.08+Math.abs(evadeForwardBlend)*.08-hurtBlend*.24-kick*.16,(rival?.16:-.20)*(1-torso*.7)+(coil*.30-torso*.38)*sign-balance.twist*.6-stride.twist*travel,balance.roll-evadeSideBlend*.24+ready.shift*.7);
+    // Ribs trail a change of direction; the gaze counters below. The planted
+    // feet and authored strike/guard/evade targets keep their existing ownership.
+    chest.rotation.y+=turn*.075;chest.rotation.z-=turn*.025;
     sashTilt=blend(sashTilt,.12+moving*Math.sin(cycle-.6)*.12+extension*.35+balance.pitch*.8,10);
     sash.rotation.x=reduced?.12:sashTilt;sash.rotation.z=reduced?0:-balance.roll*.6;
     const clothPose=clothFlow({time,pitch:balance.pitch*.45+extension*.12+evadeUpperBlend*.10+moving*.035,turn:-chest.rotation.y*.22,roll:-balance.roll*.3,reduced});

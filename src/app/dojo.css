@@ -179,3 +179,20 @@ body.dojo-active:has(.dojo[data-phase=playing]) .dojo-page,body.dojo-active:has(
  .dojo-controls kbd { display:none; }
  .dojo-actions button { min-height:44px; padding:6px 3px; font-size:10px; }
 }
+
+/* Folded-light training room: pearl edges and rose silk, with unchanged controls. */
+.dojo { --dojo-paper:#f0e5df; --dojo-mint:#c9dce5; --dojo-rust:#e4aab5; }
+.dojo-floor { border-color:#c6aaba44; border-top-color:#e3bcc8; background:linear-gradient(135deg,#140f19e8,#07080e); }
+.dojo-contract { background:linear-gradient(140deg,#17111be8,#08090e); border-color:#c6aaba3d; }
+.dojo-stage { border-color:#d6b4c24a; }
+.dojo-stamp { color:#e1bacb; border-color:#c6aaba5c; text-shadow:none; }
+.dojo-heading::after { background:radial-gradient(ellipse,#ad5b7f1c,transparent 68%); }
+.dojo-lineup>span[data-active=true] { color:#f0dce5; background:linear-gradient(110deg,#d694b023,transparent); box-shadow:inset 0 -2px #d5a4bc; }
+.dojo-lineup>span[data-active=true] small { color:#d5bdca; }
+.dojo-controls button,.dojo-transport button { border-color:#b59aaf55; background:#100e18; color:#e5dce7; }
+.dojo-controls button:active,.dojo-controls button[aria-pressed=true] { background:#e1bdcc; color:#17101b; border-color:#f2dce5; }
+.dojo .dojo-begin { background:#e5c9d4; border-color:#f2dce5; color:#1c131c; }
+.dojo .dojo-begin:hover:not(:disabled) { background:#f2dfe6; }
+.dojo-vow:has(input:checked) { border-color:#ddb1c3; background:#271724; }
+.dojo-readout { border-color:#c6aaba44; }
+.dojo-controls button:focus-visible,.dojo-transport button:focus-visible { outline:2px solid #e9c9da; outline-offset:3px; }

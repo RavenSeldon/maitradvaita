@@ -150,3 +150,17 @@ body.naughty .cutin-text strong { background: linear-gradient(90deg, #ff2a6d, #f
 /* Cyberdigital Disco: the dance toggle (♪ / X). */
 .hud-dance { min-width: 44px; padding-inline: .6rem; font-size: 1rem; }
 .hud-dance[aria-pressed="true"] { color: #07060d; background: linear-gradient(90deg, #ff2a6d, #f7ef6a, #7ef9ff); border-color: #f7ef6a; }
+
+/* Pearl / rose city surfaces; activity colours remain legible at a glance. */
+body.three-d .hud-duel { color:#eed7e4; border-color:#c6a6bd66; box-shadow:none; }
+body.three-d .three-buttons .btn.small { background:linear-gradient(145deg,#291b2bea,#090b16f2); box-shadow:inset 0 1px #f4dfea24,0 4px 14px #0006; }
+body.three-d .title-inner { border-color:#d7b4c75c; background:linear-gradient(145deg,#211425ee,#08090ff2); }
+@media(max-width:640px) {
+ body.three-d .hud-threads { white-space:nowrap; flex-shrink:0; padding:0 2px; font-size:9px; }
+ body.three-d .hud-right { gap:5px; }
+ body.three-d .hud-right .hud-ase { position:fixed; top:calc(57px + var(--safe-t)); left:10px; right:10px; height:18px; padding:2px 8px; border:1px solid #c4a7bc35; border-radius:4px; background:#0b0912df; font-size:8px; gap:9px; }
+ body.three-d .hud-ase > span { display:inline; }
+ body.three-d .hud-ase i { flex:1; width:auto; height:4px; }
+ body.three-d .trial-door,body.three-d .step-school-entry,body.three-d .awning-invite { top:calc(82px + var(--safe-t)); }
+ body.three-d .hud-district { top:calc(144px + var(--safe-t)); }
+}

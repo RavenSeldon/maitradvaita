@@ -6,7 +6,7 @@ Ben, Dec 12: "learn anime first, then help." This note records the techniques th
 
 | Technique (hand-drawn action) | What it does for the eye | Where in ÌLÚ |
 | --- | --- | --- |
-| **Limited animation (on twos)** | The character holds each drawing for two or three frames while the camera moves smoothly. Motion reads as deliberate, poses read as drawings. | `hero.js` `update`: during a kata or flash step the body redraws at 12 fps; the camera and world stay at full rate. A new key phase always draws at once, so no key pose is skipped. |
+| **Fluid transitions, held key poses** | Clear anticipation and contact silhouettes remain held; travel, recovery and cloth continue smoothly between them. | Updated 14 December at Ben’s request: `hero.js` evaluates each simulation frame instead of throttling the entire body to 12 fps. `poseKata` still owns the coil/contact holds. Locomotion eases separately, before action overrides, so hit poses and timing remain exact. |
 | **Key poses and holds** | Anticipation, strike silhouette, follow-through, each held long enough to read. The fastest part of a strike is the part you barely see. | `hero.js` `kataPhases`: ease into the coil (first 30% of the windup), hold it, snap to contact in the last ≤ 0.05 s, hold contact (≤ 0.08 s), then follow through and settle into one shared guard. |
 | **Smear** | One frame where the striking limb stretches along its path, so speed is drawn instead of blurred. | `hero.js`: during the snap, the forearm (Palm), the arm (Elbow, ×1.35) or the shin (Crescent) is stretched ×1.6 along its length, then snaps back. Off under reduced motion. |
 | **Impact frame** | On contact the picture briefly becomes graphic: silhouettes in one colour, hard speed lines, then a cut back to the scene. | `look.js` `createPost().impact()`: for two render frames the composite pass turns lit shapes into the stage colour on near-black with radial speed lines from the contact point. Landed hits only; never on a miss; off under reduced motion or when the post pass is off. No extra render pass. |
@@ -27,4 +27,4 @@ Supplied for this study. These are cited as the sources for the techniques above
 
 - Built from code primitives: there are no hand-drawn frames, so smears are stretched limbs rather than painted ones.
 - The impact frame needs the post pass. With `?lofi`, or after the automatic speed fallback, hits keep the light streak, the hit-stop and the punch-in, but not the ink frame.
-- The 12 fps stepping applies to the body only. Coat and scarf follow the same held frames.
+- The earlier whole-body 12 fps stepper was removed on 14 December. Cloth follows simulation time continuously; no additional clock or render loop was added. Pausing freezes the pose. Physical-phone performance has not been certified.

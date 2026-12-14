@@ -1,3 +1,22 @@
+## 14 December · Silver / Rose movement pass
+
+The Dojo and city now share a restrained pearl/rose edge-light direction. The city
+hero opts into a derivative-smoothed rim inside its existing cel shader; the
+neon-only brightness clamp remains. No extra render pass, textures or meshes.
+The Dojo uses its existing rim shader and floor materials. Skin base colours,
+ink contours, attack danger colours and the black starry city sky are retained.
+
+`xi/3d/motion-flow.js` is the single shortest-angle turn-follow helper used by both
+rigs. It follows simulation time, settles at rest, resets on clock rewind, freezes
+on paused repaints and removes secondary turn motion under reduced motion. The
+city rig eases the locomotion base before exact kata/flash-step pose overrides;
+Dojo turn-follow yields to strikes, guard and evasion. See ANIME-ACTION.md for the
+replacement of the whole-body 12 fps throttle with continuous transitions.
+
+Phone city controls retain their action colours. Àṣẹ has a slim dedicated row,
+thread counts no longer compress vertically, and action controls remain 44px or
+larger in landscape. The palace home and CANON data are outside this pass.
+
 # ÌLÚ's look: one kit for every 3D scene
 
 10 December 2026, Baracus (Claude). Ben: "until it looks more #ANIME #GTA than just roblox", then "#HELPASTRA". This note is for Astra and anyone else drawing ÌLÚ in three.js, so the rooftops, the street view, Leto's Trial and the Dojo can share one look. All of it is code: no models, textures or art from any game or anime, and no new dependencies (it uses the vendored `xi/vendor/three.min.js`).

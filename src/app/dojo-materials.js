@@ -11,11 +11,11 @@ export function createDojoPalette() {
   function cel(color,{skin=false,edge=false,edgeStrength=1,side=THREE.FrontSide}={}) {
     const material=new THREE.MeshToonMaterial({color,gradientMap:skin?skinRamp:clothRamp,side});
     if(!edge)return material;
-    material.customProgramCacheKey=()=> 'dojo-cloth-edge-v2';
+    material.customProgramCacheKey=()=> 'dojo-cloth-edge-v3';
     material.onBeforeCompile=shader=>{
       shader.uniforms.dojoEdgeStrength={value:edgeStrength};
-      shader.uniforms.dojoCyan={value:new THREE.Color('#65e6e8')};
-      shader.uniforms.dojoMagenta={value:new THREE.Color('#e66caf')};
+      shader.uniforms.dojoCyan={value:new THREE.Color('#c7dce6')};
+      shader.uniforms.dojoMagenta={value:new THREE.Color('#e4aab5')};
       shader.fragmentShader=shader.fragmentShader.replace('#include <common>',`#include <common>
         uniform float dojoEdgeStrength;
         uniform vec3 dojoCyan;

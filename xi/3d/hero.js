@@ -1,3 +1,4 @@
+import { createTurnFlow } from './motion-flow.js';
 import { createCelRamp, createCelMaterial } from './look.js';
 // Raven Seldon · avatar study from Ben’s Vision Kid reference.
 // Creative source: Ben + Z3THN, as directly clarified by Ben.
@@ -9,7 +10,7 @@ import { createCelRamp, createCelMaterial } from './look.js';
 export function createHero({ THREE, scene }) {
   const TAU = Math.PI * 2, clamp = (n, a, b) => Math.max(a, Math.min(b, n));
   const ramp = createCelRamp(THREE);
-  const toon = (color, emissive = '#000000') => createCelMaterial(THREE, { color, gradientMap: ramp, emissive, emissiveIntensity: .12 });
+  const toon = (color, emissive = '#000000') => createCelMaterial(THREE, { color, gradientMap: ramp, emissive, emissiveIntensity: .12, rim: true });
   const mats = {
     skin: toon('#75432e', '#1b0904'), lip: toon('#6f3540'), ink: new THREE.MeshBasicMaterial({ color: '#070811', side: THREE.BackSide }),
     suit: toon('#181c27'), coat: toon('#20202b'), lining: toon('#731f30'), hair: toon('#c8c1c9'), glove: toon('#24232c'), sole: toon('#57535c'), ivory: toon('#d2c8b8'), scarf: toon('#a3263c'),
@@ -181,8 +182,8 @@ export function createHero({ THREE, scene }) {
     }
   }
   batchDetails(rig);
-  let leanState=0, coatLag=0, settleStep=0, wasStepping=false, heldFor=1, lastKey='';
-  const STEP_RATE=1/12;
+  let leanState=0, coatLag=0, settleStep=0, wasStepping=false, previousTime=null;
+  const turnFlow=createTurnFlow(), locomotionPose=new Map();
   const SETTLE=.18;
   // Kata timing belongs to the combat controller. These authored joint poses only
   // visualise palm / elbow / crescent kick; they never move the world-space root.
@@ -195,6 +196,7 @@ export function createHero({ THREE, scene }) {
     leftElbow: arms[0].elbow, rightElbow: arms[1].elbow,
     leftHand: arms[0].hand, rightHand: arms[1].hand,
   };
+  const locomotionJoints=Object.values(kataJoints),axes=['x','y','z'];
   // Angles are radians, facing +z. Each sequence names anticipation, contact and
   // follow-through. The limb lines remain legible from the shoulder camera.
   const kataPoses = [
@@ -220,19 +222,14 @@ export function createHero({ THREE, scene }) {
   const ease = v => { const t=clamp(v,0,1);return t*t*(3-2*t); };
   // Anime timing (see docs/ANIME-ACTION.md): ease into the coil, HOLD it, snap to contact in a few
   // hundredths of a second, HOLD contact, then follow through. The limb that strikes is smeared
-  // (stretched along its line) only during the snap. Phase boundaries are exported so the
-  // limited-animation stepper always lands exactly on a key pose.
+  // (stretched along its line) only during the snap. Authored holds stay deliberate;
+  // transitions and secondary cloth now update on every simulation frame.
   const smearLimb = [() => arms[0].elbow, () => arms[1].shoulder, () => legs[1].knee];
   const SMEAR = [1.6, 1.35, 1.6];
   function kataPhases(kata) {
     const windup=Number.isFinite(kata.windup)?Math.max(.001,kata.windup):.18,active=Number.isFinite(kata.active)?Math.max(.001,kata.active):.12;
     const snap=Math.min(.05,windup*.3),load=windup*.3;
     return { load, hold:windup-snap, windup, active, contactHold:Math.min(active*.75,.08) };
-  }
-  function kataPhaseIndex(kata) {
-    if(!kata||!Number.isFinite(kata.elapsed))return -1;
-    const p=kataPhases(kata),t=kata.elapsed;
-    return t<p.load?0:t<p.hold?1:t<p.windup?2:t<p.windup+p.contactHold?3:t<p.windup+p.active?4:5;
   }
   function poseKata(kata, reduced=false) {
     if(!kata || !Number.isInteger(kata.stage) || !kataPoses[kata.stage] || !Number.isFinite(kata.elapsed)) return;
@@ -265,13 +262,11 @@ export function createHero({ THREE, scene }) {
     rig.position.z=(from.shift??base.shift)+((to.shift??base.shift)-(from.shift??base.shift))*k;
   }
   function update({ time=0, dt=0, speed=0, step=0, onGround=true, vy=0, dash=null, laserPose=0, lean=0, reduced=false, kata=null }={}) {
-    const elapsed=clamp(dt,0,.05), blend=1-Math.exp(-elapsed*12), moving=onGround&&speed>.1;
-    // Limited animation: during a kata or a flash step the body is drawn on twos at 12 fps while the
-    // camera and world stay smooth. A new key phase always draws at once, so no key pose is skipped.
-    const actionStep=Boolean(dash&&dash.chain&&!dash.knock&&!dash.red), acting=Boolean(kata)||actionStep;
-    const key=kata?`k${kata.stage}:${kataPhaseIndex(kata)}`:actionStep?`d${dash.chain}:${dash.t<(dash.dur||.11)*.35?0:1}`:'';
-    if(acting){heldFor+=elapsed;if(heldFor<STEP_RATE&&key===lastKey)return;heldFor=0;}
-    lastKey=key;
+    const reset=previousTime===null||time<previousTime;
+    const elapsed=reset?0:clamp(time-previousTime,0,.05),blend=1-Math.exp(-elapsed*12),moving=onGround&&speed>.1;
+    previousTime=time;
+    if(reset){locomotionPose.clear();leanState=0;coatLag=0;settleStep=0;wasStepping=false;}
+    const turn=turnFlow({time,yaw:root.rotation.y,reduced});
     arms[0].elbow.scale.y=arms[1].shoulder.scale.y=legs[1].knee.scale.y=1;
     const pace=clamp(speed/10,0,1.5), phase=reduced?0:time;
     const stride=moving?Math.sin(step)*(.52+pace*.23):0;
@@ -296,6 +291,16 @@ export function createHero({ THREE, scene }) {
       arms[0].elbow.rotation.x=-.23;
       arms[1].shoulder.rotation.set(.12,0,.42);arms[1].elbow.rotation.set(-.6,0,-.9);
     }
+    // Filter the travelling pose, never the authored action/contact pose. This
+    // softens the start/stop switch while keeping collision and hit timing exact.
+    torso.rotation.y+=turn*.10;head.rotation.y-=turn*.13;
+    torso.rotation.z-=turn*.025;
+    const travelMix=reset||reduced?1:1-Math.exp(-elapsed*24);
+    for(const joint of locomotionJoints){
+      let pose=locomotionPose.get(joint);
+      if(!pose){pose=joint.rotation.clone();locomotionPose.set(joint,pose);}
+      for(const axis of axes){pose[axis]+=(joint.rotation[axis]-pose[axis])*travelMix;joint.rotation[axis]=pose[axis];}
+    }
     const stepping=Boolean(dash&&dash.chain&&!dash.knock&&!dash.red);
     if(wasStepping&&!stepping&&onGround&&!kata)settleStep=SETTLE;
     wasStepping=stepping;settleStep=Math.max(0,settleStep-elapsed);
@@ -315,7 +320,7 @@ export function createHero({ THREE, scene }) {
     const targetLag=dash ? .85 : moving ? pace*.28 : Math.max(0,-vy)*.018;
     coatLag+=(targetLag-coatLag)*(1-Math.exp(-elapsed*7));
     scarfTail.rotation.x=reduced?0:coatLag*.6+Math.sin(phase*2.2)*.025;
-    scarfTail.rotation.z=reduced?0:Math.sin(phase*1.8)*.035;
+    scarfTail.rotation.z=reduced?0:Math.sin(phase*1.8)*.035-turn*.09;
     tails.forEach((tail,i)=> {tail.rotation.x=reduced?0:coatLag+Math.sin(phase*3.2+i*1.2)*(.015+pace*.02);tail.rotation.z=(i?1:-1)*(.035+(reduced?0:pace*.055));});
 
   }

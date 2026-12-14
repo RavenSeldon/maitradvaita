@@ -15,11 +15,20 @@ export function createCelRamp(THREE) {
   const ramp = new THREE.DataTexture(new Uint8Array(CEL_BANDS), CEL_BANDS.length, 1, THREE.RedFormat);
   ramp.minFilter = ramp.magFilter = THREE.NearestFilter; ramp.generateMipmaps = false; ramp.needsUpdate = true; return ramp;
 }
-export function createCelMaterial(THREE, options) {
+export function createCelMaterial(THREE, {rim=false,...options}) {
   const material = new THREE.MeshToonMaterial(options);
   // Lit cloth/skin stays below the bright-pass threshold; emissive light may bloom.
-  material.onBeforeCompile = shader => { shader.fragmentShader = shader.fragmentShader.replace('#include <opaque_fragment>', 'outgoingLight = min(max(outgoingLight - totalEmissiveRadiance, vec3(0.0)), vec3(.8)) + totalEmissiveRadiance;\n#include <opaque_fragment>'); };
-  material.customProgramCacheKey = () => 'ilu-cel-neon-only-v1'; return material;
+  material.onBeforeCompile = shader => {
+    const edge=rim?`float grazing=1.0-clamp(dot(normal,normalize(vViewPosition)),0.0,1.0);
+      float edgeAA=max(fwidth(grazing),.015);
+      float band=smoothstep(.76-edgeAA,.76+edgeAA,grazing);
+      vec3 silverDirection=normalize(mat3(viewMatrix)*vec3(4.0,5.0,-4.0));
+      vec3 roseDirection=normalize(mat3(viewMatrix)*vec3(-5.0,3.0,-2.0));
+      outgoingLight+=band*(vec3(.57,.70,.76)*max(dot(normal,silverDirection),0.0)*.22
+        +vec3(.78,.37,.46)*max(dot(normal,roseDirection),0.0)*.18);` : '';
+    shader.fragmentShader=shader.fragmentShader.replace('#include <opaque_fragment>',edge+'\noutgoingLight = min(max(outgoingLight - totalEmissiveRadiance, vec3(0.0)), vec3(.8)) + totalEmissiveRadiance;\n#include <opaque_fragment>');
+  };
+  material.customProgramCacheKey=()=>rim?'ilu-cel-silver-rose-v2':'ilu-cel-neon-only-v1';return material;
 }
 export function starField(count = 1600) {
   const random = rng(4711);

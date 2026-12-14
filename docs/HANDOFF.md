@@ -1,3 +1,37 @@
+## 14 December 2026 · Fluid Dojo and city, phone first
+
+Ben requested the interior gallery's fabulous energy in the Dojo and city, with
+more fluid/anime movement and an unchanged home page. Silver/rose rim lighting
+now runs inside the existing character shaders; the Dojo floor/trim and city
+control surfaces share pearl/rose accents. Skin base colours and action colours
+remain distinct. No new meshes, textures or render passes were added.
+
+The city no longer throttles its entire character and cloth to 12 fps. Authored
+anticipation/contact holds remain exact while transitions and cloth update every
+simulation frame. A filtered locomotion base eases starts/stops before combat
+poses override it. One shared shortest-angle turn helper gives both rigs bounded
+follow-through; it freezes with simulation time, resets on rewind and yields to
+reduced motion. Dojo follow-through yields to attack/guard/evasion. Collision,
+root movement, damage, costs, hit windows and progression are unchanged.
+
+Phone city Àṣẹ now occupies a labelled status row, the thread count stays on one
+line, and dance/duel/pause controls are at least 44px in landscape as well as
+portrait. Existing safe-area offsets and action meanings remain. Original avatar
+source credit Ben + Z3THN and prior collaborator credits are preserved.
+
+Validation: 288 unit tests and build pass. Chromium/WebKit cover city control bounds
+at 320x568, 390x844, 844x390 and 1440x900, actual movement, touch LIGHT/STEP, paused
+pose stability and shader errors; Dojo phone controls, complete fighter framing,
+full three-round bout, context fallback and renderer re-entry pass. Actual kata
+checks retain 8/10/14 costs, misses, recovery lock, emperor contact and pause; step
+checks retain 210 street units, 13m flash, 30m Red Light, 40 charge and Anchor's
+restriction. Both engines verify the shared street/Trial/lagoon avatar. Physical
+phone frame rate has not been certified. Home, archive and CANON data are unchanged.
+
+Review captures: /Users/theda/Root/output/fluid-city-2026-12-14/.
+Implementation notes: LOOK.md and ANIME-ACTION.md. New checks:
+tests/fluid-motion.test.js and scripts/check-fluid-city.mjs.
+
 ## 14 December 2026 · Folded-light interior galleries
 
 Ben asked for more fabulous internals, with FKA twigs as an art-direction reference,

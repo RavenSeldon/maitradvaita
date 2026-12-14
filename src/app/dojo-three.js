@@ -18,9 +18,9 @@ export function createDojoThree(stage, onLost) {
   const materials=new Set(),geometries=new Set(),textures=new Set();
   const standard=(color,roughness=.55,metalness=.35)=>{const m=new THREE.MeshStandardMaterial({color,roughness,metalness});materials.add(m);return m;};
   const light=color=>{const m=new THREE.MeshBasicMaterial({color});materials.add(m);return m;};
-  const steel=standard('#202c33',.4,.45),floorMat=standard('#17232e',.44,.28),gold=standard('#b59a68',.4,.45),wall=standard('#152030',.85,.1);
-  const timber=standard('#282432',.85,.04),linen=standard('#c1b496',.96,0);
-  const ice=light('#b8ece1'),violet=light('#8f72be'),warm=light('#d3b579'),red=light('#db6a83');
+  const steel=standard('#202c33',.4,.45),floorMat=standard('#191820',.44,.28),gold=standard('#bea8b4',.4,.45),wall=standard('#152030',.85,.1);
+  const timber=standard('#282432',.85,.04),linen=standard('#d3c9c7',.96,0);
+  const ice=light('#c7dce6'),violet=light('#b19cbf'),warm=light('#d6a8b9'),red=light('#db6a83');
   function mesh(g,m,x=0,y=0,z=0){geometries.add(g);const o=new THREE.Mesh(g,m);o.position.set(x,y,z);scene.add(o);return o;}
   const box=(w,h,d,m,x,y,z)=>mesh(new THREE.BoxGeometry(w,h,d),m,x,y,z);
   function rod(a,b,r,m){const start=new THREE.Vector3(...a),end=new THREE.Vector3(...b),v=end.clone().sub(start);const o=mesh(new THREE.CylinderGeometry(r,r,v.length(),6),m);o.position.copy(start.add(end).multiplyScalar(.5));o.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),v.normalize());return o;}
