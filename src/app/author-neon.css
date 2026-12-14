@@ -793,3 +793,22 @@ body.still .author-comet-orbit path { animation:none; }
 .author-wheel.wheel-ready .author-star[data-wheel-position=active][data-portrait-state=loading]::after,
 .author-wheel.wheel-ready .author-star[data-wheel-position=active][data-portrait-state=error]::after { content:'Loading portrait…'; position:absolute; top:42%; left:0; width:100%; color:#e1d6e9; font:10px/1.5 var(--hud); text-align:center; }
 .author-wheel.wheel-ready .author-star[data-wheel-position=active][data-portrait-state=error]::after { content:'Portrait unavailable'; }
+
+
+/* Fine celestial engraving gives the crowns depth without tinting the portrait. */
+.author-crown-portrait { isolation:isolate; --crown-light:#c2e6ee; }
+.author-crown-portrait[data-crown-portrait=dabura] { --crown-light:#e9cea1; }
+.crown-firmament { position:absolute; z-index:-1; inset:12px 0 22px; width:100%; height:calc(100% - 34px); overflow:visible; pointer-events:none; }
+.crown-engraving { fill:none; stroke:var(--crown-light); stroke-width:.55; opacity:.3; }
+.crown-orbit-inner { stroke-dasharray:1 5; opacity:.7; }
+.crown-satellites { fill:#fff4dc; stroke:var(--crown-light); stroke-width:.55; }
+.crown-star-halo { fill:var(--crown-light); stroke:none; opacity:.12; }
+.crown-keystone { fill:none; stroke:var(--crown-light); stroke-width:.8; opacity:.7; }
+.author-crown-portrait::before { content:''; position:absolute; z-index:-2; inset:12% 5% 12%; border-radius:50%; pointer-events:none; background:radial-gradient(ellipse at 50% 62%,#639bad13,transparent 68%); }
+.author-crown-portrait[data-crown-portrait=dabura]::before { background:radial-gradient(ellipse at 50% 62%,#b2915f17,transparent 68%); }
+.author-crown-portrait:hover .crown-engraving,.author-crown-portrait:focus-visible .crown-engraving { opacity:.55; }
+.author-crown-portrait > span { text-shadow:0 1px 8px #000; }
+.portrait-sky-threads { stroke-width:.45; opacity:.32; }
+.author-wheel.wheel-ready .author-constellation-cast::before { border-color:#b5c5de38; }
+@media(max-width:700px) { .crown-firmament { inset:10px 0 19px; height:calc(100% - 29px); } }
+@media(forced-colors:active) { .crown-firmament,.author-crown-portrait::before { display:none; } .author-crown-portrait > span { text-shadow:none; } }

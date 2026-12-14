@@ -1,3 +1,22 @@
+## 14 December 2026 · Celestial engraving around the crowns (Codex)
+
+Ben asked for further artful refinement and to “play,” continuing their approval
+to improve the live site. Added fine peripheral arcs, small satellite stars and
+an engraved keystone behind Yuji and Dabura: cool silver-blue for Yuji, warm gold
+for Dabura. A faint ambient light gives the negative space depth. The active
+carousel's connecting threads are finer and less dominant.
+
+This is decorative inline SVG/CSS only: no new bitmap downloads, animation loops,
+portrait filters or changes to face pixels. Both ornaments are aria-hidden and
+pointer-transparent; forced colors hides them. Existing crown taps, focus return,
+22-character selection, comet motion, Stillness and reduced motion remain intact.
+
+Build and 247 unit tests pass. Chromium/WebKit crown checks pass at 320/390/1440px,
+including all 15 cutout alpha/filter checks and Enel deep linking. Comet checks
+pass in both engines. Mobile/desktop screenshots inspected in
+/private/tmp/crown-firmament-review; logs /private/tmp/crown-firmament-*.log.
+Publish the tested pass, then verify the exact Pages run and live ornaments.
+
 ## 14 December 2026 · Lighter mobile constellation loading (Codex)
 
 Ben asked to make the live site “only better” under their existing publishing
@@ -24,8 +43,15 @@ The older mobile typography assertion expected unequal secondary text sizes;
 360px live and preview both use 32px BEN.MD with 18px names/artists. Updated the
 check to preserve that existing hierarchy; no typography change was made.
 
-Publishing is authorized. Verify the exact Pages release and live loading behavior
-before marking this pass deployed.
+Published **b8dec26f8a8e5c12ec716fe926a1a05e0f61a259** to origin/main.
+Pages run **49297578665** succeeded:
+https://github.com/RavenSeldon/maitradvaita/actions/runs/49297578665 .
+All three changed application files match live byte-for-byte. Live Chromium/WebKit
+loading and comet checks pass, including all 22 faces and delayed/failed requests.
+Fresh live Chromium audit: 9 artwork requests, 3,582,271 bytes, five initially
+loaded carousel faces, no horizontal overflow. Mobile layouts passed at five
+widths in both engines. This deployment confirmation is a local handoff update;
+all application changes are live.
 
 ## 14 December 2026 · Orbiting comet and fluid recovery live (Codex)
 
