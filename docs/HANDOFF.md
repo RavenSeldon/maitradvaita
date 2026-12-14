@@ -1,3 +1,22 @@
+## 13 December 2026 · Astral Tides visual refinement (Codex)
+
+Ben requested finer, sharper visual detail in the Astral Tides direction. The shared
+front page now has static hairline orbital paths, smaller varied star points, a thin
+secondary mobile orbit and restrained bloom. Portrait and Orca contrast is crisper;
+banner corners, title glow and arrow lights are quieter. Every portrait, author credit,
+artist label, signature, clock, HEL link and mobile control remains. No added raster
+assets, network requests, timers or motion. Forced-colors hides the decorative paths.
+
+Build and whitespace checks pass. Existing entrance checks pass fonts, seven decoded
+portraits, artist banner, clock ticking, Stillness persistence, reduced motion and
+1440/390/320 layouts. Both Chromium and WebKit pass first/returning visits at five phone
+widths from 320–430px, all portrait taps, 44px targets, HEL/song-card navigation and no
+overflow or page errors. Desktop and mobile screenshots inspected.
+
+This refinement is local pending production approval. The previous release 8e3e6dc is
+live: Pages run 49197490267 passed build and deployment, and live mobile checks passed.
+Preview the refinement at http://127.0.0.1:4392/.
+
 ## 13 December 2026 · Publication follow-up and cyan mobile accent (Codex)
 
 Ben confirmed publishing e1ab98e to main, then asked for clear mobile carousel/Orca

@@ -223,30 +223,31 @@ body.still .wheel-ready .author-star { transition:none; }
 
 /* Violet energy, cyan light and one deep-red HEL point. No new raster payload. */
 .author-neon { --dojo-violet:#b665ff; --dojo-cyan:#79efff; --dojo-crimson:#c51e49; }
-.author-neon .author-dojo-title { color:#f0e6ff; text-shadow:0 0 18px #9d42ff66,0 0 40px #6738bf30; }
+.author-neon .author-dojo-title { color:#f0e6ff; text-shadow:0 0 12px #b895ed30; }
 .author-neon .author-dojo-subtitle { color:#b3d9e8; }
-.author-music-banner { position:relative; border-image:linear-gradient(90deg,transparent,#7758ef,#d997ff,#6de4ed,transparent) 1; background:linear-gradient(105deg,#09031b88,#140623b0,#030e1788); }
-.author-music-banner::before,.author-music-banner::after { content:''; position:absolute; width:12px; height:12px; top:-1px; border-top:2px solid #dca8ff; pointer-events:none; }
-.author-music-banner::before { left:0; border-left:2px solid #dca8ff; }
-.author-music-banner::after { right:0; border-right:2px solid #80e6f1; border-top-color:#80e6f1; }
-.author-music-banner strong { color:#f0e3ff; text-shadow:0 0 12px #a341ff70; }
-.author-music-banner strong:nth-child(2) { color:#daf8ff; text-shadow:0 0 12px #57d3ef50; }
+.author-music-banner { position:relative; border-image:linear-gradient(90deg,transparent,#7758ef,#d997ff,#6de4ed,transparent) 1; background:linear-gradient(105deg,#02070b20,#10102175,#03101430); }
+.author-music-banner::before,.author-music-banner::after { content:''; position:absolute; width:7px; height:7px; top:-1px; border-top:1px solid #dca8ff; pointer-events:none; }
+.author-music-banner::before { left:0; border-left:1px solid #dca8ff; }
+.author-music-banner::after { right:0; border-right:1px solid #80e6f1; border-top-color:#80e6f1; }
+.author-music-banner strong { color:#f0e3ff; text-shadow:0 0 8px #bb90f42a; }
+.author-music-banner strong:nth-child(2) { color:#daf8ff; text-shadow:0 0 8px #8bdae72a; }
 .author-music-banner strong:nth-child(3) { color:#ebd9ff; }
 .author-constellation-cast { position:relative; isolation:isolate; background:radial-gradient(ellipse at 43% 40%,#722bba25,transparent 52%),radial-gradient(ellipse at 60% 44%,#2c8ab417,transparent 50%); }
 .author-star { position:relative; z-index:1; }
-.author-star img { filter:brightness(1.2) saturate(1.2) drop-shadow(0 0 5px #9d57e83d); }
+.author-star img { filter:brightness(1.32) contrast(1.12) saturate(1.08) drop-shadow(0 0 2px #b5b4f02b); }
 .author-wheel-sparks { position:absolute; inset:0; z-index:0; pointer-events:none; overflow:hidden; }
-.author-wheel-sparks i { position:absolute; left:var(--spark-x); top:var(--spark-y); width:11px; height:11px; background:#edddff; clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%); opacity:.85; }
-.author-wheel-sparks i:nth-child(3n) { width:6px; height:6px; background:#85eeff; }
-.author-wheel-sparks i:nth-child(2n) { background:#cb95ff; }
-.author-hel-point { position:absolute; z-index:2; left:3%; top:69%; display:flex; gap:8px; align-items:center; color:#ffc4d4; font:10px/1 var(--hud); letter-spacing:.22em; pointer-events:none; text-shadow:0 0 9px #da164b; }
-.author-hel-point i { display:block; width:7px; height:7px; background:#fc4778; border:1px solid #ffd8df; border-radius:50%; box-shadow:0 0 6px #fd285d,0 0 18px 5px #bb123b8c,0 0 42px 13px #830e303d; }
-.author-night-orca img { filter:brightness(1.35) saturate(1.2) drop-shadow(0 0 5px #8050de42); }
+.author-wheel-sparks i { position:absolute; left:var(--spark-x); top:var(--spark-y); width:7px; height:7px; background:#e8eaf9; clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%); opacity:.85; }
+.author-wheel-sparks i:nth-child(3n) { width:3px; height:3px; background:#a4e7f1; }
+.author-wheel-sparks i:nth-child(2n) { width:5px; height:5px; background:#b9a3e8; }
+.author-wheel-sparks i:nth-child(5n) { width:10px; height:10px; background:#f2efff; }
+.author-hel-point { position:absolute; z-index:2; left:3%; top:69%; display:flex; gap:8px; align-items:center; color:#ffc4d4; font:10px/1 var(--hud); letter-spacing:.22em; pointer-events:none; text-shadow:0 0 5px #da164b70; }
+.author-hel-point i { display:block; width:7px; height:7px; background:#fc4778; border:1px solid #ffd8df; border-radius:50%; box-shadow:0 0 5px #fd285daa,0 0 15px 3px #bb123b55; }
+.author-night-orca img { filter:brightness(1.45) contrast(1.08) saturate(1.08); }
 @media(max-width:700px) {
- .wheel-ready .author-constellation-cast::before { border-color:#d28aff; border-top-color:#83efff; border-right-color:#8560ff; box-shadow:0 0 8px #bf67ff88,0 0 24px #9c3fe957,inset 0 0 16px #8737e635,0 0 0 12px #9555e70b; }
- .author-wheel-controls button { border-color:#aa71ea80; background:linear-gradient(145deg,#1c0b32,#071222); box-shadow:0 0 10px #9344d62e,inset 0 0 9px #a75eeb16; color:#f3e7ff; }
+ .wheel-ready .author-constellation-cast::before { border-color:#bda2ef85; border-top-color:#9ae7ed; border-right-color:#8471cf55; box-shadow:0 0 4px #ac8de33d,0 0 15px #8366a51f,inset 0 0 12px #8289c710; }
+ .author-wheel-controls button { border-color:#a793ce75; background:linear-gradient(145deg,#100e1c,#081017); box-shadow:inset 0 0 8px #b7b0e50a; color:#f3e7ff; }
  .author-wheel-controls button:last-child { border-color:#70c9e080; color:#d4faff; }
- .author-wheel-dots i.active { background:#f3d8ff; box-shadow:0 0 7px 2px #b348ff; }
+ .author-wheel-dots i.active { background:#f3d8ff; box-shadow:0 0 5px 1px #c8b2ef70; }
  .author-hel-point { left:4%; top:66%; }
 }
 @media(prefers-reduced-motion:no-preference) {
@@ -276,3 +277,22 @@ body.still .wheel-ready .author-star { transition:none; }
  100% { opacity:0; transform:translateX(25%) scaleX(1); }
 }
 @media(forced-colors:active) { .author-wheel-hint { color:CanvasText; } .wheel-ready .author-star::after { display:none; } }
+
+/* Astral Tides: fine orbital lines and pinpoint light, with clear foreground type. */
+.author-neon::before { content:''; position:absolute; z-index:-1; pointer-events:none; inset:0; background:radial-gradient(ellipse at 42% 38%,#14233345,transparent 48%),radial-gradient(ellipse at 75% 64%,#17112730,transparent 42%); }
+.author-tide-lines { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:0; fill:none; stroke:#94b9d2; stroke-width:.65; opacity:.23; }
+.author-tide-lines path { vector-effect:non-scaling-stroke; }
+.author-wheel-status { font-variant-numeric:tabular-nums; }
+.author-wheel-controls button:hover { border-color:#c2eff4; color:#f2fcff; }
+.author-neon .author-dojo-note { color:#bbc6ce; }
+.author-night-orca figcaption { color:#b9cbd5; }
+@media(max-width:700px) {
+ .wheel-ready .author-star[data-wheel-position=near] { opacity:.16; }
+ .wheel-ready .author-constellation-cast::after { content:''; position:absolute; pointer-events:none; left:50%; top:9px; width:218px; height:184px; transform:translateX(-50%) rotate(27deg); border:1px solid #a4c8df24; border-radius:50%; z-index:0; }
+ .author-tide-lines { opacity:.18; }
+ .author-wheel-hint { color:#c2d9e1; letter-spacing:.14em; }
+}
+@media(forced-colors:active) {
+ .author-neon::before,.author-tide-lines,.wheel-ready .author-constellation-cast::after { display:none; }
+ .author-wheel-hint,.author-night-orca figcaption,.author-neon .author-dojo-note { color:CanvasText; }
+}
