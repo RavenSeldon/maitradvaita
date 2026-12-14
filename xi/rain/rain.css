@@ -24,3 +24,17 @@
   .footnote span{display:inline;margin:0;color:#aa95a0}
 }
 @media (max-width:360px){.story{padding-left:16px;padding-right:16px}.story-top{font-size:7.5px}header{gap:7px}header>span{font-size:7px}#line{font-size:13px}.actions{grid-template-columns:minmax(0,1fr) 82px}}
+
+/* A small optional hello, outside the illustration's image semantics. */
+.stitch-hello{position:absolute;top:84px;right:clamp(18px,4vw,64px);z-index:2;display:grid;justify-items:end;gap:7px;max-width:210px}
+#hello{min-height:44px;padding:9px 15px;border-color:#b98e9f80;background:#17121bdc;font-size:12px;box-shadow:0 2px 18px #0004}
+#hello span{margin-left:8px;color:#edb8ce;font-size:17px;vertical-align:middle}
+#hello-note{color:#ead4df;background:#100d16e8;border-radius:7px;font-size:11px;line-height:1.5;padding:6px 10px;text-align:right}
+#hello-note:empty{display:none}
+@media(max-width:600px){
+ #view{grid-column:1}.stitch-hello{position:relative;top:auto;right:auto;grid-row:2;grid-column:1;align-self:start;justify-self:end;margin:8px 16px;max-width:190px}
+ #hello{font-size:11px;padding:8px 12px}#hello-note{font-size:10px}
+}
+
+@media(min-width:601px){#fallback{right:250px}}
+@media(max-width:600px){#fallback{top:auto;bottom:12px}}

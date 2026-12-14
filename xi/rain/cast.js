@@ -62,10 +62,10 @@ export function createRainCast({ THREE, scene, ink }) {
   const dorsal=mesh(orca,finGeometry([[0,0],[.3,.8],[.16,1.6],[-.32,1.18],[-.58,.18],[-.35,-.1],[0,0]]),fur,[0,.66,-.25]);dorsal.rotation.y=Math.PI/2;
   const flukes=new THREE.Group();flukes.position.set(0,0,-2.32);orca.add(flukes);
   const tailFin=mesh(flukes,finGeometry([[0,.1],[.65,.3],[1.25,.02],[1.1,-.4],[.38,-.36],[.12,-.13],[0,-.2],[-.12,-.13],[-.38,-.36],[-1.1,-.4],[-1.25,.02],[-.65,.3],[0,.1]]),fur);tailFin.rotation.x=Math.PI/2;
-  return {dog,orca,texture,update({beat,time,quiet}){
-    neck.rotation.x=beat===3?-.65:beat>=4?-.22:-.06;neck.rotation.y=beat===2?-.28:.07;
+  return {dog,orca,texture,update({beat,time,quiet,hello={amount:0,wag:0}}){
+    neck.rotation.x=beat===3?-.65:beat>=4?-.22:-.06;neck.rotation.y=(beat===2?-.28:.07)-hello.amount*.22;neck.rotation.z=hello.amount*.13;
     jaw.rotation.x=beat===3?.25:beat===2?.16:.025;pink.visible=beat===2||beat===3;
-    tail.rotation.z=quiet?-.16:Math.sin(time*4.5)*.2;dog.rotation.y=beat>=4?-.12:.28;
+    tail.rotation.z=(quiet?-.16:Math.sin(time*4.5)*.2)+hello.wag;dog.rotation.y=beat>=4?-.12:.28;
     legs.forEach((l,i)=>l.rotation.x=quiet?0:Math.sin(time*1.6+i)*.012);flukes.rotation.x=quiet?.08:Math.sin(time*2)*.14;
   }};
 }

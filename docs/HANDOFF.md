@@ -2394,3 +2394,28 @@ contained keyboard focus, paused input isolation, native Space/touch practice en
 real lesson progress and continuation, encounter guard, history/help disclosures,
 the actual lagoon return and Dojo destination. Phone screenshots were inspected.
 Browser emulation is not physical-device certification.
+
+
+### 2026-12-14 — A small hello for Stitch
+
+Ben asked for a cuter, playful pass inside Maitrādvaita. After the Rain now offers
+an optional “Hi, Stitch” button during its first three beats. Stitch tilts his head
+and wags his existing tail; a short status message acknowledges the greeting.
+The greeting never advances the story or enables sound. Advancing/replaying clears
+it, and the control leaves before the howl and orca sequence, preserving the ending.
+The story text and its draft/author attribution are unchanged; no CANON was accepted.
+
+The existing scene clock owns the 2.4-second animated reaction. Repeated greetings
+restart one bounded reaction, not queued timers. Stillness/reduced motion shows a
+static perk without starting a loop. The illustrated fallback also responds, and
+its notice is positioned clear of the greeting. Controls sit outside the scene's
+image semantics. No mesh, render pass, audio sample or external service was added.
+Home, city movement and combat are unchanged.
+
+295 unit tests and build pass (10 existing data warnings). The new greeting browser
+check passes Chromium and WebKit: actual dog-joint response, bounded repeat/expiry,
+keyboard/touch, Stillness, reduced motion, no sound/story changes, 320×568, 390×844,
+844×390 and 1440×900 control bounds, ending/replay and no-WebGL illustration. Phone
+and fallback screenshots were inspected. The existing complete After the Rain
+regression also passes story order, optional sound, Stillness and fallback navigation.
+These are browser emulations, not physical-device certification.
