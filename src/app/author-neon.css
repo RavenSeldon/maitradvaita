@@ -385,3 +385,82 @@ body.still .wheel-ready .author-star { transition:none; }
 .author-star-golden-grin img,.author-star-emerald-stillness img{width:100%;height:auto;aspect-ratio:4/5;mask-image:radial-gradient(ellipse 65% 66% at 50% 44%,#000 48%,#000b 72%,transparent 100%)}
 @media(max-width:700px){.wheel-ready .author-star-golden-grin img,.wheel-ready .author-star-emerald-stillness img{width:136px;height:170px}}
 @media(forced-colors:active){.author-star-golden-grin img,.author-star-emerald-stillness img{mask-image:none}}
+
+/* A visible doorway: the training hall is a destination, not a hidden label. */
+.author-dojo-door { position:relative; display:block; isolation:isolate; overflow:hidden; min-height:208px; margin:0 0 20px; border:1px solid #96bac255; border-radius:2px 18px 2px 2px; background:#060b11; color:#f0f3e9; text-align:left; text-decoration:none; }
+.author-dojo-door::after { content:''; position:absolute; z-index:-1; inset:0; background:linear-gradient(90deg,#05090ff2 0%,#05090fb5 44%,#05090f10 100%); pointer-events:none; }
+.author-dojo-door > img { position:absolute; z-index:-2; inset:0; width:100%; height:100%; object-fit:cover; object-position:62% center; opacity:.85; }
+.author-dojo-door-copy { display:grid; gap:14px; padding:24px; }
+.author-dojo-door-copy small { color:#bdd9dc; font:9px/1.5 var(--hud); letter-spacing:.12em; }
+.author-dojo-door-copy strong { color:#f1f0e8; font:450 clamp(27px,3vw,38px)/1.05 var(--serif); letter-spacing:-.02em; }
+.author-dojo-door-copy > span { display:flex; align-items:center; justify-content:space-between; max-width:210px; padding-top:12px; border-top:1px solid #c5ddcc44; color:#dce9b8; font:11px/1.5 var(--hud); }
+.author-dojo-door-copy i { font-style:normal; font-size:20px; }
+.author-dojo-door:hover { border-color:#bce7df; box-shadow:0 0 24px #82d6d312; }
+.author-dojo-door:focus-visible { outline:2px solid #ceeee3; outline-offset:4px; }
+.author-neon .author-dojo-invitation { font-size:22px; margin-bottom:8px; }
+.author-neon .nenoclock { position:relative; border-top:1px solid #a9d2d55c; border-bottom:1px solid #a9d2d529; background:linear-gradient(110deg,#8ad5d609,transparent 65%,#bca0db0a); padding:16px 10px 14px; }
+.author-neon .nenoclock::before { content:''; position:absolute; top:-1px; left:0; width:52px; height:1px; background:#d5f3e7; box-shadow:0 0 12px #9ae9dba0; }
+.author-neon .nenoclock-name { font-size:10px; color:#dcefe6; }
+.author-neon .nenoclock time { font-size:clamp(18px,1.7vw,25px); white-space:nowrap; letter-spacing:0; }
+.author-neon .nenoclock-place { color:#bdd2d7; }
+@media(max-width:700px) {
+ .author-dojo-door { min-height:190px; }
+ .author-dojo-door-copy { padding:20px; }
+ .author-neon .nenoclock time { font-size:clamp(16px,4.5vw,21px); }
+ .author-neon .nenoclock-name { font-size:9px; }
+}
+@media(forced-colors:active) {
+ .author-dojo-door { border-color:LinkText; background:Canvas; }
+ .author-dojo-door > img,.author-dojo-door::after,.author-neon .nenoclock::before { display:none; }
+ .author-dojo-door-copy strong,.author-dojo-door-copy small,.author-dojo-door-copy > span { color:LinkText; }
+ .author-neon .nenoclock { background:Canvas; border-color:CanvasText; }
+}
+
+/* Hand-driven orbital carousel: upright portraits travel around a shallow arc. */
+.author-wheel.wheel-ready .author-constellation-cast { display:block; position:relative; height:350px; overflow:hidden; touch-action:pan-y pinch-zoom; user-select:none; cursor:grab; }
+.author-wheel.wheel-ready .author-constellation-cast::before { content:''; position:absolute; pointer-events:none; width:82%; height:225px; left:9%; top:50px; border:1px solid #aac3e03b; border-top-color:#9cdde06e; border-bottom-color:#bd93ee65; border-radius:50%; transform:rotate(-6deg); box-shadow:0 0 26px #9278cc12; }
+.author-wheel.wheel-ready .author-star { position:absolute; left:50%; top:30px; width:230px; margin:0; opacity:var(--orbit-opacity,1); transform:translateX(calc(-50% + var(--orbit-x,0px))) translateY(var(--orbit-y,0px)) scale(var(--orbit-scale,1)) rotate(var(--orbit-tilt,0deg)); transform-origin:50% 65%; transition:transform 260ms cubic-bezier(.2,.8,.2,1),opacity 200ms ease; will-change:auto; }
+.author-wheel.wheel-ready .author-star[data-wheel-position=far] { visibility:hidden; }
+.author-wheel.wheel-ready .author-star img { width:100%; height:245px; object-fit:contain; margin-inline:auto; }
+.author-wheel.wheel-ready .author-star figcaption { font:11px/1.5 var(--hud); }
+.author-wheel.wheel-ready .author-star-central figcaption strong { font:500 16px/1.4 var(--serif); }
+.author-wheel.wheel-ready .author-star-central figcaption small { display:none; }
+.author-wheel.wheel-ready .author-star-central::before { display:none; }
+.author-wheel.wheel-ready .author-wheel-controls { display:flex; justify-content:center; align-items:center; gap:10px; min-height:48px; }
+.author-wheel-controls button { flex:0 0 44px; width:44px; height:44px; border:1px solid #9cafc961; border-radius:50%; background:#080d15; color:#d9eeed; font:20px/1 var(--hud); cursor:pointer; }
+.author-wheel-controls button:focus-visible,.author-wheel-dial:focus-visible { outline:2px solid #cdf1e5; outline-offset:3px; }
+.author-wheel-controls > div:not(.author-wheel-dial) { flex:0 1 190px; min-width:0; text-align:center; }
+.author-wheel-status { display:block; color:#d0d6e3; font:9px/1.5 var(--hud); }
+.author-wheel-dots { display:flex; justify-content:center; gap:6px; margin-top:6px; }
+.author-wheel-dots i { width:3px; height:3px; border-radius:50%; background:#596475; }
+.author-wheel-dots i.active { background:#e9d8ff; box-shadow:0 0 6px #bd9fe9; }
+.author-wheel-controls .author-wheel-dial { flex:0 0 44px; width:44px; height:44px; min-width:44px; position:relative; border:1px solid #aab5db7a; border-radius:50%; background:radial-gradient(circle,#17162b,#070c12); color:#ddd0f0; touch-action:none; cursor:grab; user-select:none; }
+.author-wheel-dial::before { content:''; position:absolute; inset:4px; border:1px dashed #a7bfd56b; border-radius:50%; border-right-color:#d2edf0; transform:rotate(var(--wheel-angle)); }
+.author-wheel-dial span { display:grid; place-items:center; height:100%; font-size:19px; transform:rotate(var(--wheel-angle)); pointer-events:none; }
+.author-wheel.wheel-dragging .author-star { transition:none; }
+.author-wheel.wheel-dragging .author-constellation-cast,.author-wheel.wheel-dragging .author-wheel-dial { cursor:grabbing; }
+.author-wheel .author-domain-tag,.author-wheel .author-hel-point { z-index:40; }
+.author-star-silver-smile img,.author-star-hisoka img { filter:brightness(1.08); mask-image:radial-gradient(ellipse 65% 66% at 50% 44%,#000 48%,#000b 72%,transparent 100%); }
+.author-neon .author-eureka { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:6px 16px; max-width:none; margin:0 0 12px; padding:0 2px; text-align:left; }
+.author-eureka span { color:#b5e9e6; font:10px/1.5 var(--hud); letter-spacing:.22em; }
+.author-eureka strong { color:#efe0ff; font:500 18px/1.4 var(--serif); letter-spacing:.02em; text-shadow:0 0 14px #c899ec38; }
+@media(max-width:700px) {
+ .author-wheel.wheel-ready .author-constellation-cast { height:210px; }
+ .author-wheel.wheel-ready .author-constellation-cast::before { left:50%; top:3px; width:200px; height:200px; transform:translateX(-50%) rotate(var(--wheel-angle)); }
+ .author-wheel.wheel-ready .author-star { top:0; width:72%; }
+ .author-wheel.wheel-ready .author-star img { width:auto; max-width:240px; height:170px; }
+ .author-wheel.wheel-ready .author-star-beyond-netero img { width:180px; object-fit:cover; }
+ .author-wheel.wheel-ready .author-star-chrollo img { width:100%; }
+ .author-wheel.wheel-ready .author-star-central figcaption strong { font-size:14px; }
+ .author-wheel.wheel-ready .author-wheel-controls { gap:6px; }
+ .author-wheel-controls > div:not(.author-wheel-dial) { flex-basis:142px; }
+ .author-wheel-hint { font-size:7px; }
+}
+body.still .author-wheel.wheel-ready .author-star { transition:none; }
+@media(prefers-reduced-motion:reduce) { .author-wheel.wheel-ready .author-star { transition:none; } }
+@media(forced-colors:active) {
+ .author-wheel-controls .author-wheel-dial,.author-wheel-controls button { color:ButtonText; background:ButtonFace; border-color:ButtonText; }
+ .author-wheel-dial::before { border-color:CanvasText; }
+ .author-star-silver-smile img,.author-star-hisoka img { filter:none; mask-image:none; }
+ .author-eureka span,.author-eureka strong { color:CanvasText; text-shadow:none; }
+}

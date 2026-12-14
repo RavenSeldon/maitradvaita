@@ -77,3 +77,9 @@
  .fermi-track::before { background:CanvasText; }
  .nirvana-seal,.fermi-actions button { color:ButtonText; background:ButtonFace; border:1px solid ButtonText; clip-path:none; }
 }
+
+.wakanda-spar-link { display:grid; grid-template-columns:1fr auto; gap:6px 22px; width:fit-content; max-width:100%; margin-top:22px; padding:13px 16px; border:1px solid #a2ced06b; background:#071218; color:#e0edc0; font:12px/1.5 var(--hud); text-decoration:none; }
+.wakanda-spar-link small { grid-column:1/-1; color:#acc7ce; font:10px/1.5 var(--hud); }
+.wakanda-spar-link:hover { border-color:#d8edbf; background:#122027; }
+.wakanda-spar-link:focus-visible { outline:2px solid #ceeee3; outline-offset:4px; }
+@media(forced-colors:active) { .wakanda-spar-link,.wakanda-spar-link small { color:LinkText; border-color:LinkText; background:Canvas; } }

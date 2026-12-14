@@ -2,10 +2,10 @@ import assert from 'node:assert/strict';
 import { mkdtemp } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-const { chromium } = await import(process.env.PLAYWRIGHT_MODULE || 'playwright');
+const { chromium, webkit } = await import(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const origin = process.env.PALACE_URL || 'http://127.0.0.1:4392';
 const shots = await mkdtemp(join(tmpdir(), 'dojo-entrance-'));
-const browser = await chromium.launch();
+const browser = await (process.env.BROWSER_ENGINE === 'webkit' ? webkit : chromium).launch();
 const errors = [], remote = [];
 try {
   for (const [width,height] of [[1440,1000],[390,844],[320,568]]) {
@@ -24,7 +24,7 @@ try {
       if (selector.startsWith('.cosmos')) { await page.keyboard.press('Escape'); await page.reload(); await page.locator(selector).waitFor(); }
       const root = page.locator(selector);
       const portraits=root.locator('.author-star img');
-      assert.equal(await portraits.count(),7);
+      assert.equal(await portraits.count(),11);
       for(const portrait of await portraits.all()) {
         await portrait.evaluate(img=>img.decode());
         assert(await portrait.evaluate(img=>img.naturalWidth>300 && getComputedStyle(img).opacity==='1'));
@@ -41,6 +41,14 @@ try {
       const before=await clock.locator('time').first().textContent();
       await page.waitForFunction(({selector,before})=>document.querySelector(selector+' time').textContent!==before,{selector:selector+' [data-nenoclock]',before});
       assert.equal(await clock.locator('[role=timer]').getAttribute('aria-live'),'off');
+      assert(await clock.locator('time').evaluateAll(nodes=>nodes.every(node=>node.scrollWidth<=node.clientWidth)), 'clock values must not overflow their cells');
+      const door=root.getByRole('link',{name:'Enter Cyberwakanda Dojo — NIRVANA'});
+      await door.locator('img').evaluate(img=>img.decode());
+      assert.equal(await door.getAttribute('href'),'#/node/motif-nirvana');
+      await door.scrollIntoViewIfNeeded();
+      const doorBox=await door.boundingBox();
+      assert(doorBox.width>=44 && doorBox.height>=44 && doorBox.x>=0 && doorBox.x+doorBox.width<=width+1);
+      await page.screenshot({path:join(shots,`door-${selector.startsWith('.threshold')?'entry':'home'}-${width}.png`)});
       await root.scrollIntoViewIfNeeded();
 
       assert(await page.locator('body').evaluate(el => el.classList.contains('still')));
@@ -68,8 +76,18 @@ try {
     await page.emulateMedia({reducedMotion:'reduce'});
     await page.waitForFunction(()=>document.querySelector('.cosmos-intro [data-dojo-still]').getAttribute('aria-pressed')==='true');
     assert.equal(await page.locator('.cosmos-intro [data-dojo-still]').getAttribute('aria-pressed'),'true');
+    await page.locator('.cosmos-intro .author-dojo-door').click();
+    const hall=page.locator('[data-wakanda-dojo]'); await hall.waitFor();
+    assert.equal(await hall.locator('h1').textContent(),'NIRVANA');
+    assert((await hall.locator('.nirvana-room-label').textContent()).includes('CYBERWAKANDA DOJO'));
+    await hall.locator('.wakanda-mural img').evaluate(img=>img.decode());
+    await page.screenshot({path:join(shots,`hall-${width}.png`)});
+    await hall.locator('.wakanda-spar-link').click();
+    await page.locator('.dojo-canvas').waitFor();
+    assert(await page.locator('.dojo-vows').isVisible());
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
     await page.close();
   }
   assert.deepEqual(errors,[]); assert.deepEqual(remote,[]);
-  console.log(`PASS: local fonts, calm default, optional signatures, Stillness persistence, reduced motion, seven loaded portraits, visible artist banner, ticking clock, full Orca, desktop/mobile; ${shots}`);
+  console.log(`PASS: local fonts, calm default, optional signatures, Stillness persistence, reduced motion, eleven loaded portraits, visible artist banner, ticking clock, full Orca, visible dojo door and working hall-to-sparring route, desktop/mobile; ${shots}`);
 } finally { await browser.close(); }

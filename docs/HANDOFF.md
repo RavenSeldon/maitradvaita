@@ -1,3 +1,36 @@
+## 13 December 2026 · A hand-driven orbit and a visible Cyberwakanda doorway (Codex)
+
+Ben requested a real click-drag / finger-twist carousel, supplied three more references,
+and asked for a coherent Eureka / Big Bang Ben signature and a findable cyberdojo.
+
+- Eleven portraits: both Hisoka references become one magenta/gold constellation; the
+  separate manga portrait becomes Silver Smile, a descriptive title. Built-in imagegen
+  prompts and all four recent derived-asset paths are in CONSTELLATION-GUESTS.md.
+  The two new WebPs total 293,970 bytes. Source uploads are unchanged.
+- The wheel now follows the pointer continuously before release. Desktop uses a shallow
+  orbit with upright portraits; mobile keeps a clear foreground face. A dedicated 44px
+  touch dial accepts circular finger gestures without disabling vertical page scrolling
+  elsewhere. Swipes, arrows, Home/End and accessible labels remain. Pointer cancellation,
+  viewport changes, hidden tabs and route teardown settle/clean up gestures. No autoplay,
+  inertia loop, dependency or background network work. Stillness/reduced motion remove
+  release transitions while deliberate direct manipulation still works.
+- The front header names Cyberwakanda Dojo. Below the refined local/Lagos/UTC NENOCLOCK,
+  EUREKA / BIG BANG BEN introduces an illustrated doorway into NIRVANA. The hall now has
+  a prominent link into the existing playable Stillpoint sparring dojo. Existing game
+  rules, labels, story and song consent remain. Artist banner, 伏魔御廚子 tag and separate
+  Nigerian Orca remain; crows stay only around the portraits.
+
+Validation: 230 unit tests and build pass. Updated wheel regression uses actual Chromium
+mouse/touch input to verify movement before release, 90-degree twists, cancellation,
+vertical-scroll isolation, cyclic navigation, keyboard, resize, reduced motion and route
+re-entry. Chromium/WebKit mobile matrix passes at 320/360/390/412/430px. Both engines pass
+the clock-and-dojo entrance check at 1440/390/320px, including the real route from front
+door to hall to playable sparring canvas. Captures inspected on desktop and phone. This
+is browser verification, not physical S23 touch or performance certification.
+
+This new slice is local and ready for exact-commit publication approval. Production is
+currently verified at 97aeca7. Preview: http://127.0.0.1:4392/.
+
 ## 13 December 2026 · Two supplied constellation guests (Codex)
 
 Ben supplied two portraits and requested coherent inclusion with the exact small tag
@@ -18,8 +51,10 @@ Verification: 230 unit tests and build pass; Chromium/WebKit mobile checks pass 
 controls and overflow. The wheel regression covers real touch swipes, vertical-scroll
 isolation, keyboard, wrapping, resize, reduced motion and re-entry. Desktop and both
 new mobile portraits were visually inspected after the edge-mask refinement.
-This portrait slice is prepared locally; production publication requires the next
-exact-commit approval. The preceding city refinement b208842 is already live.
+Published with Ben’s explicit approval as 97aeca767253211f036c5c9e8c320f5ab7fad4aa.
+GitHub Pages run 49207626698 built and deployed successfully. The live browser
+checks (five mobile widths in Chromium/WebKit, plus the wheel interactions) passed
+for this nine-portrait release; b208842’s city refinement remains included.
 
 ## 13 December 2026 · Mobile street clarity and silver punk tailoring (Codex)
 
