@@ -135,3 +135,11 @@ export function createDodgeFlow(){
     }
   };
 }
+
+// A soft inward return to the cheek, rather than retracing the outbound punch.
+// Zero at both recovery boundaries keeps contact and the next action unchanged.
+export function strikeReturnArc(kata){
+  if(!kata||kata.stage===2||!(kata.recovery>0))return 0;
+  const phase=(kata.elapsed-kata.windup-kata.active)/kata.recovery;
+  return phase<=0||phase>=1?0:Math.sin(Math.PI*smooth(phase));
+}

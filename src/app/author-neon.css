@@ -766,3 +766,23 @@ body:not(.still) .author-wheel[data-comet-in-view=true][data-page-visible=true] 
 @media(forced-colors:active) { .author-wheel-choice,.author-wheel-choice option { background:Canvas; color:CanvasText; border-color:CanvasText; } }
 
 @media(max-width:700px) { .author-crowns > header { padding-top:4px; } }
+
+
+/* A red light ribbon travels around the cast; portrait pixels stay untouched. */
+.author-comet-orbit { position:absolute; inset:0; width:100%; height:100%; z-index:1; pointer-events:none; overflow:hidden; }
+.author-comet-orbit path { fill:none; stroke-linecap:round; animation:comet-orbit-travel 10s linear infinite; animation-play-state:paused; stroke-dashoffset:0; }
+.author-comet-orbit .comet-orbit-haze { stroke:#ff244e; stroke-width:24; opacity:.12; stroke-dasharray:19 81; }
+.author-comet-orbit .comet-orbit-tail { stroke:#ff3155; stroke-width:4; opacity:.85; stroke-dasharray:17 83; }
+.author-comet-orbit .comet-orbit-core { stroke:#ffe5d5; stroke-width:5; stroke-dasharray:.8 99.2; stroke-dashoffset:-16.2; animation-name:comet-orbit-head; }
+body:not(.still) .author-wheel[data-comet-in-view=true][data-page-visible=true] .author-comet-orbit path { animation-play-state:running; }
+body:not(.still) .author-wheel:has(.author-portrait-focus[open]) .author-comet-orbit path { animation-play-state:paused; }
+body.still .author-comet-orbit path { animation:none; }
+.author-wheel-motion { position:absolute; left:4px; top:52px; z-index:45; width:44px; height:44px; display:grid; place-items:center; border:1px solid #b04e6566; border-radius:50%; background:#080d15db; color:#ff8e9e; cursor:pointer; }
+.author-wheel-motion svg { width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.2; }
+.author-wheel-motion[aria-pressed=true] { color:#ffe3d3; border-color:#ff5679; }
+.author-wheel-motion:focus-visible { outline:2px solid #ffbec9; outline-offset:2px; }
+.author-wheel-motion:disabled { opacity:.55; cursor:default; }
+@keyframes comet-orbit-travel { from { stroke-dashoffset:0; } to { stroke-dashoffset:-100; } }
+@keyframes comet-orbit-head { from { stroke-dashoffset:-16.2; } to { stroke-dashoffset:-116.2; } }
+@media(prefers-reduced-motion:reduce) { .author-comet-orbit path { animation:none!important; } }
+@media(forced-colors:active) { .author-comet-orbit { display:none; } .author-wheel-motion { color:ButtonText; border-color:ButtonText; background:Canvas; } }

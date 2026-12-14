@@ -38,7 +38,7 @@ test('the full articulated rig keeps every joint finite through walking, guardin
   const rig=createDojoFighter(new Scene());rig.root.scale.setScalar(1.15);
   for(let i=0;i<180;i++){
     rig.root.position.set(Math.sin(i/40),0,i*.015);rig.root.rotation.y=i*.02;
-    rig.update({time:i/60,speed:2,guard:i>20&&i<50,kata:i>=60&&i<90?{stage:0,elapsed:(i-60)/60,windup:.12,active:.18,recovery:.2}:null,dash:i>=100&&i<114?{}:null});
+    rig.update({time:i/60,speed:2,guard:i>20&&i<50,kata:i>=60&&i<90?{stage:0,elapsed:(i-60)/60,windup:.12,active:.18,recovery:.2}:null,dash:i>=100&&i<114?{t:(i-100)/60,x:1,z:-1}:null});
     rig.root.updateMatrixWorld(true);rig.root.traverse(o=>assert(o.matrixWorld.elements.every(Number.isFinite)));
   }
   const before=[];rig.root.traverse(o=>before.push(o.matrixWorld.elements.slice()));
@@ -149,4 +149,15 @@ test('fast lateral and backward dodges cannot stretch ankles beyond the stance',
    assert(feet.every(f=>Math.hypot(f.x-x,f.z-z)/1.15<=(dodge?.58:.48)+1e-9));
   }
  }
+});
+
+
+test('curved punch return leaves contact and next-action boundaries unchanged',async()=>{
+ const {strikeReturnArc}=await import('../src/app/dojo-motion.js');
+ const sample=elapsed=>strikeReturnArc({stage:0,elapsed,windup:.12,active:.18,recovery:.2});
+ assert.equal(sample(.12),0);assert.equal(sample(.30),0);assert.equal(sample(.50),0);
+ assert(sample(.40)>.99);assert(sample(.30+1e-5)<1e-6);assert(sample(.50-1e-5)<1e-6);
+ assert.equal(strikeReturnArc(null),0);
+ assert.equal(strikeReturnArc({stage:2,elapsed:.4,windup:.12,active:.18,recovery:.2}),0);
+ for(let t=0;t<.7;t+=1/120)assert(sample(t)>=0&&sample(t)<=1);
 });

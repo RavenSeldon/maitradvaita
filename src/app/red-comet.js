@@ -25,3 +25,14 @@ export function redComet(id) {
     </g>
   </svg>`;
 }
+
+
+// A continuous orbit around the portrait field, separate from the portrait alpha.
+export function redCometOrbit(){
+  const track='M500 34 C730 34 940 95 940 200 C940 305 730 366 500 366 C270 366 60 305 60 200 C60 95 270 34 500 34Z';
+  return `<svg class="author-comet-orbit" viewBox="0 0 1000 400" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <path class="comet-orbit-haze" d="${track}" pathLength="100"/>
+    <path class="comet-orbit-tail" d="${track}" pathLength="100"/>
+    <path class="comet-orbit-core" d="${track}" pathLength="100"/>
+  </svg>`;
+}

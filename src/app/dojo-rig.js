@@ -1,5 +1,5 @@
 import * as THREE from '../../xi/vendor/three.min.js';
-import { createFootwork, createWeightShift, damp, strikePose, solveKnee, solveArm, readyPose, createDodgeFlow } from './dojo-motion.js';
+import { createFootwork, createWeightShift, damp, strikePose, solveKnee, solveArm, readyPose, createDodgeFlow, strikeReturnArc } from './dojo-motion.js';
 
 // Original dojo-only training rig. Shared city avatars and bout rules stay independent.
 // Tailored, faceted training silhouettes with planted legs; animation uses bout time only.
@@ -76,13 +76,18 @@ export function createDojoFighter(scene, rival=false) {
   const legs=[-1,1].map(side=>({side,upper:bone(root,pants,.127,.092),lower:bone(root,pants,.092,.067),knee:ellipsoid(root,pants,[0,0,0],[.091,.10,.089]),foot:ellipsoid(root,shoe,[0,0,0],[.092,.067,.18]),sole:ellipsoid(root,trim,[0,0,0],[.095,.016,.18])}));
   legs.forEach(leg=>{leg.sole.name='contact-sole';});
   const footwork=createFootwork(),weightShift=createWeightShift(),dodgeFlow=createDodgeFlow();
-  let previousTime=null,guardBlend=0,hurtBlend=0,movingBlend=0,extensionBlend=0,coilBlend=0,kickBlend=0,sashTilt=.12,poseHand=-1;
+  let previousTime=null,guardBlend=0,evadeSideBlend=0,evadeForwardBlend=0,evadeUpperBlend=0,hurtBlend=0,movingBlend=0,extensionBlend=0,torsoBlend=0,returnBlend=0,coilBlend=0,kickBlend=0,sashTilt=.12,poseHand=-1;
   function update({time=0,speed=0,reduced=false,kata=null,dash=null,guard=false,hurt=false}){
     const dt=previousTime===null?0:Math.max(0,Math.min(.1,time-previousTime));
     const reset=previousTime===null||time<previousTime;previousTime=time;
     const blend=(v,target,rate=24)=>reset||reduced?target:damp(v,target,dt,rate);
     guardBlend=blend(guardBlend,guard?1:0,38);
     const evade=dodgeFlow({time,dash,heading:root.rotation.y,reduced}),dodgeBlend=evade.amount;
+    // Hips load first; shoulders follow and finish settling after the landing.
+    const evadeRate=dash?28:19;
+    evadeSideBlend=blend(evadeSideBlend,evade.side,evadeRate);
+    evadeForwardBlend=blend(evadeForwardBlend,evade.forward,evadeRate);
+    evadeUpperBlend=blend(evadeUpperBlend,dodgeBlend,evadeRate);
     hurtBlend=blend(hurtBlend,hurt?1:0,28);movingBlend=blend(movingBlend,Math.min(1,speed/3),15);
     const moving=movingBlend,cycle=time*9;
     const breath=reduced?0:Math.sin(time*2.2)*.008;
@@ -99,17 +104,23 @@ export function createDojoFighter(scene, rival=false) {
     }
     // A brief anatomical settle rounds the input edge without changing combat timing.
     extensionBlend=blend(extensionBlend,extension,extension>extensionBlend?65:23);
+    // The hand leads; the ribs finish their turn a fraction later, then unwind.
+    // Faster settling while moving prevents the planted strike pose dragging a step.
+    torsoBlend=blend(torsoBlend,extension,extension>torsoBlend?42:18+moving*10);
+    returnBlend=blend(returnBlend,reduced?0:strikeReturnArc(kata),32);
+    const torso=torsoBlend*(1-dodgeBlend*.85)*(1-guardBlend*.35);
+    const returning=returnBlend*(1-dodgeBlend)*(1-guardBlend);
     coilBlend=blend(coilBlend,coil,30);kickBlend=blend(kickBlend,kick,45);
     extension=extensionBlend*(1-dodgeBlend*.85);coil=coilBlend*(1-dodgeBlend*.85);kick=kickBlend*(1-dodgeBlend*.85);
     if(reset)poseHand=-1;if(kata)poseHand=kata.hand===1?1:-1;
     const striking=poseHand,sign=-striking;
-    body.position.set(balance.x+ready.shift-.045*extension*sign+kick*.045+evade.side*.065,hip-extension*.045,balance.z+extension*.12-coil*.045+evade.forward*.055);
-    body.rotation.y=balance.twist+ready.turn+(coil*.17-extension*.21)*sign;
-    chest.rotation.set(.07+balance.pitch+extension*.07+dodgeBlend*.10+evade.forward*.13-hurtBlend*.24-kick*.16,(coil*.30-extension*.38)*sign-balance.twist*.6,balance.roll-evade.side*.19+ready.shift*.7);
+    body.position.set(balance.x+ready.shift-.045*torso*sign+kick*.045+evade.side*.065,hip-torso*.045,balance.z+torso*.12-coil*.045+evade.forward*.055);
+    body.rotation.y=balance.twist+ready.turn+(coil*.17-torso*.21)*sign;
+    chest.rotation.set(.07+balance.pitch+torso*.07+evadeUpperBlend*.10+evadeForwardBlend*.13-hurtBlend*.24-kick*.16,(coil*.30-torso*.38)*sign-balance.twist*.6,balance.roll-evadeSideBlend*.19+ready.shift*.7);
     sashTilt=blend(sashTilt,.12+moving*Math.sin(cycle-.6)*.12+extension*.35+balance.pitch*.8,10);
     sash.rotation.x=reduced?.12:sashTilt;sash.rotation.z=reduced?0:-balance.roll*.6;
     for(const {hem,side} of hems){hem.rotation.x=reduced?0:balance.pitch*.45+Math.max(0,extension*.12+side*moving*Math.sin(cycle-.4)*.035);hem.rotation.z=reduced?0:-balance.roll*.3;}
-    head.rotation.y=-chest.rotation.y*.65;head.rotation.x=-balance.pitch*.45-evade.forward*.045;head.rotation.z=-balance.roll*.35+evade.side*.065;
+    head.rotation.y=-chest.rotation.y*.65;head.rotation.x=-balance.pitch*.45-evadeForwardBlend*.045;head.rotation.z=-balance.roll*.35+evadeSideBlend*.065;
     for(const arm of arms){const side=arm.side,lead=side===-1,attacking=side===striking;
       const start=[side*.29,.40+ready.shoulder*(lead?1:.65)+extension*(attacking?.025:-.01),0];arm.shoulder.position.set(...start);
       const e=[side*(lead?.32:.34),.13+guardBlend*.15,lead?.28:.16];
@@ -117,6 +128,7 @@ export function createDojoFighter(scene, rival=false) {
       if(attacking){e[0]+=.14*coil*sign;e[2]-=.18*coil;hand[2]-=.22*coil;e[1]+=.18*extension;e[2]+=.24*extension;hand[0]=hand[0]*(1-extension);hand[1]+=.06*extension;hand[2]+=(lead?.32:.43)*extension;}
       if(!attacking){hand[1]+=.14*extension;hand[2]-=.03*extension;e[0]-=side*.07*extension;}
       if(attacking&&kata?.stage===1){hand[0]+=(-.03-hand[0])*extension;hand[2]-=.25*extension;e[0]-=.12*extension;e[2]+=.17*extension;}
+      if(attacking){hand[0]-=side*returning*.035;hand[1]+=returning*.075;hand[2]-=returning*.045;e[0]-=side*returning*.035;e[1]-=returning*.035;}
       hand[1]+=dodgeBlend*.12;hand[2]-=dodgeBlend*.07;e[0]-=side*dodgeBlend*.035;
       const solved=solveArm(start,hand,e);e.splice(0,3,...solved.elbow);hand.splice(0,3,...solved.hand);
       arm.upper(start,e);arm.fore(e,hand);arm.elbow.position.set(...e);arm.fist.position.set(...hand);direction.set(hand[0]-e[0],hand[1]-e[1],hand[2]-e[2]).normalize();arm.fist.quaternion.setFromUnitVectors(up,direction);arm.cuff.position.set(e[0]*.15+hand[0]*.85,e[1]*.15+hand[1]*.85,e[2]*.15+hand[2]*.85);

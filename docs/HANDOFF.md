@@ -1,3 +1,55 @@
+## 14 December 2026 · Orbiting red light and recovery refinement approved (Codex)
+
+After the verified 4e617c9 release, Ben requested “keep pushing”, then specifically
+asked to keep the red light streaking around the carousel as before, with NENOCLOCK.
+This release combines the already-tested recovery follow-through below with:
+
+- A thin red orbital streak behind the carousel faces, with a warm core and broad
+  faint trail. The original diagonal comet above the two crowns remains present.
+  Pure SVG/CSS; no portrait filters, new animation loop or bitmap effects.
+- A 44px comet-icon button beside portrait enlargement toggles the existing shared
+  Stillness preference. Its label/state follow actual sky motion. Reduced-motion
+  preference disables animation and the toggle; the red light stays visible statically.
+  Offscreen, hidden-page and enlarged-portrait states pause the orbit.
+- NENOCLOCK and crown/orbit time mirrors remain synchronized. The 22-character roster,
+  drag/twist controls, clear portrait alpha and crown placement are preserved.
+
+Build and 247 unit tests pass. Chromium/WebKit checks pass for actual orbit travel,
+button state, modal/offscreen pause, reduced motion, tap-through and 320px fit.
+Clock synchronization/offscreen lifecycle checks and full carousel gesture/keyboard/
+route regression pass; mobile screenshots inspected in /private/tmp/comet-orbit-review/.
+Dojo recovery was already checked with full 3D bout and both mobile browser engines.
+Publishing is authorized; confirm the exact new commit's Pages run and live sources
+before claiming this release is live. Logs: /private/tmp/comet-orbit-*.log.
+
+## 14 December 2026 · Release live; recovery follow-through continues in preview (Codex)
+
+Ben approved publishing the current work and then continuing refinement. Commit
+**4e617c96a2b3fe2db9de00789cd667d758eba175** was fast-forward pushed to origin/main.
+GitHub Pages run **49293426651** succeeded:
+https://github.com/RavenSeldon/maitradvaita/actions/runs/49293426651 .
+Live author-neon.js, dojo-motion.js, dojo-rig.js and step-school-state.js matched the
+release byte-for-byte. Live full 3D bout/lifecycle passed, as did Chromium/WebKit
+portrait alpha/filter checks for Golden Grin, Frank Ocean, Tserri and Hisoka.
+A generated Tserri corner has alpha 1/255; the edge check now accepts at most that
+sub-visible residue while rejecting visible plates. No asset or CSS was weakened
+for this test. Live screenshots inspected; deployment is confirmed, not merely queued.
+Logs: /private/tmp/dojo-release-deploy.log, dojo-release-live-three.log and
+/private/tmp/dojo-release-live-portraits-final.log.
+
+### Subsequent local preview only
+- Punch recovery follows a small inward/upward hand arc toward the cheek, with the
+  torso settling fractionally later. The arc is zero at both recovery boundaries;
+  guard/dodge take priority. Moving quickens torso settling into the next step.
+- Dodge hips load first and shoulders follow/settle separately; the head counters
+  that shoulder motion. All of this remains presentation-only and bout-clock driven.
+- Existing clean-v2 portraits remain unchanged and crisp in carousel/enlarged views.
+- Build, 247 unit tests, full 3D bout/lifecycle and Chromium/WebKit mobile
+  dodge-to-strike/portrait checks pass. Source syntax and whitespace checks pass.
+  Logs: /private/tmp/dojo-return-{build,tests,three-final,mobile-final}.log.
+- These later changes are uncommitted in this worktree and only served by
+  http://127.0.0.1:4392/ . They have not been pushed over the approved release.
+
 ## 14 December 2026 · Current preview approved for publication (Codex)
 
 Ben explicitly instructed: “nah push the work”, “I want to make sure I can see it”,

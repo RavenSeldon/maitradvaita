@@ -12,6 +12,18 @@ export function mountConstellationWheel(root) {
   const choice=root.querySelector('[data-wheel-choice]');
   choice.replaceChildren(...names.map((name,i)=>new Option(name,String(i))));
   choice.addEventListener('change',()=>turn(Number(choice.value)-index),options);
+  const motionButton=root.querySelector('[data-wheel-motion]');
+  const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
+  function syncMotion(){
+    const running=!document.body.classList.contains('still')&&!reducedMotion.matches;
+    motionButton.disabled=reducedMotion.matches;
+    motionButton.setAttribute('aria-pressed',String(running));
+    const label=reducedMotion.matches?'Sky motion follows reduced-motion preference':running?'Pause sky motion':'Enable sky motion';
+    motionButton.setAttribute('aria-label',label);motionButton.title=label;
+  }
+  motionButton.addEventListener('click',()=>root.closest('.author-neon').querySelector('[data-dojo-still]').click(),options);
+  document.addEventListener('palace-still-change',syncMotion,options);
+  reducedMotion.addEventListener('change',syncMotion,options);syncMotion();
   const dots = slides.map(() => document.createElement('i'));
   root.querySelector('.author-wheel-dots').replaceChildren(...dots);
   const focus=document.createElement('dialog');focus.className='author-portrait-focus';focus.setAttribute('aria-label','Constellation portrait detail');
