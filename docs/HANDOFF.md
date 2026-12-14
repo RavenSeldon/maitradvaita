@@ -2419,3 +2419,23 @@ keyboard/touch, Stillness, reduced motion, no sound/story changes, 320×568, 390
 and fallback screenshots were inspected. The existing complete After the Rain
 regression also passes story order, optional sound, Stillness and fallback navigation.
 These are browser emulations, not physical-device certification.
+
+
+### 2026-12-14 — Rooftop start screen fits and describes Raven accurately
+
+Continuing Ben's website-only direction, Codex corrected the rooftop start screen's
+clipped PERSEPHONE heading and its obsolete rose-tipped-locs description. The room
+name remains; the copy now describes Raven Seldon's current silver hair, dark coat
+and crimson scarf. The underlying prototype history and source credits remain intact.
+Movement instructions sit behind a native “How to move” disclosure. Keyboard events
+belonging to title buttons, links and the disclosure no longer reach the global
+Enter/Space start shortcut. Start-screen links/buttons have 44px-or-larger targets,
+including landscape. Home, artwork, gameplay and CANON acceptance are unchanged.
+
+295 unit tests, build and whitespace checks pass (10 existing data warnings).
+`scripts/check-rooftop-start.mjs` passes Chromium and WebKit at 320×568, 390×844,
+844×390 and 1440×900: complete heading glyph bounds, reachable control bounds,
+current appearance copy, opening/closing help without entering play, native Run and
+Step School activation without a jump, and the actual quiet-scene keyboard route.
+Phone and landscape screenshots were inspected. Browser emulation is not a
+physical-device certification.

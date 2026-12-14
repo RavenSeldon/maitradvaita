@@ -10,7 +10,7 @@
 .three-buttons #btn-step { grid-column: 2; grid-row: 2; color: var(--cyan); border-color: rgba(126,249,255,.6); }
 .three-buttons #btn-red.ready { box-shadow: 0 0 26px rgba(255,42,58,.8); background: radial-gradient(circle at 40% 35%, rgba(255,42,58,.35), rgba(10,9,30,.8) 70%); }
 .three-buttons #btn-jump.flare { color: #fff3d6; border-color: var(--gold); box-shadow: 0 0 30px rgba(242,196,109,.7); }
-.persephone-name { font-size: clamp(2.4rem, min(12vw, 8.5vh), 4.4rem) !important; letter-spacing: .08em !important; background: linear-gradient(180deg, #fff3d6 5%, #e9b9ce 45%, #ff2a3a 80%, #7ef9ff) !important; -webkit-background-clip: text !important; background-clip: text !important; }
+.persephone-name { font-size: clamp(1.5rem, 7.5vw, 3rem) !important; letter-spacing: .06em !important; line-height:1.12; background: linear-gradient(180deg, #fff3d6 5%, #e9b9ce 45%, #ff2a3a 80%, #7ef9ff) !important; -webkit-background-clip: text !important; background-clip: text !important; }
 .title-sub b { color: var(--rose); font-weight: 700; }
 .title { background: radial-gradient(ellipse at 50% 70%, rgba(4,4,12,.1), rgba(4,4,12,.78) 75%); }
 .hud-district { top: calc(3.6rem + var(--safe-t)); }
@@ -208,3 +208,12 @@ body.three-d .city-help { width:100%; text-align:left; color:#bfb4c4; }
 body.three-d .city-help summary { min-height:44px; padding:12px 4px; font-size:12px; cursor:pointer; }
 body.three-d .city-help summary:focus-visible { outline:2px solid #9fdcdd; outline-offset:2px; }
 body.three-d .city-help .fine { padding:0 4px 10px; }
+
+/* Start-screen type fits the actual title, including a 320px phone. */
+body.three-d .start-help { margin:8px 0; border-block:1px solid #c7a9ba2e; text-align:left; }
+body.three-d .start-help summary { min-height:44px; padding:12px 6px; cursor:pointer; color:#e7cfdf; font-size:12px; }
+body.three-d .start-help summary:focus-visible { outline:2px solid #9fdcdd; outline-offset:2px; }
+body.three-d .start-help .hint { margin:0; padding:0 6px 12px; }
+
+body.three-d .title .fine-link { display:inline-flex; align-items:center; min-height:44px; }
+body.three-d .title .begin { min-height:46px; }

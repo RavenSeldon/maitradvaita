@@ -464,7 +464,11 @@ for (const type of ['keydown','keyup']) $('#btn-kata').addEventListener(type, e 
 function toggleDuel() { school?.stop(); kata = freshKata(); kataContacts = 0; if (!started) begin(); duel.active() ? duel.stop() : duel.start(); }
 $('#btn-duel').addEventListener('click', () => { toggleDuel(); $('#btn-duel').blur(); });
 $('#duel-again').addEventListener('click', () => duel.start()); $('#duel-leave').addEventListener('click', () => duel.stop());
-for (const type of ['keydown','keyup']) $('#begin-school').addEventListener(type, e => { if (e.key === 'Enter' || e.key === ' ') e.stopPropagation(); });
+// Native start-screen controls own Enter/Space; the global shortcut only starts
+// play when focus is outside an interactive title control.
+for (const type of ['keydown','keyup']) $('#title').addEventListener(type, e => {
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.closest('a, button, summary')) e.stopPropagation();
+});
 $('#pause-school').addEventListener('click', () => {
   if (duel.active() || awning.opened) return;
   const continuing = school.active;
