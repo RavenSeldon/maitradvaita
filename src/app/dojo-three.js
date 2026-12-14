@@ -16,7 +16,7 @@ export function createDojoThree(stage, onLost) {
   const materials=new Set(),geometries=new Set(),textures=new Set();
   const standard=(color,roughness=.55,metalness=.35)=>{const m=new THREE.MeshStandardMaterial({color,roughness,metalness});materials.add(m);return m;};
   const light=color=>{const m=new THREE.MeshBasicMaterial({color});materials.add(m);return m;};
-  const steel=standard('#202c33',.4,.45),floorMat=standard('#20262d',.78,.12),gold=standard('#b59a68',.4,.45),wall=standard('#152030',.85,.1);
+  const steel=standard('#202c33',.4,.45),floorMat=standard('#17232e',.44,.28),gold=standard('#b59a68',.4,.45),wall=standard('#152030',.85,.1);
   const timber=standard('#282432',.85,.04),linen=standard('#c1b496',.96,0);
   const ice=light('#b8ece1'),violet=light('#8f72be'),warm=light('#d3b579'),red=light('#db6a83');
   function mesh(g,m,x=0,y=0,z=0){geometries.add(g);const o=new THREE.Mesh(g,m);o.position.set(x,y,z);scene.add(o);return o;}
@@ -65,12 +65,28 @@ export function createDojoThree(stage, onLost) {
   for(const x of [-8.6,8.6])box(.3,.22,13,steel,x,6.9,0);
   for(const x of [-6,6]){box(.12,.06,10,ice,x,5.7,-1);box(.24,.14,10,steel,x,5.8,-1);}
   box(4,.06,.12,warm,0,5.6,-5.9);
-  box(18,6.5,.28,wall,0,3.1,-6.65);
+  // Open the hall onto an authored city vista. UVs select only the skyline in
+  // the existing original Cyberwakanda illustration; one existing local bitmap shared by both surfaces.
+  const vistaMaterial=new THREE.MeshBasicMaterial({color:'#c7d4ef',toneMapped:false});materials.add(vistaMaterial);
+  const vista=mesh(new THREE.PlaneGeometry(28,15.5),vistaMaterial,0,4.9,-19);vista.visible=false;
+  stage.dataset.skyline='loading';
+  const vistaTexture=new THREE.TextureLoader().load(new URL('../../public/artwork/nirvana-cyberdojo.webp',import.meta.url).href,texture=>{
+    if(dead){texture.dispose();return;}
+    vista.visible=reflectedCity.visible=true;proceduralCity.visible=false;reflectedVista.needsUpdate=true;stage.dataset.skyline='ready';
+    if(latest&&latest.phase!=='paused')draw(latest,quietMode);
+  },undefined,()=>{if(!dead)stage.dataset.skyline='fallback';});
+  vistaTexture.colorSpace=THREE.SRGBColorSpace;vistaTexture.offset.set(.425,.45);vistaTexture.repeat.set(.40,.39);textures.add(vistaTexture);vistaMaterial.map=vistaTexture;
+  for(const x of [-7.5,7.5])box(3,6.5,.28,wall,x,3.1,-6.65);
+  for(const radius of [4.85,5.02]){
+    mesh(new THREE.TorusGeometry(radius,radius<5?.075:.018,6,80,Math.PI),radius<5?gold:ice,0,1.35,-6.5);
+    for(const side of [-1,1])rod([side*radius,.1,-6.5],[side*radius,1.35,-6.5],radius<5?.075:.018,radius<5?gold:ice);
+  }
   // Warm acoustic slats, inset windows and a ceremonial, woven training backdrop.
   const slatGeometry=new THREE.BoxGeometry(.075,6.1,.13);geometries.add(slatGeometry);
-  const slats=new THREE.InstancedMesh(slatGeometry,timber,84),transform=new THREE.Matrix4();
-  for(let i=0;i<84;i++){transform.makeTranslation(-8.8+i*.212,3.12,-6.43);slats.setMatrixAt(i,transform);}scene.add(slats);
-  box(5.7,6.1,.18,wall,0,3.15,-6.25);
+  const slats=new THREE.InstancedMesh(slatGeometry,timber,28),transform=new THREE.Matrix4();
+  for(let i=0;i<28;i++){transform.makeTranslation((i<14?-1:1)*(6.1+(i%14)*.212),3.12,-6.43);slats.setMatrixAt(i,transform);}scene.add(slats);
+  const screen=standard('#102638',.35,.4);screen.transparent=true;screen.opacity=.16;screen.depthWrite=false;
+  box(5.7,4.9,.04,screen,0,3.7,-6.25);
   for(const x of [-4.45,4.45]){
     box(1.15,3.5,.05,linen,x,3.2,-6.18);box(1.25,.065,.1,gold,x,4.97,-6.13);box(1.25,.065,.1,gold,x,1.43,-6.13);
     // Original interlaced diamond weave; decorative, not a claim of a specific sacred symbol.
@@ -128,18 +144,23 @@ export function createDojoThree(stage, onLost) {
     sign(x<0?'EUREKA / SDZ!':'READ · COMMIT · RECOVER',4.4,1.1,x,5.3,-6.20,x<0?'#ff8d9d':'#b8d6d3');
     if(x<0)sign('AKUMA LIGHT DISTRICT',4.4,1.1,x,4.65,-6.20,'#d89cae');
   }
-  // Distant tapered skyline, with narrow window strips rather than toy blocks.
+  // Lightweight fallback until the illustrated vista loads; never layer both skylines.
+  const proceduralCity=new THREE.Group();scene.add(proceduralCity);
   const city=standard('#0d1323',.8,.1);
   for(let i=0;i<26;i++){
     const x=-25+i*2.05,z=-13-(i%3)*2,h=2+(i*7%13)*.6;
-    mesh(new THREE.CylinderGeometry(.45,.8,h,5),city,x,h/2-1,z);
-    for(let k=0;k<4;k++)box(.025,h*.65,.02,i%3?violet:ice,x-.28+k*.19,h*.4,z+.6);
-    if(i%4===0){rod([x,h-1,z],[x,h+.7,z],.015,warm);}
+    proceduralCity.add(mesh(new THREE.CylinderGeometry(.45,.8,h,5),city,x,h/2-1,z));
+    for(let k=0;k<4;k++)proceduralCity.add(box(.025,h*.65,.02,i%3?violet:ice,x-.28+k*.19,h*.4,z+.6));
+    if(i%4===0){proceduralCity.add(rod([x,h-1,z],[x,h+.7,z],.015,warm));}
   }
+  // Restrained reflected city colour stays beyond the readable combat mat.
+  const reflectedVista= vistaTexture.clone();reflectedVista.repeat.y=-.39;reflectedVista.offset.y=.84;textures.add(reflectedVista);
+  const reflectedCityMaterial=new THREE.MeshBasicMaterial({map:reflectedVista,color:'#a5c4d4',transparent:true,opacity:.14,depthWrite:false,blending:THREE.AdditiveBlending});materials.add(reflectedCityMaterial);
+  const reflectedCity=mesh(new THREE.PlaneGeometry(17,3),reflectedCityMaterial,0,.02,-5.4);reflectedCity.rotation.x=-Math.PI/2;reflectedCity.visible=false;
   // Floor reflections are restrained light slivers, not another render pass.
   const reflected=new THREE.MeshBasicMaterial({color:'#609d9b',transparent:true,opacity:.07,depthWrite:false});materials.add(reflected);
   for(const x of [-7.2,-5.4,5.4,7.2]){const o=mesh(new THREE.PlaneGeometry(.15,6),reflected,x,.019,0);o.rotation.x=-Math.PI/2;}
-  // Broken astral halo and faceted light pylons frame the room, outside the fight.
+  // Broken astral halo and curved light pylons frame the room, outside the fight.
   const haloGlow=new THREE.MeshBasicMaterial({color:'#946cff',transparent:true,opacity:.10,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide});materials.add(haloGlow);
   for(let i=0;i<5;i++){
     const a=i*Math.PI*2/5;
@@ -149,7 +170,7 @@ export function createDojoThree(stage, onLost) {
   const crystal=standard('#4b3777',.26,.55);crystal.emissive=new THREE.Color('#3e146e');crystal.emissiveIntensity=.4;
   for(const side of [-1,1]){
     const x=side*5.2;
-    const shard=mesh(new THREE.OctahedronGeometry(.6,0),crystal,x,2.6,-5.75);shard.scale.set(.6,2.2,.6);shard.rotation.z=side*.18;
+    const shard=mesh(new THREE.LatheGeometry([new THREE.Vector2(.015,-.6),new THREE.Vector2(.12,-.35),new THREE.Vector2(.09,.4),new THREE.Vector2(.005,.6)],12),crystal,x,2.6,-5.75);shard.scale.set(.6,2.2,.6);shard.rotation.z=side*.18;
     rod([x,1.1,-5.7],[x,4.2,-5.7],.014,side<0?red:ice);
     const seal=mesh(new THREE.RingGeometry(.55,.58,6),side<0?red:violet,x,.03,-5.3);seal.rotation.x=-Math.PI/2;
     const beamMat=new THREE.MeshBasicMaterial({color:side<0?'#d24a99':'#69d8ec',transparent:true,opacity:.035,depthWrite:false,side:THREE.DoubleSide,blending:THREE.AdditiveBlending});materials.add(beamMat);
@@ -166,7 +187,7 @@ export function createDojoThree(stage, onLost) {
   player.root.scale.setScalar(1.15);rival.root.scale.setScalar(1.15);
   for(const rig of [player,rival])rig.root.traverse(o=>{
     // Skip ink shells, fingers and tiny trims; major body volumes carry the shadow.
-    if(o.isMesh&&o.material.isMeshStandardMaterial&&o.geometry.attributes.position.count>80){o.castShadow=true;o.receiveShadow=true;}
+    if(o.isMesh&&(o.material.isMeshStandardMaterial||o.material.isMeshToonMaterial)&&o.geometry.attributes.position.count>80){o.castShadow=true;o.receiveShadow=true;}
   });
   const shadowCanvas=document.createElement('canvas');shadowCanvas.width=shadowCanvas.height=64;
   const shadowContext=shadowCanvas.getContext('2d'),gradient=shadowContext.createRadialGradient(32,32,2,32,32,32);gradient.addColorStop(0,'rgba(0,0,0,.55)');gradient.addColorStop(1,'rgba(0,0,0,0)');shadowContext.fillStyle=gradient;shadowContext.fillRect(0,0,64,64);
@@ -237,5 +258,5 @@ export function createDojoThree(stage, onLost) {
   function lost(event){event.preventDefault();if(!dead)onLost();}
   element.addEventListener('webglcontextlost',lost);stage.prepend(element);stage.dataset.renderer='3d';
   const observer=new ResizeObserver(resize);observer.observe(stage);resize();
-  return {draw,destroy(){if(dead)return;dead=true;observer.disconnect();element.removeEventListener('webglcontextlost',lost);scene.traverse(o=>{if(o.isSkinnedMesh)o.skeleton.dispose();if(o.geometry)geometries.add(o.geometry);for(const m of Array.isArray(o.material)?o.material:o.material?[o.material]:[]){materials.add(m);for(const v of Object.values(m))if(v?.isTexture)textures.add(v);}});for(const g of geometries)g.dispose();for(const m of materials)m.dispose();for(const t of textures)t.dispose();key.shadow.map?.dispose();renderer.dispose();renderer.forceContextLoss();element.remove();delete stage.dataset.renderer;}};
+  return {draw,destroy(){if(dead)return;dead=true;observer.disconnect();element.removeEventListener('webglcontextlost',lost);scene.traverse(o=>{if(o.isSkinnedMesh)o.skeleton.dispose();if(o.geometry)geometries.add(o.geometry);for(const m of Array.isArray(o.material)?o.material:o.material?[o.material]:[]){materials.add(m);for(const v of Object.values(m))if(v?.isTexture)textures.add(v);}});for(const g of geometries)g.dispose();for(const m of materials)m.dispose();for(const t of textures)t.dispose();key.shadow.map?.dispose();renderer.dispose();renderer.forceContextLoss();element.remove();delete stage.dataset.renderer;delete stage.dataset.skyline;}};
 }

@@ -1,8 +1,53 @@
+## 14 December 2026 · Graphic lighting and open neon hall · approved release
+
+Ben resumed refinement, describing Sifu as the movement bar, Edgerunners as the
+visual floor, Cyberpunk 2077 as the peak and Black Panther as the unifying thread.
+After reviewing the preview summary and its visual limitations, Ben explicitly
+requested publication: “good. then keep pushin”, followed by “and push”.
+This release includes the tested dojo refinement only.
+
+The hall now opens onto the city portion of the existing original
+nirvana-cyberdojo.webp illustration (one 228.5 KB request). Nested brass/cyan
+arches, flank slats and a translucent central screen frame the vista. Restrained
+reflected colour stays behind the combat mat. Slim curved pylons replace the
+faceted crystal ornaments. Fighters use four-band toon lighting for skin, cloth
+and hair, with physically lit metallic fittings; the skin palette is deepened
+under the warm key light. Existing skinned geometry, choreography, controls and
+combat rules remain unchanged. This is a stronger graphic direction, not
+commercial-game visual parity.
+
+The asynchronous skyline loader supports pause, failure and disposal: late
+completion never redraws a paused/destroyed scene, a failed load leaves the
+procedural city playable, and re-entry creates one renderer. Fallback towers
+hide after successful loading so they do not obscure the illustrated skyline. Both source and
+reflection textures, plus fighter gradient maps, dispose with the scene.
+
+Validation: build, diff check and 252 unit tests pass. Six actual fighter poses
+render with finite skinned vertices. Chromium and WebKit pass delayed-load/pause,
+unmount-before-load, failed-image fallback and re-entry checks; mobile controls
+pass at 320/390px and 844px landscape. The complete three-round bout, pause,
+context-loss fallback and re-entry also pass. Mobile views and the pose study were
+visually inspected. Logs: /private/tmp/dojo-neon-*.log; screenshots:
+/private/tmp/dojo-skyline-review, /private/tmp/dojo-footwork-review and
+/private/tmp/dojo-pose-review. No physical-device performance claim.
+
+Implementation: src/app/dojo-three.js, src/app/dojo-rig.js.
+New regression: scripts/check-dojo-skyline.mjs.
+Unrelated portrait-viewer preview changes remain local and untouched.
+
 ## 14 December 2026 · Continuous fighter surfaces and linked recovery · approved release
 
 Ben requested this pass in preview first, then explicitly approved publication
 with “push 4 kobe <3” after the preview summary and quality limitation. This
 release includes only the tested dojo refinement; portrait-viewer work stays local.
+
+Published **0e39ef2a2de69911fa241d68e7b0d4635bc32199**. Pages run
+**49309141331** succeeded. All four changed runtime files match the approved
+commit live; both front-page runtime files remain at their unchanged committed
+versions. Live full-bout, pause, context fallback and route re-entry pass.
+Chromium/WebKit mobile movement checks pass at 320/390px and 844px landscape.
+Logs: /private/tmp/dojo-anatomy-live-*.log. This deployment verification is a
+local handoff note; the implementation is live.
 
 The dojo now uses original two-bone skinned arm/leg surfaces instead of separate
 limb pieces and exposed joint spheres. Sleeve/forearm material regions share one

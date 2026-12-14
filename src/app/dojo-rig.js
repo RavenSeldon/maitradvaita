@@ -7,7 +7,12 @@ import { createFootwork, createWeightShift, damp, strikePose, solveKnee, solveAr
 export function createDojoFighter(scene, rival=false) {
   const root=new THREE.Group();root.name=rival?'Rival · training silhouette':'Raven Seldon · training silhouette';scene.add(root);
   const material=(color,roughness=.82,metalness=.05)=>new THREE.MeshStandardMaterial({color,roughness,metalness});
-  const cloth=material(rival?'#482c48':'#192e40',.94,.02),pants=material('#121c2a',.96,.02),skin=material(rival?'#985e42':'#75432e'),hair=material(rival?'#241b22':'#b6bebf');
+  // Four deliberate light bands give the original surfaces a graphic anime read.
+  // Metal fittings keep physical highlights; skin and cloth use the same palette.
+  const bands=new THREE.DataTexture(new Uint8Array([66,128,208,255]),4,1,THREE.RedFormat);
+  bands.minFilter=bands.magFilter=THREE.NearestFilter;bands.generateMipmaps=false;bands.needsUpdate=true;
+  const cel=color=>new THREE.MeshToonMaterial({color,gradientMap:bands});
+  const cloth=cel(rival?'#542b49':'#233f59'),pants=cel('#182638'),skin=cel(rival?'#714e3b':'#5c382e'),hair=cel(rival?'#241b22':'#a5c4ce');
   const wrap=material(rival?'#bd9561':'#762a3c'),trim=material('#b5a06b',.5,.4),shoe=material('#161c24'),ink=material('#241c20'),lining=material(rival?'#ad8571':'#a5b5ab'),glove=material('#283338'),skinShade=material(rival?'#724130':'#583222'),eye=material('#c5c0aa');
   const seam=material(rival?'#e267ae':'#80d6d4',.6,.2);seam.emissive.set(rival?'#8b245c':'#126a7a');seam.emissiveIntensity=.65;
   const contour=new THREE.MeshBasicMaterial({color:'#070d19',side:THREE.BackSide});
