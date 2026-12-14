@@ -1,3 +1,16 @@
+## 14 December 2026 · Midnight chrome control polish (Codex)
+
+Ben requested one more visual push with BEN.MD remaining the headline. The carousel
+controls now have fine chrome edges with garnet/petrol-blue enamel, a distinct
+rotary dial, and a lightly bordered character selector. This is CSS only; existing
+credits, content, face assets, 44px targets and input behavior are unchanged.
+Forced colors restores system colors and visible focus outlines.
+
+Build, Chromium/WebKit comet checks and the full carousel drag/twist/keyboard/
+route regression pass. 390px and 320px mobile screenshots inspected in
+/private/tmp/comet-orbit-review. Logs /private/tmp/midnight-chrome-*.log.
+Publishing requested; verify the exact Pages run and live CSS before reporting live.
+
 ## 14 December 2026 · Celestial engraving around the crowns (Codex)
 
 Ben asked for further artful refinement and to “play,” continuing their approval
@@ -15,7 +28,12 @@ Build and 247 unit tests pass. Chromium/WebKit crown checks pass at 320/390/1440
 including all 15 cutout alpha/filter checks and Enel deep linking. Comet checks
 pass in both engines. Mobile/desktop screenshots inspected in
 /private/tmp/crown-firmament-review; logs /private/tmp/crown-firmament-*.log.
-Publish the tested pass, then verify the exact Pages run and live ornaments.
+Published **97686cccc9448259978129efe8893aa7f776dc30**; Pages run
+**49298485272** succeeded. Live author-neon.js, author-neon.css and
+crown-firmament.js match byte-for-byte. Live Chrome/Safari engine checks pass for
+ornament presence, pointer transparency, portrait opening/focus return, five-face
+initial loading and phone fit. This final verification is a local handoff note;
+all application changes are live.
 
 ## 14 December 2026 · Lighter mobile constellation loading (Codex)
 

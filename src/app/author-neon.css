@@ -812,3 +812,30 @@ body.still .author-comet-orbit path { animation:none; }
 .author-wheel.wheel-ready .author-constellation-cast::before { border-color:#b5c5de38; }
 @media(max-width:700px) { .crown-firmament { inset:10px 0 19px; height:calc(100% - 29px); } }
 @media(forced-colors:active) { .crown-firmament,.author-crown-portrait::before { display:none; } .author-crown-portrait > span { text-shadow:none; } }
+
+/* Midnight jewelry: a cool metal edge, garnet and petrol-blue enamel. */
+.author-wheel-controls button,.author-wheel-controls .author-wheel-dial {
+ border-color:transparent;
+ background:linear-gradient(145deg,#201522,#080d15 48%,#0c2028) padding-box,
+   conic-gradient(from 30deg,#516577,#d5dfdf 18%,#455167 31%,#222735 55%,#8999ac 78%,#516577) border-box;
+ box-shadow:inset 0 1px 0 #fff1,0 3px 10px #0004;
+ color:#edf2ef;
+}
+.author-wheel-controls .author-wheel-dial {
+ background:radial-gradient(circle at 35% 26%,#323044,#111622 52%,#080c12) padding-box,
+   conic-gradient(from 30deg,#8ca6b2,#f0e4cd 18%,#58697d 35%,#282a3d 57%,#a6bbc4 80%,#8ca6b2) border-box;
+}
+.author-wheel-dial::before { border-color:#a9bdcc59; border-right-color:#f2dfbd; }
+.author-wheel-choice {
+ border:1px solid #a9b9cd40; border-top-color:#c2c8d55c; border-radius:5px;
+ background:linear-gradient(120deg,#21132099,transparent 54%,#102c3280),#080d15;
+ color:#f0ece8; box-shadow:inset 0 1px 0 #f3e7d709;
+}
+.author-wheel-controls button:hover { border-color:#dcc6be; color:#fff6e4; }
+.author-wheel-controls button:active { box-shadow:inset 0 2px 8px #0008; }
+.author-wheel-controls button:focus-visible,.author-wheel-dial:focus-visible,.author-wheel-choice:focus-visible { outline-color:#dfecdf; }
+@media(forced-colors:active) {
+ .author-wheel-controls button,.author-wheel-controls .author-wheel-dial,.author-wheel-choice { background:ButtonFace; color:ButtonText; border-color:ButtonText; box-shadow:none; }
+ .author-wheel-dial::before { border-color:CanvasText; }
+ .author-wheel-controls button:focus-visible,.author-wheel-dial:focus-visible,.author-wheel-choice:focus-visible { outline-color:Highlight; }
+}
