@@ -30,19 +30,24 @@ try {
     await p.locator('.threshold').evaluate(e=>e.scrollTop=0);
     await p.screenshot({path:join(shots,`entrance-${width}.png`)});
   }
+  await rested(p); // Calm dojo arrival starts still.
+  await p.locator('.threshold [data-dojo-still]').click();
   const a=await p.evaluate(()=>skyDraws);await p.waitForTimeout(300);assert.ok(await p.evaluate(()=>skyDraws)>a,'stars move at the entrance');
   assert.equal(await p.locator('body').evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(0, 0, 0)');
   assert.equal(await p.locator('body').evaluate(e=>getComputedStyle(e,'::before').backgroundImage),'none');
   assert.equal(await p.locator('#main').evaluate(e=>!!e.closest('[inert]')),true);
-  await p.locator('.threshold-primary[data-knock]').focus();await p.keyboard.press('Shift+Tab');
+  await p.locator('.threshold [data-dojo-still]').focus();await p.keyboard.press('Shift+Tab');
   assert.equal(await p.evaluate(()=>document.activeElement.className),'portal-mouth');
-  await p.keyboard.press('Tab');assert.equal(await p.evaluate(()=>document.activeElement.hasAttribute('data-knock')),true);
+  await p.keyboard.press('Tab');assert.equal(await p.evaluate(()=>document.activeElement.hasAttribute('data-dojo-still')),true);
+  await p.locator('.threshold-primary[data-knock]').focus();
   // Closing during the crossing must cancel delayed focus/DOM work.
   await p.keyboard.press('Enter');await p.keyboard.press('Escape');await p.waitForTimeout(1700);
   assert.equal(await p.locator('.threshold').count(),0);assert.equal(await p.locator('#main').evaluate(e=>!!e.closest('[inert]')),false);
   await reopen(p);await p.locator('[data-threshold-wander]').click();
-  await p.locator('.threshold-street a').focus();await p.keyboard.press('Shift+Tab');
-  assert.equal(await p.evaluate(()=>document.activeElement.hasAttribute('data-threshold-drift')),true,'street link participates in focus trap');
+  await p.locator('.threshold-street a').focus();await p.keyboard.press('Tab');
+  assert.equal(await p.evaluate(()=>document.activeElement.hasAttribute('data-threshold-strive')),true,'street link participates in focus order');
+  await p.locator('.threshold [data-dojo-still]').focus();await p.keyboard.press('Shift+Tab');
+  assert.equal(await p.evaluate(()=>document.activeElement.hasAttribute('data-threshold-drift')),true,'street focus stays contained');
   await p.locator('[data-threshold-turn]').click();await p.locator('.portal-mouth').click();
   await p.locator('.threshold-answer').waitFor({state:'visible'});await p.waitForTimeout(750);
   assert.equal(await p.locator('.threshold-doors button').count(),4);

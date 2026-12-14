@@ -112,7 +112,7 @@ export function openThreshold({ force = false } = {}) {
     if (door?.href) location.hash = door.href;
     else { greetReturn(); (before?.isConnected && before !== document.body ? before : document.querySelector('.sanctum'))?.focus?.({ preventScroll: true }); }
   };
-  const buttons = () => [...root.querySelectorAll('button, a[href]')].filter(b => !b.closest('[hidden]') && !b.disabled);
+  const buttons = () => [...root.querySelectorAll('button, a[href], summary')].filter(b => !b.closest('[hidden]') && !b.disabled && b.getClientRects().length);
   function keys(e) {
     if (e.key === 'Escape') { e.preventDefault(); close(DOORS[3]); }
     if (e.key === 'Tab') { const b = buttons(), i = b.indexOf(document.activeElement); if (e.shiftKey && i <= 0) { e.preventDefault(); b.at(-1).focus(); } else if (!e.shiftKey && i === b.length - 1) { e.preventDefault(); b[0].focus(); } }
@@ -128,7 +128,7 @@ export function openThreshold({ force = false } = {}) {
       city?.wake(door?.width ? door.left + door.width / 2 : '50%', door?.width ? door.top + door.height / 2 : '40%');
       // Three raps you can feel, on phones that allow it (Baracus †). Once, never with reduced motion or Still.
       if (!document.body.classList.contains('still') && !matchMedia('(prefers-reduced-motion: reduce)').matches) { try { navigator.vibrate?.([14, 70, 14, 70, 36]); } catch { /* optional */ } }
-      const answer = () => { if (card.dataset.step !== 'knocked') return; timers.forEach(clearTimeout); timers.clear(); card.dataset.step = 'answer'; portal.destroy(); root.querySelector('.threshold-knock').hidden = true; root.querySelector('.threshold-answer').hidden = false; root.scrollTop = 0; root.setAttribute('aria-labelledby', 'threshold-answer-title'); buttons()[0].focus({ preventScroll: true }); };
+      const answer = () => { if (card.dataset.step !== 'knocked') return; timers.forEach(clearTimeout); timers.clear(); card.dataset.step = 'answer'; portal.destroy(); root.querySelector('.threshold-knock').hidden = true; root.querySelector('.threshold-answer').hidden = false; root.scrollTop = 0; root.setAttribute('aria-labelledby', 'threshold-answer-title'); root.querySelector('[data-threshold]')?.focus({ preventScroll: true }); };
       const quick = document.body.classList.contains('still') || matchMedia('(prefers-reduced-motion: reduce)').matches;
       const lede = root.querySelector('.threshold-knock .threshold-lede');
       const settle = () => { if (document.hidden || document.body.classList.contains('still') || matchMedia('(prefers-reduced-motion: reduce)').matches) answer(); };
@@ -145,7 +145,7 @@ export function openThreshold({ force = false } = {}) {
       card.dataset.step = 'street'; root.classList.add('on-street');
       streetCity()?.wake('50%', '100%'); // walking past, the city wakes from the street up (†)
       root.querySelector('.threshold-knock').hidden = true; root.querySelector('.threshold-street').hidden = false;
-      root.scrollTop = 0; root.setAttribute('aria-labelledby', 'threshold-street-title'); buttons()[0].focus({ preventScroll: true });
+      root.scrollTop = 0; root.setAttribute('aria-labelledby', 'threshold-street-title'); root.querySelector('.threshold-street a')?.focus({ preventScroll: true });
       return;
     }
     if (e.target.closest('[data-threshold-turn]')) {

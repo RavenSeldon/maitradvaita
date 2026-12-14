@@ -1,3 +1,38 @@
+## 13 December 2026 · Calm Cyberwakanda dojo and font hierarchy (Codex)
+
+Ben requested a sleeker dojo where they can think, specifically **Dune-style titles,
+cyber mono subtitles, and Fraunces for everything else**, then asked to remember this
+preference. The shared front door now leads with Dune Rise “Cyberwakanda,” Space Mono
+metadata, Fraunces reading text and the complete Nigerian Galactic Orca. Vancouver
+Redlight and Raven Twilight / Midnight Edition remain. A collapsed **Personal signatures**
+section preserves the emoji sequence, 420, artist love lines and SDZ sign-off without
+showing them automatically. It has native keyboard access.
+
+Stillness starts on once for this edition, including existing browsers; later explicit
+motion choices persist. A visible, pressed-state button in the entrance and home shares
+the existing Stillness control. Reduced-motion preferences continue to override motion,
+and storage denial defaults to Stillness. No new sound or animation. This is a design
+change providing choice and lower visual intensity, not a promise about emotional effects.
+
+Fonts are self-hosted with verified bundled SIL OFL 1.1 licences; source URLs and hashes
+are in `public/fonts/DOJO-FONTS.md`. Dune Rise is a Dune-inspired font, not the official
+film lettering. Fraunces includes upright/italic variable faces; existing CJK fallbacks
+remain. Fixed older language styles overriding Fraunces. Modal focus now includes the
+new disclosure; choosing a destination/street moves focus into that stage.
+
+**Validation:** 227 tests and build pass (existing 10 data warnings). New
+`scripts/check-dojo-entrance.mjs` verifies actual font loading/computed families, initially
+hidden personal content, full Orca visibility at 1440/390/320px, Stillness persistence and
+reduced-motion changes, no overflow/page errors/remote requests. Existing portal regression
+passes all five sizes, navigation, keyboard containment, Escape and storage denial.
+Desktop and phone screenshots inspected. The focused harness was corrected to wait for
+the browser’s asynchronous media-change event; final runs pass.
+
+Ben’s typography/design preference was recorded privately in Root/MEMORY.md, outside
+this public project. Preview remains `http://127.0.0.1:4392/`; no publication attempted.
+Earlier production pushes remain blocked by automatic approval review pending explicit
+confirmation. This local checkpoint leaves the original checkout’s unfinished work intact.
+
 ## 13 December 2026 · Vancouver Redlight in the starry night (Codex)
 
 Ben requested embedding the Midnight Edition in the starry night, making the Galactic

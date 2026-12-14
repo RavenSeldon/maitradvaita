@@ -43,7 +43,13 @@ const motion = mountMotion(main);
 const layers = new Set(['record', 'relation', 'interpretation', 'myth']);
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 let data, graph, current, strataView, systemsView, chamberFigure, ambientView, cosmosView, encounterView, councilView, dojoView, lastHash = '', still = reduced.matches;
-try { still ||= localStorage.getItem('palace-still') === 'true'; } catch { /* Storage is optional. */ }
+try {
+  still ||= localStorage.getItem('palace-still') === 'true';
+  // Ben requested a quiet arrival. Apply the new default once; later choices remain theirs.
+  if (localStorage.getItem('palace-dojo-calm-v1') !== 'yes') {
+    still = true; localStorage.setItem('palace-dojo-calm-v1', 'yes');
+  }
+} catch { still = true; }
 
 function setStill(value) {
   still = value; document.body.classList.toggle('still', still);
@@ -51,11 +57,16 @@ function setStill(value) {
   document.dispatchEvent(new CustomEvent('palace-still-change', { detail: still }));
   $('#still').setAttribute('aria-pressed', String(still));
   $('#still').innerHTML = `${still ? 'Stillness on' : 'Still'} <span lang="zh-Hant">無為</span>`;
+  document.querySelectorAll('[data-dojo-still]').forEach(button => {
+    button.setAttribute('aria-pressed', String(still));
+    button.textContent = still ? 'Stillness on' : 'Turn on stillness';
+  });
   try { localStorage.setItem('palace-still', String(still)); } catch { /* Private browsing is supported. */ }
 }
 setStill(still);
 reduced.addEventListener('change', event => { if (event.matches) setStill(true); else strataView?.setStill(still); });
 $('#still').addEventListener('click', () => setStill(!still));
+document.addEventListener('click', event => { if (event.target.closest('[data-dojo-still]')) setStill(!still); });
 mountDepthSky($('#stars')); // Persistent spatial sky; navigation does not reset its clock.
 let resizeFrame;
 window.addEventListener('resize', () => {
