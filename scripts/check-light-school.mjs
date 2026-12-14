@@ -14,6 +14,14 @@ for(const [name,engine] of Object.entries({chromium,webkit})){
    await page.locator('[data-course=light]').click();
    await page.waitForFunction(()=>__p.school.state.course==='light');
    await page.waitForFunction(()=>document.querySelector('.step-school-light-status').textContent.includes('/ 65'));
+   const meter=page.locator('.step-school-meter meter'),toggle=page.locator('.step-school-toggle');
+   assert.equal(await meter.getAttribute('max'),'65');assert.equal(await meter.getAttribute('aria-label'),'Àṣẹ · blue + red');
+   const full=await page.locator('.step-school').boundingBox();await toggle.click();
+   assert.equal(await toggle.getAttribute('aria-expanded'),'false');
+   const compact=await page.locator('.step-school').boundingBox();assert(compact.height<full.height-60,'focus view opens room for the street');
+   assert(await page.locator('.step-school-light-status').isVisible());assert(await meter.isVisible());
+   await page.screenshot({path:`${shots}/${name}-${width}-compact.png`});await toggle.click();
+   assert.equal(await toggle.getAttribute('aria-expanded'),'true');
    const save=await page.evaluate(()=>{const {ase,...s}=JSON.parse(localStorage.getItem('xi.ilu.save.v1')||'{}');return s;});
    assert.equal(await page.locator('.step-school-progress i').count(),2);
    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
@@ -28,12 +36,22 @@ for(const [name,engine] of Object.entries({chromium,webkit})){
     __p.me.vx=__p.me.vz=__p.me.vy=0;__p.me.onGround=true;__p.me.yaw=__p.me.face=Math.PI;__p.ase=100;
    });
    await page.waitForFunction(()=>document.querySelector('.step-school-light-status').textContent.includes('BLUE READY'),null,{timeout:15000}).catch(async e=>{console.log(await page.evaluate(()=>({status:document.querySelector('.step-school-light-status').textContent,me:__p.me,still:__p.stillFor,ase:__p.ase,school:__p.school.state})));throw e;});console.log('BLUE READY',name,width);
+   await page.waitForFunction(()=>document.querySelector('.step-school-meter').dataset.phase==='ready');
+   assert.equal(await meter.evaluate(m=>m.value),1);
    assert.equal(await page.evaluate(()=>__p.lanterns.filter(l=>l.mesh.name==='practice-light-crystal').length),3);
    const pressLight=()=>width<500?page.locator('#btn-red').tap():page.keyboard.press('r');
    await pressLight();await page.waitForFunction(()=>__p.school.state.lesson===1&&__p.notTwoReady,null,{timeout:15000});console.log('LANDED',name,width);
-   await pressLight();await page.waitForFunction(()=>__p.school.state.finished,null,{timeout:15000});console.log('FUSED',name,width);
+   await page.waitForFunction(()=>document.querySelector('.step-school-meter').dataset.phase==='answer');
+   const remaining=await page.evaluate(()=>{const value=document.querySelector('.step-school-meter meter').value;document.querySelector('#btn-pause').dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,pointerId:1,pointerType:'touch'}));return value;});assert(remaining>0&&remaining<=.8);
+   const frozen=await meter.evaluate(m=>m.value);
+   await page.waitForTimeout(120);assert.equal(await meter.evaluate(m=>m.value),frozen,'lesson timer freezes with the simulation');
+   // Resume and answer in one browser task: automation round trips must not
+   // consume the deliberately short 0.8-second gameplay window on software GL.
+   await page.evaluate(()=>{document.querySelector('#resume').click();document.querySelector('#btn-red').dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,pointerId:1,pointerType:'touch'}));});
+   await page.waitForFunction(()=>__p.school.state.finished,null,{timeout:15000});console.log('FUSED',name,width);
    assert.equal(await page.evaluate(()=>__p.ase),35,'normal 25 + 40 costs remain');
    assert.match(await page.locator('.step-school-feedback').textContent(),/violet line/);
+   assert.equal(await page.locator('.step-school-meter').isVisible(),false);
    const after=await page.evaluate(()=>{const {ase,...s}=JSON.parse(localStorage.getItem('xi.ilu.save.v1')||'{}');return s;});
    assert.deepEqual(after,save,'no lesson completion reward or collection save mutation');
    await page.screenshot({path:`${shots}/${name}-${width}-complete.png`});

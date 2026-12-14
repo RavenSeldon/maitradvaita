@@ -861,18 +861,20 @@ awning = mountAwning({
 });
 school = mountStepSchool({ available: () => started && !paused && !duel.active() && !awning.opened, coarse,
   lightStatus: () => {
-    if(notTwoNow())return coarse?'NOW · tap 不二. Release first.':'NOW · press R again. Release first.';
-    if(pull)return 'Drawing in. Wait for your feet to land.';
-    if(progress.ase<65&&flare<=0)return `Charge ${Math.floor(progress.ase)} / 65 · STEP builds Àṣẹ.`;
-    if(redCd>0||ntCd>0)return 'Let the light settle; then make a fresh pull.';
-    if(blueTarget())return coarse?'BLUE READY · tap 青光, then release.':'BLUE READY · press R, then release.';
+    const charge={phase:'charge',label:'Àṣẹ · blue + red',value:flare>0?65:progress.ase,max:65,display:flare>0?'FLARE':`${Math.min(65,Math.floor(progress.ase))} / 65`};
+    const cue=(text,meter=charge)=>({text,meter});
+    if(notTwoNow()){const remaining=Math.max(0,NOT_TWO.window-(clock-blueEnd));return cue(coarse?'NOW · tap 不二. Release first.':'NOW · press R again. Release first.',{phase:'answer',label:'Answer window',value:remaining,max:NOT_TWO.window,display:`${remaining.toFixed(1)}s`});}
+    if(pull)return cue('Drawing in. Wait for your feet to land.',{phase:'pull',label:'Blue pull',value:pull.t,max:pull.dur,display:'LAND → ANSWER'});
+    if(progress.ase<65&&flare<=0)return cue(`Charge ${Math.floor(progress.ase)} / 65 · STEP builds Àṣẹ.`);
+    if(redCd>0||ntCd>0)return cue('Let the light settle; then make a fresh pull.');
+    if(blueTarget())return cue(coarse?'BLUE READY · tap 青光, then release.':'BLUE READY · press R, then release.',{phase:'ready',label:'Blue ready',value:1,max:1,display:'PULL → RELEASE'});
     const nearest=lanterns.map(l=>({x:l.x*S,z:l.y*S,d:Math.hypot(l.x*S-me.x,l.y*S-me.z)})).sort((a,b)=>a.d-b.d)[0];
-    if(!nearest)return 'Find a clear roof edge ahead.';
-    if(nearest.d<3.7)return 'Step back from the lantern, then face it again.';
-    if(nearest.d>24)return `Practice lantern · ${Math.round(nearest.d)}m away. Follow its pink light.`;
+    if(!nearest)return cue('Find a clear roof edge ahead.');
+    if(nearest.d<3.7)return cue('Step back from the lantern, then face it again.');
+    if(nearest.d>24)return cue(`Practice lantern · ${Math.round(nearest.d)}m away. Follow its pink light.`);
     const angle=angD(Math.atan2(nearest.x-me.x,nearest.z-me.z),me.yaw);
-    if(Math.abs(angle)>.45)return `Face the practice lantern to your ${angle>0?'right':'left'}.`;
-    return stillFor<.6?'Hold still for 0.6s. Let blue gather.':'Find a clear line to the lantern.';
+    if(Math.abs(angle)>.45)return cue(`Face the practice lantern to your ${angle>0?'right':'left'}.`);
+    return cue(stillFor<.6?'Hold still for 0.6s. Let blue gather.':'Find a clear line to the lantern.');
   }
 });
 // Before you begin: the city, lit, from a slow angle on the street.

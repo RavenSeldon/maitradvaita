@@ -6,11 +6,11 @@ import { createFootwork, createWeightShift, damp, strikePose, solveKnee, solveAr
 export function createDojoFighter(scene, rival=false) {
   const root=new THREE.Group();root.name=rival?'Rival · training silhouette':'Raven Seldon · training silhouette';scene.add(root);
   const material=(color,roughness=.82,metalness=.05)=>new THREE.MeshStandardMaterial({color,roughness,metalness});
-  const cloth=material(rival?'#572f42':'#334952'),pants=material('#182126'),skin=material(rival?'#985e42':'#75432e'),hair=material(rival?'#241b22':'#b6bebf');
+  const cloth=material(rival?'#482c48':'#192e40',.94,.02),pants=material('#121c2a',.96,.02),skin=material(rival?'#985e42':'#75432e'),hair=material(rival?'#241b22':'#b6bebf');
   const wrap=material(rival?'#bd9561':'#762a3c'),trim=material('#b5a06b',.5,.4),shoe=material('#161c24'),ink=material('#241c20'),lining=material(rival?'#ad8571':'#a5b5ab'),glove=material('#283338'),skinShade=material(rival?'#724130':'#583222'),eye=material('#c5c0aa');
   const seam=material(rival?'#e267ae':'#80d6d4',.6,.2);seam.emissive.set(rival?'#8b245c':'#126a7a');seam.emissiveIntensity=.65;
   const contour=new THREE.MeshBasicMaterial({color:'#070d19',side:THREE.BackSide});
-  function outline(o){const edge=new THREE.Mesh(o.geometry,contour);edge.scale.setScalar(1.035);edge.name='ink contour';o.add(edge);return o;}
+  function outline(o){const edge=new THREE.Mesh(o.geometry,contour);edge.scale.setScalar(1.022);edge.name='ink contour';o.add(edge);return o;}
   const sphere=new THREE.SphereGeometry(1,16,12),cylinder=new THREE.CylinderGeometry(1,1,1,12);
   function mesh(parent,g,m,at=[0,0,0],scale=[1,1,1]){const o=new THREE.Mesh(g,m);o.position.set(...at);o.scale.set(...scale);parent.add(o);return o;}
   function ellipsoid(parent,m,at,scale){return mesh(parent,sphere,m,at,scale);}
@@ -29,7 +29,13 @@ export function createDojoFighter(scene, rival=false) {
     const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));g.setIndex(indices);g.computeVertexNormals();return outline(mesh(parent,g,m));
   }
   const up=new THREE.Vector3(0,1,0),a=new THREE.Vector3(),b=new THREE.Vector3(),direction=new THREE.Vector3();
-  function bone(parent,m,r1,r2){const o=outline(mesh(parent,new THREE.LatheGeometry([new THREE.Vector2(r2,-.5),new THREE.Vector2(r2*1.08,-.36),new THREE.Vector2((r1+r2)*.52,-.05),new THREE.Vector2(r1,.36),new THREE.Vector2(r1*.86,.5)],16),m));return (start,end)=>{a.set(...start);b.set(...end);direction.subVectors(b,a);o.position.copy(a).add(b).multiplyScalar(.5);o.scale.y=direction.length();o.quaternion.setFromUnitVectors(up,direction.normalize());};}
+  function bone(parent,m,r1,r2){const o=outline(mesh(parent,new THREE.LatheGeometry([new THREE.Vector2(r2,-.5),new THREE.Vector2(r2*1.08,-.36),new THREE.Vector2((r1+r2)*.52,-.05),new THREE.Vector2(r1,.36),new THREE.Vector2(r1*.86,.5)],16),m));
+    // Long fabric folds taper into the joint instead of exposing round toy-like cuffs.
+    if(m===pants||m===cloth){
+      const fold=new THREE.Mesh(new THREE.LatheGeometry([new THREE.Vector2(r2*1.02,-.47),new THREE.Vector2(r2*1.16,-.29),new THREE.Vector2(r1*1.02,.18),new THREE.Vector2(r1*.89,.46)],8,0,.28),m);
+      fold.rotation.y=m===pants?.55:1.1;o.add(fold);
+    }
+    return (start,end)=>{a.set(...start);b.set(...end);direction.subVectors(b,a);o.position.copy(a).add(b).multiplyScalar(.5);o.scale.y=direction.length();o.quaternion.setFromUnitVectors(up,direction.normalize());};}
   const body=group(root,'body'),chest=group(body,'chest');
   loft(chest,[[-.13,.205,.13],[-.05,.225,.145],[.12,.215,.138],[.32,.273,.155],[.43,.302,.13],[.49,.22,.105],[.54,.098,.08]],cloth);
   const lapel=panel(chest,[[-.11,.53],[-.19,.43],[-.07,.18],[.05,-.05],[.10,.01],[-.025,.30]],lining);lapel.position.z=.148;
@@ -37,8 +43,29 @@ export function createDojoFighter(scene, rival=false) {
   for(const y of [.10,.19,.28]){const frog=panel(chest,[[.075,y],[.14,y],[.145,y+.009],[.075,y+.009]],trim);frog.position.z=.151;}
   const lightSeam=panel(chest,[[.19,.42],[.205,.40],[.13,.20],[.12,.205]],seam,.002);lightSeam.position.z=.15;
   const shoulderFold=panel(chest,[[-.24,.42],[-.12,.45],[-.08,.37],[-.25,.34]],cloth);shoulderFold.position.z=.12;
+  // A sculpted open collar, asymmetric woven shoulder and split back mantle give
+  // the original training clothes a readable silhouette at phone scale.
+  const armor=material(rival?'#71465c':'#3e5968',.48,.32);
+  const collar=loft(chest,[[.44,.14,.09],[.53,.12,.085],[.61,.095,.078]],cloth);
+  collar.position.z=-.025;
+  const mantle=loft(chest,[[.27,.23,.12],[.37,.31,.15],[.46,.32,.14],[.51,.24,.10]],armor);
+  mantle.scale.x=.53;mantle.position.set(-.17,0,-.04);
+  for(let i=0;i<3;i++){
+    const stitch=panel(chest,[[-.31+i*.038,.43],[-.28+i*.038,.45],[-.25+i*.038,.34],[-.26+i*.038,.32]],trim,.002);
+    stitch.position.z=.137;
+  }
+  const back=panel(chest,[[-.20,.40],[.20,.40],[.18,.02],[.05,-.10],[-.05,-.10],[-.18,.02]],armor,.006);
+  back.position.z=-.152;
+  for(const side of [-1,1]){
+    const piping=panel(chest,[[side*.17,.37],[side*.178,.37],[side*.105,.10],[side*.098,.10]],seam,.002);
+    piping.position.z=-.163;
+  }
   // Tailored short split hems keep both knees visible in a low stance.
-  const hems=[];for(const side of [-1,1]){const hem=panel(body,[[side*.03,-.035],[side*.20,-.045],[side*.235,-.23],[side*.06,-.27]],cloth);hem.position.z=.125;hems.push({hem,side});}
+  const hems=[];for(const side of [-1,1]){const hem=panel(body,[[side*.03,-.035],[side*.20,-.045],[side*.235,-.23],[side*.06,-.27]],cloth);hem.position.z=.125;hems.push({hem,side});
+    const tail=panel(body,[[side*.03,-.03],[side*.20,-.04],[side*.25,-.42],[side*.10,-.49]],cloth,.006);
+    tail.position.z=-.14;hems.push({hem:tail,side});
+    const edge=panel(tail,[[side*.10,-.49],[side*.25,-.42],[side*.249,-.408],[side*.10,-.478]],trim,.002);edge.position.z=-.012;
+  }
   profile(body,[[-.055,.228],[.055,.228]],wrap,[0,0,0],[1,1,.72]);
   ellipsoid(body,trim,[.10,0,.165],[.04,.04,.018]);
   const sash=group(body,'sash');sash.position.set(-.14,0,.16);
@@ -66,7 +93,10 @@ export function createDojoFighter(scene, rival=false) {
   const arms=[-1,1].map(side=>{
     const shoulder=ellipsoid(chest,cloth,[side*.28,.4,0],[.097,.105,.091]);
     const upper=bone(chest,cloth,.097,.068),fore=bone(chest,skin,.068,.047),elbow=ellipsoid(chest,skin,[0,0,0],[.065,.065,.065]);
-    const cuff=ellipsoid(chest,wrap,[0,0,0],[.055,.052,.055]),fist=group(chest,'wrapped fist');
+    const cuff=group(chest,'woven bracer'),fist=group(chest,'wrapped fist');
+    profile(cuff,[[-.065,.049],[-.04,.055],[.04,.058],[.07,.052]],armor,[0,0,0]);
+    profile(cuff,[[-.047,.057],[-.039,.057]],trim,[0,0,0]);
+    profile(cuff,[[.035,.060],[.045,.060]],seam,[0,0,0]);
     ellipsoid(fist,glove,[0,0,0],[.051,.061,.048]);
     for(let i=0;i<4;i++)ellipsoid(fist,skin,[-.033+i*.021,.038,.025],[.012,.023,.022]);
     ellipsoid(fist,skin,[side*.043,-.006,.035],[.020,.034,.021]);
@@ -131,7 +161,7 @@ export function createDojoFighter(scene, rival=false) {
       if(attacking){hand[0]-=side*returning*.035;hand[1]+=returning*.075;hand[2]-=returning*.045;e[0]-=side*returning*.035;e[1]-=returning*.035;}
       hand[1]+=dodgeBlend*.12;hand[2]-=dodgeBlend*.07;e[0]-=side*dodgeBlend*.035;
       const solved=solveArm(start,hand,e);e.splice(0,3,...solved.elbow);hand.splice(0,3,...solved.hand);
-      arm.upper(start,e);arm.fore(e,hand);arm.elbow.position.set(...e);arm.fist.position.set(...hand);direction.set(hand[0]-e[0],hand[1]-e[1],hand[2]-e[2]).normalize();arm.fist.quaternion.setFromUnitVectors(up,direction);arm.cuff.position.set(e[0]*.15+hand[0]*.85,e[1]*.15+hand[1]*.85,e[2]*.15+hand[2]*.85);
+      arm.upper(start,e);arm.fore(e,hand);arm.elbow.position.set(...e);arm.fist.position.set(...hand);direction.set(hand[0]-e[0],hand[1]-e[1],hand[2]-e[2]).normalize();arm.fist.quaternion.setFromUnitVectors(up,direction);arm.cuff.quaternion.copy(arm.fist.quaternion);arm.cuff.position.set(e[0]*.15+hand[0]*.85,e[1]*.15+hand[1]*.85,e[2]*.15+hand[2]*.85);
     }
     for(const [index,leg] of legs.entries()){const side=leg.side,foot=feet[index];
       const dx=(foot.x-root.position.x)/scale,footZ=(foot.z-root.position.z)/scale;
@@ -142,6 +172,9 @@ export function createDojoFighter(scene, rival=false) {
       const knee=solveKnee([hx,hy,hz],[fx,fy,fz]);
       leg.upper([hx,hy,hz],knee);leg.lower(knee,[fx,fy,fz]);leg.knee.position.set(...knee);
       leg.foot.position.set(fx,fy,fz+.065);leg.sole.position.set(fx,fy-.052,fz+.065);leg.foot.rotation.x=-kick*.45*(side<0?1:0)+pivot*.16+(foot.planted?0:Math.sin(foot.swing*Math.PI*2)*.14);leg.sole.rotation.x=leg.foot.rotation.x;
+      // A planted sole keeps its world heading while the hips turn above it.
+      // The lifted foot catches up during its next step; the rear heel drives a cross.
+      leg.foot.rotation.y=leg.sole.rotation.y=foot.heading-root.rotation.y-pivot*.25;
     }
   }
   return {root,update};

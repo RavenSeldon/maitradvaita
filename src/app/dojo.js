@@ -9,7 +9,7 @@ export function dojoPage(visible, id) {
     <nav class="dojo-breadcrumb" aria-label="Dojo navigation"><a class="dojo-home" href="#/node/motif-nirvana">← CYBERWAKANDA HALL</a><a class="dojo-home" href="#/">THE PALACE ↗</a></nav><header class="dojo-heading"><div><p class="dojo-kicker">CYBERWAKANDA / STILLPOINT 01 <span>MYTH · ORIGINAL PLAY †</span></p><h1 id="dojo-title">Stillpoint<span>Dojo<span class="dojo-period">.</span></span></h1><p>Low light.<br>High consequence.</p></div><div class="dojo-stamp" aria-hidden="true">不二<small>FIND YOUR FEET.</small></div></header>
     <p class="dojo-signature">READ THE ROOM <span>／</span> KEEP YOUR WORD <span>／</span> LEAVE LIGHT</p><div class="dojo-layout">
       <div class="dojo-floor">
-        <div class="dojo-hud"><div><small>YOU / RESOLVE</small><strong data-dojo-health></strong></div><div><small>BREATH</small><meter data-dojo-breath min="0" max="100" value="100" aria-label="Breath">100</meter></div><div><small data-dojo-rival>CINDER</small><strong data-dojo-round>01 / 03</strong></div></div>
+        <div class="dojo-hud"><div><small>YOU / RESOLVE</small><strong data-dojo-health></strong></div><div><small>BREATH <output data-dojo-breath-value aria-hidden="true">100</output></small><meter data-dojo-breath min="0" max="100" value="100" aria-label="Breath">100</meter></div><div><small data-dojo-rival>CINDER</small><strong data-dojo-round>01 / 03</strong></div></div>
         <div class="dojo-lineup" aria-label="Three opponents"><span data-rival-step="1"><b>01</b> Cinder <small>MARK</small></span><span data-rival-step="2"><b>02</b> Velvet <small>CUT</small></span><span data-rival-step="3"><b>03</b> The Evening <small>SWEEP</small></span></div><div class="dojo-stage" tabindex="0" role="group" aria-label="Sparring floor. Arrow keys or WASD move. J strikes, K guards, Space dodges, L laughs, I releases charged power, P pauses." aria-describedby="dojo-instructions dojo-readout">
           <canvas width="1000" height="650" class="dojo-canvas" role="img" aria-label="An original midnight rooftop above a futuristic city. Two sparring partners face each other inside a circular floor."></canvas>
           <div class="dojo-curtain"><p data-dojo-overline>THE ROOF IS YOURS.</p><h2 data-dojo-overlay>Keep your word.</h2><p data-dojo-ending>Choose a vow. Three rounds. No debt beyond this door.</p></div>
@@ -17,7 +17,7 @@ export function dojoPage(visible, id) {
         </div>
         <div class="dojo-controls" aria-label="Sparring controls">
           <div class="dojo-stick" role="group" aria-label="Footwork thumbstick. Drag to move; use arrow keys on the sparring floor for keyboard movement." hidden><span class="dojo-stick-ring" aria-hidden="true"><i></i></span><small aria-hidden="true">FOOTWORK</small></div><div class="dojo-dpad" aria-label="Move"><button data-move="up" aria-label="Move up">↑</button><button data-move="left" aria-label="Move left">←</button><button data-move="down" aria-label="Move down">↓</button><button data-move="right" aria-label="Move right">→</button></div>
-          <div class="dojo-actions"><button data-action="strike">Strike <kbd>J</kbd></button><button data-action="guard" aria-pressed="false">Guard <kbd>K</kbd></button><button data-action="dodge">Dodge <kbd>Space</kbd></button><button data-action="laugh">Laugh <kbd>L</kbd></button></div>
+          <div class="dojo-actions"><button data-action="strike">Strike <kbd>J</kbd><small data-move-hint="strike"></small></button><button data-action="guard" aria-pressed="false">Guard <kbd>K</kbd><small data-move-hint="guard"></small></button><button data-action="dodge">Dodge <kbd>Space</kbd><small data-move-hint="dodge"></small></button><button data-action="laugh">Laugh <kbd>L</kbd><small data-move-hint="laugh"></small></button></div>
         </div>
         <div class="dojo-transport"><button data-dojo-pause disabled>Pause <kbd>P</kbd></button><button data-dojo-beat hidden>Next beat →</button><button data-dojo-revise disabled>Rewrite vow ↺</button><button data-dojo-sound aria-pressed="false">Beat: off ♫</button></div>
         <p class="dojo-readout" id="dojo-readout" data-dojo-readout>Waiting for your first step.</p>
@@ -78,6 +78,8 @@ export function mountDojo(visible,id) {
     $('[data-dojo-health]').textContent=`${'●'.repeat(Math.max(0,p.hp))}${'○'.repeat(Math.max(0,v.hp-p.hp))}`;
     $('[data-dojo-health]').setAttribute('aria-label',`${p.hp} of ${v.hp} resolve`);
     $('[data-dojo-breath]').value=Math.round(p.breath);
+    $('[data-dojo-breath-value]').textContent=String(Math.round(p.breath));
+    root.dataset.lowBreath=String(p.breath<15);
     $('[data-dojo-round]').textContent=`0${s.round} / 03`;
     $('[data-dojo-rival]').textContent=`${STYLES[s.round-1]} · ${s.enemy.hp}/${s.enemy.maxHp}`;
     $('[data-action="guard"]').setAttribute('aria-pressed',String(p.guard));
@@ -85,6 +87,15 @@ export function mountDojo(visible,id) {
     $('[data-action="dodge"]').disabled=!active||v.dodge===null;
     $('[data-action="dodge"]').title=v.dodge===null?'Your vow trades dodging for stronger strikes.':`Costs ${v.dodge} breath`;
     $('[data-action="laugh"]').disabled=!active||p.laughCooldown>0;
+    const settling=p.exposed>0?'EXPOSED':p.cooldown>0||p.dodge>0?'RECOVER':null;
+    const hints={
+      strike:!active?'15 BREATH':settling||(s.vow==='echo'&&!p.token?'PARRY FIRST':p.breath<15?'NEED 15':'15 BREATH'),
+      guard:p.guard?'HELD':s.stepped?'TOGGLE':'HOLD',
+      dodge:v.dodge===null?'VOW LOCK':!active?`${v.dodge} BREATH`:settling||(p.breath<v.dodge?`NEED ${v.dodge}`:`${v.dodge} BREATH`),
+      laugh:p.laughCooldown>0?`WAIT ${Math.ceil(p.laughCooldown)}s`:'+35 BREATH'
+    };
+    for(const [name,text]of Object.entries(hints)){const el=$(`[data-move-hint="${name}"]`);if(el.textContent!==text)el.textContent=text;}
+
     $('[data-dojo-charge]').textContent='◆ '.repeat(p.charge)+'◇ '.repeat(3-p.charge);
     $('[data-dojo-charge]').setAttribute('aria-label',`${p.charge} of 3 charge`);
     root.dataset.charged=String(p.charge===3);

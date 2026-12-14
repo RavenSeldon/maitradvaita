@@ -8,6 +8,7 @@ export function createDojoThree(stage, onLost) {
   const scene=new THREE.Scene();scene.background=new THREE.Color('#040810');scene.fog=new THREE.FogExp2('#040810',.025);
   const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false,powerPreference:'low-power'});
   renderer.setPixelRatio(Math.min(devicePixelRatio||1,matchMedia('(pointer:coarse)').matches?1:1.5));
+  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
   renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;
   const element=renderer.domElement;element.className='dojo-webgl';element.setAttribute('role','img');
   element.setAttribute('aria-label','Two articulated sparring partners in a midnight Cyberwakanda training hall overlooking the neon city.');
@@ -15,7 +16,7 @@ export function createDojoThree(stage, onLost) {
   const materials=new Set(),geometries=new Set(),textures=new Set();
   const standard=(color,roughness=.55,metalness=.35)=>{const m=new THREE.MeshStandardMaterial({color,roughness,metalness});materials.add(m);return m;};
   const light=color=>{const m=new THREE.MeshBasicMaterial({color});materials.add(m);return m;};
-  const steel=standard('#202c33',.4,.45),floorMat=standard('#48372c',.85,.05),gold=standard('#b59a68',.4,.45),wall=standard('#152030',.85,.1);
+  const steel=standard('#202c33',.4,.45),floorMat=standard('#20262d',.78,.12),gold=standard('#b59a68',.4,.45),wall=standard('#152030',.85,.1);
   const timber=standard('#282432',.85,.04),linen=standard('#c1b496',.96,0);
   const ice=light('#b8ece1'),violet=light('#8f72be'),warm=light('#d3b579'),red=light('#db6a83');
   function mesh(g,m,x=0,y=0,z=0){geometries.add(g);const o=new THREE.Mesh(g,m);o.position.set(x,y,z);scene.add(o);return o;}
@@ -23,10 +24,14 @@ export function createDojoThree(stage, onLost) {
   function rod(a,b,r,m){const start=new THREE.Vector3(...a),end=new THREE.Vector3(...b),v=end.clone().sub(start);const o=mesh(new THREE.CylinderGeometry(r,r,v.length(),6),m);o.position.copy(start.add(end).multiplyScalar(.5));o.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),v.normalize());return o;}
   function ring(r,color,x=0,z=0,width=.022){const o=mesh(new THREE.RingGeometry(r-width,r,80),color,x,.025,z);o.rotation.x=-Math.PI/2;return o;}
   scene.add(new THREE.HemisphereLight('#91a8c0','#30241c',.65));
-  const key=new THREE.DirectionalLight('#ffd4a0',3.2);key.position.set(-4,8,6);scene.add(key);
+  const key=new THREE.DirectionalLight('#ffdfc6',3.4);key.position.set(-4,8,6);scene.add(key);
+  // One bounded shadow map grounds the tailored silhouettes without postprocessing.
+  key.castShadow=true;key.shadow.mapSize.set(512,512);
+  Object.assign(key.shadow.camera,{left:-9,right:9,top:8,bottom:-8,near:1,far:28});
+  key.shadow.bias=-.0004;key.shadow.normalBias=.035;
   const rim=new THREE.DirectionalLight('#65e6e8',2.4);rim.position.set(5,5,-6);scene.add(rim);
   const violetRim=new THREE.DirectionalLight('#e66caf',1.15);violetRim.position.set(-6,4,-2);scene.add(violetRim);
-  box(21,.35,17,steel,0,-.25,0);box(16,.06,10,floorMat,0,-.025,0);
+  box(21,.35,17,steel,0,-.25,0);const deck=box(16,.06,10,floorMat,0,-.025,0);deck.receiveShadow=true;
   // Code-drawn timber grain and woven mat; no downloaded textures or extra render pass.
   function surface(kind){
     const c=document.createElement('canvas');c.width=c.height=512;const ctx=c.getContext('2d');
@@ -41,9 +46,9 @@ export function createDojoThree(stage, onLost) {
     const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(kind==='wood'?3:5,kind==='wood'?3:5);t.colorSpace=THREE.SRGBColorSpace;textures.add(t);return t;
   }
   floorMat.map=surface('wood');
-  const mat=standard('#947658',.74,.04);mat.map=surface('wood');
-  const trainingMat=mesh(new THREE.CircleGeometry(4.68,96),mat,0,.017,0);trainingMat.rotation.x=-Math.PI/2;
-  // Brass runners frame the timber deck; the sparring circle stays visually quiet.
+  const mat=standard('#363742',.82,.08);mat.map=surface('weave');
+  const trainingMat=mesh(new THREE.CircleGeometry(4.68,96),mat,0,.017,0);trainingMat.rotation.x=-Math.PI/2;trainingMat.receiveShadow=true;
+  // Brass runners frame the charcoal deck; the sparring circle stays visually quiet.
   for(const x of [-7.8,7.8])box(.025,.01,9.6,gold,x,.015,0);
   ring(4.65,gold);ring(4.53,steel,0,0,.12);ring(4.42,ice,0,0,.006);ring(1.15,gold);ring(.25,gold);
   for(let i=0;i<8;i++){const a=i*Math.PI/4;rod([Math.cos(a)*.25,.025,Math.sin(a)*.25],[Math.cos(a)*1.15,.025,Math.sin(a)*1.15],.012,gold);}
@@ -117,7 +122,7 @@ export function createDojoThree(stage, onLost) {
     const c=document.createElement('canvas');c.width=1024;c.height=256;const ctx=c.getContext('2d');ctx.clearRect(0,0,1024,256);ctx.fillStyle=color;ctx.textAlign='center';ctx.font='500 62px "Space Mono", monospace';ctx.fillText(text,512,144);
     const texture=new THREE.CanvasTexture(c);textures.add(texture);const mat=new THREE.MeshBasicMaterial({map:texture,transparent:true,depthWrite:false});materials.add(mat);return mesh(new THREE.PlaneGeometry(w,h),mat,x,y,z);
   }
-  sign('CYBERWAKANDA',5.1,1.27,0,2.5,-6.10);sign('STILLPOINT / NIGHT SHIFT',4.8,1.2,0,1.7,-6.09,'#b2c6cc');
+  sign('CYBERWAKANDA',5.1,1.27,0,2.5,-6.10);sign('BEN.MD / GALACTIC ORCA',4.8,1.2,0,1.7,-6.09,'#b2c6cc');
   for(const x of [-7.1,7.1]){
     box(.5,2.8,.4,steel,x,1.4,-5.6);box(.025,2.4,.012,x<0?ice:red,x,1.4,-5.38);
     sign(x<0?'EUREKA / SDZ!':'READ · COMMIT · RECOVER',4.4,1.1,x,5.3,-6.20,x<0?'#ff8d9d':'#b8d6d3');
@@ -159,6 +164,10 @@ export function createDojoThree(stage, onLost) {
   mesh(new THREE.PlaneGeometry(7.5,5.5),auroraMat,0,3.5,-6.04);
   const player=createDojoFighter(scene),rival=createDojoFighter(scene,true);
   player.root.scale.setScalar(1.15);rival.root.scale.setScalar(1.15);
+  for(const rig of [player,rival])rig.root.traverse(o=>{
+    // Skip ink shells, fingers and tiny trims; major body volumes carry the shadow.
+    if(o.isMesh&&o.material.isMeshStandardMaterial&&o.geometry.attributes.position.count>80){o.castShadow=true;o.receiveShadow=true;}
+  });
   const shadowCanvas=document.createElement('canvas');shadowCanvas.width=shadowCanvas.height=64;
   const shadowContext=shadowCanvas.getContext('2d'),gradient=shadowContext.createRadialGradient(32,32,2,32,32,32);gradient.addColorStop(0,'rgba(0,0,0,.55)');gradient.addColorStop(1,'rgba(0,0,0,0)');shadowContext.fillStyle=gradient;shadowContext.fillRect(0,0,64,64);
   const shadowTexture=new THREE.CanvasTexture(shadowCanvas);textures.add(shadowTexture);
@@ -205,8 +214,8 @@ export function createDojoThree(stage, onLost) {
     const viewDirection=new THREE.Vector3(.08,.30,1).normalize();
     const right=new THREE.Vector3(1,0,-.08).normalize(),up=new THREE.Vector3().crossVectors(viewDirection,right).normalize();
     const tanV=Math.tan(THREE.MathUtils.degToRad(21)),tanH=tanV*camera.aspect;
-    let distance=7.6;
-    for(const pos of poses)for(const x of [-1.3,1.3])for(const y of [0,2.55])for(const z of [-1.1,1.1]){
+    let distance=5.9;
+    for(const pos of poses)for(const x of [-1.05,1.05])for(const y of [-.05,2.45])for(const z of [-.95,.95]){
       const corner=new THREE.Vector3(pos[0]+x,y,pos[1]+z).sub(cameraLook),depth=corner.dot(viewDirection);
       distance=Math.max(distance,depth+Math.abs(corner.dot(right))/tanH,depth+Math.abs(corner.dot(up))/tanV);
     }
@@ -228,5 +237,5 @@ export function createDojoThree(stage, onLost) {
   function lost(event){event.preventDefault();if(!dead)onLost();}
   element.addEventListener('webglcontextlost',lost);stage.prepend(element);stage.dataset.renderer='3d';
   const observer=new ResizeObserver(resize);observer.observe(stage);resize();
-  return {draw,destroy(){if(dead)return;dead=true;observer.disconnect();element.removeEventListener('webglcontextlost',lost);scene.traverse(o=>{if(o.geometry)geometries.add(o.geometry);for(const m of Array.isArray(o.material)?o.material:o.material?[o.material]:[]){materials.add(m);for(const v of Object.values(m))if(v?.isTexture)textures.add(v);}});for(const g of geometries)g.dispose();for(const m of materials)m.dispose();for(const t of textures)t.dispose();renderer.dispose();renderer.forceContextLoss();element.remove();delete stage.dataset.renderer;}};
+  return {draw,destroy(){if(dead)return;dead=true;observer.disconnect();element.removeEventListener('webglcontextlost',lost);scene.traverse(o=>{if(o.geometry)geometries.add(o.geometry);for(const m of Array.isArray(o.material)?o.material:o.material?[o.material]:[]){materials.add(m);for(const v of Object.values(m))if(v?.isTexture)textures.add(v);}});for(const g of geometries)g.dispose();for(const m of materials)m.dispose();for(const t of textures)t.dispose();key.shadow.map?.dispose();renderer.dispose();renderer.forceContextLoss();element.remove();delete stage.dataset.renderer;}};
 }

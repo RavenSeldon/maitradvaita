@@ -21,7 +21,12 @@ try {
   const phase=await page.locator('.dojo').getAttribute('data-phase');if(phase==='won'){won=true;break;}assert.notEqual(phase,'lost');
   const read=await page.locator('[data-dojo-readout]').textContent(),wind=read.match(/Wind-up: ([\d.]+)s/),guarding=await page.locator('[data-action=guard]').getAttribute('aria-pressed')==='true';
   if(wind&&Number(wind[1])<=.22&&!guarding){
-   if(!captured){await page.screenshot({path:join(shots,'phone-windup.png')});await page.setViewportSize({width:1440,height:1000});await page.screenshot({path:join(shots,'desktop-windup.png')});await page.setViewportSize({width:390,height:844});captured=true;}
+   if(!captured){await page.screenshot({path:join(shots,'phone-windup.png')});
+    for(const [width,height,label]of [[320,568,'small-phone'],[844,390,'landscape'],[1440,1000,'desktop']]){
+      await page.setViewportSize({width,height});await page.screenshot({path:join(shots,`${label}-windup.png`)});
+      assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'sparring layout fits the viewport');
+    }
+    await page.setViewportSize({width:390,height:844});captured=true;}
    await page.locator('[data-action=guard]').click();
   }else if(read.includes('Counter ready.')&&read.includes('Opening.'))await page.locator('[data-action=strike]').click();
   else await page.locator('[data-dojo-beat]').click();

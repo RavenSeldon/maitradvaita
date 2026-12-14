@@ -2,17 +2,17 @@ import { freshSchool, startSchool, recordSchoolStep, recordSchoolLight, SCHOOL_L
 
 // The game owns time and movement. This coach observes completed steps; it never moves the player.
 export function mountStepSchool({ available, onStart = () => {}, onStop = () => {}, coarse = false, lightStatus = () => 'Find a practice lantern.' }) {
-  let state = freshSchool(), paused = false;
+  let state = freshSchool(), paused = false, compact = false;
   const entry = document.createElement('button'); entry.className = 'step-school-entry'; entry.hidden = true;
   entry.innerHTML = '<span aria-hidden="true">↗</span> STEP SCHOOL <small>Footwork + Blue → Red</small>';
   const panel = document.createElement('section'); panel.className = 'step-school'; panel.hidden = true;
   panel.setAttribute('aria-labelledby', 'step-school-title');
-  panel.innerHTML = `<div class="step-school-heading"><span class="step-school-eyebrow">STREET LESSON · PASS IT ON</span><button class="step-school-leave" aria-label="Leave Step School">×</button></div>
+  panel.innerHTML = `<div class="step-school-heading"><span class="step-school-eyebrow">STREET LESSON · PASS IT ON</span><div class="step-school-heading-actions"><button class="step-school-toggle" aria-expanded="true">Focus view</button><button class="step-school-leave" aria-label="Leave Step School">×</button></div></div>
     <div class="step-school-courses" aria-label="Choose lesson course"><button data-course="step">Footwork</button><button data-course="light">Blue → Red</button></div>
     <div class="step-school-progress" aria-label="Lesson progress"><i></i><i></i><i></i></div>
     <h2 id="step-school-title"></h2><p class="step-school-action"></p>
     <div class="step-school-controls"><kbd></kbd><span></span></div>
-    <p class="step-school-light-status" aria-live="off" hidden></p>
+    <p class="step-school-light-status" aria-live="off" hidden></p><div class="step-school-meter" hidden><div><span></span><output aria-hidden="true"></output></div><meter min="0" max="65" value="0" aria-label="Charge for Blue to Red"></meter></div>
     <p class="step-school-feedback" role="status" aria-live="polite" aria-atomic="true"></p>
     <div class="step-school-finish" hidden><p>Teach the next person: find a clear line, take it into the air, then share the rhythm.</p><button class="step-school-again">Run it again</button><button class="step-school-next">Learn Blue → Red</button><button class="step-school-done">Keep exploring ↗</button></div>`;
   document.body.append(entry, panel);
@@ -32,6 +32,9 @@ export function mountStepSchool({ available, onStart = () => {}, onStop = () => 
     q('.step-school-next').hidden=state.course==='light';
     q('.step-school-finish p').textContent=state.course==='light'?'Practice on lanterns and clear rooftops. The light leaves the city and its people whole.':'Teach the next person: find a clear line, take it into the air, then share the rhythm.';
     q('.step-school-light-status').hidden=state.course!=='light'||state.finished;
+    q('.step-school-meter').hidden=state.course!=='light'||state.finished;
+    if(state.finished)compact=false;
+    panel.dataset.compact=String(compact);q('.step-school-toggle').setAttribute('aria-expanded',String(!compact));q('.step-school-toggle').textContent=compact?'Show guide':'Focus view';
     q('.step-school-controls').hidden = state.finished;
     q('.step-school-feedback').textContent = state.feedback || (state.course==='light'?'No rush. The timing window starts only when your blue pull lands.':'No clock to beat. Find a clear road and take your time.');
     q('.step-school-finish').hidden = !state.finished;
@@ -47,7 +50,7 @@ export function mountStepSchool({ available, onStart = () => {}, onStop = () => 
   }
   function start(course='step') {
     if (!available()) return false;
-    onStart(); state = startSchool(course); paused = false; render(); entry.blur(); return true;
+    onStart(); state = startSchool(course); paused = false; compact=false; render(); entry.blur(); return true;
   }
   function stop() {
     if (!state.active) return;
@@ -55,6 +58,7 @@ export function mountStepSchool({ available, onStart = () => {}, onStop = () => 
   }
   const action = (el, fn) => el.addEventListener('click', () => { fn(); el.blur(); });
   action(entry, ()=>start());
+  action(q('.step-school-toggle'),()=>{compact=!compact;render();});
   for(const button of panel.querySelectorAll('[data-course]'))action(button,()=>start(button.dataset.course));
   action(q('.step-school-next'),()=>start('light')); action(q('.step-school-leave'), stop); action(q('.step-school-done'), stop); action(q('.step-school-again'),()=>start(state.course));
   // Buttons retain their keyboard activation without also jumping the character.
@@ -62,7 +66,15 @@ export function mountStepSchool({ available, onStart = () => {}, onStop = () => 
   panel.addEventListener('keydown', buttonKeys); panel.addEventListener('keyup', buttonKeys); entry.addEventListener('keydown', buttonKeys); entry.addEventListener('keyup', buttonKeys);
   return {
     start, stop, get active() { return state.active; }, get state() { return { ...state }; },
-    tick({ paused: nextPaused = false } = {}) { paused = nextPaused; sync();if(state.active&&state.course==='light'&&!state.finished&&!paused){const text=lightStatus(state);const el=q('.step-school-light-status');if(el.textContent!==text)el.textContent=text;} },
+    tick({ paused: nextPaused = false } = {}) { paused = nextPaused; sync();if(state.active&&state.course==='light'&&!state.finished&&!paused){const status=lightStatus(state),cue=typeof status==='string'?{text:status}:status;
+      const el=q('.step-school-light-status');if(el.textContent!==cue.text)el.textContent=cue.text;
+      const meter=q('.step-school-meter'),bar=meter.querySelector('meter');meter.hidden=!cue.meter;
+      if(cue.meter){const m=cue.meter,value=Math.max(0,Math.min(m.max,m.value));
+        if(meter.dataset.phase!==m.phase)meter.dataset.phase=m.phase;
+        if(bar.max!==m.max)bar.max=m.max;if(bar.value!==value)bar.value=value;
+        if(bar.getAttribute('aria-label')!==m.label)bar.setAttribute('aria-label',m.label);
+        const label=meter.querySelector('span'),output=meter.querySelector('output');
+        if(label.textContent!==m.label)label.textContent=m.label;if(output.textContent!==m.display)output.textContent=m.display;}} },
     recordStep(event) { const next = recordSchoolStep(state, event); if (next !== state) { state = next; render(); } },
     recordLight(event) { const next=recordSchoolLight(state,event);if(next!==state){state=next;render();} },
     dispose() { stop(); entry.remove(); panel.remove(); document.body.classList.remove('learning-step'); },

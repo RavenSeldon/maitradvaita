@@ -9,20 +9,20 @@ export function createFootwork(){
   let previous=null,feet=[];
   return function update({time,x,z,heading,scale=1,reduced=false,dodge=false}){
     const c=Math.cos(heading),s=Math.sin(heading);
-    const targets=[-1,1].map(side=>({x:x+(side*.18*c-side*.24*s)*scale,z:z+(-side*.18*s-side*.24*c)*scale,y:.075*scale}));
+    const targets=[-1,1].map(side=>({x:x+(side*.18*c-side*.24*s)*scale,z:z+(-side*.18*s-side*.24*c)*scale,y:.075*scale,heading}));
     const dt=previous?Math.max(0,Math.min(.1,time-previous.time)):0;
     const reset=!previous||time<previous.time||Math.hypot(x-previous.x,z-previous.z)>1.8||reduced;
     if(reset)feet=targets.map(p=>({...p,from:{...p},to:{...p},progress:1}));
     else if(dt>0){
       const vx=(x-previous.x)/dt,vz=(z-previous.z)/dt,speed=Math.hypot(vx,vz);
       for(const foot of feet){
-        if(foot.progress<1){foot.progress=Math.min(1,foot.progress+dt/foot.duration);const t=smooth(foot.progress);foot.x=foot.from.x+(foot.to.x-foot.from.x)*t;foot.z=foot.from.z+(foot.to.z-foot.from.z)*t;foot.y=.075*scale+Math.sin(Math.PI*foot.progress)*foot.lift*scale;}
+        if(foot.progress<1){foot.progress=Math.min(1,foot.progress+dt/foot.duration);const t=smooth(foot.progress);foot.x=foot.from.x+(foot.to.x-foot.from.x)*t;foot.z=foot.from.z+(foot.to.z-foot.from.z)*t;foot.y=.075*scale+Math.sin(Math.PI*foot.progress)*foot.lift*scale;foot.heading=foot.fromHeading+Math.atan2(Math.sin(foot.toHeading-foot.fromHeading),Math.cos(foot.toHeading-foot.fromHeading))*t;}
       }
       const errors=feet.map((foot,i)=>Math.hypot(targets[i].x-foot.x,targets[i].z-foot.z));
       const order=errors[0]>=errors[1]?[0,1]:[1,0];
       for(const i of order){const foot=feet[i],other=feet[1-i];
         if(foot.progress===1&&errors[i]>(dodge?.14:speed>.1?.22:.12)*scale&&other.progress===1){
-          foot.from={x:foot.x,y:foot.y,z:foot.z};foot.to={...targets[i],x:targets[i].x+Math.max(-.16,Math.min(.16,vx*.035)),z:targets[i].z+Math.max(-.16,Math.min(.16,vz*.035))};foot.progress=0;foot.duration=dodge?.075:Math.max(.10,.17-speed*.012);foot.lift=dodge?.045:.105;
+          foot.from={x:foot.x,y:foot.y,z:foot.z};foot.to={...targets[i],x:targets[i].x+Math.max(-.16,Math.min(.16,vx*.035)),z:targets[i].z+Math.max(-.16,Math.min(.16,vz*.035))};foot.fromHeading=foot.heading;foot.toHeading=heading;foot.progress=0;foot.duration=dodge?.075:Math.max(.10,.17-speed*.012);foot.lift=dodge?.045:.105;
         }
       }
     }
@@ -33,7 +33,7 @@ export function createFootwork(){
       if(distance>reach){foot.x=x+dx/distance*reach;foot.z=z+dz/distance*reach;}
     }
     previous={time,x,z};
-    return feet.map(p=>({x:p.x,y:p.y,z:p.z,planted:p.progress===1,swing:p.progress===1?0:p.progress}));
+    return feet.map(p=>({x:p.x,y:p.y,z:p.z,planted:p.progress===1,swing:p.progress===1?0:p.progress,heading:p.heading}));
   };
 }
 

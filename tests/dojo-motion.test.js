@@ -161,3 +161,22 @@ test('curved punch return leaves contact and next-action boundaries unchanged',a
  assert.equal(strikeReturnArc({stage:2,elapsed:.4,windup:.12,active:.18,recovery:.2}),0);
  for(let t=0;t<.7;t+=1/120)assert(sample(t)>=0&&sample(t)<=1);
 });
+
+
+test('planted toes hold world heading while hips turn, then the next step carries the pivot',()=>{
+  const move=createFootwork();move({time:0,x:0,z:0,heading:Math.PI-.03});
+  const held=move({time:.02,x:0,z:0,heading:-Math.PI+.03});
+  assert(held.every(f=>f.planted&&Math.abs(f.heading-(Math.PI-.03))<1e-8));
+  let lifting=false;
+  for(let i=2;i<=60;i++){
+    const feet=move({time:i/60,x:0,z:0,heading:-Math.PI/2});
+    lifting ||= feet.some(f=>!f.planted);
+    assert(feet.every(f=>Number.isFinite(f.heading)));
+    assert(feet.every(f=>Math.abs(f.heading-(Math.PI-.03))<Math.PI));
+  }
+  assert(lifting);
+  const landed=move({time:1.1,x:0,z:0,heading:-Math.PI/2});
+  assert(landed.every(f=>f.planted));
+  assert(landed.every(f=>Math.abs(Math.atan2(Math.sin(f.heading+Math.PI/2),Math.cos(f.heading+Math.PI/2)))<1e-6));
+  assert.deepEqual(move({time:1.1,x:0,z:0,heading:-Math.PI/2}),landed,'paused repaint does not rotate the feet');
+});

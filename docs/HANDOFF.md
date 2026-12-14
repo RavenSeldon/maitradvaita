@@ -1,3 +1,40 @@
+## 14 December 2026 · Internal dojo and light-school refinement (Codex)
+
+Ben redirected work from the front door to the internals: Edgerunners expression,
+Cyberpunk material/lighting and Black Panther-inspired crafted architecture, with
+Sifu-like weight and recovery as the movement target. This pass makes bounded
+improvements to the existing original procedural scene; it does not claim the
+visual or animation fidelity of those commercial games.
+
+Dojo: planted soles now retain their world heading while hips turn, then catch up
+on the lifted step. Closer exchange framing preserves both complete fighters.
+Original sculpted collars, asymmetric shoulder panels, split coat tails, bracers
+and cloth folds strengthen their silhouettes. Charcoal woven flooring, restrained
+cyan/rose trims and one 512px soft shadow map ground the figures. Major body
+volumes cast shadows; tiny details and ink shells do not. Resources dispose on
+exit/context fallback. The wall signature reads BEN.MD / GALACTIC ORCA. Mobile
+buttons show breath costs, recovery and vow locks; the breath meter has a number.
+
+ÌLÚ: Focus view clears more street space while retaining live lesson guidance.
+Blue → Red has a native charge/pull/answer meter driven by the existing game
+clock and actual 0.8-second answer window. Pause freezes it; completion hides it.
+No game costs, damage, hit windows, rewards or save schema changed.
+
+Validation: 248 unit tests and build pass. Chromium/WebKit mobile Blue → Red
+checks cover real pull/fusion, charge costs, frozen paused meter, retry, course
+switching, saved progress and compact layout. Dojo checks complete all three
+rounds and verify rendering stops on pause, context fallback and route re-entry.
+Existing Step School keyboard, airborne dash, chained steps, retry, pause and
+duel/awning exclusion pass; touch checks pass at 320/390/768px and WebKit.
+Combat screenshots inspected at 320px, 390px, landscape and desktop. Local logs
+/private/tmp/internal-*.log; screenshots /private/tmp/light-school-review and
+/tmp/dojo-three-* (system temporary directory). No physical-phone FPS claim.
+
+The separately completed portrait-viewer swipe/loading work remains LOCAL ONLY
+in constellation-wheel.js, author-neon.css and the portrait check scripts. Do not
+include those files accidentally in this internal release. The production front
+page is deliberately unchanged by this pass.
+
 ## 14 December 2026 · Midnight chrome control polish (Codex)
 
 Ben requested one more visual push with BEN.MD remaining the headline. The carousel
@@ -9,7 +46,11 @@ Forced colors restores system colors and visible focus outlines.
 Build, Chromium/WebKit comet checks and the full carousel drag/twist/keyboard/
 route regression pass. 390px and 320px mobile screenshots inspected in
 /private/tmp/comet-orbit-review. Logs /private/tmp/midnight-chrome-*.log.
-Publishing requested; verify the exact Pages run and live CSS before reporting live.
+Published **b677dc897b1584b9d7f0e71e97f5b918640092c9**. Pages run
+**49299022152** succeeded. Live CSS matches exactly; Chromium/WebKit checks pass
+for chrome detail, next-portrait interaction, BEN.MD headline and forced colors.
+This final deployment confirmation is a local handoff note; application changes
+are live.
 
 ## 14 December 2026 · Celestial engraving around the crowns (Codex)
 
