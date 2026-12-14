@@ -860,3 +860,25 @@ body.still .author-comet-orbit path { animation:none; }
 .portrait-focus-state:empty { display:none; }
 .author-portrait-focus .portrait-focus-art:is([data-portrait-state=loading],[data-portrait-state=error]) img { opacity:0; }
 @media(forced-colors:active) { .portrait-focus-state { color:CanvasText; } }
+
+/* Explicit front-page addition: static Cheshire entrance, Buddha in the sky. */
+.author-neon { isolation:isolate; grid-template-areas:'grin grin' 'heading clock' 'music music' 'cast orca' 'castnote orca' 'eureka door' 'copy copy'; }
+.author-neon > .author-cheshire { grid-area:grin; position:relative; margin:32px auto 12px; width:min(330px,62vw); z-index:1; }
+.author-cheshire img { display:block; width:100%; height:auto; opacity:1; filter:contrast(1.2) brightness(1.12) saturate(1.12); }
+.author-neon .author-sdz-neon { margin:4px 0 0; color:#ff8290; font:700 clamp(21px,3vw,30px)/1.3 var(--hud); letter-spacing:.32em; padding-left:.32em; text-shadow:0 0 2px #fff,0 0 6px #ff304e,0 0 16px #ff123d,0 0 35px #ec003c; }
+.author-neon > .author-buddha-watermark { position:absolute; inset:0; overflow:clip; pointer-events:none; user-select:none; z-index:-1; }
+.author-buddha-watermark img { position:absolute; width:min(680px,80vw); height:auto; max-width:none; top:0; left:78%; transform:translateX(-50%); opacity:1; filter:contrast(1.35) brightness(1.65) saturate(.85); }
+@media(max-width:700px) {
+ .author-neon { grid-template-areas:'grin' 'heading' 'music' 'cast' 'orca' 'clock' 'eureka' 'door' 'copy'; }
+ .author-neon > .author-cheshire { width:min(240px,62vw); margin:34px auto 22px; }
+ .author-buddha-watermark img { width:340px; top:100px; left:72%; opacity:1; }
+}
+@media(forced-colors:active) { .author-neon .author-sdz-neon { color:CanvasText; text-shadow:none; } .author-buddha-watermark { display:none; } }
+
+/* Explicit exception to the still home artwork: the red carousel light orbits. */
+@media(prefers-reduced-motion:no-preference) {
+ body[data-screen=cosmos] .author-wheel .author-comet-orbit path { animation:comet-orbit-travel 10s linear infinite!important; animation-play-state:paused!important; }
+ body[data-screen=cosmos] .author-wheel .author-comet-orbit .comet-orbit-core { animation-name:comet-orbit-head!important; }
+ body[data-screen=cosmos] .author-wheel[data-comet-motion=true][data-comet-in-view=true][data-page-visible=true] .author-comet-orbit path { animation-play-state:running!important; }
+ body[data-screen=cosmos] .author-wheel:has(.author-portrait-focus[open]) .author-comet-orbit path { animation-play-state:paused!important; }
+}

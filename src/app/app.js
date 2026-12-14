@@ -54,16 +54,24 @@ try {
   }
 } catch { still = true; }
 
-function setStill(value) {
-  still = value; document.body.classList.toggle('still', still);
-  strataView?.setStill(still || reduced.matches);
-  document.dispatchEvent(new CustomEvent('palace-still-change', { detail: still }));
-  $('#still').setAttribute('aria-pressed', String(still));
-  $('#still').innerHTML = `${still ? 'Stillness on' : 'Still'} <span lang="zh-Hant">無為</span>`;
+function syncStill() {
+  const frozenHome = document.body.dataset.screen === 'cosmos';
+  const effective = still || frozenHome;
+  document.body.classList.toggle('still', effective);
+  strataView?.setStill(effective || reduced.matches);
+  document.dispatchEvent(new CustomEvent('palace-still-change', { detail: effective }));
+  $('#still').disabled = frozenHome;
+  $('#still').setAttribute('aria-pressed', String(effective));
+  $('#still').innerHTML = `${frozenHome ? 'Still artwork' : effective ? 'Stillness on' : 'Still'} <span lang="zh-Hant">無為</span>`;
   document.querySelectorAll('[data-dojo-still]').forEach(button => {
-    button.setAttribute('aria-pressed', String(still));
-    button.textContent = still ? 'Stillness on' : 'Turn on stillness';
+    button.disabled = frozenHome;
+    button.setAttribute('aria-pressed', String(effective));
+    button.textContent = frozenHome ? 'Still artwork' : effective ? 'Stillness on' : 'Turn on stillness';
   });
+}
+function setStill(value) {
+  still = value;
+  syncStill();
   try { localStorage.setItem('palace-still', String(still)); } catch { /* Private browsing is supported. */ }
 }
 setStill(still);
@@ -227,9 +235,11 @@ function render({ focus = false } = {}) {
   const withinSystems = previousSystems && ['systems', 'chambers'].includes(screen);
   let id; try { id = decodeURIComponent(parts[1] || ''); } catch { id = ''; }
   document.body.dataset.screen = screen;
+  syncStill();
   document.body.classList.toggle('encounter-active', screen === 'node' && !!encounterFor(current, id));
   document.body.classList.toggle('dojo-active', screen === 'node' && !!dojoFor(current, id));
   if (screen === 'cosmos') cosmos(); else if (screen === 'chambers' || screen === 'systems') main.innerHTML = systemsPage(current, id, { containment: layers.has('relation'), chambers: data.chambers }); else if (screen === 'realm') realmPage(id); else if (screen === 'node') nodePage(id); else if (screen === 'chamber') chamberView(id); else if (screen === 'reading') main.innerHTML = readingPage(); else if (screen === 'about') about(); else if (screen === 'expansions') main.innerHTML = expansionsPage(current, { href, title }); else if (screen === 'symbols') symbols(); else if (screen === 'strata') main.innerHTML = strataPage(current, layers, { sources: data.sources }); else if (screen === 'tongues') main.innerHTML = tonguesPage(data.i18n?.glossary, current, languages(), { lens: learningLens(), current: language().code, chambers: data.chambers }); else missing();
+  syncStill(); // Synchronize newly rendered controls without changing the saved motion preference.
   if (language().code !== 'en') main.insertAdjacentHTML('afterbegin', draftNote());
   syncWorkspace(current, screen, id, { containment: layers.has('relation'), chambers: data.chambers });
   if (['systems', 'chambers'].includes(screen)) systemsView = mountSystems({ previous: previousSystems });

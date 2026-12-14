@@ -33,14 +33,20 @@ export function mountConstellationWheel(root) {
   choice.addEventListener('change',()=>turn(Number(choice.value)-index),options);
   const motionButton=root.querySelector('[data-wheel-motion]');
   const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
+  root.dataset.cometMotion='true';
   function syncMotion(){
-    const running=!document.body.classList.contains('still')&&!reducedMotion.matches;
+    const home=document.body.dataset.screen==='cosmos';
+    const running=(home?root.dataset.cometMotion==='true':!document.body.classList.contains('still'))&&!reducedMotion.matches;
     motionButton.disabled=reducedMotion.matches;
     motionButton.setAttribute('aria-pressed',String(running));
-    const label=reducedMotion.matches?'Sky motion follows reduced-motion preference':running?'Pause sky motion':'Enable sky motion';
+    const label=reducedMotion.matches?'Comet motion follows reduced-motion preference':home?(running?'Pause red comet':'Start red comet'):(running?'Pause sky motion':'Enable sky motion');
     motionButton.setAttribute('aria-label',label);motionButton.title=label;
   }
-  motionButton.addEventListener('click',()=>root.closest('.author-neon').querySelector('[data-dojo-still]').click(),options);
+  motionButton.addEventListener('click',()=>{
+    if(document.body.dataset.screen==='cosmos'){
+      root.dataset.cometMotion=String(root.dataset.cometMotion!=='true');syncMotion();
+    }else root.closest('.author-neon').querySelector('[data-dojo-still]').click();
+  },options);
   document.addEventListener('palace-still-change',syncMotion,options);
   reducedMotion.addEventListener('change',syncMotion,options);syncMotion();
   const dots = slides.map(() => document.createElement('i'));
