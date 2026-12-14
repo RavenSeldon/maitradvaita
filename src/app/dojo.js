@@ -5,7 +5,7 @@ import { makeRoof, drawDojo } from './dojo-art.js';
 export function dojoPage(visible, id) {
   if(!dojoFor(visible,id)) return '';
   return `<section class="dojo" lang="en" translate="no" aria-labelledby="dojo-title">
-    <a class="dojo-home" href="#/">← THE PALACE</a><header class="dojo-heading"><div><p class="dojo-kicker">THE RED HOUR / ROOFTOP 01 <span>MYTH · ORIGINAL PLAY †</span></p><h1 id="dojo-title">Stillpoint<span>Dojo<span class="dojo-period">.</span></span></h1><p>Low light.<br>High consequence.</p></div><div class="dojo-stamp" aria-hidden="true">不二<small>FIND YOUR FEET.</small></div></header>
+    <nav class="dojo-breadcrumb" aria-label="Dojo navigation"><a class="dojo-home" href="#/node/motif-nirvana">← CYBERWAKANDA HALL</a><a class="dojo-home" href="#/">THE PALACE ↗</a></nav><header class="dojo-heading"><div><p class="dojo-kicker">CYBERWAKANDA / STILLPOINT 01 <span>MYTH · ORIGINAL PLAY †</span></p><h1 id="dojo-title">Stillpoint<span>Dojo<span class="dojo-period">.</span></span></h1><p>Low light.<br>High consequence.</p></div><div class="dojo-stamp" aria-hidden="true">不二<small>FIND YOUR FEET.</small></div></header>
     <p class="dojo-signature">READ THE ROOM <span>／</span> KEEP YOUR WORD <span>／</span> LEAVE LIGHT</p><div class="dojo-layout">
       <div class="dojo-floor">
         <div class="dojo-hud"><div><small>YOU / RESOLVE</small><strong data-dojo-health></strong></div><div><small>BREATH</small><meter data-dojo-breath min="0" max="100" value="100" aria-label="Breath">100</meter></div><div><small data-dojo-rival>CINDER</small><strong data-dojo-round>01 / 03</strong></div></div>
@@ -14,14 +14,14 @@ export function dojoPage(visible, id) {
           <div class="dojo-curtain"><p data-dojo-overline>THE ROOF IS YOURS.</p><h2 data-dojo-overlay>Keep your word.</h2><p data-dojo-ending>Choose a vow. Three rounds. No debt beyond this door.</p></div>
           <div class="dojo-impact" aria-hidden="true" hidden></div><div class="dojo-corner" aria-hidden="true">01:∞<span>STILLPOINT / NIGHT SHIFT</span></div>
         </div>
-        <p class="dojo-readout" id="dojo-readout" data-dojo-readout>Waiting for your first step.</p>
-        <p class="dojo-message" role="status" aria-live="polite" aria-atomic="true" data-dojo-message>Three rounds. Read the wind-up. There is no hurry.</p>
         <div class="dojo-controls" aria-label="Sparring controls">
           <div class="dojo-dpad" aria-label="Move"><button data-move="up" aria-label="Move up">↑</button><button data-move="left" aria-label="Move left">←</button><button data-move="down" aria-label="Move down">↓</button><button data-move="right" aria-label="Move right">→</button></div>
           <div class="dojo-actions"><button data-action="strike">Strike <kbd>J</kbd></button><button data-action="guard" aria-pressed="false">Guard <kbd>K</kbd></button><button data-action="dodge">Dodge <kbd>Space</kbd></button><button data-action="laugh">Laugh <kbd>L</kbd></button></div>
         </div>
-        <div class="dojo-release"><div><span class="dojo-charge" data-dojo-charge aria-label="0 of 3 charge">◇ ◇ ◇</span><strong>Stillpoint Release</strong><small>3 perfect guards → 3 damage within 180 units.<br>Spends all charge + 30 breath. Exposed for 0.65s; misses still cost.</small></div><button data-action="release" aria-describedby="dojo-release-status">Release <kbd>I</kbd></button></div><p id="dojo-release-status" class="dojo-release-status" data-dojo-release-status>Earn three perfect guards to unlock.</p>
         <div class="dojo-transport"><button data-dojo-pause disabled>Pause <kbd>P</kbd></button><button data-dojo-beat hidden>Next beat →</button><button data-dojo-revise disabled>Rewrite vow ↺</button><button data-dojo-sound aria-pressed="false">Beat: off ♫</button></div>
+        <p class="dojo-readout" id="dojo-readout" data-dojo-readout>Waiting for your first step.</p>
+        <p class="dojo-message" role="status" aria-live="polite" aria-atomic="true" data-dojo-message>Three rounds. Read the wind-up. There is no hurry.</p>
+        <div class="dojo-release"><div><span class="dojo-charge" data-dojo-charge aria-label="0 of 3 charge">◇ ◇ ◇</span><strong>Stillpoint Release</strong><small>3 perfect guards → 3 damage within 180 units.<br>Spends all charge + 30 breath. Exposed for 0.65s; misses still cost.</small></div><button data-action="release" aria-describedby="dojo-release-status">Release <kbd>I</kbd></button></div><p id="dojo-release-status" class="dojo-release-status" data-dojo-release-status>Earn three perfect guards to unlock.</p>
         <p class="dojo-sound-note">94 BPM · original synthesis · optional beat for live bouts</p>
       </div>
       <aside class="dojo-contract"><p class="dojo-kicker">01 / YOUR WORD</p><h2>Pick your price.</h2><p class="dojo-contract-intro">Power changes the terms.<br>You get to read them first.</p>
@@ -42,13 +42,14 @@ export function mountDojo(visible,id) {
   const root=document.querySelector('.dojo');if(!root || !dojoFor(visible,id))return null;
   const $=sel=>root.querySelector(sel),stage=$('.dojo-stage'),canvas=$('canvas'),roof=makeRoof();
   const abort=new AbortController(), on=(el,type,fn,opts={})=>el.addEventListener(type,fn,{...opts,signal:abort.signal});
+  let threeView=null;
   let s=createBout(),frame=0,last=0,acc=0,drawTime=0,readTime=-1,lastEvent=-1,dead=false,pointerWithin=false,impactTimer=0,seenParries=0,seenHits=0,seenHp=3,seenReleases=0;
   const sound=createDojoSound({onError(){if(!dead){$('[data-dojo-sound]').textContent='Audio unavailable';$('[data-dojo-sound]').setAttribute('aria-pressed','false');}}});
-  const keys=new Set(),pointers=new Map(),media=matchMedia('(prefers-reduced-motion: reduce)');
+  const keys=new Set(),pointers=new Map(),media=matchMedia('(prefers-reduced-motion: reduce)'),compact=matchMedia('(max-width: 600px), (max-width: 900px) and (min-height: 501px)');
   const moves={ArrowUp:[0,-1],w:[0,-1],ArrowDown:[0,1],s:[0,1],ArrowLeft:[-1,0],a:[-1,0],ArrowRight:[1,0],d:[1,0],up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]};
   function input(){let x=0,y=0;for(const key of [...keys,...pointers.values()]){const v=moves[key];if(v){x+=v[0];y+=v[1];}}return{x,y};}
-  function clear(){keys.clear();pointers.clear();s.player.guard=false;}
-  function paint(){drawDojo(canvas,roof,s,document.body.classList.contains('still')||media.matches);}
+  function clear(){keys.clear();pointers.clear();s.player.guard=false;pointerWithin=false;}
+  function paint(){const quiet=document.body.classList.contains('still')||media.matches;if(threeView){threeView.draw(s,quiet);return;}const height=compact.matches?800:650;if(canvas.height!==height)canvas.height=height;drawDojo(canvas,roof,s,quiet);}
   function impact(text){
     const el=$('.dojo-impact');clearTimeout(impactTimer);el.textContent=text;el.hidden=false;
     impactTimer=setTimeout(()=>{if(!dead)el.hidden=true;},650);
@@ -146,13 +147,21 @@ export function mountDojo(visible,id) {
   });
   on(window,'keyup',e=>{const k=e.key.length===1?e.key.toLowerCase():e.key;keys.delete(k);if(k==='k'&&!s.stepped){act(s,'guard-off');sync();}});
   on(window,'blur',pause);on(document,'visibilitychange',()=>{if(document.hidden)pause();});
-  // Safari moves focus to main when a non-focusable-by-mouse button is tapped.
-  // An in-room pointer gesture must not be mistaken for leaving the game.
-  on(root,'pointerdown',()=>{pointerWithin=true;},{capture:true});
-  for(const type of ['pointerup','pointercancel'])on(document,type,()=>{pointerWithin=false;},{capture:true});
-  on(document,'pointerdown',e=>{if(!root.contains(e.target))pause();},{capture:true});
+  // Safari touch focus moves after pointerup but before click. Keep the in-room
+  // intent through that whole sequence; an outside pointer or keyboard navigation
+  // still ends it immediately, so leaving the game continues to pause safely.
+  on(document,'pointerdown',e=>{pointerWithin=root.contains(e.target);if(!pointerWithin)pause();},{capture:true});
+  on(document,'pointercancel',()=>{pointerWithin=false;},{capture:true});
+  on(document,'keydown',()=>{pointerWithin=false;},{capture:true});
+  on(root,'click',e=>{if(pointerWithin)e.target.closest('button')?.focus({preventScroll:true});},{capture:true});
+  on(document,'click',()=>{pointerWithin=false;});
   on(root,'focusout',e=>{if(!pointerWithin&&e.relatedTarget&&!root.contains(e.relatedTarget))pause();});
-  on(document,'palace-still-change',paint);on(media,'change',paint);
+  on(document,'palace-still-change',paint);on(media,'change',paint);on(compact,'change',paint);
   select();
-  return {destroy(){dead=true;cancelAnimationFrame(frame);clear();abort.abort();clearTimeout(impactTimer);sound.destroy();roof.width=0;}};
+  if(new URLSearchParams(location.search).get('dojo')!=='2d') import('./dojo-three.js').then(({createDojoThree})=>{
+    if(dead)return;
+    try {threeView=createDojoThree(stage,()=>{threeView?.destroy();threeView=null;paint();});paint();}
+    catch {threeView?.destroy();threeView=null;paint();}
+  }).catch(()=>{});
+  return {destroy(){dead=true;threeView?.destroy();cancelAnimationFrame(frame);clear();abort.abort();clearTimeout(impactTimer);sound.destroy();roof.width=0;}};
 }

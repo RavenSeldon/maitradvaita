@@ -31,7 +31,7 @@ try {
     assert(orca.y+orca.height<=dock.y,`Orca overlaps mobile dock: ${JSON.stringify({orca,dock})}`);
    }
    await page.screenshot({path:join(shots,`${prefix.slice(1)}-${width}.png`)});
-   for(const expected of ['Chrollo','Gojo','Eren','Golden Grin','Tanjiro','Urek','Beyond Netero','Emerald Stillness','Silver Smile','Hisoka','Raven Seldon']) { await next.click(); assert((await name()).includes(expected)); }
+   for(const expected of ['Chrollo','Gojo','Eren','Golden Grin','Tanjiro','Urek','Beyond Netero','Frank Ocean','Tserri','Hisoka','Raven Seldon']) { await next.click(); assert((await name()).includes(expected)); }
    await prev.click(); assert((await name()).includes('Hisoka'));
    await next.focus(); await page.keyboard.press('Home'); assert.equal(await wheel.getAttribute('data-wheel-index'),'0');
    await page.keyboard.press('ArrowRight'); assert.equal(await wheel.getAttribute('data-wheel-index'),'1');

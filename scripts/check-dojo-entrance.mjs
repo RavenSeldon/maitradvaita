@@ -42,6 +42,11 @@ try {
       await page.waitForFunction(({selector,before})=>document.querySelector(selector+' time').textContent!==before,{selector:selector+' [data-nenoclock]',before});
       assert.equal(await clock.locator('[role=timer]').getAttribute('aria-live'),'off');
       assert(await clock.locator('time').evaluateAll(nodes=>nodes.every(node=>node.scrollWidth<=node.clientWidth)), 'clock values must not overflow their cells');
+      const eureka=root.locator('.author-eureka');
+      assert((await eureka.textContent()).includes('AKUMA LIGHT DISTRICT'));
+      assert.equal(await eureka.locator('strong').textContent(),'EUREKA');
+      const sign=await eureka.boundingBox();assert(sign.x>=0 && sign.x+sign.width<=width+1);
+      assert(await eureka.evaluate(e=>e.scrollWidth<=e.clientWidth));
       const door=root.getByRole('link',{name:'Enter Cyberwakanda Dojo — NIRVANA'});
       await door.locator('img').evaluate(img=>img.decode());
       assert.equal(await door.getAttribute('href'),'#/node/motif-nirvana');
@@ -83,7 +88,7 @@ try {
     await hall.locator('.wakanda-mural img').evaluate(img=>img.decode());
     await page.screenshot({path:join(shots,`hall-${width}.png`)});
     await hall.locator('.wakanda-spar-link').click();
-    await page.locator('.dojo-canvas').waitFor();
+    await page.locator('.dojo-stage canvas:visible').waitFor();
     assert(await page.locator('.dojo-vows').isVisible());
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
     await page.close();

@@ -464,3 +464,22 @@ body.still .author-wheel.wheel-ready .author-star { transition:none; }
  .author-star-silver-smile img,.author-star-hisoka img { filter:none; mask-image:none; }
  .author-eureka span,.author-eureka strong { color:CanvasText; text-shadow:none; }
 }
+
+/* Keep the luminous ink; screen compositing removes black without dimming edges. */
+.author-wheel.wheel-ready .author-star { mix-blend-mode:screen; }
+.author-wheel.wheel-ready .author-star img { mask-image:none; -webkit-mask-image:none; mix-blend-mode:screen; filter:brightness(1.16) contrast(1.06) saturate(1.06); }
+.author-wheel.wheel-ready .author-star-beyond-netero img { object-fit:contain; }
+@media(forced-colors:active) { .author-wheel.wheel-ready .author-star,.author-wheel.wheel-ready .author-star img { mix-blend-mode:normal; filter:none; } }
+
+/* These supplied portraits have real alpha: no black matte, vignette or burn filter. */
+.author-wheel.wheel-ready [data-portrait-cutout],.author-wheel.wheel-ready [data-portrait-cutout] img { mix-blend-mode:normal; }
+.author-wheel.wheel-ready [data-portrait-cutout] img { filter:none; mask-image:none; -webkit-mask-image:none; }
+
+/* Akuma Light District: a steady red-neon sign, never a flashing overlay. */
+.author-neon .author-eureka { display:block; position:relative; isolation:isolate; overflow:hidden; margin:0 0 16px; padding:20px 18px 18px; border:1px solid #e1516470; border-left:3px solid #ef5f72; background:radial-gradient(ellipse at 50% 70%,#9e18302e,transparent 72%),#10070d; text-align:left; box-shadow:inset 0 0 24px #d82b4510,0 0 20px #d82b450b; }
+.author-neon .author-eureka p { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; max-width:none; margin:0 0 14px; color:#efb7c0; font:9px/1.6 var(--hud); letter-spacing:.14em; }
+.author-neon .author-eureka p span { display:inline-block; padding:3px 7px; color:#fff0df; background:#8e263b; font:700 12px/1.3 var(--hud); letter-spacing:.08em; }
+.author-neon .author-eureka > strong { display:block; color:#ffb4a9; font:400 clamp(40px,5.3vw,72px)/1.3 'Dune Rise',sans-serif; letter-spacing:.015em; text-shadow:0 0 2px #fff5dc,0 0 8px #ff4867a0,0 0 24px #e3214a75; }
+.author-neon .author-eureka > span { display:block; margin-top:10px; color:#e0b1ba; font:10px/1.5 var(--hud); letter-spacing:.22em; }
+@media(max-width:700px) { .author-neon .author-eureka { padding:17px 12px 15px; } .author-neon .author-eureka > strong { font-size:clamp(33px,9.4vw,52px); } .author-neon .author-eureka p { font-size:8px; letter-spacing:.08em; } }
+@media(forced-colors:active) { .author-neon .author-eureka { background:Canvas; border-color:CanvasText; box-shadow:none; } .author-neon .author-eureka > strong,.author-neon .author-eureka > span,.author-neon .author-eureka p,.author-neon .author-eureka p span { color:CanvasText; background:Canvas; text-shadow:none; } }

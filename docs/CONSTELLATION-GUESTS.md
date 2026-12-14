@@ -43,3 +43,34 @@ Use case: style-transfer. Asset type: readable constellation portrait for a midn
 #### hisoka_guest
 
 Use case: compositing and style-transfer. Asset type: one Hisoka constellation portrait for a midnight anime carousel. Image 1 is the supporting facial-expression and violet/magenta color reference; image 2 is the primary composition reference. Preserve Hisoka's swept-up red hair, sly smile, narrow golden eyes, star and teardrop cheek marks, purple scarf and the hand holding the Fool tarot card. Use one head-and-shoulders portrait, not a collage or duplicate face. Render as fine ivory luminous stippled points and delicate constellation lines on pure black, with magenta/violet highlights and a restrained golden card. Keep the face and card clear at 170px high, recognizable anime contours supported by dots rather than a vague cloud. Centered 4:5 composition, hair fully visible, soft outer edges. Keep the card illustration simple and legible as the Fool, no extra captions, no logos, no added characters.
+
+
+## Transparent-edge refinement · 13 December 2026
+
+Ben specifically requested no black fade or image burn around Hisoka, Tserri and the portrait they labelled Frank Ocean, then prioritized Golden Grin. The character/person names here follow Ben's supplied labels; the Frank Ocean label is not an independent identity verification.
+
+Built-in imagegen was used to derive actual RGBA cutouts, then cwebp encoded them at 576px wide, quality 90 and alpha quality 100. Originals and previous generated assets remain available. Current saved assets:
+- `public/artwork/hisoka-constellation-cutout.webp`
+- `public/artwork/tserri-constellation-cutout.webp`
+- `public/artwork/frank-ocean-constellation-cutout.webp`
+- `public/artwork/golden-grin-constellation-cutout.webp`
+
+All four use normal alpha compositing, no mask-image, no brightness/contrast/burn filter. Other existing portraits retain screen blending with their edge masks removed. Chromium and WebKit checks read actual decoded alpha, require transparent corners plus preserved opaque portrait content, and inspect each rendered carousel frame. The source originals are unchanged. The names Silver Smile and Emerald Stillness in earlier entries describe the previous asset captions.
+
+### Exact transparent-edit prompts
+
+#### hisoka_clean
+
+Use case: background-extraction. Edit target: the supplied constellation portrait. Remove the black rectangular background and all dark edge mattes. Output a genuinely transparent RGBA background, with clean alpha around individual hair strands, silhouette and luminous constellation lines. Preserve Hisoka's magenta hair, facial star and teardrop, exact expression, purple scarf, hand and Fool card. Preserve the existing artistic rendering and colors. Do not redraw the face, change the pose or brighten the skin. Preserve fine internal luminous dots, with clean understated outline light. Remove the detached far-out stars, outer glow cloud, black fringe, vignette and rectangular color burn. No dark fade at edges. No new halo or bloom. Do not replace black with white, grey or a checkerboard; the outside must be actual alpha transparency. Keep the same portrait framing and proportions.
+
+#### tserri_clean
+
+Use case: background-extraction. Edit target: the supplied constellation portrait. Remove the black rectangular background and all dark edge mattes. Output a genuinely transparent RGBA background, with clean alpha around individual hair strands, silhouette and luminous constellation lines. Preserve the supplied Tserri manga portrait's light hair, both raised hands, moustache, chin beard, expression and collar. Preserve the existing artistic rendering and colors. Do not redraw the face, change the pose or brighten the skin. Preserve fine internal luminous dots, with clean understated outline light. Remove the detached far-out stars, outer glow cloud, black fringe, vignette and rectangular color burn. No dark fade at edges. No new halo or bloom. Do not replace black with white, grey or a checkerboard; the outside must be actual alpha transparency. Keep the same portrait framing and proportions.
+
+#### frank_clean
+
+Use case: background-extraction. Edit target: the supplied constellation portrait. Remove the black rectangular background and all dark edge mattes. Output a genuinely transparent RGBA background, with clean alpha around individual hair strands, silhouette and luminous constellation lines. Preserve the supplied green-haired person's bowed head, hand covering the face, dark skin tones, shoulders and exact contemplative pose. Preserve the existing artistic rendering and colors. Do not redraw the face, change the pose or brighten the skin. Preserve fine internal luminous dots, with clean understated outline light. Remove the detached far-out stars, outer glow cloud, black fringe, vignette and rectangular color burn. No dark fade at edges. No new halo or bloom. Do not replace black with white, grey or a checkerboard; the outside must be actual alpha transparency. Keep the same portrait framing and proportions.
+
+#### golden_clean
+
+Use case: background-extraction and precise refinement. Edit target: the supplied Golden Grin constellation portrait. Preserve the exact blunt golden bob, long sideways eyes, tilted head, wry exposed-teeth expression, jaw contour, light collar, yellow tie and jacket. Remove the black background plate, detached far-out stars, dark edge fade and all rectangular matte. Use genuine transparent RGBA alpha around the hair and shoulder contours. Make the fine golden hair strands and eye/mouth contours crisp and readable at a 170px display height. Retain the luminous ivory/gold constellation points and subtle outline light without overexposure, broad bloom, a halo or color burn. Do not redraw the expression, alter proportions, replace the character or add props or text. Keep the 4:5 portrait framing. No checkerboard or solid-color replacement background; the outside must be real transparency.

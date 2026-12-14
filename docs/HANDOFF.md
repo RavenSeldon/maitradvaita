@@ -1,3 +1,73 @@
+## 13 December 2026 · Local 3D sparring preview, clean portraits and Eureka (Codex)
+
+**HOLD PUBLICATION.** Ben explicitly said not to push if the sparring floor does not
+look close to Sifu / Cyberwakanda, and to ask first. This is a local visual candidate,
+not an accepted aesthetic or production release. Show the actual preview before any
+push. Broad encouragement is not a substitute for approval of this look. Production
+remains the previously verified aaa2c97 release.
+
+### Sparring floor
+
+The existing 2D combat rules are unchanged (`src/core/dojo.js` untouched). A dynamically
+loaded `dojo-three.js` presents that same state in an original 3D hall: dark metal
+pillars with woven brass braces, inlaid mat, eight earned lamps, open skyline, original
+angular panther-like crest and red Eureka / SDZ! district sign. It reuses the established
+Raven Seldon rig without editing shared `xi/3d/hero.js`; the opponent has distinct local
+material colors. The camera frames both partners more closely as they approach. Guard,
+wind-up, strike, recoil and dodge read the existing state. Circular and lane warnings
+map the existing attack zones into the 3D floor. No new combat rules or auto-play.
+
+One existing bout loop drives rendering; no second RAF, postprocessing chain, shadow
+map or external service. DPR is capped at 1 on coarse pointers and 1.5 otherwise.
+Resize handling, room teardown and GPU resources are disposed. Graphics-context loss
+returns the same bout to the improved illustrated renderer. `?dojo=2d` is available
+for deterministic fallback checks. This is a stylized 3D prototype, not a claim of
+Sifu-level assets or measured S23 frame rate.
+
+Mobile controls now have 44px minimum targets and sit immediately beneath the floor.
+Pause is reachable in portrait and short landscape. Vows show the selected trade-off
+before commitment. The phone framing makes partners larger. Dune-style heading,
+cyber-mono controls, Fraunces copy and cool metal/light accents align the actual floor
+with the named Cyberwakanda entrance.
+
+A real WebKit touch bug was reproduced: focus moved from the floor to main after
+pointerup but before click, pausing the bout before Guard could act. The input controller
+now preserves in-room pointer intent through that sequence, restores button focus,
+and clears the intent on keyboard navigation, outside pointers or cancellation.
+Window blur and leaving the room still pause/clean up.
+
+### Portraits and front door
+
+Golden Grin, Hisoka, Tserri and the portrait Ben labelled Frank Ocean now use actual
+transparent-alpha cutouts, with no mask/fade or brightness/contrast filter. Names follow
+Ben’s labels; no independent real-person identity verification is claimed. Other portraits
+have their edge fade removed and use screen compositing. Originals are retained. Exact
+built-in imagegen prompts and asset paths: CONSTELLATION-GUESTS.md. The four new WebPs
+total 706,302 bytes. The eleven-portrait drag/twist wheel and separate Orca remain.
+
+EUREKA is now a large steady red-neon sign, with SDZ!, AKUMA LIGHT DISTRICT and BIG BANG
+BEN, above the illustrated dojo doorway. It has no flashing animation. BEN.MD and the
+FKA twigs / Esdeekid / Z3than banner remain as before.
+
+### Verification and review
+
+- 230 unit tests and build pass. Core combat and shared avatar files are unchanged.
+- The illustrated combat regression completed all three vows, verified Release, pause,
+  resume, keyboard, blur, layer gating, disposal and mobile controls.
+- New 3D check completed all three rounds through visible controls, confirmed rendering
+  stops on pause, resumes, handles blur/context loss, and creates one renderer on re-entry.
+- Mobile checks pass Chromium/WebKit at 390x844, 320x568 and 844x390: full floor and primary
+  controls fit, 44px targets, selectable vows, guard/strike and pause. Real two-finger move
+  plus guard and cancellation passed in Chromium using the shared fallback controller.
+- Four cutouts have real alpha and transparent corners, verified by decoded pixels in
+  Chromium/WebKit; all four rendered frames were inspected. Wheel gesture regression passes.
+- Final front-door check passes at 1440/390/320, including Eureka bounds and route into
+  the playable dojo. Desktop/phone 3D wind-up and mobile portrait/sign captures inspected.
+
+Review locally: http://127.0.0.1:4392/#/node/motif-stillpoint-dojo and the front page.
+Ask Ben whether the visual direction meets their bar; do not publish this candidate
+without that approval. Physical S23 GPU performance and spoken TalkBack were not measured.
+
 ## 13 December 2026 · A hand-driven orbit and a visible Cyberwakanda doorway (Codex)
 
 Ben requested a real click-drag / finger-twist carousel, supplied three more references,
@@ -28,8 +98,9 @@ the clock-and-dojo entrance check at 1440/390/320px, including the real route fr
 door to hall to playable sparring canvas. Captures inspected on desktop and phone. This
 is browser verification, not physical S23 touch or performance certification.
 
-This new slice is local and ready for exact-commit publication approval. Production is
-currently verified at 97aeca7. Preview: http://127.0.0.1:4392/.
+Published with Ben’s go-ahead as aaa2c97f6dd5489251e3d8b83ae2c33ac153ce9b. Pages run
+49208939491 succeeded. Live wheel and front-door-to-dojo checks passed.
+Preview: http://127.0.0.1:4392/.
 
 ## 13 December 2026 · Two supplied constellation guests (Codex)
 

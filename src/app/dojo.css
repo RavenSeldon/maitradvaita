@@ -28,3 +28,104 @@ body.dojo-active:has(.dojo[data-phase=playing]) .wayfinder,body.dojo-active:has(
 body.dojo-active:has(.dojo[data-phase=playing]) .dojo-page,body.dojo-active:has(.dojo[data-phase=paused]) .dojo-page{padding-bottom:40px}
 @media(max-width:900px){.dojo-contract{order:-1}.dojo-floor{order:0}}
 .dojo-stamp{text-shadow:0 0 18px #f2c46d55,0 0 2px #ffe7b8}
+
+/* Cyberwakanda / Stillpoint: a readable training floor, with the controls at hand. */
+.dojo { --dojo-paper:#e7e9df; --dojo-mint:#b6e5db; --dojo-rust:#eea0a3; }
+.dojo-page { padding-inline:clamp(16px,3vw,42px); }
+.dojo-breadcrumb { display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px 20px; border-bottom:1px solid #86adba30; padding-bottom:12px; }
+.dojo-home { min-height:44px; display:inline-flex; align-items:center; color:#b7d9da; font:9px/1.5 var(--hud); }
+.dojo-heading h1 { font:400 clamp(30px,4.3vw,58px)/1.35 'Dune Rise',sans-serif; letter-spacing:.02em; margin:18px 0; }
+.dojo-heading h1>span { font-style:normal; }
+.dojo-heading>div>p:last-child,.dojo-message,.dojo-curtain h2,.dojo-contract h2,.dojo-vow strong,.dojo-notes h2 { font-family:var(--serif); }
+.dojo-kicker,.dojo-signature,.dojo button,.dojo-pace,.dojo-hud,.dojo-home { font-family:var(--hud); }
+.dojo-stamp { color:#bdd9ce; border-color:#9bc9c651; text-shadow:0 0 24px #81beae24; }
+.dojo-heading::after { background:radial-gradient(ellipse,#498b9520,transparent 68%); }
+.dojo-floor { border:1px solid #8eabb33b; border-top:2px solid #a5d7d1; padding:0 12px 14px; background:linear-gradient(135deg,#08121cbb,#05090e); box-shadow:0 18px 60px #0008; }
+.dojo-hud { padding:14px 4px; }
+.dojo-hud strong { color:#e0e9d9; }
+.dojo-hud meter::-webkit-meter-optimum-value { background:#a7e5d6; }
+.dojo-lineup { margin-bottom:8px; }
+.dojo-lineup>span { font-family:var(--hud); font-size:10px; }
+.dojo-lineup>span[data-active=true] { background:linear-gradient(110deg,#78b8b01c,transparent); color:#d9eee5; box-shadow:inset 0 -2px #a2d2cb; }
+.dojo-lineup>span[data-active=true] small { color:#c5b7df; }
+.dojo-stage { border-color:#8bb9bf4f; background:#03080e; box-shadow:none; }
+.dojo-canvas { aspect-ratio:1000/650; max-height:none; }
+.dojo-corner { color:#bdded9; font-size:9px; }
+.dojo-corner span { color:#90afbb; }
+.dojo-controls { display:grid; grid-template-columns:140px minmax(0,1fr); gap:10px; padding-top:12px; }
+.dojo-dpad { grid-template-columns:repeat(3,44px); grid-template-rows:repeat(2,44px); gap:4px; }
+.dojo-dpad button { min-height:44px; min-width:44px; color:#d3eeeb; border-color:#93c3c14f; }
+.dojo-actions { grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; }
+.dojo-actions button { min-height:44px; font-size:11px; border-color:#91a6c34f; }
+.dojo-actions [data-action=strike] { color:#11191c; background:#dce7cb; border-color:#dce7cb; }
+.dojo-actions [data-action=guard] { color:#bde9e6; border-color:#8ebfc16b; }
+.dojo-actions [data-action=dodge] { color:#d9c6f1; border-color:#b19dc967; }
+.dojo-actions [data-action=laugh] { color:#dcc6a2; }
+.dojo-actions button[aria-pressed=true] { background:#204344; border-color:#b5f0e4; box-shadow:inset 0 -2px #b5f0e4; }
+.dojo-transport { margin-top:10px; gap:6px; }
+.dojo-transport button { min-height:44px; font-size:10px; border-color:#74959d45; }
+.dojo [data-dojo-pause] { color:#d9ece7; }
+.dojo-readout { margin:10px 0 4px; color:#a5c6ce; }
+.dojo-message { border-left-color:#bc93a8; color:#e2c9ce; font-size:14px; line-height:1.5; min-height:42px; margin-bottom:8px; }
+.dojo-impact { font:500 18px/1.2 var(--hud); letter-spacing:.12em; color:#f0efd5; border-color:#a6dad6; background:#051017ed; }
+.dojo-release { background:#09121a; border-color:#8fa0b345; border-left-color:#aebbd2; margin-top:10px; }
+.dojo .dojo-begin { background:#d5e4bc; color:#101b19; border-color:#d5e4bc; font-family:var(--hud); }
+.dojo .dojo-begin:hover:not(:disabled) { background:#e7f1d2; }
+.dojo-contract { border-top:2px solid #9ab5bf; }
+.dojo-vow { background:#09121bcc; border-color:#82a1b33c; }
+.dojo-vow:has(input:checked) { background:#10272aaa; border-color:#a7d1ce; }
+.dojo-vow input { accent-color:#afe1d4; }
+@media(max-width:900px) {
+ .dojo-canvas { aspect-ratio:5/4; max-height:none; }
+ .dojo-floor { padding:0 10px 12px; }
+ .dojo-actions { grid-template-columns:repeat(2,minmax(0,1fr)); }
+ .dojo[data-phase=playing] .dojo-breadcrumb,.dojo[data-phase=paused] .dojo-breadcrumb { display:none; }
+ .dojo[data-phase=playing] .dojo-layout,.dojo[data-phase=paused] .dojo-layout { margin-top:0; }
+ .dojo-vow:not(:has(input:checked)) em,.dojo-vow:not(:has(input:checked)) small { display:none; }
+ .dojo-vow em { margin-bottom:6px; }
+ .dojo-vows { margin-block:14px; gap:6px; }
+ .dojo-stage { scroll-margin-top:8px; }
+}
+@media(max-width:560px) {
+ .dojo-page { padding-inline:10px; }
+ .dojo-heading h1 { font-size:clamp(27px,8vw,42px); }
+ .dojo-heading { margin-bottom:18px; }
+ .dojo-stamp { font-size:36px; }
+ .dojo-signature { font-size:7px; margin-bottom:18px; }
+ .dojo-floor { padding-inline:5px; }
+ .dojo-controls { grid-template-columns:140px minmax(0,1fr); gap:7px; padding-top:10px; }
+ .dojo-actions { gap:4px; }
+ .dojo-actions button { padding:7px 3px; font-size:10px; }
+ .dojo kbd { display:none; }
+ .dojo-hud { padding:10px 4px; }
+ .dojo-lineup>span { font-size:8px; padding:7px 5px; }
+ .dojo-lineup small { margin-top:2px; }
+ .dojo-readout { font-size:9px; min-height:30px; }
+ .dojo-message { font-size:13px; min-height:38px; }
+ .dojo-release { padding:10px; }
+ .dojo-transport button { padding:8px 10px; }
+}
+@media(max-height:500px) and (min-width:600px) and (max-width:900px) {
+ .dojo[data-phase=playing] .dojo-floor,.dojo[data-phase=paused] .dojo-floor { display:grid; grid-template-columns:minmax(0,1fr) 260px; gap:6px 12px; align-items:start; }
+ .dojo-hud { grid-column:1/-1; padding:8px 4px; }
+ .dojo-lineup { grid-column:1; margin:0; }
+ .dojo-stage { grid-column:1; grid-row:3/6; }
+ .dojo-canvas { aspect-ratio:1000/650; max-height:calc(100svh - 150px); object-fit:contain; }
+ .dojo-controls { grid-column:2; grid-row:2/4; grid-template-columns:140px minmax(0,1fr); padding:0; }
+ .dojo-transport { grid-column:2; grid-row:4; margin:0; }
+ .dojo-transport button { padding:8px 6px; font-size:9px; }
+ .dojo-release { grid-column:2; grid-row:5; margin:0; padding:8px; }
+ .dojo-release small { display:none; }
+ .dojo-release strong { font-size:12px; }
+ .dojo-release button { min-width:70px; }
+ .dojo-readout,.dojo-message,.dojo-release-status,.dojo-sound-note { grid-column:1/-1; }
+}
+@media(forced-colors:active) {
+ .dojo-floor,.dojo-stage,.dojo-vow,.dojo-vow:has(input:checked),.dojo-release { background:Canvas; border-color:CanvasText; }
+ .dojo button,.dojo-actions [data-action=strike] { background:ButtonFace; color:ButtonText; border-color:ButtonText; }
+ .dojo-actions button[aria-pressed=true] { border:2px solid Highlight; }
+ .dojo-message,.dojo-hud strong,.dojo-readout { color:CanvasText; }
+}
+
+.dojo-webgl { display:block; width:100%; height:auto; }
+.dojo-stage[data-renderer="3d"] .dojo-canvas { display:none; }
