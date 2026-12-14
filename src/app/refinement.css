@@ -287,3 +287,94 @@ body.still #search-open .search-sigil { transform:none; }
   #search-dialog .dialog-head h2 { font-size:26px; }
   #search-count { margin:10px 0; }
 }
+
+/* Inner galleries · folded metal, oxblood and pearl. Deliberately scoped away
+   from the home, entry portal and playable encounters. */
+.archive-page, .chamber-deep { --inner-sans:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; }
+.archive-page { --inner-pearl:#f0e5df; --inner-rose:#e4aab5; max-width:1480px; }
+.archive-page .inner-heading { max-width:none; margin:12px 0 30px; display:grid; grid-template-columns:minmax(0,1.35fr) minmax(240px,.65fr); align-items:center; gap:28px; text-align:left; border-bottom:1px solid #b6b2c02b; padding:12px 28px 38px; }
+.archive-page .inner-heading h1 { font:400 clamp(44px,5.4vw,80px)/.98 var(--serif); text-transform:none; letter-spacing:-.055em; color:var(--inner-pearl); text-wrap:balance; }
+.archive-page .inner-heading h1 br { display:block; }
+.archive-page .inner-heading h1 em { display:inline-block; margin-top:.13em; color:var(--inner-rose); background:none; -webkit-text-fill-color:currentColor; }
+.inner-heading-copy > p:last-of-type { max-width:440px; margin:24px 0; font:15px/1.8 var(--inner-sans); color:#bfb5bc; }
+.archive-page .inner-heading .eyebrow { color:#dcb3bc; font:10px/1.6 var(--inner-sans); letter-spacing:.2em; margin-bottom:28px; }
+.inner-enter { display:inline-flex; align-items:center; gap:36px; min-height:48px; font:12px/1.5 var(--inner-sans); color:#eee2dc; border-bottom:1px solid #a67383; }
+.inner-enter span { font-size:24px; transition:transform .2s; }
+.inner-enter:hover span { transform:translate(3px,3px); }
+.inner-sculpture { pointer-events:none; position:relative; max-width:420px; width:100%; justify-self:center; text-align:center; }
+.inner-sculpture svg { display:block; width:100%; height:auto; overflow:visible; }
+.inner-sculpture > span { display:block; margin:0 0 10px; font:8px/1.5 var(--inner-sans); letter-spacing:.28em; color:#b6a0ac; }
+.archive-page .inner-time { margin:0 0 28px; }
+.archive-page .nenoclock { max-width:none; border:0; border-bottom:1px solid #ac9dab33; border-radius:0; background:#08070aa6; padding:20px 28px; }
+.archive-page .nenoclock-heading { color:#baa9b7; }
+.archive-page .nenoclock-name { color:#e6c8d2; }
+.archive-page .nenoclock time { font:300 clamp(23px,3vw,36px)/1.3 var(--inner-sans); font-variant-numeric:tabular-nums; color:#f2e6e4; }
+.archive-page .nenoclock-zones { margin:18px 0 4px; }
+.archive-page .saved-places { padding:20px 26px; background:#100d12c9; border:1px solid #c3a6b92b; border-radius:0 18px 0 0; }
+.archive-page .saved-heading h2 { color:#e6d7df; }
+.archive-page .archive-tools { max-width:none; gap:20px; padding:24px 0; }
+.archive-page .archive-tools :is(input,select) { background:#0e0b10; border-color:#bda5b63d; border-radius:0; min-height:48px; color:#f0e5e9; font-family:var(--inner-sans); }
+.archive-page .archive-tools label { color:#c9b6c5; }
+.archive-page .archive-summary { max-width:none; font:11px/1.7 var(--inner-sans); color:#bfb1bc; }
+.archive-page .archive-jump { padding:12px 0 28px; font:12px/1.6 var(--inner-sans); }
+.archive-page .archive-realms { grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px; }
+.archive-page .archive-realm { position:relative; border:1px solid color-mix(in srgb,var(--realm) 24%,transparent); background:linear-gradient(145deg,color-mix(in srgb,var(--realm) 5%,#09090c),#050507 68%); padding:0 24px 20px; border-radius:0 32px 0 0; }
+.archive-page .archive-banner { display:block; text-align:left; min-height:0; padding:30px 0 24px; margin-bottom:12px; border-bottom:1px solid color-mix(in srgb,var(--realm) 24%,transparent); }
+.archive-page .archive-banner::before { display:none; }
+.archive-page .archive-numeral { display:block; margin:0 0 30px; font:10px var(--inner-sans); letter-spacing:.18em; }
+.archive-page .archive-emblem { position:absolute; right:0; top:25px; margin:0; width:58px; height:58px; font-size:40px; text-align:center; opacity:.8; }
+.archive-page .archive-banner h2 { font:400 33px/1.15 var(--serif); color:#f0e6df; }
+.archive-page .archive-banner p { margin:10px 0 16px; min-height:0; color:#bcb4bc; font:italic 14px/1.6 var(--serif); }
+.archive-page .archive-banner > small { font:9px/1.6 var(--inner-sans); }
+.archive-page .archive-record { min-height:54px; padding:12px 0; }
+.archive-page .archive-record strong { font:400 17px/1.4 var(--serif); color:#e8dfe7; }
+.archive-page .archive-record small { color:#afa9b6; font:11px/1.7 var(--inner-sans); }
+.archive-page .archive-record .archive-acceptance { color:#ccacb8; }
+.archive-page .archive-record:is(:hover,:focus-visible) strong { color:#fff1e9; }
+.archive-page .archive-realm-door { margin-top:20px; font:11px/1.6 var(--inner-sans); letter-spacing:.08em; }
+.archive-page #reading-entries { scroll-margin-top:30px; }
+.archive-page #reading-entries:focus-visible { outline:1px solid #e4aab5; outline-offset:8px; }
+.chamber-deep .chamber-threshold { max-width:none; padding:36px 280px 28px 0; border-bottom:1px solid #c2a8c038; }
+.chamber-deep .chamber-threshold > .inner-sculpture { position:absolute; top:25px; right:-20px; width:280px; opacity:.8; }
+.chamber-deep .chamber-threshold > .chamber-emblem { position:static; width:38px; height:38px; margin-bottom:20px; }
+.chamber-deep .chamber-threshold h1 { font-weight:400; font-size:clamp(40px,4.5vw,66px); line-height:1.05; letter-spacing:-.045em; }
+.chamber-deep .chamber-threshold blockquote { background:#100d14; border-left-color:#d6a7bd; padding:22px 25px; color:#eee0e7; }
+.chamber-deep .chamber-key { background:#0e0c12; border-color:#c4a6bb30; padding:22px; }
+.chamber-deep .chamber-rooms-nav a { padding:18px; background:#0c0b11; border-color:#bba5c42e; border-radius:0 18px 0 0; }
+.chamber-deep .chamber-room { padding-top:55px; }
+.chamber-deep .room-heading h2 { font-size:clamp(30px,3.4vw,46px); font-weight:400; letter-spacing:-.025em; }
+.chamber-deep .clearing-card { padding:24px; background:linear-gradient(140deg,#17111b,#08090d); border-color:#bba5c430; border-radius:0 20px 0 0; }
+body[data-screen="node"]:not(.encounter-active):not(.dojo-active) .chamber-page > .chamber-heading { padding:24px 0 30px; border-bottom:1px solid #be9db53b; }
+body[data-screen="node"]:not(.encounter-active):not(.dojo-active) .chamber-page .primary-record { max-width:75ch; font-size:15px; line-height:1.85; }
+body[data-screen="node"]:not(.encounter-active):not(.dojo-active) .chamber-page .child-record { background:#100e15; border-color:#b4a0c133; padding:24px; }
+@media(max-width:1000px) {
+ .archive-page .archive-realms { grid-template-columns:repeat(2,minmax(0,1fr)); }
+ .chamber-deep .chamber-threshold { padding-right:210px; }
+ .chamber-deep .chamber-threshold > .inner-sculpture { width:210px; right:-10px; }
+}
+@media(max-width:650px) {
+ .archive-page { padding-inline:20px; }
+ .archive-page .inner-heading { grid-template-columns:minmax(0,1fr) 110px; gap:0; padding:22px 0 28px; position:relative; }
+ .archive-page .inner-heading-copy { grid-column:1/-1; position:relative; z-index:1; }
+ .archive-page .inner-heading h1 { font-size:clamp(42px,9.7vw,62px); max-width:10ch; }
+ .archive-page .inner-heading .eyebrow { font-size:8px; letter-spacing:.14em; margin-bottom:24px; }
+ .archive-page .inner-heading > .inner-sculpture { position:absolute; width:105px; right:0; top:36px; opacity:.42; }
+ .inner-heading-copy > p:last-of-type { max-width:25ch; font-size:13px; margin:22px 0 12px; }
+ .inner-enter { gap:18px; }
+ .archive-page .nenoclock { padding:18px 0; }
+ .archive-page .nenoclock time { font-size:clamp(17px,5vw,25px); letter-spacing:0; }
+ .archive-page .nenoclock-heading { font-size:8px; letter-spacing:.08em; }
+ .archive-page .nenoclock-heading > span:last-child { display:none; }
+ .archive-page .saved-places { padding:18px; }
+ .archive-page .archive-tools { gap:16px; }
+ .archive-page .archive-realms { grid-template-columns:1fr; gap:22px; }
+ .archive-page .archive-realm { padding:0 22px 18px; }
+ .chamber-deep .chamber-threshold { padding:20px 0 28px; }
+ .chamber-deep .chamber-threshold > .inner-sculpture { width:125px; top:-12px; right:0; opacity:.5; }
+ .chamber-deep .chamber-threshold h1 { position:relative; font-size:clamp(36px,8vw,48px); }
+ .chamber-deep .chamber-threshold > .eyebrow { max-width:70%; }
+ .chamber-deep .chamber-threshold blockquote { padding:20px; }
+ .chamber-deep .clearing-card { padding:20px; }
+}
+@media(prefers-reduced-motion:reduce) { .inner-enter span { transition:none; } }
+body.still .inner-enter span { transition:none; }

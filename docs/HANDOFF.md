@@ -1,3 +1,25 @@
+## 14 December 2026 · Folded-light interior galleries
+
+Ben asked for more fabulous internals, with FKA twigs as an art-direction reference,
+continuing the release workflow and preserving the home page. This pass interprets
+that reference through original folded-silver SVG geometry, pearl and rose type,
+black gallery surfaces and more spacious reading/chamber layouts. No artist imagery,
+music, quotations or endorsement claims were introduced.
+
+Reading now has three gallery columns on desktop, two at intermediate widths and
+one on phones, plus a keyboard-accessible collection jump. NENOCLOCK appears inside
+the archive using the existing visibility-aware lifecycle; no second timer system.
+Deep chambers share the sculpture and material treatment. Record prose has more
+breathing room. Source notes, author acceptance, links and credits remain intact.
+
+Validation: 285 unit tests and build pass. scripts/check-interiors.mjs exercises
+Chromium/WebKit at 320x568, 390x844, 844x390 and 1440x1000: overflow, collection focus,
+search/reset, clock ticking, chamber navigation and unchanged computed home styles.
+Existing journey checks cover saved-place undo, Back/reload/scroll/disclosures,
+layer filtering, storage denial and language switching. Browser review images:
+/Users/theda/Root/output/palace-interiors-2026-12-14/. No physical-device performance
+claim. Home markup/artwork, combat, city and CANON data were not changed.
+
 ## 14 December 2026 · Approved Dojo polish and mobile release
 
 Ben explicitly requested finishing the chin/neck polish with Baracus, mobile

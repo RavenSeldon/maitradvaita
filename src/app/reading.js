@@ -1,3 +1,5 @@
+import { innerSculpture } from './inner-sculpture.js';
+import { nenoclock } from './nenoclock.js';
 import { projectDoor } from './project-doors.js';
 import { sigilIcon } from './project-sigils.js';
 import { readingCollection } from './atlas-model.js';
@@ -10,13 +12,17 @@ let query = '', kind = 'all', mode = 'realms';
 const verification = n => n.verification === 'source' ? 'Source checked' : n.verification === 'partial' ? 'Partially checked' : 'Unchecked';
 
 export function readingPage() {
-  return `<section class="archive-page" aria-labelledby="archive-title"><header class="atlas-heading"><p class="eyebrow">如實 · THE LIVING ARCHIVE</p><h1 id="archive-title">Many branches. <br><em>One open record.</em></h1><p>Read across the realms, or follow a work down to its roots.</p></header>
+  return `<section class="archive-page" aria-labelledby="archive-title"><header class="atlas-heading inner-heading"><div class="inner-heading-copy"><p class="eyebrow">如實 · THE LIVING ARCHIVE</p><h1 id="archive-title">Many branches. <br><em>One open record.</em></h1><p>Read across the realms, or follow a work down to its roots.</p><button type="button" class="inner-enter" data-archive-enter>Explore the collection <span aria-hidden="true">↘</span></button></div>${innerSculpture()}</header><div class="inner-time">${nenoclock({compact:true})}</div>
     <div class="archive-tools"><div class="archive-search"><label for="index-query">Find a thread</label><input id="index-query" type="search" placeholder="A work, an idea, a name…" value="${esc(query)}" autocomplete="off"></div><div class="archive-kind"><label for="index-kind">Show</label><select id="index-kind"><option value="all">All records</option>${kinds.map(([id, label]) => `<option value="${id}" ${kind === id ? 'selected' : ''}>${label}</option>`).join('')}</select></div><div class="archive-view" role="group" aria-label="Archive arrangement"><button data-arrangement="realms" aria-pressed="${mode === 'realms'}">≣ Realms</button><button data-arrangement="index" aria-pressed="${mode === 'index'}">≡ Index</button></div></div>
-    <div class="archive-summary"><p id="index-count" role="status"></p><button id="index-reset" type="button">Clear filters</button><a href="#/systems">Explore the systems ↗</a><a href="https://benamuwo.com/" target="_blank" rel="noopener noreferrer" translate="no">benamuwo.com ↗</a></div><label class="archive-jump">Go directly to <select id="archive-jump"><option value="">Choose a section…</option></select></label><div id="reading-entries"></div><p class="atlas-footnote">Realms are editorial groupings. Branches show the records a work contains.<br>Source checks and author acceptance remain separate; neither is a measure of worth.</p></section>`;
+    <div class="archive-summary"><p id="index-count" role="status"></p><button id="index-reset" type="button">Clear filters</button><a href="#/systems">Explore the systems ↗</a><a href="https://benamuwo.com/" target="_blank" rel="noopener noreferrer" translate="no">benamuwo.com ↗</a></div><label class="archive-jump">Go directly to <select id="archive-jump"><option value="">Choose a section…</option></select></label><div id="reading-entries" tabindex="-1"></div><p class="atlas-footnote">Realms are editorial groupings. Branches show the records a work contains.<br>Source checks and author acceptance remain separate; neither is a measure of worth.</p></section>`;
 }
 
 export function mountReading(visible, { relationCard, chambers = [] }) {
   const host = document.querySelector('.archive-page');
+  host.querySelector('[data-archive-enter]').addEventListener('click', e => {
+    e.preventDefault(); const entries=host.querySelector('#reading-entries');
+    entries.scrollIntoView({block:'start',behavior:'instant'}); entries.focus({preventScroll:true});
+  });
   const byId = new Map(visible.nodes.map(n => [n.id, n]));
   const node = (n, context = false) => `<a class="archive-record ${context ? 'is-context' : ''}" href="${recordLink(n.id)}" data-node-id="${esc(n.id)}"><span class="archive-node" aria-hidden="true">${n.kind === 'work' ? sigilIcon(n.id) || '◇' : '·'}</span><span><strong>${esc(recordName(n))}</strong><small>${context ? 'Containing record · context' : `${n.kind === 'motif' ? `${n.glyph ? `<span lang="zh-Hant">${esc(n.glyph.text)}</span> · ` : ''}✧ Imagined lore · asserts nothing` : `${esc(n.as === 'ai' ? `AI · ${n.system}` : n.kind)} · ${verification(n)}`}`}</small>${!context && n.drafted && !n.acceptedBy ? '<small class="archive-acceptance">Awaiting acceptance</small>' : ''}</span><span class="archive-arrow" aria-hidden="true">↗</span></a>${!context && n.kind === 'work' && deepChamber(chambers, n.id) ? `<a class="archive-chamber" href="${chamberLink(n.id)}">Walk the chamber · ${deepChamber(chambers, n.id).rooms.map(r => esc(r.label)).join(', ')}</a>` : ''}${!context && n.kind === 'work' ? projectDoor(visible, n.id, { compact: true }) : ''}`;
   const tree = branch => {
