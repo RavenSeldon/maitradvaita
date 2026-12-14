@@ -2179,3 +2179,23 @@ position/disclosures, chamber return, filtering, denied storage, language switch
 320/390/1440px layouts. The home/entrance files and all artwork are byte-identical to
 the production base; added CSS is scoped to Saved places. No physical-device claim.
 Verify the Pages run and live assets for the resulting commit before reporting it live.
+
+
+### 2026-12-14 — City pause controls and mobile room navigation
+
+Continuing Ben's internal-only direction, Codex reproduced two bugs in both street
+and rooftop views: Enter on the Pause button did nothing, and pointer-opening Pause
+left focus on the background HUD. A small shared `xi/pause-menu.js` now owns native
+Enter/Space/touch activation, labelled modal semantics, focus on Resume, contained
+Tab/Shift+Tab, Escape/P, background inertness and return focus. Opening/closing clears
+held keys and thumbstick/look input. Simulation, costs and saves retain their existing
+owners and mechanics. The home page, artwork and the other chat's Dojo files are untouched.
+
+WebKit testing caught the existing lagoon-link key handler bypassing a bubbling focus
+trap; the menu handles keys in capture phase and cycles its visible controls explicitly.
+The final Chromium and WebKit `scripts/check-pause-navigation.mjs` pass both city views:
+keyboard/touch activation, native resume, input isolation, no stuck held movement,
+320/390/1440px layouts, the complete seven-beat lagoon, replay and correct return route.
+Both also pass Dojo touch guard, pause/resume and the street exit. Phone pause screenshots
+were inspected. All 276 unit tests, build and whitespace checks pass; the existing 10
+data warnings remain. Browser emulation is not physical-device certification.

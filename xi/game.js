@@ -1,3 +1,4 @@
+import { mountPauseMenu } from './pause-menu.js';
 import { createProgress, paintAse } from './progress.js';
 // ÌLÚ, the city under the palace. Expansion XI, first playable slice (Baracus, 2026-12-10 †; working title).
 // An original top-down neon crime-world: walk the Long Street, ask a driver nicely for their ride, hold the
@@ -174,6 +175,10 @@ renderThreads(); renderWheel(); renderAse(); hudX.ase.dataset.vow = vowById(save
 // ── Input: keyboard, a floating thumbstick on the left, buttons on the right.
 const keys = new Set();
 const stick = { id: null, ox: 0, oy: 0, dx: 0, dy: 0, mag: 0 };
+const pauseMenu = mountPauseMenu({ panel: $('#pause'), trigger: $('#btn-pause'), onToggle: () => togglePause(), clearInput: () => {
+  keys.clear(); stick.id = null; stick.mag = stick.dx = stick.dy = 0;
+  $('#ring').classList.remove('on'); $('#knob').style.transform = 'translate(0px, 0px)';
+} });
 addEventListener('keydown', e => {
   if (!started) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); begin(); } return; }
   const k = e.key.toLowerCase(); keys.add(k);
@@ -209,7 +214,7 @@ const release = e => { if (e.pointerId !== stick.id) return; stick.id = null; st
 pad.addEventListener('pointerup', release); pad.addEventListener('pointercancel', release);
 function moveKnob() { knob.style.transform = `translate(${stick.dx * 52}px, ${stick.dy * 52}px)`; }
 const tap = (sel, fn) => $(sel).addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); fn(); });
-tap('#btn-action', () => action()); tap('#btn-horn', () => player.car ? honk() : startDance()); tap('#btn-dash', () => dash()); tap('#btn-map', () => toggleMap()); tap('#btn-pause', () => togglePause());
+tap('#btn-action', () => action()); tap('#btn-horn', () => player.car ? honk() : startDance()); tap('#btn-dash', () => dash()); tap('#btn-map', () => toggleMap());
 $('#btn-art').addEventListener('click', () => { selectedArt = (selectedArt + 1) % ARTS.length; renderArt(); });
 $('#btn-cast').addEventListener('click', castArt);
 // Native disclosures keep navigation/help off the playfield. Keyboard activation
@@ -269,7 +274,7 @@ function pause() { progress.flush(); running = false; cancelAnimationFrame(loopF
 let paused = false;
 function togglePause(force) {
   if (!started) return;
-  paused = force ?? !paused; $('#pause').hidden = !paused; if (paused) renderLedger();
+  paused = force ?? !paused; $('#pause').hidden = !paused; if (paused) renderLedger(); pauseMenu.setOpen(paused);
   if (paused) pause(); else resume();
 }
 document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); else if (started && !paused && $('#ending').hidden && $('#map').hidden) resume(); });

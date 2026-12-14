@@ -1,3 +1,4 @@
+import { mountPauseMenu } from '../pause-menu.js';
 import { createProgress, paintAse } from '../progress.js';
 // ÌLÚ in three dimensions: Persephone (Baracus, 2026-12-10 †). First 3D slice of Expansion XI.
 // Ben: "#3D please #3rdPerson expansion … #DAUGHTERPERSEPHONE I CROWN YOU #CANON". The hero is an original
@@ -422,6 +423,11 @@ function fireLaser() {
   note(1760, .1, 'square', .012); note(880, .16, 'sawtooth', .018); buzz(6); renderHud();
 }
 const keys = new Set(), stick = { id: null, ox: 0, oy: 0, dx: 0, dy: 0, mag: 0 }, look = { id: null, x: 0, y: 0 };
+const pauseMenu = mountPauseMenu({ panel: $('#pause'), trigger: $('#btn-pause'), onToggle: () => togglePause(), clearInput: () => {
+  keys.clear(); stick.id = null; stick.mag = stick.dx = stick.dy = 0;
+  $('#ring').classList.remove('on'); $('#knob').style.transform = 'translate(0px, 0px)';
+  look.id = null;
+} });
 addEventListener('keydown', e => {
   if (!started) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); begin(); } return; }
   const k = e.key.toLowerCase(); keys.add(k); if ([' ', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright'].includes(k)) e.preventDefault(); if (e.repeat) return;
@@ -440,7 +446,7 @@ lookEl.addEventListener('pointermove', e => { if (e.pointerId !== look.id) retur
 const lrel = e => { if (e.pointerId === look.id) look.id = null; };
 lookEl.addEventListener('pointerup', lrel); lookEl.addEventListener('pointercancel', lrel);
 const tap = (sel, fn) => $(sel).addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); fn(); });
-tap('#btn-dance', () => toggleDance()); tap('#btn-jump', () => (progress.ase >= 100 && flare <= 0 && !me.onGround) ? flareUp() : jump()); tap('#btn-step', () => flashStep()); tap('#btn-red', () => redLight()); tap('#btn-pause', () => togglePause());
+tap('#btn-dance', () => toggleDance()); tap('#btn-jump', () => (progress.ase >= 100 && flare <= 0 && !me.onGround) ? flareUp() : jump()); tap('#btn-step', () => flashStep()); tap('#btn-red', () => redLight());
 $('#btn-art').addEventListener('click', () => { selectedArt = (selectedArt + 1) % ARTS.length; renderHud(); });
 $('#btn-cast').addEventListener('click', castArt);
 tap('#btn-laser', () => fireLaser()); tap('#btn-kata', () => lightStrike());
@@ -651,7 +657,7 @@ function begin() {
 }
 function resume() { school?.tick({ paused: false }); if (running) return; running = true; last = performance.now(); loopFrame = requestAnimationFrame(loop); }
 function pause() { progress.flush(); school?.tick({ paused: true }); running = false; cancelAnimationFrame(loopFrame); loopFrame = null; }
-function togglePause(force) { if (!started) return; paused = force ?? !paused; $('#pause').hidden = !paused; if (paused) pause(); else resume(); }
+function togglePause(force) { if (!started) return; paused = force ?? !paused; $('#pause').hidden = !paused; pauseMenu.setOpen(paused); if (paused) pause(); else resume(); }
 document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); else if (started && !paused) resume(); });
 
 // ── Simulation.
