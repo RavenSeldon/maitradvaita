@@ -1,3 +1,30 @@
+## 13 December 2026 · Vancouver Redlight in the starry night (Codex)
+
+Ben requested embedding the Midnight Edition in the starry night, making the Galactic
+Orca clearly visible, and labelling it **“Vancouver Redlight 😈”**. The bordered card is
+replaced by a transparent composition within the existing shared star field. Desktop
+places the love lines beside a large, complete Orca silhouette; mobile places the Orca
+immediately below the location label, before the text. All previously requested symbols,
+artist love lines and “swerve...4raws / SDZ” remain. No extra animation or rendering loop.
+
+Reuses the original local `nigerian-galactic-orca-astral.jpg` (1672×941, 266 KiB) from the
+previous Codex Astral Tides work, unchanged. Creative direction: Ben Amuwo; original
+AI-generated concept artwork made with OpenAI imagegen. It is fictional constellation
+art, not astronomical observation. Screen blending and a soft edge mask merge its dark
+field with the page; the entire creature remains uncropped. Nigeria/Naija, a green–white–green
+flag and Galactic Orca / Astral Tides caption preserve the identity.
+
+**Validation:** 227 unit tests pass; build passes with the existing 10 data warnings.
+Focused Chromium checks at 1440/390/320px verify exact copy, loaded image, full Orca above
+the fold on both first/returning visits, transparent background, no overflow or page
+errors. Screenshots inspected. Full existing portal regression passes across five sizes,
+all destinations, keyboard containment, storage denial, Escape and reduced motion.
+
+Local preview: `http://127.0.0.1:4392/`. This remains unpublished: automatic approval
+review blocked the earlier production pushes pending explicit confirmation. No further
+push attempted for this visual revision. The clean isolated branch preserves the main
+checkout’s unfinished clock/author draft and existing remote city work.
+
 ## 13 December 2026 · Raven Twilight — Midnight Edition (Codex)
 
 Ben explicitly requested publishing the exact sequence **🤡♾️🇺🇸✝️🖤🥸✨🎱🕉️🌈😈**,
