@@ -1,0 +1,69 @@
+import assert from 'node:assert/strict';
+import {mkdir} from 'node:fs/promises';
+const {chromium,webkit}=await import(process.env.PLAYWRIGHT_MODULE||'/Users/theda/Root/stillpoint-chess/node_modules/playwright/index.mjs');
+const origin=process.env.PALACE_ORIGIN||'http://127.0.0.1:4393';
+const out=process.env.TRAVEL_REVIEW_DIR||'/private/tmp/city-travel';await mkdir(out,{recursive:true});
+// Test-only simulation stepping: no debug hooks or baseline switch ship in the game.
+const hook=`
+window.__travelReview={
+ reset(){pause();keys.clear();clock+=2;dash=pull=null;hitstop=0;kata=freshKata();
+ Object.assign(me,{x:city.spawn.x*S,y:0,z:city.spawn.y*S,vx:0,vy:0,vz:0,onGround:true,airJumps:0,coyote:0,jumpBuf:0,speed:0,step:0,yaw:Math.PI,face:Math.PI,lean:0,shake:0});
+ cam.yaw=0;progress.ase=60;animate(0);},
+ advance(n=1,dt=1/60){const trace=[];for(let i=0;i<n;i++){update(dt);animate(dt);trace.push([me.x,me.y,me.z,me.vx,me.vy,me.vz,me.onGround,me.airJumps,progress.ase]);}post.render();return trace;},
+ intent:moveDir,freeze:pause,
+ pose(){const result={};for(const name of ['head','chest','left hip','right hip','left shoulder','right shoulder'])result[name]=hero.root.getObjectByName(name).rotation.toArray();result.lower=hero.root.getObjectByName('articulated silhouette').position.y;return result;}
+};`;
+for(const [name,engine] of Object.entries({chromium,webkit})){
+ const browser=await engine.launch();
+ try{
+  let expected;
+  for(const baseline of [true,false]){
+   const p=await browser.newPage({viewport:{width:390,height:844},hasTouch:true,isMobile:true}),errors=[];
+   p.on('pageerror',e=>errors.push(e.message));p.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
+   await p.route('**/3d/persephone.js',async route=>{const response=await route.fetch();let body=await response.text();if(baseline)body=body.replace('flowingTravel: true','flowingTravel: false');await route.fulfill({response,body:body+hook});});
+   await p.goto(origin+'/xi/3d/');await p.locator('#begin').tap();await p.evaluate(()=>__travelReview.reset());
+   await p.waitForFunction(()=>document.querySelector('#title').hidden);
+   if(!baseline)await p.evaluate(()=>__p.cam.yaw=-.55);
+   await p.locator('#btn-jump').tap();
+   const trace=[];
+   for(const [phase,frames] of [['rise',12],['apex',16],['fall',17],['landing',13],['recover',16]]){
+    trace.push(...await p.evaluate(n=>__travelReview.advance(n),frames));
+    if(!baseline)await p.screenshot({path:`${out}/${name}-${phase}.png`});
+   }
+   await p.evaluate(()=>__travelReview.reset());await p.locator('#btn-jump').tap();trace.push(...await p.evaluate(()=>__travelReview.advance(30)));
+   await p.locator('#btn-jump').tap();trace.push(...await p.evaluate(()=>__travelReview.advance(120)));
+   await p.evaluate(()=>{__travelReview.reset();__p.me.y=8;__p.me.onGround=false;});trace.push(...await p.evaluate(()=>__travelReview.advance(100)));
+   if(baseline){expected=trace;assert.deepEqual(errors,[]);await p.close();continue;}
+   assert.deepEqual(trace,expected,`${name}: visual jump/landing pass must not change real jump, double-jump or ledge-drop physics/costs`);
+   // Real pointer events exercise the phone thumbstick, including pointer capture.
+   await p.evaluate(()=>__travelReview.reset());await p.mouse.move(50,650);await p.mouse.down();
+   const speeds=[];
+   for(const distance of [26,44,45,52]){
+    await p.mouse.move(50,650-distance);assert(await p.evaluate(()=>__travelReview.intent()?.analog));
+    await p.evaluate(()=>__travelReview.advance(30));speeds.push(await p.evaluate(()=>__p.me.speed));
+   }
+   assert(speeds[0]>4&&speeds[0]<6);assert(speeds[2]-speeds[1]<1);assert(Math.abs(speeds[3]-17)<.01);
+   await p.mouse.up();await p.evaluate(()=>__travelReview.advance(60));assert.equal(await p.evaluate(()=>__p.me.speed),0);
+   // Cancelling a captured pointer must release movement too.
+   await p.mouse.move(50,650);await p.mouse.down();await p.mouse.move(50,610);
+   await p.locator('#pad').dispatchEvent('pointercancel',{pointerId:1});await p.mouse.up();
+   assert.equal(await p.evaluate(()=>__travelReview.intent()),null);
+   for(const [width,height] of [[320,568],[844,390],[1440,900]]){
+    await p.setViewportSize({width,height});await p.evaluate(()=>__travelReview.reset());
+    await p.keyboard.down('w');await p.evaluate(()=>__travelReview.advance(20));await p.keyboard.up('w');
+    assert(await p.evaluate(()=>__p.me.speed>10));
+    await p.locator('#btn-jump').tap();await p.evaluate(()=>__travelReview.advance(12));
+    await p.screenshot({path:`${out}/${name}-${width}-moving-jump.png`});
+    assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    for(const button of await p.locator('#btn-jump,#btn-step,#btn-pause,#btn-kata').all()){
+     const box=await button.boundingBox();assert(box.width>=44&&box.height>=44&&box.x>=0&&box.y>=0&&box.x+box.width<=width+1&&box.y+box.height<=height+1);
+    }
+   }
+   await p.locator('#btn-pause').tap();const frozen=await p.evaluate(()=>__travelReview.pose());await p.waitForTimeout(150);assert.deepEqual(await p.evaluate(()=>__travelReview.pose()),frozen);
+   await p.locator('#resume').tap();await p.evaluate(()=>__travelReview.freeze());
+   assert.deepEqual(errors,[]);await p.close();
+   console.log(`PASS ${name}: identical jump/double-jump/drop physics, analog walk/sprint/release/cancel, desktop movement, 320/390/844/1440 controls, paused pose, no page/shader errors`);
+  }
+ }finally{await browser.close();}
+}
+console.log(`Frames: ${out}`);

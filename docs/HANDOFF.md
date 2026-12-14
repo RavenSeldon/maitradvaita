@@ -2310,3 +2310,44 @@ touch/Space activation, paused input isolation, modal focus and focus return,
 replacement timers, destination restoration, history cap and reload reset.
 Screenshots were inspected; these are browser emulations, not physical-device tests.
 The review hook is injected only by the test, never shipped in the application.
+
+
+### 2026-12-14 — Raven's rooftop jump arc and phone steering
+
+Ben requested more fluid, anime-inspired city movement, phone first, with Baracus.
+Claude reviewed the current source read-only and identified the fixed airborne pose
+as the main opportunity: rising, apex and falling previously shared one silhouette.
+Codex implemented an opt-in `flowingTravel` mode on the existing hero rig. Rising
+sweeps the arms back around a driving knee, the apex holds a tuck, and falling opens
+the arms and reaches for the ground. A 0.18-second landing envelope compresses the
+model by at most 7cm, then releases. Only model transforms change; the capsule,
+gravity, jumping, coyote time and collision remain with the existing simulation.
+
+The flow is driven by simulation time, blends through a second jump, and cancels
+landing absorption immediately on another jump. Small hops, dance, pulls and active
+combat yield to their existing presentation. Reduced motion uses the prior rig poses;
+other hero callers keep `flowingTravel: false`. No geometry, render passes, artwork,
+CANON claims, sound or additional camera effect were introduced.
+
+Phone steering now blends its speed multiplier from walk to sprint through the outer
+stick range, removing the discontinuity at 85% travel. Keyboard and maximum speeds
+remain unchanged. Heading uses exponential follow and a continuous quiet band; a
+near-exact reversal chooses one consistent turn side instead of alternating its bank
+with thumb noise. The existing camera roll follows that calmer bank.
+
+Validation: 293 unit tests, build and whitespace checks pass (10 existing data
+warnings). New 30/60/120fps tests cover analog continuity, steering noise/reversals,
+air phases, landing bounds/cancellation, pause/reset, reduced-motion pose equality,
+finite joint transforms and exact authored palm contact. `check-city-travel.mjs`
+passes Chromium and WebKit: actual jump/double-jump/ledge-drop physics and costs are
+identical with the visual mode on/off; real pointer drag/release/cancel checks cover
+the phone stick; keyboard movement, pause, and 44px controls pass at 320×568,
+390×844, 844×390 and 1440×900. Clean phase screenshots were inspected.
+
+The existing light-kata browser regression passes contacts, 8/10/14 costs, recovery,
+misses, rejection, pause, emperor damage and touch/reduced-motion controls. The
+flash-step regression preserves street 210-unit reach/Anchor restriction and rooftop
+13m flash / 30m Red Light / 40 Àṣẹ cost. These are browser emulations, not physical
+phone or frame-rate certification. Test-only stepping hooks are injected by the test.
+Home and its assets are unchanged. Authorship remains Ben + Z3THN; this pass adds
+implementation by Codex with the documented read-only choreography review by Baracus.

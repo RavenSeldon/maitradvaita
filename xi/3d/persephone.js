@@ -1,3 +1,4 @@
+import { cityTravelSpeed, followCityHeading } from './travel-motion.js';
 import { mountCityVoices } from './city-voices.js';
 import { mountPauseMenu } from '../pause-menu.js';
 import { createProgress, paintAse } from '../progress.js';
@@ -229,7 +230,7 @@ const threadObjs = city.threads.map(t => {
 });
 
 // ── Persephone.
-const hero = createHero({ THREE, scene }), P = hero.root;
+const hero = createHero({ THREE, scene, flowingTravel: true }), P = hero.root;
 const stepEffects = createStepEffects({ THREE, scene, glowTex, reduced });
 const kataFX = createKataFX({ THREE, scene, reduced });
 const auraLight = new THREE.PointLight('#e9b9ce', 30, 9, 2); auraLight.position.y = 1.4; P.add(auraLight);
@@ -574,10 +575,11 @@ function jump() {
 }
 function moveDir() {
   let x = 0, y = 0; if (keys.has('a')) x -= 1; if (keys.has('d')) x += 1; if (keys.has('w') || keys.has('arrowup')) y -= 1; if (keys.has('s') || keys.has('arrowdown')) y += 1;
-  if (!x && !y && stick.mag > .12) { x = stick.dx; y = stick.dy; }
+  const analog = !x && !y && stick.mag > .12;
+  if (analog) { x = stick.dx; y = stick.dy; }
   const m = Math.hypot(x, y); if (m < .05) return null;
   const fx = -Math.sin(cam.yaw), fz = -Math.cos(cam.yaw), rx = Math.cos(cam.yaw), rz = -Math.sin(cam.yaw);
-  const k = Math.min(1, m); return { x: (rx * x - fx * y) / m * k, z: (rz * x - fz * y) / m * k, mag: k };
+  const k = Math.min(1, m); return { x: (rx * x - fx * y) / m * k, z: (rz * x - fz * y) / m * k, mag: k, analog };
 }
 function flashStep() {
   if (!started || paused || kata.active || stepCd > 0 || dash || pull) return;
@@ -686,7 +688,7 @@ function update(dt) {
         gainAse(0); if (!duel.fighting()) { danceT = NOT_TWO.dance; for (const w of walkers) if (Math.hypot(w.x - me.x, w.z - me.z) < 30) w.dance = 1.2 + Math.random(); wave(me.x, me.y, me.z, '#f2c46d', 8); } } } dash = null; }
   } else {
     // Momentum: quick to start, a short glide to stop, looser in the air.
-    const d = moveDir(), sprint = d && (keys.has('shift') || d.mag > .85), sp = (sprint ? 17 : 10.5) * (flare > 0 ? 1.45 : 1) * (kata.active ? .25 : 1);
+    const d = moveDir(), sp = cityTravelSpeed(d?.mag || 0, d?.analog || false, keys.has('shift')) * (flare > 0 ? 1.45 : 1) * (kata.active ? .25 : 1);
     const tx = d ? d.x * sp : 0, tz = d ? d.z * sp : 0, acc = (me.onGround ? (d ? 70 : 46) : 24) * dt;
     const ex = tx - me.vx, ez = tz - me.vz, el = Math.hypot(ex, ez); if (el > acc && acc > 0) { me.vx += ex / el * acc; me.vz += ez / el * acc; } else if (acc > 0) { me.vx = tx; me.vz = tz; }
     mx = me.vx * dt; mz = me.vz * dt; me.speed = Math.hypot(me.vx, me.vz); if (d && !kata.active) me.yaw = Math.atan2(d.x, d.z);
@@ -811,9 +813,9 @@ function animate(dt) {
     if (!update.baalHint && bd < 45) { update.baalHint = true; say('Baal', '#9b6bff', 'Where the lanterns end. Flash step past it from three sides, then answer with Red Light.', 6000); }
     if (baalState.mode === 'drift' && bd < BAAL_RULES.touchRadius && Math.abs(me.y - baal.position.y) < 2.5 && bd > .01) { me.vx += bx / bd * 6 * dt * 10; me.vz += bz / bd * 6 * dt * 10; } }
   P.position.set(me.x, me.y, me.z);
-  { const turn = Math.atan2(Math.sin(me.yaw - me.face), Math.cos(me.yaw - me.face)); me.face += turn * Math.min(1, dt * 16); me.lean = lerp(me.lean, clamp(-turn * me.speed * .05, -.35, .35), Math.min(1, dt * 8)); }
+  { const facing = followCityHeading({face:me.face,yaw:me.yaw,lean:me.lean,speed:me.speed,dt}); me.face=facing.face;me.lean=facing.lean; }
   P.rotation.y = me.face;
-  hero.update({ time: clock, dt, speed: me.speed, step: me.step, onGround: me.onGround, vy: me.vy, dash, laserPose, lean: me.lean, reduced, kata: kata.active ? { stage: kata.stage, elapsed: kata.elapsed, ...currentKata(kata) } : null });
+  hero.update({ time: clock, dt, speed: me.speed, step: me.step, onGround: me.onGround, vy: me.vy, dash, laserPose, lean: me.lean, reduced, travelBlocked: Boolean(pull || danceOn || danceT > 0), kata: kata.active ? { stage: kata.stage, elapsed: kata.elapsed, ...currentKata(kata) } : null });
   kataFX.update({ dt });
   cityDetail.update({ time: clock, dt, player: me });
   { const d = moveDir() || { x: Math.sin(me.yaw), z: Math.cos(me.yaw) }, n = Math.hypot(d.x, d.z)||1; stepEffects.update({ dt, player: me, floor: roofAt(me.x,me.z), training: school?.active && school.state.course!=='light' && !school.state.finished && !paused, aim: { x:d.x/n, z:d.z/n }, blocked: blockedAt, reach: (flare>0?19:13)*(me.chainT>0&&me.chain===2?1.35:1) }); }

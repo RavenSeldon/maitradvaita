@@ -1,3 +1,4 @@
+import { createAirFlow } from './travel-motion.js';
 import { createTurnFlow } from './motion-flow.js';
 import { createCelRamp, createCelMaterial } from './look.js';
 // Raven Seldon · avatar study from Ben’s Vision Kid reference.
@@ -6,8 +7,9 @@ import { createCelRamp, createCelMaterial } from './look.js';
 // Original code geometry; no downloaded model, sprite, recording or photographic likeness.
 // createHero({THREE,scene}) -> {root,update(state),silhouette(material),inspect()}
 // Position/rotate `root` in the caller. All animation is driven by that caller's frame.
+// flowingTravel opts the rooftop city into velocity-driven air poses and landing recovery.
 // Optional kata: {stage:0|1|2,elapsed,windup,active,recovery}; durations are seconds.
-export function createHero({ THREE, scene }) {
+export function createHero({ THREE, scene, flowingTravel = false }) {
   const TAU = Math.PI * 2, clamp = (n, a, b) => Math.max(a, Math.min(b, n));
   const ramp = createCelRamp(THREE);
   const toon = (color, emissive = '#000000') => createCelMaterial(THREE, { color, gradientMap: ramp, emissive, emissiveIntensity: .12, rim: true });
@@ -183,7 +185,7 @@ export function createHero({ THREE, scene }) {
   }
   batchDetails(rig);
   let leanState=0, coatLag=0, settleStep=0, wasStepping=false, previousTime=null;
-  const turnFlow=createTurnFlow(), locomotionPose=new Map();
+  const turnFlow=createTurnFlow(), airFlow=createAirFlow(), locomotionPose=new Map();
   const SETTLE=.18;
   // Kata timing belongs to the combat controller. These authored joint poses only
   // visualise palm / elbow / crescent kick; they never move the world-space root.
@@ -261,12 +263,13 @@ export function createHero({ THREE, scene }) {
     rig.position.y=(from.lower??base.lower)+((to.lower??base.lower)-(from.lower??base.lower))*k;
     rig.position.z=(from.shift??base.shift)+((to.shift??base.shift)-(from.shift??base.shift))*k;
   }
-  function update({ time=0, dt=0, speed=0, step=0, onGround=true, vy=0, dash=null, laserPose=0, lean=0, reduced=false, kata=null }={}) {
+  function update({ time=0, dt=0, speed=0, step=0, onGround=true, vy=0, dash=null, laserPose=0, lean=0, reduced=false, kata=null, travelBlocked=false }={}) {
     const reset=previousTime===null||time<previousTime;
     const elapsed=reset?0:clamp(time-previousTime,0,.05),blend=1-Math.exp(-elapsed*12),moving=onGround&&speed>.1;
     previousTime=time;
     if(reset){locomotionPose.clear();leanState=0;coatLag=0;settleStep=0;wasStepping=false;}
     const turn=turnFlow({time,yaw:root.rotation.y,reduced});
+    const flight=airFlow({time,onGround,vy,reduced,blocked:!flowingTravel||travelBlocked||Boolean(dash||kata||laserPose>0)});
     arms[0].elbow.scale.y=arms[1].shoulder.scale.y=legs[1].knee.scale.y=1;
     const pace=clamp(speed/10,0,1.5), phase=reduced?0:time;
     const stride=moving?Math.sin(step)*(.52+pace*.23):0;
@@ -285,11 +288,38 @@ export function createHero({ THREE, scene }) {
       arm.elbow.rotation.set(laserPose>0&&i===1?-.1:dash?-.45:moving?-.75:-.12,0,0);
       arm.hand.rotation.set(-.05,0,0);
     }
+    if(flowingTravel&&!reduced&&!travelBlocked&&!dash&&!kata&&laserPose<=0&&!onGround){
+      // Rise: a driving knee and swept arms. Apex: a suspended tuck. Fall: reach
+      // for the ground. Continuous velocity weights make the second jump flow.
+      const r=flight.rise,f=flight.fall,a=flight.air;
+      const mix=(base,rise,fall)=>base+(rise-base)*r+(fall-base)*f;
+      torso.rotation.x+=(mix(0,.18,.1)-torso.rotation.x)*a;
+      head.rotation.x+=(mix(0,-.12,.08)-head.rotation.x)*a;
+      for(let i=0;i<2;i++){
+        const leg=legs[i],arm=arms[i],side=i?1:-1;
+        leg.thigh.rotation.x+=(mix(i?-.25:-.95,i?.24:-1.15,i?-.08:-.25)-leg.thigh.rotation.x)*a;
+        leg.knee.rotation.x+=(mix(i?.45:1.25,i?.32:1.65,i?.2:.36)-leg.knee.rotation.x)*a;
+        leg.ankle.rotation.x+=(-.08-leg.ankle.rotation.x)*a;
+        arm.shoulder.rotation.x+=(mix(-1.05,i?.5:.35,-.3)-arm.shoulder.rotation.x)*a;
+        arm.shoulder.rotation.z+=(side*mix(.3,.18,.55)-arm.shoulder.rotation.z)*a;
+        arm.elbow.rotation.x+=(mix(-.12,-.95,-.55)-arm.elbow.rotation.x)*a;
+      }
+    }
     if(!moving&&onGround&&!dash&&laserPose<=0&&!kata){
       torso.rotation.set(0,-.1,-.035);head.rotation.y=.12;
       legs[1].thigh.rotation.set(-.12,-.08,-.06);legs[1].knee.rotation.x=.19;
       arms[0].elbow.rotation.x=-.23;
       arms[1].shoulder.rotation.set(.12,0,.42);arms[1].elbow.rotation.set(-.6,0,-.9);
+    }
+    if(flight.landing>0&&!kata&&!dash&&laserPose<=0){
+      // Absorb through the existing rig only: quick compression, slower release.
+      // Hip/knee counter-rotation lifts the sole as the body lowers (at most 7cm).
+      const k=flight.landing;
+      rig.position.y-=.07*k;torso.rotation.x+=.16*k;head.rotation.x-=.07*k;
+      for(let i=0;i<2;i++){
+        legs[i].thigh.rotation.x-=.4*k;legs[i].knee.rotation.x+=.8*k;legs[i].ankle.rotation.x-=.4*k;
+        arms[i].shoulder.rotation.z+=(i?1:-1)*.16*k;
+      }
     }
     // Filter the travelling pose, never the authored action/contact pose. This
     // softens the start/stop switch while keeping collision and hit timing exact.
@@ -299,7 +329,11 @@ export function createHero({ THREE, scene }) {
     for(const joint of locomotionJoints){
       let pose=locomotionPose.get(joint);
       if(!pose){pose=joint.rotation.clone();locomotionPose.set(joint,pose);}
-      for(const axis of axes){pose[axis]+=(joint.rotation[axis]-pose[axis])*travelMix;joint.rotation[axis]=pose[axis];}
+      for(const axis of axes){
+        let delta=(joint.rotation[axis]-pose[axis])*travelMix;
+        if(flowingTravel&&!reset&&!reduced&&!travelBlocked&&!dash&&!kata&&laserPose<=0)delta=clamp(delta,-7.5*elapsed,7.5*elapsed);
+        pose[axis]+=delta;joint.rotation[axis]=pose[axis];
+      }
     }
     const stepping=Boolean(dash&&dash.chain&&!dash.knock&&!dash.red);
     if(wasStepping&&!stepping&&onGround&&!kata)settleStep=SETTLE;
