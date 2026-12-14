@@ -1,3 +1,22 @@
+## 13 December 2026 · Neon front-door signature (Codex)
+
+Ben explicitly requested publishing the exact sequence **🤡♾️🇺🇸✝️🖤🥸✨🎱🕉️🌈😈**,
+super-visible at the front door. A shared static neon strip now appears at the top of
+both the first-visit portal and returning cosmos introduction. Cyan edging and magenta
+light frame native emoji; mobile wraps preserve the complete sequence. One accessible
+label describes the symbols. No blinking, animation, new dependency or new factual claim.
+
+Prepared in an isolated checkout based on live `2e4da3c`, preserving the newer city work.
+The separate uncommitted NENOCLOCK/author/disco-ball draft remains in the original checkout
+and is not part of this release. Ben explicitly authorized this publication in this chat.
+
+Validation: **227 tests pass**, build passes with the existing 10 data warnings. Chromium
+checks verify exact symbols above the fold on first/returning visits at 1440, 390 and
+320px, with no overflow or page errors; screenshots inspected. The existing full portal
+regression passes across five viewport sizes, all destinations, keyboard containment,
+Escape, storage denial and reduced motion. Deployment must be verified against this
+commit’s Pages run; local checks alone do not establish publication.
+
 ## 11 December 2026 · Raven Seldon avatar and author credit (Codex)
 
 Ben requested a stronger personal avatar, supplied the Vision Kid reference, and then explicitly rejected locs. The final design uses **close-cropped silver hair with no locs**, dark skin, a silver moustache, black/gold tailoring, ivory cloth and a red scarf. One shared articulated rig now serves the street, Trial, rooftops and lagoon; the street’s separate box avatar is removed. Named joints, movement/collision, aura costs and CANON acceptance remain. See [LOOK.md](LOOK.md) and [LINEAGE.md](LINEAGE.md). The lagoon credit links to **benamuwo.com** and **benamuwo.me**; earlier project contributor credits remain. Ben corrected the avatar’s creative-source credit to **Ben + Z3THN**; Codex implementation is separately credited.

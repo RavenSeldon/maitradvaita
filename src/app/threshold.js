@@ -1,3 +1,4 @@
+import { authorNeon } from './author-neon.js';
 import { mountSkyline } from './skyline.js';
 import { mountPortal } from './portal.js';
 // The Threshold (Baracus, 2026-12-09 †). A first visit knocks; the door answers why to enter,
@@ -37,6 +38,7 @@ const PORTAL = `<button type="button" class="portal-mouth" data-knock aria-label
 function html() {
   return `<div class="threshold threshold-portal" role="dialog" aria-modal="true" aria-labelledby="threshold-title" lang="en" translate="no"><div class="threshold-card" data-step="knock"><span class="threshold-bloom" aria-hidden="true"></span>
   <span class="threshold-hud tl" aria-hidden="true"></span><span class="threshold-hud tr" aria-hidden="true"></span><span class="threshold-hud bl" aria-hidden="true"></span><span class="threshold-hud br" aria-hidden="true"></span>
+  ${authorNeon()}
   <p class="threshold-kicker"><span lang="yo">Ẹ káàbọ̀</span><span class="threshold-kicker-rest"><i aria-hidden="true">· </i>a first visit · from the Author †</span></p>
   <div class="threshold-knock">
     <div class="portal-copy">
