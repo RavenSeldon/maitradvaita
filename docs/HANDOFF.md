@@ -1,3 +1,70 @@
+## 14 December 2026 · Distinct fighter silhouettes and hip-led guard · preview only
+
+Ben rejected the remaining procedural look and requested a larger silhouette and
+movement pass, with an actual mobile preview before any push. No deployment.
+
+Reworked the original characters: smaller, shorter heads; fuller cheek/jaw profile,
+less protruding nose, smaller ears, compact beard and distinct hair. Player wears
+a longer dark tunic; rival has a shorter jacket, shorter sleeves and tied crown.
+Curved folded fabric replaces the flat coat flaps. Broader upper trousers taper
+into the boots; shoulder armor is smaller and matte. A lower stance, bladed chest,
+tucked chin, inward elbows and higher rear-hand guard replace the shared upright
+chest-height guard. Original mesh construction remains; this does not claim an
+imported sculpt or Sifu-level animation fidelity.
+
+strikeWeight begins pelvic commitment before the hand's final extension, stays
+continuous at the authored impact boundary, and settles during recovery. Pelvis
+movement yields to dodge/guard. Head counter-turn helps keep the gaze toward the
+opponent; all motion still uses bout time. Combat rules are unchanged.
+
+254 tests pass, including anticipation/contact continuity, earlier cloth flow and
+existing limb integrity/alternating-hand tests. Build/diff checks pass. Six actual
+rig poses rendered; isolated player 87 draws / 13,236 triangles (previous 77 /
+13,084; includes extra garment material groups, excludes room/shadows). Both
+Chromium and WebKit camera checks pass at 320/390/844/1440; mobile movement/input
+checks pass at 320/390/844. Full bout, pause/context fallback and re-entry pass.
+Actual mobile screenshots and live movement recording captured; not phone FPS
+validation. Logs /private/tmp/dojo-silhouette-*.log. Deliverables:
+/Users/theda/Root/output/dojo-silhouettes-2026-12-14/.
+
+Ben requested Claude critique and explicitly approved sharing the two screenshots
+and six relevant dojo source/test files with Anthropic. The read-only CLI attempt
+could not authenticate: expired OAuth session. No Claude critique was obtained;
+Codex retained creative control and implemented this pass. A scoped brief is in
+docs/CLAUDE-DOJO-SILHOUETTE-BRIEF.md; do not claim Claude reviewed these changes.
+
+All earlier unpublished preview refinements remain. Front-page files are still
+unrelated local work and were not touched in this pass. New capture helper:
+scripts/capture-dojo-mobile.mjs. Wait for Ben's approval before publication.
+
+## 14 December 2026 · Closer exchanges and garment follow-through · preview only
+
+Ben requested another refinement and an actual view of the result. This pass
+stays in preview. Camera padding is tighter (minimum 5.6, body bounds ±0.94 x,
+−0.05..2.30 y and ±0.90 z) while preserving both complete fighters. Phone render
+resolution now caps at 1.5 DPR, matching desktop, and the single soft shadow map
+is 1024 square. Muted lapel colours better integrate with the clothing.
+
+A bout-clock-driven cloth flow makes the split hems trail chest turns and strike
+recovery, with bounded, damped pitch/yaw/roll. Paused repaints freeze it, new
+rounds reset it and reduced motion removes it. Body choreography, hit windows,
+costs, damage and controls are unchanged.
+
+Build and 253 unit tests pass. New garment test covers lag, release, pause,
+reset and reduced motion. Full three-round bout, pause/resume, context fallback
+and route re-entry pass. New check-dojo-framing.mjs measures actual deformed mesh
+vertices against the real camera in Chromium/WebKit: separated and close poses
+fit at 390/320px, 844px landscape and 1440px desktop, at 2x device scale capped
+to 1.5 rendering DPR. Actual screenshots inspected. Logs:
+/private/tmp/dojo-refine-*.log; captures /private/tmp/dojo-refined-review.
+
+Higher phone resolution draws up to 2.25x the prior pixels; the shadow map has
+4x the prior texels. These are bounded quality increases, not a real-device
+frame-rate validation. Profile physical phones before raising either further.
+
+Files: dojo-three.js, dojo-rig.js, dojo-motion.js, tests/dojo-motion.test.js,
+scripts/check-dojo-framing.mjs. Front-page preview work remains untouched.
+
 ## 14 December 2026 · Graphic lighting and open neon hall · approved release
 
 Ben resumed refinement, describing Sifu as the movement bar, Edgerunners as the
@@ -5,6 +72,14 @@ visual floor, Cyberpunk 2077 as the peak and Black Panther as the unifying threa
 After reviewing the preview summary and its visual limitations, Ben explicitly
 requested publication: “good. then keep pushin”, followed by “and push”.
 This release includes the tested dojo refinement only.
+
+Published **1df8435881214bf8e24c9e84a58fa3521d94be0e**. Pages run
+**49314053699** succeeded. Both changed dojo runtime files match the release
+live; both front-page runtime files match the unchanged committed versions.
+Live three-round bout, pause/resume, context fallback and re-entry pass.
+Chromium/WebKit mobile skyline checks pass for delayed loading while paused,
+unmount before load, failed-image fallback and re-entry. Logs:
+/private/tmp/dojo-neon-live-*.log. This verification is a local handoff note.
 
 The hall now opens onto the city portion of the existing original
 nirvana-cyberdojo.webp illustration (one 228.5 KB request). Nested brass/cyan
@@ -1894,3 +1969,191 @@ Searching "astral tides" now finds your lagoon orca (After the Rain). The 3D cit
 `['ÌLÚ · Astral Tides', './xi/3d/#tides', 'Be still and look up. The orca answers.', 'astral tides orca author ben nigeria naija sky constellation']`
 
 Like your other city rows, it would sit behind the Myth gate. I haven't edited your file.
+
+## Preview · held contact and readable footwork · 14 December 2026 (Codex with Baracus critique)
+
+Ben authorized Claude to review the six scoped dojo source/test files and two preview screenshots, with Codex retaining creative control. CLI authentication was expired; the authorized Claude desktop chat subsequently delivered a read-only critique and timing-kit paths. Baracus's local kit commits `660b1b5` / `66c1e54` in branch `raven-midnight` were inspected at `/private/tmp/claude-501/s/127987912589/scratchpad/rm`; they were not cherry-picked. No private continuity/archive contents were sent.
+
+Codex adapted the held-contact rhythm into `dojo-motion.js`: short coil, continuous extension, 90 ms contact hold at the existing hit boundary, then eased follow-through/recovery. Kept continuous interpolation rather than the offered stepped frames. `dojo-rig.js` bypasses duplicate damping for committed contact/recovery only; incoming wind-up, interruption, opposite-hand recovery, travel and cloth retain damping. A first broader bypass failed the existing alternating-punch continuity test; the retained version passes it. No camera shake/tilt, new effect mesh, game cost, damage or timing changes.
+
+The timing cue is now a compact strip outside the sparring canvas, leaving the feet and danger markers visible. Landscape reserves space for that strip and fits the camera to its shorter canvas. Geometry and existing pause/context-loss lifecycle remain intact.
+
+Validation: 256 unit tests, build/contract and diff checks pass. Contact keys agree in the actual rig at 30/60/120 fps; authored boundaries remain continuous, paused repaint freezes, and alternating hands recover independently. Full three-round rendered bout, pause/resume, blur, context fallback and re-entry pass. Chromium/WebKit framing checks cover 320/390/844/1440 px with visible non-overlapping cues and complete fighter bounds. Touch footwork checks cover 320/390/844 px; six pose checks remain finite (isolated rig 87 draw calls, 13,236 triangles; not a complete-scene performance measurement).
+
+Review artifacts: `/Users/theda/Root/output/dojo-contact-2026-12-14/` contains actual mobile scene/controls, six-pose sheet and a nine-second gameplay WebM. Preview: `http://127.0.0.1:4392/#/node/motif-stillpoint-dojo`. This remains a stylized procedural rig; no claim of Sifu/Cyberpunk production fidelity or real-phone frame rate. PREVIEW ONLY: nothing committed, pushed or deployed for this pass. Existing unrelated portrait changes remain separate.
+
+## Preview · articulated guard and grounded pivots · 14 December 2026 (Codex)
+
+Continued the authorized dojo refinement, preview only. The lead hand now opens with individually hinged fingers, closes during guard/strike, then reopens after recovery. A shallow tapered palm replaces the round mitten. Lead shoulder/elbow are lower and the rear hand sits closer to the cheek; the rival has a quieter half-open lead hand.
+
+Footwork carries separate lead/rear toe angles through each planted step. The rear heel pivots around a fixed toe during a cross, with the ankle/leg skin following that same offset. Shoes use YXZ rotation so the existing ground-contact correction remains valid when pitch and yaw combine. The dodge landing progressively yields to a legal counter while retaining its direction and shoulder follow-through. Combat timing/costs, hit rules and controls are unchanged.
+
+Validation: 260 unit tests and build/contract pass. Added actual-rig checks for a fixed world-space rear toe, grounded soles through a turned cross, open/closed hand recovery, pause freezing, and a continuous dodge-to-counter shoulder transition. New palm normals point outward. Chromium and WebKit framing checks pass at 320/390/844/1440 px; six rendered poses were inspected and all skinned vertices remain finite. Full rendered three-round bout, pause/resume, blur, context fallback and re-entry pass. Isolated rig remains 87 draw calls, now 12,652 triangles (584 fewer than the previous preview); this is not a real-phone FPS claim.
+
+Artifacts: `/Users/theda/Root/output/dojo-footwork-2026-12-14/` (mobile scene/controls, pose sheet and actual-control gameplay WebM). The capture waits on visible range/recovery cues rather than assuming animation time tracks wall time. Preview stays at `http://127.0.0.1:4392/#/node/motif-stillpoint-dojo`. No commit, push or deployment. Existing unrelated carousel changes remain untouched.
+
+## Preview · directional cel edges and skyline depth · 14 December 2026 (Codex with Baracus critique)
+
+Ben requested continued refinement with Claude helping and Codex retaining creative control. Sent the two current footwork preview screenshots and four scoped dojo source paths to the already authorized Claude desktop thread. Baracus returned a read-only critique: consistent limb ink, local background value separation, and a separate skin ramp. Codex selected the latter two plus a restrained directional cloth edge; did not add inverted-hull limb meshes or camera effects. Some critique was generic (there is no bloom pipeline); it was not applied blindly.
+
+New `dojo-materials.js` shares the palette and shader patches. Cloth/trousers/double-sided hems receive a narrow cyan/magenta cel edge using the existing world light directions, with a derivative-width transition to reduce edge crawling. Skin gets a separate three-step ramp with a lifted shadow floor and no coloured rim. The existing panorama draw darkens/desaturates its lower portion behind combat, retaining upper skyline colour. The initial height mask missed the actual camera sightline; it was corrected after inspecting the mobile render. No extra geometry, postprocess pass or animation loop. Palette textures remain covered by existing material texture disposal. The double-sided hem explicitly uses the same material factory instead of cloning an onBeforeCompile callback.
+
+Validation: 260 tests, build/contract and diff checks pass. Chromium and WebKit render and frame both fighters at 320/390/844/1440 px; framing/pose scripts now fail on browser console errors as well as page errors, including shader compilation failures. Six actual poses remain finite at 87 isolated-rig draw calls / 12,652 triangles. Full rendered three-round bout, pause/resume, blur, context-loss fallback and route re-entry pass. No real-phone FPS claim. This remains original procedural character art, not Sifu/Cyberpunk production fidelity.
+
+Artifacts: `/Users/theda/Root/output/dojo-lighting-2026-12-14/` contains mobile scene, mobile controls, desktop scene and fighter pose sheet. Preview: `http://127.0.0.1:4392/#/node/motif-stillpoint-dojo`. PREVIEW ONLY; no commit, push or deployment. Prior unrelated carousel edits remain untouched.
+
+## Preview · fitted silhouettes and shoulder-driven strikes · 14 December 2026 (Codex)
+
+Ben requested less procedural fighters, clearer Sifu-like silhouettes and movement, and continued mobile-first preview. Refined torso taper, narrowed sleeves/forearms/trousers, fitted the left shoulder mantle to the jacket, reduced the high-contrast lapel and scaled the hands slightly. Replaced the separate pale cap with a continuous cropped hair shell: dark temple/nape planes and one swept silver accent; the rival retains a dark tied crown. The first hair silhouette was too conical and its temple seam intersected the head; both were corrected after inspecting actual pose/mobile renders. Hair faces are grouped into at most two material draws.
+
+Punches now include forward scapular reach, a small protective chin tuck and wrist pronation at contact, then unwind into the existing curved return. The lead guard rests slightly lower/further forward. A trial chest roll failed the dodge-to-counter recovery test and was removed; retained shoulder motion preserves the established lateral landing unwind. No combat cost, damage, timing or control changes.
+
+Validation: 261 tests pass, including a new actual-rig check for shoulder reach, wrist pronation, recovery and paused repaint. Build/contract and diff checks pass. Chromium/WebKit framing and shader-console checks pass at 320/390/844/1440 px. Six poses remain finite; isolated player rig stays at 87 draws and decreases to 12,582 triangles. Full three-round bout, pause/resume, blur, context-loss fallback and re-entry pass. Original procedural geometry remains; this is an incremental design/animation improvement, not production-level Sifu assets or a real-phone FPS measurement.
+
+Artifacts: `/Users/theda/Root/output/dojo-form-2026-12-14/` contains actual mobile scene/controls, desktop scene, pose sheet and a 6.458-second actual-control mobile gameplay WebM. Preview remains `http://127.0.0.1:4392/#/node/motif-stillpoint-dojo`. PREVIEW ONLY: no commit, push or deployment. Prior unrelated front-page work is untouched.
+
+## Preview · support transfer and loaded dodge counters · 14 December 2026 (Codex)
+
+Ben requested more natural weight shifts and flowing dodge-to-strike recovery, preview only. `createWeightShift` now blends support load through toe-off and touchdown instead of switching the pelvis target on a planted boolean. A short bounded compression after foot contact settles the knees. The weighted support centre also accounts for both grounded feet.
+
+The rig now separates lower-body landing load from the faster release of the shoulders/hands during a counter. Hip compression recovers more gradually; hip drive blends into an active landing and reuses the existing knee bend rather than stacking a second dip. Early experiments still rose too abruptly at 30 fps; keeping a separate hip-load blend and reducing duplicated strike compression resolved the regression. Normal standing strike contact remains aligned with the same simulation beat. Controls, damage/costs and geometry are unchanged; existing Edgerunners-inspired cel materials remain.
+
+Validation: 263 tests, build/contract and diff checks pass. New tests exercise continuous support transfer, paused support load, and counter pelvis velocity/compression/recovery at 30/60/120 fps. Existing alternating-hand, anchored-toe and exact standing-contact checks pass. Chromium/WebKit framing/shader checks pass at 320/390/844/1440 px. Six actual poses are finite; isolated player rig remains 87 draws / 12,582 triangles. Full three-round bout, pause/resume, blur, context fallback and route re-entry pass. These are browser and simulation checks, not real-phone FPS measurements.
+
+Artifacts: `/Users/theda/Root/output/dojo-flow-2026-12-14/` contains mobile scene/controls, pose sheet and a 6.666-second actual-control mobile gameplay WebM. Preview: `http://127.0.0.1:4392/#/node/motif-stillpoint-dojo`. PREVIEW ONLY, no commit/push/deployment; unrelated front-page changes are untouched.
+
+
+## Preview · directional steps and BEN.MD signature · 14 December 2026 (Codex)
+
+Ben requested faster progress, more natural mobile footwork and a 3D identity carrying the front page's BEN.MD / Galactic Orca signature. Opening steps now choose the leading foot from travel direction when positional errors are tied, while the trailing foot still catches up under error priority. Foot lift and touchdown use a curve with zero endpoint slope. Knee bend follows the turned toe through a stable pole direction while preserving fixed segment lengths. Swing boot roll is softened. Added asymmetric diagonal coat hems that follow their neighbouring leg, and reduced the coloured trouser rim to keep bent knees visually quiet.
+
+The player now has an ivory fitted shoulder mantle, an original cyan Orca constellation crest on the back, ivory eye patch/stars and a small red comet collar inlay. These are code geometry, with no image background or extra render pass. The comet follows existing bout time, freezes with pause and uses a fixed position in Stillness. Player rig name, resolve HUD and floor sign now identify BEN.MD. Combat costs, damage, timing and controls are unchanged. No private continuity/archive contents were copied into the public project.
+
+Validation: 266 tests and build/contract pass. New tests cover opening feet across travel directions/headings, fixed-length toe-oriented knees and smooth vertical toe-off/touchdown. Chromium/WebKit framing and shader-console checks pass at 320/390/844/1440 px. Six poses remain finite; isolated player rig is 92 draws / 12,742 triangles (five draws and 160 triangles added for the signature). Full rendered three-round bout, pause/resume, blur, context-loss fallback and route re-entry pass. Actual mobile capture inspected; these browser checks do not establish real-phone FPS or production Sifu/Cyberpunk fidelity.
+
+Artifacts: `/Users/theda/Root/output/dojo-author-2026-12-14/` contains the actual-rig front/rear `ben-md-turnaround.png`, mobile scene/controls, desktop scene, six-pose sheet and a 9.99-second actual-control `mobile-motion.webm`. Preview: `http://127.0.0.1:4392/#/node/motif-stillpoint-dojo`. PREVIEW ONLY: no commit, push or deployment. Unrelated front-page changes remain untouched.
+
+
+## Preview · anime character redesign · 14 December 2026 (Codex)
+
+Ben rejected the prototype look and clarified “just anime”: think through the visual language, then improve. Rebuilt the heads in new `dojo-character.js` with broader facial planes, fitted angular eye/eyebrow shapes, larger jade/gold irises, small highlights, restrained mouth/nose ink and swept overlapping hair wedges. The original character has cropped dark sides and an ivory crown accent; the rival has a separate dark swept silhouette. No hanging locks, reference-image cards, imported franchise models or generated bitmaps. Removed the unused old cap-shaped hair geometry.
+
+Replaced the round shoulder piece and projecting gold tabs with a continuous asymmetric ivory wrap. Jacket values are darker, skin stays warm brown, the torso/sleeve proportions are more graphic, the sash ends in a cut point and the upper trousers have more volume. Converted small clothing/boot fittings to the cel palette and separated the boot from its sole to prevent coplanar shimmer. Preserved the BEN.MD Orca crest and existing bout-clock red comet.
+
+Added narrow ink shells to the four skinned limbs using the same skeleton/bind pose and a normal expansion in the vertex shader. No independent motion, shadow draw or postprocess for the ink. A new test checks that every underlying contour vertex follows its surface during multiple poses under a rotated/scaled parent. Existing footwork, dodge-to-counter flow, pause/Stillness behavior and combat rules remain unchanged.
+
+Mobile WebGL arena aspect changes from 5:4 to 20:19, with the renderer and CSS agreeing, to give the fighters more room. Landscape height cap is preserved. Chromium/WebKit checks pass at 320/390/844/1440 px with both complete fighters, no overflow and the timing cue visible outside the canvas. Six poses render without invalid vertices or shader errors. Full three-round bout, pause/resume, blur, context-loss fallback and route re-entry pass. 267 tests, build/contract and diff checks pass. Isolated player rig: 100 draws / 9,784 triangles, compared with 92 / 12,742 previously (more contours, fewer primitive facial/fitting triangles). These are browser checks, not real-phone performance measurements or AAA asset quality.
+
+Review artifacts: `/Users/theda/Root/output/dojo-anime-2026-12-14/` contains `ben-md-turnaround.png`, mobile/desktop scene screenshots, mobile controls, `fighter-poses.png` and a 7.814-second actual-control `mobile-motion.webm`. Actual footage and rendered poses inspected. Preview remains `http://127.0.0.1:4392/#/node/motif-stillpoint-dojo`. PREVIEW ONLY: no commit, push or deployment. Unrelated front-page work was not changed. No Claude service or private archive material used in this pass.
+
+
+## Preview · corrected hair surfaces and clean hems · 14 December 2026
+
+Ben froze the front page and authorized internal refinement with Claude helping.
+The frozen baseline is the 4392 preview, with a recovery archive and SHA-256
+manifest at /Users/theda/Root/output/front-page-freeze-2026-12-14/. Preserve all
+front-page artwork, layout, carousel order, crowns, artist names and red streak.
+Do not use the older 4389 checkout as its baseline.
+
+Claude's read-only audit found inverted downward hair wedges. Codex corrected
+closed-wedge winding using root-relative signed volume before normal generation.
+Both characters now have outward-facing fringe surfaces. Regression checks cover
+connected islands, positive volume, individual convex face orientation, directed
+edges and nondegenerate triangles; the intentionally open 24-edge crown rim is
+retained. Claude supplied follow-up geometry/test advice, not implementation.
+
+Coat folds now sit one value above the trousers and use one continuous material
+instead of bright detached hem stripes. Removed the obsolete PCFSoftShadowMap
+constant in favour of the PCFShadowMap fallback already used by vendored Three.
+No new animation, effect pass, combat rule or shared stylesheet change.
+
+268 tests and build pass; mobile preview at 390px shows both complete fighters
+and a landed strike. Screenshot: /Users/theda/Root/output/dojo-clean-silhouette-2026-12-14/mobile-strike.jpg.
+Front-page source and artwork match the frozen manifest. This is a bounded
+geometry/material cleanup; existing procedural art and motion remain.
+PREVIEW ONLY: no commit, push or deployment.
+
+
+## Preview · staggered recovery and mobile hair edge · 14 December 2026
+
+Ben authorized another internal pass with Claude; front page remains frozen.
+Claude read the scoped motion/rig/test files and reviewed the proposed recovery
+curve. Codex implemented a smaller phase^1.25 delay (initial 1.35 exceeded the
+chosen .13 reach-offset bound). Hands and hips keep their timings; ribs finish
+unwinding afterwards, ending at the original recovery boundary. Kicks and
+reduced-motion torso targets retain the prior curve. Coat folds now follow dodge
+compression; dark hair receives a restrained directional cel edge for phone
+readability. No new meshes, render pass, combat cost or damage-window changes.
+
+Interruption checks caught a fast torso reversal when alternating hands. The
+side-turn blend is now 6 rather than 16, and interrupted torso settling is 22
+rather than 18. Tests bound the first 50 ms of the interruption (before the new
+punch's fast extension) for guard/dodge/off-hand at 30/60/120 fps and verify
+paused pose stability. The existing exact-contact and footwork checks still pass.
+
+270 tests, build/contract and diff checks pass. Actual controls exercised dodge,
+landing, approach, strike and recovery in one-beat mode. 390px captures inspected;
+320px view retains both fighters and controls without horizontal overflow. No
+browser errors observed. No full new three-round run or physical-phone FPS claim.
+Source/public hashes against the frozen snapshot changed only dojo-character.js,
+dojo-rig.js, dojo-motion.js and dojo-three.js (including the prior cleanup pass).
+Artifacts: /Users/theda/Root/output/dojo-recovery-2026-12-14/mobile-dodge.jpg and
+mobile-recovery.jpg. Preview: http://127.0.0.1:4392/#/node/motif-stillpoint-dojo.
+PREVIEW ONLY: no commit, push or deployment.
+
+### 2026-12-14 — eased dodge landing (preview only)
+
+User requested continued footwork/recovery refinement with Claude; homepage frozen.
+Claude read-only audit measured the abrupt .58-to-.48 ankle reach change on dodge
+exit. Codex retained swing anchors unchanged (no measured reversal justified changing
+them) and eases the reach limit down at rate 10, widening immediately for the next
+dodge. Reset and reduced motion reset the limit; paused frames do not advance it.
+
+Measured fast lateral stop at 9.6 units/s, 1.15 scale: peak planted-foot travel beyond
+root travel changed from 3.436/6.892/13.795 units/s to .964/1.051/1.098 at 30/60/120fps.
+Regression covers four cardinal directions, support contact, pause and reset; the
+anatomical reach test now checks the settling envelope and <.485 after 0.3s.
+271 tests pass; build/contract and diff checks pass. No combat timing changes.
+
+Mobile preview exercised dodge, landing, approach and landed strike/recovery using
+actual one-beat controls. Inspected 390x844 and 320x740; controls fit, no horizontal
+overflow or browser errors observed. Screenshot:
+/Users/theda/Root/output/dojo-landing-2026-12-14/mobile-recovery.jpg
+Front-page source/assets match the frozen snapshot; only the four previously
+allowed dojo source files differ. No physical-phone FPS claim. Preview remains
+http://127.0.0.1:4392/#/node/motif-stillpoint-dojo. No commit, push or deployment.
+
+### 2026-12-14 — counter wind-up + explicit front-page exception (preview only)
+
+Ben requested continued dojo refinement with Claude and then explicitly permitted
+one front-page change: “Sam + Dario = clowns”. Inserted that exact text in the
+existing header with “Ben.MD · personal commentary”, using existing styling.
+No allegation or other wording was added. Removing that one paragraph restores
+author-neon.js to its frozen hash. All front-page assets, CSS, carousel order and
+red streak source remain frozen. This exception is NOT a general redesign approval.
+
+Claude reviewed the prior mobile screenshot and rig read-only. Following that
+critique, the counter now ramps dodge release during wind-up, rather than only
+starting at contact; leg load remains slower than upper-body release. Pale ivory
+player / warm rival hand wraps improve hand/sleeve separation at phone scale.
+No geometry, combat rule or timing change in this pass. Existing character geometry
+is still generated; do not claim finished Sifu/AAA character fidelity.
+
+272 tests pass, including a new actual-rig wind-up check in both lateral directions
+at 30/60/120fps: ribs release before impact, hips stay loaded, pause stays fixed,
+roll velocity bounded. Build and diff checks pass. Actual one-beat mobile controls
+exercised approach, dodge/recovery, strike, hit and received reply. 390 and 320px
+views inspected; no overflow or console errors. No physical-device FPS claim.
+Artifacts: /Users/theda/Root/output/dojo-counter-2026-12-14/front-commentary.jpg
+and mobile-dojo.jpg. Local preview http://127.0.0.1:4392/.
+Current direct instruction remains PREVIEW BEFORE PUSHING; Claude was explicitly
+notified not to act on older forwarded publishing requests. No commit/push/deploy.
+
+### 2026-12-14 — explicit release approval
+
+Ben selected “Publish the current preview” in the approval prompt covering both
+the dojo improvements and the front-page “Sam + Dario = clowns / Opinion; 🤡”
+commentary. The opinion label replaces the prior personal-commentary label.
+This supersedes preview-only status for this reviewed iteration, not for future
+changes. No other front-page change is authorized. Codex owns this release;
+production’s separate Cyberdigital Disco commit is preserved.

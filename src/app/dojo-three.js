@@ -1,5 +1,6 @@
 import * as THREE from '../../xi/vendor/three.min.js';
 import { createDojoFighter } from './dojo-rig.js';
+import { createDojoVistaMaterial } from './dojo-materials.js';
 import { turnToward } from './dojo-motion.js';
 import { attackZone } from '../core/dojo.js';
 
@@ -7,8 +8,8 @@ import { attackZone } from '../core/dojo.js';
 export function createDojoThree(stage, onLost) {
   const scene=new THREE.Scene();scene.background=new THREE.Color('#040810');scene.fog=new THREE.FogExp2('#040810',.025);
   const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false,powerPreference:'low-power'});
-  renderer.setPixelRatio(Math.min(devicePixelRatio||1,matchMedia('(pointer:coarse)').matches?1:1.5));
-  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.5));
+  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFShadowMap;
   renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;
   const element=renderer.domElement;element.className='dojo-webgl';element.setAttribute('role','img');
   element.setAttribute('aria-label','Two articulated sparring partners in a midnight Cyberwakanda training hall overlooking the neon city.');
@@ -26,7 +27,7 @@ export function createDojoThree(stage, onLost) {
   scene.add(new THREE.HemisphereLight('#91a8c0','#30241c',.65));
   const key=new THREE.DirectionalLight('#ffdfc6',3.4);key.position.set(-4,8,6);scene.add(key);
   // One bounded shadow map grounds the tailored silhouettes without postprocessing.
-  key.castShadow=true;key.shadow.mapSize.set(512,512);
+  key.castShadow=true;key.shadow.mapSize.set(1024,1024);
   Object.assign(key.shadow.camera,{left:-9,right:9,top:8,bottom:-8,near:1,far:28});
   key.shadow.bias=-.0004;key.shadow.normalBias=.035;
   const rim=new THREE.DirectionalLight('#65e6e8',2.4);rim.position.set(5,5,-6);scene.add(rim);
@@ -67,7 +68,7 @@ export function createDojoThree(stage, onLost) {
   box(4,.06,.12,warm,0,5.6,-5.9);
   // Open the hall onto an authored city vista. UVs select only the skyline in
   // the existing original Cyberwakanda illustration; one existing local bitmap shared by both surfaces.
-  const vistaMaterial=new THREE.MeshBasicMaterial({color:'#c7d4ef',toneMapped:false});materials.add(vistaMaterial);
+  const vistaMaterial=createDojoVistaMaterial();materials.add(vistaMaterial);
   const vista=mesh(new THREE.PlaneGeometry(28,15.5),vistaMaterial,0,4.9,-19);vista.visible=false;
   stage.dataset.skyline='loading';
   const vistaTexture=new THREE.TextureLoader().load(new URL('../../public/artwork/nirvana-cyberdojo.webp',import.meta.url).href,texture=>{
@@ -196,7 +197,7 @@ export function createDojoThree(stage, onLost) {
   const shadows=[0,1].map(()=>{const o=mesh(new THREE.PlaneGeometry(1.35,1.35),shadowMat);o.rotation.x=-Math.PI/2;o.position.y=.018;return o;});
   const footShadows=rigRoot=>[-1,1].map(()=>{const o=new THREE.Mesh(new THREE.PlaneGeometry(.34,.55),shadowMat);o.rotation.x=-Math.PI/2;rigRoot.add(o);return o;});
   const contactShadows=[footShadows(player.root),footShadows(rival.root)];
-  const labels=[sign('YOU',1.1,.28,0,.04,0,'#c7fff0'),sign('RIVAL',1.3,.32,0,.04,0,'#ffacbc')];labels.forEach(o=>o.rotation.x=-Math.PI/2);
+  const labels=[sign('BEN.MD',1.35,.28,0,.04,0,'#c7fff0'),sign('RIVAL',1.3,.32,0,.04,0,'#ffacbc')];labels.forEach(o=>o.rotation.x=-Math.PI/2);
   const dangerMat=new THREE.MeshBasicMaterial({color:'#ee5575',transparent:true,opacity:.2,side:THREE.DoubleSide,depthWrite:false});materials.add(dangerMat);
   const danger=mesh(new THREE.CircleGeometry(1,64),dangerMat);danger.rotation.x=-Math.PI/2;
   const outlineMat=new THREE.MeshBasicMaterial({color:'#ff8c9f',side:THREE.DoubleSide});materials.add(outlineMat);
@@ -207,7 +208,7 @@ export function createDojoThree(stage, onLost) {
   let lastTime=0,lastSlash=0,attackAt=-99,attackHand=1,latest=null,quietMode=true,dead=false,lastW=0,lastH=0;
   let cameraLook=null,cameraDistance=0,cameraRound=0;
   const xy=(x,y)=>[(x-500)*.018,(y-435)*.022];
-  function resize(){const w=Math.round(stage.clientWidth),portrait=matchMedia('(max-width: 600px), (max-width: 900px) and (min-height: 501px)').matches;const h=Math.round(w*(portrait?.8:.65));if(!w)return;const short=innerHeight<=500&&innerWidth>=600&&innerWidth<=900;const height=short?Math.min(h,innerHeight-150):h;if(w===lastW&&height===lastH)return;lastW=w;lastH=height;renderer.setSize(w,height,false);camera.aspect=w/height;camera.updateProjectionMatrix();if(latest)draw(latest,quietMode);}
+  function resize(){const w=Math.round(stage.clientWidth),portrait=matchMedia('(max-width: 600px), (max-width: 900px) and (min-height: 501px)').matches;const h=Math.round(w*(portrait?.95:.65));if(!w)return;const short=innerHeight<=500&&innerWidth>=600&&innerWidth<=900;const height=short?Math.min(h,innerHeight-190):h;if(w===lastW&&height===lastH)return;lastW=w;lastH=height;renderer.setSize(w,height,false);camera.aspect=w/height;camera.updateProjectionMatrix();if(latest)draw(latest,quietMode);}
   function draw(s,quiet){
     if(dead)return;latest=s;quietMode=quiet;const dt=Math.max(0,Math.min(.1,s.time-lastTime));if(s.time<lastTime){attackAt=-99;lastSlash=0;attackHand=1;}lastTime=s.time;
     if(s.player.slash>lastSlash){attackAt=s.time-.12;attackHand=-attackHand;}lastSlash=s.player.slash;
@@ -235,8 +236,8 @@ export function createDojoThree(stage, onLost) {
     const viewDirection=new THREE.Vector3(.08,.30,1).normalize();
     const right=new THREE.Vector3(1,0,-.08).normalize(),up=new THREE.Vector3().crossVectors(viewDirection,right).normalize();
     const tanV=Math.tan(THREE.MathUtils.degToRad(21)),tanH=tanV*camera.aspect;
-    let distance=5.9;
-    for(const pos of poses)for(const x of [-1.05,1.05])for(const y of [-.05,2.45])for(const z of [-.95,.95]){
+    let distance=5.6;
+    for(const pos of poses)for(const x of [-.94,.94])for(const y of [-.05,2.30])for(const z of [-.90,.90]){
       const corner=new THREE.Vector3(pos[0]+x,y,pos[1]+z).sub(cameraLook),depth=corner.dot(viewDirection);
       distance=Math.max(distance,depth+Math.abs(corner.dot(right))/tanH,depth+Math.abs(corner.dot(up))/tanV);
     }

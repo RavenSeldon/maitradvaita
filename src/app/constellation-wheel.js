@@ -46,8 +46,55 @@ export function mountConstellationWheel(root) {
   const dots = slides.map(() => document.createElement('i'));
   root.querySelector('.author-wheel-dots').replaceChildren(...dots);
   const focus=document.createElement('dialog');focus.className='author-portrait-focus';focus.setAttribute('aria-label','Constellation portrait detail');
-  focus.innerHTML=`<div class="portrait-focus-shell"><header><span>THE CONSTELLATION <span class="portrait-focus-count"></span></span><button type="button" data-portrait-close aria-label="Close portrait detail">×</button></header><figure><div class="portrait-focus-art"><img alt=""></div><figcaption aria-live="polite" aria-atomic="true"></figcaption></figure><nav aria-label="Browse full-size portraits"><button type="button" data-portrait-step="-1" aria-label="Previous full-size portrait">←</button><div class="portrait-focus-strip" role="group" aria-label="Choose a portrait"></div><button type="button" data-portrait-step="1" aria-label="Next full-size portrait">→</button></nav></div>`;
+  focus.innerHTML=`<div class="portrait-focus-shell"><header><span>BEN.MD · CONSTELLATION <span class="portrait-focus-count"></span></span><button type="button" data-portrait-close aria-label="Close portrait detail">×</button></header><figure><div class="portrait-focus-art"><img alt="" draggable="false"><span class="portrait-focus-state" role="status"></span></div><figcaption aria-live="polite" aria-atomic="true"></figcaption></figure><p class="portrait-focus-hint">Swipe or drag to explore <span aria-hidden="true">← →</span></p><nav aria-label="Browse full-size portraits"><button type="button" data-portrait-step="-1" aria-label="Previous full-size portrait">←</button><div class="portrait-focus-strip" role="group" aria-label="Choose a portrait"></div><button type="button" data-portrait-step="1" aria-label="Next full-size portrait">→</button></nav></div>`;
   root.append(focus);
+  const art=focus.querySelector('.portrait-focus-art');
+  const focusImage=art.querySelector('img'),focusState=art.querySelector('.portrait-focus-state');
+  function setFocusState(state){
+    art.dataset.portraitState=state;art.setAttribute('aria-busy',String(state==='loading'));
+    focusState.textContent=state==='loading'?'Loading portrait…':state==='error'?'Portrait unavailable. Choose another star.':'';
+  }
+  function settleFocusImage(){setFocusState(focusImage.naturalWidth?'ready':'error');}
+  focusImage.addEventListener('load',settleFocusImage,options);
+  focusImage.addEventListener('error',settleFocusImage,options);
+  const portraitPointers=new Set();let portraitGesture=null;
+  function resetPortraitGesture(){
+    const prior=portraitGesture;portraitGesture=null;
+    art.classList.remove('portrait-dragging');art.style.removeProperty('--portrait-drag');
+    if(prior&&art.hasPointerCapture(prior.id))art.releasePointerCapture(prior.id);
+  }
+  art.addEventListener('pointerdown',event=>{
+    portraitPointers.add(event.pointerId);
+    if(portraitPointers.size>1){resetPortraitGesture();return;}
+    if(!event.isPrimary||event.button!==0||!focus.open)return;
+    portraitGesture={id:event.pointerId,x:event.clientX,y:event.clientY};
+    art.setPointerCapture(event.pointerId);
+  },options);
+  art.addEventListener('pointermove',event=>{
+    const g=portraitGesture;if(!g||g.id!==event.pointerId)return;
+    const dx=event.clientX-g.x,dy=event.clientY-g.y;
+    if(Math.abs(dy)>12&&Math.abs(dy)>Math.abs(dx)){resetPortraitGesture();return;}
+    if(Math.abs(dx)>8&&Math.abs(dx)>Math.abs(dy)*1.4){
+      art.classList.add('portrait-dragging');
+      art.style.setProperty('--portrait-drag',`${Math.max(-24,Math.min(24,dx*.14))}px`);
+    }
+  },options);
+  art.addEventListener('pointerup',event=>{
+    portraitPointers.delete(event.pointerId);
+    const g=portraitGesture;if(!g||g.id!==event.pointerId)return;
+    const dx=event.clientX-g.x,dy=event.clientY-g.y;
+    const change=art.classList.contains('portrait-dragging')&&Math.abs(dx)>=40&&Math.abs(dx)>Math.abs(dy)*1.4;
+    resetPortraitGesture();if(change)turn(dx<0?1:-1);
+  },options);
+  for(const type of ['pointercancel','lostpointercapture'])art.addEventListener(type,event=>{
+    portraitPointers.delete(event.pointerId);if(portraitGesture?.id===event.pointerId)resetPortraitGesture();
+  },options);
+  for(const type of ['pointerup','pointercancel'])window.addEventListener(type,event=>portraitPointers.delete(event.pointerId),options);
+  function clearPortraitGesture(){resetPortraitGesture();portraitPointers.clear();}
+  focus.addEventListener('close',clearPortraitGesture,options);
+  window.addEventListener('blur',clearPortraitGesture,options);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)clearPortraitGesture();},options);
+  art.addEventListener('dragstart',event=>event.preventDefault(),options);
   const strip=focus.querySelector('.portrait-focus-strip');
   const thumbnails=slides.map((slide,i)=>{
     const button=document.createElement('button');button.type='button';button.dataset.portraitSelect=String(i);
@@ -59,7 +106,9 @@ export function mountConstellationWheel(root) {
   thumbnails.forEach(button=>thumbObserver.observe(button.querySelector('img')));
   function refreshFocus(){
     const source=loadSlide(slides[index],'high'),img=focus.querySelector('img');
-    img.src=source.src;img.alt=source.alt;focus.dataset.cutout=String(slides[index].hasAttribute('data-portrait-cutout'));
+    if(img.src!==source.src){setFocusState('loading');img.src=source.src;}
+    if(img.complete)settleFocusImage();
+    img.alt=source.alt;focus.dataset.cutout=String(slides[index].hasAttribute('data-portrait-cutout'));
     focus.dataset.framing=slides[index].classList.contains('author-star-beyond-netero')?'wide':slides[index].classList.contains('author-star-chrollo')?'chrollo':'portrait';
     focus.querySelector('figcaption').textContent=slides[index].querySelector('figcaption strong').textContent;
     focus.querySelector('.portrait-focus-count').textContent=`${index+1} / ${slides.length}`;
@@ -210,5 +259,5 @@ export function mountConstellationWheel(root) {
   document.addEventListener('visibilitychange',()=>{ if(document.hidden) finish(true);root.dataset.pageVisible=String(!document.hidden); },options);
   announce();refreshFocus();
   const jump=requested&&initial>0?requestAnimationFrame(()=>root.scrollIntoView({block:'center',behavior:'instant'})):null;
-  return { destroy() { cancelAnimationFrame(resizeFrame);if(jump!==null)cancelAnimationFrame(jump);finish(true); lifetime.abort(); observer.disconnect(); thumbObserver.disconnect(); cometVisibility.disconnect(); if(focus.open)focus.close();focus.remove(); } };
+  return { destroy() { cancelAnimationFrame(resizeFrame);if(jump!==null)cancelAnimationFrame(jump);finish(true); clearPortraitGesture(); lifetime.abort(); observer.disconnect(); thumbObserver.disconnect(); cometVisibility.disconnect(); if(focus.open)focus.close();focus.remove(); } };
 }

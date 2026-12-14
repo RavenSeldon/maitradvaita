@@ -839,3 +839,24 @@ body.still .author-comet-orbit path { animation:none; }
  .author-wheel-dial::before { border-color:CanvasText; }
  .author-wheel-controls button:focus-visible,.author-wheel-dial:focus-visible,.author-wheel-choice:focus-visible { outline-color:Highlight; }
 }
+
+
+/* A quiet, tactile full-size gallery. Vertical scroll and pinch zoom stay native. */
+.author-portrait-focus { border-radius:12px; border-color:#9fb5c65c; border-top-color:#e1c6b2; background:radial-gradient(ellipse at 90% 0%,#30182755,transparent 50%),#060912; }
+.portrait-focus-shell header { padding-bottom:6px; border-bottom:1px solid #b1c3d325; }
+.portrait-focus-shell figure { margin-bottom:8px; }
+.portrait-focus-art { touch-action:pan-y pinch-zoom; cursor:grab; user-select:none; }
+.portrait-focus-art.portrait-dragging { cursor:grabbing; }
+.author-portrait-focus .portrait-focus-art img { translate:var(--portrait-drag,0) 0; }
+.portrait-focus-hint { display:flex; justify-content:center; align-items:center; gap:12px; margin:0 0 8px; color:#b8c8d2; font:9px/1.4 var(--hud); letter-spacing:.06em; }
+.portrait-focus-hint span { color:#e5c8a8; letter-spacing:.25em; }
+.portrait-focus-shell nav { border-top:1px solid #a8b7ca26; padding-top:8px; }
+@media(max-height:500px) { .portrait-focus-shell header { padding-bottom:2px; } .portrait-focus-hint { margin-bottom:4px; font-size:8px; } .portrait-focus-shell nav { padding-top:4px; } }
+@media(prefers-reduced-motion:reduce) { .author-portrait-focus .portrait-focus-art img { translate:none; } }
+@media(forced-colors:active) { .author-portrait-focus { background:Canvas; border-color:CanvasText; } .portrait-focus-hint,.portrait-focus-hint span { color:CanvasText; } .portrait-focus-shell header,.portrait-focus-shell nav { border-color:CanvasText; } }
+
+.portrait-focus-art { position:relative; }
+.portrait-focus-state { position:absolute; inset:0; display:grid; place-items:center; padding:24px; color:#d5dce5; text-align:center; font:11px/1.6 var(--hud); pointer-events:none; }
+.portrait-focus-state:empty { display:none; }
+.author-portrait-focus .portrait-focus-art:is([data-portrait-state=loading],[data-portrait-state=error]) img { opacity:0; }
+@media(forced-colors:active) { .portrait-focus-state { color:CanvasText; } }

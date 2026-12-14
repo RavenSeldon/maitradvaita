@@ -2,7 +2,7 @@ import * as THREE from '../../xi/vendor/three.min.js';
 
 // Original continuous two-bone surfaces. Joint skinning replaces intersecting
 // cylinders and ball joints; the existing IK still owns every joint position.
-export function createLimb(parent,{name,upper,lower,rings,materials,split=1}) {
+export function createLimb(parent,{name,upper,lower,rings,materials,split=1,outline=null}) {
   const radial=16,length=upper+lower,joint=upper/length;
   const positions=[],uv=[],indices=[],skinIndex=[],skinWeight=[];
   for(const [t,width,depth] of rings){
@@ -37,6 +37,11 @@ export function createLimb(parent,{name,upper,lower,rings,materials,split=1}) {
   mesh.frustumCulled=false;mesh.castShadow=true;mesh.receiveShadow=true;
   const shoulder=new THREE.Bone(),elbow=new THREE.Bone();shoulder.add(elbow);elbow.position.y=upper;
   mesh.add(shoulder);parent.add(mesh);mesh.bind(new THREE.Skeleton([shoulder,elbow]));
+  if(outline){
+    const edge=new THREE.SkinnedMesh(geometry,outline);edge.name='continuous limb ink';edge.frustumCulled=false;
+    // Share the bones and bind pose; the outline cannot lag or animate separately.
+    edge.bind(mesh.skeleton,mesh.bindMatrix);parent.add(edge);
+  }
   const axis=new THREE.Vector3(0,1,0),u=new THREE.Vector3(),v=new THREE.Vector3(),lowerRotation=new THREE.Quaternion();
   return {mesh,update(start,joint,end){
     shoulder.position.set(...start);
@@ -54,6 +59,19 @@ export function bootGeometry(sole=false){
   const rings=[[-.13,.058,.075],[-.09,.071,.125],[.015,.076,.115],[.095,.084,.063],[.19,.07,.045],[.215,.035,.035]];
   const section=[[-1,0],[-1,.28],[-.72,.85],[0,1],[.72,.85],[1,.28],[1,0],[0,0]];
   for(const [z,w,h]of rings)for(const [x,y]of section)positions.push(x*w,(sole?y*.018:y*h)-.055,z);
+  for(let r=0;r<rings.length-1;r++)for(let i=0;i<8;i++){
+    const a=r*8+i,b=r*8+(i+1)%8,c=a+8,d=b+8;indices.push(a,d,b,a,c,d);
+  }
+  for(let i=1;i<7;i++){indices.push(0,i,i+1);const end=(rings.length-1)*8;indices.push(end,end+i+1,end+i);}
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));g.setIndex(indices);g.computeVertexNormals();return g;
+}
+
+// A broad knuckle plane, tapered wrist and shallow palm replace the round mitten.
+// Finger hinges live on the rig so the same hand can open in guard and close to strike.
+export function palmGeometry(){
+  const positions=[],indices=[],section=[[-1,-.6],[-.72,-1],[.72,-1],[1,-.6],[1,.6],[.72,1],[-.72,1],[-1,.6]];
+  const rings=[[-.042,.034,.022],[-.014,.048,.026],[.028,.048,.023],[.045,.040,.020]];
+  for(const [y,w,d] of rings)for(const [x,z] of section)positions.push(x*w,y,z*d);
   for(let r=0;r<rings.length-1;r++)for(let i=0;i<8;i++){
     const a=r*8+i,b=r*8+(i+1)%8,c=a+8,d=b+8;indices.push(a,d,b,a,c,d);
   }

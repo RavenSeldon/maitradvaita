@@ -1,0 +1,60 @@
+import assert from 'node:assert/strict';
+import {mkdir} from 'node:fs/promises';
+const {chromium,webkit}=await import(process.env.PLAYWRIGHT_MODULE||'/Users/theda/Root/stillpoint-chess/node_modules/playwright/index.mjs');
+const origin=process.env.PALACE_ORIGIN||'http://127.0.0.1:4392';
+const shots='/private/tmp/dojo-refined-review';await mkdir(shots,{recursive:true});
+for(const [name,engine] of Object.entries({chromium,webkit})){
+ const browser=await engine.launch();
+ try{
+  const page=await browser.newPage({viewport:{width:390,height:844},deviceScaleFactor:2,hasTouch:true,isMobile:true});
+  const errors=[];page.on('pageerror',e=>errors.push(e.message));
+  page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
+  await page.addInitScript(()=>localStorage.setItem('palace-welcomed-v1','yes'));
+  // Read actual deformed geometry against the real combat camera. This hook is
+  // injected only by the test; there is no debug surface in the shipped app.
+  await page.route('**/src/app/dojo-three.js',async route=>{
+   const response=await route.fetch(),source=await response.text();
+   const hook=`window.dojoReview=()=>{
+    const bounds={minX:Infinity,maxX:-Infinity,minY:Infinity,maxY:-Infinity},v=new THREE.Vector3();
+    scene.updateMatrixWorld(true);camera.updateMatrixWorld(true);
+    for(const rig of [player,rival])if(rig.root.visible)rig.root.traverse(o=>{
+      if(!o.isMesh)return;
+      for(let i=0;i<o.geometry.attributes.position.count;i++){
+       o.getVertexPosition(i,v);v.applyMatrix4(o.matrixWorld).project(camera);
+       bounds.minX=Math.min(bounds.minX,v.x);bounds.maxX=Math.max(bounds.maxX,v.x);
+       bounds.minY=Math.min(bounds.minY,v.y);bounds.maxY=Math.max(bounds.maxY,v.y);
+      }
+    });
+    return {...bounds,pixels:renderer.getPixelRatio(),shadow:key.shadow.mapSize.x};
+   };renderer.render(scene,camera);`;
+   assert(source.includes('renderer.render(scene,camera);'));await route.fulfill({response,body:source.replace('renderer.render(scene,camera);',hook)});
+  });
+  await page.goto(origin+'/#/node/motif-stillpoint-dojo');
+  await page.waitForFunction(()=>document.querySelector('.dojo-stage')?.dataset.skyline==='ready');
+  await page.locator('[data-dojo-pace]').selectOption('step');await page.locator('[data-dojo-begin]').click();
+  const check=async label=>{
+   const b=await page.evaluate(()=>dojoReview());
+   assert(b.minX>-.98&&b.maxX<.98&&b.minY>-.98&&b.maxY<.98,`${name} ${label}: complete fighters fit ${JSON.stringify(b)}`);
+   assert.equal(b.pixels,1.5);assert.equal(b.shadow,1024);
+   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+   const cue=await page.locator('.dojo-cue').boundingBox(),stage=await page.locator('.dojo-stage').boundingBox();
+   assert(cue&&stage);
+   assert(cue.y+cue.height<=stage.y+1||cue.y>=stage.y+stage.height-1,'timing cue must not cover the fighters or floor');
+   assert(cue.y>=0&&cue.y+cue.height<=await page.evaluate(()=>innerHeight),'cue stays visible at every tested size');
+  };
+  await check('separated stance');
+  for(let i=0;i<100;i++){
+   const read=await page.locator('[data-dojo-readout]').textContent(),wind=read.match(/Wind-up: ([\d.]+)s/);
+   if(wind&&Number(wind[1])<=.22)break;
+   await page.locator('[data-dojo-beat]').click();
+  }
+  for(const [width,height,label]of [[390,844,'phone'],[320,568,'small-phone'],[844,390,'landscape'],[1440,1000,'desktop']]){
+   await page.setViewportSize({width,height});await page.waitForTimeout(100);await check(label);
+   if(name==='chromium'){
+    await page.locator('.dojo-stage').screenshot({path:`${shots}/${label}-scene.png`});
+    if(label==='phone')await page.screenshot({path:`${shots}/phone-controls.png`});
+   }
+  }
+  assert.deepEqual(errors,[]);console.log(`PASS ${name}: separated/close combat fits all four layouts at capped 1.5 DPR; ${shots}`);
+ }finally{await browser.close();}
+}

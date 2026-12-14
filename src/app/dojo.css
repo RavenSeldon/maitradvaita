@@ -109,8 +109,9 @@ body.dojo-active:has(.dojo[data-phase=playing]) .dojo-page,body.dojo-active:has(
  .dojo[data-phase=playing] .dojo-floor,.dojo[data-phase=paused] .dojo-floor { display:grid; grid-template-columns:minmax(0,1fr) 260px; gap:6px 12px; align-items:start; }
  .dojo-hud { grid-column:1/-1; padding:8px 4px; }
  .dojo-lineup { grid-column:1; margin:0; }
- .dojo-stage { grid-column:1; grid-row:3/6; }
- .dojo-canvas { aspect-ratio:1000/650; max-height:calc(100svh - 150px); object-fit:contain; }
+ .dojo-stage { grid-column:1; grid-row:4/7; }
+ .dojo-cue { grid-column:1; grid-row:3; }
+ .dojo-canvas { aspect-ratio:1000/650; max-height:calc(100svh - 190px); object-fit:contain; }
  .dojo-controls { grid-column:2; grid-row:2/4; grid-template-columns:140px minmax(0,1fr); padding:0; }
  .dojo-transport { grid-column:2; grid-row:4; margin:0; }
  .dojo-transport button { padding:8px 6px; font-size:9px; }
@@ -133,10 +134,10 @@ body.dojo-active:has(.dojo[data-phase=playing]) .dojo-page,body.dojo-active:has(
    Entering landscape play must not briefly scale a wide lobby canvas down to 155px. */
 .dojo-webgl { aspect-ratio:1000/650; }
 @media(max-width:600px), (max-width:900px) and (min-height:501px) {
- .dojo-webgl { aspect-ratio:5/4; }
+ .dojo-webgl { aspect-ratio:20/19; }
 }
 @media(max-height:500px) and (min-width:600px) and (max-width:900px) {
- .dojo-webgl { aspect-ratio:1000/650; max-height:calc(100svh - 150px); }
+ .dojo-webgl { aspect-ratio:1000/650; max-height:calc(100svh - 190px); }
 }
 
 /* Footwork stays within the existing 92px control row on small phones. */
@@ -150,10 +151,10 @@ body.dojo-active:has(.dojo[data-phase=playing]) .dojo-page,body.dojo-active:has(
 .dojo-stick[aria-disabled=true] { opacity:.45; cursor:default; }
 .dojo-footwork-choice { display:block; margin-top:16px; font:11px/1.5 var(--hud); color:#b8c9c4; }
 .dojo-footwork-choice select { display:block; width:100%; min-height:44px; margin-top:6px; background:#0c1b21; color:#d8e5df; border:1px solid #718f9366; padding:8px; }
-.dojo-cue { position:absolute; bottom:10px; left:50%; transform:translateX(-50%); width:max-content; max-width:calc(100% - 20px); padding:6px 12px; text-align:center; background:#041119e6; border:1px solid #9ac8c044; border-radius:3px; pointer-events:none; color:#b5d4d5; }
+.dojo-cue { position:relative; display:grid; grid-template-columns:auto 1fr; column-gap:12px; align-items:center; margin-top:6px; padding:6px 10px; text-align:center; background:#041119e6; border:1px solid #9ac8c044; border-radius:3px; pointer-events:none; color:#b5d4d5; }
 .dojo-cue>span { display:block; font:10px/1.4 var(--hud); letter-spacing:.14em; }
-.dojo-cue>small { display:block; font:9px/1.5 var(--hud); margin-top:2px; }
-.dojo-cue>i { display:block; height:2px; margin-top:5px; overflow:hidden; background:#c6d7d014; }
+.dojo-cue>small { display:block; font:9px/1.5 var(--hud); text-align:right; }
+.dojo-cue>i { display:block; grid-column:1/-1; height:2px; margin-top:5px; overflow:hidden; background:#c6d7d014; }
 .dojo-cue b { display:block; height:100%; background:currentColor; transform-origin:left; }
 .dojo-cue[data-tone=windup] { color:#ffb29f; border-color:#dc786c88; }
 .dojo-cue[data-tone=near] { color:#fff8df; border-color:#ffefd7; }

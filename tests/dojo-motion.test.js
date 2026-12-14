@@ -146,7 +146,9 @@ test('fast lateral and backward dodges cannot stretch ankles beyond the stance',
   const move=createFootwork();for(let i=0;i<50;i++){
    const t=Math.min(i,14)*.16,x=dx*t,z=dz*t,dodge=i<15;
    const feet=move({time:i/60,x,z,heading:0,scale:1.15,dodge});
-   assert(feet.every(f=>Math.hypot(f.x-x,f.z-z)/1.15<=(dodge?.58:.48)+1e-9));
+   const limit=dodge?.58:.48+.10*Math.exp(-10*(i-14)/60);
+   assert(feet.every(f=>Math.hypot(f.x-x,f.z-z)/1.15<=limit+1e-9));
+   if(i>=33)assert(feet.every(f=>Math.hypot(f.x-x,f.z-z)/1.15<.485));
   }
  }
 });
@@ -193,4 +195,235 @@ test('travel follows opposing foot contact, settles at rest and freezes with bou
  assert(Object.values(pose).every(n=>Math.abs(n)<1e-6),'stop returns to guard without a new gait cycle');
  assert(Object.values(flow({time:3,feet,moving:1,reduced:true})).every(n=>n===0));
  assert(Object.values(flow({time:0,feet,moving:1})).every(n=>n===0));
+});
+
+
+test('garment follow-through trails a turn, freezes on pause and settles after release',async()=>{
+ const {createClothFlow}=await import('../src/app/dojo-motion.js');const flow=createClothFlow();
+ flow({time:0});const turn=flow({time:.1,turn:.2,pitch:.12});
+ assert(turn.turn>0&&turn.turn<.2);assert(turn.pitch>0&&turn.pitch<.12);
+ for(let i=0;i<10;i++)assert.deepEqual(flow({time:.1,turn:-.2}),turn);
+ const release=flow({time:.2});assert(release.turn>0&&release.turn<turn.turn);
+ let settled;for(let i=3;i<=80;i++)settled=flow({time:i/10});
+ assert(Math.abs(settled.turn)<1e-8);
+ assert.deepEqual(flow({time:0}),{pitch:0,turn:0,roll:0});
+ flow({time:.1,pitch:.2,turn:.2});assert.deepEqual(flow({time:.2,reduced:true}),{pitch:0,turn:0,roll:0});
+});
+
+
+test('strike weight leads the final hand extension and stays continuous through contact',async()=>{
+ const {strikeWeight}=await import('../src/app/dojo-motion.js');
+ const kata={stage:0,windup:.2,active:.18,recovery:.2};
+ assert(strikeWeight({...kata,elapsed:.1})>0);
+ assert.equal(strikePose({...kata,elapsed:.1}).reach,0);
+ assert(Math.abs(strikeWeight({...kata,elapsed:.2-1e-6})-strikeWeight({...kata,elapsed:.2}))<1e-5);
+ for(let i=0;i<=100;i++){const w=strikeWeight({...kata,elapsed:i/100});assert(w>=0&&w<=1);}
+ assert.equal(strikeWeight(null),0);assert.equal(strikeWeight({...kata,elapsed:1}),0);
+});
+
+test('strike has readable anticipation and a continuous ninety-millisecond contact hold',()=>{
+ for(const windup of [.12,.15,.66,.82]){
+  const sample=elapsed=>strikePose({elapsed,windup,active:.18,recovery:.2});
+  if(windup>.15){assert.equal(sample(.06).coil,1);assert.equal(sample(windup-.09).coil,1);}
+  for(const offset of [0,.016,.033,.066,.089])assert.deepEqual(sample(windup+offset),{coil:-.2,reach:1});
+  for(const boundary of [windup-.08,windup,windup+.09,windup+.18,windup+.38]){
+   const left=sample(boundary-1e-7),right=sample(boundary+1e-7);
+   assert(Math.abs(left.reach-right.reach)<1e-5);assert(Math.abs(left.coil-right.coil)<1e-5);
+  }
+ }
+});
+
+test('actual rig reaches the same contact key at 30, 60 and 120 fps, then keeps the other hand recovering',async()=>{
+ const {createDojoFighter}=await import('../src/app/dojo-rig.js');
+ const {Scene,Vector3}=await import('../xi/vendor/three.min.js');
+ const snapshots=[];
+ for(const fps of [30,60,120]){
+  const rig=createDojoFighter(new Scene());rig.update({time:0});
+  const kata={stage:0,hand:-1,windup:.12,active:.18,recovery:.2};
+  for(let i=1;i/fps<.12;i++)rig.update({time:i/fps,kata:{...kata,elapsed:i/fps}});
+  rig.update({time:.12,kata:{...kata,elapsed:.12}});rig.root.updateMatrixWorld(true);
+  const fists=[];rig.root.traverse(o=>{if(o.name==='wrapped fist')fists.push(o);});
+  snapshots.push(fists.map(f=>f.getWorldPosition(new Vector3()).toArray()));
+  const before=fists[0].position.clone();
+  rig.update({time:.12+1/fps,kata:{...kata,hand:1,elapsed:.12}});
+  assert(fists[0].position.distanceTo(before)<.20,'previous hand continues its return instead of teleporting to guard');
+  const held=fists.map(f=>f.position.toArray());
+  rig.update({time:.12+1/fps,kata:{...kata,hand:1,elapsed:.3}});
+  assert.deepEqual(fists.map(f=>f.position.toArray()),held,'paused repaint cannot advance an authored key');
+ }
+ for(const s of snapshots.slice(1))for(let hand=0;hand<2;hand++)for(let axis=0;axis<3;axis++)
+  assert(Math.abs(s[hand][axis]-snapshots[0][hand][axis])<1e-9,'contact pose must not lag at a different frame rate');
+});
+
+test('a counter unwinds the dodge lean while the previous landing remains continuous and pauseable',async()=>{
+ const {createDojoFighter}=await import('../src/app/dojo-rig.js');const {Scene}=await import('../xi/vendor/three.min.js');
+ const counter=createDojoFighter(new Scene()),landing=createDojoFighter(new Scene());let previous=null,maxStep=0;
+ for(let i=0;i<=30;i++){
+  const time=i/60,base={time,dash:i<14?{t:time,x:1,z:0}:null};
+  landing.update(base);counter.update({...base,kata:i>=25?{stage:0,hand:-1,elapsed:.12+(i-25)/60,windup:.12,active:.18,recovery:.2}:null});
+  const chest=counter.root.getObjectByName('chest');
+  if(previous!==null)maxStep=Math.max(maxStep,Math.abs(chest.rotation.z-previous));previous=chest.rotation.z;
+  if(i===28)assert(chest.rotation.z>landing.root.getObjectByName('chest').rotation.z,'the counter gradually releases lateral landing lean');
+ }
+ assert(maxStep<.12,'dodge-to-counter shoulder transition must not pop');
+ counter.root.updateMatrixWorld(true);const held=[];counter.root.traverse(o=>held.push(o.matrixWorld.elements.slice()));
+ counter.update({time:.5});counter.root.updateMatrixWorld(true);const paused=[];counter.root.traverse(o=>paused.push(o.matrixWorld.elements.slice()));
+ assert.deepEqual(paused,held,'all articulated parts stay fixed while paused');
+});
+
+
+test('support load transfers through toe-off rather than jumping on the planted flag',async()=>{
+ const {createWeightShift}=await import('../src/app/dojo-motion.js');const shift=createWeightShift();
+ const feet=[{x:-.18,z:.24,planted:true,swing:0},{x:.18,z:-.24,planted:true,swing:0}];
+ shift({time:0,x:0,z:0,heading:0,feet});
+ const toeOff=shift({time:.02,x:0,z:0,heading:0,feet:[{...feet[0],planted:false},feet[1]]});
+ assert(Math.abs(toeOff.x)<1e-12,'lifting begins before weight leaves the trailing toe');
+ let loaded;
+ for(let i=2;i<=12;i++)loaded=shift({time:i*.02,x:0,z:0,heading:0,feet:[{...feet[0],planted:false,swing:i/24},feet[1]]});
+ assert(loaded.x>.04,'mid-step loads the planted leg');
+ const frozen=shift({time:.24,x:0,z:0,heading:0,feet});assert.deepEqual(frozen,loaded,'paused repaint does not transfer support');
+ let settled;for(let i=13;i<=100;i++)settled=shift({time:i*.02,x:0,z:0,heading:0,feet});
+ assert(Math.abs(settled.x)<1e-8&&settled.drop<1e-8);
+});
+
+test('a landing counter retains knee load and rises smoothly into recovery',async()=>{
+ const {createDojoFighter}=await import('../src/app/dojo-rig.js');const {Scene}=await import('../xi/vendor/three.min.js');
+ for(const fps of [30,60,120]){
+  const rig=createDojoFighter(new Scene());let previous=null,peakVelocity=0,peakDrop=0;
+  for(let i=0;i<=fps;i++){
+   const time=i/fps,attack=time>=1/3&&time<.83;
+   rig.root.position.x=Math.min(time,.24)*4;
+   rig.update({time,speed:time<.24?4:0,dash:time<.24?{t:time,x:1,z:0}:null,kata:attack?{stage:0,hand:-1,elapsed:.12+time-1/3,windup:.12,active:.18,recovery:.2}:null});
+   const body=rig.root.getObjectByName('body');
+   if(previous!==null&&time>=1/3&&time<.46){peakVelocity=Math.max(peakVelocity,(body.position.y-previous)*fps);peakDrop=Math.max(peakDrop,(previous-body.position.y)*fps);}
+   if(Math.abs(time-1/3)<1e-8)assert(body.position.y<.80,'counter begins from the compressed landing');
+   previous=body.position.y;
+  }
+  assert(peakVelocity<.8,`counter must not snap upright at ${fps} fps: ${peakVelocity}`);
+  assert(peakDrop<.8,`hip drive must blend into the landing at ${fps} fps: ${peakDrop}`);
+  assert(previous>.88,'stance recovers after the action');
+ }
+});
+
+test('footwork opens toward travel before drawing the trailing foot through',()=>{
+ for(const heading of [0,Math.PI/2,-Math.PI+.03])for(const [side,forward,expected] of [[1,0,1],[-1,0,0],[0,1,0],[0,-1,1]]){
+  const move=createFootwork();move({time:0,x:0,z:0,heading});let opening=-1;
+  for(let i=1;i<40;i++){
+   const x=(side*Math.cos(heading)+forward*Math.sin(heading))*i*.025;
+   const z=(-side*Math.sin(heading)+forward*Math.cos(heading))*i*.025;
+   const feet=move({time:i/60,x,z,heading});opening=feet.findIndex(f=>!f.planted);
+   assert(feet.some(f=>f.planted),'the other foot supports the opening');if(opening>=0)break;
+  }
+  assert.equal(opening,expected,'opening foot follows travel even after turning');
+ }
+});
+
+test('knees follow toe heading while preserving both leg lengths',()=>{
+ const hip=[0,.9,0],foot=[0,.075,0];
+ for(const yaw of [-1.2,-.6,0,.6,1.2]){
+  const pole=[Math.sin(yaw),0,Math.cos(yaw)],knee=solveKnee(hip,foot,.49,pole);
+  assert(Math.abs(Math.hypot(...knee.map((n,i)=>n-hip[i]))-.49)<1e-10);
+  assert(Math.abs(Math.hypot(...knee.map((n,i)=>n-foot[i]))-.49)<1e-10);
+  assert(Math.abs(Math.atan2(knee[0],knee[2])-yaw)<1e-10,'patella follows the planted toe');
+ }
+});
+
+test('a step leaves and returns to the floor without a vertical velocity pop',()=>{
+ const move=createFootwork();move({time:0,x:0,z:0,heading:0});let time=0,feet,index;
+ for(let i=1;i<40;i++){
+  time=i/60;feet=move({time,x:i*.025,z:0,heading:0});index=feet.findIndex(f=>!f.planted);if(index>=0)break;
+ }
+ assert(index>=0);const x=time*1.5,epsilon=1e-5;
+ const early=move({time:time+epsilon,x,z:0,heading:0})[index];
+ assert((early.y-.075)/epsilon<.01,'toe-off starts without a vertical kick');
+ const duration=epsilon/early.swing;
+ // Advance in small increments: the runtime deliberately caps long frame deltas.
+ for(let now=time+epsilon+.01;now<time+duration-epsilon;now+=.01)move({time:now,x,z:0,heading:0});
+ const sample=move({time:time+duration-epsilon,x,z:0,heading:0})[index];
+ assert((sample.y-.075)/epsilon<.01,'touchdown eases into the ground');
+});
+
+
+test('torso unwinds after the hand without changing contact or extending recovery',async()=>{
+ const {strikeTorsoReach}=await import('../src/app/dojo-motion.js');
+ const base={stage:0,hand:-1,windup:.12,active:.18,recovery:.2};
+ const pose=t=>({...base,elapsed:t});
+ assert.equal(strikeTorsoReach(null),0);
+ for(const t of [0,.06,.12,.21,.30,.50,.60])assert.equal(strikeTorsoReach(pose(t)),strikePose(pose(t)).reach);
+ for(const t of [.34,.38,.44])assert(strikeTorsoReach(pose(t))>strikePose(pose(t)).reach,'ribs keep rotating as the hand folds back');
+ for(const t of [.30,.50])assert(Math.abs(strikeTorsoReach(pose(t-1e-6))-strikeTorsoReach(pose(t+1e-6)))<1e-5);
+ let previous=.82;for(let i=0;i<=100;i++){const reach=strikeTorsoReach(pose(.3+.2*i/100));assert(reach<=previous+1e-10);assert(reach-strikePose(pose(.3+.2*i/100)).reach<.13,'torso delay stays bounded');previous=reach;}
+ for(const t of [.12,.34,.44])assert.equal(strikeTorsoReach({...pose(t),stage:2}),strikePose({...pose(t),stage:2}).reach,'kick choreography remains unchanged');
+});
+
+
+test('interrupted recovery settles without a torso pop at 30, 60 and 120 fps',async()=>{
+ const {createDojoFighter}=await import('../src/app/dojo-rig.js');
+ const {Scene}=await import('../xi/vendor/three.min.js');
+ for(const fps of [30,60,120])for(const phase of [.25,.5,.75])for(const mode of ['guard','dodge','offhand']){
+  const rig=createDojoFighter(new Scene()),chest=rig.root.getObjectByName('chest');
+  const cut=.3+.2*phase;let previous=null,maxVelocity=0;
+  for(let i=0;i<=Math.ceil((cut+.4)*fps);i++){
+   const time=i/fps,interrupted=time>=cut;
+   const kata=!interrupted?{stage:0,hand:-1,elapsed:time,windup:.12,active:.18,recovery:.2}:mode==='offhand'?{stage:0,hand:1,elapsed:time-cut,windup:.12,active:.18,recovery:.2}:null;
+   rig.update({time,kata,guard:interrupted&&mode==='guard',dash:interrupted&&mode==='dodge'&&time<cut+.18?{x:1,z:0,t:time-cut}:null});
+   // Measure the hand-off, before a new off-hand punch begins its fast extension.
+   if(interrupted&&time<cut+.05&&previous!==null)maxVelocity=Math.max(maxVelocity,Math.abs(chest.rotation.y-previous)*fps);
+   previous=chest.rotation.y;assert(Number.isFinite(previous));
+  }
+  assert(maxVelocity<8,`${mode} recovery must stay continuous at ${fps} fps: ${maxVelocity}`);
+  rig.root.updateMatrixWorld(true);const frozen=chest.matrixWorld.elements.slice();
+  rig.update({time:Math.ceil((cut+.4)*fps)/fps});rig.root.updateMatrixWorld(true);assert.deepEqual(chest.matrixWorld.elements,frozen);
+ }
+});
+
+
+test('dodge landing settles planted feet without a frame-rate dependent inward snap',()=>{
+ for(const fps of [30,60,120])for(const [dx,dz] of [[1,0],[-1,0],[0,1],[0,-1]]){
+  const move=createFootwork(),dt=1/fps;let previous,contacts=0;
+  for(let i=0;i<=fps*1.2;i++){
+   const time=i/fps,distance=Math.min(time,14/60)*9.6,x=dx*distance,z=dz*distance;
+   const input={time,x,z,heading:0,scale:1.15,dodge:time<14/60},feet=move(input);
+   assert(feet.some(f=>f.planted),'retain a supporting foot throughout landing');
+   if(previous&&time>=14/60){
+    const bodyTravel=Math.hypot(x-previous.x,z-previous.z);
+    feet.forEach((f,j)=>{
+     const old=previous.feet[j];if(!f.planted||!old.planted)return;
+     contacts++;
+     const slide=Math.hypot(f.x-old.x,f.z-old.z);
+     assert(slide<=bodyTravel+1.5*dt+1e-9,`${fps}fps support foot snapped inward`);
+    });
+    assert.deepEqual(move(input),feet,'paused landing cannot advance its stance settling');
+   }
+   previous={feet,x,z};
+  }
+  assert(contacts>0,'exercise planted contact frames');
+  assert(previous.feet.every(f=>f.planted),'finish back in a grounded stance');
+  const reset=move({time:0,x:0,z:0,heading:0});
+  assert(reset.every(f=>f.planted&&Math.hypot(f.x,f.z)<.48),'new round clears widened stance');
+ }
+});
+
+test('a dodge feeds the counter wind-up before contact while the knees retain load',async()=>{
+ const {createDojoFighter}=await import('../src/app/dojo-rig.js');const {Scene}=await import('../xi/vendor/three.min.js');
+ for(const fps of [30,60,120])for(const side of [-1,1]){
+  const counter=createDojoFighter(new Scene()),landing=createDojoFighter(new Scene());
+  let previous,peakVelocity=0,sampled=false;
+  for(let i=0;i<=fps*.6;i++){
+   const time=i/fps,elapsed=time-7/30;
+   const base={time,dash:elapsed<0?{t:time,x:side,z:0}:null};
+   const input={...base,kata:elapsed>=0?{stage:0,hand:-1,elapsed,windup:.12,active:.18,recovery:.2}:null};
+   counter.update(input);landing.update(base);
+   const chest=counter.root.getObjectByName('chest'),body=counter.root.getObjectByName('body');
+   if(previous!==undefined&&elapsed>=0&&elapsed<.25)peakVelocity=Math.max(peakVelocity,Math.abs(chest.rotation.z-previous)*fps);
+   if(Math.abs(elapsed-.1)<1e-8){
+    sampled=true;
+    assert((chest.rotation.z-landing.root.getObjectByName('chest').rotation.z)*side>.025,'ribs must start unwinding before impact');
+    assert(body.position.y<.82,'wind-up keeps the landing loaded through the knees');
+    const held=chest.rotation.toArray();counter.update(input);assert.deepEqual(chest.rotation.toArray(),held,'pause freezes the counter wind-up');
+   }
+   previous=chest.rotation.z;
+  }
+  assert(sampled);assert(peakVelocity<1.6,`${fps}fps counter uncoil pops: ${peakVelocity}`);
+ }
 });

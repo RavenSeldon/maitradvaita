@@ -6,6 +6,7 @@ await mkdir('/private/tmp/dojo-pose-review',{recursive:true});
 const browser=await chromium.launch();
 try{
  const page=await browser.newPage({viewport:{width:1050,height:780}}),errors=[];page.on('pageerror',e=>errors.push(e.message));
+  page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
  await page.goto(origin+'/#/reading');
  await page.setContent('<style>body{margin:0;background:#070d19}canvas{display:block}.label{position:absolute;color:#b7e5e2;font:12px monospace;padding:16px;letter-spacing:2px}</style>');
  const stats=await page.evaluate(async()=>{

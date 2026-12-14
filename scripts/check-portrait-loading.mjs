@@ -17,7 +17,14 @@ for(const[name,engine]of Object.entries({chromium,webkit})){
   await wheel.locator('[data-wheel-choice]').selectOption({label:'Hisoka'});
   const selected=wheel.locator('[data-wheel-position=active]');await page.waitForFunction(()=>document.querySelector('.cosmos-intro [data-wheel-position=active]')?.dataset.portraitState==='loading');
   assert.equal(await selected.getAttribute('aria-busy'),'true');assert((await selected.textContent()).includes('Hisoka'));
-  const before=await selected.boundingBox();release();await selected.locator('img').evaluate(i=>i.decode());
+  const before=await selected.boundingBox();
+  await wheel.locator('[data-portrait-enlarge]').click();const pending=wheel.locator('.portrait-focus-art');
+  assert.equal(await pending.getAttribute('data-portrait-state'),'loading');
+  assert.equal(await pending.locator('[role=status]').textContent(),'Loading portrait…');
+  release();await pending.locator('img').evaluate(i=>i.decode());
+  await page.waitForFunction(()=>document.querySelector('.cosmos-intro .portrait-focus-art')?.dataset.portraitState==='ready');
+  assert.equal(await pending.locator('[role=status]').textContent(),'');await page.keyboard.press('Escape');
+  await selected.locator('img').evaluate(i=>i.decode());
   await page.waitForFunction(()=>document.querySelector('.cosmos-intro [data-wheel-position=active]')?.dataset.portraitState==='ready');
   const after=await selected.boundingBox();assert(Math.abs(before.height-after.height)<1,'loading cannot shift the portrait frame');
   await wheel.screenshot({path:`${shots}/${name}-hisoka.png`});
@@ -38,6 +45,11 @@ for(const[name,engine]of Object.entries({chromium,webkit})){
   const fw=failed.locator('.cosmos-intro .author-wheel');await fw.locator('[data-wheel-choice]').selectOption({label:'Enel'});
   await failed.waitForFunction(()=>document.querySelector('.cosmos-intro [data-wheel-position=active]')?.dataset.portraitState==='error');
   assert.equal(await fw.locator('[data-wheel-position=active]').getAttribute('aria-busy'),'false');
+  await fw.locator('[data-portrait-enlarge]').click();
+  await failed.waitForFunction(()=>document.querySelector('.cosmos-intro .portrait-focus-art')?.dataset.portraitState==='error');
+  assert((await fw.locator('.portrait-focus-state').textContent()).includes('Choose another star'));
+  await failed.keyboard.press('Home');await fw.locator('.portrait-focus-art img').evaluate(i=>i.decode());
+  await failed.keyboard.press('Escape');
   await fw.locator('[data-wheel-choice]').selectOption('0');await fw.locator('[data-wheel-position=active] img').evaluate(i=>i.decode());await failed.close();
   const first=await browser.newPage({viewport:{width:390,height:844},hasTouch:true,isMobile:true});
   await first.goto(origin);const threshold=first.locator('.threshold .author-wheel');await threshold.waitFor();

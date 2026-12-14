@@ -6,30 +6,37 @@ export function turnToward(current,target,dt){return current+Math.atan2(Math.sin
 // Feet remain in world space during contact. A short lifted step catches the stance
 // up with movement, including sideways and backward movement, rather than skating.
 export function createFootwork(){
-  let previous=null,feet=[];
-  return function update({time,x,z,heading,scale=1,reduced=false,dodge=false}){
+  let previous=null,feet=[],reachLimit=.48;
+  return function update({time,x,z,heading,scale=1,reduced=false,dodge=false,toeAngles=[0,0]}){
     const c=Math.cos(heading),s=Math.sin(heading);
-    const targets=[-1,1].map(side=>({x:x+(side*.18*c-side*.24*s)*scale,z:z+(-side*.18*s-side*.24*c)*scale,y:.075*scale,heading}));
+    const targets=[-1,1].map(side=>({x:x+(side*.18*c-side*.24*s)*scale,z:z+(-side*.18*s-side*.24*c)*scale,y:.075*scale,heading:heading+toeAngles[side<0?0:1]}));
     const dt=previous?Math.max(0,Math.min(.1,time-previous.time)):0;
     const reset=!previous||time<previous.time||Math.hypot(x-previous.x,z-previous.z)>1.8||reduced;
-    if(reset)feet=targets.map(p=>({...p,from:{...p},to:{...p},progress:1}));
+    if(reset){feet=targets.map(p=>({...p,from:{...p},to:{...p},progress:1}));reachLimit=dodge?.58:.48;}
     else if(dt>0){
       const vx=(x-previous.x)/dt,vz=(z-previous.z)/dt,speed=Math.hypot(vx,vz);
       for(const foot of feet){
-        if(foot.progress<1){foot.progress=Math.min(1,foot.progress+dt/foot.duration);const t=smooth(foot.progress);foot.x=foot.from.x+(foot.to.x-foot.from.x)*t;foot.z=foot.from.z+(foot.to.z-foot.from.z)*t;foot.y=.075*scale+Math.sin(Math.PI*foot.progress)*foot.lift*scale;foot.heading=foot.fromHeading+Math.atan2(Math.sin(foot.toHeading-foot.fromHeading),Math.cos(foot.toHeading-foot.fromHeading))*t;}
+        if(foot.progress<1){foot.progress=Math.min(1,foot.progress+dt/foot.duration);const t=smooth(foot.progress);foot.x=foot.from.x+(foot.to.x-foot.from.x)*t;foot.z=foot.from.z+(foot.to.z-foot.from.z)*t;foot.y=.075*scale+Math.sin(Math.PI*foot.progress)**2*foot.lift*scale;foot.heading=foot.fromHeading+Math.atan2(Math.sin(foot.toHeading-foot.fromHeading),Math.cos(foot.toHeading-foot.fromHeading))*t;}
       }
       const errors=feet.map((foot,i)=>Math.hypot(targets[i].x-foot.x,targets[i].z-foot.z));
-      const order=errors[0]>=errors[1]?[0,1]:[1,0];
+      // Open with the foot on the travel side, then bring the trailing foot
+      // underneath the hips. Error priority still catches a lagging support foot.
+      const travelLead=feet.map(foot=>(foot.x-x)*vx+(foot.z-z)*vz);
+      const first=Math.abs(errors[0]-errors[1])<.07*scale&&speed>.1
+        ?(travelLead[0]>=travelLead[1]?0:1):(errors[0]>=errors[1]?0:1);
+      const order=[first,1-first];
       for(const i of order){const foot=feet[i],other=feet[1-i];
         if(foot.progress===1&&errors[i]>(dodge?.14:speed>.1?.22:.12)*scale&&other.progress===1){
-          foot.from={x:foot.x,y:foot.y,z:foot.z};foot.to={...targets[i],x:targets[i].x+Math.max(-.16,Math.min(.16,vx*.035)),z:targets[i].z+Math.max(-.16,Math.min(.16,vz*.035))};foot.fromHeading=foot.heading;foot.toHeading=heading;foot.progress=0;foot.duration=dodge?.075:Math.max(.10,.17-speed*.012);foot.lift=dodge?.045:.105;
+          foot.from={x:foot.x,y:foot.y,z:foot.z};foot.to={...targets[i],x:targets[i].x+Math.max(-.16,Math.min(.16,vx*.035)),z:targets[i].z+Math.max(-.16,Math.min(.16,vz*.035))};foot.fromHeading=foot.heading;foot.toHeading=targets[i].heading;foot.progress=0;foot.duration=dodge?.075:Math.max(.10,.17-speed*.012);foot.lift=dodge?.045:.105;
         }
       }
     }
     // The dash can outrun a full walking stride. A low supporting skid keeps the
     // ankle within anatomical reach instead of stretching the knee behind the body.
+    // Let the widened dodge stance settle instead of snapping a planted ankle inward.
+    if(!reset&&dt>0)reachLimit=dodge?.58:damp(reachLimit,.48,dt,10);
     if(!reset&&dt>0)for(const foot of feet){
-      const dx=foot.x-x,dz=foot.z-z,distance=Math.hypot(dx,dz),reach=(dodge?.58:.48)*scale;
+      const dx=foot.x-x,dz=foot.z-z,distance=Math.hypot(dx,dz),reach=reachLimit*scale;
       if(distance>reach){foot.x=x+dx/distance*reach;foot.z=z+dz/distance*reach;}
     }
     previous={time,x,z};
@@ -37,20 +44,30 @@ export function createFootwork(){
   };
 }
 
-// Contact is the wind-up boundary, matching the simulation's instant of impact.
-// Follow-through keeps its weight into recovery instead of snapping to idle.
+// Contact-hold rhythm adapted from Baracus / Claude's offered timing kit
+// (660b1b5, 66c1e54). Codex keeps continuous transitions instead of stepped frames.
+// Contact still coincides with the simulation boundary; only presentation changes.
+export const STRIKE_CONTACT_HOLD = .09;
 export function strikePose({elapsed:t,windup:w,active:a,recovery:r}) {
   if(t<0 || t>=w+a+r)return {coil:0,reach:0};
-  if(t<w){const send=smooth((t-Math.max(0,w-.08))/Math.min(w,.08));return {coil:smooth(t/Math.max(.001,w-.08))*(1-send),reach:send};}
-  if(t<w+a){const follow=smooth((t-w)/a);return {coil:-.12*follow,reach:1-.28*follow};}
-  const settle=smooth((t-w-a)/r);return {coil:-.12*(1-settle),reach:.72*(1-settle)};
+  const sendTime=Math.min(w,.08),hold=w-sendTime;
+  if(t<w){
+    const send=smooth((t-hold)/Math.max(.001,sendTime));
+    return {coil:smooth(t/Math.max(.001,Math.min(.05,hold)))*(1-send)-.2*send,reach:send};
+  }
+  const contact=Math.min(STRIKE_CONTACT_HOLD,a*.75);
+  if(t<w+contact)return {coil:-.2,reach:1};
+  if(t<w+a){const follow=smooth((t-w-contact)/Math.max(.001,a-contact));return {coil:-.2+.08*follow,reach:1-.18*follow};}
+  const settle=smooth((t-w-a)/r);return {coil:-.12*(1-settle),reach:.82*(1-settle)};
 }
 
 // Equal-length two-bone IK with a forward pole, including lateral foot movement.
-export function solveKnee(hip,foot,length=.49) {
+export function solveKnee(hip,foot,length=.49,pole=[0,0,1]) {
   const delta=foot.map((n,i)=>n-hip[i]),distance=Math.max(.0001,Math.hypot(...delta));
   const axis=delta.map(n=>n/distance);
-  let pole=[0,0,1];if(Math.abs(axis[2])>.98)pole=[1,0,0];
+  // Follow the toe direction while keeping a stable bend plane near alignment.
+  const alignment=pole.reduce((sum,n,i)=>sum+n*axis[i],0);
+  if(Math.abs(alignment)>.98)pole=Math.abs(axis[0])<.9?[1,0,0]:[0,1,0];
   const dot=pole.reduce((sum,n,i)=>sum+n*axis[i],0),perpendicular=pole.map((n,i)=>n-dot*axis[i]);
   const size=Math.hypot(...perpendicular),bend=Math.sqrt(Math.max(0,length*length-distance*distance/4));
   return hip.map((n,i)=>(n+foot[i])/2+perpendicular[i]/size*bend);
@@ -59,23 +76,33 @@ export function solveKnee(hip,foot,length=.49) {
 // Shift the pelvis over the supporting leg; acceleration tilts the upper body, while
 // braking settles it back over the stance. All values come from simulation time.
 export function createWeightShift(){
-  let previous=null,velocity={x:0,z:0},pose={x:0,z:0,drop:0,pitch:0,roll:0,twist:0};
+  let previous=null,velocity={x:0,z:0},contacts=[],landedAt=-99,landingStrength=0,pose={x:0,z:0,drop:0,pitch:0,roll:0,twist:0};
   const clamp=(v,limit)=>Math.max(-limit,Math.min(limit,v));
   return ({time,x,z,heading,feet,reduced=false})=>{
     const reset=!previous||time<previous.time||Math.hypot(x-previous.x,z-previous.z)>1.8;
     const dt=reset?0:Math.max(0,Math.min(.1,time-previous.time));
-    if(reset||reduced){velocity={x:0,z:0};pose={x:0,z:0,drop:0,pitch:0,roll:0,twist:0};}
+    if(reset||reduced){velocity={x:0,z:0};contacts=feet.map(f=>f.planted);landedAt=-99;landingStrength=0;pose={x:0,z:0,drop:0,pitch:0,roll:0,twist:0};}
     else if(dt>0){
       const vx=clamp((x-previous.x)/dt,9),vz=clamp((z-previous.z)/dt,9);
       const ax=clamp((vx-velocity.x)/dt,28),az=clamp((vz-velocity.z)/dt,28);
-      velocity={x:vx,z:vz};
+      if(feet.some((foot,i)=>foot.planted&&contacts[i]===false)){
+        landedAt=time;landingStrength=Math.min(1,.2+Math.hypot(velocity.x,velocity.z)/4);
+      }
+      contacts=feet.map(f=>f.planted);velocity={x:vx,z:vz};
+      const landingAge=time-landedAt;
+      const landingLoad=smooth(landingAge/.055)*(1-smooth((landingAge-.055)/.165))*landingStrength;
       const c=Math.cos(heading),s=Math.sin(heading),side=vx*c-vz*s,forward=vx*s+vz*c;
       const sideA=ax*c-az*s,forwardA=ax*s+az*c;
-      const support=feet.filter(f=>f.planted),one=support.length===1?support[0]:null;
+      // Transfer load through toe-off and heel contact instead of switching
+      // the pelvis target abruptly when a planted boolean flips.
+      const loads=feet.map(f=>f.planted?1:f.swing===undefined?0:1-smooth(Math.min(f.swing,1-f.swing)/.22));
+      const total=Math.max(.001,loads.reduce((sum,n)=>sum+n,0));
+      const support=feet.reduce((point,f,i)=>({x:point.x+f.x*loads[i]/total,z:point.z+f.z*loads[i]/total}),{x:0,z:0});
+      const single=1-Math.min(...loads);
       const target={
-        x:clamp((one?one.x*.34:0)+side*.009,.10),
-        z:clamp((one?one.z*.26:0)+forward*.007,.09),
-        drop:Math.min(.065,Math.hypot(vx,vz)*.009+(one?.014:0)),
+        x:clamp(support.x*.34+side*.009,.10),
+        z:clamp(support.z*.26+forward*.007,.09),
+        drop:Math.min(.085,Math.hypot(vx,vz)*.009+single*.014+landingLoad*.035),
         pitch:clamp(forward*.018+forwardA*.0025,.14),
         roll:clamp(-side*.025-sideA*.003,.16),
         twist:clamp(-side*.018,.09),
@@ -136,6 +163,17 @@ export function createDodgeFlow(){
   };
 }
 
+// Ribs finish unwinding just after the hand returns. Contact and the end of
+// recovery stay exact; this adds no independent timer or change to hit windows.
+export function strikeTorsoReach(kata){
+  if(!kata)return 0;
+  const reach=strikePose(kata).reach;
+  if(!kata||kata.stage===2||!(kata.recovery>0))return reach;
+  const phase=(kata.elapsed-kata.windup-kata.active)/kata.recovery;
+  if(phase<=0||phase>=1)return reach;
+  return .82*(1-smooth(Math.pow(phase,1.25)));
+}
+
 // A soft inward return to the cheek, rather than retracing the outbound punch.
 // Zero at both recovery boundaries keeps contact and the next action unchanged.
 export function strikeReturnArc(kata){
@@ -170,4 +208,39 @@ export function createStrideFlow(){
 // Heel lift changes the ankle position, so both the shoe and leg IK agree.
 export function bootRollLift(angle){
   return .055*(Math.cos(angle)-1)+(angle>=0?.215:-.13)*Math.sin(angle);
+}
+
+// Garment hems trail the body's turn and settle through recovery. Driven only by
+// bout time: repainting a paused pose cannot move them, and Stillness removes sway.
+export function createClothFlow(){
+  let previous=null,pose={pitch:0,turn:0,roll:0};
+  return ({time,pitch=0,turn=0,roll=0,reduced=false})=>{
+    const reset=previous===null||time<previous,dt=reset?0:Math.max(0,Math.min(.1,time-previous));
+    if(reset||reduced)pose={pitch:0,turn:0,roll:0};
+    else if(dt>0){
+      for(const [key,target] of Object.entries({pitch,turn,roll}))pose[key]=damp(pose[key],Math.max(-.24,Math.min(.24,target)),dt,10);
+    }
+    previous=time;return {...pose};
+  };
+}
+
+// Hips begin committing before the hand's final extension. This affects only
+// presentation: the authored wind-up boundary still owns the instant of impact.
+export function strikeWeight(kata){
+  if(!kata||kata.elapsed<0)return 0;
+  if(kata.elapsed<kata.windup){
+    const lead=Math.min(.12,kata.windup);
+    return smooth((kata.elapsed-(kata.windup-lead))/Math.max(.001,lead));
+  }
+  return strikePose(kata).reach;
+}
+
+// Offset the ankle around a fixed toe (positive roll) or heel (negative roll).
+// Use YXZ rotation on the shoe: pitch first, then yaw. The knee follows the same
+// shifted ankle, so a planted rear-foot pivot cannot drag the toes across the mat.
+export function bootPivotOffset(baseYaw,yaw,roll){
+  const contactZ=roll>=0?.215:-.13;
+  const turnedZ=-.055*Math.sin(roll)+contactZ*Math.cos(roll);
+  return {x:Math.sin(baseYaw)*contactZ-Math.sin(yaw)*turnedZ,
+    y:bootRollLift(roll),z:Math.cos(baseYaw)*contactZ-Math.cos(yaw)*turnedZ};
 }
