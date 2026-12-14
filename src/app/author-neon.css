@@ -261,3 +261,18 @@ body.still .wheel-ready .author-star { transition:none; }
  .author-music-banner { border-image:none; }
  .wheel-ready .author-constellation-cast::before { border-color:CanvasText; box-shadow:none; }
 }
+
+/* A compact swipe cue and a single cyan trace on the selected constellation. */
+.author-wheel-hint { display:block; color:#9ce6ee; font:8px/1.4 var(--hud); letter-spacing:.1em; text-transform:uppercase; }
+@media(max-width:700px) {
+ .wheel-ready .author-star::after { content:''; position:absolute; pointer-events:none; left:20%; right:20%; top:153px; height:2px; opacity:0; background:linear-gradient(90deg,transparent,#84f3ff,transparent); box-shadow:0 0 8px #70dfff66; }
+}
+@media(max-width:700px) and (prefers-reduced-motion:no-preference) {
+ body:not(.still) .wheel-ready .author-star[data-wheel-position=active]::after { animation:constellation-trace 380ms ease-out both; }
+}
+@keyframes constellation-trace {
+ 0% { opacity:0; transform:translateX(-25%) scaleX(.25); }
+ 35% { opacity:.7; }
+ 100% { opacity:0; transform:translateX(25%) scaleX(1); }
+}
+@media(forced-colors:active) { .author-wheel-hint { color:CanvasText; } .wheel-ready .author-star::after { display:none; } }

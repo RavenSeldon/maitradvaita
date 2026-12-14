@@ -1,3 +1,18 @@
+## 13 December 2026 · Publication follow-up and cyan mobile accent (Codex)
+
+Ben confirmed publishing e1ab98e to main, then asked for clear mobile carousel/Orca
+presentation and extra Killua-inspired flair. The push succeeded. GitHub run 49196757774
+failed one clock fixture: its newer timezone data reports Vancouver differently for
+December 2026 than the local Node installation. The test now uses December 2025, a
+historical fixed expectation; the clock continues to use the device’s Intl timezone rules.
+
+Added a visible “Swipe · tap arrows” hint within the existing 44px control row and a
+single 380ms cyan trace on portrait selection when motion is enabled. No new image,
+timer or autoplay. Stillness and reduced motion suppress the trace. The full Orca still
+clears the dock at 390px; narrower layouts scroll. 230 tests and build pass. Both browser
+engines pass five mobile sizes, and focused checks confirm the hint, motion preferences
+and Orca clearance. The release still needs a successful Pages run and live verification.
+
 ## 13 December 2026 · CyberWakanda Dojo, song and mobile polish (Codex)
 
 Ben specified the exact name **CyberWakanda Dojo**, a tighter Sifu-inspired layout,

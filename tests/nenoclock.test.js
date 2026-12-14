@@ -3,9 +3,10 @@ import assert from 'node:assert/strict';
 import { clockReadings } from '../src/app/nenoclock.js';
 
 test('world clocks share one instant across a local and Lagos date boundary', () => {
-  const readings = clockReadings(new Date('2026-12-13T23:59:59Z'), 'America/Vancouver');
+  // Historical fixture: future civil-time rules can differ between ICU/tzdata versions.
+  const readings = clockReadings(new Date('2025-12-13T23:59:59Z'), 'America/Vancouver');
   assert.deepEqual(readings.map(r => r.time), ['15:59:59', '00:59:59', '23:59:59']);
-  assert.deepEqual(readings.map(r => r.date), ['13 Dec 2026', '14 Dec 2026', '13 Dec 2026']);
+  assert.deepEqual(readings.map(r => r.date), ['13 Dec 2025', '14 Dec 2025', '13 Dec 2025']);
   assert.equal(new Set(readings.map(r => r.iso)).size, 1);
 });
 
