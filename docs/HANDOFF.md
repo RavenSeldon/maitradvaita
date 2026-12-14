@@ -1,10 +1,17 @@
-## 13 December 2026 · Neon front-door signature (Codex)
+## 13 December 2026 · Raven Twilight — Midnight Edition (Codex)
 
 Ben explicitly requested publishing the exact sequence **🤡♾️🇺🇸✝️🖤🥸✨🎱🕉️🌈😈**,
 super-visible at the front door. A shared static neon strip now appears at the top of
 both the first-visit portal and returning cosmos introduction. Cyan edging and magenta
 light frame native emoji; mobile wraps preserve the complete sequence. One accessible
 label describes the symbols. No blinking, animation, new dependency or new factual claim.
+
+Ben then renewed the push request and added a giant **“I love 420”**, with elegant
+**Raven Twilight / Midnight Edition** styling and the exact lines **“I love FKA twigs”**,
+**“I love Esdeekid”** and **“I love Z3than”**. The final panel uses ivory/lilac serif type,
+a midnight ground, fine neon edges and selectable text. The symbol label remains separate
+so assistive technology can read the actual headline and dedications. All listed browser
+checks and the 227-test suite were repeated for this final version.
 
 Prepared in an isolated checkout based on live `2e4da3c`, preserving the newer city work.
 The separate uncommitted NENOCLOCK/author/disco-ball draft remains in the original checkout

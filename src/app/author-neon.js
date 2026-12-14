@@ -1,6 +1,11 @@
 // Ben’s explicitly requested front-door signature, 13 December 2026.
-// Decorative expression, with one readable accessibility label and no animation.
+// Personal expression; static, selectable type and one readable symbol label.
 export function authorNeon() {
   const symbols = ['🤡', '♾️', '🇺🇸', '✝️', '🖤', '🥸', '✨', '🎱', '🕉️', '🌈', '😈'];
-  return `<div class="author-neon" role="img" aria-label="Ben Amuwo’s symbols: clown, infinity, United States flag, cross, black heart, disguised face, sparkles, eight ball, Om, rainbow, smiling devil." translate="no"><div class="author-neon-symbols" aria-hidden="true">${symbols.map(symbol => `<span>${symbol}</span>`).join('')}</div></div>`;
+  return `<section class="author-neon" aria-label="Raven Twilight — Midnight Edition" translate="no">
+    <p class="author-neon-edition">Raven Twilight <span>Midnight Edition</span></p>
+    <div class="author-neon-symbols" role="img" aria-label="Ben Amuwo’s symbols: clown, infinity, United States flag, cross, black heart, disguised face, sparkles, eight ball, Om, rainbow, smiling devil.">${symbols.map(symbol => `<span aria-hidden="true">${symbol}</span>`).join('')}</div>
+    <p class="author-neon-statement">I love <span>420</span></p>
+    <div class="author-neon-dedications"><span>I love FKA twigs</span><span>I love Esdeekid</span><span>I love Z3than</span></div>
+  </section>`;
 }
