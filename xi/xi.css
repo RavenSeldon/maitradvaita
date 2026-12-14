@@ -221,3 +221,26 @@ body:not(.playing) .aura-arts { display: none; }
 /* A quiet doorway, outside the active play controls. */
 .rain-door{display:flex;align-items:center;justify-content:center;min-height:44px;color:#e9b9ce!important;font:12px/1.5 monospace;margin:8px auto;text-decoration:none;max-width:100%}.rain-door:focus-visible{outline:2px solid #8ee9ed;outline-offset:3px}
 .title{overflow-y:auto}.title-inner{max-height:calc(100svh - 2.4rem);overflow-y:auto}
+
+/* Midnight street: oxblood glass, silver type, clear controls. */
+@font-face{font-family:'Dune Rise';src:url('../public/fonts/Dune_Rise.ttf') format('truetype');font-display:swap}
+@font-face{font-family:'Fraunces';src:url('../public/fonts/Fraunces.ttf') format('truetype');font-weight:100 900;font-display:swap}
+:root{--glass:rgba(8,9,13,.88);--edge:#9e7f8a55;--rose:#c1a6af;--gold:#dbcdc0;--glow:0 1px 0 #b7c6ce19,0 5px 20px #0005}
+.title{background:linear-gradient(115deg,#030509c9,#0905097a 55%,#16060dbd)}
+.title-inner{background:linear-gradient(145deg,#101217ed,#06070bed);border-color:#81727d5c;box-shadow:0 28px 100px #0009;clip-path:polygon(0 0,96% 0,100% 5%,100% 100%,4% 100%,0 95%)}
+.title h1{font-family:'Dune Rise',sans-serif;font-size:clamp(4rem,17vw,7rem);line-height:1.4;background:none;color:#e6e2df;filter:none;letter-spacing:.08em;text-shadow:2px 0 #b7395638}
+.midnight-edition{font:10px/1.8 var(--mono);letter-spacing:.18em;color:#dd9bab;margin:0 0 20px}
+.title-sub{font:400 clamp(17px,3vw,21px)/1.55 'Fraunces',Georgia,serif;color:#d9d8d4}
+.title .eyebrow{font-size:9px;letter-spacing:.16em;color:#a9b8c3}
+.begin{background:#601c30;color:#fff1ed;border-color:#d58b9a;box-shadow:inset 0 1px 0 #ffcbd426;min-height:48px}
+.begin:hover,.begin:focus-visible{background:#872b43;outline:2px solid #e8dcd2;outline-offset:4px}
+.hud-threads,.hud-wheel,.hud-ase,.hud-pause{box-shadow:none;border-color:#ac8b9652;background:#07090dde}
+.camera-controls button,.camera-controls a,.aura-arts button{border-color:#916a7b88;background:#080b10e8;color:#e5d9dd;min-height:44px}
+.btn.big{border-radius:20% 4% 20% 4%;box-shadow:inset 0 1px 0 #b1c5d53b;background:#090b12e8;border-color:#a9bac36b}
+.btn.dash{background:linear-gradient(135deg,#21343ce8,#090b12f0);border-color:#8ebbc5b0}
+.hud-district strong{font-family:'Fraunces',Georgia,serif;text-shadow:0 2px 8px #000}
+#minimap{box-shadow:0 0 0 1px #c4a3af4d,0 8px 24px #0008;border-color:#c7b2bb80}
+@media(max-width:600px){.camera-controls{gap:4px}.camera-controls button,.camera-controls a{font-size:.52rem;padding:5px}.title-inner{padding:1.4rem 1rem}.midnight-edition{font-size:9px;letter-spacing:.12em}.hud-radio{top:calc(11.6rem + var(--safe-t))}.hud-job,body.driving .hud-job{top:calc(14.2rem + var(--safe-t))}}
+
+body.playing .awning-invite{top:calc(11.5rem + var(--safe-t))}
+@media(max-width:600px){body.playing .awning-invite{top:calc(10.8rem + var(--safe-t))}}

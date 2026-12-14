@@ -1,3 +1,40 @@
+## 13 December 2026 · ÌLÚ midnight vamp street (Codex)
+
+Ben rejected the blocky street presentation and asked for a Cyberpunk 2077 direction,
+Black punk flair, then “vamp.” The local `/xi/` street now uses continuous material
+shading for its architecture, seeded concrete/asphalt surfaces, restrained oxblood
+and silver lighting, recessed window bands, piers, canopies and setback service roofs.
+Four original, shared shop-sign plates add BLACK FREQUENCY, ÀṢẸ, BEN.MD and ỌJÀ.
+There is no copied game artwork and no claim of AAA visual fidelity.
+
+Cars have extruded side profiles, angled glazing, roof and pillar details, dark paint
+and narrow lights. Pedestrians now have capsule torsos and separate limbs instead of
+single boxes. The approved Black Raven Seldon avatar, silver crop, scarf, named joints
+and animation remain. The street renderer is also used by the Trial; shared avatar
+checks cover both. World layout, movement, collision rules, costs and saves remain.
+New details are instanced, vehicle geometry cached by type, surfaces procedural and
+local. Reflections use the existing small painted neon environment. Added geometry
+costs more than the old street: this is a visual improvement, not a performance claim.
+
+The entrance uses silver Dune Rise lettering (accented glyphs may fall back), Fraunces
+body text and mono subtitles, with a BLACK PUNK · SILVER EDGE · RED HOUR caption.
+Controls keep readable borders and restrained light. Fixed the camera-help/café-invite
+overlap after raising touch controls to 44px.
+
+Validation: 230 unit tests and build pass (existing data warnings). Existing city-3D
+regression passes movement, camera, pause, step/flare, both views, persisted threads,
+riding, Dojo stair, simultaneous mobile input, context loss and denied-WebGL fallback.
+Chromium/WebKit shared avatar checks pass street/Trial/lagoon and 320/390px controls.
+New `scripts/check-midnight-street.mjs` checks desktop bloom, phone fallback rendering,
+320px and landscape bounds, entrance, camera-help clearance and pause/resume.
+Desktop/mobile before-and-after captures were inspected. No physical S23 performance,
+sustained thermal or TalkBack result is claimed by this website pass.
+
+Preview: http://127.0.0.1:4392/xi/. Local only, no production push. Previous unpublished
+front-page and NIRVANA commits remain intact. Last verified production was 8e3e6dc.
+The earlier live check found a separate TLS hostname mismatch on www.maitradvaita.com;
+this pass does not change hosting or fix that certificate. Bare maitradvaita.com loaded.
+
 ## 13 December 2026 · SDZ crest and NIRVANA cyberdojo (Codex)
 
 Ben asked for a more polished SDZ presentation, then explicitly chose NIRVANA as the

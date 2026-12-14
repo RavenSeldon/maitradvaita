@@ -1,5 +1,6 @@
+import { createStreetSurfaces, createNightSigns } from './street-surfaces.js';
 import { createHero } from './3d/hero.js';
-import { createInk, createCelMaterial, createNightSky, createPost } from './3d/look.js';
+import { createNightSky, createPost, neonEnvironment } from './3d/look.js';
 // Original procedural city presentation. Physics, saves, vows and authorship stay in game.js.
 // Three.js r187 is vendored with its MIT license; no CDN or remote asset requests.
 import * as THREE from './vendor/three.min.js';
@@ -15,21 +16,23 @@ export function createThirdPerson({ canvas, city, reduced, coarse, onLost, decor
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, coarse ? 1.25 : 1.5));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.25;
+  renderer.toneMappingExposure = 1.05;
   const scene = new THREE.Scene(); scene.background = new THREE.Color('#010103');
-  scene.fog = new THREE.FogExp2('#070409', .008);
+  scene.fog = new THREE.FogExp2('#09080d', .012);
   const decoration = decorate?.({ scene, THREE });
   const camera = new THREE.PerspectiveCamera(coarse ? 67 : 61, 1, .08, 360);
-  scene.add(new THREE.HemisphereLight('#b7c9f2', '#26121a', 1.7));
-  const moonlight = new THREE.DirectionalLight('#d4d8ff', 2.5); moonlight.position.set(-25, 55, -30); scene.add(moonlight);
-  const rim = new THREE.DirectionalLight('#ff244e', 1.0); rim.position.set(20, 12, 20); scene.add(rim);
-  const ink = createInk(THREE);
-  const mat = color => createCelMaterial(THREE, { color, gradientMap: ink.ramp });
+  scene.add(new THREE.HemisphereLight('#a6b8d2', '#38222a', 1.65));
+  const moonlight = new THREE.DirectionalLight('#cad6e4', 2.25); moonlight.position.set(-25, 55, -30); scene.add(moonlight);
+  const rim = new THREE.DirectionalLight('#ee2446', .75); rim.position.set(20, 12, 20); scene.add(rim);
+  const surfaces = createStreetSurfaces(THREE);
+  const reflection = neonEnvironment(THREE);
+  surfaces.road.envMap = reflection; surfaces.road.envMapIntensity = .6;
+  const mat = (color, metalness = .12) => new THREE.MeshStandardMaterial({ color, roughness: .65, metalness });
   const glow = color => new THREE.MeshBasicMaterial({ color, toneMapped: false });
   const cube = new THREE.BoxGeometry(1, 1, 1), sphere = new THREE.SphereGeometry(1, 10, 8);
-  const metal = mat('#18202e', .7), red = glow('#ff2348'), gold = glow('#ffcb77'), white = glow('#c9f9ff');
+  const metal = mat('#333c48', .35), red = glow('#ff2348'), gold = glow('#ffcb77'), white = glow('#c9f9ff');
   const skin = mat('#713d28', .05), sole = mat('#03040a');
-  const boxes = [], buildings = [], windows = [], trims = [], paving = [], poles = [];
+  const boxes = [], buildings = [], windows = [], trims = [], paving = [], poles = [], structure = [], glazing = [];
   const dummy = new THREE.Object3D();
   function batch(items, material, parent = scene) {
     const mesh = new THREE.InstancedMesh(cube, material, Math.max(1, items.length)); mesh.count = items.length;
@@ -42,36 +45,65 @@ export function createThirdPerson({ canvas, city, reduced, coarse, onLost, decor
   function box(parent, material, x, y, z, w, h, d) {
     const mesh = new THREE.Mesh(cube, material); mesh.position.set(x, y, z); mesh.scale.set(w, h, d); parent.add(mesh); return mesh;
   }
-  const ground = box(scene, mat('#090c17', .05), N * TILE * S / 2, -.12, N * TILE * S / 2, 220, .2, 220);
+  const ground = box(scene, surfaces.road, N * TILE * S / 2, -.12, N * TILE * S / 2, 220, .2, 220);
   for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
     const tile = city.tiles[y * N + x];
     if (tile === T.ROAD || tile === T.BUILD) continue;
     paving.push({ x: (x + .5) * TILE * S, y: tile === T.WATER ? -.09 : .025, z: (y + .5) * TILE * S, w: TILE * S - .015, h: .08, d: TILE * S - .015,
-      c: tile === T.WATER ? '#061b25' : tile === T.PARK ? '#16251f' : tile === T.PLAZA ? '#29202c' : '#242637' });
+      c: tile === T.WATER ? '#06141b' : tile === T.PARK ? '#111c18' : tile === T.PLAZA ? '#23232a' : '#272a30' });
   }
   batch(paving, mat('#ffffff', .3));
   for (const b of city.buildings) {
     const x = (b.x0 + b.x1) * S / 2, z = (b.y0 + b.y1) * S / 2;
     const w = (b.x1 - b.x0) * S, d = (b.y1 - b.y0) * S, h = 2.2 + b.h * 3.4;
-    buildings.push({ x, y: h / 2, z, w, h, d, c: b.wall });
+    const facade = ['#66707c', '#68616a', '#666a6d', '#5e5260'][b.seed % 4];
+    buildings.push({ x, y: h / 2, z, w, h, d, c: facade });
     buildings.push({ x, y: h + .12, z, w: w + .13, h: .24, d: d + .13, c: '#26303d' });
     boxes.push({ min: { x: x - w / 2, y: 0, z: z - d / 2 }, max: { x: x + w / 2, y: h + .3, z: z + d / 2 } });
-    const c = b.roof === 'dojo' ? '#e5a181' : b.seed % 3 ? '#e7284c' : b.neon;
+    const c = b.roof === 'dojo' ? '#d8c6a3' : b.seed % 4 ? '#b72a42' : '#6babb6';
     for (const side of [-1, 1]) {
-      trims.push({ x: x + side * w / 2, y: h / 2, z: z - d / 2 - .02, w: .045, h, d: .04, c });
-      trims.push({ x, y: h - .16, z: z + side * (d / 2 + .02), w, h: .055, d: .04, c });
-      trims.push({ x: x + side * (w / 2 + .02), y: h - .16, z, w: .04, h: .055, d, c });
+      // Opaque piers and projecting floor bands give the windows actual depth.
+      for (let level = 1.4; level < h - .8; level += 1.7) {
+        structure.push({x, y:level-.45, z:z+side*(d/2+.07), w:w+.14, h:.15, d:.17});
+        structure.push({x:x+side*(w/2+.07), y:level-.45, z, w:.17, h:.15, d:d+.14});
+        glazing.push({x, y:level, z:z+side*(d/2+.012), w:w-.3, h:.83, d:.025});
+        glazing.push({x:x+side*(w/2+.012), y:level, z, w:.025, h:.83, d:d-.3});
+      }
+      for (let wx = -.5*w+.2; wx < w/2; wx += 1.8) {
+        structure.push({x:x+wx,y:h/2,z:z+side*(d/2+.09),w:.12,h,d:.2});
+      }
+      for (let wz = -.5*d+.2; wz < d/2; wz += 1.8) {
+        structure.push({x:x+side*(w/2+.09),y:h/2,z:z+wz,w:.2,h,d:.12});
+      }
+      // A sheltered frontage, industrial shutters and a narrow red light line.
+      structure.push({x,y:.43,z:z+side*(d/2+.06),w,h:.8,d:.13});
+      structure.push({x,y:1.86,z:z+side*(d/2+.2),w:w+.2,h:.15,d:.42});
+      trims.push({x,y:1.77,z:z+side*(d/2+.405),w:w*.52,h:.035,d:.025,c});
+      for (let shutter = -.28; shutter <= .3; shutter += .14) {
+        structure.push({x,y:1.18+shutter,z:z+side*(d/2+.045),w:w*.45,h:.045,d:.07});
+      }
+      if (b.seed % 3 === 0) trims.push({x:x+side*(w/2-.15),y:h*.68,z:z-d/2-.13,w:.045,h:h*.36,d:.03,c});
       for (let level = 1.4; level < h - .8; level += 1.7) {
         for (let wx = -.5 * w + .6; wx < w / 2 - .3; wx += 1.0) {
-          if (Math.sin(wx * 81 + level * 27 + b.seed) > .15) windows.push({ x: x + wx, y: level, z: z + side * (d / 2 + .025), w: .35, h: .65, d: .035, c: Math.sin(wx + level) > 0 ? '#c59560' : '#385b70' });
+          if (Math.sin(wx * 81 + level * 27 + b.seed) > .15) windows.push({ x: x + wx, y: level, z: z + side * (d / 2 + .025), w: .55, h: .7, d: .035, c: Math.sin(wx + level) > 0 ? '#796752' : '#25434d' });
         }
         for (let wz = -.5 * d + .6; wz < d / 2 - .3; wz += 1.2) {
-          if (Math.sin(wz * 63 + level * 18 + b.seed) > .2) windows.push({ x: x + side * (w / 2 + .025), y: level, z: z + wz, w: .035, h: .65, d: .35, c: '#645164' });
+          if (Math.sin(wz * 63 + level * 18 + b.seed) > .2) windows.push({ x: x + side * (w / 2 + .025), y: level, z: z + wz, w: .035, h: .7, d: .55, c: '#4e3c43' });
         }
       }
     }
+    // Setback service crown: breaks the box silhouette without changing the street footprint.
+    if (h > 6) {
+      const cap = 1.2 + (b.seed % 4) * .4;
+      buildings.push({x,y:h+cap/2,z,w:w*.65,h:cap,d:d*.65,c:facade});
+      structure.push({x:x-w*.22,y:h+cap+.55,z,w:.065,h:1.1,d:.065});
+      trims.push({x:x-w*.22,y:h+cap+1.13,z,w:.075,h:.06,d:.075,c:'#b62e44'});
+      boxes.push({min:{x:x-w*.33,y:h,z:z-d*.33},max:{x:x+w*.33,y:h+cap,z:z+d*.33}});
+    }
   }
-  batch(buildings, mat('#ffffff', .55)); batch(windows, glow('#ffffff')); batch(trims, glow('#ffffff'));
+  batch(buildings, surfaces.wall); batch(structure, metal); batch(glazing, surfaces.glass);
+  batch(windows, glow('#ffffff')); batch(trims, glow('#ffffff'));
+  createNightSigns(THREE, scene, city.buildings, S);
   for (const l of city.lamps) {
     poles.push({ x: l.x * S, y: 1.55, z: l.y * S, w: .07, h: 3.1, d: .07 });
   }
@@ -88,9 +120,9 @@ export function createThirdPerson({ canvas, city, reduced, coarse, onLost, decor
   const lg = lightCanvas.getContext('2d'), gradient = lg.createRadialGradient(32, 32, 0, 32, 32, 32);
   gradient.addColorStop(0, 'rgba(255,255,255,.65)'); gradient.addColorStop(.25, 'rgba(255,255,255,.26)'); gradient.addColorStop(1, 'rgba(255,255,255,0)'); lg.fillStyle = gradient; lg.fillRect(0, 0, 64, 64);
   const lightTexture = new THREE.CanvasTexture(lightCanvas);
-  const poolMat = new THREE.MeshBasicMaterial({ map: lightTexture, color: '#ffffff', transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, opacity: .45, toneMapped: false });
+  const poolMat = new THREE.MeshBasicMaterial({ map: lightTexture, color: '#ffffff', transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, opacity: .26, toneMapped: false });
   const pools = new THREE.InstancedMesh(new THREE.PlaneGeometry(1, 1), poolMat, city.lamps.length + city.puddles.length);
-  [...city.lamps.map(l => ({ x: l.x, y: l.y, w: 4, d: 4, c: '#f12544' })), ...city.puddles.map(p => ({ ...p, w: p.rx * S * 1.7, d: p.ry * S * .4 }))].forEach((p, i) => {
+  [...city.lamps.map(l => ({ x: l.x, y: l.y, w: 2.4, d: 5.5, c: '#bd1938' })), ...city.puddles.map(p => ({ ...p, w: p.rx * S * 1.7, d: p.ry * S * .4 }))].forEach((p, i) => {
     dummy.position.set(p.x * S, .085, p.y * S); dummy.rotation.set(-Math.PI / 2, 0, 0); dummy.scale.set(p.w, p.d, 1); dummy.updateMatrix(); pools.setMatrixAt(i, dummy.matrix); pools.setColorAt(i, new THREE.Color(p.c));
   }); scene.add(pools);
   // Dark sculptural trees and their red lanterns.
@@ -132,23 +164,37 @@ export function createThirdPerson({ canvas, city, reduced, coarse, onLost, decor
   const disposeCar = m => { m.traverse(o => { if (o.material?.userData.carOwned) o.material.dispose(); }); scene.remove(m); };
   function carModel(c) {
     const group = new THREE.Group(); scene.add(group); const w = c.wid * S, l = c.len * S;
-    const paint = mat(c.body || c.color, .5); paint.userData.carOwned = true;
-    box(group, paint, 0, .36, 0, l, .38, w);
-    box(group, metal, -.1, .68, 0, l * .5, c.type === 'danfo' ? .6 : .32, w * .88);
+    const paint = mat(new THREE.Color(c.body || c.color).multiplyScalar(.55), .46); paint.userData.carOwned = true;
+    const shapes = surfaces.coachwork(c.type, l, w);
+    group.add(new THREE.Mesh(shapes.body, paint), new THREE.Mesh(shapes.cabin, surfaces.glass));
+    box(group, metal, 0, .21, 0, l*.88, .12, w*.9);
+    box(group, paint, -.06, c.type === 'danfo' ? 1.075 : .8, 0, l*(c.type === 'danfo' ? .64 : .29), .035, w*.81);
+    for (const side of [-1,1]) {
+      box(group, surfaces.chrome, -.05, .52, side*w*.505, l*.72, .025, .018);
+      box(group, metal, l*.05, .66, side*w*.41, .035, .24, .025);
+      if (c.type === 'danfo') {
+        box(group, metal, 0, .42, side*w*.51, l*.9, .055, .018);
+        for (let pillar=-.3;pillar<.3;pillar+=.2) box(group, paint, l*pillar, .8, side*w*.4, .04, .48, .03);
+      }
+    }
     for (const side of [-1, 1]) {
-      box(group, red, -l * .51, .42, side * w * .3, .03, .1, w * .25);
-      box(group, white, l * .51, .42, side * w * .3, .03, .1, w * .25);
+      box(group, red, -l * .51, .42, side * w * .3, .03, .045, w * .25);
+      box(group, white, l * .51, .42, side * w * .3, .03, .045, w * .25);
       for (const ax of [-1, 1]) { const tire = new THREE.Mesh(tireGeometry, sole); tire.rotation.x = Math.PI / 2; tire.position.set(ax * l * .32, .19, side * w * .51); group.add(tire); }
     }
-    box(group, red, 0, .13, 0, l * .92, .035, w * 1.05);
+    box(group, metal, l*.48, .29, 0, .04, .07, w*.8);
     return group;
   }
-  const walkersBody = new THREE.InstancedMesh(cube, mat('#ffffff'), 100), walkersHead = new THREE.InstancedMesh(sphere, skin, 100); scene.add(walkersBody, walkersHead);
+  const bodyGeometry = new THREE.CapsuleGeometry(.19, .4, 2, coarse ? 6 : 8);
+  const limbGeometry = new THREE.CapsuleGeometry(.075, .5, 1, coarse ? 4 : 6);
+  const walkersBody = new THREE.InstancedMesh(bodyGeometry, mat('#ffffff'), 100), walkersHead = new THREE.InstancedMesh(sphere, skin, 100);
+  const walkersLimbs = new THREE.InstancedMesh(limbGeometry, sole, 400);
+  scene.add(walkersBody, walkersHead, walkersLimbs);
   const droneMeshes = new Map();
   const markers = [];
   function label(text, color = '#ffb7c2', drawing) {
     const c = document.createElement('canvas'); c.width = 512; c.height = 128; const g = c.getContext('2d');
-    g.fillStyle = 'rgba(3,3,10,.85)'; g.fillRect(0, 0, 512, 128); g.strokeStyle = color; g.lineWidth = 3; g.strokeRect(3, 3, 506, 122);
+    g.fillStyle = 'rgba(3,3,10,.85)'; g.fillRect(0, 0, 512, 128); g.strokeStyle = color; g.lineWidth = 2; g.beginPath(); g.moveTo(3, 20); g.lineTo(3, 108); g.lineTo(100, 108); g.stroke();
     g.fillStyle = color; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = '600 32px monospace';
     if (drawing) {
       g.save(); g.translate(64, 64); g.scale(1.5, 1.5); g.lineWidth = 2;
@@ -173,7 +219,7 @@ export function createThirdPerson({ canvas, city, reduced, coarse, onLost, decor
   marker(city.dojo, 'DOJO ↑', '#e5a181', 'dojo');
   for (const j of city.jobs) { marker(j.a, 'ASK · JOB', '#f2c46d', 'job', j.id); marker(j.b, 'DELIVER', '#7ef9ff', 'drop', j.id); }
   marker(city.golden, 'NOT TWO', '#f2c46d', 'golden');
-  const welcome = label(welcomeText, '#ff4b64'); welcome.position.set(city.spawn.x * S, 4, city.spawn.y * S - 9); welcome.scale.set(6, 1.5, 1); scene.add(welcome);
+  const welcome = label(welcomeText, '#ff4b64'); welcome.position.set(city.spawn.x * S, 4, city.spawn.y * S - 9); welcome.scale.set(4.8, 1.2, 1); scene.add(welcome);
   const waveMeshes = Array.from({ length: 12 }, () => ring(scene, auraMat.clone(), 0, .12, 0, 1));
   const ghostMeshes = Array.from({ length: 24 }, () => { const m = new THREE.Mesh(new THREE.CapsuleGeometry(.25, .9, 3, 6), new THREE.MeshBasicMaterial({ color: '#ff5972', transparent: true, opacity: .3, depthWrite: false, blending: THREE.AdditiveBlending })); scene.add(m); return m; });
 
@@ -182,7 +228,7 @@ export function createThirdPerson({ canvas, city, reduced, coarse, onLost, decor
   const artMaterials = { spark: glow('#8cf4ff'), pulse: glow('#ff4668'), disc: glow('#ffd07b') };
   let yaw = -Math.PI / 2, pitch = .16, distance = 6.4, previousTime = null, dragUntil = 0, initialized = false;
   const target = new THREE.Vector3(), desired = new THREE.Vector3();
-  ink.toonify(scene); // The shared hero already owns its silhouette shells.
+  // Architecture keeps continuous material shading; the shared hero retains its authored ink.
   const post = createPost({ THREE, renderer, scene, camera, coarse, reduced, preserveBlack: true });
   const lost = e => { e.preventDefault(); onLost(); }; canvas.addEventListener('webglcontextlost', lost);
   return {
@@ -226,13 +272,20 @@ export function createThirdPerson({ canvas, city, reduced, coarse, onLost, decor
         m.visible = Math.hypot(c.x - here.x, c.y - here.y) < 1700;
       }
       walkersBody.count = walkersHead.count = Math.min(100, walkers.length);
+      walkersLimbs.count = walkersBody.count * 4;
       walkers.slice(0, 100).forEach((w, i) => {
         const bounce = w.dance > 0 ? Math.abs(Math.sin(t * 8)) * .13 : 0;
-        dummy.position.set(w.x * S, .76 + bounce, w.y * S); dummy.scale.set(.34, 1.15, .27); dummy.rotation.set(0, -w.a, 0); dummy.updateMatrix(); walkersBody.setMatrixAt(i, dummy.matrix); walkersBody.setColorAt(i, new THREE.Color(w.c));
-        dummy.position.y = 1.49 + bounce; dummy.scale.set(.17, .2, .17); dummy.updateMatrix(); walkersHead.setMatrixAt(i, dummy.matrix);
+        dummy.position.set(w.x * S, 1.02 + bounce, w.y * S); dummy.scale.set(1, 1, .7); dummy.rotation.set(0, -w.a, 0); dummy.updateMatrix(); walkersBody.setMatrixAt(i, dummy.matrix); walkersBody.setColorAt(i, new THREE.Color(w.c).multiplyScalar(.45));
+        for (let limb=0;limb<4;limb++) {
+          const side=limb%2?1:-1, arm=limb>1, offset=side*(arm ? .255 : .11);
+          const stride=reduced?0:Math.sin(t*5+i)*.12*side;
+          dummy.position.set(w.x*S+Math.cos(w.a)*offset, (arm ? .95 : .37)+bounce, w.y*S+Math.sin(w.a)*offset);
+          dummy.rotation.set(stride, -w.a, arm?side*.12:0);dummy.scale.set(arm ? .8 : 1,1,1);dummy.updateMatrix();walkersLimbs.setMatrixAt(i*4+limb,dummy.matrix);
+        }
+        dummy.position.set(w.x*S,1.49+bounce,w.y*S); dummy.rotation.set(0,-w.a,0); dummy.scale.set(.17, .2, .17); dummy.updateMatrix(); walkersHead.setMatrixAt(i, dummy.matrix);
       });
-      walkersBody.instanceMatrix.needsUpdate = walkersHead.instanceMatrix.needsUpdate = true; if (walkersBody.instanceColor) walkersBody.instanceColor.needsUpdate = true;
-      walkersBody.computeBoundingSphere(); walkersHead.computeBoundingSphere();
+      walkersBody.instanceMatrix.needsUpdate = walkersHead.instanceMatrix.needsUpdate = walkersLimbs.instanceMatrix.needsUpdate = true; if (walkersBody.instanceColor) walkersBody.instanceColor.needsUpdate = true;
+      walkersBody.computeBoundingSphere(); walkersHead.computeBoundingSphere(); walkersLimbs.computeBoundingSphere();
       for (const [d, m] of droneMeshes) if (!drones.includes(d)) { m.geometry.dispose(); scene.remove(m); droneMeshes.delete(d); }
       for (const d of drones) {
         let m = droneMeshes.get(d); if (!m) { m = new THREE.Mesh(new THREE.OctahedronGeometry(.6), red); scene.add(m); droneMeshes.set(d, m); }
@@ -258,6 +311,6 @@ export function createThirdPerson({ canvas, city, reduced, coarse, onLost, decor
       post.render();
     },
     inspect: () => ({ hero: hero.inspect(), post: post.enabled, yaw, pitch, distance, camera: camera.position.toArray(), calls: renderer.info.render.calls, triangles: renderer.info.render.triangles, geometries: renderer.info.memory.geometries }),
-    dispose() { post.dispose(); canvas.removeEventListener('webglcontextlost', lost); const gs = new Set(), ms = new Set(), ts = new Set(); scene.traverse(o => { if (o.geometry) gs.add(o.geometry); if (o.material) for (const m of Array.isArray(o.material) ? o.material : [o.material]) { ms.add(m); if (m.map) ts.add(m.map); if (m.gradientMap) ts.add(m.gradientMap); } }); Object.values(artGeometries).forEach(g => gs.add(g)); Object.values(artMaterials).forEach(m => ms.add(m)); gs.forEach(g => g.dispose()); ms.forEach(m => m.dispose()); ts.forEach(t => t.dispose()); renderer.dispose(); }
+    dispose() { post.dispose(); surfaces.dispose(); reflection.dispose(); canvas.removeEventListener('webglcontextlost', lost); const gs = new Set(), ms = new Set(), ts = new Set(); scene.traverse(o => { if (o.geometry) gs.add(o.geometry); if (o.material) for (const m of Array.isArray(o.material) ? o.material : [o.material]) { ms.add(m); if (m.map) ts.add(m.map); if (m.gradientMap) ts.add(m.gradientMap); } }); Object.values(artGeometries).forEach(g => gs.add(g)); Object.values(artMaterials).forEach(m => ms.add(m)); gs.forEach(g => g.dispose()); ms.forEach(m => m.dispose()); ts.forEach(t => t.dispose()); renderer.dispose(); }
   };
 }
