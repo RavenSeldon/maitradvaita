@@ -13,7 +13,7 @@ page.on('request', request => { if (!request.url().startsWith(origin)) remote.pu
 const settle = () => page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => requestAnimationFrame(resolve)))));
 try {
   await page.goto(`${origin}/#/node/motif-nirvana`); await page.locator('.encounter-notes > summary').click(); await page.locator('.lore-references').waitFor(); await settle();
-  assert.equal(await page.locator('h1').textContent(), 'CyberWakanda Dojo');
+  assert.equal(await page.locator('h1').textContent(), 'NIRVANA');
   assert.equal(await page.locator('.reference-room').count(), 3);
   assert.equal(await page.locator('.reference-room li a').count(), 32);
   assert.equal(await page.locator('.reference-room[open]').count(), 1);
@@ -47,9 +47,9 @@ try {
     assert.equal(await page.locator('.lore-verse p').count(), 6);
     assert.ok(await page.locator('.reference-room li p[lang="en"]').count() > 0);
   }
-  await page.locator('#search-open').click(); await page.locator('#search-input').fill('CyberWakanda Dojo');
+  await page.locator('#search-open').click(); await page.locator('#search-input').fill('NIRVANA');
   assert.equal(await page.locator('.search-result[href="#/node/motif-nirvana"]').count(), 1);
   await page.keyboard.press('Escape');
   assert.deepEqual(remote, []); assert.deepEqual(errors, []);
-  console.log(`CyberWakanda Dojo: 32 attributed doors, keyboard disclosures, save/return, hidden-layer isolation, six languages, search, 1440/390/320 layouts, no remote requests or page errors. Screenshots: ${screenshots}`);
+  console.log(`NIRVANA: 32 attributed doors, keyboard disclosures, save/return, hidden-layer isolation, six languages, search, 1440/390/320 layouts, no remote requests or page errors. Screenshots: ${screenshots}`);
 } finally { await browser.close(); }

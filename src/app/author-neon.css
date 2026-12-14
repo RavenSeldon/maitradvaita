@@ -347,3 +347,29 @@ body.still .wheel-ready .author-star { transition:none; }
  .wheel-ready .author-constellation-cast::before,.wheel-ready .author-constellation-cast::after { transition:none; }
 }
 @media(forced-colors:active) { .author-dojo-subtitle a { color:LinkText; } .author-flag-names,.author-music-and { color:CanvasText; } }
+
+/* SDZ! / an original author crest, with precise negative space around BEN.MD. */
+.author-flag-lockup { position:relative; width:min(600px,100%); margin-inline:auto; isolation:isolate; }
+.author-sdz-crest { position:absolute; z-index:-1; inset:0; width:100%; height:100%; fill:none; stroke:#b7d9d3; stroke-width:.8; opacity:.42; pointer-events:none; }
+.author-sdz-crest .sdz-crest-edge { stroke:#d9e99e; }
+.author-neon .author-neon-edition .author-sdz-seal { display:inline-flex; align-items:center; justify-content:center; padding:0 6px; height:14px; color:#111815; background:#dfebbc; font:700 8px/1 var(--hud); letter-spacing:.08em; clip-path:polygon(0 0,calc(100% - 4px) 0,100% 4px,100% 100%,4px 100%,0 calc(100% - 4px)); }
+.author-music-banner { background:linear-gradient(100deg,#050b1020,#10142385,#050b1020); border-image:linear-gradient(90deg,transparent,#8da6b766,#c4b4dd99,#9dbfae77,transparent) 1; }
+.author-music-banner::before,.author-music-banner::after { width:5px; height:5px; border-color:#c8d6d399; }
+.author-neon .author-flag-title { color:#f0efe7; text-shadow:0 0 18px #b8d5d529; }
+.author-flag-names { color:#dddce5; letter-spacing:.01em; }
+.author-dojo-gateway { color:#d9e8b6!important; }
+@media(min-width:701px) {
+ .author-wheel { border-image:linear-gradient(90deg,transparent,#b7c9cd65,transparent) 1; }
+ .author-star-central { position:relative; }
+ .author-star-central::before { content:''; position:absolute; z-index:-1; inset:3% -5% 20%; border:1px solid #b4badd24; border-radius:50%; transform:rotate(-14deg); box-shadow:0 0 28px #879ac215; pointer-events:none; }
+}
+@media(max-width:700px) {
+ .author-neon .author-neon-edition { gap:4px 12px; }
+ .author-sdz-crest { opacity:.32; }
+ .author-neon .author-flag-title { margin-block:5px; }
+}
+@media(forced-colors:active) {
+ .author-sdz-crest,.author-star-central::before { display:none; }
+ .author-neon .author-neon-edition .author-sdz-seal { color:CanvasText; background:Canvas; outline:1px solid CanvasText; }
+ .author-dojo-gateway { color:LinkText!important; }
+}

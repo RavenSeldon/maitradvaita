@@ -26,7 +26,7 @@ Place an authorized `.m4a`, `.mp3`, `.aac` or `.ogg` file in `public/audio/` and
 The persistent native-player pattern is adapted from Rushi's `src/lib/soundtrack.js`, itself documented as a port of the Tale player in SchroCivWeb. The palace implementation adds explicit volume and track controls, failure handling, and tests for playback races; it does not import the other app's runtime or dependencies.
 
 
-## CyberWakanda Dojo · Ben’s YouTube selection
+## NIRVANA cyberdojo · Ben’s YouTube selection
 
 On 13 December 2026 Ben supplied [this exact video](https://www.youtube.com/watch?v=PtvlmOsNV4E):
 **Frank Ocean — In My Room**. The title/artist and matching video ID are corroborated

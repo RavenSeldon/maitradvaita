@@ -1,3 +1,33 @@
+## 13 December 2026 · SDZ crest and NIRVANA cyberdojo (Codex)
+
+Ben asked for a more polished SDZ presentation, then explicitly chose NIRVANA as the
+room label with a Cyberpunk: Edgerunners/Sifu cyberdojo interior. Current room labels,
+search/data/Council/expansion links and six-language proper-name row now use NIRVANA.
+The stable motif-nirvana route, saves and historical source titles remain. Authorship
+is BEN.MD / Ben Amuwo; musician names remain a personal dedication, not endorsements.
+
+The front door adds a restrained original SVG crest and SDZ seal. BEN.MD and the two
+requested names retain priority over the smaller artist dedication. All 22 crows remain
+around the carousel only; Orca clearance and controlled orbit behavior still pass.
+
+New original generated cyberdojo artwork (228,500 bytes) fills the room width; cyan,
+ivory and chartreuse details connect the header, floor, practice and listening panels.
+The previous mural is retained in a keyboard-accessible Visual lineage disclosure with
+lazy loading. The room CSS was consolidated for this edition. Exact image prompt and
+provenance: NIRVANA-CYBERDOJO.md. No new autoplay or gameplay/save rules.
+
+Validation: 230 tests and build pass (existing 10 data warnings). Chromium/WebKit mobile
+matrix passes five widths with exact text hierarchy and crow placement. Wheel checks
+pass touch, keyboard, wraparound, motion preferences, route re-entry and 390px Orca
+clearance. Room checks pass dash state, cancellation, choices and saves. Original room
+regression passes 32 references, six languages, renamed search and responsive layouts.
+Song controls pass using a controlled YouTube fixture; no live provider playback claim.
+Title validation now checks one-line text fit, replacing the old longer-name font limit.
+Desktop/mobile screenshots inspected; no physical-phone result claimed.
+
+Local preview: http://127.0.0.1:4392/#/node/motif-nirvana. Unpublished alongside the
+preceding visual/crow/author-flag work; production remains 8e3e6dc.
+
 ## 13 December 2026 · BEN.MD author flag and connected dojo (Codex)
 
 Ben asked for BEN.MD, Death Da Kidd and Chrollo Lucifer as the central, larger text,

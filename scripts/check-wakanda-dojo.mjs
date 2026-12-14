@@ -18,9 +18,9 @@ try {
  await page.locator('.author-hel-point').click();
  const hero=page.locator('[data-wakanda-dojo]'), dash=page.locator('[data-gojokuna-dash]');
  await hero.waitFor();
- assert.equal(await page.locator('h1').textContent(),'CyberWakanda Dojo');
- await hero.locator('img').evaluate(i=>i.decode());
- for(const title of ['Sifu','Wakanda','Hunter × Hunter','Witch Hat Atelier'])assert((await hero.locator('figcaption').textContent()).includes(title));
+ assert.equal(await page.locator('h1').textContent(),'NIRVANA');
+ await hero.locator('.wakanda-mural img').evaluate(i=>i.decode());
+ for(const title of ['Sifu','Wakanda','Hunter × Hunter','Witch Hat Atelier'])assert((await hero.textContent()).includes(title));
  for(const index of [1,2,0]) {await dash.click();assert.equal(await hero.getAttribute('data-fermi-point'),String(index));assert.equal(await hero.locator('.fermi-orb').evaluate(e=>e.getAnimations().length),0);}
  await page.locator('#still').click();
  await dash.click();
@@ -44,7 +44,7 @@ try {
  assert.equal(await page.locator('[data-wakanda-dojo]').count(),0);
  await page.goto(origin+'/#/node/motif-nirvana'); await hero.waitFor();
  for(const width of [1440,390,320]) {
-  await page.setViewportSize({width,height:1000}); await hero.locator('img').evaluate(i=>i.decode());
+  await page.setViewportSize({width,height:1000}); await hero.locator('.wakanda-mural img').evaluate(i=>i.decode());
   await page.evaluate(()=>scrollTo(0,0));
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),`overflow ${width}`);
   await page.screenshot({path:join(shots,`room-${width}.png`)});

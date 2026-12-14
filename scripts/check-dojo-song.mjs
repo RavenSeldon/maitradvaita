@@ -14,7 +14,7 @@ try {
  page.on('pageerror',e=>errors.push(e.message));
  await page.goto(origin+'/#/node/motif-nirvana');
  const song=page.locator('[data-dojo-song]'); await song.waitFor();
- assert.equal(await page.locator('h1').textContent(),'CyberWakanda Dojo');
+ assert.equal(await page.locator('h1').textContent(),'NIRVANA');
  assert.equal(await song.locator('iframe').count(),0); assert.equal(external.length,0);
  assert.equal(await song.getByRole('link',{name:'Open on YouTube'}).getAttribute('href'),'https://www.youtube.com/watch?v=PtvlmOsNV4E');
  const load=song.locator('[data-load-dojo-song]'),close=song.locator('[data-close-dojo-song]');
@@ -38,7 +38,7 @@ try {
  for(const width of [1440,390,320]) {
   await page.setViewportSize({width,height:1000}); await page.locator('.wakanda-mural img').evaluate(i=>i.decode());
   await page.evaluate(()=>scrollTo(0,0)); assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
-  if(width<=390) assert(Number.parseFloat(await page.locator('h1').evaluate(e=>getComputedStyle(e).fontSize))<26,'compact title overrides workspace scale');
+  if(width<=390) assert(await page.locator('h1').evaluate(e=>{const r=document.createRange();r.selectNodeContents(e);return r.getClientRects().length===1&&r.getBoundingClientRect().width<=e.clientWidth;}),'NIRVANA title fits on one line');
   await page.screenshot({path:join(shots,`dojo-${width}.png`)});
   await song.scrollIntoViewIfNeeded(); await load.click();
   const box=await song.locator('iframe').boundingBox();assert(box.width>200 && box.x>=0 && box.x+box.width<=width+1);

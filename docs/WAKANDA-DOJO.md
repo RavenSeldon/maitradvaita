@@ -1,3 +1,7 @@
+> Current edition: Ben subsequently chose **NIRVANA** as the visible label and requested
+> the cyberdojo rebuild. See [NIRVANA-CYBERDOJO.md](NIRVANA-CYBERDOJO.md). The earlier
+> mural below remains available in the room’s Visual lineage disclosure.
+
 # CyberWakanda Dojo · DIGIHALLA
 
 Source: Ben’s direct requests on 13 December 2026. They asked for violet neon and

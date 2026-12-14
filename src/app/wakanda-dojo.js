@@ -1,17 +1,18 @@
 import { dojoSong, mountDojoSong } from './dojo-song.js';
 export function wakandaDojoHero() {
   return `<header class="wakanda-hero" data-wakanda-dojo lang="en" translate="no">
-    <div class="wakanda-intro"><p class="wakanda-kicker">BEN.MD / DIGIHALLA / EXPANSION X</p><h1>CyberWakanda <span>Dojo</span></h1>
-    <p class="wakanda-motto">Read the room. Move with intent.</p></div>
-    <figure class="wakanda-mural"><img src="./public/artwork/wakanda-dojo-mural.webp" width="1536" height="1024" decoding="async" fetchpriority="high" alt="A violet-lit training hall: Sifu’s martial artist, a Wakandan panther monument, Gon and Killua, and Coco and Qifrey drawing a luminous spell circle."><figcaption><span>Sifu</span><span>Wakanda</span><span>Hunter × Hunter</span><span>Witch Hat Atelier</span></figcaption></figure>
+    <div class="wakanda-intro"><p class="wakanda-kicker"><span class="nirvana-seal">SDZ!</span> BEN.MD / DIGIHALLA / EXPANSION X</p><h1>NIRVANA</h1>
+    <p class="nirvana-room-label">CYBERWAKANDA · TRAINING FLOOR</p><p class="wakanda-motto">Read the room. Move with intent.</p></div>
+    <figure class="wakanda-mural"><img src="./public/artwork/nirvana-cyberdojo.webp" width="1672" height="941" decoding="async" fetchpriority="high" alt="An original martial artist in an ivory jacket and red sash holds a grounded guard inside an angular, cyan-lit cyberdojo overlooking a futuristic coastal African city."><figcaption><span>01 / THE FLOOR</span><span>Original scene · Ben Amuwo’s direction</span><span>Sifu · Wakanda · Edgerunners</span></figcaption></figure>
     <section class="fermi-practice" aria-label="GOJOKUNA dash practice">
-      <div class="fermi-heading"><h2>Fermi Point</h2><span>Read · Commit · Recover</span></div>
+      <div class="fermi-heading"><div><p class="wakanda-kicker">02 / THE STEP</p><h2>Fermi Point</h2></div><span>Read · Commit · Recover</span></div>
       <div class="fermi-track"><span class="fermi-point fermi-hel"><i></i>HEL</span><span class="fermi-point fermi-centre"><i></i>FERMI POINT</span><span class="fermi-point fermi-beyond"><i></i>BEYOND</span><span class="fermi-orb" aria-hidden="true"></span></div>
       <div class="fermi-actions"><button type="button" data-gojokuna-dash>GOJOKUNA · Dash →</button><button type="button" data-enter-sanctum>Enter the practice ↓</button></div>
       <p class="fermi-status" role="status" aria-live="polite">At HEL. Choose a dash toward the Fermi Point.</p>
-      <p class="fermi-note">Fictional training space · fan-art influences · no autoplay</p>
+      <p class="fermi-note">Fictional training space · move at your pace</p>
     </section>
     ${dojoSong()}
+    <details class="dojo-influences"><summary>Visual lineage <span>Sifu · Wakanda · Hunter × Hunter · Witch Hat Atelier</span></summary><figure><img src="./public/artwork/wakanda-dojo-mural.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="The earlier fan-art hall with Sifu’s martial artist, a Wakandan panther monument, Gon and Killua, and Coco and Qifrey."><figcaption>The earlier constellation of influences · generated fan art</figcaption></figure></details>
   </header>`;
 }
 export function mountWakandaDojo(root) {
