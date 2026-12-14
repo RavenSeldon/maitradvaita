@@ -8,9 +8,10 @@ export function mountConstellationWheel(root) {
   const all = [...track.querySelectorAll('.author-star')];
   const author = all.find(figure => figure.classList.contains('author-star-central'));
   const slides = [author, ...all.filter(figure => figure !== author)];
-  const names = ['Itachi · Author', 'Chrollo Lucifer', 'Gojo', 'Eren', 'Tanjiro', 'Urek', 'Beyond Netero'];
+  const names = slides.map(slide => slide === author ? 'Itachi · Author' : slide.querySelector('figcaption strong').textContent.trim());
   const status = root.querySelector('.author-wheel-status');
-  const dots = [...root.querySelectorAll('.author-wheel-dots i')];
+  const dots = slides.map(() => document.createElement('i'));
+  root.querySelector('.author-wheel-dots').replaceChildren(...dots);
   let index = 0, rotation = -25, gesture = null;
   function paint() {
     root.classList.toggle('wheel-ready', mobile.matches);

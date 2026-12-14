@@ -1,3 +1,26 @@
+## 13 December 2026 · Two supplied constellation guests (Codex)
+
+Ben supplied two portraits and requested coherent inclusion with the exact small tag
+伏魔御廚子. Built-in image generation transformed both references into readable star
+engravings: Golden Grin and Emerald Stillness (descriptive titles, no identification
+or endorsement implied). Optimized WebP assets total 217,042 bytes. Exact generation
+prompts and asset paths are in [CONSTELLATION-GUESTS.md](CONSTELLATION-GUESTS.md).
+
+The front door now has nine portraits. Desktop retains Itachi as the central author
+avatar; mobile retains one clear portrait with manual swipe, arrows and keyboard
+navigation. Labels and dots derive from the actual slides. The ruby/ivory Japanese
+tag is selectable HTML. Soft radial masks blend the new plates into the sky. The
+artist banner, Nigerian Orca, clock and 22 carousel-only crows retain their places.
+No autoplay, new animation loop or dependency was added.
+
+Verification: 230 unit tests and build pass; Chromium/WebKit mobile checks pass at
+320, 360, 390, 412 and 430px for first/return visits, all nine portraits, tag, banner,
+controls and overflow. The wheel regression covers real touch swipes, vertical-scroll
+isolation, keyboard, wrapping, resize, reduced motion and re-entry. Desktop and both
+new mobile portraits were visually inspected after the edge-mask refinement.
+This portrait slice is prepared locally; production publication requires the next
+exact-commit approval. The preceding city refinement b208842 is already live.
+
 ## 13 December 2026 · Mobile street clarity and silver punk tailoring (Codex)
 
 Ben requested continued refinement: less blocky, more cyberpunk vamp/Black punk, with
@@ -28,8 +51,9 @@ WebKit. Expanded midnight-street checks pass both engines at 1440x900, 390x844, 
 recovery and pause/resume. Phone and desktop captures inspected. No physical S23 web
 performance or screen-reader result is claimed.
 
-Local preview: http://127.0.0.1:4392/xi/. This pass is not published. Production was
-successfully deployed and verified at 42b9a90 in the preceding turn.
+Published with Ben’s exact-commit approval as b208842d525851a99bb010fb3b5dcedb5383f9cd.
+GitHub Pages run 49205315978 completed successfully; the live four-size street regression
+passed. Local preview: http://127.0.0.1:4392/xi/.
 
 ## 13 December 2026 · ÌLÚ midnight vamp street (Codex)
 

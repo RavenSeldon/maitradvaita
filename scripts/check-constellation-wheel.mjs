@@ -18,7 +18,7 @@ try {
    if(prefix==='.cosmos-intro') { await page.keyboard.press('Escape'); await page.reload(); }
    await root.waitFor();
    await root.locator('img').evaluateAll(images=>Promise.all(images.map(i=>i.decode())));
-   const wheel=root.locator('.author-wheel'), next=wheel.getByRole('button',{name:'Next anime portrait'}), prev=wheel.getByRole('button',{name:'Previous anime portrait'});
+   const wheel=root.locator('.author-wheel'), next=wheel.getByRole('button',{name:'Next constellation portrait'}), prev=wheel.getByRole('button',{name:'Previous constellation portrait'});
    const nextBounds=await next.boundingBox();
    assert(nextBounds.width>=44 && nextBounds.height>=44, 'next portrait must retain a 44px tap target');
    assert.equal(await wheel.getAttribute('data-wheel-index'),'0');
@@ -31,11 +31,11 @@ try {
     assert(orca.y+orca.height<=dock.y,`Orca overlaps mobile dock: ${JSON.stringify({orca,dock})}`);
    }
    await page.screenshot({path:join(shots,`${prefix.slice(1)}-${width}.png`)});
-   for(const expected of ['Chrollo','Gojo','Eren','Tanjiro','Urek','Beyond Netero','Raven Seldon']) { await next.click(); assert((await name()).includes(expected)); }
-   await prev.click(); assert((await name()).includes('Beyond Netero'));
+   for(const expected of ['Chrollo','Gojo','Eren','Golden Grin','Tanjiro','Urek','Beyond Netero','Emerald Stillness','Raven Seldon']) { await next.click(); assert((await name()).includes(expected)); }
+   await prev.click(); assert((await name()).includes('Emerald Stillness'));
    await next.focus(); await page.keyboard.press('Home'); assert.equal(await wheel.getAttribute('data-wheel-index'),'0');
    await page.keyboard.press('ArrowRight'); assert.equal(await wheel.getAttribute('data-wheel-index'),'1');
-   await page.keyboard.press('End'); assert.equal(await wheel.getAttribute('data-wheel-index'),'6');
+   await page.keyboard.press('End'); assert.equal(await wheel.getAttribute('data-wheel-index'),'8');
    await page.keyboard.press('Home');
    const track=wheel.locator('.author-constellation-cast'); await track.scrollIntoViewIfNeeded();
    const b=await track.boundingBox(), y=b.y+90;
@@ -53,7 +53,7 @@ try {
    await page.waitForFunction(selector=>!document.querySelector(selector).classList.contains('wheel-ready'),prefix+' .author-wheel');
    assert.equal(await wheel.locator('.author-star[aria-hidden]').count(),0);
    assert.equal(await next.isVisible(),false);
-   assert.equal(await wheel.locator('.author-star:visible').count(),7);
+   assert.equal(await wheel.locator('.author-star:visible').count(),9);
    await page.setViewportSize({width,height});
    await page.waitForFunction(selector=>document.querySelector(selector).classList.contains('wheel-ready'),prefix+' .author-wheel');
    assert.equal(await wheel.getAttribute('data-wheel-index'),'1');
@@ -67,11 +67,11 @@ try {
    await page.goto(origin+'/#/reading'); await page.locator('.archive-page').waitFor();
    assert.equal(await page.locator('.author-wheel').count(),0);
    await page.goto(origin+'/#/'); await page.locator('.author-wheel.wheel-ready').waitFor();
-   await page.getByRole('button',{name:'Next anime portrait'}).click();
+   await page.getByRole('button',{name:'Next constellation portrait'}).click();
    assert.equal(await page.locator('.author-wheel').getAttribute('data-wheel-index'),'1');
   }
   await context.close();
  }
  assert.deepEqual(errors,[]);
- console.log(`PASS: all seven portraits, cyclic buttons, keyboard, touch swipe, vertical scroll, responsive restoration, reduced motion and route re-entry; ${shots}`);
+ console.log(`PASS: all nine portraits, cyclic buttons, keyboard, touch swipe, vertical scroll, responsive restoration, reduced motion and route re-entry; ${shots}`);
 } finally { await browser.close(); }

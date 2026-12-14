@@ -373,3 +373,15 @@ body.still .wheel-ready .author-star { transition:none; }
  .author-neon .author-neon-edition .author-sdz-seal { color:CanvasText; background:Canvas; outline:1px solid CanvasText; }
  .author-dojo-gateway { color:LinkText!important; }
 }
+
+/* Nine coherent influences; the author stays in the centre, the Orca keeps its own space. */
+@media(min-width:701px){.author-constellation-cast{grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.8fr) repeat(4,minmax(0,1fr));gap:6px}.author-star figcaption{font-size:10px}.author-star-central figcaption{font-size:11px}}
+.author-constellation-cast{position:relative}
+.author-domain-tag{position:absolute;right:8px;top:0;z-index:2;padding:4px 9px;border:1px solid #a36f8d70;border-radius:2px 8px 2px 2px;background:#0b0710dc;color:#e7c3db;font:11px/1.5 'Noto Sans JP','Hiragino Kaku Gothic ProN',sans-serif;letter-spacing:.12em;pointer-events:none}
+.author-star-golden-grin img,.author-star-emerald-stillness img{filter:brightness(1.08);mask-image:linear-gradient(#000 84%,transparent)}
+@media(min-width:701px) and (max-width:1050px){.author-star img{height:170px}.author-star-central img{height:260px}.author-star figcaption{font-size:9px}.author-star-central figcaption strong{font-size:13px}}
+@media(forced-colors:active){.author-domain-tag{background:Canvas;color:CanvasText;border-color:CanvasText}.author-star-golden-grin img,.author-star-emerald-stillness img{filter:none;mask-image:none}}
+/* Fade the new portrait plates into the sky rather than exposing a rectangular matte. */
+.author-star-golden-grin img,.author-star-emerald-stillness img{width:100%;height:auto;aspect-ratio:4/5;mask-image:radial-gradient(ellipse 65% 66% at 50% 44%,#000 48%,#000b 72%,transparent 100%)}
+@media(max-width:700px){.wheel-ready .author-star-golden-grin img,.wheel-ready .author-star-emerald-stillness img{width:136px;height:170px}}
+@media(forced-colors:active){.author-star-golden-grin img,.author-star-emerald-stillness img{mask-image:none}}
