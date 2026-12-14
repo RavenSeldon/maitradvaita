@@ -27,6 +27,11 @@ export function createStreetSurfaces(THREE) {
     g.strokeStyle = '#191d23'; g.lineWidth = .6; g.beginPath(); g.moveTo(0, 91);
     for (let x = 0; x < size; x += 18) g.lineTo(x, 91 + random() * 13); g.stroke();
   }, 36);
+  const footprint = new THREE.Shape();
+  const corners = [[-.46,-.5],[.46,-.5],[.5,-.46],[.5,.46],[.46,.5],[-.46,.5],[-.5,.46],[-.5,-.46]];
+  footprint.moveTo(...corners[0]); for (const p of corners.slice(1)) footprint.lineTo(...p); footprint.closePath();
+  const architecture = new THREE.ExtrudeGeometry(footprint, {depth:1,bevelEnabled:false,steps:1});
+  architecture.rotateX(-Math.PI/2); architecture.translate(0,-.5,0);
   const wall = new THREE.MeshStandardMaterial({color: '#ffffff', map: concrete, roughness: .87, metalness: .12});
   const road = new THREE.MeshStandardMaterial({color: '#373d49', map: asphalt, roughness: .39, metalness: .24});
   const glass = new THREE.MeshStandardMaterial({color: '#14242c', roughness: .24, metalness: .7});
@@ -49,10 +54,10 @@ export function createStreetSurfaces(THREE) {
     }
     return {body:bodies.get(type), cabin:cabins.get(type)};
   }
-  return {wall, road, glass, chrome, coachwork, dispose() {
+  return {wall, road, glass, chrome, coachwork, architecture, dispose() {
     // Coachwork may belong only to cars which have already left the scene.
     for (const geo of [...bodies.values(), ...cabins.values()]) geo.dispose();
-    concrete.dispose(); asphalt.dispose(); wall.dispose(); road.dispose(); glass.dispose(); chrome.dispose();
+    architecture.dispose(); concrete.dispose(); asphalt.dispose(); wall.dispose(); road.dispose(); glass.dispose(); chrome.dispose();
   }};
 }
 
@@ -80,4 +85,31 @@ export function createNightSigns(THREE, scene, buildings, scale) {
     }
     scene.add(mesh);
   });
+}
+
+// Suspended cloth blades add a readable Black punk identity above the walkway.
+// Their static folds and cut hems need no animation, lights or external texture.
+export function createStreetBanners(THREE, scene, buildings, scale) {
+  const canvas = document.createElement('canvas'); canvas.width=256; canvas.height=512;
+  const g=canvas.getContext('2d');g.fillStyle='#100b13';g.fillRect(0,0,256,512);
+  g.fillStyle='#72213c';g.fillRect(0,0,20,512);g.fillStyle='#c1cacd';g.fillRect(226,0,3,512);
+  g.strokeStyle='#d4c7bd';g.lineWidth=2;
+  for(let i=0;i<5;i++){g.beginPath();g.moveTo(48+i*23,45);g.lineTo(80+i*23,97);g.lineTo(48+i*23,149);g.stroke();}
+  g.fillStyle='#e0dbd3';g.textAlign='center';g.font='bold 43px sans-serif';g.fillText('BLACK',128,227);
+  g.font='bold 27px monospace';g.fillText('FREQUENCY',128,268);g.fillStyle='#b8a2aa';g.font='20px monospace';g.fillText('ÌLÚ / ÀṢẸ',128,322);
+  g.fillStyle='#8fc0c4';g.fillRect(60,356,135,3);g.font='16px monospace';g.fillText('AFTER HOURS',128,408);
+  const map=new THREE.CanvasTexture(canvas);map.colorSpace=THREE.SRGBColorSpace;
+  const cloth=new THREE.PlaneGeometry(1,1,5,8),p=cloth.attributes.position;
+  for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i);p.setZ(i,Math.sin(x*9+y*3)*.045);if(y<-.49)p.setY(i,y+.12*(x+.5));}cloth.computeVertexNormals();
+  const locations=buildings.filter(b=>(b.district==='street'||b.district==='avenue')&&b.seed%3===0);
+  const banners=new THREE.InstancedMesh(cloth,new THREE.MeshBasicMaterial({map,side:THREE.DoubleSide,color:'#b9b9b9'}),locations.length*2);
+  const arms=new THREE.InstancedMesh(new THREE.CylinderGeometry(.022,.022,1,6),new THREE.MeshStandardMaterial({color:'#6b7482',metalness:.6,roughness:.4}),locations.length*2);
+  const dummy=new THREE.Object3D();let i=0;
+  for(const b of locations){const x=(b.x0+b.x1)*scale/2,z=(b.y0+b.y1)*scale/2,w=(b.x1-b.x0)*scale;
+    for(const side of [-1,1]){
+      dummy.position.set(x+side*(w/2+.63),3.8,z);dummy.rotation.set(0,0,0);dummy.scale.set(1.05,2.35,1);dummy.updateMatrix();banners.setMatrixAt(i,dummy.matrix);
+      dummy.position.set(x+side*(w/2+.63),5.03,z);dummy.rotation.z=Math.PI/2;dummy.scale.set(1,1.27,1);dummy.updateMatrix();arms.setMatrixAt(i++,dummy.matrix);
+    }
+  }
+  scene.add(banners,arms);
 }

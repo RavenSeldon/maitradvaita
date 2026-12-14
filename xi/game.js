@@ -212,6 +212,19 @@ const tap = (sel, fn) => $(sel).addEventListener('pointerdown', e => { e.prevent
 tap('#btn-action', () => action()); tap('#btn-horn', () => player.car ? honk() : startDance()); tap('#btn-dash', () => dash()); tap('#btn-map', () => toggleMap()); tap('#btn-pause', () => togglePause());
 $('#btn-art').addEventListener('click', () => { selectedArt = (selectedArt + 1) % ARTS.length; renderArt(); });
 $('#btn-cast').addEventListener('click', castArt);
+// Native disclosures keep navigation/help off the playfield. Keyboard activation
+// belongs to the menu, never to the player's action/cast shortcuts.
+const streetDisclosures = [...document.querySelectorAll('.street-disclosure')];
+for (const menu of streetDisclosures) {
+  menu.addEventListener('focusin', () => { keys.clear(); stick.mag = stick.dx = stick.dy = 0; });
+  menu.addEventListener('keydown', e => {
+    if (menu.open || ['Enter', ' ', 'Escape', 'ArrowUp', 'ArrowDown'].includes(e.key)) e.stopPropagation();
+    if (e.key === 'Escape') { e.preventDefault(); menu.open = false; menu.querySelector('summary').focus(); }
+  });
+  menu.addEventListener('keyup', e => { keys.delete(e.key.toLowerCase()); e.stopPropagation(); });
+  menu.addEventListener('toggle', () => { if (menu.open) for (const other of streetDisclosures) if (other !== menu) other.open = false; });
+}
+document.addEventListener('pointerdown', e => { for (const menu of streetDisclosures) if (!menu.contains(e.target)) menu.open = false; }, { capture: true });
 $('#radio').addEventListener('click', () => nextStation());
 $('#begin').addEventListener('click', () => begin());
 $('#resume').addEventListener('click', () => togglePause(false));

@@ -1,4 +1,4 @@
-import { createStreetSurfaces, createNightSigns } from './street-surfaces.js';
+import { createStreetSurfaces, createNightSigns, createStreetBanners } from './street-surfaces.js';
 import { createHero } from './3d/hero.js';
 import { createNightSky, createPost, neonEnvironment } from './3d/look.js';
 // Original procedural city presentation. Physics, saves, vows and authorship stay in game.js.
@@ -34,8 +34,19 @@ export function createThirdPerson({ canvas, city, reduced, coarse, onLost, decor
   const skin = mat('#713d28', .05), sole = mat('#03040a');
   const boxes = [], buildings = [], windows = [], trims = [], paving = [], poles = [], structure = [], glazing = [];
   const dummy = new THREE.Object3D();
-  function batch(items, material, parent = scene) {
-    const mesh = new THREE.InstancedMesh(cube, material, Math.max(1, items.length)); mesh.count = items.length;
+  function batch(items, material, parent = scene, geometry = cube, partition = true) {
+    // City-wide instance bounds rendered every block even in a narrow phone view.
+    // Spatial batches let Three cull whole neighbourhoods with no per-frame traversal.
+    if (partition && items.length > 200) {
+      const cells = new Map(), group = new THREE.Group(); parent.add(group);
+      for (const p of items) {
+        const key = `${Math.floor(p.x / 48)},${Math.floor(p.z / 48)}`;
+        if (!cells.has(key)) cells.set(key, []); cells.get(key).push(p);
+      }
+      for (const cell of cells.values()) batch(cell, material, group, geometry, false);
+      return group;
+    }
+    const mesh = new THREE.InstancedMesh(geometry, material, Math.max(1, items.length)); mesh.count = items.length;
     items.forEach((p, i) => {
       dummy.position.set(p.x, p.y, p.z); dummy.scale.set(p.w, p.h, p.d); dummy.rotation.set(0, p.a || 0, 0); dummy.updateMatrix();
       mesh.setMatrixAt(i, dummy.matrix); if (p.c) mesh.setColorAt(i, new THREE.Color(p.c));
@@ -85,10 +96,10 @@ export function createThirdPerson({ canvas, city, reduced, coarse, onLost, decor
       if (b.seed % 3 === 0) trims.push({x:x+side*(w/2-.15),y:h*.68,z:z-d/2-.13,w:.045,h:h*.36,d:.03,c});
       for (let level = 1.4; level < h - .8; level += 1.7) {
         for (let wx = -.5 * w + .6; wx < w / 2 - .3; wx += 1.0) {
-          if (Math.sin(wx * 81 + level * 27 + b.seed) > .15) windows.push({ x: x + wx, y: level, z: z + side * (d / 2 + .025), w: .55, h: .7, d: .035, c: Math.sin(wx + level) > 0 ? '#796752' : '#25434d' });
+          if (Math.sin(wx * 81 + level * 27 + b.seed) > .15) windows.push({ x: x + wx, y: level, z: z + side * (d / 2 + .025), w: .32, h: .82, d: .035, c: Math.sin(wx + level) > 0 ? '#796752' : '#25434d' });
         }
         for (let wz = -.5 * d + .6; wz < d / 2 - .3; wz += 1.2) {
-          if (Math.sin(wz * 63 + level * 18 + b.seed) > .2) windows.push({ x: x + side * (w / 2 + .025), y: level, z: z + wz, w: .035, h: .7, d: .55, c: '#4e3c43' });
+          if (Math.sin(wz * 63 + level * 18 + b.seed) > .2) windows.push({ x: x + side * (w / 2 + .025), y: level, z: z + wz, w: .035, h: .82, d: .32, c: '#4e3c43' });
         }
       }
     }
@@ -101,9 +112,10 @@ export function createThirdPerson({ canvas, city, reduced, coarse, onLost, decor
       boxes.push({min:{x:x-w*.33,y:h,z:z-d*.33},max:{x:x+w*.33,y:h+cap,z:z+d*.33}});
     }
   }
-  batch(buildings, surfaces.wall); batch(structure, metal); batch(glazing, surfaces.glass);
+  batch(buildings, surfaces.wall, scene, surfaces.architecture); batch(structure, metal); batch(glazing, surfaces.glass);
   batch(windows, glow('#ffffff')); batch(trims, glow('#ffffff'));
   createNightSigns(THREE, scene, city.buildings, S);
+  createStreetBanners(THREE, scene, city.buildings, S);
   for (const l of city.lamps) {
     poles.push({ x: l.x * S, y: 1.55, z: l.y * S, w: .07, h: 3.1, d: .07 });
   }
@@ -131,10 +143,12 @@ export function createThirdPerson({ canvas, city, reduced, coarse, onLost, decor
     trunks.push({ x: t.x * S, y: .7, z: t.y * S, w: .13, h: 1.4, d: .13 });
     crowns.push({ x: t.x * S, y: 1.8, z: t.y * S, w: t.r * S * 1.5, h: 1.4, d: t.r * S * 1.5, a: Math.PI / 4, c: '#15342e' });
   }
-  batch(trunks, metal); batch(crowns, mat('#ffffff'));
+  batch(trunks, metal, scene, new THREE.CylinderGeometry(.5, .65, 1, 7));
+  batch(crowns, mat('#ffffff'), scene, new THREE.IcosahedronGeometry(.65, 1));
   // Crown architecture: an open golden diadem, not a flat sprite.
   const crown = new THREE.Group(); crown.position.set(city.tower.x * S, 0, city.tower.y * S); scene.add(crown);
-  box(crown, metal, 0, 9, 0, 5.2, 18, 5.2);
+  const crownSpire = new THREE.Mesh(new THREE.CylinderGeometry(1.8, 2.7, 18, 10), surfaces.wall);
+  crownSpire.position.y = 9; crown.add(crownSpire);
   for (let i = 0; i < 8; i++) {
     const a = i / 8 * TAU;
     box(crown, gold, Math.cos(a) * 3, 20, Math.sin(a) * 3, .18, 5 + (i % 2) * 2, .18);

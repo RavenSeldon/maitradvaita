@@ -244,3 +244,36 @@ body:not(.playing) .aura-arts { display: none; }
 
 body.playing .awning-invite{top:calc(11.5rem + var(--safe-t))}
 @media(max-width:600px){body.playing .awning-invite{top:calc(10.8rem + var(--safe-t))}}
+
+/* Keep the mobile street open: secondary places and spell help unfold on demand. */
+.street-disclosure{position:relative;min-width:0}
+.street-disclosure summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:center;min-height:44px;padding:8px 10px;border:1px solid #916a7b88;background:#080b10ed;color:#e5d9dd;font:10px/1.35 var(--mono);touch-action:manipulation}
+.street-disclosure summary::-webkit-details-marker{display:none}
+.street-disclosure summary:focus-visible{outline:2px solid #b4e4ef;outline-offset:3px}
+.street-disclosure[open] summary{border-color:#d79caa;color:#fff0f3}
+.street-places nav{position:absolute;right:0;top:calc(100% + 6px);width:190px;display:grid;gap:4px;padding:8px;background:#080b10fa;border:1px solid #9d7788;box-shadow:0 12px 35px #0009;z-index:2}
+.camera-controls .street-places a{font-size:10px;padding:10px;min-height:44px}
+.camera-controls{max-width:340px;align-items:start}
+.aura-arts{grid-template-columns:1fr 1fr 44px;max-width:310px}
+.art-guide summary{font-size:15px;padding:8px}
+.art-guide #art-cost{position:absolute;right:0;top:calc(100% + 6px);width:250px;padding:12px;border:1px solid #9d7788;background:#080b10fa;color:#e3d3d9;font:11px/1.6 var(--mono);box-shadow:0 8px 30px #0008;z-index:2}
+body.touch .camera-controls{top:calc(3.6rem + var(--safe-t));left:auto;right:10px;max-width:calc(100vw - 112px);display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px}
+body.touch .camera-controls button,body.touch .street-places summary{font-size:9px;letter-spacing:0;padding:5px;white-space:nowrap}
+body.touch #camera-help{grid-column:1/-1;font-size:8px;line-height:1.6;text-align:right;max-width:100%}
+body.touch #minimap{width:76px;height:76px;top:calc(3.6rem + var(--safe-t));bottom:auto;left:10px}
+body.touch .aura-arts{top:auto;bottom:calc(9rem + var(--safe-b));right:12px;width:min(246px,calc(100vw - 24px));max-width:none;gap:5px}
+body.touch .aura-arts button{font-size:10px;min-height:44px;padding:6px}
+body.touch .art-guide #art-cost{top:auto;bottom:calc(100% + 6px);width:min(246px,calc(100vw - 24px))}
+body.touch .hud-pause{min-width:44px;min-height:44px}
+body.touch .hud-back{min-width:44px;min-height:44px;display:flex;align-items:center;justify-content:center}
+body.touch .hud-threads,body.touch .hud-wheel,body.touch .hud-ase{border:none;background:#080b10b3;padding:0 5px}
+body.touch .hud-right{gap:4px}
+body.touch .awning-invite{top:calc(8.8rem + var(--safe-t));max-width:172px;padding:8px 10px;border-radius:2px 12px 2px 2px;background:#170d15d9}
+body.touch .awning-invite small{display:none}
+body.touch .awning-invite span{font:italic 14px/1.4 'Fraunces',Georgia,serif}
+body.touch .hud-district,body.touch.driving .hud-district{top:calc(12.4rem + var(--safe-t))}
+body.touch .hud-radio{top:calc(8.8rem + var(--safe-t));left:auto;right:10px;max-width:calc(100vw - 194px);transform:none;font-size:10px;min-height:44px;padding:8px}
+body.touch .hud-job,body.touch.driving .hud-job{top:calc(12.4rem + var(--safe-t));left:10px;right:auto;width:min(260px,70vw)}
+body.touch .toast{bottom:calc(12.7rem + var(--safe-b));padding:9px 12px;font-size:11px;line-height:1.45;border-width:0 0 0 2px;clip-path:none;background:#080b10d9;max-height:25vh;overflow:auto}
+@media(max-width:360px){body.touch .camera-controls button,body.touch .street-places summary{font-size:8px;padding:4px}body.touch .hud-ase{padding:0 3px}body.touch .hud-wheel{padding:0 3px}.hud-wheel i{width:4px}}
+@media(max-height:500px) and (orientation:landscape){body.touch .camera-controls{max-width:280px}body.touch .hud-buttons{bottom:10px;right:12px;gap:5px}body.touch .btn.big{width:62px;height:62px}body.touch .btn.small{width:44px;height:44px}body.touch .aura-arts{bottom:112px;width:238px}body.touch .awning-invite{top:auto;bottom:14px;left:10px}body.touch .hud-district,body.touch.driving .hud-district{top:60px;width:35vw}body.touch .hud-district strong{font-size:21px}body.touch .hud-district span{font-size:10px}body.touch .toast{bottom:16px;left:45%;width:38vw;max-height:28vh;font-size:10px}body.touch .hud-job,body.touch.driving .hud-job{top:145px;width:210px}body.touch .hud-radio{left:10px;right:auto;top:140px;max-width:220px}}

@@ -1,3 +1,36 @@
+## 13 December 2026 · Mobile street clarity and silver punk tailoring (Codex)
+
+Ben requested continued refinement: less blocky, more cyberpunk vamp/Black punk, with
+mobile priority. The street now has chamfered building footprints, slender window lights,
+faceted organic tree canopies and a tapered crown spire. Folded, cut-hem BLACK FREQUENCY
+banners hang above walkways on physical supports. All artwork is original code/canvas;
+no new external resource, lighting pass or animation loop. Architecture details use
+spatial instance batches so off-screen neighbourhoods can be culled; no measured phone
+frame-rate or thermal improvement is claimed. Movement/collision/save rules are unchanged.
+
+The approved Black avatar retains its silver crop, scarf, ivory cloth, named joints and
+animation. Silver shoulder studs, a draped chain and small back seams join the existing
+per-joint detail batches, including the shared rooftop/Trial/lagoon rig.
+
+Mobile places and aura help now use labelled native disclosures. The art controls sit
+above the thumb actions instead of covering the scene. A smaller minimap, quiet status
+strip and compact café invitation expose more of the city. Controls retain at least 44px
+height. Portrait/short-landscape layouts have separate positioning. Keyboard Enter/Space
+opens menus without triggering game actions; open menus suppress spell shortcuts, Escape
+closes without pausing, and movement resumes afterwards. A reproduced outside-click bug
+was fixed with capture-phase dismissal so action buttons also close a menu.
+
+Verification: 230 units and build pass (existing data warnings). City regression passes
+movement, orbit, step/flare, pause, riding, saved threads, simultaneous mobile movement/look,
+both views and WebGL/context-loss fallback. Shared avatar regressions pass Chromium and
+WebKit. Expanded midnight-street checks pass both engines at 1440x900, 390x844, 320x568 and
+844x390: control bounds, disclosures, help/route popup fit, keyboard isolation, movement
+recovery and pause/resume. Phone and desktop captures inspected. No physical S23 web
+performance or screen-reader result is claimed.
+
+Local preview: http://127.0.0.1:4392/xi/. This pass is not published. Production was
+successfully deployed and verified at 42b9a90 in the preceding turn.
+
 ## 13 December 2026 · ÌLÚ midnight vamp street (Codex)
 
 Ben rejected the blocky street presentation and asked for a Cyberpunk 2077 direction,

@@ -13,7 +13,7 @@ export function createHero({ THREE, scene }) {
   const mats = {
     skin: toon('#75432e', '#1b0904'), lip: toon('#6f3540'), ink: new THREE.MeshBasicMaterial({ color: '#070811', side: THREE.BackSide }),
     suit: toon('#181c27'), coat: toon('#20202b'), lining: toon('#731f30'), hair: toon('#c8c1c9'), glove: toon('#24232c'), sole: toon('#57535c'), ivory: toon('#d2c8b8'), scarf: toon('#a3263c'),
-    gold: toon('#c4a16c'), rose: toon('#9b7c53'), eye: new THREE.MeshBasicMaterial({ color: '#ead6b4' }),
+    silver: toon('#b9c5d2'), gold: toon('#c4a16c'), rose: toon('#9b7c53'), eye: new THREE.MeshBasicMaterial({ color: '#ead6b4' }),
     black: new THREE.MeshBasicMaterial({ color: '#100e19' }), red: new THREE.MeshBasicMaterial({ color: '#ed4a61' }), cyan: new THREE.MeshBasicMaterial({ color: '#8ee9ed' }),
   };
   const root = new THREE.Group(); root.name = 'Raven Seldon · Vision Kid study'; scene?.add(root);
@@ -84,6 +84,14 @@ export function createHero({ THREE, scene }) {
     const arc = mesh(emblem, new THREE.TorusGeometry(.107,.011,5,20,Math.PI*.82), mats.gold); arc.rotation.z=angle+.12;
   }
   mesh(emblem,new THREE.BoxGeometry(.016,.22,.012),mats.red,[0,0,-.012]);
+  // Original punk tailoring: asymmetrical silver studs, a draped shoulder chain,
+  // and two short back seams. These join the existing per-joint detail batches.
+  for (let stud = 0; stud < 3; stud++) {
+    const pin = mesh(torso, new THREE.ConeGeometry(.018,.05,5), mats.silver, [-.19-stud*.035,.42-stud*.01,-.075]);
+    pin.rotation.z = .35;
+  }
+  mesh(torso, tube([[-.23,.36,-.14],[-.2,.22,-.2],[-.1,.15,-.235],[.035,.2,-.225]],.009), mats.silver);
+  for (const side of [-1,1]) mesh(torso, tube([[side*.18,.13,-.175],[side*.14,.02,-.175],[side*.135,-.06,-.16]],.007), mats.silver);
   // Belt and clasp read from both street camera and portrait view.
   const belt = mesh(rig, new THREE.CylinderGeometry(.208,.218,.055,20), mats.glove, [0,1.135,0], [1,1,.72]);
   mesh(rig,new THREE.BoxGeometry(.085,.065,.025),mats.gold,[0,1.135,.165]);
