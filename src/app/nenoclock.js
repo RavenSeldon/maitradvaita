@@ -24,15 +24,21 @@ export function mountNenoclock(root) {
   if (!root) return { destroy() {} };
   const lifetime = new AbortController();
   const cells = [...root.querySelectorAll('[data-clock-zone]')];
+  const mirrors = [...(root.closest('.author-neon')?.querySelectorAll('[data-clock-mirror]') || [])];
   let timer, visible = false, disposed = false;
   const zone = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
   function paint() {
-    clockReadings(new Date(), zone).forEach((reading, i) => {
+    const readings=clockReadings(new Date(), zone);
+    readings.forEach((reading, i) => {
       const time = cells[i].querySelector('time');
       time.textContent = reading.time; time.dateTime = reading.iso;
       cells[i].querySelector('.nenoclock-date').textContent = reading.date;
       cells[i].title = reading.zone;
     });
+    for(const time of mirrors){
+      const reading=readings[Number(time.dataset.clockMirror)];if(!reading)continue;
+      time.textContent=reading.time;time.dateTime=reading.iso;time.title=`${reading.label} · ${reading.zone}`;
+    }
   }
   function sync() {
     clearTimeout(timer);
@@ -41,10 +47,14 @@ export function mountNenoclock(root) {
     // Resample wall time on each tick so sleeping tabs and clock corrections cannot drift.
     timer = setTimeout(sync, 1000 - Date.now() % 1000 + 10);
   }
+  // One timer serves the full clock and its compact mobile reading. Observer
+  // callbacks can contain only changed entries, so retain each target's state.
+  const targets=new Map([root,...mirrors].map(target=>[target,false]));
   const observer = new IntersectionObserver(entries => {
-    visible = entries.some(entry => entry.isIntersecting); sync();
+    for(const entry of entries)targets.set(entry.target,entry.isIntersecting);
+    visible=[...targets.values()].some(Boolean);sync();
   });
-  paint(); observer.observe(root);
+  paint();for(const target of targets.keys())observer.observe(target);
   document.addEventListener('visibilitychange', sync, { signal: lifetime.signal });
   return { destroy() { disposed = true; clearTimeout(timer); observer.disconnect(); lifetime.abort(); } };
 }

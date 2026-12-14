@@ -1,3 +1,510 @@
+## 14 December 2026 · Current preview approved for publication (Codex)
+
+Ben explicitly instructed: “nah push the work”, “I want to make sure I can see it”,
+then “then you keep working”. This supersedes the earlier preview-only restriction
+for the validated current release: 22-character carousel/crowns/comet, clean portrait
+edges, 3D dojo movement and mobile controls, and ÌLÚ Blue → Red lessons. Subsequent
+refinements can continue locally after verifying this release on maitradvaita.com.
+All 246 unit tests, build, final full 3D bout/lifecycle, mobile controls and carousel
+swipe/twist/keyboard/route checks passed before release preparation. Deployment is
+not confirmed by this note; verify the exact commit's Pages run and live assets.
+
+## 14 December 2026 · Directional dodge flow and clean carousel edges (Codex)
+
+**LOCAL PREVIEW ONLY — Ben has not approved publication.** Continue in this preview
+worktree; the separate Root/maitradvaita checkout is not the current dojo/carousel build.
+
+### Dojo transitions
+- Directional evade compression/lean now follows the actual dash vector and carries
+  through a short landing. World-space direction survives turning toward the rival.
+  Hands draw into guard while evading; the residual strike pose yields to the dodge.
+- Each step retains its own duration/lift through the end of a dash, uses a lower
+  dodge step and keeps one support foot. A bounded low skid prevents fast travel
+  from stretching the trailing ankle beyond the stance. Ordinary small movements
+  retain their contact anchors. No damage, cooldown, input or invulnerability changes.
+- Animation remains bout-clock driven, freezes on pause and clears on round reset.
+  Stillness removes secondary dodge sway, including when toggled on a paused frame.
+  These are procedural improvements, not Sifu production animation.
+
+### Portrait edges
+- Replaced Hisoka, Tserri and Frank Ocean references with versioned clean-v2 WebP
+  cutouts. Built-in image editing repaired the matte fringe and removed stray outer
+  detail while preserving the portraits and internal stars. No CSS blur, screen blend
+  or radial black fade was added. Originals remain available.
+- 1122×1402 files encoded at WebP quality 90 with full alpha quality: approximately
+  482/592/483 KiB. Both the carousel and enlarged view use the new files automatically.
+  Crown placement, 22-member roster, gesture controls and red comet remain intact.
+- Reviewed all three on the real midnight canvas in Chromium and WebKit at 390px.
+  Source/edit provenance: docs/PORTRAIT-EDGE-CLEANUP-2026-12-14.md.
+
+Validation: build and 246 unit tests pass (10 pre-existing data-contract warnings).
+Motion tests cover directional landing, pause/reset/stillness, support contact, step
+continuity and fast-dodge reach limits. Chromium/WebKit footwork checks pass at
+390/320/844 widths. Mobile portrait decode/alpha and motion-enabled dodge-to-strike
+smoke pass in both engines. Final full 3D bout/lifecycle checks pass. The complete 22-portrait wheel regression
+passes touch swipe/twist/cancel, desktop drag, keyboard and route re-entry.
+Final browser evidence/logs: /private/tmp/flow-portrait-review/,
+/private/tmp/flow-portrait-review.log, /private/tmp/dojo-flow-*.log,
+/private/tmp/portrait-clean-wheel.log. No commit, push or deployment.
+Preview: http://127.0.0.1:4392/ .
+
+## 14 December 2026 · Looser guards, alternating strikes and neon contours (Codex)
+
+**LOCAL PREVIEW ONLY — approval still required before publishing.** This follow-up
+focuses on less rigid dojo fighters and clearer fantasy-cyberpunk atmosphere on mobile.
+
+- Arms now use two-bone IK with fixed upper-arm/forearm lengths and clamped reach.
+  Guards sit closer to the body; the free hand returns toward the cheek during strikes.
+  Player punches alternate lead/rear hands, with opposing hip/shoulder rotation and a
+  rear heel lift. Handedness persists through recovery to prevent a pose snap.
+- Brief strike/recovery damping, asymmetric ready hands, shoulder movement, lower
+  guarded hips, kick counterbalance and settling sash/hem motion soften transitions.
+  Animation uses the existing bout clock; pause and reduced-motion behavior remain.
+  Combat damage, hit timing, movement inputs and costs are unchanged.
+- Thin inverted-hull contours help separate silhouettes. Stronger cyan/rose floor
+  pools, six perimeter light arcs and a restrained violet wall wash extend the astral
+  hall. No external model, postprocessing pass, shadow map or new animation loop.
+- These remain procedural fighters, not Sifu-quality authored animation. Browser
+  viewport checks do not establish performance on physical phones.
+
+Validation: build passes (10 existing contract warnings); all 243 unit tests pass,
+including fixed arm lengths/reach limits and deterministic reduced-motion ready pose.
+Full 3D bout, real render calls, pause/resume, blur, context-loss fallback and route
+re-entry pass. Touch footwork regression passes Chromium and WebKit at 390, 320 and
+844 widths, including diagonal drag, outside release, blur, direction-button fallback,
+step-mode timing and counter cues. Desktop/mobile wind-up screenshots inspected in
+/var/folders/_n/nw97c0hx34g6nh0321386l8c0000gn/T/dojo-three-Lgo2mw/ .
+Logs: /private/tmp/dojo-fluid-{build,units,three,footwork}.log.
+No commit, push or deployment. Preview: http://127.0.0.1:4392/#/node/motif-stillpoint-dojo .
+
+## 14 December 2026 · Weight shifts, astral training hall and Blue → Red lessons (Codex)
+
+**LOCAL PREVIEW ONLY — Ben must approve before publishing.** Requested sequence:
+refine Sifu-inspired dojo movement, then teach Blue Light → Red Light in ÌLÚ, with
+3D elements moving toward fantasy cyberpunk / Edgerunners references.
+
+### Dojo movement and scene
+- Added presentation-only support-foot weight transfer, lateral/forward lean from
+  velocity and acceleration, braking settle, shoulder counter-rotation and steadier
+  head balance. The hips now drive the leg IK origins, including strike recovery.
+- Shorter steps at speed, capped foot anticipation and gentle swing-foot roll reduce
+  long skating strides. Existing contact anchors, gameplay positions, timing, costs
+  and controls remain intact. All motion derives from bout time; pause freezes it.
+  Stillness / reduced motion use a grounded neutral balance without secondary sway.
+- Hall: deeper indigo slats, stronger cyan and rose rim light, split luminous halo,
+  faceted violet pylons and narrow light shafts outside the sparring circle. Fine
+  emissive jacket seams distinguish the partners. The timber training floor stays
+  warm and readable. No external assets, postprocessing pass, shadow map or extra loop.
+- These are procedural rigs and incremental animation/art improvements. Do not claim
+  Sifu or Cyberpunk production fidelity or measured physical-phone performance.
+
+### ÌLÚ lessons and practice crystals
+- Step School now offers two independent courses: the original three footwork lessons,
+  and two Blue → Red lessons. Switch courses directly; the original finish also offers
+  the light course. Intro entry now names both footwork and light.
+- The light course observes completed blue pulls and collision-resolved fused travel.
+  It requires a fresh successful pull, the actual 0.8s answer window, and at least 5m
+  of fusion travel. Presses alone, plain red, collisions and malformed events cannot
+  finish the lesson. Normal 25 + 40 Àṣẹ costs apply; STEP earns the needed charge.
+- Live guidance covers charge, facing the nearest lantern, stepping back, stillness,
+  readiness, landing and the fusion window. Keyboard R / touch 青光 → 不二 instructions
+  use the same existing control. Pause, duel and awning behavior remains intact.
+- Existing three practice lanterns are now faceted luminous crystals with thin cyan
+  and rose rings; hit rules/targets remain intact. No reward, collection flag or extra
+  save was added. Coaching panels leave mobile light controls available; the old
+  title fade is hidden immediately when entering lessons.
+
+Validation: build, syntax, whitespace and 241 unit tests pass (10 existing contract
+warnings). Full dojo three-round browser bout, pause/resume, context-loss fallback,
+route re-entry and Chromium/WebKit footwork checks at 390/320/844 pass. Both browsers
+complete the new light course at 1440×900, 390×844 and 320×568 through real keyboard or
+touch, including costs, unchanged collection saves, retry, pause and course switching.
+Original Step School regression passes the full keyboard course, 320/390/768 touch,
+reduced motion, WebKit entry, and exclusion during duel/awning. Final crystal/small-phone
+smoke passes Chromium 390 and WebKit 320. Screenshots inspected in
+/private/tmp/dojo-footwork-review/ and /private/tmp/light-school-review/ .
+Logs: /private/tmp/dojo-light-{build,units,three,footwork,step-regression}.log;
+/private/tmp/light-school-run3.log and /private/tmp/light-school-final.log.
+No commit, push, or deployment. Preview remains http://127.0.0.1:4392/ .
+
+## 14 December 2026 · Dojo footwork and readable sparring cues (Codex)
+
+**LOCAL PREVIEW ONLY.** Ben invited further coherent dojo / ÌLÚ improvements.
+This pass changes the dojo; ÌLÚ's existing Step School was inspected but not edited.
+
+- Live bouts default to a 360-degree thumbstick. Drag distance controls movement
+  speed with a small dead zone. Direction buttons remain selectable under Footwork
+  before entry; one-beat mode always retains the buttons. Keyboard controls remain.
+- The stick fits the existing 92px control row. A second finger can hold Guard while
+  the first moves. Release outside the stick, pointer cancellation, blur, pause,
+  resize and room teardown clear the stick. No extra animation loop or persistence.
+- Added a compact cue on the floor for marked circles, cut lanes, sweeps, the final
+  0.23s impact window, recovery and counter opportunities. Cue text respects range,
+  the Echo vow, low breath and player recovery; it does not promise an unavailable
+  strike. Existing accessible readout and event announcements remain; decorative
+  cue does not repeatedly interrupt screen readers. No flashing or auto actions.
+- Core balance, opponents, art and city saves are unchanged. This is a control and
+  readability improvement, not a claim of Sifu / Cyberpunk-level animation fidelity.
+- Suggested next ÌLÚ work: extend existing Step School with Blue / Red Light sequence
+  practice. Its current three lessons cover basic, aerial and chained flash steps.
+
+Validation: 239 unit tests; build passes with 10 existing contract warnings.
+Chromium / WebKit at 390×844, 320×568 and 844×390: diagonal stick movement, outside
+release, blur, directional fallback, one-beat impact/counter cues, 44px actions,
+viewport fit. Chromium real multi-touch: simultaneous stick+guard and cancellation.
+Full three-round 3D bout, pause/resume, graphics-loss fallback and route re-entry pass.
+Screenshots inspected in /private/tmp/dojo-footwork-review/ . Logs:
+/private/tmp/dojo-footwork-{build,units,browser,mobile,three}.log.
+No physical-phone frame-rate or thumb-comfort claim. Nothing committed or published.
+
+## 14 December 2026 · Restored top carousel, crowned upper tier and red comet (Codex)
+
+**PREVIEW ONLY.** User explicitly rejected the gallery and clarified: keep all anime
+faces in the carousel, keep the carousel at the top, with Yuji and Dabura above it.
+The gallery from the previous pass is removed. Do not reintroduce it.
+
+- One carousel now contains both the larger pinned Modulo Yuji / Dabura crown tier
+  and the hand-driven portrait orbit immediately beneath it. All 22 roster portraits
+  remain selectable, including the new Kenjaku and refined constellation assets.
+- Moved the single red comet SVG behind the whole carousel so its hot red streak is
+  visible in the opening mobile composition. It remains decorative and respects
+  Stillness, reduced motion and page visibility; it pauses when the carousel leaves view.
+- Mobile layout prioritizes crowns, moving portraits and controls above the bottom
+  dock at 390×844. The Orca follows the carousel; desktop places it beside the carousel.
+  The two crown images stay larger than the active orbit portrait.
+- User authorized further coherent improvements. Added a compact native character
+  picker inside the carousel, with all 22 names, so Luffy / Amaterasu / Kenjaku can
+  be reached directly without an external image gallery. Selection synchronizes the
+  orbit, dial, status and detail viewer. Existing swipe / drag / twist remains.
+- Kept the refined assets and all music/author text. No new image generation this pass.
+
+Build, syntax and whitespace checks pass. Chromium/WebKit crown, alpha, portrait,
+picker and layout checks pass at 390/320/1440. Comet tests pass real optional motion,
+offscreen pause, reduced motion, unique gradients and touch-through. Shared clock
+checks and 237 unit tests pass. Full 22-portrait gesture regression passes desktop drag, real touch twist/swipe,
+vertical scrolling, cancellation, keyboard, resizing and route re-entry.
+Final screenshots inspected: /private/tmp/author-crowns-review/ .
+Logs: /private/tmp/restored-orbit-{build,crowns,comet,wheel,clock,units}.log.
+Local preview rebuilt at http://127.0.0.1:4392/ . No commit, push or deployment.
+
+## 13 December 2026 · Visible 22-star roster and finer crowned portraits (Codex)
+
+**PREVIEW ONLY — approval required before publishing.** User asked for at least 15
+anime constellations, every requested character, and Modulo Yuji + Dabura explicitly
+larger and crowned above the rest. They confirmed the newly attached character is Kenjaku.
+
+- Reworked Yuji, Dabura, Luffy and Amaterasu with fine stellar pointillism and open
+  alpha space using Urek and the Astral Orca as visual references. Added Kenjaku from
+  the user's reference. Luffy received a second targeted pass to restore a clear,
+  bright grin and smiling eyes at mobile size. Earlier assets remain non-destructively.
+- Labels now say **Modulo Yuji**. Crown images are 300px tall desktop / 200px mobile,
+  compared with 150px / 144px in the gallery; the two gold crown sigils remain visible.
+  Both crowns and the Orca fit above the navigation dock at 390×844.
+- Added an always-visible, named 22-portrait gallery below the crown/Orca row.
+  Luffy, Amaterasu and Kenjaku lead its order. Nothing is hidden behind a collapsed
+  roster; all images can be scrolled to and each opens the native detail viewer.
+  “Spin the sky” moves to the existing gesture-driven carousel below the gallery.
+- Gallery is derived from the same slide list as the carousel, preventing roster drift.
+  Opening and closing a gallery portrait restores focus to that exact tile.
+- Fixed a WebKit ResizeObserver feedback warning by deferring actual width changes
+  to a single animation frame, skipping unchanged widths and canceling on disposal.
+- No dojo behavior or production deployment changed in this pass.
+
+Final assets, exact built-in generation prompts, and the complete roster:
+[STELLAR-ROSTER-2026-12-13.md](STELLAR-ROSTER-2026-12-13.md).
+This supersedes the previous section's 21-portrait count and first-generation crown art.
+
+Validation: build (10 existing warnings), 237 unit tests, syntax and diff checks pass.
+Chromium/WebKit crown + complete roster + alpha + focus checks pass at 390/320/1440.
+Portrait viewer checks pass at 390/320/landscape. Full 22-portrait carousel regression
+passes desktop drag, real touch swipe/twist, cancellation, keyboard, reduced motion,
+resize and route re-entry. Both NENOCLOCK mirrors pass synchronization and pause/resume.
+Screenshots inspected at /private/tmp/author-crowns-review/ (front + visible gallery);
+logs /private/tmp/stellar-v2-{build,units,crowns,wheel,focus,clock}.log.
+No physical-device performance claim. Rebuilt local preview: http://127.0.0.1:4392/ .
+Nothing committed, pushed or published.
+
+## 13 December 2026 · Twin crowns and transparent constellation portraits (Codex)
+
+**PREVIEW ONLY.** Latest instruction remains “keep it in preview till I approve.”
+Local preview: http://127.0.0.1:4392/ (serves dist). No commit, push or deployment.
+Continue in this worktree; preserve prior uncommitted changes. The separate Root checkout is not this preview.
+
+Yuji and Dabura now form the two pinned, clickable crown portraits above the full
+constellation, with Ben.MD credited in the heading. The mobile order puts both crowns
+and the Astral Orca before the longer carousel. A quiet NENOCLOCK reading shares the
+existing world-clock timer; both compact readings sleep when every clock is offscreen.
+The red Gothic lightning L is visible beside the title. Kendrick Lamar joins the music
+metadata while the three established lead artist names remain prominent.
+
+The carousel now has 21 portraits: the existing eleven plus Amaterasu, Benimaru,
+Giorno, Enel, Katarina, Death D. Kidd, Monkey D. Luffy, Kizaru, Yuji and Dabura.
+All ten new assets have real alpha transparency, no CSS black fade or image mask.
+A restrained star map surrounds the active silhouette; reduced motion/Stillness
+preserves a static composition. Visual spacing stays generous as the roster expands.
+The two crowns open the existing portrait dialog, and closing restores the chosen
+crown's focus. Query links select a new portrait and bring the orbit into view, e.g.
+http://127.0.0.1:4392/?portrait=enel#/ .
+
+Asset paths, exact generation prompts and provenance:
+[CONSTELLATION-ASSETS-2026-12-13.md](CONSTELLATION-ASSETS-2026-12-13.md).
+These are stylized constellation interpretations of user references. Kizaru had no
+supplied attachment and was generated from the named character.
+
+Dojo appearance also refined from the supplied references: fitted dark teal jacket,
+ivory lapel/frog closures, split hem, faceted jaw, swept hair and articulated wrapped
+hands. Movement and bout rules are unchanged in this appearance pass. It remains a
+procedural prototype below Sifu/Cyberpunk 2077 fidelity; do not claim equivalence.
+
+Validation:
+- Build and all 237 unit tests pass; 10 existing data-contract warnings.
+- Carousel: all 21, desktop drag, actual touch swipe/twist, cancellation, vertical
+  scrolling, keyboard, reduced motion and route re-entry pass. The longer layout
+  exposed a test timing issue: await lazy assets explicitly and wait for the actual
+  dial rectangle to settle after native scroll inertia before measuring touch coordinates.
+- Crown/alpha checks pass in Chromium and WebKit at 390, 320 and 1440 widths; 14 cutouts
+  including the four existing corrected portraits have substantial transparent areas
+  and transparent corners (Kizaru has one corner at alpha 1/255). No opaque rectangle.
+- Portrait dialog checks pass in both engines at 390, 320 and landscape, including
+  focus return, keyboard selection, viewport fit and the first-visit portal.
+- Both compact clocks synchronize with the world clock and pause/resume correctly.
+- Final dojo 3D check passes complete bout, pause/resume, blur, context-loss fallback
+  and route re-entry. No physical-device GPU/thermal or motion-fidelity claim.
+- Syntax and git diff whitespace checks pass.
+
+Screenshots inspected: /private/tmp/author-crowns-review/ (mobile and desktop fronts,
+Enel selection), /private/tmp/portrait-focus-review/ (dialogs), and
+/private/tmp/dojo-reference-review/ (synthetic contact pose).
+Logs: /private/tmp/crowns-{build,units,wheel,focus,clock,check}.log and
+/private/tmp/dojo-reference-three.log. Preview is rebuilt with all ten new assets.
+
+## 13 December 2026 · Grounded dojo presentation, still below the requested visual bar (Codex)
+
+**PREVIEW ONLY.** Ben explicitly resumed dojo refinement with Sifu movement and
+Cyberpunk 2077 as the visual benchmark. No push or deployment is authorized. This
+remains a procedural prototype; it does not meet that character/art fidelity yet.
+Continue from this worktree, preserving all accumulated uncommitted front-page work.
+
+- Replaced the flat green practice disc with warm timber grain, a dark perimeter and
+  a fine light inlay. Reduced ambient fill, separated warm key / cyan rim lighting,
+  and lowered the camera angle while retaining automatic framing of both fighters.
+- Tapered sleeve/limb profiles, smaller joints and fists, lower stance, torso/hip
+  transfer and a rear hand that protects the chin during commitment. Round two now
+  shows an elbow; round three carries the kick forward. Bout rules are unchanged.
+- Added pure `strikePose`: extension reaches maximum exactly at the simulation's
+  windup boundary, then follows through and settles continuously into guard. Tests
+  cover contact and continuity across variable windups.
+- Visual contact-pose review exposed reversed lead-foot placement and a knee solver
+  that ignored lateral movement. Corrected the lead stance, added full 3D two-bone
+  `solveKnee`, and deferred initial rig posing until the actual scene position is
+  known. New tests assert stance and equal segment lengths under lateral movement.
+- Four small contact-shadow planes share the existing shadow texture/material;
+  lifted feet hide their contact shadows. No shadow-map pass or animation loop added.
+- Completed requested front-page text: GALAXYGANG / SDEEZ! in the existing banner
+  metadata, and “Still here. Still me. Still Ben.” below the primary composition.
+  Artist names/order, Orca and NENOCLOCK remain intact.
+
+Build and 237 unit tests pass (10 existing data-contract warnings). Front carousel
+check passes, including touch/twist and mobile Orca dock clearance. Final dojo browser
+reruns are recorded in `/private/tmp/dojo-grounded-{three,mobile}.log`: complete bout,
+pause/resume, blur, WebGL-loss fallback, re-entry, Chromium/WebKit 390/320/landscape,
+44px controls and touch cancellation. No physical S23 or sustained GPU/thermal test.
+Deterministic contact/recovery captures: `/private/tmp/dojo-grounded-review/` (synthetic
+render review, not gameplay captures). Browser tests save actual UI screenshots at
+paths printed in their logs. Nothing committed, pushed or deployed.
+
+Preview: http://127.0.0.1:4392/#/node/motif-stillpoint-dojo
+
+## 13 December 2026 · Direct portrait selection; preview hold reconfirmed (Codex)
+
+Ben clarified that “push” means **keep refining in preview**, not publishing. There
+is still no permission to push or deploy. Production remains aaa2c97.
+
+Added a horizontally scrollable thumbnail strip to the full-size portrait dialog.
+All eleven faces can be chosen directly; the current thumbnail is highlighted and
+kept visible when navigating. Next/previous, arrow keys and Home/End work together,
+and the main carousel retains the selected portrait after closing. The counter now
+sits in the dialog header. Main-page dimensions, Orca, comet and NENOCLOCK unchanged.
+No new assets, timers or image processing.
+
+Extended `check-portrait-focus.mjs` passes Chromium and WebKit at 390×844, 320×568 and
+844×390: direct selection, single active thumbnail, visible keyboard selection,
+onscreen controls, Escape / restored focus and the nested portal flow. Build passes;
+diff check clean. Evidence: `/private/tmp/portrait-strip-{build,check}.log`.
+Capture: `/private/tmp/portrait-focus-review/chromium-390-strip.png`.
+Preview: http://127.0.0.1:4392/#/
+
+## 13 December 2026 · NENOCLOCK visible in the mobile orbit (Codex)
+
+**Still preview only; no publication approval.** Ben asked to keep improving, with
+NENOCLOCK emphasis. Added a compact live local-time reading beside the mobile portrait
+controls, retaining the drag/twist hint, full Orca, comet and full-size portrait view.
+The existing three-zone clock remains below the Orca on mobile and leads on desktop.
+
+`mountNenoclock` now serves the mobile mirror from the same timer and sampled instant.
+It tracks visibility per observed element, so the mirror keeps updating while the
+full clock is below the viewport, and stops when both views are offscreen or the tab
+is hidden. The duplicate reading is decorative for assistive technology; the full
+clock retains its accessible labels and quiet timer semantics. No new timer or RAF.
+
+Build and 235 unit tests pass. New `scripts/check-clock-mirror.mjs` passes Chromium
+and WebKit: synchronization, visible-mirror ticking with offscreen main clock,
+offscreen pause/resume and desktop restoration. Carousel gesture, portrait count,
+responsive controls and 390px Orca dock-clearance checks pass; diff check clean.
+Evidence: `/private/tmp/nenoclock-orbit-{build,units,check,wheel}.log`.
+Capture: `/var/folders/_n/nw97c0hx34g6nh0321386l8c0000gn/T/constellation-wheel-lwxd5M/cosmos-intro-390.png`.
+Preview: http://127.0.0.1:4392/#/
+
+## 13 December 2026 · Dramatic comet and full-size portrait inspection (Codex)
+
+**PREVIEW ONLY — still awaiting Ben’s approval. Nothing pushed or deployed.**
+The latest request is stronger red-comet drama and clearer mobile anime faces, with
+Orca and NENOCLOCK preserved. No changes to the sparring dojo in this pass.
+
+- Extracted original SVG artwork into `src/app/red-comet.js`: wider layered red tail,
+  plasma-like streamers, larger ivory-hot head, radial glow and fine sparks. Existing
+  Stillness / reduced-motion / offscreen pause behaviour remains.
+- Added a 44px expand control to the carousel. Its native dialog displays larger
+  portraits using the existing high-resolution assets, with next/previous controls,
+  arrow-key navigation, polite portrait-name announcements and Escape to close.
+  Chrollo and Beyond Netero get tailored framing. No image files were altered.
+- Fixed WebKit’s button-tab behaviour inside the modal with a short explicit focus
+  cycle and return to the opener. The portal’s outer keyboard handler now yields to
+  the portrait dialog, so Escape closes the portrait without dismissing the portal.
+  The comet pauses while the enlarged portrait is open; dialog/observers are removed
+  when the carousel is destroyed.
+- Preview build passes with the same 10 existing data-contract warnings; 235 unit
+  tests pass. Carousel gesture / dock clearance and comet preference tests pass.
+  New `scripts/check-portrait-focus.mjs` passes in Chromium and WebKit at 390×844,
+  320×568 and 844×390, including the portal’s nested-dialog flow and restored focus.
+  `git diff --check` passes. No physical S23 performance claim.
+
+Evidence: `/private/tmp/front-drama-{build,units,wheel,comet,focus}.log`.
+Review: `/private/tmp/front-clarity/mobile-home.png`,
+`/private/tmp/front-clarity/portrait-0.png`,
+`/private/tmp/portrait-focus-review/webkit-390-beyond.png`.
+Preview: http://127.0.0.1:4392/#/
+
+## 13 December 2026 · Mobile clarity and the red comet (Codex)
+
+**PREVIEW ONLY.** Ben requested clearer mobile anime faces / Orca, midnight neon and
+NENOCLOCK, then explicitly added a hot red comet behind the front-page characters.
+No publication approval was given. Production remains aaa2c97. The front page remains
+the active priority; the sparring dojo aesthetic remains unaccepted.
+
+### Visible changes
+
+- Mobile portraits increased from 180px to 200px, with dimmer neighboring slides and
+  crows kept at the edges. Beyond Netero’s wide portrait now fills a 250×200 viewport,
+  making the grin readable; Chrollo’s crop is taller with a less aggressive zoom.
+- The full Orca image is 176px tall instead of 154px, with its edge mask removed and
+  restrained brightness over a blue midnight glow. Nigeria caption remains visible.
+  The music dedication now shares a tighter row to keep both artworks above the dock
+  at 390×844. Controls retain 44px touch targets.
+- NENOCLOCK has a darker blue plate, crisp brighter digits and clearer dates.
+- Added original inline SVG red comet: layered tail, ivory-hot core and red light
+  behind the constellation. No image assets were regenerated or modified. Unique
+  gradient IDs avoid clashes between portal and home instances. No pointer capture.
+  Optional 12-second gliding motion follows Stillness / reduced motion; an
+  IntersectionObserver and page visibility state pause it offscreen or in a hidden
+  tab. Both observer lifetimes are disposed on carousel teardown. No new RAF loop,
+  remote resource, flash or full-screen overlay.
+
+### Verification
+
+Build and 235 unit tests pass. `check-constellation-wheel.mjs` passes all eleven
+portraits, desktop drag, real mobile swipe/twist, cancellation, keyboard, responsive
+restoration, reduced motion and re-entry; Orca clears the 390px mobile dock.
+New `check-front-comet.mjs` passes in Chromium and WebKit: decorative SVG / unique
+IDs, Stillness, actual transform change with motion enabled, offscreen pause, reduced
+motion, touch-through, full Orca and narrow clock. `check-portrait-edges.mjs` passes
+for Golden Grin, Frank Ocean, Tserri and Hisoka in both engines: original alpha and
+no matte, fade or burn filter. No physical S23 performance claim.
+
+Evidence: `/private/tmp/front-clarity-{build,units,wheel,comet,edges,entrance}.log`.
+Review captures: `/private/tmp/front-clarity/mobile-home.png`, `clock.png`,
+`portrait-7.png` (Beyond Netero), `portrait-1.png` (Chrollo), `desktop.png`.
+Preview: http://127.0.0.1:4392/#/
+
+## 13 December 2026 · Front page takes priority; publication remains on hold (Codex)
+
+Ben explicitly said the dojo is **not close to Sifu** and redirected work to sharpening
+**the front page first**. Do not describe the dojo aesthetic as accepted or finished.
+All changes remain local preview; no push or deployment is authorized until visual
+approval. Production remains aaa2c97.
+
+### Front page
+
+`author-neon.js` now places the existing clock, Eureka sign and hall entrance as direct
+layout sections. `author-neon.css` groups BEN.MD beside NENOCLOCK on desktop, followed
+by a clearer FKA twigs / Esdeekid / Z3than banner and a balanced portrait / Orca row.
+Eureka and the hall entrance form a second paired row. The original dedications and
+personal signatures remain. No new image processing or carousel logic changes.
+
+Mobile retains a large active portrait, manual wheel controls and the full Orca above
+the navigation dock at 390×844. Spacing was corrected after the carousel check caught
+a dock overlap. The clock follows the artworks on phones; it leads beside BEN.MD on
+desktop. All eleven portraits, the Nigerian flag, HEL and the Japanese tag remain.
+
+Validation: build passes (10 existing data-contract warnings); 235 unit tests pass;
+Chromium and WebKit entrance checks pass at desktop, 390px and 320px: fonts, ticking
+clock, artwork, overflow, Stillness and links. Carousel drag, actual touch twist/swipe,
+cancellation, keyboard, reduced motion and route re-entry pass. Transparent Golden
+Grin, Frank Ocean, Tserri and Hisoka pass alpha/no-burn checks in both engines.
+`git diff --check` passes. No physical phone performance claim.
+
+Evidence: `/private/tmp/front-sharpen-{build,units,chromium,webkit,wheel,portraits}.log`.
+Mobile capture:
+`/var/folders/_n/nw97c0hx34g6nh0321386l8c0000gn/T/constellation-wheel-g8Kxo0/cosmos-intro-390.png`.
+Preview: http://127.0.0.1:4392/#/
+
+### Dojo work completed before the redirect — still awaiting visual acceptance
+
+Added `dojo-motion.js` for world-space foot contact and lifted steps; blended guard,
+dodge and recoil; corrected windup/recovery animation timing; shortened turns; added
+camera follow that expands framing immediately and eases inward. Rendering targets
+up to 60Hz within the existing loop while HUD sync stays around 30Hz. Actual device
+frame rate and thermals have not been measured. Added woven light strips, bronze halo,
+cyan/violet rim lighting and 36 quiet motes, disabled in Stillness. Combat rules and
+shared city rig are unchanged. Initialization syntax failure found during browser
+checks was fixed before the final checks passed.
+
+235 tests (including 5 motion/rig regressions), mobile Chromium/WebKit controls and
+full three-round rendered bout / pause / graphics-loss / re-entry pass.
+Evidence: `/private/tmp/dojo-flow-{build,units,mobile,three}.log`.
+Local play recording: `/private/tmp/dojo-flow-review/page@62b4b926a20d1fdc156a7ef61e6e7433.webm`.
+Do not continue dojo refinement ahead of the user’s current front-page priority.
+
+## 13 December 2026 · Rounded training rig and warmer dojo refinement (Codex)
+
+**PREVIEW ONLY — publication requires Ben’s visual approval.** This request explicitly
+resumed dojo refinement in this worktree; it did not authorize a push. Production
+remains aaa2c97. The earlier local candidate 3b4de8b is superseded visually by this pass.
+
+- Added original dojo-only `src/app/dojo-rig.js`: rounded cloth profiles, fitted wrap
+  jackets, distinct ivory / plum partners, Black skin and silver crop on the player,
+  planted two-bone stances, bent knees, raised guard, strike, dodge and recoil poses.
+  Shared `xi/3d/hero.js` and all core combat rules remain unchanged.
+- Reworked `dojo-three.js`: seeded procedural timber grain and woven circular mat,
+  warm slatted wall, original interlaced cloth panels, training posts, benches,
+  cylindrical lamps, soft contact shadows and restrained cyan / brass inlay.
+  Camera fits both fighters’ full volumes along horizontal and depth separation.
+- Entry copy now names the training floor. CSS reserves the WebGL aspect ratio before
+  the drawing buffer resizes, fixing a reproduced landscape entry shrink from 240px
+  to 155px. No new animation loop, external models, textures or runtime services.
+- Build passes with the existing 10 data-contract warnings; 230 existing tests pass.
+  Full rendered three-round bout, pause/resume, blur, graphics-loss fallback and route
+  re-entry pass. Mobile Chromium and WebKit checks pass at 390×844, 320×568, 844×390:
+  floor bounds, 44px targets, guard/strike, pause, plus Chromium simultaneous touch
+  and cancellation. `git diff --check` passes. These are browser checks, not a new
+  physical S23 GPU or thermal measurement.
+
+Preview: http://127.0.0.1:4392/#/node/motif-stillpoint-dojo
+Evidence: `/private/tmp/dojo-refinement-{build,unit,mobile,three-final}.log`.
+Visuals: `/var/folders/_n/nw97c0hx34g6nh0321386l8c0000gn/T/dojo-three-eqy4tW/`
+and `/var/folders/_n/nw97c0hx34g6nh0321386l8c0000gn/T/cyberdojo-mobile-WmehU5/`.
+This remains an original stylized prototype for review, not a claim of Sifu fidelity.
+
 ## 13 December 2026 · Local 3D sparring preview, clean portraits and Eureka (Codex)
 
 **HOLD PUBLICATION.** Ben explicitly said not to push if the sparring floor does not

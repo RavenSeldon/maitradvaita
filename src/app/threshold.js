@@ -118,6 +118,8 @@ export function openThreshold({ force = false } = {}) {
   };
   const buttons = () => [...root.querySelectorAll('button, a[href], summary')].filter(b => !b.closest('[hidden]') && !b.disabled && b.getClientRects().length);
   function keys(e) {
+    // The nested portrait dialog owns Escape and Tab while it is open.
+    if (root.querySelector('.author-portrait-focus[open]')) return;
     if (e.key === 'Escape') { e.preventDefault(); close(DOORS[3]); }
     if (e.key === 'Tab') { const b = buttons(), i = b.indexOf(document.activeElement); if (e.shiftKey && i <= 0) { e.preventDefault(); b.at(-1).focus(); } else if (!e.shiftKey && i === b.length - 1) { e.preventDefault(); b[0].focus(); } }
   }

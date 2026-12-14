@@ -129,3 +129,34 @@ body.dojo-active:has(.dojo[data-phase=playing]) .dojo-page,body.dojo-active:has(
 
 .dojo-webgl { display:block; width:100%; height:auto; }
 .dojo-stage[data-renderer="3d"] .dojo-canvas { display:none; }
+/* Reserve the floor's shape before ResizeObserver updates the drawing buffer.
+   Entering landscape play must not briefly scale a wide lobby canvas down to 155px. */
+.dojo-webgl { aspect-ratio:1000/650; }
+@media(max-width:600px), (max-width:900px) and (min-height:501px) {
+ .dojo-webgl { aspect-ratio:5/4; }
+}
+@media(max-height:500px) and (min-width:600px) and (max-width:900px) {
+ .dojo-webgl { aspect-ratio:1000/650; max-height:calc(100svh - 150px); }
+}
+
+/* Footwork stays within the existing 92px control row on small phones. */
+.dojo-stick { position:relative; width:140px; height:92px; touch-action:none; user-select:none; cursor:grab; }
+.dojo-stick[hidden],.dojo-dpad[hidden],.dojo-cue[hidden] { display:none; }
+.dojo-stick:active { cursor:grabbing; }
+.dojo-stick-ring { position:absolute; width:90px; height:90px; left:25px; top:1px; border:1px solid #9eddd880; border-radius:50%; background:radial-gradient(circle,transparent 29%,#86cbc11a 30%,transparent 32%),linear-gradient(90deg,transparent 49.5%,#bdece51c 50%,transparent 50.5%),linear-gradient(transparent 49.5%,#bdece51c 50%,transparent 50.5%),#08191f; }
+.dojo-stick-ring i { position:absolute; width:42px; height:42px; left:23px; top:23px; border:1px solid #bce9dc; border-radius:50%; background:radial-gradient(circle at 35% 25%,#4c716d,#152d38); box-shadow:0 2px 12px #0008; transform:translate(var(--stick-x,0px),var(--stick-y,0px)); }
+.dojo-stick[data-held=true] .dojo-stick-ring { border-color:#d3fff0; box-shadow:0 0 20px #78ded51a; }
+.dojo-stick small { position:absolute; bottom:3px; left:0; width:100%; text-align:center; font:6px/1 var(--hud); letter-spacing:.18em; color:#b2c7c9; pointer-events:none; }
+.dojo-stick[aria-disabled=true] { opacity:.45; cursor:default; }
+.dojo-footwork-choice { display:block; margin-top:16px; font:11px/1.5 var(--hud); color:#b8c9c4; }
+.dojo-footwork-choice select { display:block; width:100%; min-height:44px; margin-top:6px; background:#0c1b21; color:#d8e5df; border:1px solid #718f9366; padding:8px; }
+.dojo-cue { position:absolute; bottom:10px; left:50%; transform:translateX(-50%); width:max-content; max-width:calc(100% - 20px); padding:6px 12px; text-align:center; background:#041119e6; border:1px solid #9ac8c044; border-radius:3px; pointer-events:none; color:#b5d4d5; }
+.dojo-cue>span { display:block; font:10px/1.4 var(--hud); letter-spacing:.14em; }
+.dojo-cue>small { display:block; font:9px/1.5 var(--hud); margin-top:2px; }
+.dojo-cue>i { display:block; height:2px; margin-top:5px; overflow:hidden; background:#c6d7d014; }
+.dojo-cue b { display:block; height:100%; background:currentColor; transform-origin:left; }
+.dojo-cue[data-tone=windup] { color:#ffb29f; border-color:#dc786c88; }
+.dojo-cue[data-tone=near] { color:#fff8df; border-color:#ffefd7; }
+.dojo-cue[data-tone=open] { color:#b9f1d5; border-color:#9dd3b77a; }
+@media(min-width:561px) and (max-width:900px){.dojo-footwork-choice{grid-column:1/-1;grid-row:7;}}
+@media(forced-colors:active){.dojo-stick-ring,.dojo-stick-ring i,.dojo-cue,.dojo-footwork-choice select{background:Canvas;color:CanvasText;border-color:CanvasText;}}

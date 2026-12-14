@@ -24,7 +24,7 @@ try {
       if (selector.startsWith('.cosmos')) { await page.keyboard.press('Escape'); await page.reload(); await page.locator(selector).waitFor(); }
       const root = page.locator(selector);
       const portraits=root.locator('.author-star img');
-      assert.equal(await portraits.count(),11);
+      assert.equal(await portraits.count(),22);
       for(const portrait of await portraits.all()) {
         await portrait.evaluate(img=>img.decode());
         assert(await portrait.evaluate(img=>img.naturalWidth>300 && getComputedStyle(img).opacity==='1'));
@@ -94,5 +94,5 @@ try {
     await page.close();
   }
   assert.deepEqual(errors,[]); assert.deepEqual(remote,[]);
-  console.log(`PASS: local fonts, calm default, optional signatures, Stillness persistence, reduced motion, eleven loaded portraits, visible artist banner, ticking clock, full Orca, visible dojo door and working hall-to-sparring route, desktop/mobile; ${shots}`);
+  console.log(`PASS: local fonts, calm default, optional signatures, Stillness persistence, reduced motion, twenty-two loaded portraits, visible artist banner, ticking clock, full Orca, visible dojo door and working hall-to-sparring route, desktop/mobile; ${shots}`);
 } finally { await browser.close(); }

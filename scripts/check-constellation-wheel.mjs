@@ -17,7 +17,7 @@ try {
    const root=page.locator(prefix+' .author-neon');
    if(prefix==='.cosmos-intro') { await page.keyboard.press('Escape'); await page.reload(); }
    await root.waitFor();
-   await root.locator('img').evaluateAll(images=>Promise.all(images.map(i=>i.decode())));
+   await root.locator('img').evaluateAll(images=>Promise.all(images.map(i=>{i.loading="eager";return i.decode();})));
    const wheel=root.locator('.author-wheel'), next=wheel.getByRole('button',{name:'Next constellation portrait'}), prev=wheel.getByRole('button',{name:'Previous constellation portrait'});
    const nextBounds=await next.boundingBox();
    assert(nextBounds.width>=44 && nextBounds.height>=44, 'next portrait must retain a 44px tap target');
@@ -26,16 +26,16 @@ try {
    const name=()=>wheel.locator('[data-wheel-position=active] figcaption').textContent();
    assert((await name()).includes('Raven Seldon'));
    if(prefix==='.cosmos-intro' && width===390) {
-    const orca=await root.locator('.author-night-orca').boundingBox();
+    const controls=await root.locator('.author-wheel-controls').boundingBox();
     const dock=await page.locator('.wayfinder').boundingBox();
-    assert(orca.y+orca.height<=dock.y,`Orca overlaps mobile dock: ${JSON.stringify({orca,dock})}`);
+    assert(controls.y+controls.height<=dock.y,`Carousel controls overlap mobile dock: ${JSON.stringify({controls,dock})}`);
    }
    await page.screenshot({path:join(shots,`${prefix.slice(1)}-${width}.png`)});
-   for(const expected of ['Chrollo','Gojo','Eren','Golden Grin','Tanjiro','Urek','Beyond Netero','Frank Ocean','Tserri','Hisoka','Raven Seldon']) { await next.click(); assert((await name()).includes(expected)); }
-   await prev.click(); assert((await name()).includes('Hisoka'));
+   for(const expected of ['Chrollo','Gojo','Eren','Golden Grin','Tanjiro','Urek','Beyond Netero','Frank Ocean','Tserri','Hisoka','Amaterasu','Benimaru','Giorno','Enel','Katarina','Death D. Kidd','Monkey D. Luffy','Kizaru','Modulo Yuji','Dabura','Kenjaku','Raven Seldon']) { await next.click(); assert((await name()).includes(expected)); }
+   await prev.click(); assert((await name()).includes('Kenjaku'));
    await next.focus(); await page.keyboard.press('Home'); assert.equal(await wheel.getAttribute('data-wheel-index'),'0');
    await page.keyboard.press('ArrowRight'); assert.equal(await wheel.getAttribute('data-wheel-index'),'1');
-   await page.keyboard.press('End'); assert.equal(await wheel.getAttribute('data-wheel-index'),'10');
+   await page.keyboard.press('End'); assert.equal(await wheel.getAttribute('data-wheel-index'),'21');
    await page.keyboard.press('Home');
    const track=wheel.locator('.author-constellation-cast'); await track.scrollIntoViewIfNeeded();
    const b=await track.boundingBox(), y=b.y+90;
@@ -50,24 +50,35 @@ try {
    await client.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:b.x+b.width*.5,y:y-90}]});
    await client.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
    assert.equal(await wheel.getAttribute('data-wheel-index'),'1','vertical page scrolling must not turn the wheel');
-   // Turn the dial through 90 degrees with actual touch input. The wheel follows the arc.
-   const dial=wheel.locator('[data-wheel-dial]'); await dial.scrollIntoViewIfNeeded();
+   // Turn the dial through 60 degrees with actual touch input. The wheel follows the arc.
+   // The taller page can still be coasting from the preceding vertical swipe.
+   // Wait on the actual dial rectangle, including every scrollable ancestor.
+   const dial=wheel.locator('[data-wheel-dial]');
+   const settleDial=()=>dial.evaluate(e=>new Promise((resolve,reject)=>{
+    let last=e.getBoundingClientRect().y,stable=performance.now();const started=stable;
+    function sample(now){const y=e.getBoundingClientRect().y;if(Math.abs(y-last)>.1)stable=now;last=y;
+     if(now-stable>250)return resolve();if(now-started>5000)return reject(new Error('dial did not settle'));
+     requestAnimationFrame(sample);
+    }requestAnimationFrame(sample);
+   }));
+   await settleDial();await dial.evaluate(e=>e.scrollIntoView({block:'center',behavior:'instant'}));await settleDial();
    const d=await dial.boundingBox(), cx=d.x+d.width/2, cy=d.y+d.height/2, radius=17;
+   assert(await dial.evaluate(e=>{const r=e.getBoundingClientRect();return e.contains(document.elementFromPoint(r.x+r.width/2+17,r.y+r.height/2));}),'twist target is unobscured');
    await client.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:cx+radius,y:cy}]});
-   for(const angle of [15,30,45,60,75,90]) await client.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:cx+radius*Math.cos(angle*Math.PI/180),y:cy+radius*Math.sin(angle*Math.PI/180)}]});
+   for(const angle of [10,20,30,40,50,60]) await client.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:cx+radius*Math.cos(angle*Math.PI/180),y:cy+radius*Math.sin(angle*Math.PI/180)}]});
    assert(Number(await wheel.getAttribute('data-wheel-position'))>3, 'twist updates the orbit before release');
    await client.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
-   assert.equal(await wheel.getAttribute('data-wheel-index'),'4','quarter turn advances three of eleven portraits');
-   assert.equal(await dial.getAttribute('aria-valuenow'),'5');
+   assert.equal(await wheel.getAttribute('data-wheel-index'),'5','one-sixth turn advances four of twenty-two portraits');
+   assert.equal(await dial.getAttribute('aria-valuenow'),'6');
    // Canceled gestures settle back, rather than committing a half-finished move.
    await client.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:cx+radius,y:cy}]});
    await client.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:cx,y:cy+radius}]});
    await client.send('Input.dispatchTouchEvent',{type:'touchCancel',touchPoints:[]});
-   assert.equal(await wheel.getAttribute('data-wheel-index'),'4');
+   assert.equal(await wheel.getAttribute('data-wheel-index'),'5');
    await page.setViewportSize({width:1440,height:1000});
    await next.focus(); await page.keyboard.press('Home');
    assert.equal(await next.isVisible(),true);
-   assert.equal(await wheel.locator('.author-star').count(),11);
+   assert.equal(await wheel.locator('.author-star').count(),22);
    await track.scrollIntoViewIfNeeded();
    const desktop=await track.boundingBox(), mx=desktop.x+desktop.width*.64, my=desktop.y+100;
    await page.mouse.move(mx,my); await page.mouse.down();
@@ -94,5 +105,5 @@ try {
   await context.close();
  }
  assert.deepEqual(errors,[]);
- console.log(`PASS: all eleven portraits, continuous desktop dragging, touch twist, cancellation, cyclic buttons, keyboard, touch swipe, vertical scroll, responsive restoration, reduced motion and route re-entry; ${shots}`);
+ console.log(`PASS: all twenty-two portraits, continuous desktop dragging, touch twist, cancellation, cyclic buttons, keyboard, touch swipe, vertical scroll, responsive restoration, reduced motion and route re-entry; ${shots}`);
 } finally { await browser.close(); }

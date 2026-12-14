@@ -14,3 +14,17 @@
 .learning-step .awning-invite,.learning-step .trial-door,.learning-step .hud-district,.learning-step #toast { visibility: hidden; }
 .under-awning .step-school,.under-awning .step-school-entry,body.duel .step-school,body.duel .step-school-entry { display: none; }
 @media(max-width:640px) { .step-school { top: calc(3.4rem + env(safe-area-inset-top,0px)); padding: .55rem .75rem .7rem; width: min(330px,calc(100vw - 1.6rem)); }.step-school h2 { font-size: 1.12rem; }.step-school-action { font-size: .7rem; margin-bottom: .5rem; }.step-school-progress { margin: .25rem 0 .55rem; }.step-school-feedback { font-size: .75rem; margin-top: .55rem; padding-top: .5rem; }.step-school-controls span { font-size: .65rem; }.step-school-entry { top: calc(6.9rem + env(safe-area-inset-top,0px)); padding: .55rem .6rem; }.step-school-entry small { font-size: .46rem; } }
+
+.step-school-courses{display:flex;gap:6px;margin:6px 0;}
+.step-school-courses button{flex:1;min-height:44px;padding:6px;border:1px solid #6c8fa166;background:#0a1721;color:#bacdd8;font:10px 'Space Mono',monospace;}
+.step-school-courses button[aria-pressed=true]{border-color:#a2e3e0;color:#e2f7ee;background:#17363c;}
+.step-school[data-course=light]{border-left-color:#ad87ff;}
+.step-school-light-status{margin:8px 0 0;padding:7px 8px;border-left:2px solid #819cff;background:#15243e;font:10px/1.5 'Space Mono',monospace;color:#d7e7ff;}
+.step-school-leave{min-width:44px;min-height:44px;}
+@media(max-height:640px){.step-school{max-height:calc(100svh - 240px);overflow-y:auto;}.step-school h2{font-size:1rem;}.step-school-controls span{font-size:.6rem;}}
+
+.step-school[data-course=light] .step-school-progress i.current{background:#b394ff;}
+.step-school[data-course=light] .step-school-progress i.done{background:#8cdcf0;}
+
+/* Entering a lesson reveals the street immediately, including under reduced motion. */
+.learning-step .title.gone{visibility:hidden;}

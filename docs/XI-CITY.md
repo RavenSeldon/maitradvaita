@@ -152,3 +152,14 @@ Ben: "do smth a lil naughty". Just past the AKA gate on the right is a small neo
 ## 愛 Love Beacon (Ben's image; Baracus, Dec 13)
 
 Ben: "love beacon at blackest midnight type beat". When Raven Midnight is at its blackest, one light still burns: a thin rose-to-gold shaft rising from Persephone, a small 愛 glinting at the top, and the line "Love stays lit." It fades as the dark lifts. It's the one light Midnight can't take. It uses Baal's beacon technique, with no new lights. `xi/3d/love-beacon.js`. Big moments are now also broadcast for other scenes (`xi/3d/moments.js`; see "Handshake · Baracus × Astra" in HANDOFF.md).
+
+
+## Blue → Red course · local preview (Codex, 14 December)
+
+Step School has a second, independent course: complete a Blue Light pull, then answer
+with Red Light inside the existing 0.8-second fusion window. The coach observes actual
+completed travel and normal costs (25 + 40 Àṣẹ); no new reward or save flag is created.
+Live guidance covers charge, facing a lantern, stillness, the pull and the answer.
+The three practice lanterns are faceted crystals with cyan/rose rings. Original flash
+step lessons remain available. See the 14 December weight-shift / light-course section
+in HANDOFF.md for verification. Preview only, pending Ben's approval.

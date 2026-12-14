@@ -55,6 +55,7 @@ for(const [name,engine] of Object.entries({chromium,webkit})){
     await page.goto(origin+'/?dojo=2d#/node/motif-stillpoint-dojo');
     await page.locator('.dojo').waitFor();
     await page.locator('[data-dojo-pace]').selectOption('live');
+    await page.locator('[data-dojo-footwork]').selectOption('arrows');
     await page.locator('[data-dojo-begin]').tap();
     const client=await page.context().newCDPSession(page);
     const r=await page.locator('[data-move=right]').boundingBox(),g=await page.locator('[data-action=guard]').boundingBox();

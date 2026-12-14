@@ -477,8 +477,10 @@ const lanterns = [], artMeshes = new Map();
 const artGeometry = { spark: new THREE.ConeGeometry(.4, .9, 6), pulse: new THREE.IcosahedronGeometry(1.1, 1), disc: new THREE.TorusGeometry(1.5, .06, 6, 24) };
 const artMaterial = Object.fromEntries(ARTS.map(a => [a.id, new THREE.MeshBasicMaterial({ color: a.color })]));
 for (let i = 0; i < 3; i++) {
-  const mesh = new THREE.Mesh(new THREE.CylinderGeometry(.24,.28,.62,16), new THREE.MeshLambertMaterial({ color: '#e9b9ce', emissive: '#795442', emissiveIntensity: .35 }));
-  for (const side of [-1,1]) { const cap = new THREE.Mesh(new THREE.CylinderGeometry(.28,.28,.035,16), new THREE.MeshLambertMaterial({color:'#151b22'}));cap.position.y=side*.31;mesh.add(cap); }
+  const mesh = new THREE.Mesh(new THREE.OctahedronGeometry(.42,0), new THREE.MeshLambertMaterial({ color: '#e9b9ce', emissive: '#65317c', emissiveIntensity: .55 }));
+  mesh.name='practice-light-crystal';mesh.scale.y=1.45;
+  for (const side of [-1,1]) { const band=new THREE.Mesh(new THREE.TorusGeometry(.34,.014,4,24),new THREE.MeshBasicMaterial({color:side<0?'#79ddf2':'#e8a4df'}));band.rotation.x=Math.PI/2;band.position.y=side*.22;mesh.add(band); }
+  const edges=new THREE.LineSegments(new THREE.EdgesGeometry(mesh.geometry),new THREE.LineBasicMaterial({color:'#b5e9ff',transparent:true,opacity:.65}));mesh.add(edges);
   mesh.position.set(me.x, 1.3, me.z - 8 - i * 7); scene.add(mesh);
   lanterns.push({ x: mesh.position.x / S, y: mesh.position.z / S, altitude: 1.3, radius: 5.5, mesh, until: 0, hits: 0 });
 }
@@ -604,8 +606,9 @@ const notTwoNow = () => started && !paused && notTwoReady({ sinceBlue: clock - b
 function notTwoLight() {
   if (flare <= 0) progress.ase -= NOT_TWO.cost;
   const d = moveDir() || { x: Math.sin(me.yaw), z: Math.cos(me.yaw) }, L = Math.hypot(d.x, d.z) || 1, dx = d.x / L, dz = d.z / L, len = 30 * NOT_TWO.reach;
+  const lastBlue=blueEnd;
   me.yaw = me.face = Math.atan2(dx, dz); blueEnd = -9; ntCd = NOT_TWO.cooldown; redCd = .9;
-  dash = { from: { x: me.x, z: me.z }, t: 0, dur: .2, dx: dx * len, dz: dz * len, col: '#9b6bff', red: { x: me.x, y: me.y + 1.2, z: me.z }, notTwo: true };
+  dash = { from: { x: me.x, z: me.z }, t: 0, dur: .2, dx: dx * len, dz: dz * len, col: '#9b6bff', red: { x: me.x, y: me.y + 1.2, z: me.z }, notTwo: true, sinceBlue: clock - lastBlue };
   me.vy = Math.max(me.vy, 2); hitstop = reduced ? 0 : .12; // the held key pose before the release
   emit('not-two', { x: me.x, z: me.z }); cutIn('TECHNIQUE · 不二光', 'NOT-TWO LIGHT', 'Red and blue, not two.', '#9b6bff');
   note(196, .4, 'sawtooth', .03); note(523, .45, 'sine', .03, .05); note(784, .6, 'sine', .025, .12); buzz([20, 30, 50]); renderHud();
@@ -658,12 +661,12 @@ function update(dt) {
   if (flare > 0) { flare = Math.max(0, flare - dt); if (!flare) say('', '', 'The flare settles. Àṣẹ fills again with every roof you run.', 2600); }
   if (keys.has('arrowleft')) cam.yaw += dt * 2.2; if (keys.has('arrowright')) cam.yaw -= dt * 2.2;
   // Moving: run, sprint, or the dash in progress.
-  let mx = 0, mz = 0, finishedStep = null;
+  let mx = 0, mz = 0, finishedStep = null, finishedLight = null;
   stillFor = (!moveDir() && !dash && !pull && me.onGround && !kata.active) ? stillFor + dt : 0;
   if (pull) { /* position set after gravity */ } else if (dash) {
     const k = Math.min(dash.dur - dash.t, dt) / dash.dur; mx = dash.dx * k; mz = dash.dz * k; dash.t += dt;
     if (Math.random() < .7) ghostAt(me.x, me.y, me.z, me.yaw, dash.col);
-    if (dash.t >= dash.dur) { if (dash.chain) finishedStep = dash; if (dash.chain) me.chainT = .45; if (dash.from && duel.fighting() && !dash.notTwo) duel.strike(dash.red ? (flare > 0 ? 'redFlare' : 'red') : 'step', dash.from, { x: me.x + mx, z: me.z + mz }); if (dash.red) { const a = dash.red, b = { x: me.x + mx, y: me.y + 1.2, z: me.z + mz }, len = Math.hypot(b.x - a.x, b.y - a.y, b.z - a.z); redLine.position.set((a.x + b.x) / 2, (a.y + b.y) / 2, (a.z + b.z) / 2); redLine.scale.set(redBoost ? 1.8 : 1, len, redBoost ? 1.8 : 1); redLine.lookAt(b.x, b.y, b.z); redLine.rotateX(Math.PI / 2); redLine.userData.t = clock; wave(b.x, me.y, b.z, dash.notTwo ? '#9b6bff' : '#ff2a3a', dash.notTwo ? 20 : 12); baalEvent({ type: 'red', from: a, to: b });
+    if (dash.t >= dash.dur) { if(dash.red)finishedLight=dash; if (dash.chain) finishedStep = dash; if (dash.chain) me.chainT = .45; if (dash.from && duel.fighting() && !dash.notTwo) duel.strike(dash.red ? (flare > 0 ? 'redFlare' : 'red') : 'step', dash.from, { x: me.x + mx, z: me.z + mz }); if (dash.red) { const a = dash.red, b = { x: me.x + mx, y: me.y + 1.2, z: me.z + mz }, len = Math.hypot(b.x - a.x, b.y - a.y, b.z - a.z); redLine.position.set((a.x + b.x) / 2, (a.y + b.y) / 2, (a.z + b.z) / 2); redLine.scale.set(redBoost ? 1.8 : 1, len, redBoost ? 1.8 : 1); redLine.lookAt(b.x, b.y, b.z); redLine.rotateX(Math.PI / 2); redLine.userData.t = clock; wave(b.x, me.y, b.z, dash.notTwo ? '#9b6bff' : '#ff2a3a', dash.notTwo ? 20 : 12); baalEvent({ type: 'red', from: a, to: b });
       if (dash.notTwo) { // Only a willing contest is struck; the street just glows (see notTwoHits).
         const seg = [{ x: a.x, z: a.z }, { x: b.x, z: b.z }];
         for (const t of notTwoHits([duel.fighting() && { kind: 'duel', hit: () => duel.strike('redNotTwo', ...seg) }, ...walkers.map(w => ({ kind: 'walker', w })), ...cars.map(c => ({ kind: 'car', c }))])) t.hit();
@@ -689,6 +692,7 @@ function update(dt) {
   if (finishedStep) stepEffects.burst({ from: finishedStep.from, to: { x: me.x, y: me.y, z: me.z }, color: finishedStep.col });
   if (finishedStep) baalEvent({ type: 'step', at: { x: me.x, z: me.z } });
   if (finishedStep) school?.recordStep({ distance: Math.hypot(me.x - finishedStep.from.x, me.z - finishedStep.from.z), airborne: finishedStep.airborne, chain: finishedStep.chain, kind: 'flash' });
+  if(finishedLight)school?.recordLight({kind:finishedLight.notTwo?'fusion':'red',distance:Math.hypot(me.x-finishedLight.from.x,me.z-finishedLight.from.z),sinceBlue:finishedLight.sinceBlue});
   updateKata(dt);
   duel.update(dt); laserCd = Math.max(0, laserCd - dt); laserPose = Math.max(0, laserPose - dt);
   // Gravity, roofs and the ground. A flare floats a little.
@@ -698,7 +702,7 @@ function update(dt) {
   if (pull) { pull.t += dt; const p = Math.min(1, pull.t / pull.dur), e = p * p * (3 - 2 * p);
     me.x = pull.from.x + (pull.to.x - pull.from.x) * e; me.z = pull.from.z + (pull.to.z - pull.from.z) * e; me.y = pullHeight(pull.from.y, pull.to.y, p); me.vx = me.vz = me.vy = 0;
     if (!reduced && Math.random() < .6) ghostAt(me.x, me.y, me.z, me.yaw, '#3a7bff');
-    if (p >= 1) { blueEnd = clock; me.y = Math.max(pull.to.y, hAt(me.x, me.z)); me.onGround = true; wave(me.x, me.y, me.z, '#7ef9ff', 6); pull = null; } else me.onGround = false; }
+    if (p >= 1) { school?.recordLight({kind:'blue',distance:Math.hypot(me.x-pull.from.x,me.z-pull.from.z)}); blueEnd = clock; me.y = Math.max(pull.to.y, hAt(me.x, me.z)); me.onGround = true; wave(me.x, me.y, me.z, '#7ef9ff', 6); pull = null; } else me.onGround = false; }
   if (me.onGround && me.y > .5 && me.speed > 0) gainAse(dt * 4);
   me.step += dt * me.speed * 1.1;
   // District, threads, the Dojo.
@@ -791,7 +795,7 @@ function animate(dt) {
   hero.update({ time: clock, dt, speed: me.speed, step: me.step, onGround: me.onGround, vy: me.vy, dash, laserPose, lean: me.lean, reduced, kata: kata.active ? { stage: kata.stage, elapsed: kata.elapsed, ...currentKata(kata) } : null });
   kataFX.update({ dt });
   cityDetail.update({ time: clock, dt, player: me });
-  { const d = moveDir() || { x: Math.sin(me.yaw), z: Math.cos(me.yaw) }, n = Math.hypot(d.x, d.z)||1; stepEffects.update({ dt, player: me, floor: roofAt(me.x,me.z), training: school?.active && !school.state.finished && !paused, aim: { x:d.x/n, z:d.z/n }, blocked: blockedAt, reach: (flare>0?19:13)*(me.chainT>0&&me.chain===2?1.35:1) }); }
+  { const d = moveDir() || { x: Math.sin(me.yaw), z: Math.cos(me.yaw) }, n = Math.hypot(d.x, d.z)||1; stepEffects.update({ dt, player: me, floor: roofAt(me.x,me.z), training: school?.active && school.state.course!=='light' && !school.state.finished && !paused, aim: { x:d.x/n, z:d.z/n }, blocked: blockedAt, reach: (flare>0?19:13)*(me.chainT>0&&me.chain===2?1.35:1) }); }
   const pulse = 1 + Math.sin(phase * 3) * .15;
   auraLight.intensity = (flare > 0 ? 50 : 1 + progress.ase * .05) * pulse; auraLight.color.set(flare > 0 ? '#f2c46d' : dash?.red ? '#ff2a3a' : '#e9b9ce');
   // Aura particles spiral up from her feet.
@@ -855,7 +859,22 @@ awning = mountAwning({
   onOpen: () => { school?.stop(); kata = freshKata(); kataContacts = 0; paused = true; pause(); keys.clear(); stick.id = null; stick.mag = stick.dx = stick.dy = 0; ring.classList.remove('on'); look.id = null; },
   onClose: () => { paused = false; if (!document.hidden) resume(); },
 });
-school = mountStepSchool({ available: () => started && !paused && !duel.active() && !awning.opened, coarse });
+school = mountStepSchool({ available: () => started && !paused && !duel.active() && !awning.opened, coarse,
+  lightStatus: () => {
+    if(notTwoNow())return coarse?'NOW · tap 不二. Release first.':'NOW · press R again. Release first.';
+    if(pull)return 'Drawing in. Wait for your feet to land.';
+    if(progress.ase<65&&flare<=0)return `Charge ${Math.floor(progress.ase)} / 65 · STEP builds Àṣẹ.`;
+    if(redCd>0||ntCd>0)return 'Let the light settle; then make a fresh pull.';
+    if(blueTarget())return coarse?'BLUE READY · tap 青光, then release.':'BLUE READY · press R, then release.';
+    const nearest=lanterns.map(l=>({x:l.x*S,z:l.y*S,d:Math.hypot(l.x*S-me.x,l.y*S-me.z)})).sort((a,b)=>a.d-b.d)[0];
+    if(!nearest)return 'Find a clear roof edge ahead.';
+    if(nearest.d<3.7)return 'Step back from the lantern, then face it again.';
+    if(nearest.d>24)return `Practice lantern · ${Math.round(nearest.d)}m away. Follow its pink light.`;
+    const angle=angD(Math.atan2(nearest.x-me.x,nearest.z-me.z),me.yaw);
+    if(Math.abs(angle)>.45)return `Face the practice lantern to your ${angle>0?'right':'left'}.`;
+    return stillFor<.6?'Hold still for 0.6s. Let blue gather.':'Find a clear line to the lantern.';
+  }
+});
 // Before you begin: the city, lit, from a slow angle on the street.
 cam.yaw = 0; me.yaw = Math.PI; cam.pitch = .22; animate(0.016); camera.position.copy(camPos); camera.lookAt(target); post.render();
 $('#controls-hint').textContent = coarse ? 'Left thumb: run. Right thumb: look. JUMP twice to step on the sky. STEP: flash step. 赤光: red light (40 Àṣẹ). Full Àṣẹ: JUMP in the air to flare.' : 'WASD run · drag to look · Space jump, again to sky-step · Shift sprint · Q flash step · R red light · F cast · 1–3 art · G flare · Esc pause';

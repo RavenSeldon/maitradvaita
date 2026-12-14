@@ -28,3 +28,15 @@ test('a collision or missing middle step breaks the verified chain, and restart 
   s = step(s, 1); s = step(s, 2); s = step(s, 3); assert.equal(s.finished, true);
   assert.deepEqual(startSchool(), initial); assert.equal(initial.lesson, 0); assert.equal(initial.attempts, 0);
 });
+
+test('Light School needs a completed blue pull followed by an in-window, collision-resolved fusion',async()=>{
+ const {recordSchoolLight}=await import('../xi/3d/step-school-state.js');
+ let s=startSchool('light');assert.equal(recordSchoolStep(s,{distance:13}),s,'flash steps cannot skip light lessons');
+ assert.equal(recordSchoolLight(s,{kind:'fusion',distance:30,sinceBlue:.2}),s);
+ s=recordSchoolLight(s,{kind:'blue',distance:5.4});assert.equal(s.lesson,1);assert(s.blueArmed);
+ for(const sinceBlue of [-1,.801,NaN])assert.equal(recordSchoolLight(s,{kind:'fusion',distance:30,sinceBlue}),s);
+ const blocked=recordSchoolLight(s,{kind:'fusion',distance:2,sinceBlue:.2});assert(!blocked.finished&&!blocked.blueArmed);
+ const plain=recordSchoolLight(s,{kind:'red',distance:30});assert(!plain.finished&&!plain.blueArmed);assert.match(plain.feedback,/plain Red/);
+ const won=recordSchoolLight(s,{kind:'fusion',distance:30,sinceBlue:.8});assert(won.finished);assert.equal(recordSchoolLight(won,{kind:'blue',distance:6}),won);
+ assert.equal(recordSchoolLight(startSchool(),{kind:'blue',distance:6}).lesson,0,'courses stay independent');
+});
