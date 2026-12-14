@@ -2286,3 +2286,27 @@ keyboard/touch activation, native resume, input isolation, no stuck held movemen
 Both also pass Dojo touch guard, pause/resume and the street exit. Phone pause screenshots
 were inspected. All 276 unit tests, build and whitespace checks pass; the existing 10
 data warnings remain. Browser emulation is not physical-device certification.
+
+
+### 2026-12-14 — Rooftop captions and City voices
+
+Codex implemented a phone dialogue pass with read-only visual feedback from Baracus
+(Claude). The rooftop arrival message previously covered Raven. Phone captions now
+occupy the upper destination band, temporarily hiding its links and district label.
+Landscape uses a narrower left card. The speaker and a 44px Read control share a row,
+leaving four lines for the caption; the complete arrival instruction fits at 320px.
+
+Read pauses the existing simulation before focusing City voices inside the existing
+pause dialog. It retains the last 20 full messages, newest first, in memory only;
+reload clears the history. Longer captions may be shortened visually, but their full
+text remains available in Pause. Authored dialogue, combat rules, saves, camera,
+street view and home are unchanged. No additional rendering passes or services.
+
+Validation: all 288 unit tests and build pass (10 existing data warnings).
+`scripts/check-city-voices.mjs` passes Chromium and WebKit at 320×568, 390×844,
+844×390 and 1440×900: complete arrival text, caption/control bounds, projected
+head/chest/shoulder clearance on phones, 44px Read targets, full history text,
+touch/Space activation, paused input isolation, modal focus and focus return,
+replacement timers, destination restoration, history cap and reload reset.
+Screenshots were inspected; these are browser emulations, not physical-device tests.
+The review hook is injected only by the test, never shipped in the application.

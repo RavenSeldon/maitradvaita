@@ -1,3 +1,4 @@
+import { mountCityVoices } from './city-voices.js';
 import { mountPauseMenu } from '../pause-menu.js';
 import { createProgress, paintAse } from '../progress.js';
 // ÌLÚ in three dimensions: Persephone (Baracus, 2026-12-10 †). First 3D slice of Expansion XI.
@@ -288,7 +289,7 @@ for (let i = 0; i < RAIN_N; i++) { rainPos[i * 6] = Math.random() * 60 - 30; rai
 const me = { x: city.spawn.x * S, y: 0, z: city.spawn.y * S, vy: 0, vx: 0, vz: 0, yaw: -Math.PI / 2, face: -Math.PI / 2, onGround: true, airJumps: 0, speed: 0, step: 0, coyote: 0, jumpBuf: 0, airStep: false, chain: 0, chainT: 0, shake: 0, lean: 0 };
 const cam = { yaw: Math.PI / 2, pitch: .3, dist: innerWidth < innerHeight ? 10 : 8, fov: 62 };
 let loopFrame = null;
-let clock = 0, running = false, started = false, paused = false, last = 0, flare = 0, stepCd = 0, redCd = 0, hitstop = 0, district = '', toastT = 0, dash = null, pull = null, stillFor = 0, blueEnd = -9, ntCd = 0, danceT = 0;
+let clock = 0, running = false, started = false, paused = false, last = 0, flare = 0, stepCd = 0, redCd = 0, hitstop = 0, district = '', dash = null, pull = null, stillFor = 0, blueEnd = -9, ntCd = 0, danceT = 0;
 const projectiles = []; let selectedArt = 0, castCooldown = 0;
 // ── 念戦 · the Nen battle (./emperor.js) and her laser. #NOGUNSALLOWED #LASERSMUST: light only.
 let laserCd = 0, laserPose = 0;
@@ -464,7 +465,7 @@ function note(f, dur = .18, type = 'triangle', vol = .05, when = 0) { try { audi
 const buzz = ms => { try { navigator.vibrate?.(ms); } catch {} };
 
 // ── HUD.
-function say(name, col, text, ms = 4200) { const t = $('#toast'); t.innerHTML = `${name ? `<b style="color:${col}">${name}</b>` : ''}<span>${text}</span>`; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), ms); }
+const say = mountCityVoices({ toast: $('#toast'), history: $('#city-voices'), onRead: () => togglePause(true) });
 function renderHud() {
   const art = ARTS[selectedArt];
   const km = currentKata(kata) || KATA_MOVES[kata.window > 0 ? (kata.stage + 1) % 3 : 0];

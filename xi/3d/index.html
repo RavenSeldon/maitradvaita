@@ -31,7 +31,7 @@
     </div>
   </header>
   <a class="trial-door" href="../battle/">LETO’S TRIAL ↗</a>
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <div id="toast" class="toast"></div>
 
   <div class="aura-arts" aria-label="Aura projectiles"><button id="btn-art">1 · SPARK ↻</button><button id="btn-cast">CAST · 12 ÀṢẸ</button><small id="art-cost"></small></div>
 
@@ -70,6 +70,12 @@
       <p class="eyebrow">PAUSED · 無為</p>
       <h2 id="pause-title">The city waits.</h2>
       <button id="resume" class="begin">Back to the rooftops</button>
+      <details id="city-voices" class="city-voices">
+        <summary tabindex="0">City voices</summary>
+        <p class="city-voices-note">The last 20 messages from this visit, newest first.</p>
+        <p class="city-voices-empty">The city has not spoken yet.</p>
+        <ol aria-label="Recent city messages"></ol>
+      </details>
       <a class="rain-door" href="../rain/">After the Rain ↗</a>
       <a class="ghost" href="../">The street city</a>
       <a class="ghost" href="../../#/expansions">Leave for the palace</a>

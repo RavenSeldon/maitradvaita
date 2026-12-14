@@ -164,3 +164,29 @@ body.three-d .title-inner { border-color:#d7b4c75c; background:linear-gradient(1
  body.three-d .trial-door,body.three-d .step-school-entry,body.three-d .awning-invite { top:calc(82px + var(--safe-t)); }
  body.three-d .hud-district { top:calc(144px + var(--safe-t)); }
 }
+
+/* Rooftop dialogue: a short caption above play, full lines inside the existing pause menu. */
+body.three-d .toast { visibility:hidden; }
+body.three-d .toast.on { visibility:visible; pointer-events:auto; }
+body.three-d .city-caption-read { display:block; min-height:44px; margin-top:4px; padding:8px 0; border:0; background:transparent; color:#f1d6e6; font:inherit; text-decoration:underline; text-underline-offset:4px; cursor:pointer; }
+body.three-d .city-caption-read[hidden] { display:none; }
+body.three-d .city-caption-read:focus-visible, .city-voices summary:focus-visible { outline:2px solid #f1d6e6; outline-offset:2px; }
+.city-voices { width:100%; text-align:left; border-block:1px solid #d6b4c24a; }
+.city-voices summary { min-height:44px; padding:12px 4px; cursor:pointer; color:#f1d6e6; font-size:14px; }
+.city-voices ol { margin:12px 0; padding:0; list-style:none; }
+.city-voices li { padding:12px 4px; border-top:1px solid #d6b4c22b; overflow-wrap:anywhere; }
+.city-voices li strong { display:block; margin-bottom:5px; color:#ead2df; font-size:12px; }
+body.three-d .city-voices li p { font-size:14px; line-height:1.6; color:#eee8ed; }
+body.three-d .city-voices .city-voices-note, body.three-d .city-voices .city-voices-empty { font-size:12px; color:#c6bac6; }
+@media(max-width:640px), (max-height:500px) and (orientation:landscape) {
+ body.three-d .toast { top:calc(82px + var(--safe-t)); bottom:auto; left:12px; width:calc(100vw - 24px); max-height:none; transform:none; padding:8px 12px; border:1px solid #d6b4c24a; border-radius:10px; background:#0b0912f2; font-size:13px; line-height:1.45; overflow:visible; }
+ body.three-d .toast.on { transform:none; }
+ body.three-d .city-caption > span { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:4; overflow:hidden; }
+ body.three-d .city-caption > b { display:flex; align-items:center; min-height:44px; margin-bottom:0; padding-right:124px; font-size:10px; letter-spacing:.05em; }
+ body.three-d .city-caption > span:first-child { margin-top:44px; }
+ body.three-d .city-caption-read { position:absolute; top:8px; right:12px; width:122px; margin:0; text-align:right; font-size:11px; }
+ body.three-d:has(#toast.on) .trial-door, body.three-d:has(#toast.on) .step-school-entry, body.three-d:has(#toast.on) .awning-invite, body.three-d:has(#toast.on) .hud-district { visibility:hidden; pointer-events:none; }
+}
+@media(max-height:500px) and (orientation:landscape) {
+ body.three-d .toast { top:calc(64px + var(--safe-t)); width:calc(43vw - 24px); }
+}
