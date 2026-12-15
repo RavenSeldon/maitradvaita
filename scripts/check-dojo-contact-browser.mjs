@@ -40,7 +40,10 @@ for(const [name,engine]of Object.entries({chromium,webkit})){
    await page.waitForTimeout(100);assert.deepEqual(await page.evaluate(()=>weightFrame),impact,'step mode cannot animate on wall time');
    if(kind==='early')await page.locator('.dojo-stage').screenshot({path:`${shots}/${name}-guard-contact.png`});
   }
-  await page.emulateMedia({reducedMotion:'reduce'});await page.evaluate(()=>{prepareWeight('early');for(let i=0;i<5;i++)advanceWeight();});
+  await page.emulateMedia({reducedMotion:'reduce'});
+  // Wait for the actual media-change repaint before preparing another frame.
+  await page.waitForFunction(()=>window.weightFrame?.reduced===true);
+  await page.evaluate(()=>{prepareWeight('early');for(let i=0;i<5;i++)advanceWeight();});
   assert.equal(await page.evaluate(()=>weightFrame.reduced),true);
   assert.deepEqual(errors,[]);console.log(`PASS ${name}: actual guard/hit/dodge outcomes reach the rendered rigs; weighted stance, step pause and reduced motion.`);
  }finally{await browser.close();}

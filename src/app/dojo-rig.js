@@ -1,6 +1,6 @@
 import { createTurnFlow } from '../../xi/3d/motion-flow.js';
 import * as THREE from '../../xi/vendor/three.min.js';
-import { jacketStitchGeometry } from './dojo-tailoring.js';
+import { jacketStitchGeometry, bootUpperDetailGeometry } from './dojo-tailoring.js';
 import { createAnimeHead, poseDojoFace } from './dojo-character.js';
 import { createDojoPalette, createDojoInk } from './dojo-materials.js';
 import { createLimb, createTorso, bootGeometry, palmGeometry, fingerSegmentGeometry } from './dojo-anatomy.js';
@@ -178,7 +178,8 @@ export function createDojoFighter(scene, rival=false) {
     return {side,surface,cuff,fist,fingers,thumb,open:0,reach:0,coil:0,returning:0,tail:0,style:0};
   });
   profile(body,[[-.12,.19],[0,.21],[.06,.19]],pants,[0,-.065,0],[1,1,.8]);
-  const boot=bootGeometry(),outsole=bootGeometry(true);
+  const boot=bootGeometry(),outsole=bootGeometry(true),bootDetail=bootUpperDetailGeometry();
+  const bootThread=cel(rival?'#84757d':'#62717a');
   const legs=[-1,1].map(side=>({side,
     // Room through the thigh, then a fitted calf: a clothing silhouette rather
     // than a uniformly tight leg. Ivory ankle wraps reveal each planted step
@@ -194,7 +195,10 @@ export function createDojoFighter(scene, rival=false) {
         [.80,.063,.061,2.5],[.91,.056,.055,2.2],[1,.052,.050]]}),
     foot:mesh(root,boot,shoe),sole:mesh(root,outsole,lining)
   }));
-  legs.forEach(leg=>{leg.sole.name='contact-sole';leg.foot.rotation.order=leg.sole.rotation.order='YXZ';});
+  legs.forEach(leg=>{
+    leg.foot.name='training boot';leg.sole.name='contact-sole';leg.foot.rotation.order=leg.sole.rotation.order='YXZ';
+    mesh(leg.foot,bootDetail,bootThread).name='stitched and laced boot upper';
+  });
   const turnFlow=createTurnFlow(),footwork=createFootwork(),weightShift=createWeightShift(),dodgeFlow=createDodgeFlow(),strideFlow=createStrideFlow(),clothFlow=createClothFlow();
   let smileBlend=0,dodgeSupport=0;
   const grin=head.getObjectByName('SDZ grin'),quietMouth=head.getObjectByName('quiet mouth'),lowerLip=head.getObjectByName('lower lip plane');

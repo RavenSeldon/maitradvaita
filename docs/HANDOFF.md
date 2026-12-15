@@ -2946,3 +2946,20 @@ triangles; no physical-device performance claim. All protected front-page source
 and public artwork match origin/main 967e06e. Publication and live byte verification
 are recorded separately in the local continuation handoff. Continue publishing
 from this isolated release checkout, not the older Root checkout.
+
+
+## 15 December 2026 · Boot detail and browser-check synchronization
+
+Ben asked to continue. This dojo-only refinement adds raised training-boot seams
+and laced bridges, following each existing foot mesh. 330 unit tests and build
+pass (10 existing data warnings). Character detail, contact, full kick framing,
+full-bout/lifecycle and six mobile browser checks pass; max 107 draws / 20,516
+triangles per isolated fighter. Evidence: local output/dojo-boots-2026-12-15.
+
+The first WebKit contact check read the old reduced-motion flag immediately after
+emulateMedia. The test now waits for the actual media-change repaint before
+preparing/asserting the reduced-motion frame; both engines pass. Product motion
+logic was unchanged. Failure/correction history is retained in browser-attempts.json.
+Protected front-page source/artwork match origin/main ac4072b; seven protected
+live files match the candidate build byte-for-byte before publication. Continue
+from this release checkout. Publication verification belongs to the local handoff.

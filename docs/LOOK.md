@@ -221,3 +221,14 @@ These headless measurements are not physical-device FPS. Full combat, contact,
 framing, lifecycle and six mobile browser checks pass; 330 unit tests and build
 pass with the same 10 data warnings. Evidence: local output/dojo-tailoring-2026-12-15.
 Front-page source/artwork and combat rules are unchanged.
+
+
+## 15 December 2026 · Training boot upper detail
+
+Raised toe/side seams and four laced bridges follow the existing boot upper, using
+one additional shared-geometry draw per foot. The bridges sit forward of the cuff
+so the detail remains readable; muted slate/rose thread separates each fighter.
+No sole/contact pivot, footwork, collision, combat timing, or front-page change.
+Maximum isolated fighter is 107 draws / 20,516 triangles (previously 105 / 19,236),
+inside the existing 110 / 22,000 review limit. No device-FPS claim. Four close-up
+views and the 16-pose character sheet were reviewed in Chromium/WebKit.
