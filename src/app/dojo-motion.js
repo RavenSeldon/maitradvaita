@@ -289,3 +289,37 @@ export function fingerClosure(open,index){
   const distal=smooth(closed+(index-1.5)*.12*closed*(1-closed));
   return {base:.20+1.15*curl,tip:.10+.85*distal,spread:spread*(index-1.5)*-.045};
 }
+
+
+// Player outcomes arrive already committed. Bridge only those abrupt entries
+// from the sampled pose; authored wind-ups and hit windows keep their own keys.
+// This is a 50 ms visual arrival, not input delay or simulation hit-stop.
+export function createStrikeArrival(){
+  let previousTime=null,previousKata=null,started=-Infinity,from=null,amount=1;
+  return ({time,kata=null,reduced=false,pose})=>{
+    const reset=previousTime===null||time<previousTime;
+    if(reset||reduced){started=-Infinity;from=null;amount=1;}
+    else if(time===previousTime)return {amount,from};
+    else{
+      const fresh=kata&&(!previousKata||kata.hand!==previousKata.hand||kata.stage!==previousKata.stage||kata.elapsed<previousKata.elapsed-1e-6);
+      if(fresh){
+        const committed=kata.elapsed>=kata.windup&&kata.elapsed<kata.windup+kata.active;
+        started=committed?time:-Infinity;from=committed?{...pose}:null;
+      }
+      if(!kata){started=-Infinity;from=null;}
+      amount=smooth((time-started)/.05);
+      if(amount===1)from=null;
+    }
+    previousTime=time;previousKata=kata?{hand:kata.hand,stage:kata.stage,elapsed:kata.elapsed}:null;
+    return {amount,from};
+  };
+}
+
+// The knees catch the impact after the upper-body recoil, then release more
+// slowly. The same confirmed contact and bout clock own both phases.
+export function contactSettle(time,contact,reduced=false){
+  if(!contact||reduced)return 0;
+  const age=time-contact.at;
+  if(age<=0||age>=.52)return 0;
+  return Math.max(0,Math.min(1.1,contact.strength))*smooth(age/.11)*(1-smooth((age-.11)/.41));
+}

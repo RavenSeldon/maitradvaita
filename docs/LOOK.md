@@ -345,3 +345,17 @@ The isolated fighter check measures at most 109 draws / 21,780 triangles (+80),
 below the unchanged 110 / 22,000 limits. This is a refinement of the original
 procedural fighters, not parity with the supplied high-fidelity video. Home,
 shared city models, combat timing and existing weighted motion are unchanged.
+
+## Combo arrival and impact settlement · 15 December 2026
+
+Player strikes reach the renderer already committed. A 50 ms, bout-time bridge
+now carries the sampled pelvis, ribs and individual fists into that pose instead
+of swapping immediately to full extension. Observed wind-ups retain their exact
+contact keys; interrupted arrivals release to the existing guard/recovery blends.
+This is a short visual arrival after the confirmed outcome, not a change to hit
+registration, cooldowns, damage, costs or input buffering. Reduced motion skips it.
+
+Confirmed contacts also feed a slower knee/hip settlement after the initial recoil:
+110 ms to peak, releasing by 520 ms. It adds at most 3.08 cm of local knee compression
+and yields progressively to counters and dodges. Soles stay anchored. No new
+geometry, render passes, screen shake, flashes or independent animation clock.

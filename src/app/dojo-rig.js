@@ -4,7 +4,7 @@ import { jacketStitchGeometry, bootUpperDetailGeometry, createFoldedSashGeometry
 import { createAnimeHead, poseDojoFace } from './dojo-character.js';
 import { createDojoPalette, createDojoInk } from './dojo-materials.js';
 import { createLimb, createTorso, bootGeometry, palmGeometry, fingerSegmentGeometry } from './dojo-anatomy.js';
-import { createFootwork, createWeightShift, damp, smooth, strikePose, solveKnee, solveArm, readyPose, createDodgeFlow, strikeReturnArc, strikeTorsoReach, createStrideFlow, createClothFlow, strikeWeight, bootPivotOffset, kickChamber, contactLoad, fingerClosure } from './dojo-motion.js';
+import { createFootwork, createWeightShift, damp, smooth, strikePose, solveKnee, solveArm, readyPose, createDodgeFlow, strikeReturnArc, strikeTorsoReach, createStrideFlow, createClothFlow, strikeWeight, bootPivotOffset, kickChamber, contactLoad, fingerClosure, createStrikeArrival, contactSettle } from './dojo-motion.js';
 
 // Original dojo-only training rig. Shared city avatars and bout rules stay independent.
 // Tailored anime training silhouettes with planted legs; animation uses bout time only.
@@ -204,7 +204,7 @@ export function createDojoFighter(scene, rival=false) {
     leg.foot.name='training boot';leg.sole.name='contact-sole';leg.foot.rotation.order=leg.sole.rotation.order='YXZ';
     mesh(leg.foot,bootDetail,bootThread).name='stitched and laced boot upper';
   });
-  const turnFlow=createTurnFlow(),footwork=createFootwork(),weightShift=createWeightShift(),dodgeFlow=createDodgeFlow(),strideFlow=createStrideFlow(),clothFlow=createClothFlow();
+  const strikeArrival=createStrikeArrival(),turnFlow=createTurnFlow(),footwork=createFootwork(),weightShift=createWeightShift(),dodgeFlow=createDodgeFlow(),strideFlow=createStrideFlow(),clothFlow=createClothFlow();
   let smileBlend=0,dodgeSupport=0;
   const grin=head.getObjectByName('SDZ grin'),quietMouth=head.getObjectByName('quiet mouth'),lowerLip=head.getObjectByName('lower lip plane');
   let headYaw=0,headPitch=.10,headRoll=0,eyeImpact=0;
@@ -263,18 +263,23 @@ export function createDojoFighter(scene, rival=false) {
     // so contact does not smear. Blend the incoming wind-up and interruptions
     // to preserve continuity when punches change hands; pause freezes both.
     const committed=kata&&kata.elapsed>=kata.windup;
-    const keyframe=(value,target,rate)=>committed&&(reset||reduced||dt>0)?target:blend(value,target,rate);
-    pelvisBlend=evade.amount>.01?blend(pelvisBlend,strikeWeight(kata),38):keyframe(pelvisBlend,strikeWeight(kata),55);
-    extensionBlend=keyframe(extensionBlend,extension,extension>extensionBlend?65:23);
+    const arrival=strikeArrival({time,kata,reduced,pose:{pelvis:pelvisBlend,extension:extensionBlend,
+      torso:torsoBlend,coil:coilBlend,kick:kickBlend,
+      left:arms[0].reach,right:arms[1].reach,leftCoil:arms[0].coil,rightCoil:arms[1].coil}});
+    const keyframe=(value,target,rate,key)=>committed&&(reset||reduced||dt>0)
+      ?arrival.from&&key?arrival.from[key]+(target-arrival.from[key])*arrival.amount:target
+      :blend(value,target,rate);
+    pelvisBlend=evade.amount>.01?blend(pelvisBlend,strikeWeight(kata),38):keyframe(pelvisBlend,strikeWeight(kata),55,'pelvis');
+    extensionBlend=keyframe(extensionBlend,extension,extension>extensionBlend?65:23,'extension');
     // Pelvis drive begins first; the ribs and hand follow, then unwind.
     // Faster settling while moving prevents the planted strike pose dragging a step.
     const torsoTarget=reduced||kata?.stage===2?extension:strikeTorsoReach(kata);
-    torsoBlend=keyframe(torsoBlend,torsoTarget,torsoTarget>torsoBlend?42:22+moving*10);
+    torsoBlend=keyframe(torsoBlend,torsoTarget,torsoTarget>torsoBlend?42:22+moving*10,'torso');
     returnBlend=blend(returnBlend,reduced?0:strikeReturnArc(kata),32);
     const torso=torsoBlend*(1-dodgeBlend*.85)*(1-guardBlend*.35);
     const drive=pelvisBlend*(1-dodgeBlend*.85)*(1-guardBlend*.35);
     const returning=returnBlend*(1-dodgeBlend)*(1-guardBlend);
-    coilBlend=keyframe(coilBlend,coil,30);kickBlend=keyframe(kickBlend,kick,45);
+    coilBlend=keyframe(coilBlend,coil,30,'coil');kickBlend=keyframe(kickBlend,kick,45,'kick');
     // Follow the continuous chamber keys exactly; an interrupted kick lands softly.
     chamberBlend=kata&&(reset||reduced||dt>0)?(reduced?0:kickChamber(kata)):blend(chamberBlend,0,16);
     const chamber=chamberBlend*(1-dodgeBlend)*(1-guardBlend);
@@ -283,17 +288,18 @@ export function createDojoFighter(scene, rival=false) {
     // on top of its forward drive. Cloth follows the same load with its own lag.
     const absorption=contactLoad(time,contact,reduced)*(1-counterBlend*.8)*(1-dodgeBlend*.7);
     const brace=contact?.kind==='guard'?absorption:0;
+    const settling=contactSettle(time,contact,reduced)*(1-counterBlend*.8)*(1-dodgeBlend*.7);
 
     extension=extensionBlend*(1-dodgeBlend*.85);coil=coilBlend*(1-dodgeBlend*.85);kick=kickBlend*(1-dodgeBlend*.85);
     if(reset)poseHand=-1;if(kata)poseHand=kata.hand===1?1:-1;
     const striking=poseHand;turnSign=blend(turnSign,-striking,6);
     const sign=turnSign,travel=(1-extension)*(1-dodgeBlend)*(1-guardBlend*.85);
-    body.position.set(balance.x+ready.shift-.05*drive*sign+kick*.045+evade.side*hipCarry*.08,hip-drive*.055*(1-hipLoad*.85)-chamber*.025-absorption*.042,balance.z+drive*.16-coil*.055+evade.forward*hipCarry*.055-absorption*.055);
+    body.position.set(balance.x+ready.shift-.05*drive*sign+kick*.045+evade.side*hipCarry*.08,hip-drive*.055*(1-hipLoad*.85)-chamber*.025-absorption*.042-settling*.028,balance.z+drive*.16-coil*.055+evade.forward*hipCarry*.055-absorption*.055-settling*.012);
     body.rotation.y=balance.twist+ready.turn+stride.twist*travel*.45+(coil*.20-drive*.27)*sign;
     // The hips stay higher, move over the loaded leg, and hinge forward.
     body.position.x+=Math.cos(body.rotation.y)*dodgeSupport*.075;
     body.position.z-=Math.sin(body.rotation.y)*dodgeSupport*.075;
-    chest.rotation.set(.10+balance.pitch+hipLoad*.32+torso*.07+evadeUpperBlend*.10+evadeForwardBlend*.08+Math.abs(evadeForwardBlend)*.08-hurtBlend*.24-kick*.16-chamber*.035-absorption*.085,(rival?.16:-.20)*(1-torso*.7)+(coil*.30-torso*.38)*sign-balance.twist*.6-stride.twist*travel,balance.roll-evadeSideBlend*.24+ready.shift*.7);
+    chest.rotation.set(.10+balance.pitch+hipLoad*.32+torso*.07+evadeUpperBlend*.10+evadeForwardBlend*.08+Math.abs(evadeForwardBlend)*.08-hurtBlend*.24-kick*.16-chamber*.035-absorption*.085+settling*.025,(rival?.16:-.20)*(1-torso*.7)+(coil*.30-torso*.38)*sign-balance.twist*.6-stride.twist*travel,balance.roll-evadeSideBlend*.24+ready.shift*.7);
     // Ribs trail a change of direction; the gaze counters below. The planted
     // feet and authored strike/guard/evade targets keep their existing ownership.
     chest.rotation.y+=turn*.075;chest.rotation.z-=turn*.025;
@@ -342,8 +348,8 @@ export function createDojoFighter(scene, rival=false) {
     for(const arm of arms){const side=arm.side,lead=side===-1,attacking=side===striking;
       // Each hand finishes its own recovery when the next punch changes sides.
       // Sharing one extension value made alternating punches swap arms abruptly.
-      arm.reach=attacking?keyframe(arm.reach,extension,23):blend(arm.reach,0,guardBlend>.5?38:23);
-      arm.coil=attacking?keyframe(arm.coil,coil,30):blend(arm.coil,0,30);
+      arm.reach=attacking?keyframe(arm.reach,extension,23,lead?'left':'right'):blend(arm.reach,0,guardBlend>.5?38:23);
+      arm.coil=attacking?keyframe(arm.coil,coil,30,lead?'leftCoil':'rightCoil'):blend(arm.coil,0,30);
       arm.returning=blend(arm.returning,attacking?returning:4*arm.reach*(1-arm.reach)*.35,28);
       if(reset)arm.style=0;if(attacking&&kata)arm.style=kata.stage;
       const reach=arm.reach,wind=arm.coil,arc=arm.returning;

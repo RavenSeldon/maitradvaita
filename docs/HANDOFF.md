@@ -3088,3 +3088,24 @@ physical-device frame-rate measurements. No home source or public artwork change
 Six Chromium/WebKit mobile control/layout cases also pass, including simultaneous
 touch and cancellation. Chromium completes the full bout through real controls,
 then verifies pause/resume, blur, context-loss fallback and route re-entry.
+
+## Dojo combo and impact pass · 15 December 2026
+
+Ben requested more fluid combos and heavier impacts, phone first, home unchanged,
+tested and published. The rig now bridges abrupt committed strike entries from
+its sampled pose over 50 ms; each arm keeps its own recovery. A slower contact
+load travels into the knees after the upper-body recoil and releases over 520 ms.
+Combat rules and the home page are untouched. This adds no geometry or draw calls.
+
+346 unit tests pass, including new 30/60/120 Hz checks for committed entries,
+independent fists, exact pause/reset, reduced motion, settlement and anchored toes.
+Build passes with 10 existing data warnings. Chromium/WebKit rendered-contact
+checks pass, including three real-button strikes reaching full extension. The
+initial browser assertion sampled one tick after arrival; it was corrected to
+measure the first rendered frame before advancing step mode.
+Complete-mesh framing passes in both engines at 320/390/844/1440 within the existing
+2 DPR / 2.4 MP limits. All six mobile-control cases and the full-bout/lifecycle
+check pass. A 390×844 recording of actual controls was reviewed: approach, three
+landed strikes, a received reply, recovery and round transition. Evidence:
+Root/output/dojo-combo-2026-12-15/phone-combo.webm. This is browser-emulated visual
+review, not a physical-device FPS benchmark. Home source and artwork match 2d5f7d6.
