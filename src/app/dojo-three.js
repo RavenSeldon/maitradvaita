@@ -3,6 +3,7 @@ import { createDojoFighter } from './dojo-rig.js';
 import { createDojoVistaMaterial } from './dojo-materials.js';
 import { turnToward } from './dojo-motion.js';
 import { DOJO_VIEW, dojoCameraDistance, createDojoFrameHold } from './dojo-camera.js';
+import { createConstellationWeave } from './dojo-weave.js';
 import { bootContact } from './dojo-contact.js';
 import { attackZone } from '../core/dojo.js';
 
@@ -90,10 +91,13 @@ export function createDojoThree(stage, onLost) {
   for(let i=0;i<28;i++){transform.makeTranslation((i<14?-1:1)*(6.1+(i%14)*.212),3.12,-6.43);slats.setMatrixAt(i,transform);}scene.add(slats);
   const screen=standard('#102638',.35,.4);screen.transparent=true;screen.opacity=.16;screen.depthWrite=false;
   box(5.7,4.9,.04,screen,0,3.7,-6.25);
+  const textileTexture=new THREE.CanvasTexture(createConstellationWeave());
+  textileTexture.colorSpace=THREE.SRGBColorSpace;textures.add(textileTexture);
+  const textile=new THREE.MeshBasicMaterial({map:textileTexture,color:'#cbd5df'});materials.add(textile);
+  const champagne=standard('#c9b17b',.55,.4);
   for(const x of [-4.45,4.45]){
-    box(1.15,3.5,.05,linen,x,3.2,-6.18);box(1.25,.065,.1,gold,x,4.97,-6.13);box(1.25,.065,.1,gold,x,1.43,-6.13);
-    // Original interlaced diamond weave; decorative, not a claim of a specific sacred symbol.
-    for(let y=1.65;y<4.65;y+=.52){rod([x,y,-6.12],[x+.35,y+.26,-6.12],.018,timber);rod([x+.35,y+.26,-6.12],[x,y+.52,-6.12],.018,timber);rod([x,y+.52,-6.12],[x-.35,y+.26,-6.12],.018,timber);rod([x-.35,y+.26,-6.12],[x,y,-6.12],.018,timber);}
+    mesh(new THREE.PlaneGeometry(1.15,3.5),textile,x,3.2,-6.12);
+    box(1.25,.065,.1,champagne,x,4.97,-6.13);box(1.25,.065,.1,champagne,x,1.43,-6.13);
   }
   // Narrow luminous weave, dark glass and a suspended bronze halo frame the room.
   const glass=new THREE.MeshStandardMaterial({color:'#18474e',metalness:.65,roughness:.28});materials.add(glass);

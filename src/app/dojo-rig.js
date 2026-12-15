@@ -137,6 +137,7 @@ export function createDojoFighter(scene, rival=false) {
 
   const arms=[-1,1].map(side=>{
     const surface=createLimb(chest,{name:'continuous sleeve and forearm',upper:.31,lower:.30,outline:limbInk,materials:[cloth,skin],split:rival?.24:side<0?.43:.30,
+      folds:[{at:.16,spread:.07,amount:.014,angle:side*.9,slant:.06},{at:.29,spread:.045,amount:-.008,angle:-side*.7,slant:-.04}],
       rings:[[0,.085,.080],[.10,.097,.083,2.4],[.24,.085,.072,2.4],[.30,.074,.065,2.5],[.36,.067,.059,2.2],[.43,.056,.052],[.49,.051,.052],[.56,.057,.057],[.66,.064,.052,2.2],[.81,.049,.041],[1,.037,.036]]});
     const cuff=group(chest,'woven bracer'),fist=group(chest,'wrapped fist');fist.scale.setScalar(.92);
     profile(cuff,[[-.055,.044],[-.035,.050],[.035,.052],[.055,.046]],armor,[0,0,0]);
@@ -159,7 +160,14 @@ export function createDojoFighter(scene, rival=false) {
     // than a uniformly tight leg. Ivory ankle wraps reveal each planted step
     // against the floor at phone scale, using the existing skinned surface.
     surface:createLimb(root,{name:'continuous tailored trouser',upper:.49,lower:.49,outline:limbInk,materials:[pants,glove],split:.9,
-      rings:[[0,.125,.120],[.12,.158,.132,2.6],[.27,.143,.119,2.6],[.39,.108,.093,2.2],[.49,.080,.081],[.56,.079,.079],[.66,.079,.076,2.5],[.80,.063,.061,2.5],[.91,.056,.055,2.2],[1,.052,.050]]}),
+      folds:[{at:.24,spread:.10,amount:.020,angle:side*.7,slant:.07},
+        {at:.39,spread:.055,amount:-.012,angle:-side*.6,slant:-.045},
+        {at:.57,spread:.055,amount:.015,angle:side*.9,slant:.045},
+        {at:.72,spread:.07,amount:.010,angle:Math.PI-side*.5,slant:-.035}],
+      rings:[[0,.125,.120],[.12,.158,.132,2.6],[.20,.154,.128,2.6],[.27,.143,.119,2.6],
+        [.34,.130,.109,2.4],[.39,.117,.101,2.2],[.44,.103,.094],[.49,.092,.087],
+        [.56,.091,.084],[.61,.091,.082,2.3],[.66,.088,.079,2.5],[.73,.077,.071,2.5],
+        [.80,.063,.061,2.5],[.91,.056,.055,2.2],[1,.052,.050]]}),
     foot:mesh(root,boot,shoe),sole:mesh(root,outsole,lining)
   }));
   legs.forEach(leg=>{leg.sole.name='contact-sole';leg.foot.rotation.order=leg.sole.rotation.order='YXZ';});

@@ -113,3 +113,27 @@ Ben: "a lot more anime and a lil less roblox … not quite #GTA7 but at least mo
 The street renderer (also used by Leto’s Trial) now imports `createHero` instead of maintaining its own box-built avatar. It uses the shared rig at 0.9 scale and derives its walk animation from the existing step clock; it does not change collision, movement, costs or save rules. The rooftop and lagoon retain their existing imports of the same rig. Do not apply a second ink outline to it. Static face/garment detail batching remains.
 
 Ben is the author; [LINEAGE.md](LINEAGE.md) records the supplied reference and prior contributor credits. The existing Persephone scene name and route remain. This is a visual study, not a new CANON claim or a photographic likeness.
+
+## Dojo reference direction · 15 December 2026
+
+Ben supplied silver constellation portraits, black-and-gold illustrations and a
+19-second screen recording as visual direction for the Dojo and model fidelity.
+The recording was inspected across its duration, with a closer frame sequence at
+15–17 seconds. It shows a substantial jacket, separate hard accessories, broad
+cloth folds and a low sliding stance that rises into a jump. No source assets,
+logos, weapon or footage are incorporated. The standing no-guns rule remains.
+
+Priorities for later character work:
+- Preserve a coherent human silhouette through guard, turn, strike and recovery.
+- Give garments thickness, broad folds and a material response distinct from skin.
+- Let planted feet, knee compression and recovery communicate weight; cloth follows
+  the existing motion rather than replacing it with an effect.
+- Judge in a real 320/390px bout as well as a close model study. A flattering still
+  or brighter rim is not evidence of animation or model parity with the reference.
+
+The first bounded pass adds sculpted sleeve/trouser relief on the existing skinning,
+slightly fuller knees/calves, and dark silver/gold constellation wall textiles.
+The textile is one locally drawn 256×768 canvas shared by two panels, replacing
+48 decorative rods. No new animation clock or postprocessing pass. Body identity,
+face, skin tone, mechanics and the frozen home remain as before. This is an
+incremental geometry pass, not a claim to have reached the clip's fidelity.

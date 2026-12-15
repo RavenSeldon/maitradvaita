@@ -2732,3 +2732,25 @@ joint cross-sections through 0–150 degree bends in three planes, with unchange
 endpoints. Existing ink registration, pause, contact and camera framing tests pass.
 390px guard/dodge and 320px recovery checked visually: no overflow or console errors.
 Preview: Root/output/dojo-bend-2026-12-14/mobile-dodge.jpg. Front page untouched.
+
+### 2026-12-15 — Reference-led Dojo cloth and constellation textiles
+
+Ben confirmed the supplied still images are Dojo inspiration, then supplied a
+screen recording specifically for model fidelity. The practical direction and
+remaining gap are recorded in LOOK.md. Added bounded cloth relief to the existing
+skinned sleeves and trousers, with more leg rings and fuller knee/calf profiles.
+Relief vanishes at sewn ends and exposed skin; ink retains the same geometry and
+skeleton. Existing poses, contacts, timing, costs and combat remain unchanged.
+
+The two light wall banners are now dark, original silver constellation textiles
+with a small fan of gold rays. One procedural canvas texture replaces the repeated
+raised diamond rods, keeping the fighting floor free of new effects. Uploaded
+artwork and video were used for reference only and are not bundled. Home untouched.
+
+307 unit tests and build pass (10 existing data warnings). New deformation coverage
+checks bounded relief, unchanged skin/sockets, seam continuity and deep-flexion
+finite vertices. Chromium full-bout, pause/resume, context-loss fallback and route
+re-entry pass. Chromium/WebKit 390×844, 320×568 and 844×390 mobile checks pass,
+including 44px controls and simultaneous-touch cancellation. Before/after close
+model studies and the phone floor were inspected. The model improvement is modest;
+this does not establish cinematic parity or physical-device performance.

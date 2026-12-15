@@ -355,3 +355,30 @@ test('refined hair surfaces have consistent winding, finite normals and no colla
   assert([...edges.values()].every(n=>n<=2));g.dispose();
  }
 });
+
+test('cloth relief preserves sewn ends, exposed skin and the shared ink through flexion',()=>{
+ const parent=new THREE.Group(),material=new THREE.MeshStandardMaterial();
+ const options={name:'folded sleeve',upper:.31,lower:.30,materials:[material],split:.5,
+  rings:[[0,.08,.08],[.15,.09,.08],[.25,.08,.07],[.4,.06,.06],[.5,.055,.055],[.7,.05,.04],[1,.04,.04]]};
+ const plain=createLimb(parent,options),folded=createLimb(parent,{...options,
+  folds:[{at:.25,spread:.1,amount:.016,angle:.7,slant:.05}]});
+ const a=plain.mesh.geometry.attributes.position,b=folded.mesh.geometry.attributes.position;
+ let sculpted=false;
+ for(let i=0;i<a.count;i++){
+  const delta=new THREE.Vector3().fromBufferAttribute(a,i).distanceTo(new THREE.Vector3().fromBufferAttribute(b,i));
+  assert(delta<=.01601,'fold relief remains bounded');
+  if(a.getY(i)===0||a.getY(i)>=.5*(.31+.30)-1e-7)assert(delta<1e-7,'sockets and exposed skin remain unchanged');
+  else sculpted ||= delta>.005;
+ }
+ assert(sculpted,'folds must change the actual silhouette');
+ const normals=folded.mesh.geometry.attributes.normal;
+ for(let row=0;row<options.rings.length;row++){
+  const first=new THREE.Vector3().fromBufferAttribute(normals,row*17),last=new THREE.Vector3().fromBufferAttribute(normals,row*17+16);
+  assert(first.distanceTo(last)<1e-7,'the UV seam must not introduce a false crease');
+ }
+ for(const angle of [0,Math.PI/2,Math.PI*.83]){
+  folded.update([0,0,0],[0,.31,0],[Math.sin(angle)*.3,.31+Math.cos(angle)*.3,0]);parent.updateMatrixWorld(true);
+  for(let i=0;i<b.count;i++){const v=new THREE.Vector3();folded.mesh.getVertexPosition(i,v);assert(v.toArray().every(Number.isFinite));}
+ }
+ for(const limb of [plain,folded]){limb.mesh.skeleton.dispose();limb.mesh.geometry.dispose();}material.dispose();
+});

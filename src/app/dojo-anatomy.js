@@ -2,7 +2,7 @@ import * as THREE from '../../xi/vendor/three.min.js';
 
 // Continuous limb surfaces with a bisecting bend bone. The joint keeps its
 // cloth volume under deep flexion; existing IK still owns every contact point.
-export function createLimb(parent,{name,upper,lower,rings,materials,split=1,outline=null}) {
+export function createLimb(parent,{name,upper,lower,rings,materials,split=1,outline=null,folds=[]}) {
   const radial=16,length=upper+lower,joint=upper/length;
   const positions=[],uv=[],indices=[],skinIndex=[],skinWeight=[];
   // Optional exponent flattens cloth panels without adding geometry.
@@ -13,7 +13,16 @@ export function createLimb(parent,{name,upper,lower,rings,materials,split=1,outl
     for(let i=0;i<=radial;i++){
       const angle=i/radial*Math.PI*2;
       const sin=Math.sin(angle),cos=Math.cos(angle);
-      positions.push(Math.sign(sin)*Math.abs(sin)**(2/exponent)*width,t*length,Math.sign(cos)*Math.abs(cos)**(2/exponent)*depth);
+      // Local cloth ridges sit in the garment surface, then deform with its bones.
+      // Keep sockets and material boundaries sewn; exposed skin stays smooth.
+      const envelope=Math.sin(Math.PI*Math.min(1,t/split))**2*(t<split?1:0);
+      let relief=0;
+      for(const fold of folds){
+        const ridge=(t-fold.at-fold.slant*Math.sin(angle-fold.angle))/fold.spread;
+        relief+=fold.amount*Math.exp(-ridge*ridge)*Math.exp((Math.cos(angle-fold.angle)-1)*2.5);
+      }
+      relief*=envelope;
+      positions.push(Math.sign(sin)*Math.abs(sin)**(2/exponent)*width+sin*relief,t*length,Math.sign(cos)*Math.abs(cos)**(2/exponent)*depth+cos*relief);
       uv.push(i/radial,t);skinIndex.push(0,1,2,0);skinWeight.push(upperWeight,lowerWeight,bendWeight,0);
     }
   }
