@@ -3020,3 +3020,17 @@ Protected home source/public art match origin/main 9460304. Seven live protected
 match the build before publication. Evidence: output/dojo-sash-2026-12-15. Publication
 and final live-byte verification belong in the local continuation handoff. Publish only
 from this release checkout, not the older Root checkout.
+
+
+## 15 December 2026 · Finger detail and guarded contact response
+
+User renewed refinement/test/publish scope with homepage frozen. Dojo-only anatomy and
+rig modules add shallow finger flexion creases and firmer grip/small damped wrist roll
+on guarded contact. Existing hand centres, combat targets and timing stay fixed. 337
+unit tests, build (10 existing data warnings), both-engine character/contact/framing,
+full-bout lifecycle and six mobile checks pass. Max fighter 109 draws / 21,700 triangles;
+no device-FPS claim. Close-up/action sheet reviewed. Pause/reset/reduced-motion and
+30/60/120 Hz response verified. Protected home source and public art match origin/main
+bf0c99a; seven protected live files match candidate bytes before publication. Evidence:
+output/dojo-grip-2026-12-15. Final deployment/live verification belongs in local handoff.
+Continue from this release checkout only.

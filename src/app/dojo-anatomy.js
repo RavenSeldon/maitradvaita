@@ -154,9 +154,14 @@ export function createTorso(parent,{material,outline}){
 
 // Tapered phalanges keep the two-joint rig while softening the bead-like silhouette.
 export function fingerSegmentGeometry(){
-  const rings=[[-.90,.52],[-.65,.87],[-.20,1],[.35,.94],[.65,.76],[.85,.48]],n=16;
+  const rings=[[-.90,.52],[-.65,.87],[-.20,1],[.08,.99],[.35,.94],[.65,.76],[.85,.48]],n=16;
   const p=[],ix=[];
-  for(const [y,r]of rings)for(let i=0;i<n;i++){const a=i/n*Math.PI*2;p.push(Math.sin(a)*r,y,Math.cos(a)*r);}
+  for(const [y,r]of rings)for(let i=0;i<n;i++){
+    const a=i/n*Math.PI*2,c=Math.cos(a);
+    // A shallow crease on the flexing side, leaving the dorsal knuckle full.
+    const crease=y===.08?.14*Math.pow(Math.max(0,c),4):0;
+    p.push(Math.sin(a)*r,y,c*r*(1-crease));
+  }
   for(let row=0;row<rings.length-1;row++)for(let i=0;i<n;i++){
     const a=row*n+i,b=row*n+(i+1)%n,c=a+n,d=b+n;ix.push(a,b,d,a,d,c);
   }

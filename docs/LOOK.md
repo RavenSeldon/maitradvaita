@@ -294,3 +294,17 @@ One existing draw is reused: maximum isolated fighter 109 draws / 21,060 triangl
 (previously 21,028). The deformation updates 36 vertices and normals when its load
 changes; unchanged draw count is not a physical-device performance claim. Close-up
 review covers rest, turn, hit and return; source/homepage assets remain untouched.
+
+
+## 15 December 2026 · Finger creases and guarded grip
+
+Each existing finger/thumb segment gains one shallow crease on its flexing side,
+preserving the fuller dorsal knuckle. Confirmed guard contact firms the grip and adds
+a small smoothed wrist roll, then releases through the existing bout-time load. Hand
+centres, arm targets, strike timing and combat rules stay unchanged. No extra clock;
+pause freezes the grip and wrist, reset clears the load, and reduced motion omits it.
+
+Maximum isolated fighter: 109 draws / 21,700 triangles (previously 21,060), within
+the existing 110 / 22,000 limit. No extra draw/material/texture; no physical-device FPS
+claim. Closed/bounded geometry and response at 30/60/120 Hz pass. Character close-up
+sheet reviewed; evidence in local output/dojo-grip-2026-12-15. Homepage untouched.

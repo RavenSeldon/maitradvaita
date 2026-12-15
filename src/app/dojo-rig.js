@@ -180,7 +180,7 @@ export function createDojoFighter(scene, rival=false) {
     mesh(thumb,digit,skin,[0,.014,0],[.0135,.023,.014]);
     const thumbTip=group(thumb,'distal thumb hinge');thumbTip.position.y=.029;
     mesh(thumbTip,digit,skin,[0,.009,0],[.012,.019,.012]);
-    return {side,surface,cuff,fist,fingers,thumb,thumbTip,open:0,reach:0,coil:0,returning:0,tail:0,style:0};
+    return {side,surface,cuff,fist,fingers,thumb,thumbTip,open:0,wristBrace:0,reach:0,coil:0,returning:0,tail:0,style:0};
   });
   profile(body,[[-.12,.19],[0,.21],[.06,.19]],pants,[0,-.065,0],[1,1,.8]);
   const boot=bootGeometry(),outsole=bootGeometry(true),bootDetail=bootUpperDetailGeometry();
@@ -354,7 +354,7 @@ export function createDojoFighter(scene, rival=false) {
       hand[2]+=strideReach;hand[1]+=(lead?stride.leftLift:stride.rightLift)*travel;
       const strideElbow=(lead?stride.leftElbow:stride.rightElbow)*travel;
       e[2]+=strideElbow*.65;start[2]-=strideElbow*.22;
-      arm.open=blend(arm.open,(lead?(rival?.45:.95):.06)*(1-guardBlend*.75)*(1-reach)*(1-Math.max(0,wind))*(1-dodgeBlend*.55),34);
+      arm.open=blend(arm.open,(lead?(rival?.45:.95):.06)*(1-guardBlend*.75)*(1-reach)*(1-Math.max(0,wind))*(1-dodgeBlend*.55)*(1-brace*.65),34);
       for(const [i,finger] of arm.fingers.entries()){
         const pose=fingerClosure(arm.open,i);
         finger.base.rotation.x=pose.base;finger.base.rotation.z=pose.spread;
@@ -375,8 +375,9 @@ export function createDojoFighter(scene, rival=false) {
       torsoSurface.update(side,start[1]-(lead?.366:.397),start[2]);
       const solved=solveArm(start,target,e);e.splice(0,3,...solved.elbow);hand.splice(0,3,...solved.hand);
       arm.surface.update(start,e,hand);arm.fist.position.set(...hand);direction.set(hand[0]-e[0],hand[1]-e[1],hand[2]-e[2]).normalize();arm.fist.quaternion.setFromUnitVectors(up,direction);
+      arm.wristBrace=blend(arm.wristBrace,reduced?0:brace,42);
       // Pronate into contact; unwind along the return arc while the elbow folds.
-      wristTurn.setFromAxisAngle(up,side*(.18+reach*.85-arc*.16));arm.fist.quaternion.multiply(wristTurn);arm.cuff.quaternion.copy(arm.fist.quaternion);arm.cuff.position.set(e[0]*.15+hand[0]*.85,e[1]*.15+hand[1]*.85,e[2]*.15+hand[2]*.85);
+      wristTurn.setFromAxisAngle(up,side*(.18+reach*.85-arc*.16+arm.wristBrace*.10));arm.fist.quaternion.multiply(wristTurn);arm.cuff.quaternion.copy(arm.fist.quaternion);arm.cuff.position.set(e[0]*.15+hand[0]*.85,e[1]*.15+hand[1]*.85,e[2]*.15+hand[2]*.85);
     }
     for(const [index,leg] of legs.entries()){const side=leg.side,foot=feet[index];
       const dx=(foot.x-root.position.x)/scale,footZ=(foot.z-root.position.z)/scale;
