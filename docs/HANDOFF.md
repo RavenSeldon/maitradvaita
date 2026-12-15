@@ -2514,3 +2514,21 @@ six languages and the expansion/Council/sparring routes. Existing room regressio
 pass dash motion/Stillness, saved choices, references, search, layer filtering and
 save/return. The old home animation assertion was corrected to match the already
 frozen home artwork; no homepage implementation changed. Phone capture inspected.
+
+### 2026-12-14 — City buttons own native keyboard activation
+
+Reproduced two rooftop input defects: Enter on Dance did nothing; Space on the art
+selector jumped Raven without changing the art. Focused interactive controls now
+own Enter/Space instead of passing them to the world's jump/start shortcuts.
+Immediate touch actions retain pointerdown response and accept keyboard/assistive
+clicks separately, so touch does not fire twice. Held Enter and secondary mouse
+clicks do not repeatedly activate these actions. LIGHT now uses the same native
+button path as the other immediate actions. No action timing, physics, aura cost,
+choreography, visible layout or homepage changes.
+
+295 unit tests and build pass (10 existing data warnings). The new city-buttons
+check passes Chromium/WebKit: every immediate action via Enter, Space, held Enter,
+touch, assistive click and secondary mouse; actual Dance state, art selection/cast
+without a jump, world Space jump and pause/resume. Existing Light kata regression
+passes all three contacts and 8/10/14 costs, recovery, misses, low aura, pause,
+emperor contact, focused keyboard activation and reduced-motion touch LIGHT.

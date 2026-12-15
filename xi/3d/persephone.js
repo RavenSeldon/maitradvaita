@@ -439,6 +439,8 @@ function clearInput() {
 }
 const pauseMenu = mountPauseMenu({ panel: $('#pause'), trigger: $('#btn-pause'), onToggle: () => togglePause(), clearInput });
 addEventListener('keydown', e => {
+  // Focused controls own their native activation; Space elsewhere still jumps.
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.closest?.('button, a, summary, input, select, textarea')) return;
   if (!started) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); begin(); } return; }
   const k = e.key.toLowerCase(); keys.add(k); if ([' ', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright'].includes(k)) e.preventDefault(); if (e.repeat) return;
   if (k === ' ') jump(); if (k === 'q') flashStep(); if (k === 'r') redLight(); if (k === 'f') castArt(); if (k === 'g') flareUp(); if (k === 'l') fireLaser(); if (k === 'j') lightStrike(); if (k === 'b') toggleDuel(); if (k === 'x') toggleDance(); if (['1', '2', '3'].includes(k)) { selectedArt = Number(k) - 1; renderHud(); } if (k === 'escape' || k === 'p') togglePause();
@@ -455,12 +457,22 @@ lookEl.addEventListener('pointerdown', e => { if (look.id !== null) return; look
 lookEl.addEventListener('pointermove', e => { if (e.pointerId !== look.id) return; cam.yaw -= (e.clientX - look.x) * .006; cam.pitch = clamp(cam.pitch + (e.clientY - look.y) * .004, -.55, 1.2); look.x = e.clientX; look.y = e.clientY; });
 const lrel = e => { if (e.pointerId === look.id) look.id = null; };
 lookEl.addEventListener('pointerup', lrel); lookEl.addEventListener('pointercancel', lrel); lookEl.addEventListener('lostpointercapture', lrel);
-const tap = (sel, fn) => $(sel).addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); fn(); });
+const tap = (sel, fn) => {
+  const button = $(sel);
+  button.addEventListener('pointerdown', e => {
+    if (e.button !== 0) return;
+    e.preventDefault(); e.stopPropagation(); fn();
+  });
+  // Touch fires immediately above; keyboard and assistive activation use click.
+  button.addEventListener('click', e => { if (e.detail === 0) fn(); });
+  button.addEventListener('keydown', e => {
+    if (e.repeat && (e.key === 'Enter' || e.key === ' ')) e.preventDefault();
+  });
+};
 tap('#btn-dance', () => toggleDance()); tap('#btn-jump', () => (progress.ase >= 100 && flare <= 0 && !me.onGround) ? flareUp() : jump()); tap('#btn-step', () => flashStep()); tap('#btn-red', () => redLight());
 $('#btn-art').addEventListener('click', () => { selectedArt = (selectedArt + 1) % ARTS.length; renderHud(); });
 $('#btn-cast').addEventListener('click', castArt);
 tap('#btn-laser', () => fireLaser()); tap('#btn-kata', () => lightStrike());
-for (const type of ['keydown','keyup']) $('#btn-kata').addEventListener(type, e => { if (e.key !== 'Enter' && e.key !== ' ') return; e.preventDefault(); e.stopPropagation(); if (type === 'keydown' && !e.repeat) lightStrike(); });
 function toggleDuel() { school?.stop(); kata = freshKata(); kataContacts = 0; if (!started) begin(); duel.active() ? duel.stop() : duel.start(); }
 $('#btn-duel').addEventListener('click', () => { toggleDuel(); $('#btn-duel').blur(); });
 $('#duel-again').addEventListener('click', () => duel.start()); $('#duel-leave').addEventListener('click', () => duel.stop());
