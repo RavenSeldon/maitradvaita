@@ -319,3 +319,13 @@ materials, render passes or animation clock. Normals and bounds refresh when the
 cloth changes, so CPU work increases; the isolated render count stays 109 draws /
 21,700 triangles. Reduced motion removes flex and paused bout time freezes it.
 This is a subtle secondary-motion improvement within the current stylized model.
+
+## Weighted dodge stop · 15 December 2026
+
+The existing dodge flow now includes a short, smooth braking load after travel
+ends. It feeds the existing hip compression, support shift, forward hinge, neck
+counter-motion and cloth follow-through. The knees accept the stop before rising;
+a follow-up strike progressively takes over the load. The curve starts and ends
+at zero without a velocity jump, has a bounded 70 ms peak, and settles within
+360 ms. It only follows an observed dodge, uses bout time and vanishes under OS
+reduced motion. No new geometry, draw calls, gameplay timing or collision rules.

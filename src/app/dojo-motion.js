@@ -137,6 +137,14 @@ export function readyPose(time,{guard=0,moving=0,reduced=false,rival=false}={}){
   return{shift:Math.sin(t)*.015*quiet,turn:Math.sin(t*.7)*.035*quiet,lead:Math.sin(t+.8)*.025*quiet,rear:Math.sin(t+.8+Math.PI*.65)*.018*quiet,shoulder:Math.sin(t)*.012};
 }
 
+// Accept the stop through the knees before rising into the next stance. The
+// envelope has no value or velocity jump at either end and owns no game time.
+export function dodgeBrakeLoad(age){
+  if(age<=0||age>=.36)return 0;
+  const t=age/.07;
+  return t*t*Math.exp(2-2*t)*(1-smooth((age-.22)/.14));
+}
+
 // Carry the direction and compression of an evade through its landing. Direction
 // is stored in world space so turning toward the rival cannot flip the recovery.
 export function createDodgeFlow(){
@@ -158,7 +166,7 @@ export function createDodgeFlow(){
     return pose();
     function pose(){
       const c=Math.cos(heading),s=Math.sin(heading);
-      return {amount,side:(direction.x*c-direction.z*s)*amount,forward:(direction.x*s+direction.z*c)*amount};
+      return {amount,brake:reduced||wasDashing?0:dodgeBrakeLoad(time-landedAt),side:(direction.x*c-direction.z*s)*amount,forward:(direction.x*s+direction.z*c)*amount};
     }
   };
 }

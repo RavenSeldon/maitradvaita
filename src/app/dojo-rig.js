@@ -226,7 +226,10 @@ export function createDojoFighter(scene, rival=false) {
     const counterTarget=kata&&!dash?smooth(kata.elapsed/Math.max(.001,kata.windup)):0;
     counterBlend=blend(counterBlend,counterTarget,36);
     const carry=1-counterBlend*.85,hipCarry=1-counterBlend*.25,dodgeBlend=evade.amount*carry;
-    hipLoad=blend(hipLoad,evade.amount*hipCarry,dash?44:16);
+    // The stopping load holds the hips over the stance before they rise. The
+    // counter progressively takes this load, preserving the handoff into a hit.
+    const stoppingLoad=Math.min(1.1,evade.amount+evade.brake*.45);
+    hipLoad=blend(hipLoad,stoppingLoad*hipCarry,dash?44:16);
     // Hips load first; shoulders follow and finish settling after the landing.
     const evadeRate=dash?28:19;
     evadeSideBlend=blend(evadeSideBlend,evade.side*carry,evadeRate);

@@ -3051,3 +3051,21 @@ pass; the full-bout/render lifecycle check passes. Maximum isolated fighter stay
 109 draws / 21,700 triangles. Matched before/after dodge/recovery frames and phone
 controls were inspected. This is not physical-device performance validation or
 reference-clip fidelity. Publish only this isolated release checkout.
+
+## 15 December 2026 · Weight through the dodge stop
+
+Ben explicitly requested continued movement/model refinement, phone-first testing
+and publication with home unchanged. Added a bounded stopping load to the existing
+Dojo dodge flow, feeding the existing articulated hip/torso/cloth response. It is
+presentation only: damage, costs, movement distance, invulnerability, cooldowns and
+input rules remain untouched. The home source and public artwork match 490a5a1.
+
+341 unit tests and build pass (10 existing data warnings). New tests cover the
+braking curve, observed-dodge requirement, restart, pause, reduced motion, fixed
+sole contacts and settlement at 30/60/120 Hz. Complete mesh framing passes in
+Chromium/WebKit at 320/390/844/1440; six mobile layout/control cases also pass.
+A real-control phone recording was reviewed around the dodge, guard, strike and
+recovery. Local evidence: Root/output/dojo-braking-2026-12-15/phone-braking.webm.
+The recording is a browser viewport capture, not a physical-device FPS benchmark.
+Final Chromium/WebKit rendered-contact and Chromium complete-bout/lifecycle checks
+also pass. Fidelity remains a stylized procedural model; this pass improves the weight of its motion.
