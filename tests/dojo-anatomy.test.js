@@ -72,12 +72,13 @@ test('the open lead palm closes for contact and recovers without changing on a p
  rig.root.traverse(o=>{if(o.name==='wrapped fist')hands.push(o);});
  rig.update({time:0});
  const fingers=hands[0].children.filter(o=>o.name==='finger hinge');assert.equal(fingers.length,4);
- const open=fingers[0].rotation.x;assert(open<.5,'lead palm is open at rest');
+ const curl=finger=>finger.rotation.x+finger.getObjectByName('distal finger hinge').rotation.x;
+ const open=curl(fingers[0]);assert(open<.5,'lead palm is open at rest');
  for(let i=1;i<=15;i++)rig.update({time:i/60,kata:{stage:0,hand:-1,elapsed:i/60,windup:.12,active:.18,recovery:.2}});
- assert(fingers[0].rotation.x>1.9,'fingers close during held contact');
- const held=fingers.map(o=>o.rotation.x);rig.update({time:.25});assert.deepEqual(fingers.map(o=>o.rotation.x),held);
+ assert(curl(fingers[0])>1.9,'both finger joints close during held contact');
+ const held=fingers.map(curl);rig.update({time:.25});assert.deepEqual(fingers.map(curl),held);
  for(let i=16;i<=90;i++)rig.update({time:i/60});
- assert(fingers[0].rotation.x<.5,'palm reopens after recovery');
+ assert(curl(fingers[0])<.5,'palm reopens after recovery');
 });
 
 test('palm planes face outward and keep a shallow silhouette',async()=>{

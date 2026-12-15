@@ -14,7 +14,10 @@ for(const [name,engine] of Object.entries({chromium,webkit})){
   // injected only by the test; there is no debug surface in the shipped app.
   await page.route('**/src/app/dojo-three.js',async route=>{
    const response=await route.fetch(),source=await response.text();
-   const hook=`window.dojoReview=()=>{
+   const hook=`window.dojoKickReview=t=>{
+    const state={...latest,time:t,round:3,stepped:false,phase:'playing',player:{...latest.player,slash:0},enemy:{...latest.enemy,flash:0,phase:t<.66?'windup':'recover',timer:t<.66?.66-t:.64-(t-.66)}};
+    draw(state,true,false);
+   };window.dojoReview=()=>{
     const bounds={minX:Infinity,maxX:-Infinity,minY:Infinity,maxY:-Infinity},v=new THREE.Vector3();
     scene.updateMatrixWorld(true);camera.updateMatrixWorld(true);
     for(const rig of [player,rival])if(rig.root.visible)rig.root.traverse(o=>{
@@ -56,6 +59,13 @@ for(const [name,engine] of Object.entries({chromium,webkit})){
     if(label==='phone')await page.screenshot({path:`${shots}/phone-controls.png`});
    }
   }
-  assert.deepEqual(errors,[]);console.log(`PASS ${name}: separated/close combat fits all four layouts at up to 2 DPR within the 2.4-megapixel budget; ${shots}`);
+  for(const [width,height]of [[390,844],[320,568],[844,390],[1440,1000]]){
+   await page.setViewportSize({width,height});await page.waitForTimeout(100);
+   const frames=await page.evaluate(()=>{
+    const bounds=[];for(let i=0;i<=144;i++){dojoKickReview(i/120);if(i%6===0)bounds.push(dojoReview());}return bounds;
+   });
+   for(const b of frames)assert(b.minX>-.98&&b.maxX<.98&&b.minY>-.98&&b.maxY<.98,`${name} kick at ${width}: ${JSON.stringify(b)}`);
+  }
+  assert.deepEqual(errors,[]);console.log(`PASS ${name}: full kick chamber/contact/recoil plus separated/close combat fits all four layouts at up to 2 DPR within the 2.4-megapixel budget; ${shots}`);
  }finally{await browser.close();}
 }

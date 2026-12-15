@@ -2857,3 +2857,32 @@ physical-device performance remains unverified.
 No home source, shared routing, public artwork or record data changed. Screenshots:
 `/Users/theda/Root/output/dojo-fidelity-2026-12-15/`. Publication verification belongs
 in the local continuation handoff.
+
+
+## 15 December 2026 · Character articulation and kick detail (Codex)
+
+Ben requested further dojo character detail and combat animation, explicitly live,
+with the front page exactly unchanged. Based on published `0216bb8`; branch
+`codex/dojo-character-expression` in the vision-practice worktree.
+
+- Fingers now bend at two joints, closing around the wrapped palm through contact
+  and reopening in guard. Smaller shared digit geometry offsets the added joints.
+- Split coat panels have closed lining and edge surfaces with 0.006 model-unit
+  thickness, consistent outward normals and no extra cloth draw call.
+- Brow and eye poses respond to guard, attack, hurt and Laugh through the existing
+  action blends; inner ear folds add silhouette detail. No new idle timer/blinking.
+- The rival's third-round kick chambers before extension and folds during recoil.
+  Extra chamber displacement is zero at contact, preserving the existing endpoint
+  and game timing. Interruptions ease the lifted foot down while the support toe
+  stays planted. OS reduced motion omits the extra chamber; Stillness retains it.
+
+324 unit tests pass, covering closed cloth edges, two-joint hand closure, paused
+expressions, contact boundaries, interrupted kick support at 30/60/120 Hz and
+reduced motion. Build passes with 10 existing data warnings. Twelve detail views
+pass Chromium/WebKit with finite deformation throughout 120 Hz sequences; maximum
+102 calls / 15,949 triangles for an isolated fighter (headless, not device FPS).
+Full-bout/lifecycle/context-loss fallback and all six mobile layouts pass. Final
+camera review includes the complete kick in four layouts for both engines.
+Screenshots visually inspected: `/Users/theda/Root/output/dojo-character-2026-12-15/`.
+No front-page, public artwork, shared routing, core combat rules or CANON changes.
+Publication verification is recorded in the local continuation handoff.

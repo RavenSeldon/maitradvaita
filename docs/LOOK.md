@@ -150,3 +150,15 @@ faces. The skin ramp and character geometry are unchanged. Rendering uses up to
 to 8× floor anisotropy. No extra postprocessing pass or model topology. These are
 bounded fidelity improvements, not a claim of parity with the supplied reference
 or a physical-device frame-rate guarantee. The front page is unchanged.
+
+
+## Dojo articulated detail · 15 December 2026
+
+The established faces, hair, skin colours and costume identities remain. Fingers
+now articulate at two joints, and the split coat hems have closed thin lining
+surfaces. Eyelids and brows respond to existing combat/Laugh blends. The rival
+kick gains a knee chamber and recoil with a planted support toe and an eased
+interruption; added displacement reaches zero at the established contact boundary.
+No new effects pass or decorative animation clock. The 12-view character check
+records up to 102 calls and 15,949 triangles per isolated fighter; physical-device
+performance is unverified. Preserve the frozen front page.

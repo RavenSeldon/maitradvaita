@@ -137,6 +137,7 @@ export function sweptHairGeometry(){
 
 export function createAnimeHead(parent,{cel,rival=false}){
   const head=new THREE.Group();head.name='head';parent.add(head);
+  const expression={eyes:[],brows:[]};head.userData.expression=expression;
   const skin=cel(rival?'#9c664c':'#80533e',{skin:true});
   const ink=new THREE.MeshBasicMaterial({color:'#12151e'}),white=new THREE.MeshBasicMaterial({color:'#cfd5c6'});
   const iris=new THREE.MeshBasicMaterial({color:rival?'#b89b65':'#839b76'}),light=new THREE.MeshBasicMaterial({color:'#f3fff4'});
@@ -146,7 +147,8 @@ export function createAnimeHead(parent,{cel,rival=false}){
   const contour=new THREE.Mesh(shell.geometry,new THREE.MeshBasicMaterial({color:'#070d17',side:THREE.BackSide}));contour.scale.setScalar(1.018);shell.add(contour);
   for(const side of [-1,1]){
     const ear=mesh(new THREE.SphereGeometry(1,10,8),skin,[side*.135,-.015,-.004]);ear.scale.set(.016,.030,.016);
-    const eye=new THREE.Group();eye.position.set(side*.066,.013,.110);eye.rotation.y=side*.25;eye.scale.y=.72;head.add(eye);
+    const concha=mesh(new THREE.SphereGeometry(1,8,6),cel(rival?'#78513f':'#654534',{skin:true}),[side*.143,-.015,.008]);concha.scale.set(.006,.018,.006);concha.name='inner ear fold';
+    const eye=new THREE.Group();eye.position.set(side*.066,.013,.110);eye.rotation.y=side*.25;eye.scale.y=.72;head.add(eye);expression.eyes.push(eye);
     const shape=(pts,mat,z)=>mesh(plane(pts.map(([x,y])=>[x*side,y])),mat,[0,0,z],eye);
     // Narrow almond eyes and a heavier upper lid read as focused, rather than
     // wide hexagonal stickers. The lower lid is deliberately lighter and shorter.
@@ -155,7 +157,8 @@ export function createAnimeHead(parent,{cel,rival=false}){
     const pupil=mesh(new THREE.CircleGeometry(.017,12),iris,[-side*.002,.005,.003],eye);pupil.scale.set(.88,.68,1);
     const centre=mesh(new THREE.CircleGeometry(.009,12),ink,[-side*.002,.005,.004],eye);centre.scale.set(.66,.78,1);
     mesh(new THREE.CircleGeometry(.0038,8),light,[-side*.006,.009,.005],eye);
-    shape([[-.041,.036],[-.025,.046],[.023,.043],[.040,.035],[.021,.038],[-.024,.039]],ink,.001);
+    const brow=shape([[-.041,.036],[-.025,.046],[.023,.043],[.040,.035],[.021,.038],[-.024,.039]],ink,.001);
+    brow.name='expressive brow';expression.brows.push({brow,side});
     shape([[-.027,-.022],[-.008,-.026],[.015,-.021],[.006,-.024],[-.009,-.028]],cel(rival?'#78513f':'#654534',{skin:true}),-.001);
   }
   const noseWidth=rival?.016:.022;
@@ -195,4 +198,15 @@ export function createAnimeHead(parent,{cel,rival=false}){
   // A single tapered temple inlay, integrated into the face silhouette.
   if(!rival){const mark=mesh(plane([[.116,.042],[.123,.040],[.124,-.013],[.116,-.043],[.119,-.010]]),iris,[0,0,.067]);mark.name='jade temple inlay';}
   return head;
+}
+
+// Driven by the rig's existing action blends: no independent clock or idle blink.
+export function poseDojoFace(head,{focus=0,hurt=0,laugh=0}={}){
+  const clamp=x=>Math.max(0,Math.min(1,x));
+  focus=clamp(focus);hurt=clamp(hurt);laugh=clamp(laugh);
+  for(const eye of head.userData.expression.eyes)eye.scale.y=.72*(1-.18*focus-.55*hurt-.22*laugh);
+  for(const {brow,side} of head.userData.expression.brows){
+    brow.rotation.z=side*(-.13*focus+.10*hurt+.09*laugh);
+    brow.position.y=-.003*focus+.003*hurt+.006*laugh;
+  }
 }

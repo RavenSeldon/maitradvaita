@@ -248,3 +248,16 @@ export function bootPivotOffset(baseYaw,yaw,roll){
   return {x:Math.sin(baseYaw)*contactZ-Math.sin(yaw)*turnedZ,
     y:bootRollLift(roll),z:Math.cos(baseYaw)*contactZ-Math.cos(yaw)*turnedZ};
 }
+
+// Lift the knee before extension and fold it again on recovery. The added
+// chamber is zero throughout contact, preserving the authored strike endpoint.
+export function kickChamber(kata){
+  if(!kata||kata.stage!==2||kata.elapsed<0)return 0;
+  const {elapsed:t,windup:w,active:a,recovery:r}=kata;
+  if(t<w){
+    const start=Math.max(0,w-.28),send=Math.max(start,w-.08);
+    return smooth((t-start)/Math.max(.001,send-start))*(1-smooth((t-send)/Math.max(.001,w-send)));
+  }
+  const phase=(t-w-a)/Math.max(.001,r);
+  return phase>0&&phase<1?.65*Math.sin(Math.PI*smooth(phase)):0;
+}
