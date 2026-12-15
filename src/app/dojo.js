@@ -1,4 +1,6 @@
 import { DOJO_ID, VOWS, RIVALS, STYLES, vowFor, dojoFor, createBout, beginBout, pauseBout, setBoutPace, act, stepBout } from '../core/dojo.js';
+import { createDojoInput } from '../core/dojo-input.js';
+import { createDojoPresentation } from './dojo-presentation.js';
 import { createDojoSound } from './dojo-sound.js';
 import { makeRoof, drawDojo } from './dojo-art.js';
 import { mountFootwork, sparringCue } from './dojo-footwork.js';
@@ -40,7 +42,7 @@ export function dojoPage(visible, id) {
         <p class="dojo-contract-note" data-dojo-contract-note>Rewriting a vow resets all three rounds. Leave whenever. Nothing is saved.</p>
       </aside>
     </div>
-    <div class="dojo-notes" id="dojo-instructions"><section><p class="dojo-kicker">02 / READ THE ROOM</p><h2>Wait for the white.</h2><p>Cinder marks your position. Velvet cuts a narrow lane. The Evening sweeps a wide circle. Red marks where the reply will land. Move out, dodge, or hold Guard. Guard in the last 0.23s for a perfect guard: +20 breath and a stronger counter. An early guard costs 18 breath. A strike costs 15.</p><p>Eight lamps ring the floor, one for each spoke of the wheel. Each perfect guard lights one; a win lights them all. Stillness is the skill: wait, see clearly, answer once.</p><p>Arrow keys / WASD move when the floor is focused. J strikes; hold K to guard; Space dodges; L laughs; I spends a charged Release; P pauses. Touch: drag the footwork stick in any direction; drag farther to move faster. Hold Guard with your other thumb. Direction buttons are available before entering. One-beat mode always uses direction buttons. Tap the other moves. In step mode, tap Guard to toggle it.</p></section><section><p class="dojo-kicker">03 / ROOM TO LAUGH</p><h2>A little less armour.</h2><p>A sparring partner gives you something to learn. Three rounds, clear rules, room to begin again. Pause whenever you need; returning is your choice.</p><p>Laugh to regain 35 breath. You cannot move or defend for 0.8s; it takes six seconds to catch another laugh. Timing has consequences. Taking yourself seriously is optional.</p><p>Stillness removes decorative flourishes. Combat moves only after you begin. One-beat mode removes the real-time demand. Changing rooms or layers ends the bout.</p></section></div>
+    <div class="dojo-notes" id="dojo-instructions"><section><p class="dojo-kicker">02 / READ THE ROOM</p><h2>Wait for the white.</h2><p>Cinder marks your position. Velvet cuts a narrow lane. The Evening sweeps a wide circle. Red marks where the reply will land. Move out, dodge, or hold Guard. Guard in the last 0.23s for a perfect guard: +20 breath and a stronger counter. An early guard costs 18 breath. A strike costs 15.</p><p>Eight lamps ring the floor, one for each spoke of the wheel. Each perfect guard lights one; a win lights them all. Stillness is the skill: wait, see clearly, answer once.</p><p>Arrow keys / WASD move when the floor is focused. J strikes; hold K to guard; Space dodges; L laughs; I spends a charged Release; P pauses. Touch: drag the footwork stick in any direction; drag farther to move faster. Hold Guard with your other thumb. Direction buttons are available before entering. One-beat mode always uses direction buttons. Tap the other moves. In step mode, tap Guard to toggle it.</p></section><section><p class="dojo-kicker">03 / ROOM TO LAUGH</p><h2>A little less armour.</h2><p>A sparring partner gives you something to learn. Three rounds, clear rules, room to begin again. Pause whenever you need; returning is your choice.</p><p>Laugh to regain 35 breath. You cannot move or defend for 0.8s; it takes six seconds to catch another laugh. Timing has consequences. Taking yourself seriously is optional.</p><p>In a live bout, a strike or dodge tapped in the last tenth of a second of recovery waits for your feet. One move can wait at a time; a new action replaces it. Pausing clears it. One-beat practice stays entirely step by step.</p><p>Stillness removes decorative flourishes. Combat moves only after you begin. One-beat mode removes the real-time demand. Changing rooms or layers ends the bout.</p></section></div>
     <p class="dojo-canon">† Original playable fiction on the Myth plane. Vows, resolve and victories are game rules, not spiritual claims, diagnoses or changes to the CANON. Draft awaiting author acceptance.</p>
     <nav class="dojo-exits" aria-label="Leave the dojo"><a href="#/">← Back to the palace</a><a href="./xi/">Back down to the street ↘</a>${visible.nodes.some(n=>n.id==='motif-council-threshold')?'<a href="#/node/motif-council-threshold">Take it to the Council ↗</a>':''}</nav>
   </section>`;
@@ -53,12 +55,14 @@ export function mountDojo(visible,id) {
   let threeView=null;
   let s=createBout(),frame=0,last=0,acc=0,drawTime=0,paintTime=0,readTime=-1,lastEvent=-1,dead=false,pointerWithin=false,impactTimer=0,seenParries=0,seenHits=0,seenHp=3,seenReleases=0;
   const sound=createDojoSound({onError(){if(!dead){$('[data-dojo-sound]').textContent='Audio unavailable';$('[data-dojo-sound]').setAttribute('aria-pressed','false');}}});
+  const combatInput=createDojoInput(),presentation=createDojoPresentation();
   const keys=new Set(),pointers=new Map(),guardPointers=new Set(),media=matchMedia('(prefers-reduced-motion: reduce)'),compact=matchMedia('(max-width: 600px), (max-width: 900px) and (min-height: 501px)');
   const moves={ArrowUp:[0,-1],w:[0,-1],ArrowDown:[0,1],s:[0,1],ArrowLeft:[-1,0],a:[-1,0],ArrowRight:[1,0],d:[1,0],up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]};
   let stickInput={x:0,y:0};
   const footwork=mountFootwork($('.dojo-stick'),{on,enabled:()=>s.phase==='playing'&&!s.stepped&&$('[data-dojo-footwork]').value==='stick',change:value=>{stickInput=value;}});
   function input(){let x=stickInput.x,y=stickInput.y;for(const key of [...keys,...pointers.values()]){const v=moves[key];if(v){x+=v[0];y+=v[1];}}return{x,y};}
   function clear(){
+    combatInput.clear();
     const held=[...pointers.keys(),...guardPointers];
     footwork.reset();keys.clear();pointers.clear();guardPointers.clear();s.player.guard=false;pointerWithin=false;
     for(const button of root.querySelectorAll('[data-move],[data-action=guard]'))for(const id of held){
@@ -66,7 +70,7 @@ export function mountDojo(visible,id) {
     }
   }
   function releaseGuard(){if(!guardPointers.size&&!keys.has('k')){act(s,'guard-off');sync();}}
-  function paint(){const quiet=document.body.classList.contains('still')||media.matches;if(threeView){threeView.draw(s,quiet);return;}const height=compact.matches?800:650;if(canvas.height!==height)canvas.height=height;drawDojo(canvas,roof,s,quiet);}
+  function paint(alpha=1){const quiet=document.body.classList.contains('still')||media.matches;if(threeView){threeView.draw(presentation.sample(s,typeof alpha==='number'?alpha:1),quiet,media.matches);return;}const height=compact.matches?800:650;if(canvas.height!==height)canvas.height=height;drawDojo(canvas,roof,s,quiet);}
   function impact(text){
     const el=$('.dojo-impact');clearTimeout(impactTimer);el.textContent=text;el.hidden=false;
     impactTimer=setTimeout(()=>{if(!dead)el.hidden=true;},650);
@@ -121,6 +125,7 @@ export function mountDojo(visible,id) {
       dodge:v.dodge===null?'VOW LOCK':!active?`${v.dodge} BREATH`:settling||(p.breath<v.dodge?`NEED ${v.dodge}`:`${v.dodge} BREATH`),
       laugh:p.laughCooldown>0?`WAIT ${Math.ceil(p.laughCooldown)}s`:'+35 BREATH'
     };
+    if(combatInput.queuedAction)hints[combatInput.queuedAction]='QUEUED';
     for(const [name,text]of Object.entries(hints)){const el=$(`[data-move-hint="${name}"]`);if(el.textContent!==text)el.textContent=text;}
 
     $('[data-dojo-charge]').textContent='◆ '.repeat(p.charge)+'◇ '.repeat(3-p.charge);
@@ -151,17 +156,21 @@ export function mountDojo(visible,id) {
   function loop(now){
     frame=0;if(dead||s.phase!=='playing'||s.stepped)return;
     acc+=Math.min((now-(last||now))/1000,0.05);last=now;
-    while(acc>=1/60){stepBout(s,1/60,input());acc-=1/60;}
-    if(now-paintTime>=(threeView?15:32)){paint();paintTime=now;}
+    while(acc>=1/60){presentation.capture(s);stepBout(s,1/60,input());combatInput.flush(s);acc-=1/60;}
+    if(threeView||now-paintTime>=32){paint(acc*60);paintTime=now;}
     if(now-drawTime>32){sync();drawTime=now;}
     if(s.phase==='playing')frame=requestAnimationFrame(loop);else{clear();paint();sync(true);}
   }
   function run(){if(!frame&&!dead&&s.phase==='playing'&&!s.stepped){last=0;acc=0;frame=requestAnimationFrame(loop);}}
   function advance(direction={}){if(s.stepped&&s.phase==='playing')for(let i=0;i<6;i++)stepBout(s,1/60,direction);paint();sync(true);}
-  function action(name){act(s,name,input());advance(input());sync();paint();}
+  function action(name){
+    const result=combatInput.request(s,name,input());
+    if(result==='queued')document.getElementById('announcement').textContent=`${name==='strike'?'Strike':'Dodge'} queued for the end of recovery.`;
+    advance(input());sync();paint();
+  }
   function pause(){if(s.phase==='playing'){pauseBout(s);clear();cancelAnimationFrame(frame);frame=0;sync();paint();}}
   function togglePause(){if(s.phase==='paused'){pauseBout(s);stage.focus({preventScroll:true});sync();run();}else pause();}
-  function select(){clearTimeout(impactTimer);$('.dojo-impact').hidden=true;seenParries=seenHits=seenReleases=0;s=createBout(root.querySelector('[name="dojo-vow"]:checked').value,$('[data-dojo-pace]').value==='step');lastEvent=-1;seenHp=s.player.hp;sync(true);paint();}
+  function select(){combatInput.clear();presentation.reset();clearTimeout(impactTimer);$('.dojo-impact').hidden=true;seenParries=seenHits=seenReleases=0;s=createBout(root.querySelector('[name="dojo-vow"]:checked').value,$('[data-dojo-pace]').value==='step');lastEvent=-1;seenHp=s.player.hp;sync(true);paint();}
   on($('[data-dojo-sound]'),'click',async()=>{
     const value=!sound.enabled;
     if(value)document.dispatchEvent(new Event('palace-room-audio'));

@@ -7,12 +7,24 @@ export function createDojoPalette() {
     const map=new THREE.DataTexture(new Uint8Array(values),values.length,1,THREE.RedFormat);
     map.minFilter=map.magFilter=THREE.NearestFilter;map.generateMipmaps=false;map.needsUpdate=true;return map;
   }
-  const clothRamp=ramp([66,128,208,255]),skinRamp=ramp([90,174,255]);
+  const clothRamp=ramp([72,128,208,255]),skinRamp=ramp([90,174,255]);
   function cel(color,{skin=false,edge=false,edgeStrength=1,side=THREE.FrontSide}={}) {
     const material=new THREE.MeshToonMaterial({color,gradientMap:skin?skinRamp:clothRamp,side});
-    if(!edge)return material;
-    material.customProgramCacheKey=()=> 'dojo-cloth-edge-v3';
+    material.customProgramCacheKey=()=> `dojo-stable-cel-v4-${skin?'skin':'cloth'}-${edge?'edge':'plain'}`;
     material.onBeforeCompile=shader=>{
+      // Keep the authored cel bands, but integrate the boundary over a screen
+      // pixel so folds and cheeks do not sparkle as the fighter turns.
+      const values=skin?[90,174,255]:[72,128,208,255];
+      const bands=values.slice(1).map((value,i)=>`level += ${(value-values[i])/255} * smoothstep(${(i+1)/values.length}-aa, ${(i+1)/values.length}+aa, light);`).join('\n');
+      shader.fragmentShader=shader.fragmentShader.replace('#include <gradientmap_pars_fragment>',`
+        vec3 getGradientIrradiance(vec3 normal, vec3 lightDirection) {
+          float light=dot(normal,lightDirection)*0.5+0.5;
+          float aa=max(fwidth(light)*0.75,0.006);
+          float level=${values[0]/255};
+          ${bands}
+          return vec3(level);
+        }`);
+      if(!edge)return;
       shader.uniforms.dojoEdgeStrength={value:edgeStrength};
       shader.uniforms.dojoCyan={value:new THREE.Color('#c7dce6')};
       shader.uniforms.dojoMagenta={value:new THREE.Color('#e4aab5')};

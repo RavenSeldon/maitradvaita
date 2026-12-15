@@ -175,7 +175,7 @@ export function createDojoFighter(scene, rival=false) {
   let smileBlend=0,dodgeSupport=0;
   const grin=head.getObjectByName('SDZ grin'),quietMouth=head.getObjectByName('quiet mouth'),lowerLip=head.getObjectByName('lower lip plane');
   let previousTime=null,hipLoad=0,counterBlend=0,guardBlend=0,evadeSideBlend=0,evadeForwardBlend=0,evadeUpperBlend=0,hurtBlend=0,movingBlend=0,extensionBlend=0,pelvisBlend=0,torsoBlend=0,returnBlend=0,coilBlend=0,kickBlend=0,sashTilt=.12,poseHand=-1,turnSign=1;
-  function update({time=0,speed=0,reduced=false,kata=null,dash=null,guard=false,hurt=false,laugh=false}){
+  function update({time=0,speed=0,reduced=false,quiet=reduced,kata=null,dash=null,guard=false,hurt=false,laugh=false}){
     const dt=previousTime===null?0:Math.max(0,Math.min(.1,time-previousTime));
     const reset=previousTime===null||time<previousTime;previousTime=time;
     const blend=(v,target,rate=24)=>reset||reduced?target:damp(v,target,dt,rate);
@@ -200,7 +200,7 @@ export function createDojoFighter(scene, rival=false) {
     evadeUpperBlend=blend(evadeUpperBlend,dodgeBlend,evadeRate);
     hurtBlend=blend(hurtBlend,hurt?1:0,28);movingBlend=blend(movingBlend,Math.min(1,speed/3),15);
     const moving=movingBlend,cycle=time*9;
-    const breath=reduced?0:Math.sin(time*2.2)*.008;
+    const breath=quiet?0:Math.sin(time*2.2)*.008;
     const dodge=!!dash;
     const feet=footwork({time,x:root.position.x,z:root.position.z,heading:root.rotation.y,scale:root.scale.x,reduced,dodge,toeAngles:[-.08,rival?.48:.62]});
     const c=Math.cos(root.rotation.y),s=Math.sin(root.rotation.y),scale=root.scale.x;
@@ -213,7 +213,7 @@ export function createDojoFighter(scene, rival=false) {
     const scores=localFeet.map((f,i)=>contactLoads[i]*(1+Math.max(-.65,Math.min(.65,(f.x*evade.side+f.z*evade.forward)*2))));
     const support=(scores[1]-scores[0])/Math.max(.001,scores[0]+scores[1]);
     dodgeSupport=blend(dodgeSupport,support*hipLoad,14);
-    const ready=readyPose(time,{guard:guardBlend,moving,reduced,rival});
+    const ready=readyPose(time,{guard:guardBlend,moving,reduced:quiet,rival});
     const stride=strideFlow({time,feet:localFeet.map(f=>({...f,y:f.y/scale})),moving,reduced});
     // The counter releases the hands and ribs before it rises out of the legs.
     // Keeping the landing load in the pelvis avoids an upright snap into a punch.
@@ -266,7 +266,7 @@ export function createDojoFighter(scene, rival=false) {
       hem.rotation.y=blend(hem.rotation.y,clothPose.turn,back?10:22);
       hem.rotation.z=blend(hem.rotation.z,clothPose.roll,back?13:25);
     }
-    if(authorComet)authorComet.path.getPointAt(reduced?.35:(time*.16)%1,authorComet.light.position);
+    if(authorComet)authorComet.path.getPointAt(quiet?.35:(time*.16)%1,authorComet.light.position);
     // A small, load-driven lift keeps the jaw clear of the raised collar without
     // changing the forward-balanced torso or adding a separate animation clock.
     head.position.y=.75+hipLoad*.020;

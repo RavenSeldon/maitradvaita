@@ -25,7 +25,8 @@ for(const [name,engine] of Object.entries({chromium,webkit})){
        bounds.minY=Math.min(bounds.minY,v.y);bounds.maxY=Math.max(bounds.maxY,v.y);
       }
     });
-    return {...bounds,pixels:renderer.getPixelRatio(),shadow:key.shadow.mapSize.x};
+    const buffer=renderer.getDrawingBufferSize(new THREE.Vector2());
+    return {...bounds,pixels:renderer.getPixelRatio(),shadow:key.shadow.mapSize.x,buffer:buffer.toArray()};
    };renderer.render(scene,camera);`;
    assert(source.includes('renderer.render(scene,camera);'));await route.fulfill({response,body:source.replace('renderer.render(scene,camera);',hook)});
   });
@@ -35,7 +36,7 @@ for(const [name,engine] of Object.entries({chromium,webkit})){
   const check=async label=>{
    const b=await page.evaluate(()=>dojoReview());
    assert(b.minX>-.98&&b.maxX<.98&&b.minY>-.98&&b.maxY<.98,`${name} ${label}: complete fighters fit ${JSON.stringify(b)}`);
-   assert.equal(b.pixels,1.5);assert.equal(b.shadow,1024);
+   assert(b.pixels>0&&b.pixels<=2);assert(b.buffer[0]*b.buffer[1]<=2400000);assert.equal(b.shadow,1024);
    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
    const cue=await page.locator('.dojo-cue').boundingBox(),stage=await page.locator('.dojo-stage').boundingBox();
    assert(cue&&stage);
@@ -55,6 +56,6 @@ for(const [name,engine] of Object.entries({chromium,webkit})){
     if(label==='phone')await page.screenshot({path:`${shots}/phone-controls.png`});
    }
   }
-  assert.deepEqual(errors,[]);console.log(`PASS ${name}: separated/close combat fits all four layouts at capped 1.5 DPR; ${shots}`);
+  assert.deepEqual(errors,[]);console.log(`PASS ${name}: separated/close combat fits all four layouts at up to 2 DPR within the 2.4-megapixel budget; ${shots}`);
  }finally{await browser.close();}
 }

@@ -2825,3 +2825,35 @@ new translation review are outside this verification.
 Preview: http://127.0.0.1:4395/#/node/motif-stillpoint-dojo.
 Screenshots: `/Users/theda/Root/output/dojo-room-flow-2026-12-15/`.
 Publication status is recorded in the local continuation handoff after verification.
+
+
+## 15 December 2026 · Smoother dojo and visual fidelity (Codex)
+
+Ben requested smoother movement/combat and the highest practical visual fidelity,
+with the front page exactly preserved. Based on production `5ca7a0b`, branch
+`codex/dojo-motion-fidelity` in the vision-practice worktree.
+
+- Render-only interpolation presents the fixed 60 Hz simulation on each animation
+  frame, with monotonic time through immediate input, pause and reset. Gameplay
+  positions, damage, costs and HUD remain authoritative.
+- Live play can hold one strike/dodge during the final 100 ms of recovery. The
+  original action checks still apply; a new action replaces it and pause, blur or
+  round changes clear it. One-beat practice never buffers an action.
+- Stillness suppresses decorative animation while preserving deliberate footwork.
+  The operating-system reduced-motion preference still simplifies movement.
+- Pixel ratio rises to 2 within a 2.4-million-pixel drawing budget; soft shadows
+  use 2048 desktop / 1024 coarse-pointer maps. Anisotropic floor filtering and
+  derivative-smoothed cel bands improve detail without new meshes or post passes.
+
+Verification: 319 unit tests pass; build passes with the 10 existing data warnings.
+Chromium/WebKit input checks cover queued strike/cost, cancellation, monotonic
+render time, pause, one-beat isolation, Stillness and detail budgets. Geometry
+framing passes at four layouts in both engines. Full-bout/lifecycle/context-loss
+fallback and six mobile-browser layouts pass. Screenshots and six-pose model
+montage visually inspected. Browser suites run sequentially to avoid focus/blur
+interference between browser instances. Headless timings are not device FPS;
+physical-device performance remains unverified.
+
+No home source, shared routing, public artwork or record data changed. Screenshots:
+`/Users/theda/Root/output/dojo-fidelity-2026-12-15/`. Publication verification belongs
+in the local continuation handoff.

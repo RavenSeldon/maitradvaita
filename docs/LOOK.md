@@ -137,3 +137,16 @@ The textile is one locally drawn 256×768 canvas shared by two panels, replacing
 48 decorative rods. No new animation clock or postprocessing pass. Body identity,
 face, skin tone, mechanics and the frozen home remain as before. This is an
 incremental geometry pass, not a claim to have reached the clip's fidelity.
+
+
+## Dojo motion and surface fidelity · 15 December 2026
+
+The fixed combat simulation now feeds a render-only interpolator, so articulated
+movement follows display frames without changing game timing. Stillness removes
+decoration while retaining deliberate footwork; OS reduced motion stays separate.
+Cel-band boundaries use screen derivatives to reduce shimmer on moving folds and
+faces. The skin ramp and character geometry are unchanged. Rendering uses up to
+2 DPR within 2.4 million pixels, 2048 desktop / 1024 touch soft-shadow maps and up
+to 8× floor anisotropy. No extra postprocessing pass or model topology. These are
+bounded fidelity improvements, not a claim of parity with the supplied reference
+or a physical-device frame-rate guarantee. The front page is unchanged.
