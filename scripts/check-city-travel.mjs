@@ -33,8 +33,18 @@ for(const [name,engine] of Object.entries({chromium,webkit})){
    await p.evaluate(()=>__travelReview.reset());await p.locator('#btn-jump').tap();trace.push(...await p.evaluate(()=>__travelReview.advance(30)));
    await p.locator('#btn-jump').tap();trace.push(...await p.evaluate(()=>__travelReview.advance(120)));
    await p.evaluate(()=>{__travelReview.reset();__p.me.y=8;__p.me.onGround=false;});trace.push(...await p.evaluate(()=>__travelReview.advance(100)));
+   // Grounded acceleration, diagonal turn and release also preserve physics.
+   await p.evaluate(()=>__travelReview.reset());await p.keyboard.down('w');
+   trace.push(...await p.evaluate(()=>__travelReview.advance(30)));
+   if(!baseline)await p.screenshot({path:`${out}/${name}-ground-run.png`});
+   await p.keyboard.down('d');trace.push(...await p.evaluate(()=>__travelReview.advance(20)));
+   await p.keyboard.up('w');trace.push(...await p.evaluate(()=>__travelReview.advance(20)));
+   if(!baseline)await p.screenshot({path:`${out}/${name}-ground-turn.png`});
+   await p.keyboard.up('d');trace.push(...await p.evaluate(()=>__travelReview.advance(5)));
+   if(!baseline)await p.screenshot({path:`${out}/${name}-ground-brake.png`});
+   trace.push(...await p.evaluate(()=>__travelReview.advance(60)));
    if(baseline){expected=trace;assert.deepEqual(errors,[]);await p.close();continue;}
-   assert.deepEqual(trace,expected,`${name}: visual jump/landing pass must not change real jump, double-jump or ledge-drop physics/costs`);
+   assert.deepEqual(trace,expected,`${name}: visual travel must not change ground, jump, double-jump or ledge-drop physics/costs`);
    // Real pointer events exercise the phone thumbstick, including pointer capture.
    await p.evaluate(()=>__travelReview.reset());await p.mouse.move(50,650);await p.mouse.down();
    const speeds=[];
@@ -62,7 +72,7 @@ for(const [name,engine] of Object.entries({chromium,webkit})){
    await p.locator('#btn-pause').tap();const frozen=await p.evaluate(()=>__travelReview.pose());await p.waitForTimeout(150);assert.deepEqual(await p.evaluate(()=>__travelReview.pose()),frozen);
    await p.locator('#resume').tap();await p.evaluate(()=>__travelReview.freeze());
    assert.deepEqual(errors,[]);await p.close();
-   console.log(`PASS ${name}: identical jump/double-jump/drop physics, analog walk/sprint/release/cancel, desktop movement, 320/390/844/1440 controls, paused pose, no page/shader errors`);
+   console.log(`PASS ${name}: identical run/turn/stop/jump/double-jump/drop physics, analog walk/sprint/release/cancel, desktop movement, 320/390/844/1440 controls, paused pose, no page/shader errors`);
   }
  }finally{await browser.close();}
 }

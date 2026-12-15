@@ -359,3 +359,14 @@ Confirmed contacts also feed a slower knee/hip settlement after the initial reco
 110 ms to peak, releasing by 520 ms. It adds at most 3.08 cm of local knee compression
 and yields progressively to counters and dodges. Soles stay anchored. No new
 geometry, render passes, screen shake, flashes or independent animation clock.
+
+## Raven’s grounded momentum · 15 December 2026
+
+The city’s opted-in Raven rig now samples actual speed into separate running,
+acceleration and braking weights. The stride and elbows settle progressively when
+input is released; the knees accept a bounded 3.5 cm body drop while the ribs and
+head counterbalance. Existing coat/scarf follow-through carries the braking load.
+The helper uses city time and releases immediately to airborne, flash-step, kata,
+laser, dance/pull and reduced-motion handling. It never changes the physics root,
+speed limits, contacts, action timing or Àṣẹ. No new geometry, draws or effects.
+The shared hero’s default mode retains the previous movement.

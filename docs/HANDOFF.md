@@ -3109,3 +3109,24 @@ check pass. A 390×844 recording of actual controls was reviewed: approach, thre
 landed strikes, a received reply, recovery and round transition. Evidence:
 Root/output/dojo-combo-2026-12-15/phone-combo.webm. This is browser-emulated visual
 review, not a physical-device FPS benchmark. Home source and artwork match 2d5f7d6.
+
+## Raven city ground movement · 15 December 2026
+
+Ben requested the Dojo’s fluidity and weight for city Raven, phone first, home
+unchanged, tested and published. Added a city-only ground momentum helper and
+applied it to stride/elbow recovery, knee compression, chest/head balance and
+existing cloth lag. The visible drop is bounded to 3.5 cm; this is stylized
+animation, not a new foot-contact or physics solver. Authored actions take priority.
+
+349 unit tests pass and build passes with 10 existing data warnings. New 30/60/120
+Hz checks cover load/settlement, frame-rate consistency, pause, gates/reset,
+physics-root immutability, stopped boot clearance and exact kata contact priority.
+Chromium/WebKit compare identical physical traces with the feature disabled:
+run/turn/stop, jump, double-jump and ledge drop. Both also pass analog speed,
+release/cancellation, desktop movement, 320/390/844/1440 controls and paused pose,
+with no page/shader errors. These are browser-emulation checks, not a device FPS
+benchmark. Home and public artwork remain unchanged from 2c858d0.
+Phone run/turn/brake and desktop jump frames were inspected. An actual thumbstick
+recording, using a closer inspection camera, was reviewed through running and
+settlement: Root/output/raven-ground-2026-12-15/raven-phone.webm. No camera default
+or UI change ships with that recording.

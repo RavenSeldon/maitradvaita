@@ -1,4 +1,4 @@
-import { createAirFlow } from './travel-motion.js';
+import { createAirFlow, createGroundFlow } from './travel-motion.js';
 import { createTurnFlow } from './motion-flow.js';
 import { createCelRamp, createCelMaterial } from './look.js';
 // Raven Seldon · avatar study from Ben’s Vision Kid reference.
@@ -185,7 +185,7 @@ export function createHero({ THREE, scene, flowingTravel = false }) {
   }
   batchDetails(rig);
   let leanState=0, coatLag=0, settleStep=0, wasStepping=false, previousTime=null;
-  const turnFlow=createTurnFlow(), airFlow=createAirFlow(), locomotionPose=new Map();
+  const turnFlow=createTurnFlow(), airFlow=createAirFlow(), groundFlow=createGroundFlow(), locomotionPose=new Map();
   const SETTLE=.18;
   // Kata timing belongs to the combat controller. These authored joint poses only
   // visualise palm / elbow / crescent kick; they never move the world-space root.
@@ -270,9 +270,11 @@ export function createHero({ THREE, scene, flowingTravel = false }) {
     if(reset){locomotionPose.clear();leanState=0;coatLag=0;settleStep=0;wasStepping=false;}
     const turn=turnFlow({time,yaw:root.rotation.y,reduced});
     const flight=airFlow({time,onGround,vy,reduced,blocked:!flowingTravel||travelBlocked||Boolean(dash||kata||laserPose>0)});
+    const groundTravel=flowingTravel&&!reduced&&!travelBlocked&&!dash&&!kata&&laserPose<=0&&onGround;
+    const momentum=groundFlow({time,speed,onGround,reduced,blocked:!groundTravel});
     arms[0].elbow.scale.y=arms[1].shoulder.scale.y=legs[1].knee.scale.y=1;
     const pace=clamp(speed/10,0,1.5), phase=reduced?0:time;
-    const stride=moving?Math.sin(step)*(.52+pace*.23):0;
+    const stride=groundTravel?Math.sin(step)*(.52+pace*.23)*momentum.run:moving?Math.sin(step)*(.52+pace*.23):0;
     leanState+=(lean-leanState)*blend;
     rig.rotation.set(0,0,reduced?0:leanState*.7);
     pelvis.rotation.set(0,0,0);
@@ -287,6 +289,21 @@ export function createHero({ THREE, scene, flowingTravel = false }) {
       arm.shoulder.rotation.set(laserPose>0&&i===1?-Math.PI*.48:dash ? .65 : onGround ? -swing*.75 : -1.05,0,side*(dash ? .15 : onGround ? .09 : .3));
       arm.elbow.rotation.set(laserPose>0&&i===1?-.1:dash?-.45:moving?-.75:-.12,0,0);
       arm.hand.rotation.set(-.05,0,0);
+    }
+    if(groundTravel){
+      // The hips accept the stop while the ribs counterbalance. Keep ordinary
+      // travel separate from authored flash-step, laser and kata contact poses.
+      const load=momentum.brake;
+      rig.position.y-=.035*load;
+      torso.rotation.x+=momentum.drive*.12+load*.06;
+      head.rotation.x-=momentum.drive*.07+load*.025;
+      for(let i=0;i<2;i++){
+        legs[i].thigh.rotation.x-=.28*load;
+        legs[i].knee.rotation.x+=.56*load;
+        legs[i].ankle.rotation.x-=.28*load;
+        arms[i].elbow.rotation.x=-.12-.63*momentum.run;
+        arms[i].shoulder.rotation.z+=(i?1:-1)*load*.09;
+      }
     }
     if(flowingTravel&&!reduced&&!travelBlocked&&!dash&&!kata&&laserPose<=0&&!onGround){
       // Rise: a driving knee and swept arms. Apex: a suspended tuck. Fall: reach
@@ -351,7 +368,7 @@ export function createHero({ THREE, scene, flowingTravel = false }) {
       for(let i=0;i<2;i++){const side=i?1:-1;legs[i].thigh.rotation.x-=.5*k;legs[i].knee.rotation.x+=.95*k;legs[i].ankle.rotation.x+=.35*k;arms[i].shoulder.rotation.z+=side*.45*k;arms[i].shoulder.rotation.x-=.25*k;}
     }
     poseKata(kata, reduced);
-    const targetLag=dash ? .85 : moving ? pace*.28 : Math.max(0,-vy)*.018;
+    const targetLag=dash ? .85 : groundTravel ? pace*.28+momentum.brake*.18 : moving ? pace*.28 : Math.max(0,-vy)*.018;
     coatLag+=(targetLag-coatLag)*(1-Math.exp(-elapsed*7));
     scarfTail.rotation.x=reduced?0:coatLag*.6+Math.sin(phase*2.2)*.025;
     scarfTail.rotation.z=reduced?0:Math.sin(phase*1.8)*.035-turn*.09;

@@ -57,3 +57,23 @@ export function createAirFlow() {
     return pose;
   };
 }
+
+// Grounded momentum is presentation only. Sample actual speed, then let the
+// running pose and braking load settle independently on the city's own clock.
+export function createGroundFlow(){
+  let previous=null,lastSpeed=0;
+  const pose={run:0,drive:0,brake:0};
+  return ({time,speed=0,onGround=true,reduced=false,blocked=false})=>{
+    speed=Math.max(0,Number.isFinite(speed)?speed:0);
+    if(previous===null||time<previous||!onGround||reduced||blocked){
+      previous=time;lastSpeed=speed;pose.run=pose.drive=pose.brake=0;return pose;
+    }
+    const elapsed=time-previous;if(elapsed<=0)return pose;
+    const dt=Math.min(.1,elapsed),acceleration=clamp((speed-lastSpeed)/elapsed,-70,70);
+    const follow=(value,target,rate)=>value+(target-value)*(1-Math.exp(-dt*rate));
+    pose.run=follow(pose.run,smooth(speed/4),speed>lastSpeed?18:10);
+    pose.drive=follow(pose.drive,clamp(acceleration/55,-1,1),14);
+    pose.brake=follow(pose.brake,clamp(-acceleration/45),acceleration<0?22:8);
+    previous=time;lastSpeed=speed;return pose;
+  };
+}
