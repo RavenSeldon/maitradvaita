@@ -1,18 +1,20 @@
 import * as THREE from '../../xi/vendor/three.min.js';
 
-// Original continuous two-bone surfaces. Joint skinning replaces intersecting
-// cylinders and ball joints; the existing IK still owns every joint position.
+// Continuous limb surfaces with a bisecting bend bone. The joint keeps its
+// cloth volume under deep flexion; existing IK still owns every contact point.
 export function createLimb(parent,{name,upper,lower,rings,materials,split=1,outline=null}) {
   const radial=16,length=upper+lower,joint=upper/length;
   const positions=[],uv=[],indices=[],skinIndex=[],skinWeight=[];
   // Optional exponent flattens cloth panels without adding geometry.
   for(const [t,width,depth,exponent=2] of rings){
-    const blend=THREE.MathUtils.smoothstep(t,joint-.085,joint+.085);
+    const upperWeight=1-THREE.MathUtils.smoothstep(t,joint-.16,joint);
+    const lowerWeight=THREE.MathUtils.smoothstep(t,joint,joint+.16);
+    const bendWeight=1-upperWeight-lowerWeight;
     for(let i=0;i<=radial;i++){
       const angle=i/radial*Math.PI*2;
       const sin=Math.sin(angle),cos=Math.cos(angle);
       positions.push(Math.sign(sin)*Math.abs(sin)**(2/exponent)*width,t*length,Math.sign(cos)*Math.abs(cos)**(2/exponent)*depth);
-      uv.push(i/radial,t);skinIndex.push(0,1,0,0);skinWeight.push(1-blend,blend,0,0);
+      uv.push(i/radial,t);skinIndex.push(0,1,2,0);skinWeight.push(upperWeight,lowerWeight,bendWeight,0);
     }
   }
   const geometry=new THREE.BufferGeometry();
@@ -45,8 +47,10 @@ export function createLimb(parent,{name,upper,lower,rings,materials,split=1,outl
   const mesh=new THREE.SkinnedMesh(geometry,materials);mesh.name=name;
   // Bounds would otherwise describe the straight bind pose during a deep dodge.
   mesh.frustumCulled=false;mesh.castShadow=true;mesh.receiveShadow=true;
-  const shoulder=new THREE.Bone(),elbow=new THREE.Bone();shoulder.add(elbow);elbow.position.y=upper;
-  mesh.add(shoulder);parent.add(mesh);mesh.bind(new THREE.Skeleton([shoulder,elbow]));
+  const shoulder=new THREE.Bone(),elbow=new THREE.Bone(),bend=new THREE.Bone();
+  shoulder.add(elbow,bend);elbow.position.y=bend.position.y=upper;
+  bend.name='cloth bend support';
+  mesh.add(shoulder);parent.add(mesh);mesh.bind(new THREE.Skeleton([shoulder,elbow,bend]));
   if(outline){
     const edge=new THREE.SkinnedMesh(geometry,outline);edge.name='continuous limb ink';edge.frustumCulled=false;
     // Share the bones and bind pose; the outline cannot lag or animate separately.
@@ -60,6 +64,10 @@ export function createLimb(parent,{name,upper,lower,rings,materials,split=1,outl
     shoulder.quaternion.setFromUnitVectors(axis,u);
     lowerRotation.setFromUnitVectors(axis,v);
     elbow.quaternion.copy(shoulder.quaternion).invert().multiply(lowerRotation);
+    // A rigid cross-section on the angular bisector prevents the 50/50
+    // linear-skinning collapse at the elbow/knee. Neighbouring rings blend
+    // into it; wrists, ankles, and the shared ink remain on the same rig.
+    bend.quaternion.identity().slerp(elbow.quaternion,.5);
   }};
 }
 

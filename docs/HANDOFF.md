@@ -2643,3 +2643,18 @@ landing and exposed states. Action rules are unchanged. 303 tests and build pass
 Mobile strike/dodge checked at 390px and 320px: no overflow or console errors.
 Homepage files remain frozen. Screenshots: Root/output/grounded-dojo-2026-12-14/.
 The generated fighters still fall short of the requested authored character quality.
+
+### 2026-12-14 — Preserve cloth volume through deep joint bends
+
+Ben requested continued internal polish and explicitly asked to push this pass.
+Added an angular-bisector support bone to each existing limb surface. Rings around
+the elbow/knee blend through it, avoiding the old two-bone linear skinning pinch
+when the guard or dodge bends sharply. The same geometry and ink share the skeleton;
+no new meshes, textures, draw calls, animation clocks or gameplay changes.
+Shoulder/wrist/hip/ankle targets remain under the existing IK.
+
+304 tests and build pass (10 existing data warnings). New coverage checks retained
+joint cross-sections through 0–150 degree bends in three planes, with unchanged
+endpoints. Existing ink registration, pause, contact and camera framing tests pass.
+390px guard/dodge and 320px recovery checked visually: no overflow or console errors.
+Preview: Root/output/dojo-bend-2026-12-14/mobile-dodge.jpg. Front page untouched.

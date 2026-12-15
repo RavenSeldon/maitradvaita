@@ -14,7 +14,7 @@ test('continuous limb skin stays finite and meets the wrist through deep guard a
     for(let i=0;i<position.count;i++){
       const v=new THREE.Vector3();limb.mesh.getVertexPosition(i,v);assert(v.toArray().every(Number.isFinite));
       if(i>=position.count-17&&i<position.count-1)end.add(v);
-      const weights=geometry.attributes.skinWeight;assert(Math.abs(weights.getX(i)+weights.getY(i)-1)<1e-7);
+      const weights=geometry.attributes.skinWeight;assert(Math.abs(weights.getX(i)+weights.getY(i)+weights.getZ(i)+weights.getW(i)-1)<1e-7);
     }
     end.divideScalar(16);assert(end.distanceTo(new THREE.Vector3(...hand))<1e-7,'skin reaches the solved wrist');
   }
@@ -194,7 +194,7 @@ test('the tailored torso and shoulder wrap share deformation while the waist sta
  let moved=0;
  for(let i=0;i<p.count;i++){
   const v=new THREE.Vector3();torso.mesh.getVertexPosition(i,v);assert(v.toArray().every(Number.isFinite));
-  const weights=g.attributes.skinWeight;assert(Math.abs(weights.getX(i)+weights.getY(i)-1)<1e-7);
+  const weights=g.attributes.skinWeight;assert(Math.abs(weights.getX(i)+weights.getY(i)+weights.getZ(i)+weights.getW(i)-1)<1e-7);
   if(p.getY(i)<.22||Math.abs(p.getX(i))<.15)assert(v.distanceTo(before[i])<1e-8,'waist and collar stay anchored');
   if(p.getX(i)<-.265&&p.getY(i)>.37){assert(v.z-before[i].z>.085);moved++;}
   const edge=parent.getObjectByName('tailored torso ink'),inkV=new THREE.Vector3();edge.getVertexPosition(i,inkV);assert(inkV.distanceTo(v)<1e-8,'ink follows the same skeleton');
@@ -279,4 +279,31 @@ test('the cutaway collar leaves the throat visible while the dodge head lift rem
   }
   assert(Math.abs(head.position.y-.75)<.0001,'head settles into its original idle position');
  }
+});
+
+
+test('deeply bent cloth retains its joint cross-section without moving either endpoint',()=>{
+  const parent=new THREE.Group(),material=new THREE.MeshStandardMaterial();
+  const limb=createLimb(parent,{name:'bend test',upper:.3,lower:.3,materials:[material],
+    rings:[[0,.06,.06],[.34,.06,.06],[.5,.06,.06],[.66,.06,.06],[1,.04,.04]]});
+  const start=[0,0,0],joint=[0,.3,0];
+  for(const degrees of [0,45,90,135,150])for(const heading of [0,.8,2.1]){
+    const angle=degrees*Math.PI/180;
+    const end=[Math.sin(angle)*Math.sin(heading)*.3,.3+Math.cos(angle)*.3,Math.sin(angle)*Math.cos(heading)*.3];
+    limb.update(start,joint,end);parent.updateMatrixWorld(true);
+    for(let i=34;i<50;i++){
+      const v=new THREE.Vector3();limb.mesh.getVertexPosition(i,v);
+      assert(Math.abs(v.distanceTo(new THREE.Vector3(...joint))-.06)<1e-7,
+        'elbow and knee cloth must not pinch flat in a deep guard or crouch');
+    }
+    for(const [row,target] of [[0,start],[4,end]]){
+      const centre=new THREE.Vector3();
+      for(let i=row*17;i<row*17+16;i++){
+        const v=new THREE.Vector3();limb.mesh.getVertexPosition(i,v);centre.add(v);
+      }
+      centre.divideScalar(16);assert(centre.distanceTo(new THREE.Vector3(...target))<1e-7,
+        'the volume correction cannot move the shoulder, wrist, hip or ankle');
+    }
+  }
+  limb.mesh.skeleton.dispose();limb.mesh.geometry.dispose();material.dispose();
 });
