@@ -217,3 +217,17 @@ body.three-d .start-help .hint { margin:0; padding:0 6px 12px; }
 
 body.three-d .title .fine-link { display:inline-flex; align-items:center; min-height:44px; }
 body.three-d .title .begin { min-height:46px; }
+
+
+/* Readable touch and keyboard guidance, only inside the paused city. */
+body.three-d .city-control-guide{display:grid;gap:16px;padding:4px 4px 16px}
+body.three-d .city-control-guide section{padding:14px 12px;border:1px solid #c9a5bd3b;border-radius:8px;background:#0a0a1466}
+body.three-d .city-control-guide h3{margin:0 0 13px;font:400 17px/1.35 Georgia,serif;color:#f0d7e6}
+body.three-d .city-control-guide dl{margin:0;display:grid;gap:11px;font-size:12px;line-height:1.65}
+body.three-d .city-control-guide dl>div{display:grid;grid-template-columns:42px minmax(0,1fr);gap:10px}
+body.three-d .city-control-guide dt{color:#d2b6cb}
+body.three-d .city-control-guide dd{margin:0;color:#e1d9e5}
+body.three-d .city-control-guide kbd{font:10px/1.6 ui-monospace,monospace;color:#bce9e6;white-space:nowrap}
+body.three-d .city-control-guide p{margin-top:14px;font-size:12px;color:#c7bdcf}
+body.three-d .city-help .fine{font-size:11px;line-height:1.65;color:#cbbacc}
+@media(forced-colors:active){body.three-d .city-control-guide section{background:Canvas;border-color:CanvasText}body.three-d .city-control-guide :is(h3,dt,dd,kbd,p),body.three-d .city-help .fine{color:CanvasText}}

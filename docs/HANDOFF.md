@@ -2532,3 +2532,19 @@ touch, assistive click and secondary mouse; actual Dance state, art selection/ca
 without a jump, world Space jump and pause/resume. Existing Light kata regression
 passes all three contacts and 8/10/14 costs, recovery, misses, low aura, pause,
 emperor contact, focused keyboard activation and reduced-motion touch LIGHT.
+
+### 2026-12-14 — Movement help for both thumbs and keys
+
+The rooftop pause menu now puts “Movement & controls” directly below Resume.
+Its native disclosure separates touch movement/look/jump/flash-step guidance from
+readable keyboard rows, and retains the exact Light kata costs and continuation
+window. It also explains art selection/casting, laser, full-charge flare and the
+Step School path. No new overlay during play, game rules, input handlers, timer,
+external dependency or homepage changes.
+
+295 unit tests and build pass (10 existing data warnings). The expanded city-explore
+regression passes Chromium/WebKit at 320×568, 390×844, 844×390 and 1440×900: readable
+scrolling cards, no horizontal overflow, native Space disclosure, unchanged paused
+position/aura, focus trap, Step School startup/progress, encounter ownership,
+City voices, lagoon return and Dojo entry. Open-guide phone and landscape captures
+were inspected; tests are browser emulations rather than physical-device claims.

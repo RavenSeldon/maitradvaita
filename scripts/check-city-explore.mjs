@@ -14,6 +14,18 @@ for(const [name,engine] of Object.entries({chromium,webkit})){
     await door.scrollIntoViewIfNeeded();const box=await door.boundingBox();assert(box.height>=44&&box.x>=0&&box.x+box.width<=width+1&&box.y>=0&&box.y+box.height<=height+1,`${name} ${width}: door bounds`);
    }
    await p.locator('#resume').scrollIntoViewIfNeeded();await p.screenshot({path:`${out}/${name}-${width}-explore.png`});
+   const help=p.locator('.city-help'),summary=help.locator('summary');
+   await summary.click();assert(await help.locator('.city-control-guide').isVisible());
+   assert.match(await help.innerText(),/Drag on the left side/);assert.match(await help.innerText(),/Keyboard/);
+   const beforeRead=await p.evaluate(()=>({x:__p.me.x,y:__p.me.y,z:__p.me.z,ase:__p.ase}));
+   for(const heading of ['#touch-guide-title','#keyboard-guide-title']){
+    await p.locator(heading).locator('..').evaluate(el=>el.scrollIntoView({block:'start'}));
+    const card=p.locator(heading).locator('..');const box=await card.boundingBox();
+    assert(box.x>=0&&box.x+box.width<=width+1);assert.equal(await card.evaluate(el=>el.scrollWidth>el.clientWidth),false);
+    if(heading==='#touch-guide-title')await p.screenshot({path:`${out}/${name}-${width}-guide.png`});
+   }
+   assert.deepEqual(await p.evaluate(()=>({x:__p.me.x,y:__p.me.y,z:__p.me.z,ase:__p.ase})),beforeRead,'reading help keeps the city paused');
+   await summary.focus();await p.keyboard.press('Space');assert.equal(await help.evaluate(el=>el.open),false);
   }
   await p.setViewportSize({width:390,height:844});
   for(let i=0;i<24;i++){await p.keyboard.press(i<12?'Tab':'Shift+Tab');assert(await p.locator('#pause').evaluate(el=>el.contains(document.activeElement)));}
