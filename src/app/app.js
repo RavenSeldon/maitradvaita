@@ -1,3 +1,4 @@
+import { recordHref, resolveRoomRoute } from '../core/room-routes.js';
 import { mountConstellationWheel } from './constellation-wheel.js?v=astral-20261214';
 import { mountNenoclock } from './nenoclock.js';
 import { authorNeon } from './author-neon.js?v=astral-20261214';
@@ -36,7 +37,7 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const label = s => String(s ?? '').replaceAll('_', ' ').toLowerCase();
 const title = n => n.id === 'maitradvaita' ? 'The mind palace' : n.title;
-const href = id => `#/node/${encodeURIComponent(id)}`;
+const href = recordHref;
 const safeUrl = url => /^(https?:\/\/|docs\/)/.test(url || '') ? url : '#';
 const main = $('#main');
 const journey = mountJourney(main);
@@ -230,7 +231,7 @@ function render({ focus = false } = {}) {
   current = view(graph, { layers });
   document.body.classList.toggle('hide-myth', !layers.has('myth'));
   document.body.classList.toggle('hide-relation', !layers.has('relation'));
-  const parts = location.hash.slice(2).split('/');
+  const parts = resolveRoomRoute(location.hash).slice(2).split('/');
   const screen = parts[0] || 'cosmos';
   const withinSystems = previousSystems && ['systems', 'chambers'].includes(screen);
   let id; try { id = decodeURIComponent(parts[1] || ''); } catch { id = ''; }

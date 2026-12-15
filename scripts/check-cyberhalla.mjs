@@ -22,7 +22,7 @@ for(const [name,engine]of Object.entries({chromium,webkit})){
   await p.goto(`${origin}/#/expansions`);await p.locator('.expansions-page').waitFor();
   assert.match(await p.locator('#expansion-nirvana h2').textContent(),/CYBERHALLA.*0 SAMSARA · VALHALLA/);
   assert.equal(await p.locator('.expansions-page').evaluate(el=>/nirvana/i.test(el.innerText)),false);
-  await p.locator('.realm-system-entry[href="#/node/motif-nirvana"]').click();await hero.waitFor();
+  await p.locator('.realm-system-entry[href="#/cyberhalla"]').click();await hero.waitFor();
   await hero.locator('.wakanda-spar-link').click();await p.locator('.dojo').waitFor();
   assert.equal(await p.locator('.dojo-breadcrumb a').first().textContent(),'← CYBERHALLA');await p.locator('.dojo-breadcrumb a').first().click();await hero.waitFor();
   await p.goto(`${origin}/#/node/motif-council-threshold`);await p.locator('.council').waitFor();

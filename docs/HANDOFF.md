@@ -2566,3 +2566,20 @@ focus fixtures; a separate WebKit check completed the real grounded step, airbor
 step and three-step chain, then retried with keyboard focus on the lesson heading.
 The focused tests use the existing lightweight renderer mode to avoid unnecessary
 post-processing work; no physical-device claim.
+
+### 2026-12-14 — A clean CYBERHALLA doorway, one existing room
+
+CYBERHALLA now opens at `/#/cyberhalla` (also accepting a trailing slash). The old
+`/#/node/motif-nirvana` doorway still works. Both resolve to the original record
+and normalized reading-state key; no records, choices, bookmark IDs or save keys
+were migrated or duplicated. Search, saved-place and shared record links, the
+expansion listing, Council doorway and Dojo return use the new public route.
+The frozen homepage's existing doorway remains untouched and operational. The
+homepage render function and its dedicated assets/components were checked unchanged.
+
+297 unit tests and build pass (10 existing data warnings). New unit coverage checks
+route boundaries, escaping, shared old/new reading state and layer separation.
+Chromium/WebKit route checks pass legacy/new/trailing-slash entry, choice persistence
+across reload, one bookmark, disclosure restoration, Myth filtering, internal routes,
+search and the frozen-home link. Existing reference-room regression passes 32 source
+links, disclosures, saved-place return, six languages, search and responsive bounds.

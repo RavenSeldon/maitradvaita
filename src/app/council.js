@@ -41,7 +41,7 @@ function beatHTML(b, c) {
   if (b.kind === 'eased') return '<p class="council-mark gain">Mastered where you once fell. The years weigh a little less.</p>';
   if (b.kind === 'cleared') return '<p class="council-mark">Everything you carried is set down. You leave young again. The wheel remembers.</p>';
   if (b.kind === 'gain') return `<p class="council-mark gain">Thought gained · ${esc(c.thoughts[b.thought].name)}</p>`;
-  if (b.kind === 'door') return `<p class="council-exit"><a href="${esc(b.href)}" data-council-through>Enter CYBERHALLA <span aria-hidden="true">↗</span></a></p>`;
+  if (b.kind === 'door') return `<p class="council-exit"><a href="${esc(b.href === '#/node/motif-nirvana' ? '#/cyberhalla' : b.href)}" data-council-through>Enter CYBERHALLA <span aria-hidden="true">↗</span></a></p>`;
   if (b.kind === 'you') return `<p class="council-you">${esc(b.text)}</p>`;
   return '';
 }

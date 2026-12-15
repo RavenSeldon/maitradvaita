@@ -1,3 +1,4 @@
+import { resolveRoomRoute } from '../core/room-routes.js';
 // Personal navigation state. It never changes the authored graph.
 const validId = id => typeof id === 'string' && /^[a-z0-9][a-z0-9-]*$/.test(id);
 export function createSavedPlaces(storage) {
@@ -34,6 +35,7 @@ export function createSavedPlaces(storage) {
 
 // Keep filter variants apart: a hidden record cannot replace its readable place.
 export function placeKey(hash, layers) {
+  hash = resolveRoomRoute(hash);
   return /^#\/(node\/[^/]+|chamber\/[^/]+(?:\/[^/]+)?|reading)$/.test(hash)
     ? `${hash}|${[...layers].sort().join(',')}` : null;
 }

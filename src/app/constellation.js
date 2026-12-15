@@ -1,10 +1,11 @@
+import { recordHref } from '../core/room-routes.js';
 import { constellationLayout, foldSystem } from './atlas-model.js';
 import { projectSigil, projectPort, projectSigils } from './project-sigils.js';
 const hasSigil = id => Object.hasOwn(projectSigils, id);
 
 export const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export const recordName = n => n.id === 'maitradvaita' ? 'The mind palace' : n.title;
-export const recordLink = id => `#/node/${encodeURIComponent(id)}`;
+export const recordLink = recordHref;
 const familyClass = family => ({ CONTAINS: 'contains', DOCUMENTARY: 'documented', METHODOLOGICAL: 'method', STRUCTURAL_ANALOGY: 'analogy', CONTRAST: 'contrast', ORIGINAL_INTERPRETATION: 'interpretation', MOTIF: 'motif' }[family] || 'documented');
 function lines(text, width = 25) {
   // A word longer than the line is clipped, so no label outgrows its room.

@@ -26,7 +26,7 @@ try {
   await page.locator('.sanctum-record > summary').click();
   await page.locator('.place-actions [data-save-place]').click();
   await page.locator('.place-actions a').click(); await page.locator('.saved-places').waitFor();
-  await page.locator('.saved-places a[href="#/node/motif-nirvana"]').click(); await page.locator('.lore-references').waitFor(); await settle();
+  await page.locator('.saved-places a[href="#/cyberhalla"]').click(); await page.locator('.lore-references').waitFor(); await settle();
   assert.equal(await page.locator('.reference-room').nth(1).getAttribute('open'), '');
   // Hide every trace through the authoritative layer filter, then recover it.
   await page.locator('#layers-open').click(); await page.locator('#layers-panel input[value="myth"]').uncheck();
@@ -48,7 +48,7 @@ try {
     assert.ok(await page.locator('.reference-room li p[lang="en"]').count() > 0);
   }
   await page.locator('#search-open').click(); await page.locator('#search-input').fill('CYBERHALLA');
-  assert.equal(await page.locator('.search-result[href="#/node/motif-nirvana"]').count(), 1);
+  assert.equal(await page.locator('.search-result[href="#/cyberhalla"]').count(), 1);
   await page.keyboard.press('Escape');
   assert.deepEqual(remote, []); assert.deepEqual(errors, []);
   console.log(`CYBERHALLA: 32 attributed doors, keyboard disclosures, save/return, hidden-layer isolation, six languages, search, 1440/390/320 layouts, no remote requests or page errors. Screenshots: ${screenshots}`);
