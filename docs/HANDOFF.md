@@ -2456,3 +2456,22 @@ moments forward/back, native keyboard and touch, focus handoffs, sound cancellat
 without new audio, greeting reset, Stillness and the no-WebGL illustration. The
 existing complete scene regression also passes. Phone screenshots were inspected.
 Tests use browser emulation, not a physical phone.
+
+### 2026-12-14 — Dojo Guard follows the fingers still holding it
+
+A reproduced phone-input bug dropped Guard when either of two fingers lifted,
+even though the other still held the button. The controller now tracks each Guard
+pointer and the held K key. Releasing one input leaves the others intact; an
+unrelated capture-loss event does not cancel Guard. Secondary mouse clicks do not
+raise it. Pause, blur and backgrounding clear ownership and release captured
+Guard/direction pointers before the next bout input. No guard timing, breath cost,
+combat rule, choreography, appearance or homepage changes.
+
+295 unit tests and build pass (10 existing data warnings). The focused guard check
+passes Chromium and WebKit for overlapping key/pointer holds, unchanged guardAt,
+capture loss, pause/blur/background recovery, no movement drift, and step-mode
+keyboard/touch toggles. Chromium's native touch injection also checks two fingers
+on Guard, lifting either one first, and cancelling the remaining touch. The existing
+3D phone regression passes both browsers at 320×568, 390×844 and 844×390, including
+44px targets, guard/strike/pause and simultaneous movement plus Guard. The 320px
+WebKit view was inspected. This is browser emulation, not physical-phone testing.

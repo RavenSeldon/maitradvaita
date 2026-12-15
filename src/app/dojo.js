@@ -47,12 +47,19 @@ export function mountDojo(visible,id) {
   let threeView=null;
   let s=createBout(),frame=0,last=0,acc=0,drawTime=0,paintTime=0,readTime=-1,lastEvent=-1,dead=false,pointerWithin=false,impactTimer=0,seenParries=0,seenHits=0,seenHp=3,seenReleases=0;
   const sound=createDojoSound({onError(){if(!dead){$('[data-dojo-sound]').textContent='Audio unavailable';$('[data-dojo-sound]').setAttribute('aria-pressed','false');}}});
-  const keys=new Set(),pointers=new Map(),media=matchMedia('(prefers-reduced-motion: reduce)'),compact=matchMedia('(max-width: 600px), (max-width: 900px) and (min-height: 501px)');
+  const keys=new Set(),pointers=new Map(),guardPointers=new Set(),media=matchMedia('(prefers-reduced-motion: reduce)'),compact=matchMedia('(max-width: 600px), (max-width: 900px) and (min-height: 501px)');
   const moves={ArrowUp:[0,-1],w:[0,-1],ArrowDown:[0,1],s:[0,1],ArrowLeft:[-1,0],a:[-1,0],ArrowRight:[1,0],d:[1,0],up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]};
   let stickInput={x:0,y:0};
   const footwork=mountFootwork($('.dojo-stick'),{on,enabled:()=>s.phase==='playing'&&!s.stepped&&$('[data-dojo-footwork]').value==='stick',change:value=>{stickInput=value;}});
   function input(){let x=stickInput.x,y=stickInput.y;for(const key of [...keys,...pointers.values()]){const v=moves[key];if(v){x+=v[0];y+=v[1];}}return{x,y};}
-  function clear(){footwork.reset();keys.clear();pointers.clear();s.player.guard=false;pointerWithin=false;}
+  function clear(){
+    const held=[...pointers.keys(),...guardPointers];
+    footwork.reset();keys.clear();pointers.clear();guardPointers.clear();s.player.guard=false;pointerWithin=false;
+    for(const button of root.querySelectorAll('[data-move],[data-action=guard]'))for(const id of held){
+      if(button.hasPointerCapture(id))button.releasePointerCapture(id);
+    }
+  }
+  function releaseGuard(){if(!guardPointers.size&&!keys.has('k')){act(s,'guard-off');sync();}}
   function paint(){const quiet=document.body.classList.contains('still')||media.matches;if(threeView){threeView.draw(s,quiet);return;}const height=compact.matches?800:650;if(canvas.height!==height)canvas.height=height;drawDojo(canvas,roof,s,quiet);}
   function impact(text){
     const el=$('.dojo-impact');clearTimeout(impactTimer);el.textContent=text;el.hidden=false;
@@ -153,8 +160,8 @@ export function mountDojo(visible,id) {
     const name=button.dataset.action;
     on(button,'click',e=>{if(name==='guard'){if(s.stepped||e.detail===0)action(s.player.guard?'guard-off':'guard');}else action(name);});
     if(name==='guard'){
-      on(button,'pointerdown',e=>{if(!s.stepped){e.preventDefault();button.setPointerCapture(e.pointerId);action('guard');}});
-      for(const type of ['pointerup','pointercancel','lostpointercapture'])on(button,type,()=>{if(!s.stepped){act(s,'guard-off');sync();}});
+      on(button,'pointerdown',e=>{if(!s.stepped&&s.phase==='playing'&&!(e.pointerType==='mouse'&&e.button!==0)){e.preventDefault();guardPointers.add(e.pointerId);button.setPointerCapture(e.pointerId);action('guard');}});
+      for(const type of ['pointerup','pointercancel','lostpointercapture'])on(button,type,e=>{if(guardPointers.delete(e.pointerId))releaseGuard();});
     }
   }
   for(const button of root.querySelectorAll('[data-move]')){
@@ -167,9 +174,9 @@ export function mountDojo(visible,id) {
     if(k==='p'||k==='Escape'){e.preventDefault();if(!e.repeat)togglePause();return;}
     if(moves[k]){e.preventDefault();keys.add(k);if(s.stepped)advance(input());return;}
     const actionName={j:'strike',k:'guard',' ':'dodge',l:'laugh',i:'release',Enter:'beat'}[k];
-    if(actionName){e.preventDefault();if(e.repeat)return;if(actionName==='beat')advance();else action(actionName==='guard'&&s.stepped&&s.player.guard?'guard-off':actionName);}
+    if(actionName){e.preventDefault();if(e.repeat)return;if(actionName==='beat')advance();else {if(actionName==='guard'&&!s.stepped&&s.phase==='playing')keys.add('k');action(actionName==='guard'&&s.stepped&&s.player.guard?'guard-off':actionName);}}
   });
-  on(window,'keyup',e=>{const k=e.key.length===1?e.key.toLowerCase():e.key;keys.delete(k);if(k==='k'&&!s.stepped){act(s,'guard-off');sync();}});
+  on(window,'keyup',e=>{const k=e.key.length===1?e.key.toLowerCase():e.key;keys.delete(k);if(k==='k'&&!s.stepped)releaseGuard();});
   on(window,'blur',pause);on(document,'visibilitychange',()=>{if(document.hidden)pause();});
   // Safari touch focus moves after pointerup but before click. Keep the in-room
   // intent through that whole sequence; an outside pointer or keyboard navigation
