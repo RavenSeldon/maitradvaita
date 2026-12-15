@@ -2616,3 +2616,16 @@ clearance, pause stability and stepping follow-through at 30/60/120 fps. Mobile 
 checked at 390px with strike/dodge screenshots, plus 320px overflow check: no overflow
 or browser errors. These remain stylized generated fighters, not authored motion-capture
 assets. Release screenshots: Root/output/dojo-astral-release-2026-12-14/.
+
+### 2026-12-14 — Steadier mobile strike framing
+
+Continued the approved polish-and-publish work. Camera distance now holds its outward
+extent for 180 ms of bout time, then eases back in. New extents still expand immediately
+to keep hands, boots and clothing inside the frame. Pause freezes the hold; a new bout,
+round or Stillness resets it. This is camera presentation only: fighters, rules and the
+frozen homepage are unchanged.
+
+301 tests and build pass (10 existing data warnings). Added hold/release coverage at
+30/60/120 fps, paused resize protection and reset checks. The existing full mesh framing
+tests still pass. 390px strike/recovery preview inspected with motion enabled; 320px
+has no horizontal overflow. Browser console has no errors.

@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as THREE from '../xi/vendor/three.min.js';
 import {createDojoFighter} from '../src/app/dojo-rig.js';
-import {DOJO_VIEW,dojoCameraDistance} from '../src/app/dojo-camera.js';
+import {DOJO_VIEW,dojoCameraDistance,createDojoFrameHold} from '../src/app/dojo-camera.js';
 
 test('pose-aware camera keeps the complete fighters inside phone and landscape frames',()=>{
   const rigs=[createDojoFighter(new THREE.Scene()),createDojoFighter(new THREE.Scene(),true)];
@@ -45,4 +45,33 @@ test('close-range phone framing gives the guard a readable silhouette',()=>{
     rig.root.traverse(o=>{if(!o.isMesh)return;for(let i=0;i<o.geometry.attributes.position.count;i++){o.getVertexPosition(i,p);p.applyMatrix4(o.matrixWorld).project(camera);min=Math.min(min,p.y);max=Math.max(max,p.y);}});
     assert((max-min)/2>.45,`fighter fills only ${((max-min)/2*100).toFixed(1)}% of phone canvas`);
   }
+});
+
+test('camera holds strike framing, freezes on pause and releases consistently across frame rates',()=>{
+ const results=[];
+ for(const fps of [30,60,120]){
+  const frame=createDojoFrameHold();assert.equal(frame({time:0,required:5}),5);
+  assert.equal(frame({time:.1,required:7}),7);
+  let prior=7;
+  for(let i=1;i<=fps;i++){
+   const time=.1+i/fps,distance=frame({time,required:5});
+   assert(distance>=5&&distance<=prior,'framing contracts monotonically without clipping the pose');
+   if(time<=.28)assert.equal(distance,7,'contact holds the widest frame');
+   assert.equal(frame({time,required:5}),distance,'paused repaint cannot consume the hold');
+   prior=distance;
+  }
+  assert(prior<5.04,'camera returns to readable close framing');results.push(prior);
+ }
+ assert(Math.max(...results)-Math.min(...results)<1e-10,'same hold and settling at 30/60/120fps');
+});
+
+test('camera protects new extents immediately and resets on a new bout or reduced motion',()=>{
+ const frame=createDojoFrameHold();frame({time:4,required:6});
+ assert.equal(frame({time:4,required:8}),8,'paused resize still fits the wider pose');
+ assert.equal(frame({time:4,required:5}),8,'resize cannot trigger an inward jump');
+ assert.equal(frame({time:0,required:4.5}),4.5,'rewinding a bout resets framing');
+ frame({time:.1,required:7});
+ assert.equal(frame({time:.2,required:4.2,reset:true}),4.2,'new round resets framing');
+ frame({time:.3,required:7});
+ assert.equal(frame({time:.4,required:5,reduced:true}),5,'Stillness removes camera easing');
 });

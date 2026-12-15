@@ -19,3 +19,22 @@ export function dojoCameraDistance(envelopes,focus,aspect){
   }
   return distance;
 }
+
+// A short outward-frame hold lets a strike finish before the lens comes back in.
+// The bout clock owns the hold, so pausing cannot spend it. Expanding immediately
+// still protects the exact pose envelopes, including a resize while paused.
+export function createDojoFrameHold(){
+  let previous=null,distance=0,holdUntil=0;
+  return ({time,required,reduced=false,reset=false})=>{
+    if(previous===null||time<previous||reset||reduced){
+      distance=required;holdUntil=time;
+    }else if(required>distance){
+      distance=required;holdUntil=time+.18;
+    }else if(time>previous){
+      const releaseTime=Math.min(.1,time-previous,Math.max(0,time-holdUntil));
+      distance+=(required-distance)*(1-Math.exp(-5*releaseTime));
+    }
+    previous=time;
+    return distance;
+  };
+}

@@ -2,7 +2,7 @@ import * as THREE from '../../xi/vendor/three.min.js';
 import { createDojoFighter } from './dojo-rig.js';
 import { createDojoVistaMaterial } from './dojo-materials.js';
 import { turnToward } from './dojo-motion.js';
-import { DOJO_VIEW, dojoCameraDistance } from './dojo-camera.js';
+import { DOJO_VIEW, dojoCameraDistance, createDojoFrameHold } from './dojo-camera.js';
 import { attackZone } from '../core/dojo.js';
 
 // A presentation of the existing bout, never a second simulation or animation loop.
@@ -207,7 +207,8 @@ export function createDojoThree(stage, onLost) {
   const laneEdgeGeometry=new THREE.BufferGeometry();laneEdgeGeometry.setAttribute('position',new THREE.Float32BufferAttribute(new Float32Array(12),3));geometries.add(laneEdgeGeometry);const laneEdgeMat=new THREE.LineBasicMaterial({color:'#ff9aab'});materials.add(laneEdgeMat);const laneEdge=new THREE.LineLoop(laneEdgeGeometry,laneEdgeMat);scene.add(laneEdge);
   const guard=ring(.70,ice),release=ring(1,ice),impact=ring(.45,warm);guard.visible=release.visible=impact.visible=false;
   let lastTime=0,lastSlash=0,attackAt=-99,attackHand=1,latest=null,quietMode=true,dead=false,lastW=0,lastH=0;
-  let cameraLook=null,cameraDistance=0,cameraRound=0;
+  let cameraLook=null,cameraRound=0;
+  const frameHold=createDojoFrameHold();
   const xy=(x,y)=>[(x-500)*.018,(y-435)*.022];
   function resize(){const w=Math.round(stage.clientWidth),portrait=matchMedia('(max-width: 600px), (max-width: 900px) and (min-height: 501px)').matches;const h=Math.round(w*(portrait?.95:.65));if(!w)return;const short=innerHeight<=500&&innerWidth>=600&&innerWidth<=900;const shortPortrait=innerWidth<=600&&innerHeight<=650;const height=short?Math.min(h,innerHeight-190):shortPortrait?Math.min(h,Math.max(200,innerHeight-355)):h;if(w===lastW&&height===lastH)return;lastW=w;lastH=height;renderer.setSize(w,height,false);camera.aspect=w/height;camera.updateProjectionMatrix();if(latest)draw(latest,quietMode);}
   function draw(s,quiet){
@@ -232,11 +233,10 @@ export function createDojoThree(stage, onLost) {
     const midpoint=new THREE.Vector3((poses[0][0]+poses[1][0])/2,1.02,(poses[0][1]+poses[1][1])/2);
     if(!cameraLook||quiet||cameraRound!==s.round||cameraLook.distanceTo(midpoint)>2)cameraLook=midpoint.clone();
     else cameraLook.lerp(midpoint,1-Math.exp(-8*dt));
-    cameraRound=s.round;
+    const newRound=cameraRound!==s.round;cameraRound=s.round;
     const distance=dojoCameraDistance([...player.framingEnvelopes(),...rival.framingEnvelopes()],cameraLook,camera.aspect);
-    // Pull back immediately to protect an extended limb; move inward gently.
-    // Bout time owns the easing, so a paused repaint cannot creep the camera.
-    cameraDistance=quiet||distance>cameraDistance?distance:cameraDistance+(distance-cameraDistance)*(1-Math.exp(-5*dt));
+    // Keep a brief, stable frame through contact before easing into recovery.
+    const cameraDistance=frameHold({time:s.time,required:distance,reduced:quiet,reset:newRound});
     camera.position.copy(cameraLook).addScaledVector(DOJO_VIEW,cameraDistance);camera.lookAt(cameraLook);
     danger.visible=outline.visible=lane.visible=laneEdge.visible=false;
     if(s.phase==='playing'&&s.enemy.phase==='windup'){
