@@ -22,3 +22,23 @@ export function bootContact(sole){
     width:.26,length:.18+.31*Math.exp(-Math.abs(sole.rotation.x)*9),
     opacity:1-THREE.MathUtils.smoothstep(clearance,.012,.14)};
 }
+
+// Read confirmed combat outcomes without mutating the simulation. Snapshot scalar
+// values because live bout objects are updated in place between renderer calls.
+export function createDojoContactReadout(){
+  let previous=null,player=null,enemy=null;
+  return s=>{
+    const p=s.player,e=s.enemy;
+    const reset=!previous||s.time<previous.time||s.round!==previous.round||s.phase==='ready';
+    if(reset){player=enemy=null;}
+    else{
+      if(p.hp<previous.hp)player={at:s.time,strength:1,kind:'hit'};
+      else if(s.parries>previous.parries)player={at:s.time,strength:.65,kind:'guard'};
+      else if(s.event>previous.event&&previous.enemyPhase==='windup'&&e.phase==='recover'&&p.guard&&p.breath<previous.breath-10)
+        player={at:s.time,strength:.85,kind:'guard'};
+      if(e.hp<previous.enemyHp)enemy={at:s.time,strength:Math.min(1.1,.7+(previous.enemyHp-e.hp)*.1),kind:'hit'};
+    }
+    previous={time:s.time,round:s.round,hp:p.hp,enemyHp:e.hp,enemyPhase:e.phase,breath:p.breath,parries:s.parries,event:s.event};
+    return {player,enemy};
+  };
+}

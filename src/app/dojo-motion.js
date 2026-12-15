@@ -261,3 +261,13 @@ export function kickChamber(kata){
   const phase=(t-w-a)/Math.max(.001,r);
   return phase>0&&phase<1?.65*Math.sin(Math.PI*smooth(phase)):0;
 }
+
+// A short compression followed by a longer release, evaluated on bout time.
+// Zero at the contact boundary; never adds hit-stop, delay or gameplay knockback.
+export function contactLoad(time,contact,reduced=false){
+  if(!contact||reduced)return 0;
+  const age=time-contact.at;
+  if(age<=0||age>=.6)return 0;
+  const t=age/.055;
+  return Math.max(0,Math.min(1.1,contact.strength))*t*Math.exp(1-t)*(1-smooth((age-.4)/.2));
+}

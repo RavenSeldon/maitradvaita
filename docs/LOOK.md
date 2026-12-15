@@ -162,3 +162,14 @@ interruption; added displacement reaches zero at the established contact boundar
 No new effects pass or decorative animation clock. The 12-view character check
 records up to 102 calls and 15,949 triangles per isolated fighter; physical-device
 performance is unverified. Preserve the frozen front page.
+
+
+## Dojo contact weight · 15 December 2026
+
+Confirmed hits and guards drive a bounded contact load through the planted knees,
+ribs, guard and cloth. The load starts at zero, peaks after 55 ms and yields to
+counters/evasion before settling; it never alters gameplay timing or positions.
+Raised bracer bindings add material relief on the existing cuff joints. Current
+16-view check: at most 104 calls / 17,229 triangles per isolated fighter, without
+a new effects pass. OS reduced motion omits the contact load; the front page is
+unchanged. Screenshots and counts are not physical-device FPS certification.

@@ -2886,3 +2886,33 @@ camera review includes the complete kick in four layouts for both engines.
 Screenshots visually inspected: `/Users/theda/Root/output/dojo-character-2026-12-15/`.
 No front-page, public artwork, shared routing, core combat rules or CANON changes.
 Publication verification is recorded in the local continuation handoff.
+
+
+## 15 December 2026 · Contact weight and counter flow (Codex)
+
+Ben requested more fluid combat, heavier and more detailed characters, a frozen
+front page and live publication. Based on `665cd92`, branch `codex/dojo-weight-flow`
+in the vision-practice worktree.
+
+Confirmed damage, perfect guards and early guards now feed a presentation-only
+contact readout. Knees compress over planted soles, ribs recoil, guarding elbows
+fold inward and the cloth settles behind the body. The bounded load peaks after
+55 ms and releases over bout time; a counter or dodge progressively takes over
+that load. Repainting cannot retrigger an impact, and round/reset clears it.
+OS reduced motion removes the new reaction; Stillness retains deliberate action.
+No gameplay knockback, hit-stop, timing, costs or core rule changes.
+
+Raised three-turn bracer bindings follow the existing cuff joints, sharing one
+geometry per fighter. No new textures, effects pass or animation clock. Sixteen
+close-up/action views use at most 104 calls and 17,229 triangles per isolated
+fighter; headless counts do not establish physical-device FPS.
+
+329 unit tests/build pass (10 existing warnings). Actual guard/damage/evasion
+outcomes reach the rendered rigs in Chromium and WebKit; step pause and reduced
+motion pass. Unit checks cover planted toes, contact-to-counter continuity at
+30/60/120 Hz, resets, misses and fitted binding geometry. Sixteen-pose deformation
+review, full-kick framing at four sizes, full-bout lifecycle/context-loss fallback
+and six mobile cases pass. Images visually inspected:
+`/Users/theda/Root/output/dojo-weight-2026-12-15/`.
+Home source, public artwork, routing, CANON and core combat files are unchanged.
+Publication verification belongs in the local continuation handoff.
