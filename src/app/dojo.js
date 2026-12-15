@@ -110,10 +110,11 @@ export function mountDojo(visible,id) {
     $('[data-action="dodge"]').disabled=!active||v.dodge===null;
     $('[data-action="dodge"]').title=v.dodge===null?'Your vow trades dodging for stronger strikes.':`Costs ${v.dodge} breath`;
     $('[data-action="laugh"]').disabled=!active||p.laughCooldown>0;
-    const settling=p.exposed>0?'EXPOSED':p.cooldown>0||p.dodge>0?'RECOVER':null;
+    const wait=Math.max(p.exposed,p.cooldown,p.dodge),remaining=`${(Math.ceil(wait*10-1e-8)/10).toFixed(1)}s`;
+    const settling=p.exposed>0?`EXPOSED ${remaining}`:wait>0?`RECOVER ${remaining}`:null;
     const hints={
       strike:!active?'15 BREATH':settling||(s.vow==='echo'&&!p.token?'PARRY FIRST':p.breath<15?'NEED 15':'15 BREATH'),
-      guard:p.guard?'HELD':s.stepped?'TOGGLE':'HOLD',
+      guard:p.exposed>0?`EXPOSED ${remaining}`:p.dodge>0?'LAND FIRST':p.guard?'HELD':s.stepped?'TOGGLE':'HOLD',
       dodge:v.dodge===null?'VOW LOCK':!active?`${v.dodge} BREATH`:settling||(p.breath<v.dodge?`NEED ${v.dodge}`:`${v.dodge} BREATH`),
       laugh:p.laughCooldown>0?`WAIT ${Math.ceil(p.laughCooldown)}s`:'+35 BREATH'
     };

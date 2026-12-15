@@ -2629,3 +2629,17 @@ frozen homepage are unchanged.
 30/60/120 fps, paused resize protection and reset checks. The existing full mesh framing
 tests still pass. 390px strike/recovery preview inspected with motion enabled; 320px
 has no horizontal overflow. Browser console has no errors.
+
+### 2026-12-14 — Grounded boot contact and mobile recovery cues
+
+Continued the approved polish-and-publish pass. Boot shadows now follow the lowest
+part of each sole, rotate with its heading, narrow on heel lift and fade continuously
+when the foot leaves the floor. The previous centre-height cutoff made a planted toe
+lose its shadow. This reads the existing pose; it adds no animation clock or movement.
+
+Strike and dodge controls show remaining recovery tenths; guard identifies airborne
+landing and exposed states. Action rules are unchanged. 303 tests and build pass
+(10 existing data warnings), including planted-toe and continuous-lift shadow checks.
+Mobile strike/dodge checked at 390px and 320px: no overflow or console errors.
+Homepage files remain frozen. Screenshots: Root/output/grounded-dojo-2026-12-14/.
+The generated fighters still fall short of the requested authored character quality.

@@ -3,6 +3,7 @@ import { createDojoFighter } from './dojo-rig.js';
 import { createDojoVistaMaterial } from './dojo-materials.js';
 import { turnToward } from './dojo-motion.js';
 import { DOJO_VIEW, dojoCameraDistance, createDojoFrameHold } from './dojo-camera.js';
+import { bootContact } from './dojo-contact.js';
 import { attackZone } from '../core/dojo.js';
 
 // A presentation of the existing bout, never a second simulation or animation loop.
@@ -196,7 +197,7 @@ export function createDojoThree(stage, onLost) {
   const shadowTexture=new THREE.CanvasTexture(shadowCanvas);textures.add(shadowTexture);
   const shadowMat=new THREE.MeshBasicMaterial({map:shadowTexture,transparent:true,depthWrite:false});materials.add(shadowMat);
   const shadows=[0,1].map(()=>{const o=mesh(new THREE.PlaneGeometry(1.35,1.35),shadowMat);o.rotation.x=-Math.PI/2;o.position.y=.018;return o;});
-  const footShadows=rigRoot=>[-1,1].map(()=>{const o=new THREE.Mesh(new THREE.PlaneGeometry(.34,.55),shadowMat);o.rotation.x=-Math.PI/2;rigRoot.add(o);return o;});
+  const footShadows=rigRoot=>[-1,1].map(()=>{const material=shadowMat.clone();materials.add(material);const o=new THREE.Mesh(new THREE.PlaneGeometry(1,1),material);o.name='boot contact shadow';o.rotation.order='YXZ';o.rotation.x=-Math.PI/2;rigRoot.add(o);return o;});
   const contactShadows=[footShadows(player.root),footShadows(rival.root)];
   const labels=[sign('BEN.MD',1.35,.28,0,.04,0,'#c7fff0'),sign('RIVAL',1.3,.32,0,.04,0,'#ffacbc')];labels.forEach(o=>o.rotation.x=-Math.PI/2);
   const dangerMat=new THREE.MeshBasicMaterial({color:'#ee5575',transparent:true,opacity:.2,side:THREE.DoubleSide,depthWrite:false});materials.add(dangerMat);
@@ -227,7 +228,12 @@ export function createDojoThree(stage, onLost) {
       if(i===1&&t.phase==='recover'&&t.flash<=0)kata={stage:s.round-1,elapsed:.12+Math.max(0,s.time-(rig.recoverAt??s.time)),windup:.12,active:.18,recovery:.2};
       rig.update({time:s.time,speed,reduced:quiet,kata,guard:i===0&&t.guard,hurt:(i===0?t.hurt:t.flash)>0,laugh:i===0&&t.laughCooldown>5.2,dash:i===0&&t.dodge>0?{t:.24-t.dodge,x:t.dx*.018,z:t.dy*.022}:null});
       const soles=rig.root.children.filter(o=>o.name==='contact-sole');
-      soles.forEach((sole,j)=>{const shadow=contactShadows[i][j];shadow.position.set(sole.position.x,.022/rig.root.scale.x,sole.position.z);shadow.visible=sole.position.y<.09;});
+      soles.forEach((sole,j)=>{
+        const shadow=contactShadows[i][j],contact=bootContact(sole);
+        shadow.position.set(contact.x,.022/rig.root.scale.x,contact.z);
+        shadow.rotation.y=contact.yaw;shadow.scale.set(contact.width,contact.length,1);
+        shadow.material.opacity=contact.opacity;shadow.visible=contact.opacity>.001;
+      });
       rig.root.visible=i===0||t.phase!=='down';shadows[i].position.set(pos[0],.018,pos[1]);labels[i].position.set(pos[0],.03,pos[1]+.75);
     }
     const midpoint=new THREE.Vector3((poses[0][0]+poses[1][0])/2,1.02,(poses[0][1]+poses[1][1])/2);
