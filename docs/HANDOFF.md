@@ -2916,3 +2916,19 @@ and six mobile cases pass. Images visually inspected:
 `/Users/theda/Root/output/dojo-weight-2026-12-15/`.
 Home source, public artwork, routing, CANON and core combat files are unchanged.
 Publication verification belongs in the local continuation handoff.
+
+
+## 15 December 2026 · Dojo facial fidelity checkpoint
+
+Ben explicitly renewed visual work inside maitradvaita.com while requesting a
+Manjusri live-generation check. The front page remains frozen. This isolated
+release checkout refines only dojo face geometry/material detail, as described
+in LOOK.md: rounded nose/lips, layered iris colour, lid creases and clearer dark
+hair. 330 unit tests/build and Chromium/WebKit character/contact/framing/bout/
+mobile checks pass. Max isolated fighter: 104 draws / 17,700 triangles. Images:
+`/Users/theda/Root/output/dojo-face-2026-12-15/`. No physical-device FPS claim.
+
+Before publication, origin/main was 93e8913 and all seven protected front-page
+files matched the live site byte-for-byte. Source home assets, public art and core
+combat are unchanged. Publish from this release checkout only; do not publish
+the older Root checkout wholesale. AKUMA stays scoped to this website only.

@@ -1,3 +1,4 @@
+import { animeNoseGeometry } from '../src/app/dojo-character.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as THREE from '../xi/vendor/three.min.js';
@@ -82,4 +83,22 @@ test('OS reduced motion omits the added chamber while Stillness retains delibera
   heights.push(rig.root.children.find(o=>o.name==='contact-sole').position.y);
  }
  assert(heights[0]-heights[1]>.2);assert(Math.abs(heights[1]-.075)<1e-8);
+});
+
+
+test('sculpted nose surfaces face outward with distinct bounded profiles',()=>{
+ const widths=[];
+ for(const rival of [false,true]){
+  const g=animeNoseGeometry(rival),p=g.attributes.position,ix=g.index;
+  const a=new THREE.Vector3(),b=new THREE.Vector3(),c=new THREE.Vector3();
+  for(let i=0;i<ix.count;i+=3){
+   a.fromBufferAttribute(p,ix.getX(i));b.fromBufferAttribute(p,ix.getX(i+1));c.fromBufferAttribute(p,ix.getX(i+2));
+   assert(b.sub(a).cross(c.sub(a)).z>0,'front faces must be nondegenerate and outward');
+  }
+  g.computeBoundingBox();const size=g.boundingBox.getSize(new THREE.Vector3());
+  assert(size.z>.03&&size.z<.05);assert(size.y<.10);
+  assert(Array.from(g.attributes.normal.array).every(Number.isFinite));
+  widths.push(size.x);g.dispose();
+ }
+ assert(widths[0]>widths[1]);
 });

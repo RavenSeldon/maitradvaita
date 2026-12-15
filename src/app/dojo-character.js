@@ -135,13 +135,49 @@ export function sweptHairGeometry(){
   return merge(parts);
 }
 
+// A rounded bridge, alar wings and tip replace the single triangular nose.
+// All rows join one surface, retaining a broad author profile and narrower rival.
+export function animeNoseGeometry(rival=false){
+  const p=[],ix=[],across=[-1,-.65,0,.65,1],width=rival?.80:1;
+  const rows=[[.030,.012,.108,.005],[-.010,.014,.110,.018],
+    [-.036,.021,.117,.032],[-.046,.025,.117,.027],
+    [-.055,.020,.114,.012],[-.058,.010,.111,.004]];
+  for(const [y,w,z,depth]of rows)for(const x of across)p.push(x*w*width,y,z+depth*Math.pow(1-x*x,1.3));
+  for(let row=0;row<rows.length-1;row++)for(let i=0;i<across.length-1;i++){
+    const a=row*across.length+i,b=a+1,c=a+across.length,d=c+1;ix.push(a,d,b,a,c,d);
+  }
+  return geometry(p,ix);
+}
+function lipGeometry(){
+  return geometry([-.029,-.104,.105,-.014,-.105,.110,0,-.105,.112,.015,-.104,.110,.030,-.100,.105,
+    -.019,-.114,.105,0,-.119,.105,.020,-.112,.105,0,-.111,.114],
+    [0,5,8,0,8,1,1,8,2,2,8,3,3,8,4,4,8,7,7,8,6,6,8,5]);
+}
+function irisGeometry(color){
+  const p=[0,0,.0006],ix=[],colors=[],segments=32;
+  const base=new THREE.Color(color),edge=new THREE.Color('#253034');
+  colors.push(base.r,base.g,base.b);
+  for(const radius of [.0135,.017])for(let i=0;i<segments;i++){
+    const a=i/segments*Math.PI*2,x=Math.cos(a),y=Math.sin(a);
+    p.push(x*radius,y*radius,0);
+    const pigment=radius<.015?base.clone().multiplyScalar(.68+.35*Math.max(0,-y)+.08*Math.sin(a*12)):edge;
+    colors.push(pigment.r,pigment.g,pigment.b);
+  }
+  for(let i=0;i<segments;i++){
+    const a=1+i,b=1+(i+1)%segments,c=a+segments,d=b+segments;
+    ix.push(0,a,b,a,c,d,a,d,b);
+  }
+  const g=geometry(p,ix);g.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));return g;
+}
+
 export function createAnimeHead(parent,{cel,rival=false}){
   const head=new THREE.Group();head.name='head';parent.add(head);
   const expression={eyes:[],brows:[]};head.userData.expression=expression;
   const skin=cel(rival?'#9c664c':'#80533e',{skin:true});
   const ink=new THREE.MeshBasicMaterial({color:'#12151e'}),white=new THREE.MeshBasicMaterial({color:'#cfd5c6'});
   const iris=new THREE.MeshBasicMaterial({color:rival?'#b89b65':'#839b76'}),light=new THREE.MeshBasicMaterial({color:'#f3fff4'});
-  const dark=cel('#131f2b',{edge:true,edgeStrength:.38});
+  const dark=cel('#1e2b39',{edge:true,edgeStrength:.32});
+  const irisSurface=irisGeometry(rival?'#c2a16b':'#91ad82'),irisPigment=new THREE.MeshBasicMaterial({vertexColors:true});
   const mesh=(g,m,at=[0,0,0],parentNode=head)=>{const o=new THREE.Mesh(g,m);o.position.set(...at);parentNode.add(o);return o;};
   const shell=mesh(animeHeadGeometry(rival),skin);
   const contour=new THREE.Mesh(shell.geometry,new THREE.MeshBasicMaterial({color:'#070d17',side:THREE.BackSide}));contour.scale.setScalar(1.018);shell.add(contour);
@@ -154,18 +190,21 @@ export function createAnimeHead(parent,{cel,rival=false}){
     // wide hexagonal stickers. The lower lid is deliberately lighter and shorter.
     shape([[-.042,-.002],[-.024,.017],[.016,.022],[.041,.010],[.020,-.011],[-.019,-.012]],ink,0);
     shape([[-.034,-.001],[-.021,.011],[.015,.015],[.031,.008],[.018,-.007],[-.017,-.008]],white,.0015);
-    const pupil=mesh(new THREE.CircleGeometry(.017,12),iris,[-side*.002,.005,.003],eye);pupil.scale.set(.88,.68,1);
+    const pupil=mesh(irisSurface,irisPigment,[-side*.002,.005,.003],eye);pupil.scale.set(.88,.68,1);
     const centre=mesh(new THREE.CircleGeometry(.009,12),ink,[-side*.002,.005,.004],eye);centre.scale.set(.66,.78,1);
     mesh(new THREE.CircleGeometry(.0038,8),light,[-side*.006,.009,.005],eye);
     const brow=shape([[-.041,.036],[-.025,.046],[.023,.043],[.040,.035],[.021,.038],[-.024,.039]],ink,.001);
     brow.name='expressive brow';expression.brows.push({brow,side});
-    shape([[-.027,-.022],[-.008,-.026],[.015,-.021],[.006,-.024],[-.009,-.028]],cel(rival?'#78513f':'#654534',{skin:true}),-.001);
+    const lowerLid=plane([[-.027,-.022],[-.008,-.026],[.015,-.021],[.006,-.024],[-.009,-.028]].map(([x,y])=>[x*side,y]));
+    const crease=new THREE.CatmullRomCurve3([[-.033,.023,.001],[-.014,.029,.003],[.015,.030,.003],[.033,.020,.001]].map(([x,y,z])=>new THREE.Vector3(x*side,y,z)));
+    const lid=mesh(merge([lowerLid,new THREE.TubeGeometry(crease,16,.0018,4,false)]),cel(rival?'#78513f':'#654534',{skin:true}),[0,0,-.001],eye);lid.name='sculpted lid crease';
   }
-  const noseWidth=rival?.016:.022;
-  const nose=geometry([-.012,.025,.108,.012,.025,.108,-noseWidth,-.049,.123,0,-.043,.145,noseWidth,-.049,.123],[0,2,3,0,3,1,1,3,4,2,4,3]);mesh(nose,skin);
-  mesh(plane([[-.016,-.052],[0,-.056],[.012,-.051],[0,-.053]]),ink,[0,0,.125]);
+  mesh(animeNoseGeometry(rival),skin).name='sculpted nose';
+  const nostrils=[];
+  for(const side of [-1,1]){const g=plane([[-.005,0],[0,.0015],[.005,0],[.002,-.002],[-.003,-.002]]);g.translate(side*(rival?.011:.014),-.052,.129);nostrils.push(g);}
+  mesh(merge(nostrils),ink).name='nostril accents';
   const mouth=mesh(plane([[-.033,-.101],[-.007,-.098],[.015,-.101],[.033,-.096],[.017,-.104],[-.009,-.102]]),ink,[0,0,.105]);mouth.name='quiet mouth';
-  const lip=mesh(plane([[-.014,-.113],[.016,-.112],[.006,-.115]]),cel('#b78065',{skin:true}),[0,0,.105]);
+  const lip=mesh(lipGeometry(),cel(rival?'#a97059':'#95604c',{skin:true}));
   lip.name='lower lip plane';
   // An original, restrained toothy grin belongs to the existing Laugh action.
   // Kept on the face plane; this is not a glow or a floating badge.

@@ -183,3 +183,23 @@ with BEN.MD as the authorial anchor. It sets a direction for coherent silhouette
 expressive motion, material detail and a luminous city atmosphere; it is not a
 claim that the current procedural dojo matches those productions. Use original
 assets and the existing art language. Preserve the front page exactly.
+
+
+## Dojo facial sculpt and material detail · 15 December 2026
+
+Rounded nose bridges, alar wings and tips replace the earlier triangular wedges;
+author and rival keep distinct widths. Lower lips now have shallow volume. Eyelid
+creases share the existing detail draw; irises have a dark outer ring and quiet
+radial pigment. Lifted blue-black hair catches the existing pearl/rose edge light
+more clearly. Existing skin colours, close-cropped coiled/swept hair, glasses,
+expressions, tailoring and combat poses remain. No new texture or render pass.
+
+Sixteen-view Chromium/WebKit checks stay at 104 calls per isolated fighter, with
+a maximum 17,700 triangles (previously 17,229). 330 unit tests, build, actual-contact,
+four-size full-kick framing, bout/lifecycle/context-loss and six mobile cases pass.
+No physical-phone FPS or production-anime quality parity is claimed. All protected
+home paths are unchanged; the seven principal front-page files match live bytes
+before publication. Artwork and CANON records are unchanged.
+
+Ben's clarified creative boundary: AKUMA belongs only within maitradvaita.com,
+nowhere else. This records scope; no new character is added by this facial pass.
