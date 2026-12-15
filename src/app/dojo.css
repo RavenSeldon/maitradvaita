@@ -196,3 +196,17 @@ body.dojo-active:has(.dojo[data-phase=playing]) .dojo-page,body.dojo-active:has(
 .dojo-vow:has(input:checked) { border-color:#ddb1c3; background:#271724; }
 .dojo-readout { border-color:#c6aaba44; }
 .dojo-controls button:focus-visible,.dojo-transport button:focus-visible { outline:2px solid #e9c9da; outline-offset:3px; }
+
+
+/* Phone bouts hide the setup sidebar; pause brings back the chosen terms. */
+.dojo-pause-terms{grid-column:1/-1;margin-top:12px;padding:16px;background:linear-gradient(135deg,#291b2a88,#0d1018);border:1px solid #c9a8bd55;border-left:2px solid #dfb7ca;border-radius:4px}
+.dojo-pause-terms[hidden]{display:none}
+.dojo-pause-terms .dojo-kicker{margin:0 0 8px;color:#cbb5c5;font-size:8px}
+.dojo-pause-terms h2{margin:0 0 14px;font:italic 23px/1.2 var(--serif,Georgia,serif);color:#f1dce6}
+.dojo-pause-terms dl{margin:0;display:grid;gap:8px;font:12px/1.5 var(--sans,sans-serif)}
+.dojo-pause-terms dl>div{display:grid;grid-template-columns:38px minmax(0,1fr);gap:9px}
+.dojo-pause-terms dt{color:#c2b9ce}.dojo-pause-terms dd{margin:0;color:#ece0e8}
+.dojo-paused-controls{margin:14px 0 0;padding-top:12px;border-top:1px solid #d3b6c52b;font:12px/1.6 var(--sans,sans-serif);color:#d8d2e2}
+.dojo-paused-note{margin:10px 0 0;font:11px/1.6 var(--sans,sans-serif);color:#c7b3c0}
+@media(min-width:901px){.dojo-pause-terms{display:none}}
+@media(forced-colors:active){.dojo-pause-terms{background:Canvas;border-color:CanvasText}.dojo-pause-terms :is(h2,dt,dd,p){color:CanvasText}}

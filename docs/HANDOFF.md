@@ -2475,3 +2475,20 @@ on Guard, lifting either one first, and cancelling the remaining touch. The exis
 3D phone regression passes both browsers at 320×568, 390×844 and 844×390, including
 44px targets, guard/strike/pause and simultaneous movement plus Guard. The 320px
 WebKit view was inspected. This is browser emulation, not physical-phone testing.
+
+### 2026-12-14 — Chosen vow stays readable on phone pause
+
+Phone bouts hide the setup sidebar. A pause-only recap now brings back the chosen
+vow's exact name, gain and cost from the existing VOWS data, plus the current
+thumbstick/direction-button or one-beat controls. It distinguishes Resume (keep the
+round) from Rewrite vow (restart all three). Desktop retains the full sidebar.
+The panel adds no timer, input handler or game state. Home, combat rules, accepted
+claims and authored vow wording are unchanged.
+
+295 unit tests and build pass (10 existing data warnings). The new pause recap
+check passes Chromium and WebKit for all three vows, 320×568, 390×844, 844×390 and
+1440×900 layouts, exact paused-state preservation while reading/resizing, resume
+continuity, rewrite, and both live control modes. The existing 3D mobile regression
+passes both browsers, including full floor visibility, 44px controls, guard/strike,
+pause and simultaneous movement plus Guard. Phone and landscape captures were
+visually reviewed. Browser emulation is not physical-device certification.

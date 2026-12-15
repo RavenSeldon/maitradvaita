@@ -21,6 +21,12 @@ export function dojoPage(visible, id) {
           <div class="dojo-actions"><button data-action="strike">Strike <kbd>J</kbd><small data-move-hint="strike"></small></button><button data-action="guard" aria-pressed="false">Guard <kbd>K</kbd><small data-move-hint="guard"></small></button><button data-action="dodge">Dodge <kbd>Space</kbd><small data-move-hint="dodge"></small></button><button data-action="laugh">Laugh <kbd>L</kbd><small data-move-hint="laugh"></small></button></div>
         </div>
         <div class="dojo-transport"><button data-dojo-pause disabled>Pause <kbd>P</kbd></button><button data-dojo-beat hidden>Next beat →</button><button data-dojo-revise disabled>Rewrite vow ↺</button><button data-dojo-sound aria-pressed="false">Beat: off ♫</button></div>
+        <section class="dojo-pause-terms" aria-labelledby="dojo-paused-vow" hidden>
+          <p class="dojo-kicker">YOUR VOW · STILL IN PLAY</p><h2 id="dojo-paused-vow" data-dojo-paused-vow></h2>
+          <dl><div><dt>Gain</dt><dd data-dojo-paused-gain></dd></div><div><dt>Cost</dt><dd data-dojo-paused-cost></dd></div></dl>
+          <p class="dojo-paused-controls" data-dojo-paused-controls></p>
+          <p class="dojo-paused-note">Resume keeps this round. Rewrite vow restarts all three.</p>
+        </section>
         <p class="dojo-readout" id="dojo-readout" data-dojo-readout>Waiting for your first step.</p>
         <p class="dojo-message" role="status" aria-live="polite" aria-atomic="true" data-dojo-message>Three rounds. Read the wind-up. There is no hurry.</p>
         <div class="dojo-release"><div><span class="dojo-charge" data-dojo-charge aria-label="0 of 3 charge">◇ ◇ ◇</span><strong>Stillpoint Release</strong><small>3 perfect guards → 3 damage within 180 units.<br>Spends all charge + 30 breath. Exposed for 0.65s; misses still cost.</small></div><button data-action="release" aria-describedby="dojo-release-status">Release <kbd>I</kbd></button></div><p id="dojo-release-status" class="dojo-release-status" data-dojo-release-status>Earn three perfect guards to unlock.</p>
@@ -70,6 +76,15 @@ export function mountDojo(visible,id) {
     root.dataset.phase=s.phase;root.dataset.round=s.round;
     const useStick=!s.stepped&&$('[data-dojo-footwork]').value==='stick';
     $('.dojo-stick').hidden=!useStick;$('.dojo-dpad').hidden=useStick;
+    $('.dojo-pause-terms').hidden=s.phase!=='paused';
+    if(s.phase==='paused'){
+      $('[data-dojo-paused-vow]').textContent=v.name;
+      $('[data-dojo-paused-gain]').textContent=v.gain;
+      $('[data-dojo-paused-cost]').textContent=v.cost;
+      $('[data-dojo-paused-controls]').textContent=s.stepped
+        ?'One beat at a time. Tap a direction or action to advance. Guard toggles; Next beat waits.'
+        :`${useStick?'Drag the thumbstick':'Hold a direction'} to move. Hold Guard; tap the other moves. Live time resumes with you.`;
+    }
     $('.dojo-stick').setAttribute('aria-disabled',String(!active));
     const cue=sparringCue(s),cueEl=$('.dojo-cue');cueEl.hidden=!active;
     cueEl.dataset.tone=cue.tone;
