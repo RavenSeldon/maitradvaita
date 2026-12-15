@@ -1,7 +1,7 @@
 import * as THREE from '../../xi/vendor/three.min.js';
 
 // Original anime character art, constructed as continuous surfaces and ink shapes.
-// Facial features are fitted to the cheek plane; hair wedges share one draw.
+// Facial features are fitted to the cheek plane; hair surfaces share one draw.
 function geometry(positions,indices){
   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));g.setIndex(indices);g.computeVertexNormals();return g;
 }
@@ -13,25 +13,34 @@ function merge(parts){
   for(const part of parts){const offset=vertices.length/3,p=part.attributes.position;for(let i=0;i<p.count;i++)vertices.push(p.getX(i),p.getY(i),p.getZ(i));for(const index of part.index.array)indices.push(index+offset);part.dispose();}
   return geometry(vertices,indices);
 }
-export function animeHeadGeometry(){
+export function animeHeadGeometry(rival=false){
   // Front section is intentionally broad: eyes sit on the face, not a sphere.
   const section=[[0,1],[.48,.97],[.83,.79],[1,.32],[.92,-.49],[.55,-.89],[0,-1],[-.55,-.89],[-.92,-.49],[-1,.32],[-.83,.79],[-.48,.97]];
-  const rings=[[-.163,.040,.055,.035],[-.142,.068,.069,.028],[-.105,.103,.084,.017],[-.055,.131,.102,.005],[.005,.135,.108,0],[.062,.134,.106,0],[.12,.127,.102,-.004],[.165,.095,.077,-.012],[.185,.035,.035,-.018]];
+  // Brow, cheekbone, jaw angle and chin have distinct profiles. A broader
+  // author jaw and narrower rival face keep the two heads from reading as clones.
+  const rings=[[-.163,rival?.040:.047,.055,.035],[-.142,rival?.066:.079,.069,.028],
+    [-.105,rival?.098:.108,.084,.017],[-.075,rival?.116:.123,.095,.010],
+    [-.035,rival?.128:.133,.105,.004],[.005,.132,.108,0],
+    [.048,.131,.109,-.001],[.083,.130,.105,-.003],
+    [.12,.125,.102,-.004],[.165,.095,.077,-.012],[.185,.035,.035,-.018]];
   const p=[],ix=[],n=section.length;
   for(const [y,w,d,z]of rings)for(const [sx,sz]of section)p.push(sx*w,y,sz*d+z);
   for(let row=0;row<rings.length-1;row++)for(let i=0;i<n;i++){const a=row*n+i,b=row*n+(i+1)%n,c=a+n,d=b+n;ix.push(a,b,d,a,d,c);}
   for(let i=1;i<n-1;i++){ix.push(0,i+1,i);const t=(rings.length-1)*n;ix.push(t,t+i,t+i+1);}
   return geometry(p,ix);
 }
-export function animeHairGeometry(rival=false){
-  const dark=[],silver=[];
+function hairScalpGeometry(){
   // Close-cropped sides leave the ears and neck clear. No hanging locks.
   const p=[],ix=[],n=24;
   for(const [row,[y,w,d]]of [[.07,.141,.119],[.125,.139,.119],[.17,.105,.090],[.217,.025,.025]].entries())for(let i=0;i<n;i++){
     const a=i/n*Math.PI*2,front=Math.cos(a),line=row===0?-.10*(1-front):row===1?-.004*(1-front):0;p.push(Math.sin(a)*w,y+line,front*d-.009);
   }
   for(let row=0;row<3;row++)for(let i=0;i<n;i++){const a=row*n+i,b=row*n+(i+1)%n,c=a+n,d=b+n;ix.push(a,b,d,a,d,c);}
-  for(let i=1;i<n-1;i++)ix.push(3*n,3*n+i,3*n+i+1);dark.push(geometry(p,ix));
+  for(let i=1;i<n-1;i++)ix.push(3*n,3*n+i,3*n+i+1);return geometry(p,ix);
+}
+export function animeHairGeometry(rival=false){
+  const dark=[],silver=[];
+  dark.push(hairScalpGeometry());
   function blade(base,tip,width,depth,accent=false){
     const [x,y,z]=base,[tx,ty,tz]=tip;
     // Wide roots sit beneath the neighbouring blade. A raised central ridge
@@ -65,28 +74,92 @@ export function animeHairGeometry(rival=false){
   const countA=a.index.count,countB=b.index.count,out=merge([a,b]);out.addGroup(0,countA,0);out.addGroup(countA,countB,1);return out;
 }
 
+// A continuous close-cut crown with small curl relief, rather than overlapping
+// balls. The shaped temple/hairline exposes the brow and keeps the crop attached.
+export function naturalHairGeometry(){
+  const positions=[],indices=[],radial=64,rows=20;
+  for(let row=0;row<rows-1;row++){
+    const t=row/(rows-1),width=.139*Math.pow(1-t**4,.25)*(1+.08*Math.sin(t*Math.PI));
+    for(let i=0;i<radial;i++){
+      const a=i/radial*Math.PI*2,front=Math.cos(a),side=Math.sin(a);
+      const hairline=.020+.058*Math.max(0,front)-.080*Math.max(0,-front);
+      const relief=.0065*Math.sin(a*17+t*31)*Math.sin(a*11-t*27)
+        +.003*Math.sin(a*7+t*15);
+      const swell=1+relief/.14;
+      positions.push(side*width*swell,
+        hairline*(1-t)+.238*t+.016*Math.sin(a-.5)*Math.sin(t*Math.PI)
+          +relief*Math.sin(t*Math.PI),
+        front*width*.87*swell-.012);
+    }
+  }
+  // The crown closes on a single vertex, avoiding coincident cap triangles.
+  const tip=positions.length/3;positions.push(0,.238,-.012);
+  for(let row=0;row<rows-2;row++)for(let i=0;i<radial;i++){
+    const a=row*radial+i,b=row*radial+(i+1)%radial,c=a+radial,d=b+radial;
+    indices.push(a,b,d,a,d,c);
+  }
+  const top=(rows-2)*radial;
+  for(let i=0;i<radial;i++)indices.push(top+i,top+(i+1)%radial,tip);
+  return geometry(positions,indices);
+}
+
+export function sweptHairGeometry(){
+  const parts=[hairScalpGeometry()];
+  const locks=[
+    [[-.09,.11,.07],[-.14,.20,.02],[-.12,.235,-.12],.052],
+    [[-.035,.14,.09],[-.06,.245,.02],[.015,.275,-.14],.062],
+    [[.035,.14,.09],[.065,.23,.02],[.12,.245,-.12],.057],
+    [[.095,.10,.065],[.15,.16,.01],[.16,.15,-.12],.040],
+    [[-.09,.11,.09],[-.12,.085,.13],[-.135,.055,.11],.034]
+  ];
+  for(const [start,control,end,width] of locks){
+    const curve=new THREE.QuadraticBezierCurve3(new THREE.Vector3(...start),new THREE.Vector3(...control),new THREE.Vector3(...end));
+    const points=[],faces=[],sections=8,radial=8,normal=new THREE.Vector3(),binormal=new THREE.Vector3(),across=new THREE.Vector3(1,0,0);
+    for(let row=0;row<sections;row++){
+      const t=row/sections,c=curve.getPoint(t),axis=curve.getTangent(t).normalize();
+      normal.crossVectors(across,axis).normalize();binormal.crossVectors(axis,normal).normalize();
+      const w=width*Math.pow(1-t,.72),d=.025*(1-t);
+      for(let i=0;i<radial;i++){
+        const a=i/radial*Math.PI*2,v=c.clone().addScaledVector(binormal,Math.sin(a)*w).addScaledVector(normal,Math.cos(a)*d);
+        points.push(...v.toArray());
+      }
+    }
+    const tip=points.length/3;points.push(...end);
+    for(let row=0;row<sections-1;row++)for(let i=0;i<radial;i++){
+      const a=row*radial+i,b=row*radial+(i+1)%radial,c=a+radial,d=b+radial;faces.push(a,b,d,a,d,c);
+    }
+    for(let i=0;i<radial;i++)faces.push((sections-1)*radial+i,(sections-1)*radial+(i+1)%radial,tip);
+    for(let i=1;i<radial-1;i++)faces.push(0,i+1,i);
+    parts.push(geometry(points,faces));
+  }
+  return merge(parts);
+}
+
 export function createAnimeHead(parent,{cel,rival=false}){
   const head=new THREE.Group();head.name='head';parent.add(head);
   const skin=cel(rival?'#9c664c':'#80533e',{skin:true});
-  const ink=new THREE.MeshBasicMaterial({color:'#12151e'}),white=new THREE.MeshBasicMaterial({color:'#e4e6d6'});
-  const iris=new THREE.MeshBasicMaterial({color:rival?'#d5ac65':'#96d9c1'}),light=new THREE.MeshBasicMaterial({color:'#f3fff4'});
-  const dark=cel('#131f2b',{edge:true,edgeStrength:.38}),silver=cel('#b9d6d4');
+  const ink=new THREE.MeshBasicMaterial({color:'#12151e'}),white=new THREE.MeshBasicMaterial({color:'#cfd5c6'});
+  const iris=new THREE.MeshBasicMaterial({color:rival?'#b89b65':'#839b76'}),light=new THREE.MeshBasicMaterial({color:'#f3fff4'});
+  const dark=cel('#131f2b',{edge:true,edgeStrength:.38});
   const mesh=(g,m,at=[0,0,0],parentNode=head)=>{const o=new THREE.Mesh(g,m);o.position.set(...at);parentNode.add(o);return o;};
-  const shell=mesh(animeHeadGeometry(),skin);
+  const shell=mesh(animeHeadGeometry(rival),skin);
   const contour=new THREE.Mesh(shell.geometry,new THREE.MeshBasicMaterial({color:'#070d17',side:THREE.BackSide}));contour.scale.setScalar(1.018);shell.add(contour);
   for(const side of [-1,1]){
     const ear=mesh(new THREE.SphereGeometry(1,10,8),skin,[side*.135,-.015,-.004]);ear.scale.set(.016,.030,.016);
     const eye=new THREE.Group();eye.position.set(side*.066,.013,.110);eye.rotation.y=side*.25;eye.scale.y=.72;head.add(eye);
     const shape=(pts,mat,z)=>mesh(plane(pts.map(([x,y])=>[x*side,y])),mat,[0,0,z],eye);
-    shape([[-.047,-.003],[-.027,.023],[.023,.030],[.047,.014],[.023,-.016],[-.022,-.016]],ink,0);
-    shape([[-.037,-.002],[-.024,.016],[.022,.021],[.034,.011],[.018,-.009],[-.019,-.009]],white,.0015);
-    const pupil=mesh(new THREE.CircleGeometry(.017,12),iris,[-side*.002,.005,.003],eye);pupil.scale.set(.82,1,1);
-    const centre=mesh(new THREE.CircleGeometry(.009,12),ink,[-side*.002,.005,.004],eye);centre.scale.set(.6,1,1);
-    mesh(new THREE.CircleGeometry(.0038,8),light,[-side*.006,.012,.005],eye);
-    shape([[-.044,.037],[-.026,.048],[.036,.052],[.044,.040],[-.023,.039]],ink,.001);
-    shape([[-.032,-.029],[-.009,-.032],[.020,-.025],[.021,-.027],[-.008,-.035]],ink,-.001);
+    // Narrow almond eyes and a heavier upper lid read as focused, rather than
+    // wide hexagonal stickers. The lower lid is deliberately lighter and shorter.
+    shape([[-.042,-.002],[-.024,.017],[.016,.022],[.041,.010],[.020,-.011],[-.019,-.012]],ink,0);
+    shape([[-.034,-.001],[-.021,.011],[.015,.015],[.031,.008],[.018,-.007],[-.017,-.008]],white,.0015);
+    const pupil=mesh(new THREE.CircleGeometry(.017,12),iris,[-side*.002,.005,.003],eye);pupil.scale.set(.88,.68,1);
+    const centre=mesh(new THREE.CircleGeometry(.009,12),ink,[-side*.002,.005,.004],eye);centre.scale.set(.66,.78,1);
+    mesh(new THREE.CircleGeometry(.0038,8),light,[-side*.006,.009,.005],eye);
+    shape([[-.041,.036],[-.025,.046],[.023,.043],[.040,.035],[.021,.038],[-.024,.039]],ink,.001);
+    shape([[-.027,-.022],[-.008,-.026],[.015,-.021],[.006,-.024],[-.009,-.028]],cel(rival?'#78513f':'#654534',{skin:true}),-.001);
   }
-  const nose=geometry([-.012,.025,.108,.012,.025,.108,-.016,-.049,.123,0,-.045,.144,.016,-.049,.123],[0,2,3,0,3,1,1,3,4,2,4,3]);mesh(nose,skin);
+  const noseWidth=rival?.016:.022;
+  const nose=geometry([-.012,.025,.108,.012,.025,.108,-noseWidth,-.049,.123,0,-.043,.145,noseWidth,-.049,.123],[0,2,3,0,3,1,1,3,4,2,4,3]);mesh(nose,skin);
   mesh(plane([[-.016,-.052],[0,-.056],[.012,-.051],[0,-.053]]),ink,[0,0,.125]);
   const mouth=mesh(plane([[-.033,-.101],[-.007,-.098],[.015,-.101],[.033,-.096],[.017,-.104],[-.009,-.102]]),ink,[0,0,.105]);mouth.name='quiet mouth';
   const lip=mesh(plane([[-.014,-.113],[.016,-.112],[.006,-.115]]),cel('#b78065',{skin:true}),[0,0,.105]);
@@ -98,8 +171,27 @@ export function createAnimeHead(parent,{cel,rival=false}){
   mesh(plane([[-.037,.004],[-.015,-.003],[.018,0],[.037,.011],[.026,-.010],[.006,-.018],[-.020,-.012]]),white,[0,0,.001],grin);
   for(const x of [-.013,.011])mesh(plane([[x,-.002],[x+.001,-.002],[x+.001,-.014],[x,-.014]]),ink,[0,0,.002],grin);
 
-  const hair=mesh(animeHairGeometry(rival),rival?dark:[dark,silver]);hair.name='swept anime hair';
+  const hair=mesh(rival?sweptHairGeometry():naturalHairGeometry(),dark);hair.name=rival?'swept anime hair':'natural coiled hair';
   const hairContour=new THREE.Mesh(hair.geometry,new THREE.MeshBasicMaterial({color:'#060b16',side:THREE.BackSide}));hairContour.scale.set(1.018,1.015,1.018);hair.add(hairContour);
+  if(!rival){
+    // Fine round frames from Ben's supplied portrait. Open lenses preserve the
+    // eyes and avoid transparent sorting; one combined mesh holds both rims.
+    const frameParts=[];
+    function wire(points,radius=.0023,closed=false){
+      const curve=new THREE.CatmullRomCurve3(points.map(p=>new THREE.Vector3(...p)),closed);
+      return new THREE.TubeGeometry(curve,closed?32:12,radius,5,closed);
+    }
+    for(const side of [-1,1]){
+      const rim=wire(Array.from({length:32},(_,i)=>{const a=i/32*Math.PI*2;return [Math.cos(a)*.054,Math.sin(a)*.043,0];}),.0023,true);
+      rim.rotateY(side*.25);rim.translate(side*.065,.009,.130);frameParts.push(rim);
+      frameParts.push(wire([[side*.116,.018,.117],[side*.143,.025,.085],[side*.145,.015,-.006],[side*.137,-.003,-.022]],.002));
+    }
+    frameParts.push(wire([[-.012,.017,.140],[0,.024,.149],[.012,.017,.140]],.002));
+    const frames=mesh(merge(frameParts),new THREE.MeshStandardMaterial({color:'#c4a779',metalness:.62,roughness:.38}));frames.name='round wire glasses';
+    const facialInk=cel('#392e29',{skin:true});
+    mesh(plane([[-.035,-.089],[-.023,-.081],[-.010,-.083],[0,-.087],[.010,-.083],[.025,-.081],[.036,-.088],[.025,-.090],[.008,-.089],[0,-.091],[-.013,-.088],[-.027,-.091]]),facialInk,[0,0,.111]).name='soft moustache';
+    mesh(plane([[-.028,-.132],[-.015,-.137],[.015,-.137],[.028,-.132],[.020,-.147],[0,-.154],[-.020,-.147]]),facialInk,[0,0,.099]).name='chin detail';
+  }
   // A single tapered temple inlay, integrated into the face silhouette.
   if(!rival){const mark=mesh(plane([[.116,.042],[.123,.040],[.124,-.013],[.116,-.043],[.119,-.010]]),iris,[0,0,.067]);mark.name='jade temple inlay';}
   return head;

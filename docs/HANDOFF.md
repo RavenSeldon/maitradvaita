@@ -1,3 +1,77 @@
+## 14 December 2026 · Approved cumulative dojo release
+
+Ben approved publication of the reviewed preview with “we push”. This release
+collects the face/likeness, tailored shoulder and coat, independent panel recovery,
+and mobile lighting passes documented below. Their preview-only notes describe
+the earlier review stages; this entry supersedes those holds for this iteration.
+306 tests and build passed; 390px/320px combat previews were reviewed. Front-page
+files, artwork and carousel remain unchanged. No additional unreviewed features
+are included. Physical-device frame rate has not been certified.
+
+## 14 December 2026 · Clearer mobile action band, preview only
+
+Moved CYBERWAKANDA / BEN.MD room signage above the crest so it no longer crosses
+fighter heads during close combat. The existing skyline material is quieter
+behind the action; the key light is slightly lower and more frontal, and linen
+banners are less bright. No extra lights, draw passes or animation loops. Front
+page untouched; cumulative dojo pass remains unpublished at port 4396.
+
+306 tests, build and diff check pass. Reviewed 390px and 320px combat views with
+no observed browser errors or horizontal overflow. Screenshot:
+/Users/theda/Root/output/dojo-likeness-2026-12-14/clearer-light-mobile.jpg.
+
+## 14 December 2026 · Fighter face and hair refinement, preview only
+
+Ben requested fighter-focused refinement, with the front page frozen and review
+before publication. Author hair is now a continuous textured, close-cut crown
+instead of overlapping rounded clumps. Rival hair uses curved tapered surfaces
+instead of straight pyramidal wedges. Both heads have narrower almond eyes,
+quieter eye whites/lower lids, revised brows and separate jaw profiles; the author
+nose is slightly broader. Existing glasses, facial detail, motion and clothing
+refinements remain. No franchise models or new textures were imported.
+
+306 tests and build pass. New topology check covers hair winding, open hairline,
+nondegenerate triangles, finite normals and existing camera bounds. Close-up
+front/three-quarter/profile review and 390/320px combat review passed without
+observed browser errors or horizontal overflow. Captures:
+/Users/theda/Root/output/dojo-likeness-2026-12-14/refined-faces.jpg
+/Users/theda/Root/output/dojo-likeness-2026-12-14/refined-faces-mobile.jpg
+Temporary face-inspection HTML was moved out of dist after review. This is a
+stylized prototype improvement, not a claim of Sifu/AAA asset quality. Keep the
+cumulative pass local at port 4396 until Ben approves publication.
+
+## 14 December 2026 · Independent coat recovery preview
+
+Still unpublished at port 4396. Front panels now follow the stepping knee sooner;
+longer trailing panels settle more slowly in pitch, turn and roll. Dodge lift
+remains fast to clear the legs, while the return is eased. Belt anchors, hit
+windows, root movement and the frozen homepage are unchanged. The cumulative
+preview retains the preceding likeness and shoulder-tailoring work.
+
+305 tests and build pass, including a new 30/60/120 fps regression for separate
+panel lag, fixed belt anchors, exact pause and settled rotation. Reviewed dodge,
+strike and recovery at 390×844 plus 320px framing; no horizontal overflow or
+browser errors observed. Capture:
+/Users/theda/Root/output/dojo-likeness-2026-12-14/cloth-recovery-mobile.jpg.
+This is a secondary-motion refinement, not a replacement of the character models.
+Keep in preview until Ben approves publication.
+
+## 14 December 2026 · Local dojo likeness and tailoring preview
+
+Unpublished preview in astral-glass-release on port 4396. Ben supplied a portrait
+and renewed the request for less procedural dojo characters. Author head now has
+short natural coiled hair, round open wire frames and restrained facial detail.
+No portrait file was added to the public build. Torso profiles now soften the
+shoulder shelf; split coat panels use unequal belt-driven folds and rolled outer
+edges. Existing sockets, skinning, combat timing and home page remain unchanged.
+
+Validation: 304 tests, build and diff check pass. Mobile 390×844 reviewed through
+dodge, footwork, strike and recovery; no browser errors observed. Screenshot:
+/Users/theda/Root/output/dojo-likeness-2026-12-14/tailored-mobile.jpg.
+This is incremental stylized geometry, not a claim of AAA character quality.
+Claude read-only critique was attempted at Ben's request but authentication
+expired; no critique was received. Keep this pass in preview pending approval.
+
 ## 14 December 2026 · Fluid Dojo and city, phone first
 
 Ben requested the interior gallery's fabulous energy in the Dojo and city, with

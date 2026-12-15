@@ -307,3 +307,51 @@ test('deeply bent cloth retains its joint cross-section without moving either en
   }
   limb.mesh.skeleton.dispose();limb.mesh.geometry.dispose();material.dispose();
 });
+
+
+test('split coat panels follow through independently while the belt and paused pose stay fixed',async()=>{
+ const {createDojoFighter}=await import('../src/app/dojo-rig.js');
+ for(const fps of [30,60,120]){
+  const rig=createDojoFighter(new THREE.Scene()),front=[],back=[];
+  rig.root.traverse(o=>{if(o.name==='front split hem')front.push(o);if(o.name==='trailing split hem')back.push(o);});
+  const panels=[...front,...back],anchors=panels.map(o=>o.position.toArray());
+  rig.update({time:0});let separation=0;
+  for(let i=1;i<=fps*2;i++){
+   const time=i/fps,kata=time<.5?{stage:0,hand:-1,elapsed:time,windup:.12,active:.18,recovery:.2}:null;
+   rig.update({time,kata});
+   assert.deepEqual(panels.map(o=>o.position.toArray()),anchors,'all seams remain sewn to the belt');
+   if(time>.15&&time<.6)separation=Math.max(separation,Math.abs(front[0].rotation.y-back[0].rotation.y));
+   if(Math.abs(time-.3)<1e-8){
+    const held=panels.map(o=>o.rotation.toArray());rig.update({time,kata});
+    assert.deepEqual(panels.map(o=>o.rotation.toArray()),held,'paused recovery cannot spend cloth follow-through');
+   }
+  }
+  assert(separation>.002,'rear fabric must visibly trail the shorter front panels');
+  assert(Math.abs(front[0].rotation.y-back[0].rotation.y)<.003,'fabric settles instead of accumulating twist');
+ }
+});
+
+
+test('refined hair surfaces have consistent winding, finite normals and no collapsed triangles',async()=>{
+ const {naturalHairGeometry,sweptHairGeometry}=await import('../src/app/dojo-character.js');
+ for(const make of [naturalHairGeometry,sweptHairGeometry]){
+  const g=make(),p=g.attributes.position,n=g.attributes.normal,ix=g.index.array,directed=new Set(),edges=new Map();
+  for(let i=0;i<p.count;i++){
+   assert([p.getX(i),p.getY(i),p.getZ(i),n.getX(i),n.getY(i),n.getZ(i)].every(Number.isFinite));
+   assert(Math.hypot(p.getX(i),p.getY(i)-.035,p.getZ(i))<.31,'hair fits the existing head camera envelope');
+  }
+  let volume=0;
+  for(let i=0;i<ix.length;i+=3){
+   const tri=Array.from(ix.slice(i,i+3)),[a,b,c]=tri.map(v=>new THREE.Vector3().fromBufferAttribute(p,v));
+   assert(b.clone().sub(a).cross(c.clone().sub(a)).lengthSq()>1e-14,'no collapsed crown or swept-tip triangles');
+   volume+=a.dot(b.clone().cross(c))/6;
+   for(let j=0;j<3;j++){
+    const x=tri[j],y=tri[(j+1)%3],key=x+','+y;assert(!directed.has(key),'neighbours must traverse shared edges in opposite directions');directed.add(key);
+    const edge=[x,y].sort((a,b)=>a-b).join(',');edges.set(edge,(edges.get(edge)||0)+1);
+   }
+  }
+  assert(volume>0,'surface points outward');
+  assert.equal([...edges.values()].filter(n=>n===1).length,make===naturalHairGeometry?64:24,'only the fitted hairline remains open');
+  assert([...edges.values()].every(n=>n<=2));g.dispose();
+ }
+});

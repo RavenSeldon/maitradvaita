@@ -41,7 +41,7 @@ export function createDojoPalette() {
 // its colour. This uses the existing panorama draw rather than an overlay.
 export function createDojoVistaMaterial() {
   const material=new THREE.MeshBasicMaterial({color:'#c7d4ef',toneMapped:false});
-  material.customProgramCacheKey=()=> 'dojo-vista-depth-v1';
+  material.customProgramCacheKey=()=> 'dojo-vista-depth-v2';
   material.onBeforeCompile=shader=>{
     shader.vertexShader=shader.vertexShader.replace('#include <common>',`#include <common>
       varying float dojoVistaHeight;`);
@@ -50,9 +50,9 @@ export function createDojoVistaMaterial() {
     shader.fragmentShader=shader.fragmentShader.replace('#include <common>',`#include <common>
       varying float dojoVistaHeight;`);
     shader.fragmentShader=shader.fragmentShader.replace('#include <opaque_fragment>',`
-      float quietBand=1.0-smoothstep(-4.5,1.5,dojoVistaHeight);
+      float quietBand=1.0-smoothstep(-2.0,3.0,dojoVistaHeight);
       float cityValue=dot(outgoingLight,vec3(0.2126,0.7152,0.0722));
-      outgoingLight=mix(outgoingLight,vec3(cityValue),quietBand*0.28)*(1.0-quietBand*0.32);
+      outgoingLight=mix(outgoingLight,vec3(cityValue),quietBand*0.34)*(1.0-quietBand*0.44);
       #include <opaque_fragment>`);
   };
   return material;

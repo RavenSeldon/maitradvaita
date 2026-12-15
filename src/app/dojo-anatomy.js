@@ -101,9 +101,12 @@ export function palmGeometry(){
 // Three bones let the garment follow the arm sockets rather than remaining a
 // rigid oval while the shoulders move. All deformation stays on the GPU.
 export function createTorso(parent,{material,outline}){
-  const rings=[[-.13,.185,.122,2],[-.05,.195,.130,2],[.12,.202,.138,2.5],
-    [.30,.258,.143,3],[.40,.282,.128,3.4],[.44,.270,.120,3.4],
-    [.49,.185,.095,2.8],[.54,.092,.075,2]];
+  // A shallow ribcage, rounded deltoid and sloping trapezius keep the jacket
+  // athletic without a rectangular shoulder shelf. Socket positions stay fixed.
+  const rings=[[-.13,.185,.122,2],[-.05,.195,.130,2],[.12,.202,.138,2.35],
+    [.26,.242,.142,2.5],[.35,.271,.136,2.6],[.40,.280,.126,2.65],
+    [.435,.258,.116,2.6],[.47,.208,.103,2.4],[.51,.140,.087,2.2],
+    [.54,.092,.075,2]];
   const radial=16,positions=[],indices=[];
   for(const [y,w,d,p] of rings)for(let i=0;i<radial;i++){
     const angle=i/radial*Math.PI*2,s=Math.sin(angle),c=Math.cos(angle);

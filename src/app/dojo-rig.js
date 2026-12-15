@@ -103,9 +103,15 @@ export function createDojoFighter(scene, rival=false) {
     for(let r=0;r<rows.length;r++){
       const [y,inner,outer]=rows[r],t=-y/length;
       for(let i=0;i<columns;i++){
-        const u=i/(columns-1),fold=Math.sin(u*Math.PI*3)*.014*Math.sin(t*Math.PI);
+        const u=i/(columns-1);
+        // Two unequal folds fan from the belt instead of repeating a sine-wave
+        // corrugation. The loose outer edge rolls inward at the cut hem.
+        const fold=(Math.exp(-(((u-(.28+.08*t))/.17)**2))*.021
+          -Math.exp(-(((u-.69)/.14)**2))*.012)*Math.sin(t*Math.PI);
         const cut=(back?.025:.05)*(u-.5)*t*t;
-        positions.push(side*(inner+(outer-inner)*u),y+cut,(back?-.14:.13)+(back?-1:1)*(.06*t+fold+.02*Math.sin(u*Math.PI)));
+        const edgeRoll=.012*Math.pow(u,4)*t*t;
+        positions.push(side*(inner+(outer-inner)*u-edgeRoll),y+cut,
+          (back?-.14:.13)+(back?-1:1)*(.06*t+fold+.02*Math.sin(u*Math.PI)-edgeRoll));
       }
     }
     const g=new THREE.BufferGeometry();
@@ -242,8 +248,15 @@ export function createDojoFighter(scene, rival=false) {
     const clothPose=clothFlow({time,pitch:balance.pitch*.45+extension*.12+evadeUpperBlend*.10+moving*.035,turn:-chest.rotation.y*.22,roll:-balance.roll*.3,reduced});
     for(const {hem,side,back} of hems){
       const legFollow=(side<0?stride.right:stride.left)*travel;
-      hem.rotation.x=clothPose.pitch+(reduced?0:side*moving*Math.sin(cycle-.65)*.018-legFollow*.45+(back?hipLoad*.60:0));
-      hem.rotation.y=clothPose.turn;hem.rotation.z=clothPose.roll;
+      const pitch=clothPose.pitch+(reduced?0:side*moving*Math.sin(cycle-.65)*.018-legFollow*.45+(back?hipLoad*.60:0));
+      // Short front panels clear the stepping knee first; longer rear panels
+      // follow the hips and take a little longer to fall after a dodge. Lift
+      // promptly for clearance, but ease the release instead of hinging every
+      // piece as one rigid skirt. The belt anchor and simulation clock stay fixed.
+      const lift=back&&pitch>hem.rotation.x;
+      hem.rotation.x=blend(hem.rotation.x,pitch,lift?42:back?12:24);
+      hem.rotation.y=blend(hem.rotation.y,clothPose.turn,back?10:22);
+      hem.rotation.z=blend(hem.rotation.z,clothPose.roll,back?13:25);
     }
     if(authorComet)authorComet.path.getPointAt(reduced?.35:(time*.16)%1,authorComet.light.position);
     // A small, load-driven lift keeps the jaw clear of the raised collar without

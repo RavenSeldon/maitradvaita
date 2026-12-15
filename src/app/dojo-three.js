@@ -20,14 +20,14 @@ export function createDojoThree(stage, onLost) {
   const standard=(color,roughness=.55,metalness=.35)=>{const m=new THREE.MeshStandardMaterial({color,roughness,metalness});materials.add(m);return m;};
   const light=color=>{const m=new THREE.MeshBasicMaterial({color});materials.add(m);return m;};
   const steel=standard('#202c33',.4,.45),floorMat=standard('#191820',.44,.28),gold=standard('#bea8b4',.4,.45),wall=standard('#152030',.85,.1);
-  const timber=standard('#282432',.85,.04),linen=standard('#d3c9c7',.96,0);
+  const timber=standard('#282432',.85,.04),linen=standard('#aab4b1',.96,0);
   const ice=light('#c7dce6'),violet=light('#b19cbf'),warm=light('#d6a8b9'),red=light('#db6a83');
   function mesh(g,m,x=0,y=0,z=0){geometries.add(g);const o=new THREE.Mesh(g,m);o.position.set(x,y,z);scene.add(o);return o;}
   const box=(w,h,d,m,x,y,z)=>mesh(new THREE.BoxGeometry(w,h,d),m,x,y,z);
   function rod(a,b,r,m){const start=new THREE.Vector3(...a),end=new THREE.Vector3(...b),v=end.clone().sub(start);const o=mesh(new THREE.CylinderGeometry(r,r,v.length(),6),m);o.position.copy(start.add(end).multiplyScalar(.5));o.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),v.normalize());return o;}
   function ring(r,color,x=0,z=0,width=.022){const o=mesh(new THREE.RingGeometry(r-width,r,80),color,x,.025,z);o.rotation.x=-Math.PI/2;return o;}
   scene.add(new THREE.HemisphereLight('#91a8c0','#30241c',.65));
-  const key=new THREE.DirectionalLight('#ffdfc6',3.4);key.position.set(-4,8,6);scene.add(key);
+  const key=new THREE.DirectionalLight('#ffe7d5',3.2);key.position.set(-3,6,7);scene.add(key);
   // One bounded shadow map grounds the tailored silhouettes without postprocessing.
   key.castShadow=true;key.shadow.mapSize.set(1024,1024);
   Object.assign(key.shadow.camera,{left:-9,right:9,top:8,bottom:-8,near:1,far:28});
@@ -141,7 +141,10 @@ export function createDojoThree(stage, onLost) {
     const c=document.createElement('canvas');c.width=1024;c.height=256;const ctx=c.getContext('2d');ctx.clearRect(0,0,1024,256);ctx.fillStyle=color;ctx.textAlign='center';ctx.font='500 62px "Space Mono", monospace';ctx.fillText(text,512,144);
     const texture=new THREE.CanvasTexture(c);textures.add(texture);const mat=new THREE.MeshBasicMaterial({map:texture,transparent:true,depthWrite:false});materials.add(mat);return mesh(new THREE.PlaneGeometry(w,h),mat,x,y,z);
   }
-  sign('CYBERWAKANDA',5.1,1.27,0,2.5,-6.10);sign('BEN.MD / GALACTIC ORCA',4.8,1.2,0,1.7,-6.09,'#b2c6cc');
+  // Put the room's name above the crest instead of behind the fighters' faces.
+  // The action band stays clear at phone scale; the wide view retains authorship.
+  sign('CYBERWAKANDA',4.8,.94,0,5.65,-6.10);
+  sign('BEN.MD / GALACTIC ORCA',4.2,.72,0,5.15,-6.09,'#9aadb8');
   for(const x of [-7.1,7.1]){
     box(.5,2.8,.4,steel,x,1.4,-5.6);box(.025,2.4,.012,x<0?ice:red,x,1.4,-5.38);
     sign(x<0?'EUREKA / SDZ!':'READ · COMMIT · RECOVER',4.4,1.1,x,5.3,-6.20,x<0?'#ff8d9d':'#b8d6d3');
