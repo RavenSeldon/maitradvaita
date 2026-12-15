@@ -2583,3 +2583,17 @@ Chromium/WebKit route checks pass legacy/new/trailing-slash entry, choice persis
 across reload, one bookmark, disclosure restoration, Myth filtering, internal routes,
 search and the frozen-home link. Existing reference-room regression passes 32 source
 links, disclosures, saved-place return, six languages, search and responsive bounds.
+
+### 2026-12-14 — Resume returns focus to the learner's control
+
+Reproduced a pause-order issue: Escape from a Step School control, then Escape to
+resume, sent focus to the HUD Pause button because the lesson was still hidden
+when focus restoration ran. Resume now reveals the existing lesson controls before
+restoring focus. The loop is scheduled within the same synchronous call, and the
+existing menu still clears input before the next animation frame. Lesson state,
+physics, actions, layout and homepage are unchanged.
+
+297 unit tests and build pass (10 existing data warnings). Expanded Chromium/WebKit
+focus checks cover pause/resume from the lesson heading, Focus view, course button
+and school entry, with exact lesson-state preservation. Prior entry, toggle,
+course-switch, retry/next/done and pointer-to-movement checks still pass.

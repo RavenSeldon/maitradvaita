@@ -702,8 +702,12 @@ function togglePause(force) {
     button.querySelector('strong').textContent = school.active ? 'Continue Step School' : 'Step School';
     $('#pause-school-note').textContent = busy ? 'Available after your current encounter.' : school.active ? 'Pick up your current lesson.' : 'Footwork and light. No clock to beat.';
   }
-  $('#pause').hidden = !paused; pauseMenu.setOpen(paused);
-  if (paused) pause(); else resume();
+  $('#pause').hidden = !paused;
+  if (paused) { pauseMenu.setOpen(true); pause(); }
+  else {
+    // Reveal lesson controls before the menu restores their previous focus.
+    resume(); pauseMenu.setOpen(false);
+  }
 }
 document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); else if (started && !paused) resume(); });
 
