@@ -484,3 +484,27 @@ test('the loaded dodge keeps chin clearance without separating the neck, and set
   assert(head.position.distanceTo(rest)<.001,'head returns to its resting height');
  }
 });
+
+test('stepping guard leads with the elbows, lets the hands follow and settles consistently across frame rates',async()=>{
+ const {createStrideFlow}=await import('../src/app/dojo-motion.js');
+ const snapshots=[];
+ for(const fps of [30,60,120]){
+  const flow=createStrideFlow();const feet=[{z:.40,y:.075},{z:-.40,y:.105}];
+  flow({time:0,feet,moving:1});let pose,previous;
+  for(let i=1;i<=fps;i++){
+   const time=i/fps;pose=flow({time,feet,moving:time<=.3?1:0});
+   assert(Object.values(pose).every(Number.isFinite));
+   assert(Math.abs(pose.left)<=.075&&Math.abs(pose.right)<=.075,'hands stay inside the relaxed guard envelope');
+   assert(Math.abs(pose.leftElbow-pose.left)<.04,'lag cannot pull the elbow away from its hand');
+   if(previous)assert(Math.abs(pose.left-previous.left)<.022,'step and stop cannot snap the hand');
+   if(Math.abs(time-.1)<1e-8){
+    assert(pose.leftElbow<pose.left-.01&&pose.rightElbow>pose.right+.01,'elbows establish the step before the hands');
+    snapshots.push({...pose});
+    assert.deepEqual(flow({time,feet,moving:0}),pose,'pause cannot advance the follow-through');
+   }
+   previous=pose;
+  }
+  assert(Object.values(pose).every(n=>Math.abs(n)<.0001),'the guard settles after stopping');
+ }
+ for(const key of Object.keys(snapshots[0]))assert(Math.abs(snapshots[0][key]-snapshots[2][key])<1e-10,'same support signal has frame-rate independent follow-through');
+});

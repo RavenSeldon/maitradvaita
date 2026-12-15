@@ -259,3 +259,24 @@ test('rear coat panels sweep behind the dodge from a fixed belt hinge and recove
   hems.forEach((hem,index)=>assert(tip(hem).distanceTo(rest[index])<.025,'panels settle back into the resting silhouette'));
  }
 });
+
+test('the cutaway collar leaves the throat visible while the dodge head lift remains bounded and pauseable',async()=>{
+ const {createDojoFighter}=await import('../src/app/dojo-rig.js');
+ const {Scene,Vector3}=await import('../xi/vendor/three.min.js');
+ for(const rival of [false,true]){
+  const rig=createDojoFighter(new Scene(),rival),head=rig.root.getObjectByName('head'),chest=rig.root.getObjectByName('chest'),collar=rig.root.getObjectByName('cutaway standing collar');
+  const p=collar.geometry.attributes.position;
+  const frontTop=new Vector3(p.getX(32),p.getY(32),p.getZ(32));
+  assert(frontTop.y<.57&&p.getY(40)>.62,'open throat retains the tall back collar');
+  for(let i=0;i<=90;i++){
+   const time=i/60,input={time,guard:i>35,dash:i<15?{t:time,x:0,z:-1}:null};
+   rig.update(input);rig.root.updateMatrixWorld(true);
+   assert(head.position.y>=.75&&head.position.y<=.770001,'head lift stays attached to the continuous neck');
+   const chin=chest.worldToLocal(head.localToWorld(new Vector3(0,-.163,.09)));
+   assert(chin.y-frontTop.y>.020,'the front collar keeps at least two centimetres below the chin through guard and dodge');
+   const before=head.matrixWorld.elements.slice();rig.update(input);rig.root.updateMatrixWorld(true);
+   assert.deepEqual(head.matrixWorld.elements,before,'pause holds the lifted head');
+  }
+  assert(Math.abs(head.position.y-.75)<.0001,'head settles into its original idle position');
+ }
+});

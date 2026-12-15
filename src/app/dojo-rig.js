@@ -48,7 +48,14 @@ export function createDojoFighter(scene, rival=false) {
   const armor=cel(rival?'#563b53':'#233340');
   const ivory=cel(rival?'#bd8e8d':'#cedcd5');
   const collar=loft(chest,[[.44,.137,.092],[.55,.122,.092],[.63,.108,.086]],cloth);
-  collar.position.z=-.025;
+  collar.name='cutaway standing collar';collar.position.z=-.025;
+  // Retain the high back while opening the throat below the jaw; ink shares this mesh.
+  const collarVertices=collar.geometry.attributes.position;
+  for(let i=0;i<collarVertices.count;i++)if(collarVertices.getY(i)>.62){
+    const front=(collarVertices.getZ(i)/.086+1)/2;
+    collarVertices.setY(i,collarVertices.getY(i)-.070*front);
+  }
+  collarVertices.needsUpdate=true;collar.geometry.computeVertexNormals();
   const mantlePoints=[
     [-.065,.58,.081],[-.12,.60,.081],[-.09,.47,.117],[-.145,.50,.117],
     [-.19,.40,.140],[-.25,.44,.116],[-.25,.375,.07],[-.30,.41,.065],
@@ -119,7 +126,7 @@ export function createDojoFighter(scene, rival=false) {
   const clasp=panel(body,[[.07,-.025],[.105,-.035],[.135,-.015],[.125,.028],[.085,.032]],trim,.008);clasp.position.z=.165;
   const sash=group(body,'sash');sash.position.set(-.14,0,.16);
   panel(sash,[[-.043,0],[.043,0],[.038,-.27],[-.022,-.36],[-.044,-.29]],wrap,.012);
-  mesh(chest,cylinder,skin,[0,.555,0],[.070,.16,.070]);
+  mesh(chest,cylinder,skin,[0,.565,0],[.068,.18,.068]);
   const head=createAnimeHead(chest,{cel,rival});head.position.set(0,.75,.008);head.scale.set(1.02,.97,1.00);
 
   const arms=[-1,1].map(side=>{
@@ -266,7 +273,8 @@ export function createDojoFighter(scene, rival=false) {
       e[2]+=dodgeBlend*.045;e[0]-=side*dodgeBlend*.035;
       const strideReach=(lead?stride.left:stride.right)*travel;
       hand[2]+=strideReach;hand[1]+=(lead?stride.leftLift:stride.rightLift)*travel;
-      e[2]+=strideReach*.65;start[2]-=strideReach*.22;
+      const strideElbow=(lead?stride.leftElbow:stride.rightElbow)*travel;
+      e[2]+=strideElbow*.65;start[2]-=strideElbow*.22;
       arm.open=blend(arm.open,(lead?(rival?.45:.95):.06)*(1-guardBlend*.75)*(1-reach)*(1-Math.max(0,wind))*(1-dodgeBlend*.55),34);
       for(const [i,finger] of arm.fingers.entries()){
         finger.rotation.x=2.1-arm.open*1.9;

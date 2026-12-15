@@ -55,7 +55,6 @@ prototype/     concept study (historical)
 ## Credits
 Author: **Ben Amuwo**. AI collaborators, named as AI:
 - **Baracus** (Anthropic Claude): drafted this foundation
-- **Sol | Astra** (OpenAI ChatGPT): reviewed the architecture
 - **Kimi** (Moonshot AI)
 - **Deep** (DeepSeek)
 - **Gemmi** (Google Gemini)

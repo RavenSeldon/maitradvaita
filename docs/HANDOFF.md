@@ -2597,3 +2597,22 @@ physics, actions, layout and homepage are unchanged.
 focus checks cover pause/resume from the lesson heading, Focus view, course button
 and school entry, with exact lesson-state preservation. Prior entry, toggle,
 course-switch, retry/next/done and pointer-to-movement checks still pass.
+
+### 2026-12-14 — Cutaway collar and footwork follow-through release
+
+Ben explicitly approved publishing this pass. Integrated only the remaining dojo
+refinements from the neon-front-door preview onto production 186e2f7; retained the
+newer turn flow, reading-room and city work. The standing collar now opens below
+the jaw while preserving its tall back; the continuous neck is slightly longer.
+Walking elbows lead the hands on the same foot-driven signal, with bounded lag
+and a settled return to guard. Attack rules and simulation displacement are unchanged.
+
+Removed the optional provider-branded README acknowledgement and made the existing
+AI architecture-review record generic. Stable provenance IDs, AI labels, historical
+lineage and required licenses remain. No front-page design or carousel files changed.
+
+299 tests and build pass (10 existing data warnings). New tests cover collar/chin
+clearance, pause stability and stepping follow-through at 30/60/120 fps. Mobile UI
+checked at 390px with strike/dodge screenshots, plus 320px overflow check: no overflow
+or browser errors. These remain stylized generated fighters, not authored motion-capture
+assets. Release screenshots: Root/output/dojo-astral-release-2026-12-14/.
