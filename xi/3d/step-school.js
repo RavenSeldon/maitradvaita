@@ -10,7 +10,7 @@ export function mountStepSchool({ available, onStart = () => {}, onStop = () => 
   panel.innerHTML = `<div class="step-school-heading"><span class="step-school-eyebrow">STREET LESSON · PASS IT ON</span><div class="step-school-heading-actions"><button class="step-school-toggle" aria-expanded="true">Focus view</button><button class="step-school-leave" aria-label="Leave Step School">×</button></div></div>
     <div class="step-school-courses" aria-label="Choose lesson course"><button data-course="step">Footwork</button><button data-course="light">Blue → Red</button></div>
     <div class="step-school-progress" aria-label="Lesson progress"><i></i><i></i><i></i></div>
-    <h2 id="step-school-title"></h2><p class="step-school-action"></p>
+    <h2 id="step-school-title" tabindex="-1"></h2><p class="step-school-action"></p>
     <div class="step-school-controls"><kbd></kbd><span></span></div>
     <p class="step-school-light-status" aria-live="off" hidden></p><div class="step-school-meter" hidden><div><span></span><output aria-hidden="true"></output></div><meter min="0" max="65" value="0" aria-label="Charge for Blue to Red"></meter></div>
     <p class="step-school-feedback" role="status" aria-live="polite" aria-atomic="true"></p>
@@ -56,7 +56,15 @@ export function mountStepSchool({ available, onStart = () => {}, onStop = () => 
     if (!state.active) return;
     state = freshSchool(); onStop(); render();
   }
-  const action = (el, fn) => el.addEventListener('click', () => { fn(); el.blur(); });
+  const action = (el, fn) => el.addEventListener('click', event => {
+    fn();
+    // Touch/mouse returns straight to movement. Keyboard/assistive activation
+    // retains a visible control, or hands focus to the new lesson/entry.
+    if (event.detail !== 0) { el.blur(); return; }
+    const visible = el.isConnected && el.getClientRects().length && !el.closest('[hidden], [inert]');
+    const target = visible ? el : state.active ? q('#step-school-title') : entry;
+    if (!target.hidden) target.focus({ preventScroll: true });
+  });
   action(entry, ()=>start());
   action(q('.step-school-toggle'),()=>{compact=!compact;render();});
   for(const button of panel.querySelectorAll('[data-course]'))action(button,()=>start(button.dataset.course));

@@ -490,7 +490,7 @@ $('#pause-school').addEventListener('click', () => {
     heading.tabIndex = -1; heading.focus({ preventScroll: true });
   }
 });
-$('#begin').addEventListener('click', () => begin()); $('#begin-school').addEventListener('click', () => { begin(); school.start(); $('#begin-school').blur(); }); $('#resume').addEventListener('click', () => togglePause(false));
+$('#begin').addEventListener('click', () => begin()); $('#begin-school').addEventListener('click', event => { begin(); school.start(); if (event.detail === 0) document.querySelector('#step-school-title').focus({ preventScroll: true }); else $('#begin-school').blur(); }); $('#resume').addEventListener('click', () => togglePause(false));
 $('#thread-card').addEventListener('click', () => $('#thread-card').classList.remove('on'));
 
 // ── Sound: a few synthesized notes.

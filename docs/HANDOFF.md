@@ -2548,3 +2548,21 @@ scrolling cards, no horizontal overflow, native Space disclosure, unchanged paus
 position/aura, focus trap, Step School startup/progress, encounter ownership,
 City voices, lagoon return and Dojo entry. Open-guide phone and landscape captures
 were inspected; tests are browser emulations rather than physical-device claims.
+
+### 2026-12-14 — Step School keeps keyboard users in place
+
+Keyboard activation no longer drops focus to the page after Focus view or a course
+switch. A still-visible control retains focus; controls hidden by entry/retry/next
+hand it to the lesson heading; leaving/finishing hands it to the school entry.
+Keyboard entry from the title screen also focuses the lesson heading. That heading
+has a visible focus indicator. Touch/mouse activation still clears button focus so
+the player can return directly to world movement. No lesson rules, costs, rewards,
+choreography, route or homepage changes.
+
+295 unit tests and build pass (10 existing data warnings). Chromium/WebKit focus
+regressions cover entry, guide toggle, course switching, leaving, retry/next/done
+handoffs, native Enter/Space and touch-to-movement. Completion controls use explicit
+focus fixtures; a separate WebKit check completed the real grounded step, airborne
+step and three-step chain, then retried with keyboard focus on the lesson heading.
+The focused tests use the existing lightweight renderer mode to avoid unnecessary
+post-processing work; no physical-device claim.
