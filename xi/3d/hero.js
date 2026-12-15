@@ -1,3 +1,4 @@
+import { croppedHair, sculptedFace, sculptedNose, sculptedPalm, taperedFinger, drapedCloth } from './raven-geometry.js';
 import { createAirFlow, createGroundFlow } from './travel-motion.js';
 import { createTurnFlow } from './motion-flow.js';
 import { createCelRamp, createCelMaterial } from './look.js';
@@ -31,6 +32,7 @@ export function createHero({ THREE, scene, flowingTravel = false }) {
     return m;
   }
   const sphere = (r = 1) => new THREE.SphereGeometry(r, 16, 12);
+  const smallSphere = () => new THREE.SphereGeometry(1, 10, 6);
   const tube = (points, radius, radial = 6) => new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points.map(p => new THREE.Vector3(...p))), 12, radius, radial, false);
   // Ring profiles describe the garment's silhouette, rather than stacked boxes.
   function profile(rings, sides = 16) {
@@ -41,14 +43,9 @@ export function createHero({ THREE, scene, flowingTravel = false }) {
     const shape = new THREE.Shape(); shape.moveTo(points[0][0], points[0][1]); for (const p of points.slice(1)) shape.lineTo(p[0], p[1]); shape.closePath();
     return mesh(parent, new THREE.ExtrudeGeometry(shape, { depth, bevelEnabled: false }), material, [0, 0, 0], [1, 1, 1], outlined, outlined);
   }
-  function foldCloth(m) {
-    const p=m.geometry.attributes.position;
-    for(let i=0;i<p.count;i++)p.setZ(i,p.getZ(i)+.025*Math.sin(p.getX(i)*20)+.018*Math.sin(p.getY(i)*7));
-    m.geometry.computeVertexNormals();return m;
-  }
   function group(parent, at, name) { const g = new THREE.Group(); g.position.set(...at); g.name = name; parent.add(g); return g; }
   function segment(parent, length, top, bottom, material, zScale = 1) {
-    const g = profile([[-length, bottom * .65], [-length + .035, bottom], [-.06, top], [0, top * .7]], 12);
+    const g = profile([[-length,bottom*.65],[-length+.02,bottom*.95],[-length*.6,bottom*.35+top*.65],[-.065,top],[-.025,top*.9],[0,top*.7]],16);
     return mesh(parent, g, material, [0, 0, 0], [1, 1, zScale], true);
   }
   // Long-legged runner: planted sole at y=0, head/circlet at approximately 2.15 m.
@@ -102,24 +99,22 @@ export function createHero({ THREE, scene, flowingTravel = false }) {
   // Two independently hinged coat tails. Curved volumetric panels make their side silhouette readable.
   const tails = [-1,1].map(side => {
     const hinge = group(rig,[side*.115,1.15,-.135],side<0?'left coat tail':'right coat tail');
-    const shape = [[side*-.12,0],[side*.18,.025],[side*.29,-.34],[side*.26,side<0?-.94:-.86],[side*-.085,side<0?-.88:-.8],[side*-.035,-.23]];
-    const outer = foldCloth(panel(hinge,shape,mats.coat,.026,true)); outer.rotation.y=side*.22;
-    const lining = foldCloth(panel(hinge,shape,mats.lining,.007)); lining.position.z=.03; lining.rotation.y=side*.22;
+    const rows=[[0,-.115,.15],[-.22,-.08,.23],[-.55,-.065,.24],[side<0?-.91:-.83,-.035,.17]].map(([y,a,b])=>[y,...[a*side,b*side].sort((a,b)=>a-b)]);
+    const outer=mesh(hinge,drapedCloth(THREE,rows,{depth:.018,bend:-.055}),mats.coat,undefined,undefined,true);outer.rotation.y=side*.22;
+    const lining=mesh(hinge,drapedCloth(THREE,rows,{depth:.006,bend:-.055}),mats.lining,[0,0,.008]);lining.rotation.y=side*.22;
     const stripe = mesh(hinge,new THREE.CylinderGeometry(.009,.009,side<0?.64:.53,5),mats.gold,[side*.145,side<0?-.36:-.3,.04]); stripe.rotation.z=side*-.1;
     return hinge;
   });
   // Ivory waist wrap and a tailored open coat carry the reference without armour plates.
   for(const side of [-1,1]) {
-    const wrap=panel(legs[side<0?0:1].thigh,[[side*-.115,.08],[side*.065,.06],[side*.105,-.51],[side*-.075,-.62]],mats.ivory,.018,true);
-    foldCloth(wrap);wrap.position.z=.17;wrap.rotation.y=side*.12;
+    const wrap=mesh(legs[side<0?0:1].thigh,drapedCloth(THREE,[[.065,-.08,.085],[-.12,-.075,.09],[-.31,-.055,.08],[side<0?-.49:-.44,-.025,.055]],{depth:.012,bend:.045,fold:.022}),mats.ivory,[0,0,.17],undefined,true);wrap.rotation.y=side*.12;
     const seam=mesh(torso,tube([[side*.15,.4,.14],[side*.23,.21,.15],[side*.19,-.07,.14]],.009),mats.gold);
   }
   // A scarf is cloth, not a light source; its two ends follow the same motion clock as the coat.
   const scarf=group(torso,[0,.47,-.04],'crimson scarf');
   mesh(scarf,new THREE.TorusGeometry(.137,.042,8,28),mats.scarf,[0,0,0],[1,1,.8],true).rotation.x=Math.PI/2;
   const scarfTail=group(scarf,[-.12,-.015,-.08],'scarf tail');
-  const cloth=panel(scarfTail,[[0,0],[-.22,-.07],[-.34,-.35],[-.19,-.62],[.07,-.76],[.02,-.58],[-.04,-.28],[.12,-.09]],mats.scarf,.02,true);
-  foldCloth(cloth);cloth.rotation.x=.55;cloth.rotation.y=-.4;
+  const cloth=mesh(scarfTail,drapedCloth(THREE,[[0,-.07,.09],[-.16,-.23,.02],[-.4,-.3,-.04],[-.61,-.17,.025],[-.73,-.015,.05]],{depth:.012,bend:.025,fold:.024}),mats.scarf,undefined,undefined,true);cloth.rotation.x=.55;cloth.rotation.y=-.4;
   const arms = [-1,1].map(side => {
     const shoulder = group(torso,[side*.295,.38,0],side<0?'left shoulder':'right shoulder');
     segment(shoulder,.285,.092,.071,mats.coat,.95);
@@ -128,39 +123,37 @@ export function createHero({ THREE, scene, flowingTravel = false }) {
     mesh(elbow,new THREE.CylinderGeometry(.066,.066,.065,12),mats.glove,[0,-.235,0]);
     mesh(elbow,new THREE.CylinderGeometry(.067,.067,.016,12),mats.gold,[0,-.215,0]);
     const hand = group(elbow,[0,-.29,.005],'hand');
-    mesh(hand,sphere(),mats.skin,[0,-.024,0],[.058,.079,.04],true);
-    mesh(hand,sphere(),mats.glove,[0,-.005,-.025],[.055,.062,.022]);
-    mesh(hand,sphere(),mats.skin,[side*-.047,-.014,.015],[.025,.043,.026]);
-    for(let f=0;f<3;f++)mesh(hand,new THREE.CylinderGeometry(.009,.008,.048,5),mats.skin,[(f-1)*.026,-.084,.008]);
+    mesh(hand,sculptedPalm(THREE),mats.skin,[0,0,0],[1,1,.64],true);
+    mesh(hand,sphere(),mats.glove,[0,-.024,-.022],[.046,.052,.014]);
+    const thumb=mesh(hand,taperedFinger(THREE,.067,.017),mats.skin,[-side*.038,-.015,.018]);thumb.rotation.set(-.45,0,-side*.65);
+    for(let f=0;f<4;f++)mesh(hand,taperedFinger(THREE,[.057,.073,.068,.05][f]),mats.skin,[(f-1.5)*.024,-.062,.004]);
     return {shoulder,elbow,hand};
   });
   mesh(torso,new THREE.CylinderGeometry(.074,.083,.17,12),mats.skin,[0,.515,0],[1,1,.9],true);
   const head = group(torso,[0,.735,.008],'head');
   // Sculpted angular face: narrower jaw, cheekbones and brow rather than a sphere.
-  const faceGeo=profile([[-.19,.026],[-.165,.085],[-.105,.128],[-.025,.159],[.065,.164],[.135,.141],[.177,.075],[.19,0]],20);
+  const faceGeo=sculptedFace(THREE);
   mesh(head,faceGeo,mats.skin,[0,0,0],[1,1,.83],true);
-  const nose=panel(head,[[-.023,-.06],[.026,-.06],[.018,-.019],[.008,.035]],mats.skin,.07);nose.position.z=.105;
-  const mouth=mesh(head,sphere(),mats.lip,[0,-.115,.105],[.045,.012,.015]);
-  mesh(head,sphere(),mats.skin,[0,-.139,.089],[.046,.012,.014]);
+  mesh(head,sculptedNose(THREE),mats.skin);
+  const mouth=mesh(head,smallSphere(),mats.lip,[0,-.115,.105],[.045,.012,.015]);
+  mesh(head,smallSphere(),mats.skin,[0,-.139,.089],[.046,.012,.014]);
   for(const side of [-1,1]) {
-    const eye=panel(head,[[side*.027,.018],[side*.06,.033],[side*.123,.025],[side*.09,-.002],[side*.046,-.003]],mats.eye,.002);eye.position.z=.136;eye.rotation.y=side*.22;
-    mesh(head,sphere(),mats.black,[side*.073,.013,.15],[.015,.022,.004]);
-    mesh(head,sphere(),mats.gold,[side*.073,.011,.155],[.009,.014,.003]);
-    mesh(head,sphere(),mats.black,[side*.073,.012,.158],[.004,.01,.002]);
-    mesh(head,sphere(),mats.eye,[side*.069,.018,.16],[.003,.004,.002]);
-    const brow=panel(head,[[side*.028,.051],[side*.055,.067],[side*.127,.052],[side*.121,.043],[side*.056,.052]],mats.black,.005);brow.position.z=.134;
-    const eyeliner=mesh(head,new THREE.BoxGeometry(.075,.008,.005),mats.black,[side*.089,.029,.149]);eyeliner.rotation.z=side*-.09;
+    const eye=panel(head,[[side*.026,.013],[side*.049,.028],[side*.081,.032],[side*.122,.019],[side*.091,.003],[side*.051,.002]],mats.eye,.002);eye.position.z=.136;eye.rotation.y=side*.22;
+    mesh(head,smallSphere(),mats.black,[side*.073,.013,.15],[.015,.022,.004]);
+    mesh(head,smallSphere(),mats.gold,[side*.073,.011,.155],[.009,.014,.003]);
+    mesh(head,smallSphere(),mats.black,[side*.073,.012,.158],[.004,.01,.002]);
+    mesh(head,smallSphere(),mats.eye,[side*.069,.018,.16],[.003,.004,.002]);
+    const brow=panel(head,[[side*.027,.049],[side*.054,.062],[side*.085,.061],[side*.126,.049],[side*.12,.043],[side*.084,.052],[side*.052,.053]],mats.glove,.002);brow.position.z=.134;
+    mesh(head,tube([[side*.029,.018,.15],[side*.052,.03,.151],[side*.083,.033,.149],[side*.122,.02,.137]],.0025,4),mats.black);
     mesh(head,sphere(),mats.skin,[side*.155,-.035,-.008],[.035,.059,.029]);
     const hoop=mesh(head,new THREE.TorusGeometry(.037,.007,6,16),mats.gold,[side*.163,-.095,.005]);hoop.rotation.y=side*.25;
   }
   // Silver moustache and a small open gold mark: Vision Kid, grown into a scholar.
   for(const side of [-1,1]) {
-    mesh(head,tube([[0,-.092,.151],[side*.035,-.101,.15],[side*.072,-.084,.132],[side*.08,-.066,.126]],.012,8),mats.hair);
+    mesh(head,tube([[0,-.091,.151],[side*.031,-.097,.151],[side*.064,-.09,.134],[side*.075,-.079,.125]],.0065,6),mats.hair);
   }
   const mark=mesh(head,new THREE.TorusGeometry(.027,.005,5,18,Math.PI*1.6),mats.gold,[0,.106,.135]);mark.rotation.z=.4;
-  mesh(head,new THREE.SphereGeometry(.166,20,12,0,TAU,0,Math.PI*.45),mats.hair,[0,.035,-.011],[1,1,.9],true);
-  // Back of the head: hair, not a skin-coloured box, when the camera rides behind the avatar (Baracus).
-  mesh(head,new THREE.SphereGeometry(.17,16,10,Math.PI,Math.PI,0,Math.PI*.82),mats.hair,[0,.03,-.02],[1,1,.95],true);
+  mesh(head,croppedHair(THREE),mats.hair,undefined,undefined,true);
   // Ben’s explicit correction: no locs or hanging locks. A close-cropped cap only.
   // Batch static face and garment details per joint. Their originals remain
   // hidden as transform sources for the silhouette capture, never as extra draws.

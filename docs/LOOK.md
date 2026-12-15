@@ -404,3 +404,25 @@ contact. Aim, damage, costs, recovery locks and the physics position are unchang
 Reduced motion retains immediate combat facing and the shared rig’s prior poses.
 The homepage and its mobile entrance are unchanged. This is a movement refinement,
 not a claim of matching the production fidelity of Cyberpunk 2077.
+
+
+## Raven’s sculpted surfaces · 15 December 2026
+
+The original Raven rig now uses a continuous cheek/jaw profile, a small solid
+nose, finer almond eye lines and a slimmer silver moustache. One fitted cropped
+hair surface replaces the overlapping caps. Skin tone, silver crop, gold mark,
+earrings and the original outfit remain Raven’s own design; no game/anime model
+or texture was copied.
+
+Hands have a tapered palm, four curved fingers of different lengths and a
+separate thumb. Sleeves/trousers have rounder tapered profiles. The scarf, coat
+tails and waist wrap use closed, indexed cloth grids with actual interior folds;
+the waist pieces taper and stop higher instead of hanging as flat rectangles.
+All surfaces stay on the existing joints and retain the movement/strike timing.
+
+The isolated full model renders in 74 calls / 20,562 triangles, versus 76 calls /
+19,002 triangles before: two fewer draws and about 8.2% more geometry. Tiny eye/
+lip geometry was reduced to fund the more visible silhouettes. The test budget
+is at most 76 calls / 21,000 triangles; this is not a physical-phone FPS claim.
+The front page is unchanged. `scripts/check-raven-model.mjs` captures front, back,
+face and hand views with fixed studio lighting for repeatable visual review.

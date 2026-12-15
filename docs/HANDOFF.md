@@ -3197,3 +3197,27 @@ was reviewed at 6–10 s (turn into attack) and 13–21 s (palm/elbow/crescent/r
 It uses a test-only 4.3 m camera and manually stepped simulation to inspect poses;
 it is not a device-FPS measurement. All seven protected homepage files remain
 byte-identical to ee62587. Original model/assets and homepage presentation retained.
+
+
+## 15 December 2026 · Raven face, hands and garments
+
+Ben requested less blocky, more anime/cyberpunk surfaces inside the site only.
+The Raven rig now has a continuous cheek/jaw profile, solid nose, finer eye lines,
+a fitted silver crop and slimmer moustache. Hands have four tapered, curved
+fingers and a separate thumb. Sleeves/trousers are rounder; scarf, coat tails and
+waist pieces use closed cloth grids with interior folds. Original identity and
+materials retained. No homepage or Manjusri files changed in this Raven pass.
+
+361 unit tests and build pass (10 existing data warnings). Mesh tests check
+finite/indexed geometry, outward hand normals, closed cloth thickness, the phone
+budget and ghost capture through combat. Chromium and WebKit studio views pass:
+74 calls /20,562 triangles full-body (baseline 76 /19,002). Both city travel suites
+pass movement/Àṣẹ trace comparisons, real three-hit contacts, pause and controls
+at 320/390/844/1440 widths. No new meshes are allocated during animation.
+
+Evidence: Root/output/raven-model-2026-12-15. Before/after front, back, face and hand
+views were reviewed under identical studio lighting, plus WebKit close-ups and
+city frames. Capture script: scripts/check-raven-model.mjs. The city action
+screenshots can include existing announcements/ghost trails over the avatar;
+studio views provide the unobstructed surface comparison. No physical-phone FPS
+claim. Seven protected homepage files are byte-identical to 584eca2.
