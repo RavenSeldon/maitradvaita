@@ -2754,3 +2754,41 @@ re-entry pass. Chromium/WebKit 390×844, 320×568 and 844×390 mobile checks pas
 including 44px controls and simultaneous-touch cancellation. Before/after close
 model studies and the phone floor were inspected. The model improvement is modest;
 this does not establish cinematic parity or physical-device performance.
+
+
+## 15 December 2026 · Vision in practice (Codex)
+
+Ben resumed work and asked to refine the vision from MEMORY.md and BEN.md, with
+ethical AI, combat as sport, and freely shared information in a lasting digital era
+as the new direction. No separate BEN.md was found; the explicit BEN.MD identity
+and design instructions in the local continuity note were used. Private archive
+material was not copied into this project.
+
+Start this pass from `/Users/theda/.codex/worktrees/vision-practice/maitradvaita`,
+branch `codex/vision-practice`, based on production `085d6f2`. The public app.js
+matched that baseline when checked. This is a local refinement, not a deployment.
+Preview: http://127.0.0.1:4395/#/about (server must be running).
+
+- About now carries BEN.MD's identity, the existing four principles, and three
+  practical commitments: ethical AI collaboration, combat as sport, and carrying
+  knowledge forward. Working doors lead to contributor credits, the dojo, records,
+  reuse terms and succession notes. The dojo door follows the active Myth layer.
+- Dojo copy emphasizes intent, skill, clear terms, respect, choice and practice.
+  Combat mechanics, avatars, timings and controls are unchanged.
+- `docs/VISION.md` records the working design direction, distinct from CANON
+  acceptance. It identifies the unfinished succession fields honestly.
+- The entrance, carousel, artwork, clock and home-rendering code are unchanged.
+  All application code outside `about()` is byte-identical to the baseline;
+  added CSS selectors apply only inside `.about-page`.
+
+Validation: 307 existing unit tests pass; build and diff checks pass, with the
+10 existing data warnings. Chromium and WebKit checks pass at 1440/800/390/320
+for About and 1440/390/320 for the dojo: no horizontal overflow or page errors,
+keyboard contributor jump/focus, JSON download, document links, Myth isolation,
+and bout begin/pause/reset. Desktop About, WebKit phone About and narrow dojo
+screenshots were inspected. New practice copy is explicitly English; no new
+translation review or physical-device testing is claimed.
+
+Screenshots: `/Users/theda/Root/output/maitradvaita-vision-2026-12-15/`.
+The one-off browser check is `/private/tmp/check-maitradvaita-vision.mjs`.
+Do not publish the older cosmic-navigation checkout wholesale.

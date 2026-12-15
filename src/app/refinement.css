@@ -378,3 +378,19 @@ body[data-screen="node"]:not(.encounter-active):not(.dojo-active) .chamber-page 
 }
 @media(prefers-reduced-motion:reduce) { .inner-enter span { transition:none; } }
 body.still .inner-enter span { transition:none; }
+
+
+/* The vision belongs to the About room; the frozen entrance keeps its own frame. */
+.about-page .about-practice { border-top:1px solid var(--line); padding:40px 0 48px; }
+.about-page .about-practice>h2 { font-size:clamp(28px,3vw,40px); margin:14px 0 32px; }
+.about-page .about-practice-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:32px; }
+.about-page .about-practice-grid section { min-width:0; }
+.about-page .about-practice-grid h3 { font:24px/1.25 var(--serif); margin:16px 0; }
+.about-page .about-practice-grid p:not(.eyebrow) { font-size:13px; }
+.about-page .about-practice-grid a { display:flex; align-items:center; min-height:44px; width:fit-content; max-width:100%; color:var(--gold); font-size:12px; }
+.about-page #about-contributors h2 { scroll-margin-top:32px; }
+.about-page .about-author a { color:var(--gold); display:inline-flex; align-items:center; min-height:44px; }
+@media(max-width:800px) {
+  .about-page .about-practice-grid { grid-template-columns:1fr; gap:28px; }
+  .about-page .about-practice-grid section+section { border-top:1px solid var(--line); padding-top:28px; }
+}
