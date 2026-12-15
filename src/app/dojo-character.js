@@ -154,25 +154,29 @@ function lipGeometry(){
     [0,5,8,0,8,1,1,8,2,2,8,3,3,8,4,4,8,7,7,8,6,6,8,5]);
 }
 function irisGeometry(color){
-  const p=[0,0,.0006],ix=[],colors=[],segments=32;
+  const p=[0,0,.0006],ix=[],colors=[],segments=64,radii=[.0095,.014,.017];
   const base=new THREE.Color(color),edge=new THREE.Color('#253034');
   colors.push(base.r,base.g,base.b);
-  for(const radius of [.0135,.017])for(let i=0;i<segments;i++){
+  for(const [ring,radius] of radii.entries())for(let i=0;i<segments;i++){
     const a=i/segments*Math.PI*2,x=Math.cos(a),y=Math.sin(a);
     p.push(x*radius,y*radius,0);
-    const pigment=radius<.015?base.clone().multiplyScalar(.68+.35*Math.max(0,-y)+.08*Math.sin(a*12)):edge;
+    // Irregular radial fibres and a warm inner ring remain vertex colour, with
+    // no extra material pass, texture fetch or time-dependent sparkle.
+    const fibre=.07*Math.sin(a*23)+.045*Math.sin(a*17+.7);
+    const pigment=ring===2?edge:base.clone().multiplyScalar(.70+.25*Math.max(0,-y)+fibre+(ring===0?.12:0));
     colors.push(pigment.r,pigment.g,pigment.b);
   }
-  for(let i=0;i<segments;i++){
-    const a=1+i,b=1+(i+1)%segments,c=a+segments,d=b+segments;
-    ix.push(0,a,b,a,c,d,a,d,b);
+  for(let i=0;i<segments;i++)ix.push(0,1+i,1+(i+1)%segments);
+  for(let ring=0;ring<radii.length-1;ring++)for(let i=0;i<segments;i++){
+    const a=1+ring*segments+i,b=1+ring*segments+(i+1)%segments,c=a+segments,d=b+segments;
+    ix.push(a,c,d,a,d,b);
   }
   const g=geometry(p,ix);g.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));return g;
 }
 
 export function createAnimeHead(parent,{cel,rival=false}){
   const head=new THREE.Group();head.name='head';parent.add(head);
-  const expression={eyes:[],brows:[]};head.userData.expression=expression;
+  const expression={eyes:[],brows:[],gazes:[]};head.userData.expression=expression;
   const skin=cel(rival?'#9c664c':'#80533e',{skin:true});
   const ink=new THREE.MeshBasicMaterial({color:'#12151e'}),white=new THREE.MeshBasicMaterial({color:'#cfd5c6'});
   const iris=new THREE.MeshBasicMaterial({color:rival?'#b89b65':'#839b76'}),light=new THREE.MeshBasicMaterial({color:'#f3fff4'});
@@ -190,9 +194,10 @@ export function createAnimeHead(parent,{cel,rival=false}){
     // wide hexagonal stickers. The lower lid is deliberately lighter and shorter.
     shape([[-.042,-.002],[-.024,.017],[.016,.022],[.041,.010],[.020,-.011],[-.019,-.012]],ink,0);
     shape([[-.034,-.001],[-.021,.011],[.015,.015],[.031,.008],[.018,-.007],[-.017,-.008]],white,.0015);
-    const pupil=mesh(irisSurface,irisPigment,[-side*.002,.005,.003],eye);pupil.scale.set(.88,.68,1);
-    const centre=mesh(new THREE.CircleGeometry(.009,12),ink,[-side*.002,.005,.004],eye);centre.scale.set(.66,.78,1);
-    mesh(new THREE.CircleGeometry(.0038,8),light,[-side*.006,.009,.005],eye);
+    const gaze=new THREE.Group();gaze.name='bounded eye gaze';eye.add(gaze);expression.gazes.push(gaze);
+    const pupil=mesh(irisSurface,irisPigment,[-side*.002,.005,.003],gaze);pupil.scale.set(.88,.68,1);
+    const centre=mesh(new THREE.CircleGeometry(.009,12),ink,[-side*.002,.005,.004],gaze);centre.scale.set(.66,.78,1);
+    mesh(new THREE.CircleGeometry(.0038,8),light,[-side*.006,.009,.005],gaze);
     const brow=shape([[-.041,.036],[-.025,.046],[.023,.043],[.040,.035],[.021,.038],[-.024,.039]],ink,.001);
     brow.name='expressive brow';expression.brows.push({brow,side});
     const lowerLid=plane([[-.027,-.022],[-.008,-.026],[.015,-.021],[.006,-.024],[-.009,-.028]].map(([x,y])=>[x*side,y]));
@@ -240,10 +245,11 @@ export function createAnimeHead(parent,{cel,rival=false}){
 }
 
 // Driven by the rig's existing action blends: no independent clock or idle blink.
-export function poseDojoFace(head,{focus=0,hurt=0,laugh=0}={}){
+export function poseDojoFace(head,{focus=0,hurt=0,laugh=0,gaze=0,impact=0}={}){
   const clamp=x=>Math.max(0,Math.min(1,x));
-  focus=clamp(focus);hurt=clamp(hurt);laugh=clamp(laugh);
-  for(const eye of head.userData.expression.eyes)eye.scale.y=.72*(1-.18*focus-.55*hurt-.22*laugh);
+  focus=clamp(focus);hurt=clamp(hurt);laugh=clamp(laugh);impact=clamp(impact);
+  for(const eye of head.userData.expression.gazes)eye.position.x=Math.max(-1,Math.min(1,gaze))*.004;
+  for(const eye of head.userData.expression.eyes)eye.scale.y=.72*Math.max(.12,1-.18*focus-.55*hurt-.22*laugh-.12*impact);
   for(const {brow,side} of head.userData.expression.brows){
     brow.rotation.z=side*(-.13*focus+.10*hurt+.09*laugh);
     brow.position.y=-.003*focus+.003*hurt+.006*laugh;

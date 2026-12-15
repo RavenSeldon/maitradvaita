@@ -38,3 +38,23 @@ test('articulated thumbs and head follow freeze on pause, settle, and reset at e
   rig.update({time:0,quiet:true});assert(head.quaternion.angleTo(rest)<1e-7);
  }
 });
+
+test('combat gaze stays inside the eyes, freezes on pause and resets at varied frame rates',()=>{
+ for(const fps of [30,60,120])for(const rival of [false,true]){
+  const rig=createDojoFighter(new THREE.Scene(),rival),head=rig.root.getObjectByName('head');
+  const face=head.userData.expression;
+  const read=()=>face.gazes.map((g,i)=>[g.position.x,face.eyes[i].scale.y]);
+  rig.update({time:0,quiet:true});const rest=read();let moved=false;
+  for(let i=1;i<=fps;i++){
+   const time=i/fps,input={time,quiet:true,contact:{at:.1,strength:1,kind:'hit'},kata:time<.45?{stage:0,hand:-1,elapsed:time,windup:.12,active:.18,recovery:.2}:null};
+   rig.update(input);const pose=read();
+   for(const [x,scale]of pose){assert(Math.abs(x)<=.004);assert(scale>0&&scale<=.72);}
+   if(Math.abs(pose[0][0]-rest[0][0])>.0001)moved=true;
+   rig.update(input);assert.deepEqual(read(),pose,'paused face must not advance');
+  }
+  assert(moved,'eyes should counter the turning head');
+  rig.update({time:0,quiet:true});assert.deepEqual(read(),rest);
+  rig.update({time:.2,reduced:true,contact:{at:.1,strength:1,kind:'hit'}});
+  assert(face.gazes.every(g=>g.position.x===0),'reduced motion omits gaze travel');
+ }
+});

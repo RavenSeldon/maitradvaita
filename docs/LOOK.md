@@ -263,3 +263,19 @@ Maximum isolated fighter: 109 draws / 20,580 triangles, up from 107 / 20,516 and
 the existing 110 / 22,000 review limit. No physical-device FPS claim. 332 unit tests,
 build, contact/framing, full-bout lifecycle and six mobile browser checks pass.
 Evidence: local output/dojo-hands-2026-12-15. Front-page source and artwork unchanged.
+
+
+## 15 December 2026 · Iris detail and combat gaze
+
+Three iris rings with irregular radial pigment replace the simpler two-ring colour
+fan. Pupils, irises and highlights move together within a bounded 0.004-unit gaze
+range, countering the already damped head turn. Confirmed hit load adds a small
+smoothed squint; guards do not receive that extra hit response. Existing expression
+blends remain. No separate clock or idle blink, added draw calls, textures or shaders.
+Pause freezes gaze/impact, reset restores neutral, and reduced motion omits both additions.
+
+Character identity, silhouette and combat targets/timing stay unchanged. Maximum
+isolated fighter: 109 draws / 21,028 triangles, up from 20,580 triangles and below
+the existing 110 / 22,000 review limit. No physical-device FPS claim. Sixteen-pose
+character sheets pass in Chromium/WebKit; Chromium sheet visually reviewed. 333 unit
+tests, build, contact, framing, lifecycle and six mobile cases pass.

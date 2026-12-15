@@ -2989,3 +2989,16 @@ Protected home source/public artwork match origin/main 92e99fc. Seven protected 
 files match the tested build before deployment. Evidence: output/dojo-hands-2026-12-15.
 Publication and live-byte verification belong in the local continuation handoff.
 Continue from this isolated release checkout only.
+
+
+## 15 December 2026 · Iris and gaze refinement
+
+User renewed refinement/test/publish scope. Dojo-only character and rig modules gain
+radial iris detail, bounded gaze counter-turn and smoothed hit squint. No gameplay
+timing/contact or homepage change. 333 unit tests, build (10 existing data warnings),
+both-engine character/contact/framing, full-bout lifecycle and six mobile checks pass.
+Max isolated fighter: 109 draws / 21,028 triangles. Pause/reset and 30/60/120 Hz gaze
+checks pass, with reduced-motion omission. Protected home source and public artwork
+match origin/main 04c5b0b; all seven live home files match candidate bytes before deploy.
+Evidence: local output/dojo-gaze-2026-12-15. Publication/live verification goes in the
+local continuation handoff. Use this release checkout only.

@@ -205,7 +205,7 @@ export function createDojoFighter(scene, rival=false) {
   const turnFlow=createTurnFlow(),footwork=createFootwork(),weightShift=createWeightShift(),dodgeFlow=createDodgeFlow(),strideFlow=createStrideFlow(),clothFlow=createClothFlow();
   let smileBlend=0,dodgeSupport=0;
   const grin=head.getObjectByName('SDZ grin'),quietMouth=head.getObjectByName('quiet mouth'),lowerLip=head.getObjectByName('lower lip plane');
-  let headYaw=0,headPitch=.10,headRoll=0;
+  let headYaw=0,headPitch=.10,headRoll=0,eyeImpact=0;
   let previousTime=null,hipLoad=0,counterBlend=0,guardBlend=0,evadeSideBlend=0,evadeForwardBlend=0,evadeUpperBlend=0,hurtBlend=0,movingBlend=0,extensionBlend=0,pelvisBlend=0,torsoBlend=0,returnBlend=0,coilBlend=0,kickBlend=0,chamberBlend=0,sashTilt=.12,poseHand=-1,turnSign=1;
   function update({time=0,speed=0,reduced=false,quiet=reduced,kata=null,dash=null,contact=null,guard=false,hurt=false,laugh=false}){
     const dt=previousTime===null?0:Math.max(0,Math.min(.1,time-previousTime));
@@ -278,7 +278,7 @@ export function createDojoFighter(scene, rival=false) {
     // on top of its forward drive. Cloth follows the same load with its own lag.
     const absorption=contactLoad(time,contact,reduced)*(1-counterBlend*.8)*(1-dodgeBlend*.7);
     const brace=contact?.kind==='guard'?absorption:0;
-    poseDojoFace(head,{focus:Math.max(guardBlend,extensionBlend*.8,Math.max(0,coilBlend)*.6),hurt:hurtBlend,laugh:smileBlend});
+
     extension=extensionBlend*(1-dodgeBlend*.85);coil=coilBlend*(1-dodgeBlend*.85);kick=kickBlend*(1-dodgeBlend*.85);
     if(reset)poseHand=-1;if(kata)poseHand=kata.hand===1?1:-1;
     const striking=poseHand;turnSign=blend(turnSign,-striking,6);
@@ -318,6 +318,8 @@ export function createDojoFighter(scene, rival=false) {
     headPitch=blend(headPitch,.10-hipLoad*.20+torso*.045+Math.max(0,coil)*.035-balance.pitch*.45-evadeForwardBlend*.045-Math.abs(evadeForwardBlend)*.05+absorption*.055-neckLoad*.14,30);
     headRoll=blend(headRoll,-balance.roll*.35+evadeSideBlend*.065,32);
     head.rotation.set(headPitch,headYaw,headRoll);
+    eyeImpact=blend(eyeImpact,contact?.kind==='hit'?absorption:0,42);
+    poseDojoFace(head,{focus:Math.max(guardBlend,extensionBlend*.8,Math.max(0,coilBlend)*.6),hurt:hurtBlend,laugh:smileBlend,gaze:reduced?0:-headYaw*2,impact:reduced?0:eyeImpact});
     for(const arm of arms){const side=arm.side,lead=side===-1,attacking=side===striking;
       // Each hand finishes its own recovery when the next punch changes sides.
       // Sharing one extension value made alternating punches swap arms abruptly.
