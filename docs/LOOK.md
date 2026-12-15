@@ -173,3 +173,13 @@ Raised bracer bindings add material relief on the existing cuff joints. Current
 16-view check: at most 104 calls / 17,229 triangles per isolated fighter, without
 a new effects pass. OS reduced motion omits the contact load; the front page is
 unchanged. Screenshots and counts are not physical-device FPS certification.
+
+
+## SDZ reference ladder · Ben's direction, 15 December 2026
+
+Ben's concise cue: “Cyberpunk Edgerunners = floor; Cybervalhalla = roof;
+right now, Cyberpunk 2077.” Treat this as a creative reference ladder for SDZ,
+with BEN.MD as the authorial anchor. It sets a direction for coherent silhouettes,
+expressive motion, material detail and a luminous city atmosphere; it is not a
+claim that the current procedural dojo matches those productions. Use original
+assets and the existing art language. Preserve the front page exactly.
