@@ -91,3 +91,21 @@ body.threshold-open #stars { z-index: 999; opacity: .8; }
   .threshold-portal *, .threshold-portal *::before, .threshold-portal *::after { animation: none !important; transition: none !important; }
 }
 .still .threshold-portal *, .still .threshold-portal *::before, .still .threshold-portal *::after { animation: none !important; transition: none !important; }
+
+/* Keep the palace reachable before the long portrait gallery on a phone.
+   The original portal and all artwork remain available below this shortcut. */
+.threshold-mobile-entry { display:none; }
+@media (max-width:760px), (max-height:500px) and (pointer:coarse) {
+  .threshold-mobile-entry {
+    display:flex; justify-content:flex-end; position:sticky; top:0;
+    z-index:10; padding:8px 0; background:linear-gradient(#000 65%,transparent);
+  }
+  .threshold-mobile-entry button {
+    display:inline-flex; align-items:center; justify-content:center; gap:16px;
+    min-height:44px; padding:10px 18px; border:1px solid #b4cedd66;
+    border-radius:24px; background:#080d15; color:#efe6d5;
+    font:12px/1.5 var(--hud); cursor:pointer;
+  }
+  .threshold-mobile-entry button:focus-visible { outline:2px solid #d9ecf5; outline-offset:3px; }
+  .threshold.threshold-portal { overscroll-behavior-y:contain; }
+}

@@ -87,3 +87,9 @@ body.still .masthead nav > a::after { transition: none; }
 .explorer-home { gap: 9px; }
 .explorer-home .nav-glyph { width: 16px; height: 16px; color: #cdb88a; }
 @media (max-width: 380px) { .display-controls button { padding: 4px 5px; } .lang-controls #lang-select { max-width: 96px; } .lang-controls #lens-select { max-width: 80px; } }
+
+/* Separate touch targets without changing the desktop frame. */
+@media (max-width:650px) {
+  .masthead .music-controls { padding:0; flex:none; }
+  .masthead #music-toggle, .masthead #music-open { min-width:44px; min-height:44px; padding:0; }
+}

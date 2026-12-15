@@ -38,7 +38,7 @@ export function markAura() { const lit = auraLit(); document.body.classList.togg
 const PORTAL = `<button type="button" class="portal-mouth" data-knock aria-label="Open the galactic portal"><canvas class="portal-art" aria-hidden="true"></canvas><span class="portal-centre" aria-hidden="true">不二<span>NOT TWO</span></span></button>`;
 
 function html() {
-  return `<div class="threshold threshold-portal" role="dialog" aria-modal="true" aria-labelledby="threshold-title" lang="en" translate="no"><div class="threshold-card" data-step="knock"><span class="threshold-bloom" aria-hidden="true"></span>
+  return `<div class="threshold threshold-portal" role="dialog" aria-modal="true" aria-labelledby="threshold-title" lang="en" translate="no"><div class="threshold-card" data-step="knock"><div class="threshold-mobile-entry"><button type="button" data-threshold-drift>Enter the palace <span aria-hidden="true">↗</span></button></div><span class="threshold-bloom" aria-hidden="true"></span>
   <span class="threshold-hud tl" aria-hidden="true"></span><span class="threshold-hud tr" aria-hidden="true"></span><span class="threshold-hud bl" aria-hidden="true"></span><span class="threshold-hud br" aria-hidden="true"></span>
   ${authorNeon()}
   <p class="threshold-kicker"><span lang="yo">Ẹ káàbọ̀</span><span class="threshold-kicker-rest"><i aria-hidden="true">· </i>a first visit · from the Author †</span></p>

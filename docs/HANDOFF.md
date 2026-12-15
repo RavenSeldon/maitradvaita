@@ -3130,3 +3130,24 @@ Phone run/turn/brake and desktop jump frames were inspected. An actual thumbstic
 recording, using a closer inspection camera, was reviewed through running and
 settlement: Root/output/raven-ground-2026-12-15/raven-phone.webm. No camera default
 or UI change ships with that recording.
+
+
+## 15 December 2026 · Phone entrance and navigation
+
+Ben reprioritized mobile viewability before the paused Raven air-animation pass.
+The live 320×568 audit found the original portal action at y≈2739: almost five
+screens below the first-visit artwork. A mobile-only sticky “Enter the palace”
+shortcut now uses the existing wander/close path and remembers the welcome.
+The original portal, portraits, text and desktop presentation remain intact.
+Header music buttons now have separate 44×44px minimum touch targets.
+
+The paused Raven changes are excluded from this release. The mobile regression
+script is `scripts/check-mobile-usability.mjs`; it exercises fresh and return
+visits, entrance after scrolling, music/search, Reading navigation and Dojo width
+in Chromium and WebKit at 320×568, 390×844, 844×390 and 1440×900. Local screenshots
+are in `output/mobile-usability-2026-12-15` under the Root workspace. Browser
+emulation is not a physical-phone performance measurement.
+
+Validation: 349 unit tests and build pass (10 existing data warnings). All eight
+mobile/desktop navigation cases and all six Dojo phone-control cases pass in
+Chromium/WebKit. The narrow-phone entrance and Reading screenshots were reviewed.
