@@ -3002,3 +3002,21 @@ checks pass, with reduced-motion omission. Protected home source and public artw
 match origin/main 04c5b0b; all seven live home files match candidate bytes before deploy.
 Evidence: local output/dojo-gaze-2026-12-15. Publication/live verification goes in the
 local continuation handoff. Use this release checkout only.
+
+
+## 15 December 2026 · Folded sash follow-through
+
+User renewed refinement/test/publish scope. Dojo-only tailoring and rig modules replace
+the rigid sash with a closed folded strip: anchored belt edge, outward/forward drape
+and smoothed cloth/impact bending. No combat target/timing change. 335 unit tests and
+build pass (10 existing data warnings). Final Chromium/WebKit character/contact/framing,
+full-bout lifecycle and six mobile checks pass. Close-up rest/turn/hit/return review
+completed; maximum isolated fighter 109 draws / 21,060 triangles. CPU deformation cost
+is separate from draw count; no physical-device FPS claim. Pause/reset/reduced-motion
+and closed-geometry bounds are covered. The first exact-coordinate tests exposed signed
+zero differences; attachment coordinates now use canonical zero.
+
+Protected home source/public art match origin/main 9460304. Seven live protected files
+match the build before publication. Evidence: output/dojo-sash-2026-12-15. Publication
+and final live-byte verification belong in the local continuation handoff. Publish only
+from this release checkout, not the older Root checkout.

@@ -279,3 +279,18 @@ isolated fighter: 109 draws / 21,028 triangles, up from 20,580 triangles and bel
 the existing 110 / 22,000 review limit. No physical-device FPS claim. Sixteen-pose
 character sheets pass in Chromium/WebKit; Chromium sheet visually reviewed. 333 unit
 tests, build, contact, framing, lifecycle and six mobile cases pass.
+
+
+## 15 December 2026 · Folded sash and cloth follow-through
+
+The rigid extruded sash is replaced by a closed six-row fabric surface with a centre
+fold, a six-millimetre lining and an outward/forward drape. Its belt edge is fixed;
+the lower vertices bend with smoothed existing cloth/impact loads and settle during
+recovery. The tail curves toward the outer hip to become clearer during turns, while
+the raised thigh can still naturally occlude it. No independent animation clock.
+Pause preserves vertices exactly; reset and reduced motion return to the authored drape.
+
+One existing draw is reused: maximum isolated fighter 109 draws / 21,060 triangles
+(previously 21,028). The deformation updates 36 vertices and normals when its load
+changes; unchanged draw count is not a physical-device performance claim. Close-up
+review covers rest, turn, hit and return; source/homepage assets remain untouched.

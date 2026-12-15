@@ -1,6 +1,6 @@
 import { createTurnFlow } from '../../xi/3d/motion-flow.js';
 import * as THREE from '../../xi/vendor/three.min.js';
-import { jacketStitchGeometry, bootUpperDetailGeometry } from './dojo-tailoring.js';
+import { jacketStitchGeometry, bootUpperDetailGeometry, createFoldedSashGeometry } from './dojo-tailoring.js';
 import { createAnimeHead, poseDojoFace } from './dojo-character.js';
 import { createDojoPalette, createDojoInk } from './dojo-materials.js';
 import { createLimb, createTorso, bootGeometry, palmGeometry, fingerSegmentGeometry } from './dojo-anatomy.js';
@@ -146,7 +146,9 @@ export function createDojoFighter(scene, rival=false) {
   profile(body,[[-.055,.228],[.055,.228]],wrap,[0,0,0],[1,1,.72]);
   const clasp=panel(body,[[.07,-.025],[.105,-.035],[.135,-.015],[.125,.028],[.085,.032]],trim,.008);clasp.position.z=.165;
   const sash=group(body,'sash');sash.position.set(-.14,0,.16);
-  panel(sash,[[-.043,0],[.043,0],[.038,-.27],[-.022,-.36],[-.044,-.29]],wrap,.012);
+  const sashCloth=createFoldedSashGeometry();
+  mesh(sash,sashCloth.geometry,wrap).name='folded sash cloth';
+  let sashBend=0,sashTurn=0;
   mesh(chest,cylinder,skin,[0,.565,0],[.068,.18,.068]);
   const head=createAnimeHead(chest,{cel,rival});head.position.set(0,.75,.008);head.scale.set(1.02,.97,1.00);
 
@@ -295,6 +297,11 @@ export function createDojoFighter(scene, rival=false) {
     sashTilt=blend(sashTilt,.12+moving*Math.sin(cycle-.6)*.12+extension*.35+balance.pitch*.8,10);
     sash.rotation.x=reduced?.12:sashTilt;sash.rotation.z=reduced?0:-balance.roll*.6;
     const clothPose=clothFlow({time,pitch:balance.pitch*.45+extension*.12+evadeUpperBlend*.10+moving*.035+absorption*.08,turn:-chest.rotation.y*.22,roll:-balance.roll*.3,reduced});
+    // The tail trails the existing cloth load, accepting impacts without
+    // swinging the attachment point or adding a clock that continues on pause.
+    sashBend=blend(sashBend,reduced?0:clothPose.pitch*1.4+absorption*.28,12);
+    sashTurn=blend(sashTurn,reduced?0:clothPose.turn*1.8,10);
+    sashCloth.pose(sashBend,sashTurn);
     for(const {hem,side,back} of hems){
       const legFollow=(side<0?stride.right:stride.left)*travel;
       const pitch=clothPose.pitch+(reduced?0:side*moving*Math.sin(cycle-.65)*.018-legFollow*.45+(back?hipLoad*.60:0));
