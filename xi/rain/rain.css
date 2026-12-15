@@ -16,14 +16,14 @@
   .story-top p{min-width:0}.story-top span{flex:none;color:#baa4af}
   h1{font-size:clamp(25px,7.6vw,34px);line-height:1.12;margin:10px 0 12px;letter-spacing:-.035em;text-wrap:balance}
   #line{font-size:14px;line-height:1.55;min-height:4.65em;margin:0 0 17px;color:#e5d8df}
-  .actions{display:grid;grid-template-columns:minmax(0,1fr) 88px;gap:9px}
-  #next,#replay{grid-column:1;grid-row:1;min-width:0;min-height:48px;padding:12px 15px;font-size:12px;line-height:1.35;text-align:left;box-shadow:0 4px 24px #d69bb51c}
+  .actions{display:grid;grid-template-columns:44px minmax(0,1fr) 88px;gap:9px}
+  #next,#replay{grid-column:2;grid-row:1;min-width:0;min-height:48px;padding:12px 15px;font-size:12px;line-height:1.35;text-align:left;box-shadow:0 4px 24px #d69bb51c}
   #next{background:linear-gradient(110deg,#efd9df,#dcb4c5);border-color:#efd3df}
-  #replay{border-color:#dcb4c5;color:#f0d6e2}#pause{grid-column:2;grid-row:1;padding:10px 8px;min-height:48px;font-size:11px}
+  #replay{border-color:#dcb4c5;color:#f0d6e2}#pause{grid-column:3;grid-row:1;padding:10px 8px;min-height:48px;font-size:11px}
   .footnote{font-size:8px;line-height:1.5;letter-spacing:.08em;margin-top:14px;color:#c1a9b5;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   .footnote span{display:inline;margin:0;color:#aa95a0}
 }
-@media (max-width:360px){.story{padding-left:16px;padding-right:16px}.story-top{font-size:7.5px}header{gap:7px}header>span{font-size:7px}#line{font-size:13px}.actions{grid-template-columns:minmax(0,1fr) 82px}}
+@media (max-width:360px){.story{padding-left:16px;padding-right:16px}.story-top{font-size:7.5px}header{gap:7px}header>span{font-size:7px}#line{font-size:13px}.actions{grid-template-columns:44px minmax(0,1fr) 82px}}
 
 /* A small optional hello, outside the illustration's image semantics. */
 .stitch-hello{position:absolute;top:84px;right:clamp(18px,4vw,64px);z-index:2;display:grid;justify-items:end;gap:7px;max-width:210px}
@@ -38,3 +38,8 @@
 
 @media(min-width:601px){#fallback{right:250px}}
 @media(max-width:600px){#fallback{top:auto;bottom:12px}}
+
+/* Revisit a moment without replaying its sound cue. */
+#previous{width:44px;min-height:44px;padding:10px 0;background:#0006;font-size:20px}
+#previous:disabled{opacity:.4;cursor:default}
+@media(max-width:600px){#previous{grid-column:1;grid-row:1;min-height:48px}}

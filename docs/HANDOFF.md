@@ -2439,3 +2439,20 @@ current appearance copy, opening/closing help without entering play, native Run 
 Step School activation without a jump, and the actual quiet-scene keyboard route.
 Phone and landscape screenshots were inspected. Browser emulation is not a
 physical-device certification.
+
+### 2026-12-14 — Revisit moments in After the Rain
+
+The lagoon scene now has a “Previous moment” control. Readers can move backward
+through all seven moments without replaying the whole scene. Rewinding cancels the
+current sound cue, preserves the sound preference, resets the optional Stitch
+hello, and respects Stillness/reduced motion. The first moment disables Previous
+and returns keyboard focus to Next. Phone controls remain at least 44px; the
+previous, next/replay and Stillness buttons share one row. Story text, author/draft
+labels, home, city movement and combat are unchanged.
+
+295 unit tests and build pass (10 existing data warnings). The focused navigation
+check passes Chromium and WebKit at 320×568, 390×844, 844×390 and 1440×900: all seven
+moments forward/back, native keyboard and touch, focus handoffs, sound cancellation
+without new audio, greeting reset, Stillness and the no-WebGL illustration. The
+existing complete scene regression also passes. Phone screenshots were inspected.
+Tests use browser emulation, not a physical phone.

@@ -9,5 +9,6 @@ export const BEATS = Object.freeze([
   { title: '…', speaker: 'ONE BLINK', line: 'The city’s lights blink once, as if something heard. Stitch leans against your leg. The sky stays silent.', action: null, sound: 'quiet' },
 ]);
 export const nextBeat = n => Number.isInteger(n) && n >= 0 ? Math.min(n + 1, BEATS.length - 1) : 0;
+export const previousBeat = n => Number.isInteger(n) && n > 0 ? Math.min(n - 1, BEATS.length - 1) : 0;
 // One gentle dimming, never a repeated flash; reduced motion keeps the lights steady.
 export const cityLight = (beat, elapsed, reduced) => beat === 6 && !reduced && elapsed >= 0 && elapsed < 2 ? 1 - .55 * Math.sin(elapsed / 2 * Math.PI) ** 2 : 1;

@@ -1,5 +1,5 @@
 import { stitchGreeting } from './greeting.js';
-import { BEATS, nextBeat } from './story.js';
+import { BEATS, nextBeat, previousBeat } from './story.js';
 import { createRainArt, drawFallback } from './art.js';
 const $ = s => document.querySelector(s), media = matchMedia('(prefers-reduced-motion: reduce)');
 let beat=0, elapsed=0, time=0, frame=0, last=0, still=false, art=null, dead=false, helloAt=-Infinity;
@@ -11,12 +11,13 @@ try {art=createRainArt(host,{reduced:media.matches,coarse:matchMedia('(pointer:c
 function render(){const state={beat,elapsed,time,still:still||media.matches,hello:stitchGreeting(time-helloAt,still||media.matches)};if(art)art.render(state);else drawFallback(canvas,beat,time,state.still,state.hello);}
 function schedule(){cancelAnimationFrame(frame);frame=0;if(dead||document.hidden||still||media.matches)return;last=performance.now();frame=requestAnimationFrame(loop);}
 function loop(now){frame=0;if(dead||document.hidden||still||media.matches)return;const dt=(now-last)/1000;if(dt>=1/30){last=now;const step=Math.min(dt,.1);elapsed+=step;time+=step;render();}frame=requestAnimationFrame(loop);}
-function copy(){helloAt=-Infinity;$('#hello-note').textContent='';$('.stitch-hello').hidden=beat>2;const b=BEATS[beat];$('#speaker').textContent=b.speaker;$('#count').textContent=`${String(beat+1).padStart(2,'0')} / 07`;$('#title').textContent=b.title;$('#line').textContent=b.line;$('#next').hidden=!b.action;$('#next').textContent=b.action?`${b.action} ↗`:'';$('#replay').hidden=beat!==BEATS.length-1;host.setAttribute('aria-label',b.line);document.body.dataset.beat=beat;render();}
+function copy(){helloAt=-Infinity;$('#hello-note').textContent='';$('.stitch-hello').hidden=beat>2;const b=BEATS[beat];$('#speaker').textContent=b.speaker;$('#count').textContent=`${String(beat+1).padStart(2,'0')} / 07`;$('#title').textContent=b.title;$('#line').textContent=b.line;$('#previous').disabled=beat===0;$('#next').hidden=!b.action;$('#next').textContent=b.action?`${b.action} ↗`:'';$('#replay').hidden=beat!==BEATS.length-1;host.setAttribute('aria-label',b.line);document.body.dataset.beat=beat;render();}
 $('#hello').addEventListener('click',()=>{
  if(beat>2||dead)return;
  helloAt=time;$('#hello-note').textContent='Stitch perks up. Hello, you.';render();
 });
 $('#next').addEventListener('click',()=>{beat=nextBeat(beat);elapsed=0;copy();sound.play(BEATS[beat].sound);if(beat===BEATS.length-1)$('#replay').focus();});
+$('#previous').addEventListener('click',()=>{if(beat===0)return;sound.cancel();beat=previousBeat(beat);elapsed=0;copy();if(beat===0)$('#next').focus();});
 $('#replay').addEventListener('click',()=>{sound.cancel();beat=0;elapsed=0;copy();$('#next').focus();});
 $('#pause').addEventListener('click',()=>{still=!still;$('#pause').setAttribute('aria-pressed',String(still));$('#pause').textContent=still?'Let it move':'Stillness';render();schedule();});
 function soundLabel(){$('#sound').textContent=sound.on?'Sound on':'Sound off';$('#sound').setAttribute('aria-pressed',String(sound.on));}
