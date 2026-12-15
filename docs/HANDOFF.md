@@ -2963,3 +2963,15 @@ logic was unchanged. Failure/correction history is retained in browser-attempts.
 Protected front-page source/artwork match origin/main ac4072b; seven protected
 live files match the candidate build byte-for-byte before publication. Continue
 from this release checkout. Publication verification belongs to the local handoff.
+
+
+## 15 December 2026 · Hair materials and preserved homepage
+
+Ben requested another tested/pushed refinement of Manjusri and the dojo. Website work
+is limited to dojo-character.js and dojo-materials.js: filtered close-up curl/strand
+variation and a restrained sheen, preserving original hair silhouettes. 330 unit tests,
+build (10 existing data warnings), Chromium/WebKit character/contact/framing, full-bout
+lifecycle and six mobile checks pass. Max isolated character is still 107 draws /
+20,516 triangles; no device-FPS claim. Local evidence: output/dojo-hair-2026-12-15.
+Protected home source and public artwork match origin/main ac982b6. Live publication
+and final byte verification belong in the local continuation handoff.

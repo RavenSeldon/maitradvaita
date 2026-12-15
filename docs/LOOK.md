@@ -232,3 +232,19 @@ No sole/contact pivot, footwork, collision, combat timing, or front-page change.
 Maximum isolated fighter is 107 draws / 20,516 triangles (previously 105 / 19,236),
 inside the existing 110 / 22,000 review limit. No device-FPS claim. Four close-up
 views and the 16-pose character sheet were reviewed in Chromium/WebKit.
+
+
+## 15 December 2026 · Close-up hair material refinement
+
+The author's close-cropped crown has subtle, irregular curl highlights; the rival's
+swept planes have fine directional strands. Both receive a restrained blue-grey sheen.
+Object-space coordinates keep detail attached during movement, and screen derivatives
+fade fine patterns as they become subpixel. The first regular curl grid was rejected
+in visual review; varied centres/radii and lower contrast keep the crop from looking
+like patterned fabric. Existing silhouettes, hairline, skin and facial geometry stay
+unchanged. No hanging locks, added textures, meshes or rendering passes.
+
+The isolated character budget remains 107 draws / 20,516 triangles. Shader arithmetic
+increases; unchanged draw counts are not a physical-device performance measurement.
+Sixteen-pose screenshots were reviewed in Chromium/WebKit. Unit/build, contact, framing,
+lifecycle and mobile browser gates pass; see HANDOFF.md for evidence location.

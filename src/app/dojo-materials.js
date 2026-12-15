@@ -8,9 +8,9 @@ export function createDojoPalette() {
     map.minFilter=map.magFilter=THREE.NearestFilter;map.generateMipmaps=false;map.needsUpdate=true;return map;
   }
   const clothRamp=ramp([72,128,208,255]),skinRamp=ramp([90,174,255]);
-  function cel(color,{skin=false,edge=false,edgeStrength=1,fabric=false,side=THREE.FrontSide}={}) {
+  function cel(color,{skin=false,edge=false,edgeStrength=1,fabric=false,hair=null,side=THREE.FrontSide}={}) {
     const material=new THREE.MeshToonMaterial({color,gradientMap:skin?skinRamp:clothRamp,side});
-    material.customProgramCacheKey=()=> `dojo-stable-cel-v5-${skin?'skin':'cloth'}-${edge?'edge':'plain'}-${fabric?'weave':'smooth'}`;
+    material.customProgramCacheKey=()=> `dojo-stable-cel-v6-${skin?'skin':'cloth'}-${edge?'edge':'plain'}-${fabric?'weave':'smooth'}-${hair||'none'}`;
     material.onBeforeCompile=shader=>{
       // Keep the authored cel bands, but integrate the boundary over a screen
       // pixel so folds and cheeks do not sparkle as the fighter turns.
@@ -38,6 +38,38 @@ export function createDojoPalette() {
           vec2 resolved=1.0-smoothstep(vec2(0.22),vec2(0.65),fwidth(threads));
           vec2 weave=sin(threads*6.2831853)*resolved;
           diffuseColor.rgb*=1.0+0.035*(weave.x+weave.y);`);
+      }
+      if(hair){
+        // Object-space strands stay attached to the crown. Fine detail fades out
+        // before becoming subpixel; this adds no texture or geometry pass.
+        shader.vertexShader=shader.vertexShader.replace('#include <common>',`#include <common>
+          varying vec3 dojoHairPoint;`);
+        shader.vertexShader=shader.vertexShader.replace('#include <begin_vertex>',`#include <begin_vertex>
+          dojoHairPoint=position;`);
+        shader.fragmentShader=shader.fragmentShader.replace('#include <common>',`#include <common>
+          varying vec3 dojoHairPoint;`);
+        const pattern=hair==='crop'?`
+          vec2 uv=vec2(atan(dojoHairPoint.z+0.012,dojoHairPoint.x)*0.14,dojoHairPoint.y)*74.0;
+          float aa=max(length(fwidth(uv)),0.02);
+          uv.x+=mod(floor(uv.y),2.0)*0.5;
+          float seed=fract(sin(dot(floor(uv),vec2(127.1,311.7)))*43758.5453);
+          vec2 curl=fract(uv)-0.5+vec2(sin(seed*6.283),cos(seed*6.283))*0.16;
+          float arc=1.0-smoothstep(0.025+aa,0.075+aa,abs(length(curl)-(0.20+seed*0.10)));
+          arc*=smoothstep(-0.16,0.06,dot(curl,vec2(cos(seed*6.283),sin(seed*6.283))));
+          float strand=arc*(1.0-smoothstep(0.28,0.70,aa));
+        `:`
+          float sweep=(dojoHairPoint.x+0.22*dojoHairPoint.y*dojoHairPoint.y)*220.0;
+          float aa=max(fwidth(sweep),0.02);
+          float strand=(0.5+0.5*sin(sweep*6.2831853))*(1.0-smoothstep(0.3,0.8,aa));
+        `;
+        shader.fragmentShader=shader.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
+          ${pattern}
+          diffuseColor.rgb*=1.0+strand*0.16;`);
+        shader.fragmentShader=shader.fragmentShader.replace('#include <opaque_fragment>',`
+          float hairFacing=max(dot(normal,normalize(vViewPosition)),0.0);
+          float sheen=pow(hairFacing,5.0)*max(dot(normal,normalize(mat3(viewMatrix)*vec3(-4.0,8.0,6.0))),0.0);
+          outgoingLight+=vec3(0.022,0.030,0.037)*sheen;
+          #include <opaque_fragment>`);
       }
       if(!edge)return;
       shader.uniforms.dojoEdgeStrength={value:edgeStrength};
