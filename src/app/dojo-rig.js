@@ -1,8 +1,9 @@
 import { createTurnFlow } from '../../xi/3d/motion-flow.js';
 import * as THREE from '../../xi/vendor/three.min.js';
+import { jacketStitchGeometry } from './dojo-tailoring.js';
 import { createAnimeHead, poseDojoFace } from './dojo-character.js';
 import { createDojoPalette, createDojoInk } from './dojo-materials.js';
-import { createLimb, createTorso, bootGeometry, palmGeometry } from './dojo-anatomy.js';
+import { createLimb, createTorso, bootGeometry, palmGeometry, fingerSegmentGeometry } from './dojo-anatomy.js';
 import { createFootwork, createWeightShift, damp, smooth, strikePose, solveKnee, solveArm, readyPose, createDodgeFlow, strikeReturnArc, strikeTorsoReach, createStrideFlow, createClothFlow, strikeWeight, bootPivotOffset, kickChamber, contactLoad } from './dojo-motion.js';
 
 // Original dojo-only training rig. Shared city avatars and bout rules stay independent.
@@ -13,12 +14,12 @@ export function createDojoFighter(scene, rival=false) {
   // Clothing receives the city edge light; skin keeps its own warmer values.
   const {cel}=createDojoPalette(),limbInk=createDojoInk();
   const clothColor=rival?'#592f4a':'#101d2b';
-  const cloth=cel(clothColor,{edge:true}),pants=cel('#17212d',{edge:true,edgeStrength:.55}),skin=cel(rival?'#9c664c':'#80533e',{skin:true});
-  const wrap=cel(rival?'#b79569':'#962f49'),trim=cel('#9d8e6b'),shoe=cel('#111923'),lining=cel(rival?'#8f5268':'#273a4b'),glove=cel(rival?'#bda58a':'#cedcd5');
+  const cloth=cel(clothColor,{edge:true,fabric:true}),pants=cel('#17212d',{edge:true,edgeStrength:.55,fabric:true}),skin=cel(rival?'#9c664c':'#80533e',{skin:true});
+  const wrap=cel(rival?'#b79569':'#962f49'),trim=cel('#9d8e6b'),shoe=cel('#111923'),lining=cel(rival?'#8f5268':'#273a4b',{fabric:true}),glove=cel(rival?'#bda58a':'#cedcd5');
   const seam=material(rival?'#e267ae':'#80d6d4',.6,.2);seam.emissive.set(rival?'#8b245c':'#126a7a');seam.emissiveIntensity=.65;
   const contour=new THREE.MeshBasicMaterial({color:'#070d19',side:THREE.BackSide});
   function outline(o){const edge=new THREE.Mesh(o.geometry,contour);edge.scale.setScalar(1.022);edge.name='ink contour';o.add(edge);return o;}
-  const digit=new THREE.SphereGeometry(1,10,8);
+  const digit=fingerSegmentGeometry();
   const sphere=new THREE.SphereGeometry(1,16,12),cylinder=new THREE.CylinderGeometry(1,1,1,12);
   function mesh(parent,g,m,at=[0,0,0],scale=[1,1,1]){const o=new THREE.Mesh(g,m);o.position.set(...at);o.scale.set(...scale);parent.add(o);return o;}
   function ellipsoid(parent,m,at,scale){return mesh(parent,sphere,m,at,scale);}
@@ -39,6 +40,7 @@ export function createDojoFighter(scene, rival=false) {
   const up=new THREE.Vector3(0,1,0),direction=new THREE.Vector3(),wristTurn=new THREE.Quaternion();
   const body=group(root,'body'),chest=group(body,'chest');
   const torsoSurface=createTorso(chest,{material:cloth,outline:limbInk});
+  torsoSurface.bindPanel(jacketStitchGeometry(),cel(rival?'#a8807e':'#74888d'),'stitched jacket seams');
   const lapel=panel(chest,[[-.09,.53],[-.155,.43],[-.045,.18],[.045,-.035],[.074,.015],[-.014,.30]],lining);lapel.position.z=.148;
   const overlap=panel(chest,[[.10,.52],[.18,.44],[.08,.25],[-.015,.15],[-.05,.22]],cloth);overlap.position.z=.165;
   for(const y of [.10,.19,.28]){const frog=panel(chest,[[.075,y],[.14,y],[.145,y+.009],[.075,y+.009]],trim);frog.position.z=.151;}
@@ -97,7 +99,7 @@ export function createDojoFighter(scene, rival=false) {
   // Curved, folded fabric gives each coat a distinct silhouette instead of flat
   // rectangular flaps. The short rival jacket leaves more of the stance visible.
   // Lift the folded coat above the trouser value; no detached bright hem stripe.
-  const fabric=cel(rival?'#663c55':'#243749',{edge:true,side:THREE.DoubleSide});
+  const fabric=cel(rival?'#663c55':'#243749',{edge:true,fabric:true,side:THREE.DoubleSide});
   function drape(side,length,back){
     const positions=[],indices=[],columns=7;
     const rows=[[0,.025,.205],[-length*.32,.035,.225],[-length*.73,.045,.25],[-length+.012,.065,.275],[-length,.065,.275]];

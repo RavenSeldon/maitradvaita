@@ -2932,3 +2932,17 @@ Before publication, origin/main was 93e8913 and all seven protected front-page
 files matched the live site byte-for-byte. Source home assets, public art and core
 combat are unchanged. Publish from this release checkout only; do not publish
 the older Root checkout wholesale. AKUMA stays scoped to this website only.
+
+
+## 15 December 2026 · Tapered hands and jacket detail
+
+Ben requested another Manjusri/dojo refinement and push, with the front page
+exactly preserved. This website checkpoint changes dojo-only anatomy, materials
+and rig detail: tapered finger segments, raised jacket stitches and filtered
+cloth weave. See LOOK.md for cost and scope. 330 unit tests, build, Chromium/WebKit
+character/contact/framing, full-bout lifecycle and six mobile cases pass. Detail
+and framing screenshots reviewed. Maximum isolated fighter: 105 draws / 19,236
+triangles; no physical-device performance claim. All protected front-page source
+and public artwork match origin/main 967e06e. Publication and live byte verification
+are recorded separately in the local continuation handoff. Continue publishing
+from this isolated release checkout, not the older Root checkout.

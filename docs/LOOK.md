@@ -203,3 +203,21 @@ before publication. Artwork and CANON records are unchanged.
 
 Ben's clarified creative boundary: AKUMA belongs only within maitradvaita.com,
 nowhere else. This records scope; no new character is added by this facial pass.
+
+
+## 15 December 2026 · Hands and tailored cloth
+
+The dojo fingers use tapered phalange geometry within the existing two-joint hand
+rig. Raised, broken topstitches follow the jacket lapel, overlap and back panels,
+sharing the torso shoulder weights in one extra draw per fighter. Cloth receives
+a subtle bind-pose weave that fades as it becomes subpixel; skin stays smooth.
+No new texture, post-processing pass or animation clock. This is incremental
+original character detail, not a claim of matching a studio anime production.
+
+Chromium/WebKit detail review covers 16 close-up/action views and finite skinned
+deformation through the existing 120 Hz sequences. Maximum isolated fighter:
+105 draws / 19,236 triangles (previously 104 / 17,700), within the existing budget.
+These headless measurements are not physical-device FPS. Full combat, contact,
+framing, lifecycle and six mobile browser checks pass; 330 unit tests and build
+pass with the same 10 data warnings. Evidence: local output/dojo-tailoring-2026-12-15.
+Front-page source/artwork and combat rules are unchanged.

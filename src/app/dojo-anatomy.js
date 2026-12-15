@@ -150,3 +150,17 @@ export function createTorso(parent,{material,outline}){
   if(outline)bindPanel(geometry,outline,'tailored torso ink');
   return {mesh,bindPanel,update(side,y,z){(side<0?left:right).position.set(0,y,z);}};
 }
+
+
+// Tapered phalanges keep the two-joint rig while softening the bead-like silhouette.
+export function fingerSegmentGeometry(){
+  const rings=[[-.90,.52],[-.65,.87],[-.20,1],[.35,.94],[.65,.76],[.85,.48]],n=16;
+  const p=[],ix=[];
+  for(const [y,r]of rings)for(let i=0;i<n;i++){const a=i/n*Math.PI*2;p.push(Math.sin(a)*r,y,Math.cos(a)*r);}
+  for(let row=0;row<rings.length-1;row++)for(let i=0;i<n;i++){
+    const a=row*n+i,b=row*n+(i+1)%n,c=a+n,d=b+n;ix.push(a,b,d,a,d,c);
+  }
+  const bottom=p.length/3;p.push(0,-1,0);const top=p.length/3;p.push(0,1,0);
+  for(let i=0;i<n;i++){const j=(i+1)%n,last=(rings.length-1)*n;ix.push(bottom,j,i,top,last+i,last+j);}
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.setIndex(ix);g.computeVertexNormals();return g;
+}

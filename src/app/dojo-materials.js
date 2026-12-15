@@ -8,9 +8,9 @@ export function createDojoPalette() {
     map.minFilter=map.magFilter=THREE.NearestFilter;map.generateMipmaps=false;map.needsUpdate=true;return map;
   }
   const clothRamp=ramp([72,128,208,255]),skinRamp=ramp([90,174,255]);
-  function cel(color,{skin=false,edge=false,edgeStrength=1,side=THREE.FrontSide}={}) {
+  function cel(color,{skin=false,edge=false,edgeStrength=1,fabric=false,side=THREE.FrontSide}={}) {
     const material=new THREE.MeshToonMaterial({color,gradientMap:skin?skinRamp:clothRamp,side});
-    material.customProgramCacheKey=()=> `dojo-stable-cel-v4-${skin?'skin':'cloth'}-${edge?'edge':'plain'}`;
+    material.customProgramCacheKey=()=> `dojo-stable-cel-v5-${skin?'skin':'cloth'}-${edge?'edge':'plain'}-${fabric?'weave':'smooth'}`;
     material.onBeforeCompile=shader=>{
       // Keep the authored cel bands, but integrate the boundary over a screen
       // pixel so folds and cheeks do not sparkle as the fighter turns.
@@ -24,6 +24,21 @@ export function createDojoPalette() {
           ${bands}
           return vec3(level);
         }`);
+      if(fabric){
+        // Bind-pose coordinates keep the weave attached to moving/skinned fabric.
+        // Fade before threads become subpixel, avoiding moire in the full bout.
+        shader.vertexShader=shader.vertexShader.replace('#include <common>',`#include <common>
+          varying vec3 dojoFabricPoint;`);
+        shader.vertexShader=shader.vertexShader.replace('#include <begin_vertex>',`#include <begin_vertex>
+          dojoFabricPoint=position;`);
+        shader.fragmentShader=shader.fragmentShader.replace('#include <common>',`#include <common>
+          varying vec3 dojoFabricPoint;`);
+        shader.fragmentShader=shader.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
+          vec2 threads=dojoFabricPoint.xy*280.0;
+          vec2 resolved=1.0-smoothstep(vec2(0.22),vec2(0.65),fwidth(threads));
+          vec2 weave=sin(threads*6.2831853)*resolved;
+          diffuseColor.rgb*=1.0+0.035*(weave.x+weave.y);`);
+      }
       if(!edge)return;
       shader.uniforms.dojoEdgeStrength={value:edgeStrength};
       shader.uniforms.dojoCyan={value:new THREE.Color('#c7dce6')};
