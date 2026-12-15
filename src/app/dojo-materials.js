@@ -10,7 +10,7 @@ export function createDojoPalette() {
   const clothRamp=ramp([72,128,208,255]),skinRamp=ramp([90,174,255]);
   function cel(color,{skin=false,edge=false,edgeStrength=1,fabric=false,hair=null,side=THREE.FrontSide}={}) {
     const material=new THREE.MeshToonMaterial({color,gradientMap:skin?skinRamp:clothRamp,side});
-    material.customProgramCacheKey=()=> `dojo-stable-cel-v6-${skin?'skin':'cloth'}-${edge?'edge':'plain'}-${fabric?'weave':'smooth'}-${hair||'none'}`;
+    material.customProgramCacheKey=()=> `dojo-stable-cel-v7-${skin?'skin':'cloth'}-${edge?'edge':'plain'}-${fabric?'weave':'smooth'}-${hair||'none'}`;
     material.onBeforeCompile=shader=>{
       // Keep the authored cel bands, but integrate the boundary over a screen
       // pixel so folds and cheeks do not sparkle as the fighter turns.
@@ -19,7 +19,7 @@ export function createDojoPalette() {
       shader.fragmentShader=shader.fragmentShader.replace('#include <gradientmap_pars_fragment>',`
         vec3 getGradientIrradiance(vec3 normal, vec3 lightDirection) {
           float light=dot(normal,lightDirection)*0.5+0.5;
-          float aa=max(fwidth(light)*0.75,0.006);
+          float aa=max(fwidth(light)*0.75,${skin?0.035:0.012});
           float level=${values[0]/255};
           ${bands}
           return vec3(level);

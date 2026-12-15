@@ -329,3 +329,19 @@ a follow-up strike progressively takes over the load. The curve starts and ends
 at zero without a velocity jump, has a bounded 70 ms peak, and settles within
 360 ms. It only follows an observed dodge, uses bout time and vanishes under OS
 reduced motion. No new geometry, draw calls, gameplay timing or collision rules.
+
+## Face, palm and jacket contours · 15 December 2026
+
+The Dojo head keeps its authored facial landmarks, broad eye plane and distinct
+jaw profiles. Curved cross-sections and bounded cheek/jaw midpoints soften the
+silhouette; the hidden crown keeps its original rings. The palm now has a rounded
+heel, pad and knuckle fan, with the existing finger/thumb anchors and articulation.
+The skinned jacket uses a rounder 24-point cross-section on its existing bones.
+Skin cel transitions are slightly softer, while cloth retains clear light bands.
+
+Geometry is redistributed from tiny iris, finger circumference and bracer-wire
+segments into these larger contours. No new meshes, material passes or clocks.
+The isolated fighter check measures at most 109 draws / 21,780 triangles (+80),
+below the unchanged 110 / 22,000 limits. This is a refinement of the original
+procedural fighters, not parity with the supplied high-fidelity video. Home,
+shared city models, combat timing and existing weighted motion are unchanged.

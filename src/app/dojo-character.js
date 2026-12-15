@@ -15,7 +15,10 @@ function merge(parts){
 }
 export function animeHeadGeometry(rival=false){
   // Front section is intentionally broad: eyes sit on the face, not a sphere.
-  const section=[[0,1],[.48,.97],[.83,.79],[1,.32],[.92,-.49],[.55,-.89],[0,-1],[-.55,-.89],[-.92,-.49],[-1,.32],[-.83,.79],[-.48,.97]];
+  const controls=[[0,1],[.48,.97],[.83,.79],[1,.32],[.92,-.49],[.55,-.89],[0,-1],[-.55,-.89],[-.92,-.49],[-1,.32],[-.83,.79],[-.48,.97]];
+  // Round the section between authored landmarks, retaining the broad eye plane.
+  const contour=new THREE.CatmullRomCurve3(controls.map(([x,z])=>new THREE.Vector3(x,0,z)),true,'catmullrom',.3);
+  const section=Array.from({length:24},(_,i)=>{const p=contour.getPoint(i/24);return [p.x,p.z];});
   // Brow, cheekbone, jaw angle and chin have distinct profiles. A broader
   // author jaw and narrower rival face keep the two heads from reading as clones.
   const rings=[[-.163,rival?.040:.047,.055,.035],[-.142,rival?.066:.079,.069,.028],
@@ -23,10 +26,20 @@ export function animeHeadGeometry(rival=false){
     [-.035,rival?.128:.133,.105,.004],[.005,.132,.108,0],
     [.048,.131,.109,-.001],[.083,.130,.105,-.003],
     [.12,.125,.102,-.004],[.165,.095,.077,-.012],[.185,.035,.035,-.018]];
+  // Bounded cubic midpoints soften cheek/jaw transitions without moving the
+  // fitted eyes, nose, hairline or original silhouette landmarks.
+  const profile=[];
+  for(let i=0;i<rings.length;i++){
+    profile.push(rings[i]);if(i>=7)continue; // The hidden crown keeps its original rings.
+    profile.push(rings[i].map((b,k)=>{
+      const c=rings[i+1][k],a=rings[Math.max(0,i-1)][k],d=rings[Math.min(rings.length-1,i+2)][k];
+      return THREE.MathUtils.clamp((9*b+9*c-a-d)/16,Math.min(b,c),Math.max(b,c));
+    }));
+  }
   const p=[],ix=[],n=section.length;
-  for(const [y,w,d,z]of rings)for(const [sx,sz]of section)p.push(sx*w,y,sz*d+z);
-  for(let row=0;row<rings.length-1;row++)for(let i=0;i<n;i++){const a=row*n+i,b=row*n+(i+1)%n,c=a+n,d=b+n;ix.push(a,b,d,a,d,c);}
-  for(let i=1;i<n-1;i++){ix.push(0,i+1,i);const t=(rings.length-1)*n;ix.push(t,t+i,t+i+1);}
+  for(const [y,w,d,z]of profile)for(const [sx,sz]of section)p.push(sx*w,y,sz*d+z);
+  for(let row=0;row<profile.length-1;row++)for(let i=0;i<n;i++){const a=row*n+i,b=row*n+(i+1)%n,c=a+n,d=b+n;ix.push(a,b,d,a,d,c);}
+  for(let i=1;i<n-1;i++){ix.push(0,i+1,i);const t=(profile.length-1)*n;ix.push(t,t+i,t+i+1);}
   return geometry(p,ix);
 }
 function hairScalpGeometry(){
@@ -154,7 +167,7 @@ function lipGeometry(){
     [0,5,8,0,8,1,1,8,2,2,8,3,3,8,4,4,8,7,7,8,6,6,8,5]);
 }
 function irisGeometry(color){
-  const p=[0,0,.0006],ix=[],colors=[],segments=64,radii=[.0095,.014,.017];
+  const p=[0,0,.0006],ix=[],colors=[],segments=32,radii=[.0095,.014,.017];
   const base=new THREE.Color(color),edge=new THREE.Color('#253034');
   colors.push(base.r,base.g,base.b);
   for(const [ring,radius] of radii.entries())for(let i=0;i<segments;i++){

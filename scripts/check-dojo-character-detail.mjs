@@ -40,7 +40,7 @@ for(const [name,engine]of Object.entries({chromium,webkit})){
     const camera=new THREE.PerspectiveCamera(32,320/340,.05,20);camera.position.copy(target).add(offset);camera.lookAt(target);
     const x=index%4*320,y=(3-Math.floor(index/4))*340;
     renderer.setViewport(x,y,320,340);renderer.setScissor(x,y,320,340);renderer.render(scene,camera);
-    if(renderer.info.render.calls>110||renderer.info.render.triangles>22000)throw Error('Character rendering budget exceeded');
+    if(renderer.info.render.calls>110||renderer.info.render.triangles>22000)throw Error(`Character rendering budget exceeded in ${label}: ${renderer.info.render.calls} calls / ${renderer.info.render.triangles} triangles`);
     stats.push({label,calls:renderer.info.render.calls,triangles:renderer.info.render.triangles});
     const tag=document.createElement('div');tag.className='label';tag.textContent=label;tag.style.left=x+'px';tag.style.top=(1020-y)+'px';document.body.append(tag);
    }

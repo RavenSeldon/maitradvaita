@@ -96,13 +96,19 @@ export function bootGeometry(sole=false){
 // A broad knuckle plane, tapered wrist and shallow palm replace the round mitten.
 // Finger hinges live on the rig so the same hand can open in guard and close to strike.
 export function palmGeometry(){
-  const positions=[],indices=[],section=[[-1,-.6],[-.72,-1],[.72,-1],[1,-.6],[1,.6],[.72,1],[-.72,1],[-1,.6]];
-  const rings=[[-.042,.034,.022],[-.014,.048,.026],[.028,.048,.023],[.045,.040,.020]];
-  for(const [y,w,d] of rings)for(const [x,z] of section)positions.push(x*w,y,z*d);
-  for(let r=0;r<rings.length-1;r++)for(let i=0;i<8;i++){
-    const a=r*8+i,b=r*8+(i+1)%8,c=a+8,d=b+8;indices.push(a,d,b,a,c,d);
+  const positions=[],indices=[],radial=16;
+  // A rounded metacarpal fan: wrist, heel, palm pad, then a tapered knuckle line.
+  // The two-joint fingers and opposed thumb retain their existing anchor points.
+  const rings=[[-.042,.034,.022],[-.030,.040,.024],[-.014,.048,.026],
+    [.006,.049,.025],[.028,.048,.023],[.038,.044,.021],[.045,.040,.020]];
+  for(const [y,w,d] of rings)for(let i=0;i<radial;i++){
+    const a=i/radial*Math.PI*2,s=Math.sin(a),c=Math.cos(a),power=2/2.8;
+    positions.push(Math.sign(s)*Math.abs(s)**power*w,y,Math.sign(c)*Math.abs(c)**power*d);
   }
-  for(let i=1;i<7;i++){indices.push(0,i,i+1);const end=(rings.length-1)*8;indices.push(end,end+i+1,end+i);}
+  for(let r=0;r<rings.length-1;r++)for(let i=0;i<radial;i++){
+    const a=r*radial+i,b=r*radial+(i+1)%radial,c=a+radial,d=b+radial;indices.push(a,b,d,a,d,c);
+  }
+  for(let i=1;i<radial-1;i++){indices.push(0,i+1,i);const end=(rings.length-1)*radial;indices.push(end,end+i,end+i+1);}
   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));g.setIndex(indices);g.computeVertexNormals();return g;
 }
 
@@ -116,7 +122,7 @@ export function createTorso(parent,{material,outline}){
     [.26,.242,.142,2.5],[.35,.271,.136,2.6],[.40,.280,.126,2.65],
     [.435,.258,.116,2.6],[.47,.208,.103,2.4],[.51,.140,.087,2.2],
     [.54,.092,.075,2]];
-  const radial=16,positions=[],indices=[];
+  const radial=24,positions=[],indices=[];
   for(const [y,w,d,p] of rings)for(let i=0;i<radial;i++){
     const angle=i/radial*Math.PI*2,s=Math.sin(angle),c=Math.cos(angle);
     positions.push(Math.sign(s)*Math.abs(s)**(2/p)*w,y,Math.sign(c)*Math.abs(c)**(2/p)*d);
@@ -154,7 +160,7 @@ export function createTorso(parent,{material,outline}){
 
 // Tapered phalanges keep the two-joint rig while softening the bead-like silhouette.
 export function fingerSegmentGeometry(){
-  const rings=[[-.90,.52],[-.65,.87],[-.20,1],[.08,.99],[.35,.94],[.65,.76],[.85,.48]],n=16;
+  const rings=[[-.90,.52],[-.65,.87],[-.20,1],[.08,.99],[.35,.94],[.65,.76],[.85,.48]],n=12;
   const p=[],ix=[];
   for(const [y,r]of rings)for(let i=0;i<n;i++){
     const a=i/n*Math.PI*2,c=Math.cos(a);

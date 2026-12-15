@@ -7,7 +7,7 @@ import { createLimb, createTorso, bootGeometry, palmGeometry, fingerSegmentGeome
 import { createFootwork, createWeightShift, damp, smooth, strikePose, solveKnee, solveArm, readyPose, createDodgeFlow, strikeReturnArc, strikeTorsoReach, createStrideFlow, createClothFlow, strikeWeight, bootPivotOffset, kickChamber, contactLoad, fingerClosure } from './dojo-motion.js';
 
 // Original dojo-only training rig. Shared city avatars and bout rules stay independent.
-// Tailored, faceted training silhouettes with planted legs; animation uses bout time only.
+// Tailored anime training silhouettes with planted legs; animation uses bout time only.
 export function createDojoFighter(scene, rival=false) {
   const root=new THREE.Group();root.name=rival?'Rival · training silhouette':'BEN.MD · Galactic Orca';scene.add(root);
   const material=(color,roughness=.82,metalness=.05)=>new THREE.MeshStandardMaterial({color,roughness,metalness});
@@ -156,7 +156,7 @@ export function createDojoFighter(scene, rival=false) {
   const bindingCurve=new THREE.CatmullRomCurve3(Array.from({length:65},(_,i)=>{
     const t=i/64,a=t*Math.PI*6;return new THREE.Vector3(Math.sin(a)*.053,-.033+t*.066,Math.cos(a)*.053);
   }));
-  const bindingGeometry=new THREE.TubeGeometry(bindingCurve,64,.0028,5,false);
+  const bindingGeometry=new THREE.TubeGeometry(bindingCurve,48,.0028,5,false);
   const arms=[-1,1].map(side=>{
     const surface=createLimb(chest,{name:'continuous sleeve and forearm',upper:.31,lower:.30,outline:limbInk,materials:[cloth,skin],split:rival?.24:side<0?.43:.30,
       folds:[{at:.16,spread:.07,amount:.014,angle:side*.9,slant:.06},{at:.29,spread:.045,amount:-.008,angle:-side*.7,slant:-.04}],

@@ -3069,3 +3069,22 @@ recovery. Local evidence: Root/output/dojo-braking-2026-12-15/phone-braking.webm
 The recording is a browser viewport capture, not a physical-device FPS benchmark.
 Final Chromium/WebKit rendered-contact and Chromium complete-bout/lifecycle checks
 also pass. Fidelity remains a stylized procedural model; this pass improves the weight of its motion.
+
+## Dojo face, hand and clothing pass · 15 December 2026
+
+Ben requested closer model fidelity to the supplied clip: more anime, less blocky,
+phone first, with home unchanged and publication authorized. Refined cheek/jaw
+contours, rounded palm volumes, jacket shoulder sections and cel-light transitions.
+Existing likenesses, expressions, fingers/thumbs, skinning and cloth flow remain.
+The change adds 80 rendered triangles at the isolated maximum, with no added draws.
+
+343 unit tests pass, including new closed-surface/winding, facial-feature clearance,
+finger support and clothing-envelope checks. Build passes with 10 existing data
+warnings. Chromium/WebKit close-up sheets were visually reviewed; all sixteen poses
+keep finite skinning at 120 Hz and meet the unchanged render limit. Complete-mesh
+framing passes at 320/390/844/1440, within 2 DPR / 2.4 MP. Local before/after and phone
+evidence: Root/output/dojo-sculpt-2026-12-15. These are browser emulation checks, not
+physical-device frame-rate measurements. No home source or public artwork changed.
+Six Chromium/WebKit mobile control/layout cases also pass, including simultaneous
+touch and cancellation. Chromium completes the full bout through real controls,
+then verifies pause/resume, blur, context-loss fallback and route re-entry.
