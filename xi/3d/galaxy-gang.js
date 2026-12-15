@@ -6,7 +6,7 @@ export const GANG = Object.freeze([
   ['Ben Amuwo', 'Author'],
   ['Baracus (Claude)', 'the city, Baal, the lights'],
   ['✦🤝✦', 'handshake'],
-  ['Astra (Codex)', 'the Nirvana entrance, the Galactic Orca'],
+  ['Astra (Codex)', 'the CYBERHALLA entrance, the Galactic Orca'],
   ['Ben + Z3THN', 'Raven Seldon, the avatar'],
 ]);
 export const GANG_NEAR = 6;

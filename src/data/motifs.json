@@ -3,8 +3,8 @@
     {
       "id": "motif-nirvana",
       "kind": "motif",
-      "title": "NIRVANA",
-      "summary": "Expansion X · NIRVANA, the Fermi Point of Ben’s fictional digital hall. Curiosity tempered with wisdom; power with judgment. Enter, practise, choose what you carry.",
+      "title": "CYBERHALLA",
+      "summary": "Expansion X · CYBERHALLA · 0 SAMSARA · VALHALLA, the Fermi Point of Ben’s fictional digital hall. Curiosity tempered with wisdom; power with judgment. Enter, practise, choose what you carry.",
       "lore": [
         "Violet at the threshold. A deep-red point named HEL. A laugh somewhere beyond the stars.",
         "Bring the swagger. Keep the open hand.",
@@ -25,6 +25,10 @@
         {
           "source": "author-statement-2026-12-08-after-hours",
           "locator": "Request to strengthen inspiration and imagination using Disco Elysium, the supplied supercut and a light targeted Instagram scan."
+        },
+        {
+          "source": "author-statement-2026-12-14-cyberhalla",
+          "locator": "Direct confirmation: rename the internal room CYBERHALLA with 0 SAMSARA · VALHALLA as its subtitle; preserve the frozen home page and source history."
         }
       ],
       "resources": [
@@ -260,7 +264,7 @@
       "reviewedAt": "2026-12-08",
       "encounter": {
         "kicker": "DIGIHALLA · EXPANSION X",
-        "title": "NIRVANA",
+        "title": "CYBERHALLA",
         "intro": "The city ends at a wall of black glass. Beyond it, dunes cover the lower observatory; only the crown of its antenna remains above the sand. You enter through a seam of cold light. Inside: water, a mirror, a gate. The instruments still respond. There is no attendant.",
         "voices": [
           {
@@ -632,7 +636,7 @@
       "id": "motif-council-threshold",
       "kind": "motif",
       "title": "The Council at the Threshold",
-      "summary": "Expansion X · a playable door at Schrödinger's Civilization. Your inner council argues before you enter; you pass a check by what you carry, every failure turns the wheel, and the tenth door opens onto NIRVANA.",
+      "summary": "Expansion X · a playable door at Schrödinger's Civilization. Your inner council argues before you enter; you pass a check by what you carry, every failure turns the wheel, and the tenth door opens onto CYBERHALLA.",
       "lore": [
         "No dice. No numbers. Only what you carry.",
         "Failing is where the best sentences live.",
@@ -1064,7 +1068,7 @@
                     },
                     {
                       "voice": "luffy",
-                      "text": "NIRVANA?! Is there food?"
+                      "text": "CYBERHALLA?! Is there food?"
                     },
                     {
                       "voice": "lucifer",

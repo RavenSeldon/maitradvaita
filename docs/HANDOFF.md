@@ -2492,3 +2492,25 @@ continuity, rewrite, and both live control modes. The existing 3D mobile regress
 passes both browsers, including full floor visibility, 44px controls, guard/strike,
 pause and simultaneous movement plus Guard. Phone and landscape captures were
 visually reviewed. Browser emulation is not physical-device certification.
+
+### 2026-12-14 — CYBERHALLA · 0 SAMSARA · VALHALLA
+
+Ben explicitly confirmed CYBERHALLA as the internal room name, with
+“0 SAMSARA · VALHALLA” as its subtitle. The hero, record/encounter titles, expansion
+listing, Council doorway/dialogue/transcript, related internal labels and city
+contributor description now use CYBERHALLA. The longer heading fits one line on a
+320px phone. The proper name/subtitle stay consistent across language settings.
+A dated author-statement source records this naming direction only.
+
+The frozen homepage and its existing labels are unchanged. Legacy route, record,
+source and session-storage IDs remain, so old links/bookmarks and encounter choices
+continue to work. Historical source records, all reference lists and every existing
+claim/acceptance state were compared with the previous release and remain intact.
+The room is still fictional; no historical source was renamed or rewritten.
+
+295 unit tests and build pass (10 existing data warnings). Chromium/WebKit naming
+checks pass at 320×568, 390×844, 844×390 and 1440×900, including heading glyph bounds,
+six languages and the expansion/Council/sparring routes. Existing room regressions
+pass dash motion/Stillness, saved choices, references, search, layer filtering and
+save/return. The old home animation assertion was corrected to match the already
+frozen home artwork; no homepage implementation changed. Phone capture inspected.

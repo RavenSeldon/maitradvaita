@@ -1,10 +1,10 @@
 // The expansions: authored spaces beyond the seven realms, numbered by the author.
-// X · Nirvana gathers what already exists on the myth plane. XI holds ÌLÚ, the city under the palace: a playable
+// X · CYBERHALLA gathers what already exists on the myth plane. XI holds ÌLÚ, the city under the palace: a playable
 // slice of an original neon crime-world (Baracus, 2026-12-10 †; working title, the author names the game).
 import { esc } from './constellation.js';
 
 export const expansions = Object.freeze([
-  { numeral: 'X', id: 'nirvana', title: 'NIRVANA', subtitle: 'Curiosity tempered with wisdom', color: '#f3d58a', symbol: '☸',
+  { numeral: 'X', id: 'nirvana', title: 'CYBERHALLA', subtitle: '0 SAMSARA · VALHALLA', color: '#f3d58a', symbol: '☸',
     description: 'The tenth expansion. A room after hours, a council at a door, and Mañjuśrī’s blade on the myth plane. Play rewards; it never obliges.',
     rooms: ['motif-council-threshold', 'motif-manjushri', 'motif-nirvana'] },
   { numeral: 'XI', id: 'blank-space', title: 'ÌLÚ', subtitle: 'The city under the palace', color: '#e9b9ce', symbol: '✦',

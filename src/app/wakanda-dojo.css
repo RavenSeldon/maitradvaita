@@ -1,4 +1,4 @@
-/* NIRVANA / BEN.MD — an authored cyberdojo, not a religious destination. */
+/* CYBERHALLA / BEN.MD — an authored cyberdojo, not a religious destination. */
 .wakanda-hero { --floor-ice:#9ce9e7; --floor-acid:#e0ee99; display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); grid-template-areas:'intro intro' 'mural mural' 'practice song' 'lineage lineage'; gap:0; margin:12px 0 32px; padding:0; border:1px solid #8cafb83c; background:#06090d; text-align:left; }
 .wakanda-intro { grid-area:intro; position:relative; padding:28px 30px 24px; background:linear-gradient(110deg,#0c1821,#080a12 70%); border-top:2px solid var(--floor-ice); }
 .wakanda-kicker { margin:0; color:#a9c8ce; font:9px/1.7 var(--hud); letter-spacing:.16em; }
@@ -83,3 +83,6 @@
 .wakanda-spar-link:hover { border-color:#d8edbf; background:#122027; }
 .wakanda-spar-link:focus-visible { outline:2px solid #ceeee3; outline-offset:4px; }
 @media(forced-colors:active) { .wakanda-spar-link,.wakanda-spar-link small { color:LinkText; border-color:LinkText; background:Canvas; } }
+
+.cyberhalla-aliases{margin:0 0 12px;color:#e0d8ed;font:11px/1.7 var(--hud);letter-spacing:.17em}
+@media(max-width:760px){.wakanda-hero .wakanda-intro h1{font-size:clamp(18px,5.5vw,42px)}.cyberhalla-aliases{font-size:9px;letter-spacing:.13em}}

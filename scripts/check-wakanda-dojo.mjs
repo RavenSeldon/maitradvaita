@@ -18,7 +18,7 @@ try {
  await page.locator('.author-hel-point').click();
  const hero=page.locator('[data-wakanda-dojo]'), dash=page.locator('[data-gojokuna-dash]');
  await hero.waitFor();
- assert.equal(await page.locator('h1').textContent(),'NIRVANA');
+ assert.equal(await page.locator('h1').textContent(),'CYBERHALLA');
  await hero.locator('.wakanda-mural img').evaluate(i=>i.decode());
  for(const title of ['Sifu','Wakanda','Hunter × Hunter','Witch Hat Atelier'])assert((await hero.textContent()).includes(title));
  for(const index of [1,2,0]) {await dash.click();assert.equal(await hero.getAttribute('data-fermi-point'),String(index));assert.equal(await hero.locator('.fermi-orb').evaluate(e=>e.getAnimations().length),0);}
@@ -53,7 +53,9 @@ try {
  await page.setViewportSize({width:390,height:844});
  await page.locator('.author-neon img').evaluateAll(images=>Promise.all(images.map(i=>{if(!i.getAttribute("src")&&i.dataset.portraitSrc)i.src=i.dataset.portraitSrc;i.loading="eager";return i.decode();})));
  await page.screenshot({path:join(shots,'neon-home-390.png')});
- assert.equal(await spark.evaluate(e=>getComputedStyle(e).animationName),'dojo-starlight');
+ // Home's established artwork freeze is independent of room motion.
+ assert.equal(await page.locator('#still').isDisabled(),true);
+ assert.equal(await spark.evaluate(e=>getComputedStyle(e).animationName),'none');
  await page.emulateMedia({reducedMotion:'reduce'});
  assert.equal(await spark.evaluate(e=>getComputedStyle(e).animationName),'none');
  assert.deepEqual(errors,[]);assert.deepEqual(remote,[]);

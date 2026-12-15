@@ -1,7 +1,7 @@
 import { dojoSong, mountDojoSong } from './dojo-song.js';
 export function wakandaDojoHero() {
   return `<header class="wakanda-hero" data-wakanda-dojo lang="en" translate="no">
-    <div class="wakanda-intro"><p class="wakanda-kicker"><span class="nirvana-seal">SDZ!</span> BEN.MD / DIGIHALLA / EXPANSION X</p><h1>NIRVANA</h1>
+    <div class="wakanda-intro"><p class="wakanda-kicker"><span class="nirvana-seal">SDZ!</span> BEN.MD / DIGIHALLA / EXPANSION X</p><h1>CYBERHALLA</h1><p class="cyberhalla-aliases">0 SAMSARA · VALHALLA</p>
     <p class="nirvana-room-label">CYBERWAKANDA DOJO · TRAINING FLOOR</p><p class="wakanda-motto">Read the room. Move with intent.</p><a class="wakanda-spar-link" href="#/node/motif-stillpoint-dojo">Enter sparring dojo <span aria-hidden="true">↗</span><small>Three rounds · movement, guard &amp; counter</small></a></div>
     <figure class="wakanda-mural"><img src="./public/artwork/nirvana-cyberdojo.webp" width="1672" height="941" decoding="async" fetchpriority="high" alt="An original martial artist in an ivory jacket and red sash holds a grounded guard inside an angular, cyan-lit cyberdojo overlooking a futuristic coastal African city."><figcaption><span>01 / THE FLOOR</span><span>Original scene · Ben Amuwo’s direction</span><span>Sifu · Wakanda · Edgerunners</span></figcaption></figure>
     <section class="fermi-practice" aria-label="GOJOKUNA dash practice">

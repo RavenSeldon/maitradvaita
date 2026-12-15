@@ -1,8 +1,9 @@
 {
-  "_doc": "Codex, 2026-12-08. Ben renamed the creative room NIRVANA on 2026-12-13; its proper name is preserved in every language. Historical Nirvana strings remain for source context. New lore translations are machine drafts, not native-reviewed; Yorùbá needs priority review. Reference notes retain English with lang=en.",
+  "_doc": "Codex, 2026-12-08. Ben renamed the internal creative room CYBERHALLA on 2026-12-14; its proper name is preserved in every language. Historical Nirvana strings remain for source context. New lore translations are machine drafts, not native-reviewed; Yorùbá needs priority review. Reference notes retain English with lang=en.",
   "columns": ["en", "fr", "zh-Hans", "ja", "nl", "yo"],
   "rows": [
-    ["NIRVANA", "NIRVANA", "NIRVANA", "NIRVANA", "NIRVANA", "NIRVANA"],
+    ["CYBERHALLA", "CYBERHALLA", "CYBERHALLA", "CYBERHALLA", "CYBERHALLA", "CYBERHALLA"],
+    ["0 SAMSARA · VALHALLA", "0 SAMSARA · VALHALLA", "0 SAMSARA · VALHALLA", "0 SAMSARA · VALHALLA", "0 SAMSARA · VALHALLA", "0 SAMSARA · VALHALLA"],
     ["Violet at the threshold. A deep-red point named HEL. A laugh somewhere beyond the stars.", "Du violet sur le seuil. Un point rouge profond nommé HEL. Un rire, quelque part au-delà des étoiles.", "门槛上闪着紫光。一个名为 HEL 的深红光点。星辰之外，某处传来笑声。", "敷居に紫の光。HELと名づけられた深紅の光点。星々の向こうのどこかで、笑い声。", "Violet op de drempel. Een dieprood lichtpunt genaamd HEL. Een lach, ergens voorbij de sterren.", "Àwọ̀ àlùkò ní ẹnu ọ̀nà. Ojú ìmọ́lẹ̀ pupa jíjìn kan tí a ń pè ní HEL. Ẹ̀rín kan ní ibìkan kọjá àwọn ìràwọ̀."],
 
     ["Nirvana", "Nirvana", "Nirvana", "Nirvana", "Nirvana", "Nirvana"],
