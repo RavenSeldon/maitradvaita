@@ -4,7 +4,7 @@ import { jacketStitchGeometry, bootUpperDetailGeometry } from './dojo-tailoring.
 import { createAnimeHead, poseDojoFace } from './dojo-character.js';
 import { createDojoPalette, createDojoInk } from './dojo-materials.js';
 import { createLimb, createTorso, bootGeometry, palmGeometry, fingerSegmentGeometry } from './dojo-anatomy.js';
-import { createFootwork, createWeightShift, damp, smooth, strikePose, solveKnee, solveArm, readyPose, createDodgeFlow, strikeReturnArc, strikeTorsoReach, createStrideFlow, createClothFlow, strikeWeight, bootPivotOffset, kickChamber, contactLoad } from './dojo-motion.js';
+import { createFootwork, createWeightShift, damp, smooth, strikePose, solveKnee, solveArm, readyPose, createDodgeFlow, strikeReturnArc, strikeTorsoReach, createStrideFlow, createClothFlow, strikeWeight, bootPivotOffset, kickChamber, contactLoad, fingerClosure } from './dojo-motion.js';
 
 // Original dojo-only training rig. Shared city avatars and bout rules stay independent.
 // Tailored, faceted training silhouettes with planted legs; animation uses bout time only.
@@ -174,8 +174,11 @@ export function createDojoFighter(scene, rival=false) {
       mesh(tip,digit,skin,[0,length*.22,0],[.0095,length*.25,.0105]);
       fingers.push({base:finger,tip});
     }
-    const thumb=ellipsoid(fist,skin,[side*.043,-.006,.028],[.018,.031,.016]);
-    return {side,surface,cuff,fist,fingers,thumb,open:0,reach:0,coil:0,returning:0,tail:0,style:0};
+    const thumb=group(fist,'opposed thumb hinge');thumb.position.set(side*.043,-.012,.025);
+    mesh(thumb,digit,skin,[0,.014,0],[.0135,.023,.014]);
+    const thumbTip=group(thumb,'distal thumb hinge');thumbTip.position.y=.029;
+    mesh(thumbTip,digit,skin,[0,.009,0],[.012,.019,.012]);
+    return {side,surface,cuff,fist,fingers,thumb,thumbTip,open:0,reach:0,coil:0,returning:0,tail:0,style:0};
   });
   profile(body,[[-.12,.19],[0,.21],[.06,.19]],pants,[0,-.065,0],[1,1,.8]);
   const boot=bootGeometry(),outsole=bootGeometry(true),bootDetail=bootUpperDetailGeometry();
@@ -202,6 +205,7 @@ export function createDojoFighter(scene, rival=false) {
   const turnFlow=createTurnFlow(),footwork=createFootwork(),weightShift=createWeightShift(),dodgeFlow=createDodgeFlow(),strideFlow=createStrideFlow(),clothFlow=createClothFlow();
   let smileBlend=0,dodgeSupport=0;
   const grin=head.getObjectByName('SDZ grin'),quietMouth=head.getObjectByName('quiet mouth'),lowerLip=head.getObjectByName('lower lip plane');
+  let headYaw=0,headPitch=.10,headRoll=0;
   let previousTime=null,hipLoad=0,counterBlend=0,guardBlend=0,evadeSideBlend=0,evadeForwardBlend=0,evadeUpperBlend=0,hurtBlend=0,movingBlend=0,extensionBlend=0,pelvisBlend=0,torsoBlend=0,returnBlend=0,coilBlend=0,kickBlend=0,chamberBlend=0,sashTilt=.12,poseHand=-1,turnSign=1;
   function update({time=0,speed=0,reduced=false,quiet=reduced,kata=null,dash=null,contact=null,guard=false,hurt=false,laugh=false}){
     const dt=previousTime===null?0:Math.max(0,Math.min(.1,time-previousTime));
@@ -307,7 +311,13 @@ export function createDojoFighter(scene, rival=false) {
     // A small, load-driven lift keeps the jaw clear of the raised collar without
     // changing the forward-balanced torso or adding a separate animation clock.
     head.position.y=.75+hipLoad*.020;
-    head.rotation.y=-chest.rotation.y*.7-body.rotation.y*.6;head.rotation.x=.10-hipLoad*.20+torso*.045+Math.max(0,coil)*.035-balance.pitch*.45-evadeForwardBlend*.045-Math.abs(evadeForwardBlend)*.05;head.rotation.z=-balance.roll*.35+evadeSideBlend*.065;head.rotation.x+=absorption*.055;
+    // Gaze settles just behind the ribs; damage gives a small delayed neck
+    // recoil while a guarded contact keeps the chin tucked. Pause uses dt=0.
+    const neckLoad=contact?.kind==='hit'?contactLoad(time-.018,contact,reduced):0;
+    headYaw=blend(headYaw,-chest.rotation.y*.7-body.rotation.y*.6,34);
+    headPitch=blend(headPitch,.10-hipLoad*.20+torso*.045+Math.max(0,coil)*.035-balance.pitch*.45-evadeForwardBlend*.045-Math.abs(evadeForwardBlend)*.05+absorption*.055-neckLoad*.14,30);
+    headRoll=blend(headRoll,-balance.roll*.35+evadeSideBlend*.065,32);
+    head.rotation.set(headPitch,headYaw,headRoll);
     for(const arm of arms){const side=arm.side,lead=side===-1,attacking=side===striking;
       // Each hand finishes its own recovery when the next punch changes sides.
       // Sharing one extension value made alternating punches swap arms abruptly.
@@ -337,11 +347,12 @@ export function createDojoFighter(scene, rival=false) {
       e[2]+=strideElbow*.65;start[2]-=strideElbow*.22;
       arm.open=blend(arm.open,(lead?(rival?.45:.95):.06)*(1-guardBlend*.75)*(1-reach)*(1-Math.max(0,wind))*(1-dodgeBlend*.55),34);
       for(const [i,finger] of arm.fingers.entries()){
-        finger.base.rotation.x=1.35-arm.open*1.15;
-        finger.base.rotation.z=arm.open*(i-1.5)*-.045;
-        finger.tip.rotation.x=.95-arm.open*.85;
+        const pose=fingerClosure(arm.open,i);
+        finger.base.rotation.x=pose.base;finger.base.rotation.z=pose.spread;
+        finger.tip.rotation.x=pose.tip;
       }
-      arm.thumb.rotation.z=side*arm.open*.45;
+      arm.thumb.rotation.set(.45+(1-arm.open)*.35,0,side*(.85-arm.open*.65));
+      arm.thumbTip.rotation.set(.35+(1-arm.open)*.35,0,side*.10);
       // Establish the existing contact target before articulating the shoulder.
       // The striking shoulder rolls through; the opposite side draws back.
       // Re-solving to the same hand keeps the contact point and timing intact.

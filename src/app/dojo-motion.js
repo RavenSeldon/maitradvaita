@@ -271,3 +271,13 @@ export function contactLoad(time,contact,reduced=false){
   const t=age/.055;
   return Math.max(0,Math.min(1.1,contact.strength))*t*Math.exp(1-t)*(1-smooth((age-.4)/.2));
 }
+
+
+// Close the outer fingers slightly ahead of the index; all meet the same
+// authored open/closed endpoints. Driven by the existing hand blend, not time.
+export function fingerClosure(open,index){
+  const spread=Math.max(0,Math.min(1,open)),closed=1-spread;
+  const curl=smooth(closed+(index-1.5)*.18*closed*(1-closed));
+  const distal=smooth(closed+(index-1.5)*.12*closed*(1-closed));
+  return {base:.20+1.15*curl,tip:.10+.85*distal,spread:spread*(index-1.5)*-.045};
+}

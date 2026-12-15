@@ -2975,3 +2975,17 @@ lifecycle and six mobile checks pass. Max isolated character is still 107 draws 
 20,516 triangles; no device-FPS claim. Local evidence: output/dojo-hair-2026-12-15.
 Protected home source and public artwork match origin/main ac982b6. Live publication
 and final byte verification belong in the local continuation handoff.
+
+
+## 15 December 2026 · Hands and combat follow-through
+
+Ben requested continued refinement/testing/publication with the homepage frozen.
+This checkpoint adds articulated thumbs, staggered finger closure, damped head follow
+and a small delayed hit recoil in dojo-only modules. No combat rule/contact target
+changes. 332 unit tests/build (10 existing data warnings), both-engine character,
+contact and framing checks, lifecycle and six mobile cases pass. Max isolated fighter:
+109 draws / 20,580 triangles. Character sheet reviewed; no device-performance claim.
+Protected home source/public artwork match origin/main 92e99fc. Seven protected live
+files match the tested build before deployment. Evidence: output/dojo-hands-2026-12-15.
+Publication and live-byte verification belong in the local continuation handoff.
+Continue from this isolated release checkout only.

@@ -248,3 +248,18 @@ The isolated character budget remains 107 draws / 20,516 triangles. Shader arith
 increases; unchanged draw counts are not a physical-device performance measurement.
 Sixteen-pose screenshots were reviewed in Chromium/WebKit. Unit/build, contact, framing,
 lifecycle and mobile browser gates pass; see HANDOFF.md for evidence location.
+
+
+## 15 December 2026 · Articulated hands and head follow-through
+
+Two-piece opposing thumbs replace the former single ellipsoids; fingers close in a
+subtle stagger before meeting the same open/closed endpoints. Gaze follows the torso
+with short damping, and confirmed hits add a restrained delayed neck recoil. Everything
+uses existing bout time: pause freezes the pose and reset/reduced-motion paths settle
+without an independent animation clock. Contact targets, timings and gameplay stay fixed.
+
+Sixteen-pose character review and finite 120 Hz deformation pass in Chromium/WebKit.
+Maximum isolated fighter: 109 draws / 20,580 triangles, up from 107 / 20,516 and within
+the existing 110 / 22,000 review limit. No physical-device FPS claim. 332 unit tests,
+build, contact/framing, full-bout lifecycle and six mobile browser checks pass.
+Evidence: local output/dojo-hands-2026-12-15. Front-page source and artwork unchanged.
