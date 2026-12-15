@@ -77,3 +77,18 @@ export function createGroundFlow(){
     previous=time;lastSpeed=speed;return pose;
   };
 }
+
+
+// A strike turns the displayed body during its coil, not in a single input frame.
+// Aim/hit tests still use the caller's yaw; alignment is exact before contact.
+export function createCombatFacing(){
+  let previous=null,from=0;
+  return ({face,yaw,kata=null,reduced=false})=>{
+    if(!kata||!Number.isFinite(kata.elapsed)||!Number.isFinite(kata.windup)||kata.windup<=0){previous=null;return face;}
+    if(!previous||previous.stage!==kata.stage||kata.elapsed<previous.elapsed)from=face;
+    previous={stage:kata.stage,elapsed:kata.elapsed};
+    if(reduced)return yaw;
+    const delta=Math.atan2(Math.sin(yaw-from),Math.cos(yaw-from));
+    return from+delta*smooth(kata.elapsed/Math.min(.1,kata.windup*.65));
+  };
+}

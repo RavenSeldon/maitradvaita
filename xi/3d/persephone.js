@@ -1,4 +1,4 @@
-import { cityTravelSpeed, followCityHeading } from './travel-motion.js';
+import { cityTravelSpeed, followCityHeading, createCombatFacing } from './travel-motion.js';
 import { mountCityVoices } from './city-voices.js';
 import { mountPauseMenu } from '../pause-menu.js';
 import { createProgress, paintAse } from '../progress.js';
@@ -230,7 +230,7 @@ const threadObjs = city.threads.map(t => {
 });
 
 // ── Persephone.
-const hero = createHero({ THREE, scene, flowingTravel: true }), P = hero.root;
+const hero = createHero({ THREE, scene, flowingTravel: true }), P = hero.root, combatFacing = createCombatFacing();
 const stepEffects = createStepEffects({ THREE, scene, glowTex, reduced });
 const kataFX = createKataFX({ THREE, scene, reduced });
 const auraLight = new THREE.PointLight('#e9b9ce', 30, 9, 2); auraLight.position.y = 1.4; P.add(auraLight);
@@ -560,7 +560,7 @@ function lightStrike() {
   if (!next) { if (!kata.active) say('LIGHT KATA', '#a4f5ed', 'Build Àṣẹ with flash steps. Palm 8 → Elbow 10 → Crescent 14. J / LIGHT; let each strike recover. Misses still cost.', 4200); return; }
   kata = next.state; progress.ase = next.charge;
   if (duel.fighting()) me.yaw = Math.atan2(duel.E.x-me.x,duel.E.z-me.z);
-  me.face = me.yaw; me.vx *= .25; me.vz *= .25;
+  if(reduced)me.face=me.yaw; me.vx *= .25; me.vz *= .25;
   note(240+kata.stage*110,.12,'triangle',.025);renderHud();
 }
 // Anime impact (docs/ANIME-ACTION.md): one ink frame centred on the contact, and a quick punch-in of
@@ -861,9 +861,14 @@ function animate(dt) {
     if (!update.baalHint && bd < 45) { update.baalHint = true; say('Baal', '#9b6bff', 'Where the lanterns end. Flash step past it from three sides, then answer with Red Light.', 6000); }
     if (baalState.mode === 'drift' && bd < BAAL_RULES.touchRadius && Math.abs(me.y - baal.position.y) < 2.5 && bd > .01) { me.vx += bx / bd * 6 * dt * 10; me.vz += bz / bd * 6 * dt * 10; } }
   P.position.set(me.x, me.y, me.z);
-  { const facing = followCityHeading({face:me.face,yaw:me.yaw,lean:me.lean,speed:me.speed,dt}); me.face=facing.face;me.lean=facing.lean; }
+  {
+    const facing=followCityHeading({face:me.face,yaw:me.yaw,lean:me.lean,speed:me.speed,dt});
+    const combat=kata.active?{stage:kata.stage,elapsed:kata.elapsed,...currentKata(kata)}:null;
+    const combatFace=combatFacing({face:me.face,yaw:me.yaw,kata:combat,reduced});
+    me.face=combat?combatFace:facing.face;me.lean=facing.lean;
+  }
   P.rotation.y = me.face;
-  hero.update({ time: clock, dt, speed: me.speed, step: me.step, onGround: me.onGround, vy: me.vy, dash, laserPose, lean: me.lean, reduced, travelBlocked: Boolean(pull || danceOn || danceT > 0), kata: kata.active ? { stage: kata.stage, elapsed: kata.elapsed, ...currentKata(kata) } : null });
+  hero.update({ time: clock, dt, heading: me.yaw, speed: me.speed, step: me.step, onGround: me.onGround, vy: me.vy, dash, laserPose, lean: me.lean, reduced, travelBlocked: Boolean(pull || danceOn || danceT > 0), kata: kata.active ? { stage: kata.stage, elapsed: kata.elapsed, ...currentKata(kata) } : null });
   kataFX.update({ dt });
   cityDetail.update({ time: clock, dt, player: me });
   { const d = moveDir() || { x: Math.sin(me.yaw), z: Math.cos(me.yaw) }, n = Math.hypot(d.x, d.z)||1; stepEffects.update({ dt, player: me, floor: roofAt(me.x,me.z), training: school?.active && school.state.course!=='light' && !school.state.finished && !paused, aim: { x:d.x/n, z:d.z/n }, blocked: blockedAt, reach: (flare>0?19:13)*(me.chainT>0&&me.chain===2?1.35:1) }); }

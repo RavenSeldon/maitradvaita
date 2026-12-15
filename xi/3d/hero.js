@@ -185,8 +185,8 @@ export function createHero({ THREE, scene, flowingTravel = false }) {
   }
   batchDetails(rig);
   let leanState=0, coatLag=0, settleStep=0, wasStepping=false, previousTime=null, stepBlendFor=0;
-  const turnFlow=createTurnFlow(), airFlow=createAirFlow(), groundFlow=createGroundFlow(), locomotionPose=new Map();
-  const SETTLE=.18;
+  const turnFlow=createTurnFlow(),clothTurnFlow=createTurnFlow(), airFlow=createAirFlow(), groundFlow=createGroundFlow(), locomotionPose=new Map();
+  const SETTLE=.18,COMBAT_RELEASE=.22;
   // Kata timing belongs to the combat controller. These authored joint poses only
   // visualise palm / elbow / crescent kick; they never move the world-space root.
   const kataJoints = {
@@ -200,6 +200,11 @@ export function createHero({ THREE, scene, flowingTravel = false }) {
   };
   const locomotionJoints=Object.values(kataJoints),axes=['x','y','z'];
   const stepPose=new Map(),stepPosition=new THREE.Vector3();
+  const makePose=()=>Object.fromEntries([...Object.keys(kataJoints).map(name=>[name,[0,0,0]]),['lower',0],['shift',0]]);
+  const renderedPose=makePose(),combatEntry=makePose(),combatExit=makePose();
+  let renderedReady=false,lastKata=null,combatReleaseAt=-Infinity;
+  const capturePose=target=>{for(const [name,joint] of Object.entries(kataJoints))for(let i=0;i<3;i++)target[name][i]=joint.rotation[axes[i]];target.lower=rig.position.y;target.shift=rig.position.z;};
+  const copyPose=(target,source)=>{for(const name of Object.keys(kataJoints))for(let i=0;i<3;i++)target[name][i]=source[name][i];target.lower=source.lower;target.shift=source.shift;};
   // Angles are radians, facing +z. Each sequence names anticipation, contact and
   // follow-through. The limb lines remain legible from the shoulder camera.
   const kataPoses = [
@@ -234,7 +239,7 @@ export function createHero({ THREE, scene, flowingTravel = false }) {
     const snap=Math.min(.05,windup*.3),load=windup*.3;
     return { load, hold:windup-snap, windup, active, contactHold:Math.min(active*.75,.08) };
   }
-  function poseKata(kata, reduced=false) {
+  function poseKata(kata, reduced=false, entry=null) {
     if(!kata || !Number.isInteger(kata.stage) || !kataPoses[kata.stage] || !Number.isFinite(kata.elapsed)) return;
     const duration=(n,fallback)=>Number.isFinite(n)?Math.max(.001,n):fallback;
     const windup=duration(kata.windup,.18),active=duration(kata.active,.12),recovery=duration(kata.recovery,.25),t=kata.elapsed;
@@ -243,7 +248,7 @@ export function createHero({ THREE, scene, flowingTravel = false }) {
     for(const [name,joint] of Object.entries(kataJoints))base[name]=[joint.rotation.x,joint.rotation.y,joint.rotation.z];
     let from,to,k;
     const ph=kataPhases(kata);
-    if(t<ph.load){from=base;to=poses.ready;k=ease(t/ph.load);}
+    if(t<ph.load){from=entry||base;to=poses.ready;k=ease(t/ph.load);}
     else if(t<ph.hold){from=poses.ready;to=poses.ready;k=1;}
     else if(t<windup){from=poses.ready;to=poses.contact;k=(t-ph.hold)/(windup-ph.hold);
       if(!reduced){const limb=smearLimb[kata.stage]();limb.scale.y=SMEAR[kata.stage];}}
@@ -264,11 +269,11 @@ export function createHero({ THREE, scene, flowingTravel = false }) {
     rig.position.y=(from.lower??base.lower)+((to.lower??base.lower)-(from.lower??base.lower))*k;
     rig.position.z=(from.shift??base.shift)+((to.shift??base.shift)-(from.shift??base.shift))*k;
   }
-  function update({ time=0, dt=0, speed=0, step=0, onGround=true, vy=0, dash=null, laserPose=0, lean=0, reduced=false, kata=null, travelBlocked=false }={}) {
+  function update({ time=0, dt=0, speed=0, step=0, onGround=true, vy=0, dash=null, laserPose=0, lean=0, reduced=false, kata=null, travelBlocked=false, heading=null }={}) {
     const reset=previousTime===null||time<previousTime;
     const elapsed=reset?0:clamp(time-previousTime,0,.05),blend=1-Math.exp(-elapsed*12),moving=onGround&&speed>.1;
     previousTime=time;
-    if(reset){locomotionPose.clear();stepPose.clear();stepBlendFor=0;leanState=0;coatLag=0;settleStep=0;wasStepping=false;}
+    if(reset){renderedReady=false;lastKata=null;combatReleaseAt=-Infinity;locomotionPose.clear();stepPose.clear();stepBlendFor=0;leanState=0;coatLag=0;settleStep=0;wasStepping=false;}
     const turn=turnFlow({time,yaw:root.rotation.y,reduced});
     const flight=airFlow({time,onGround,vy,reduced,blocked:!flowingTravel||travelBlocked||Boolean(dash||kata||laserPose>0)});
     const groundTravel=flowingTravel&&!reduced&&!travelBlocked&&!dash&&!kata&&laserPose<=0&&onGround;
@@ -329,6 +334,24 @@ export function createHero({ THREE, scene, flowingTravel = false }) {
       arms[0].elbow.rotation.x=-.23;
       arms[1].shoulder.rotation.set(.12,0,.42);arms[1].elbow.rotation.set(-.6,0,-.9);
     }
+    if(groundTravel){
+      // Look into the intended turn before the hips catch up. The outside leg
+      // accepts the turn while the ribs counterbalance; the physics root is untouched.
+      const aim=Number.isFinite(heading)?clamp(Math.atan2(Math.sin(heading-root.rotation.y),Math.cos(heading-root.rotation.y)),-.65,.65):0;
+      const load=Math.abs(turn)*clamp(speed/8,0,1);
+      head.rotation.y+=aim*.65;
+      pelvis.rotation.y-=turn*.16;
+      torso.rotation.y+=aim*.16;
+      rig.position.y-=load*.025;
+      for(let i=0;i<2;i++){
+        const side=i?1:-1,plant=load*(side*turn>0?1:.35);
+        legs[i].thigh.rotation.x-=plant*.16;
+        legs[i].knee.rotation.x+=plant*.32;
+        legs[i].ankle.rotation.x-=plant*.16;
+        legs[i].ankle.rotation.y-=turn*.08;
+        arms[i].shoulder.rotation.z+=side*load*.06;
+      }
+    }
     if(flight.landing>0&&!kata&&!dash&&laserPose<=0){
       // Absorb through the existing rig only: quick compression, slower release.
       // Hip/knee counter-rotation lifts the sole as the body lowers (at most 7cm).
@@ -368,7 +391,26 @@ export function createHero({ THREE, scene, flowingTravel = false }) {
       rig.position.y-=.1*k;torso.rotation.x+=.32*k;head.rotation.x-=.1*k;
       for(let i=0;i<2;i++){const side=i?1:-1;legs[i].thigh.rotation.x-=.5*k;legs[i].knee.rotation.x+=.95*k;legs[i].ankle.rotation.x+=(flowingTravel&&!reduced?-.45:.35)*k;arms[i].shoulder.rotation.z+=side*.45*k;arms[i].shoulder.rotation.x-=.25*k;}
     }
-    poseKata(kata, reduced);
+    const combatFlow=flowingTravel&&!reduced&&!travelBlocked&&!dash&&laserPose<=0;
+    const combatKata=combatFlow&&kata&&Number.isInteger(kata.stage)&&kataPoses[kata.stage]&&Number.isFinite(kata.elapsed)&&kata.elapsed>=0;
+    if(!combatFlow){lastKata=null;combatReleaseAt=-Infinity;}
+    else if(combatKata){
+      if(!lastKata||lastKata.stage!==kata.stage||kata.elapsed<lastKata.elapsed){
+        if(renderedReady)copyPose(combatEntry,renderedPose);else capturePose(combatEntry);
+      }
+      lastKata={stage:kata.stage,elapsed:kata.elapsed};combatReleaseAt=-Infinity;
+    }else if(lastKata){
+      copyPose(combatExit,renderedPose);combatReleaseAt=time;lastKata=null;
+    }
+    poseKata(kata,reduced,combatKata?combatEntry:null);
+    // A cancelled or completed strike hands its last rendered weight back to
+    // locomotion. New actions bypass this release and keep exact contact timing.
+    if(combatFlow&&!kata&&time-combatReleaseAt<COMBAT_RELEASE){
+      const k=ease((time-combatReleaseAt)/COMBAT_RELEASE);
+      for(const [name,joint] of Object.entries(kataJoints))for(let i=0;i<3;i++)joint.rotation[axes[i]]=combatExit[name][i]+(joint.rotation[axes[i]]-combatExit[name][i])*k;
+      rig.position.y=combatExit.lower+(rig.position.y-combatExit.lower)*k;
+      rig.position.z=combatExit.shift+(rig.position.z-combatExit.shift)*k;
+    }
     // Carry the rendered pose through flash-step launch and recovery. This
     // filter owns no movement; action contact poses always bypass it exactly.
     const stepFlow=flowingTravel&&!reduced&&!travelBlocked&&!kata&&laserPose<=0&&(!dash||stepping);
@@ -389,11 +431,14 @@ export function createHero({ THREE, scene, flowingTravel = false }) {
       stepPosition[axis]=flowingStep?stepPosition[axis]+clamp((target-stepPosition[axis])*stepMix,-.8*elapsed,.8*elapsed):target;
       rig.position[axis]=stepPosition[axis];
     }
+    capturePose(renderedPose);renderedReady=true;
     const targetLag=dash ? .85 : groundTravel ? pace*.28+momentum.brake*.18+flight.landing*.20 : moving ? pace*.28 : Math.max(0,-vy)*.018;
     coatLag+=(targetLag-coatLag)*(1-Math.exp(-elapsed*7));
+    const clothTurn=clothTurnFlow({time,yaw:root.rotation.y+torso.rotation.y,reduced:reduced||!flowingTravel||travelBlocked});
+    scarfTail.rotation.y=-clothTurn*.12;
     scarfTail.rotation.x=reduced?0:coatLag*.6+Math.sin(phase*2.2)*.025;
     scarfTail.rotation.z=reduced?0:Math.sin(phase*1.8)*.035-turn*.09;
-    tails.forEach((tail,i)=> {tail.rotation.x=reduced?0:coatLag+Math.sin(phase*3.2+i*1.2)*(.015+pace*.02);tail.rotation.z=(i?1:-1)*(.035+(reduced?0:pace*.055));});
+    tails.forEach((tail,i)=> {tail.rotation.y=-clothTurn*.18;tail.rotation.x=reduced?0:coatLag+Math.sin(phase*3.2+i*1.2)*(.015+pace*.02);tail.rotation.z=(i?1:-1)*(.035+(reduced?0:pace*.055))+clothTurn*.045;});
 
   }
   update();

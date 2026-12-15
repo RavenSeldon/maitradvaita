@@ -6,10 +6,11 @@ const out=process.env.TRAVEL_REVIEW_DIR||'/private/tmp/city-travel';await mkdir(
 // Test-only simulation stepping: no debug hooks or baseline switch ship in the game.
 const hook=`
 window.__travelReview={
- reset(){pause();keys.clear();clock+=2;dash=pull=null;hitstop=0;stepCd=0;kata=freshKata();
+ reset(){pause();running=true;keys.clear();clock+=2;dash=pull=null;hitstop=0;stepCd=0;kata=freshKata();
  Object.assign(me,{x:city.spawn.x*S,y:0,z:city.spawn.y*S,vx:0,vy:0,vz:0,onGround:true,airJumps:0,airStep:false,chain:0,chainT:0,coyote:0,jumpBuf:0,speed:0,step:0,yaw:Math.PI,face:Math.PI,lean:0,shake:0});
  cam.yaw=0;progress.ase=60;animate(0);},
  advance(n=1,dt=1/60){const trace=[];for(let i=0;i<n;i++){update(dt);animate(dt);trace.push([me.x,me.y,me.z,me.vx,me.vy,me.vz,me.onGround,me.airJumps,progress.ase]);}post.render();return trace;},
+ practice(){this.reset();const l=lanterns[0];me.x=l.x*S;me.z=l.y*S+2.4;me.yaw=me.face=Math.PI;animate(0);return l.hits;},
  intent:moveDir,freeze:pause,
  pose(){const result={};for(const name of ['head','chest','left hip','right hip','left shoulder','right shoulder'])result[name]=hero.root.getObjectByName(name).rotation.toArray();result.lower=hero.root.getObjectByName('articulated silhouette').position.y;return result;}
 };`;
@@ -43,6 +44,28 @@ for(const [name,engine] of Object.entries({chromium,webkit})){
    await p.keyboard.up('d');trace.push(...await p.evaluate(()=>__travelReview.advance(5)));
    if(!baseline)await p.screenshot({path:`${out}/${name}-ground-brake.png`});
    trace.push(...await p.evaluate(()=>__travelReview.advance(60)));
+   // Enter LIGHT from a running turn, then check all three real target contacts.
+   await p.evaluate(()=>__travelReview.reset());await p.keyboard.down('w');
+   trace.push(...await p.evaluate(()=>__travelReview.advance(20)));await p.keyboard.down('d');
+   trace.push(...await p.evaluate(()=>__travelReview.advance(4)));await p.keyboard.up('w');await p.keyboard.up('d');
+   const entryFace=await p.evaluate(()=>__p.me.face);
+   await p.locator('#btn-kata').tap();assert.equal(await p.evaluate(()=>__p.ase),52);assert.equal(await p.evaluate(()=>__p.me.face),entryFace,'input must not snap the body heading');
+   trace.push(...await p.evaluate(()=>__travelReview.advance(1)));
+   if(!baseline)await p.screenshot({path:`${out}/${name}-turn-to-light.png`});
+   trace.push(...await p.evaluate(()=>__travelReview.advance(45)));
+   const hits=await p.evaluate(()=>__travelReview.practice());
+   for(const [stage,cost] of [[0,52],[1,42],[2,28]]){
+    await p.locator('#btn-kata').tap();assert.equal(await p.evaluate(()=>__p.ase),cost);
+    await p.locator('#btn-kata').tap();assert.equal(await p.evaluate(()=>__p.ase),cost,'held recovery rejects a second charge');
+    trace.push(...await p.evaluate(()=>__travelReview.advance(1)));
+    if(!baseline)await p.screenshot({path:`${out}/${name}-kata-${stage}-entry.png`});
+    trace.push(...await p.evaluate(n=>__travelReview.advance(n),[8,10,14][stage]));
+    assert.equal(await p.evaluate(()=>__p.lanterns[0].hits),hits+stage+1);
+    assert(await p.evaluate(()=>Math.abs(Math.atan2(Math.sin(__p.me.face-__p.me.yaw),Math.cos(__p.me.face-__p.me.yaw)))<1e-8),'body aligns before contact');
+    if(!baseline)await p.screenshot({path:`${out}/${name}-kata-${stage}-contact.png`});
+    trace.push(...await p.evaluate(()=>__travelReview.advance(30)));
+    assert.equal(await p.evaluate(()=>__p.kata.active),false);
+   }
    // Touch-driven ground chains and an air step retain their real travel and Àṣẹ.
    await p.evaluate(()=>__travelReview.reset());
    for(let chain=1;chain<=3;chain++){
@@ -89,7 +112,7 @@ for(const [name,engine] of Object.entries({chromium,webkit})){
    await p.locator('#btn-pause').tap();const frozen=await p.evaluate(()=>__travelReview.pose());await p.waitForTimeout(150);assert.deepEqual(await p.evaluate(()=>__travelReview.pose()),frozen);
    await p.locator('#resume').tap();await p.evaluate(()=>__travelReview.freeze());
    assert.deepEqual(errors,[]);await p.close();
-   console.log(`PASS ${name}: identical run/turn/stop/jump/double-jump/drop/ground-chain/air-step physics, analog walk/sprint/release/cancel, desktop movement, 320/390/844/1440 controls, paused pose, no page/shader errors`);
+   console.log(`PASS ${name}: identical run/turn/stop/jump/double-jump/drop/ground-chain/air-step physics, analog walk/sprint/release/cancel, turn-to-LIGHT and three real kata contacts/costs, desktop movement, 320/390/844/1440 controls, paused pose, no page/shader errors`);
   }
  }finally{await browser.close();}
 }

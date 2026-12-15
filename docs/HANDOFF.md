@@ -3173,3 +3173,27 @@ recording was reviewed for airborne/landing and step/recovery poses. It uses a
 4.5 m inspection camera distance only in the recording, not in production.
 Automated chain tests establish the three-step timing; the recording's wall
 clock pacing is not a physical-phone FPS measurement. No performance claim.
+
+
+## 15 December 2026 · Raven turn and combat transitions
+
+Ben asked for more grounded cyberpunk/anime motion, phone first, with the front
+page unchanged. The city’s Raven now looks into turns, trails the hips, loads the
+outside leg and carries torso rotation into coat/scarf follow-through. LIGHT
+starts from the rendered travel pose; completed/interrupted strikes release
+smoothly into locomotion. Its facing snap is replaced by a wind-up turn that
+aligns before contact. No gameplay costs, hit windows or movement limits changed.
+
+357 unit tests and build pass (10 existing data warnings). Chromium and WebKit
+travel checks cover 320/390/844/1440 layouts, thumbstick cancellation, pause,
+unchanged physics/Àṣẹ traces, turn-to-LIGHT and three actual lantern contacts at
+8/10/14 costs. A separate live-clock kata check passes misses, insufficient Àṣẹ,
+recovery locks, pause, one duel damage application, keyboard activation and
+reduced-motion phone controls. The expanded hand checks caught a sharp interrupted
+wrist release; the final 220 ms release passes at 30/60/120 Hz.
+
+Evidence: Root/output/raven-turn-combat-2026-12-15. The 23.6-second phone recording
+was reviewed at 6–10 s (turn into attack) and 13–21 s (palm/elbow/crescent/recovery).
+It uses a test-only 4.3 m camera and manually stepped simulation to inspect poses;
+it is not a device-FPS measurement. All seven protected homepage files remain
+byte-identical to ee62587. Original model/assets and homepage presentation retained.

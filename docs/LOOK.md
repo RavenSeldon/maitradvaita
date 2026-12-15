@@ -386,3 +386,21 @@ This pass changes presentation only: the physics root, jump height, travel
 range, chain timing, collisions and Àṣẹ gains stay identical. It uses existing
 joints and coat geometry, with no additional meshes, render passes or effects.
 The default shared rig keeps its earlier animation. The homepage is unchanged.
+
+
+## Raven’s turns and combat handoffs · 15 December 2026
+
+The city keeps the original Raven model and shared materials. This pass pursues
+Ben’s grounded cyberpunk/anime movement direction through the existing rig:
+look into a turn, let the hips trail, load the outside leg, and let coat/scarf
+rotation trail the ribs. No new geometry, textures or render passes.
+
+LIGHT captures the displayed running/step pose for its anticipation instead of
+starting from a generic locomotion pose. After completion/interruption, a 220 ms
+release carries that displayed weight back into locomotion; a new action takes
+over immediately. The city no longer snaps `me.face` to its aim on LIGHT input:
+a shortest-angle turn finishes within 65% of the wind-up (at most 100 ms), before
+contact. Aim, damage, costs, recovery locks and the physics position are unchanged.
+Reduced motion retains immediate combat facing and the shared rig’s prior poses.
+The homepage and its mobile entrance are unchanged. This is a movement refinement,
+not a claim of matching the production fidelity of Cyberpunk 2077.
