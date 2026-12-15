@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {VOWS,DOJO_ID,attackZone,attackHits,dojoFor,createBout,beginBout,pauseBout,act,stepBout} from '../src/core/dojo.js';
+import {VOWS,DOJO_ID,attackZone,attackHits,dojoFor,createBout,beginBout,pauseBout,setBoutPace,act,stepBout} from '../src/core/dojo.js';
 import {dojoPage} from '../src/app/dojo.js';
 import {expansionsPage} from '../src/app/expansions.js';
 import {loadData} from '../src/core/load.js';
@@ -120,4 +120,24 @@ test('a missed Release still costs; insufficient breath never spends charge',()=
 });
 test('Release can close a round or the bout without carrying state into a replay',()=>{
  for(const round of [1,3]){const s=playing();s.round=round;s.player.charge=3;windup(s);assert.equal(act(s,'release'),true);assert.equal(s.enemy.hp,0);assert.equal(s.phase,round===3?'won':'playing');if(round===1){tick(s,1.2);assert.equal(s.round,2);assert.equal(s.player.charge,0);}}
+});
+
+
+test('paused pace changes preserve a committed attack, earned resources and round progress',()=>{
+ const s=playing('echo');s.round=2;s.parries=2;s.hits=1;s.player.breath=43;s.player.hp=3;
+ s.player.charge=2;s.player.token=true;s.player.cooldown=.18;s.transition=.2;
+ windup(s,.17);pauseBout(s);
+ const before=structuredClone(s);
+ assert.equal(setBoutPace(s,'step'),true);
+ assert.deepEqual(s,{...before,stepped:true});
+ tick(s,1);assert.deepEqual(s,{...before,stepped:true});
+ assert.equal(setBoutPace(s,'live'),true);assert.deepEqual(s,before);
+});
+test('pace cannot be changed mid-action, after a result or with an unknown mode',()=>{
+ for(const phase of ['ready','playing','won','lost']){
+  const s=createBout();s.phase=phase;const before=structuredClone(s);
+  assert.equal(setBoutPace(s,'step'),false);assert.deepEqual(s,before);
+ }
+ const s=playing();pauseBout(s);const before=structuredClone(s);
+ for(const pace of ['slow','',null,true]){assert.equal(setBoutPace(s,pace),false);assert.deepEqual(s,before);}
 });

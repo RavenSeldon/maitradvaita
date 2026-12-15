@@ -35,6 +35,13 @@ export function pauseBout(s) {
   if(s.phase==='paused') { s.phase='playing'; return true; }
   return false;
 }
+// Changing pace is a paused-session choice. Keep the current wind-up, resources,
+// positions and earned counters; the new pace applies as play resumes.
+export function setBoutPace(s, pace) {
+  if(s.phase!=='paused' || !['live','step'].includes(pace)) return false;
+  s.stepped=pace==='step';
+  return true;
+}
 export function act(s, action, direction = {}) {
   if(s.phase!=='playing' || s.transition>0) return false;
   const p=s.player, e=s.enemy, v=vowFor(s.vow);

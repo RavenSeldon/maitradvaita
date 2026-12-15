@@ -210,3 +210,11 @@ body.dojo-active:has(.dojo[data-phase=playing]) .dojo-page,body.dojo-active:has(
 .dojo-paused-note{margin:10px 0 0;font:11px/1.6 var(--sans,sans-serif);color:#c7b3c0}
 @media(min-width:901px){.dojo-pause-terms{display:none}}
 @media(forced-colors:active){.dojo-pause-terms{background:Canvas;border-color:CanvasText}.dojo-pause-terms :is(h2,dt,dd,p){color:CanvasText}}
+
+
+/* Pace can change during a pause without discarding the current bout. */
+.dojo-paused-pace { flex-basis:100%; display:grid; grid-template-columns:auto minmax(0,240px); align-items:center; justify-content:start; gap:8px 12px; padding:14px 0 4px; color:#e7dce5; font:12px/1.5 var(--sans,sans-serif); }
+.dojo-paused-pace[hidden] { display:none; }
+.dojo-paused-pace select { appearance:none; width:100%; min-width:0; height:44px; min-height:44px; padding:8px 32px 8px 10px; border:1px solid #c9a8bd77; border-radius:3px; background:#100e18; color:#f0e5df; font:inherit; background-image:linear-gradient(45deg,transparent 50%,#e7dce5 50%),linear-gradient(135deg,#e7dce5 50%,transparent 50%); background-position:calc(100% - 17px) 50%,calc(100% - 12px) 50%; background-size:5px 5px; background-repeat:no-repeat; }
+.dojo-paused-pace small { grid-column:1/-1; color:#c7b3c0; font-size:11px; }
+@media(forced-colors:active) { .dojo-paused-pace,.dojo-paused-pace small,.dojo-paused-pace select { color:CanvasText; } .dojo-paused-pace select { background:Canvas; border-color:CanvasText; } }

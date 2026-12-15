@@ -2792,3 +2792,36 @@ translation review or physical-device testing is claimed.
 Screenshots: `/Users/theda/Root/output/maitradvaita-vision-2026-12-15/`.
 The one-off browser check is `/private/tmp/check-maitradvaita-vision.mjs`.
 Do not publish the older cosmic-navigation checkout wholesale.
+
+
+## 15 December 2026 · Dojo pace and reading-room navigation (Codex)
+
+Ben requested continued dojo and inner-room refinement with the front page exactly
+preserved. Based on published `6df3279`, this pass stays on branch
+`codex/dojo-room-flow` in `/Users/theda/.codex/worktrees/vision-practice/maitradvaita`.
+
+- While paused, the dojo now offers a 44px pace selector on phone and desktop.
+  Switching between live and one-beat play keeps the entire bout: round, position,
+  resources, counters, cooldowns and the current attack timer. It remains paused
+  until Resume. New attacks use the selected mode's existing timing. Setup choices
+  stay synchronized; rewriting a vow still explicitly resets the bout.
+- The reading Index's section menu now lists its visible record groups, with clean
+  labels and keyboard focus on the destination heading. Filters and layers remove
+  unavailable destinations. The same section can be selected again after reading on.
+- No front-page source, artwork, clock, shared app routing or record data changed.
+  New CSS is scoped to the dojo; the reading change extends the existing heading
+  scroll margin to Index headings. No new dependencies or services.
+
+Verification: 309 unit tests and build pass, with the 10 existing data warnings.
+`check-room-flow.mjs` passes Chromium/WebKit at 320/390/844/1440 widths, including
+exact paused-state preservation, live/stepped resume, keyboard focus, repeated
+jumps, search/type filters, layer isolation and language switching. WebKit's native
+selector sizing needed an explicit styled 44px control; the final check passes.
+Existing `check-dojo-mobile.mjs` and `check-journey-browser.mjs` pass: touch targets,
+simultaneous-touch cancellation, saves/undo, reading-position restoration and Back.
+Phone pause and reading screenshots were visually reviewed. Physical devices and
+new translation review are outside this verification.
+
+Preview: http://127.0.0.1:4395/#/node/motif-stillpoint-dojo.
+Screenshots: `/Users/theda/Root/output/dojo-room-flow-2026-12-15/`.
+Publication status is recorded in the local continuation handoff after verification.

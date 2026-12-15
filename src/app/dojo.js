@@ -1,4 +1,4 @@
-import { DOJO_ID, VOWS, RIVALS, STYLES, vowFor, dojoFor, createBout, beginBout, pauseBout, act, stepBout } from '../core/dojo.js';
+import { DOJO_ID, VOWS, RIVALS, STYLES, vowFor, dojoFor, createBout, beginBout, pauseBout, setBoutPace, act, stepBout } from '../core/dojo.js';
 import { createDojoSound } from './dojo-sound.js';
 import { makeRoof, drawDojo } from './dojo-art.js';
 import { mountFootwork, sparringCue } from './dojo-footwork.js';
@@ -20,7 +20,7 @@ export function dojoPage(visible, id) {
           <div class="dojo-stick" role="group" aria-label="Footwork thumbstick. Drag to move; use arrow keys on the sparring floor for keyboard movement." hidden><span class="dojo-stick-ring" aria-hidden="true"><i></i></span><small aria-hidden="true">FOOTWORK</small></div><div class="dojo-dpad" aria-label="Move"><button data-move="up" aria-label="Move up">↑</button><button data-move="left" aria-label="Move left">←</button><button data-move="down" aria-label="Move down">↓</button><button data-move="right" aria-label="Move right">→</button></div>
           <div class="dojo-actions"><button data-action="strike">Strike <kbd>J</kbd><small data-move-hint="strike"></small></button><button data-action="guard" aria-pressed="false">Guard <kbd>K</kbd><small data-move-hint="guard"></small></button><button data-action="dodge">Dodge <kbd>Space</kbd><small data-move-hint="dodge"></small></button><button data-action="laugh">Laugh <kbd>L</kbd><small data-move-hint="laugh"></small></button></div>
         </div>
-        <div class="dojo-transport"><button data-dojo-pause disabled>Pause <kbd>P</kbd></button><button data-dojo-beat hidden>Next beat →</button><button data-dojo-revise disabled>Rewrite vow ↺</button><button data-dojo-sound aria-pressed="false">Beat: off ♫</button></div>
+        <div class="dojo-transport"><button data-dojo-pause disabled>Pause <kbd>P</kbd></button><button data-dojo-beat hidden>Next beat →</button><button data-dojo-revise disabled>Rewrite vow ↺</button><button data-dojo-sound aria-pressed="false">Beat: off ♫</button><label class="dojo-paused-pace" hidden>Pace<select data-dojo-paused-pace aria-describedby="dojo-pace-note"><option value="live">Live bout</option><option value="step">One beat at a time</option></select><small id="dojo-pace-note">Change pace. Keep this round.</small></label></div>
         <section class="dojo-pause-terms" aria-labelledby="dojo-paused-vow" hidden>
           <p class="dojo-kicker">YOUR VOW · STILL IN PLAY</p><h2 id="dojo-paused-vow" data-dojo-paused-vow></h2>
           <dl><div><dt>Gain</dt><dd data-dojo-paused-gain></dd></div><div><dt>Cost</dt><dd data-dojo-paused-cost></dd></div></dl>
@@ -77,6 +77,9 @@ export function mountDojo(visible,id) {
     const useStick=!s.stepped&&$('[data-dojo-footwork]').value==='stick';
     $('.dojo-stick').hidden=!useStick;$('.dojo-dpad').hidden=useStick;
     $('.dojo-pause-terms').hidden=s.phase!=='paused';
+    $('.dojo-paused-pace').hidden=s.phase!=='paused';
+    $('[data-dojo-paused-pace]').value=s.stepped?'step':'live';
+    $('[data-dojo-pace]').value=s.stepped?'step':'live';
     if(s.phase==='paused'){
       $('[data-dojo-paused-vow]').textContent=v.name;
       $('[data-dojo-paused-gain]').textContent=v.gain;
@@ -168,7 +171,15 @@ export function mountDojo(visible,id) {
     sync();
   });
   on(document,'play',e=>{if(e.target.id==='palace-audio'&&sound.enabled){sound.setEnabled(false);$('[data-dojo-sound]').textContent='Beat: off ♫';$('[data-dojo-sound]').setAttribute('aria-pressed','false');}},{capture:true});
-  on(root,'change',e=>{if(e.target.matches('[data-dojo-footwork]')){clear();sync();}else if(e.target.matches('[name="dojo-vow"],[data-dojo-pace]'))select();});
+  on(root,'change',e=>{
+    if(e.target.matches('[data-dojo-paused-pace]')){
+      if(setBoutPace(s,e.target.value)){
+        clear();sync();paint();
+        document.getElementById('announcement').textContent=`${s.stepped?'One beat at a time':'Live bout'} selected. Your round is kept. Resume when ready.`;
+      }
+    }else if(e.target.matches('[data-dojo-footwork]')){clear();sync();}
+    else if(e.target.matches('[name="dojo-vow"],[data-dojo-pace]'))select();
+  });
   on($('[data-dojo-begin]'),'click',()=>{if(['won','lost'].includes(s.phase))select();beginBout(s);stage.focus({preventScroll:true});sync(true);paint();$('.dojo-floor').scrollIntoView({block:'start',behavior:'instant'});run();});
   on($('[data-dojo-revise]'),'click',()=>{pause();clear();select();$('[data-dojo-contract-note]').textContent='Bout reset. All round progress is gone; choose the terms again.';root.querySelector('[name="dojo-vow"]:checked').focus();});
   on($('[data-dojo-pause]'),'click',togglePause);on($('[data-dojo-beat]'),'click',()=>advance());

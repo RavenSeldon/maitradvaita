@@ -56,11 +56,11 @@ export function mountReading(visible, { relationCard, chambers = [] }) {
     } else {
       records = `<div class="archive-index">${kinds.map(([id, label]) => {
         const group = collection.nodes.filter(n => n.kind === id);
-        return group.length ? `<section><h2>${label}<small>${group.length}</small></h2><ul>${group.map(n => `<li>${node(n)}${n.summary ? `<p>${esc(n.summary)}</p>` : ''}</li>`).join('')}</ul></section>` : '';
+        return group.length ? `<section aria-labelledby="archive-kind-${id}"><h2 id="archive-kind-${id}" tabindex="-1" data-jump-label="${esc(label)}">${label}<small>${group.length}</small></h2><ul>${group.map(n => `<li>${node(n)}${n.summary ? `<p>${esc(n.summary)}</p>` : ''}</li>`).join('')}</ul></section>` : '';
       }).join('')}</div>`;
     }
     host.querySelector('#reading-entries').innerHTML = `${records}${collection.relations.length ? `<details class="archive-relations" id="archive-relations" ${query.trim() ? 'open' : ''}><summary><span><small>BETWEEN THE RECORDS</small>Relationships</span><span>${collection.relations.length} <i aria-hidden="true">⌄</i></span></summary><p>Each connection retains its direction, sources and caveats.</p>${collection.relations.map(relationCard).join('')}</details>` : ''}${!collection.nodes.length && !collection.relations.length ? '<div class="archive-no-results"><h2>No threads found.</h2><p>Try another word, clear the filters, or turn on more layers.</p></div>' : ''}`;
-    const destinations = [...host.querySelectorAll('.archive-banner h2')].map(h => [h.id, h.textContent]);
+    const destinations = [...host.querySelectorAll('.archive-banner h2, .archive-index h2')].map(h => [h.id, h.dataset.jumpLabel || h.textContent]);
     if (host.querySelector('#archive-shared')) destinations.push(['archive-shared', 'Shared records & contributors']);
     if (collection.relations.length) destinations.push(['archive-relations', 'Relationships']);
     host.querySelector('#archive-jump').innerHTML = '<option value="">Choose a section…</option>' + destinations.map(([id, title]) => `<option value="${id}">${esc(title)}</option>`).join('');
@@ -74,6 +74,7 @@ export function mountReading(visible, { relationCard, chambers = [] }) {
     if (target.tagName === 'DETAILS') target.open = true;
     target.scrollIntoView({ block: 'start', behavior: 'instant' });
     (target.tagName === 'DETAILS' ? target.querySelector('summary') : target).focus({ preventScroll: true });
+    e.target.value = ''; // The same section can be chosen again after reading on.
   });
   host.querySelector('#index-query').addEventListener('input', e => { query = e.target.value; render(); });
   host.querySelector('#index-kind').addEventListener('change', e => { kind = e.target.value; render(); });
