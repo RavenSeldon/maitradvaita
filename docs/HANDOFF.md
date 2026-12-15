@@ -3151,3 +3151,25 @@ emulation is not a physical-phone performance measurement.
 Validation: 349 unit tests and build pass (10 existing data warnings). All eight
 mobile/desktop navigation cases and all six Dojo phone-control cases pass in
 Chromium/WebKit. The narrow-phone entrance and Reading screenshots were reviewed.
+
+
+## 15 December 2026 · Raven air and flash-step pass completed
+
+Ben resumed the saved animation pass after the mobile entrance release e53677c.
+Raven now has a compact airborne apex, longer landing absorption with coat
+follow-through, and bounded pose blending through flash-step launch/recovery.
+See LOOK.md for scope. No homepage or mobile entrance files changed.
+
+352 unit tests and build pass (10 existing data warnings). The new tests cover
+30/60/120 Hz, pause/reset, immediate re-jump takeover, reduced motion, chained
+steps and exact kata contact poses. Chromium and WebKit travel checks compare
+full movement/Àṣẹ traces against the non-flowing rig: jump, double jump, drop,
+ground steps, air step, running/turning/stopping all match. Thumbstick release
+and cancellation, 44px controls at 320/390/844/1440 widths and pause pass.
+Seven homepage source files match e53677c byte-for-byte.
+
+Evidence: Root/output/raven-air-final-2026-12-15. The 390×844 phone-button
+recording was reviewed for airborne/landing and step/recovery poses. It uses a
+4.5 m inspection camera distance only in the recording, not in production.
+Automated chain tests establish the three-step timing; the recording's wall
+clock pacing is not a physical-phone FPS measurement. No performance claim.

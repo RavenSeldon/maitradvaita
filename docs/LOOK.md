@@ -370,3 +370,19 @@ The helper uses city time and releases immediately to airborne, flash-step, kata
 laser, dance/pull and reduced-motion handling. It never changes the physics root,
 speed limits, contacts, action timing or Àṣẹ. No new geometry, draws or effects.
 The shared hero’s default mode retains the previous movement.
+
+
+## Raven’s air and flash-step weight · 15 December 2026
+
+The city's opted-in rig keeps a compact, asymmetric apex pose with bent elbows
+and both knees gathered. Landing absorption peaks at 60 ms and releases by
+260 ms; coat follow-through carries part of that load. Flash-step launch and
+recovery blend from the previous rendered pose, with bounded joint and body
+movement. Recovery ankles counter the hip/knee fold instead of pointing farther
+down. Re-jumps take over immediately; kata contact, lasers and dance/pull retain
+their own poses. Pause, reset and reduced motion keep their existing contracts.
+
+This pass changes presentation only: the physics root, jump height, travel
+range, chain timing, collisions and Àṣẹ gains stay identical. It uses existing
+joints and coat geometry, with no additional meshes, render passes or effects.
+The default shared rig keeps its earlier animation. The homepage is unchanged.

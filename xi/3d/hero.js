@@ -184,7 +184,7 @@ export function createHero({ THREE, scene, flowingTravel = false }) {
     }
   }
   batchDetails(rig);
-  let leanState=0, coatLag=0, settleStep=0, wasStepping=false, previousTime=null;
+  let leanState=0, coatLag=0, settleStep=0, wasStepping=false, previousTime=null, stepBlendFor=0;
   const turnFlow=createTurnFlow(), airFlow=createAirFlow(), groundFlow=createGroundFlow(), locomotionPose=new Map();
   const SETTLE=.18;
   // Kata timing belongs to the combat controller. These authored joint poses only
@@ -199,6 +199,7 @@ export function createHero({ THREE, scene, flowingTravel = false }) {
     leftHand: arms[0].hand, rightHand: arms[1].hand,
   };
   const locomotionJoints=Object.values(kataJoints),axes=['x','y','z'];
+  const stepPose=new Map(),stepPosition=new THREE.Vector3();
   // Angles are radians, facing +z. Each sequence names anticipation, contact and
   // follow-through. The limb lines remain legible from the shoulder camera.
   const kataPoses = [
@@ -267,7 +268,7 @@ export function createHero({ THREE, scene, flowingTravel = false }) {
     const reset=previousTime===null||time<previousTime;
     const elapsed=reset?0:clamp(time-previousTime,0,.05),blend=1-Math.exp(-elapsed*12),moving=onGround&&speed>.1;
     previousTime=time;
-    if(reset){locomotionPose.clear();leanState=0;coatLag=0;settleStep=0;wasStepping=false;}
+    if(reset){locomotionPose.clear();stepPose.clear();stepBlendFor=0;leanState=0;coatLag=0;settleStep=0;wasStepping=false;}
     const turn=turnFlow({time,yaw:root.rotation.y,reduced});
     const flight=airFlow({time,onGround,vy,reduced,blocked:!flowingTravel||travelBlocked||Boolean(dash||kata||laserPose>0)});
     const groundTravel=flowingTravel&&!reduced&&!travelBlocked&&!dash&&!kata&&laserPose<=0&&onGround;
@@ -310,16 +311,16 @@ export function createHero({ THREE, scene, flowingTravel = false }) {
       // for the ground. Continuous velocity weights make the second jump flow.
       const r=flight.rise,f=flight.fall,a=flight.air;
       const mix=(base,rise,fall)=>base+(rise-base)*r+(fall-base)*f;
-      torso.rotation.x+=(mix(0,.18,.1)-torso.rotation.x)*a;
-      head.rotation.x+=(mix(0,-.12,.08)-head.rotation.x)*a;
+      torso.rotation.x+=(mix(.055,.18,.1)-torso.rotation.x)*a;
+      head.rotation.x+=(mix(-.055,-.12,.08)-head.rotation.x)*a;
       for(let i=0;i<2;i++){
         const leg=legs[i],arm=arms[i],side=i?1:-1;
-        leg.thigh.rotation.x+=(mix(i?-.25:-.95,i?.24:-1.15,i?-.08:-.25)-leg.thigh.rotation.x)*a;
-        leg.knee.rotation.x+=(mix(i?.45:1.25,i?.32:1.65,i?.2:.36)-leg.knee.rotation.x)*a;
+        leg.thigh.rotation.x+=(mix(i?-.48:-.85,i?.24:-1.15,i?-.08:-.25)-leg.thigh.rotation.x)*a;
+        leg.knee.rotation.x+=(mix(i?.9:1.1,i?.32:1.65,i?.2:.36)-leg.knee.rotation.x)*a;
         leg.ankle.rotation.x+=(-.08-leg.ankle.rotation.x)*a;
-        arm.shoulder.rotation.x+=(mix(-1.05,i?.5:.35,-.3)-arm.shoulder.rotation.x)*a;
-        arm.shoulder.rotation.z+=(side*mix(.3,.18,.55)-arm.shoulder.rotation.z)*a;
-        arm.elbow.rotation.x+=(mix(-.12,-.95,-.55)-arm.elbow.rotation.x)*a;
+        arm.shoulder.rotation.x+=(mix(i?-.15:-.45,i?.5:.35,-.3)-arm.shoulder.rotation.x)*a;
+        arm.shoulder.rotation.z+=(side*mix(.38,.18,.55)-arm.shoulder.rotation.z)*a;
+        arm.elbow.rotation.x+=(mix(i?-.55:-.8,-.95,-.55)-arm.elbow.rotation.x)*a;
       }
     }
     if(!moving&&onGround&&!dash&&laserPose<=0&&!kata){
@@ -365,10 +366,30 @@ export function createHero({ THREE, scene, flowingTravel = false }) {
       // Landing: absorb the stop through the knees, arms open for balance, then stand.
       const k=ease(settleStep/SETTLE)*(reduced?.5:1);
       rig.position.y-=.1*k;torso.rotation.x+=.32*k;head.rotation.x-=.1*k;
-      for(let i=0;i<2;i++){const side=i?1:-1;legs[i].thigh.rotation.x-=.5*k;legs[i].knee.rotation.x+=.95*k;legs[i].ankle.rotation.x+=.35*k;arms[i].shoulder.rotation.z+=side*.45*k;arms[i].shoulder.rotation.x-=.25*k;}
+      for(let i=0;i<2;i++){const side=i?1:-1;legs[i].thigh.rotation.x-=.5*k;legs[i].knee.rotation.x+=.95*k;legs[i].ankle.rotation.x+=(flowingTravel&&!reduced?-.45:.35)*k;arms[i].shoulder.rotation.z+=side*.45*k;arms[i].shoulder.rotation.x-=.25*k;}
     }
     poseKata(kata, reduced);
-    const targetLag=dash ? .85 : groundTravel ? pace*.28+momentum.brake*.18 : moving ? pace*.28 : Math.max(0,-vy)*.018;
+    // Carry the rendered pose through flash-step launch and recovery. This
+    // filter owns no movement; action contact poses always bypass it exactly.
+    const stepFlow=flowingTravel&&!reduced&&!travelBlocked&&!kata&&laserPose<=0&&(!dash||stepping);
+    if(!stepFlow||reset)stepBlendFor=0;
+    else stepBlendFor=stepping?.28:Math.max(0,stepBlendFor-elapsed);
+    const flowingStep=stepFlow&&stepBlendFor>0&&!reset,stepMix=1-Math.exp(-elapsed*40);
+    for(const joint of locomotionJoints){
+      let pose=stepPose.get(joint);
+      if(!pose){pose=joint.rotation.clone();stepPose.set(joint,pose);}
+      for(const axis of axes){
+        const target=joint.rotation[axis];
+        pose[axis]=flowingStep?pose[axis]+clamp((target-pose[axis])*stepMix,-12*elapsed,12*elapsed):target;
+        joint.rotation[axis]=pose[axis];
+      }
+    }
+    for(const axis of ['y','z']){
+      const target=rig.position[axis];
+      stepPosition[axis]=flowingStep?stepPosition[axis]+clamp((target-stepPosition[axis])*stepMix,-.8*elapsed,.8*elapsed):target;
+      rig.position[axis]=stepPosition[axis];
+    }
+    const targetLag=dash ? .85 : groundTravel ? pace*.28+momentum.brake*.18+flight.landing*.20 : moving ? pace*.28 : Math.max(0,-vy)*.018;
     coatLag+=(targetLag-coatLag)*(1-Math.exp(-elapsed*7));
     scarfTail.rotation.x=reduced?0:coatLag*.6+Math.sin(phase*2.2)*.025;
     scarfTail.rotation.z=reduced?0:Math.sin(phase*1.8)*.035-turn*.09;

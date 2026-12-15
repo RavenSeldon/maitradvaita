@@ -46,7 +46,7 @@ export function createAirFlow() {
       airTime = 0;
     }
     const age = time - landedAt;
-    const absorb = age < .045 ? smooth(age / .045) : 1 - smooth((age - .045) / .135);
+    const absorb = age < .06 ? smooth(age / .06) : 1 - smooth((age - .06) / .20);
     pose.landing = onGround ? strength * absorb : 0;
     // Small kerbs and low dance hops keep the existing pose.
     const airborne = !onGround && airTime > .06 && (Math.abs(vy) > 6 || pose.air > .01);

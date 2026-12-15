@@ -6,8 +6,8 @@ const out=process.env.TRAVEL_REVIEW_DIR||'/private/tmp/city-travel';await mkdir(
 // Test-only simulation stepping: no debug hooks or baseline switch ship in the game.
 const hook=`
 window.__travelReview={
- reset(){pause();keys.clear();clock+=2;dash=pull=null;hitstop=0;kata=freshKata();
- Object.assign(me,{x:city.spawn.x*S,y:0,z:city.spawn.y*S,vx:0,vy:0,vz:0,onGround:true,airJumps:0,coyote:0,jumpBuf:0,speed:0,step:0,yaw:Math.PI,face:Math.PI,lean:0,shake:0});
+ reset(){pause();keys.clear();clock+=2;dash=pull=null;hitstop=0;stepCd=0;kata=freshKata();
+ Object.assign(me,{x:city.spawn.x*S,y:0,z:city.spawn.y*S,vx:0,vy:0,vz:0,onGround:true,airJumps:0,airStep:false,chain:0,chainT:0,coyote:0,jumpBuf:0,speed:0,step:0,yaw:Math.PI,face:Math.PI,lean:0,shake:0});
  cam.yaw=0;progress.ase=60;animate(0);},
  advance(n=1,dt=1/60){const trace=[];for(let i=0;i<n;i++){update(dt);animate(dt);trace.push([me.x,me.y,me.z,me.vx,me.vy,me.vz,me.onGround,me.airJumps,progress.ase]);}post.render();return trace;},
  intent:moveDir,freeze:pause,
@@ -43,8 +43,25 @@ for(const [name,engine] of Object.entries({chromium,webkit})){
    await p.keyboard.up('d');trace.push(...await p.evaluate(()=>__travelReview.advance(5)));
    if(!baseline)await p.screenshot({path:`${out}/${name}-ground-brake.png`});
    trace.push(...await p.evaluate(()=>__travelReview.advance(60)));
+   // Touch-driven ground chains and an air step retain their real travel and Àṣẹ.
+   await p.evaluate(()=>__travelReview.reset());
+   for(let chain=1;chain<=3;chain++){
+    await p.locator('#btn-step').tap();assert.equal(await p.evaluate(()=>__p.me.chain),chain);
+    trace.push(...await p.evaluate(()=>__travelReview.advance(3)));
+    if(!baseline&&chain===1)await p.screenshot({path:`${out}/${name}-step-launch.png`});
+    trace.push(...await p.evaluate(()=>__travelReview.advance(4)));
+    trace.push(...await p.evaluate(()=>__travelReview.advance(6)));
+    if(!baseline&&chain===1)await p.screenshot({path:`${out}/${name}-step-settle.png`});
+   }
+   assert.equal(await p.evaluate(()=>__p.ase),72,'chain gains stay 2 + 2 + 8');
+   trace.push(...await p.evaluate(()=>__travelReview.advance(60)));
+   await p.evaluate(()=>{__travelReview.reset();__p.me.y=8;__p.me.vy=-8;__p.me.onGround=false;});
+   await p.locator('#btn-step').tap();assert(await p.evaluate(()=>__p.me.airStep));
+   trace.push(...await p.evaluate(()=>__travelReview.advance(7)));
+   if(!baseline)await p.screenshot({path:`${out}/${name}-air-step.png`});
+   trace.push(...await p.evaluate(()=>__travelReview.advance(100)));
    if(baseline){expected=trace;assert.deepEqual(errors,[]);await p.close();continue;}
-   assert.deepEqual(trace,expected,`${name}: visual travel must not change ground, jump, double-jump or ledge-drop physics/costs`);
+   assert.deepEqual(trace,expected,`${name}: visual travel must not change ground, jump, drop or chained/air-step physics/costs`);
    // Real pointer events exercise the phone thumbstick, including pointer capture.
    await p.evaluate(()=>__travelReview.reset());await p.mouse.move(50,650);await p.mouse.down();
    const speeds=[];
@@ -72,7 +89,7 @@ for(const [name,engine] of Object.entries({chromium,webkit})){
    await p.locator('#btn-pause').tap();const frozen=await p.evaluate(()=>__travelReview.pose());await p.waitForTimeout(150);assert.deepEqual(await p.evaluate(()=>__travelReview.pose()),frozen);
    await p.locator('#resume').tap();await p.evaluate(()=>__travelReview.freeze());
    assert.deepEqual(errors,[]);await p.close();
-   console.log(`PASS ${name}: identical run/turn/stop/jump/double-jump/drop physics, analog walk/sprint/release/cancel, desktop movement, 320/390/844/1440 controls, paused pose, no page/shader errors`);
+   console.log(`PASS ${name}: identical run/turn/stop/jump/double-jump/drop/ground-chain/air-step physics, analog walk/sprint/release/cancel, desktop movement, 320/390/844/1440 controls, paused pose, no page/shader errors`);
   }
  }finally{await browser.close();}
 }
