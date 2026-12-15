@@ -1,6 +1,6 @@
 import { createTurnFlow } from '../../xi/3d/motion-flow.js';
 import * as THREE from '../../xi/vendor/three.min.js';
-import { jacketStitchGeometry, bootUpperDetailGeometry, createFoldedSashGeometry } from './dojo-tailoring.js';
+import { jacketStitchGeometry, bootUpperDetailGeometry, createFoldedSashGeometry, createCoatFlex } from './dojo-tailoring.js';
 import { createAnimeHead, poseDojoFace } from './dojo-character.js';
 import { createDojoPalette, createDojoInk } from './dojo-materials.js';
 import { createLimb, createTorso, bootGeometry, palmGeometry, fingerSegmentGeometry } from './dojo-anatomy.js';
@@ -137,11 +137,11 @@ export function createDojoFighter(scene, rival=false) {
     // Hinge at the belt line, not the body's centre, so the top edge stays sewn
     // to the garment when the lower panel sweeps away from the bent legs.
     const beltZ=back?-.14:.13;g.translate(0,0,-beltZ);
-    const hem=mesh(body,g,fabric,[0,0,beltZ]);hem.name=back?'trailing split hem':'front split hem';return hem;
+    const hem=mesh(body,g,fabric,[0,0,beltZ]);hem.name=back?'trailing split hem':'front split hem';return {hem,cloth:createCoatFlex(g,length),bend:0,turn:0};
   }
   const hems=[];for(const side of [-1,1]){
-    hems.push({hem:drape(side,rival?(side<0?.17:.13):(side<0?.30:.20),false),side,back:false});
-    hems.push({hem:drape(side,rival?(side<0?.25:.22):(side<0?.44:.36),true),side,back:true});
+    hems.push({...drape(side,rival?(side<0?.17:.13):(side<0?.30:.20),false),side,back:false});
+    hems.push({...drape(side,rival?(side<0?.25:.22):(side<0?.44:.36),true),side,back:true});
   }
   profile(body,[[-.055,.228],[.055,.228]],wrap,[0,0,0],[1,1,.72]);
   const clasp=panel(body,[[.07,-.025],[.105,-.035],[.135,-.015],[.125,.028],[.085,.032]],trim,.008);clasp.position.z=.165;
@@ -302,17 +302,26 @@ export function createDojoFighter(scene, rival=false) {
     sashBend=blend(sashBend,reduced?0:clothPose.pitch*1.4+absorption*.28,12);
     sashTurn=blend(sashTurn,reduced?0:clothPose.turn*1.8,10);
     sashCloth.pose(sashBend,sashTurn);
-    for(const {hem,side,back} of hems){
+    for(const drape of hems){
+      const {hem,cloth,side,back}=drape;
       const legFollow=(side<0?stride.right:stride.left)*travel;
       const pitch=clothPose.pitch+(reduced?0:side*moving*Math.sin(cycle-.65)*.018-legFollow*.45+(back?hipLoad*.60:0));
       // Short front panels clear the stepping knee first; longer rear panels
       // follow the hips and take a little longer to fall after a dodge. Lift
       // promptly for clearance, but ease the release instead of hinging every
       // piece as one rigid skirt. The belt anchor and simulation clock stay fixed.
+      const previousPitch=hem.rotation.x,previousTurn=hem.rotation.y;
       const lift=back&&pitch>hem.rotation.x;
       hem.rotation.x=blend(hem.rotation.x,pitch,lift?42:back?12:24);
       hem.rotation.y=blend(hem.rotation.y,clothPose.turn,back?10:22);
       hem.rotation.z=blend(hem.rotation.z,clothPose.roll,back?13:25);
+      // Sample the mean panel angle across this frame so slow displays do not
+      // receive a larger cloth impulse simply because each update spans longer.
+      const lagPitch=pitch-(previousPitch+hem.rotation.x)*.5;
+      const lagTurn=clothPose.turn-(previousTurn+hem.rotation.y)*.5;
+      drape.bend=blend(drape.bend,reduced||reset?0:lagPitch*2.5,back?12:20);
+      drape.turn=blend(drape.turn,reduced||reset?0:lagTurn*3,back?10:18);
+      cloth.pose(drape.bend,drape.turn);
     }
     if(authorComet)authorComet.path.getPointAt(quiet?.35:(time*.16)%1,authorComet.light.position);
     // A small, load-driven lift keeps the jaw clear of the raised collar without

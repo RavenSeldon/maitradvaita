@@ -3034,3 +3034,20 @@ no device-FPS claim. Close-up/action sheet reviewed. Pause/reset/reduced-motion 
 bf0c99a; seven protected live files match candidate bytes before publication. Evidence:
 output/dojo-grip-2026-12-15. Final deployment/live verification belongs in local handoff.
 Continue from this release checkout only.
+
+## 15 December 2026 · Flexible coat recovery
+
+Ben renewed continued work with #VĪRYA. Synced the release checkout to 0a9c94f before
+editing. Added bounded lower-panel flex to the existing closed coat meshes, driven
+by the gap between requested and actual panel angle. Belt anchors and the lining
+thickness remain fixed. Gameplay/contact targets and the home page are unchanged.
+
+339 unit tests and build pass (10 existing data warnings). New coverage checks
+both fighters at 30/60/120 Hz, sewn edges, lining thickness, pause, reset, reduced
+motion and settlement. An initial eight-millimetre cross-rate check failed; sampling
+the mean angle over the frame corrected it, and the test now passes unchanged.
+Chromium/WebKit detail studies and final complete-mesh framing at 320/390/844/1440
+pass; the full-bout/render lifecycle check passes. Maximum isolated fighter stays
+109 draws / 21,700 triangles. Matched before/after dodge/recovery frames and phone
+controls were inspected. This is not physical-device performance validation or
+reference-clip fidelity. Publish only this isolated release checkout.

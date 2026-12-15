@@ -91,3 +91,24 @@ export function createFoldedSashGeometry(){
   }
   return {geometry,pose};
 }
+
+// Flex the existing closed coat panel below its sewn belt edge. Both faces get
+// the same displacement, preserving the lining thickness and existing topology.
+// The caller owns time and damping; this helper only applies a bounded pose.
+export function createCoatFlex(geometry,length){
+  const position=geometry.attributes.position,rest=position.array.slice();
+  position.setUsage(THREE.DynamicDrawUsage);
+  let lastBend=0,lastTurn=0;
+  return {pose(bend,turn){
+    bend=Math.max(-1,Math.min(1,bend));turn=Math.max(-1,Math.min(1,turn));
+    if(bend===lastBend&&turn===lastTurn)return;
+    lastBend=bend;lastTurn=turn;
+    for(let i=0;i<position.count;i++){
+      const x=rest[i*3],y=rest[i*3+1],z=rest[i*3+2];
+      const t=Math.max(0,Math.min(1,-y/length)),weight=t*t;
+      position.setXYZ(i,x+length*.13*turn*weight,
+        y+length*.035*Math.abs(bend)*weight,z+length*.22*bend*weight);
+    }
+    position.needsUpdate=true;geometry.computeVertexNormals();geometry.computeBoundingSphere();
+  }};
+}

@@ -308,3 +308,14 @@ Maximum isolated fighter: 109 draws / 21,700 triangles (previously 21,060), with
 the existing 110 / 22,000 limit. No extra draw/material/texture; no physical-device FPS
 claim. Closed/bounded geometry and response at 30/60/120 Hz pass. Character close-up
 sheet reviewed; evidence in local output/dojo-grip-2026-12-15. Homepage untouched.
+
+## Coat flex through dodge recovery · 15 December 2026
+
+The existing four closed coat panels now flex beneath their fixed belt edges.
+Their lower vertices trail the panel angle, then settle after the dodge or turn;
+front and lining receive identical displacement. The mean panel angle over each
+frame avoids a larger impulse on slower displays. No new meshes, triangles,
+materials, render passes or animation clock. Normals and bounds refresh when the
+cloth changes, so CPU work increases; the isolated render count stays 109 draws /
+21,700 triangles. Reduced motion removes flex and paused bout time freezes it.
+This is a subtle secondary-motion improvement within the current stylized model.
