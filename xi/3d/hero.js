@@ -9,7 +9,8 @@ import { createCelRamp, createCelMaterial } from './look.js';
 // createHero({THREE,scene}) -> {root,update(state),silhouette(material),inspect()}
 // Position/rotate `root` in the caller. All animation is driven by that caller's frame.
 // flowingTravel opts the rooftop city into velocity-driven air poses and landing recovery.
-// Optional kata: {stage:0|1|2,elapsed,windup,active,recovery}; durations are seconds.
+// Optional kata: {stage:0|1|2,elapsed,windup,active,recovery,landed}; durations are seconds.
+// kataWindow is the controller-owned follow-up grace period; presentation never extends it.
 export function createHero({ THREE, scene, flowingTravel = false }) {
   const TAU = Math.PI * 2, clamp = (n, a, b) => Math.max(a, Math.min(b, n));
   const ramp = createCelRamp(THREE);
@@ -195,7 +196,7 @@ export function createHero({ THREE, scene, flowingTravel = false }) {
   const stepPose=new Map(),stepPosition=new THREE.Vector3();
   const makePose=()=>Object.fromEntries([...Object.keys(kataJoints).map(name=>[name,[0,0,0]]),['lower',0],['shift',0]]);
   const renderedPose=makePose(),combatEntry=makePose(),combatExit=makePose();
-  let renderedReady=false,lastKata=null,combatReleaseAt=-Infinity;
+  let renderedReady=false,lastKata=null,combatReleaseAt=-Infinity,guarding=false;
   const capturePose=target=>{for(const [name,joint] of Object.entries(kataJoints))for(let i=0;i<3;i++)target[name][i]=joint.rotation[axes[i]];target.lower=rig.position.y;target.shift=rig.position.z;};
   const copyPose=(target,source)=>{for(const name of Object.keys(kataJoints))for(let i=0;i<3;i++)target[name][i]=source[name][i];target.lower=source.lower;target.shift=source.shift;};
   // Angles are radians, facing +z. Each sequence names anticipation, contact and
@@ -227,12 +228,12 @@ export function createHero({ THREE, scene, flowingTravel = false }) {
   // transitions and secondary cloth now update on every simulation frame.
   const smearLimb = [() => arms[0].elbow, () => arms[1].shoulder, () => legs[1].knee];
   const SMEAR = [1.6, 1.35, 1.6];
-  function kataPhases(kata) {
+  function kataPhases(kata, polished=false) {
     const windup=Number.isFinite(kata.windup)?Math.max(.001,kata.windup):.18,active=Number.isFinite(kata.active)?Math.max(.001,kata.active):.12;
-    const snap=Math.min(.05,windup*.3),load=windup*.3;
+    const snap=Math.min(polished?.065:.05,windup*(polished?.35:.3)),load=windup*(polished?.58:.3);
     return { load, hold:windup-snap, windup, active, contactHold:Math.min(active*.75,.08) };
   }
-  function poseKata(kata, reduced=false, entry=null) {
+  function poseKata(kata, reduced=false, entry=null, polished=false) {
     if(!kata || !Number.isInteger(kata.stage) || !kataPoses[kata.stage] || !Number.isFinite(kata.elapsed)) return;
     const duration=(n,fallback)=>Number.isFinite(n)?Math.max(.001,n):fallback;
     const windup=duration(kata.windup,.18),active=duration(kata.active,.12),recovery=duration(kata.recovery,.25),t=kata.elapsed;
@@ -240,11 +241,12 @@ export function createHero({ THREE, scene, flowingTravel = false }) {
     const poses=kataPoses[kata.stage],base={lower:rig.position.y,shift:rig.position.z};
     for(const [name,joint] of Object.entries(kataJoints))base[name]=[joint.rotation.x,joint.rotation.y,joint.rotation.z];
     let from,to,k;
-    const ph=kataPhases(kata);
+    const ph=kataPhases(kata,polished);
     if(t<ph.load){from=entry||base;to=poses.ready;k=ease(t/ph.load);}
     else if(t<ph.hold){from=poses.ready;to=poses.ready;k=1;}
     else if(t<windup){from=poses.ready;to=poses.contact;k=(t-ph.hold)/(windup-ph.hold);
-      if(!reduced){const limb=smearLimb[kata.stage]();limb.scale.y=SMEAR[kata.stage];}}
+      if(!reduced){const limb=smearLimb[kata.stage]();limb.scale.y=polished?1+(SMEAR[kata.stage]-1)*.3*Math.sin(Math.PI*k):SMEAR[kata.stage];}
+      if(polished)k=ease(k);}
     else if(t<windup+ph.contactHold){from=poses.contact;to=poses.contact;k=1;}
     else if(t<windup+active){from=poses.contact;to=poses.follow;k=ease((t-windup-ph.contactHold)/Math.max(.001,active-ph.contactHold));}
     else {
@@ -253,20 +255,35 @@ export function createHero({ THREE, scene, flowingTravel = false }) {
       if(kata.stage===2 && recover<.4){from=poses.follow;to=poses.ready;k=ease(recover/.4);}
       else if(kata.stage===2 && recover<.7){from=poses.ready;to=settle;k=ease((recover-.4)/.3);}
       else if(kata.stage<2 && recover<.4){from=poses.follow;to=settle;k=ease(recover/.4);}
-      else {from=settle;to=base;k=ease((recover-.7+(kata.stage<2?.3:0))/(kata.stage<2?.6:.3));}
+      else {from=settle;to=polished?settle:base;k=ease((recover-.7+(kata.stage<2?.3:0))/(kata.stage<2?.6:.3));}
     }
     for(const [name,joint] of Object.entries(kataJoints)) {
       const a=from[name]||base[name],b=to[name]||base[name];
-      joint.rotation.set(a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k,a[2]+(b[2]-a[2])*k);
+      // Hips initiate the coil and drive; the guard and striking hand arrive last.
+      let jointMix=k;
+      if(polished&&t<ph.load)jointMix=ease(clamp(t/ph.load,0,1)**(name==='hip'?.75:/Arm|Elbow|Hand/.test(name)?1.25:1));
+      else if(polished&&t>=ph.hold&&t<windup&&name==='hip')jointMix=ease(clamp((t-ph.hold)/(windup-ph.hold)*1.18,0,1));
+      joint.rotation.set(a[0]+(b[0]-a[0])*jointMix,a[1]+(b[1]-a[1])*jointMix,a[2]+(b[2]-a[2])*jointMix);
     }
     rig.position.y=(from.lower??base.lower)+((to.lower??base.lower)-(from.lower??base.lower))*k;
     rig.position.z=(from.shift??base.shift)+((to.shift??base.shift)-(from.shift??base.shift))*k;
+    // Confirmed contact loads the support leg, then releases. The exact contact
+    // pose, hit frame, world root and miss presentation remain authoritative.
+    if(polished&&kata.landed){
+      const age=t-windup,peak=.065,end=.24;
+      const load=age<0||age>=end?0:age<peak?ease(age/peak):1-ease((age-peak)/(end-peak));
+      const weight=load*(kata.stage===2?1.2:1);
+      rig.position.y-=.018*weight;rig.position.z-=.024*weight;
+      torso.rotation.x+=.055*weight;head.rotation.x-=.025*weight;
+      const support=legs[kata.stage===0?1:0];
+      support.thigh.rotation.x-=.05*weight;support.knee.rotation.x+=.1*weight;support.ankle.rotation.x-=.05*weight;
+    }
   }
-  function update({ time=0, dt=0, speed=0, step=0, onGround=true, vy=0, dash=null, laserPose=0, lean=0, reduced=false, kata=null, travelBlocked=false, heading=null }={}) {
+  function update({ time=0, dt=0, speed=0, step=0, onGround=true, vy=0, dash=null, laserPose=0, lean=0, reduced=false, kata=null, kataWindow=0, travelBlocked=false, heading=null }={}) {
     const reset=previousTime===null||time<previousTime;
     const elapsed=reset?0:clamp(time-previousTime,0,.05),blend=1-Math.exp(-elapsed*12),moving=onGround&&speed>.1;
     previousTime=time;
-    if(reset){renderedReady=false;lastKata=null;combatReleaseAt=-Infinity;locomotionPose.clear();stepPose.clear();stepBlendFor=0;leanState=0;coatLag=0;settleStep=0;wasStepping=false;}
+    if(reset){renderedReady=false;guarding=false;lastKata=null;combatReleaseAt=-Infinity;locomotionPose.clear();stepPose.clear();stepBlendFor=0;leanState=0;coatLag=0;settleStep=0;wasStepping=false;}
     const turn=turnFlow({time,yaw:root.rotation.y,reduced});
     const flight=airFlow({time,onGround,vy,reduced,blocked:!flowingTravel||travelBlocked||Boolean(dash||kata||laserPose>0)});
     const groundTravel=flowingTravel&&!reduced&&!travelBlocked&&!dash&&!kata&&laserPose<=0&&onGround;
@@ -386,19 +403,31 @@ export function createHero({ THREE, scene, flowingTravel = false }) {
     }
     const combatFlow=flowingTravel&&!reduced&&!travelBlocked&&!dash&&laserPose<=0;
     const combatKata=combatFlow&&kata&&Number.isInteger(kata.stage)&&kataPoses[kata.stage]&&Number.isFinite(kata.elapsed)&&kata.elapsed>=0;
-    if(!combatFlow){lastKata=null;combatReleaseAt=-Infinity;}
+    const holdGuard=Boolean(combatFlow&&!kata&&kataWindow>0&&onGround&&speed<.1);
+    if(!combatFlow){lastKata=null;guarding=false;combatReleaseAt=-Infinity;}
     else if(combatKata){
       if(!lastKata||lastKata.stage!==kata.stage||kata.elapsed<lastKata.elapsed){
         if(renderedReady)copyPose(combatEntry,renderedPose);else capturePose(combatEntry);
       }
       lastKata={stage:kata.stage,elapsed:kata.elapsed};combatReleaseAt=-Infinity;
-    }else if(lastKata){
-      copyPose(combatExit,renderedPose);combatReleaseAt=time;lastKata=null;
+    }else if(lastKata||(guarding!==holdGuard)){
+      if(renderedReady)copyPose(combatExit,renderedPose);else capturePose(combatExit);
+      combatReleaseAt=time;lastKata=null;
     }
-    poseKata(kata,reduced,combatKata?combatEntry:null);
+    poseKata(kata,reduced,combatKata?combatEntry:null,Boolean(combatKata));
+    if(holdGuard){
+      const k=ease((time-combatReleaseAt)/.08);
+      for(const [name,joint] of Object.entries(kataJoints)){
+        const target=settle[name]||[0,0,0];
+        for(let i=0;i<3;i++)joint.rotation[axes[i]]=combatExit[name][i]+(target[i]-combatExit[name][i])*k;
+      }
+      rig.position.y=combatExit.lower+(settle.lower-combatExit.lower)*k;
+      rig.position.z=combatExit.shift+(settle.shift-combatExit.shift)*k;
+    }
+    guarding=holdGuard;
     // A cancelled or completed strike hands its last rendered weight back to
     // locomotion. New actions bypass this release and keep exact contact timing.
-    if(combatFlow&&!kata&&time-combatReleaseAt<COMBAT_RELEASE){
+    if(combatFlow&&!kata&&!holdGuard&&time-combatReleaseAt<COMBAT_RELEASE){
       const k=ease((time-combatReleaseAt)/COMBAT_RELEASE);
       for(const [name,joint] of Object.entries(kataJoints))for(let i=0;i<3;i++)joint.rotation[axes[i]]=combatExit[name][i]+(joint.rotation[axes[i]]-combatExit[name][i])*k;
       rig.position.y=combatExit.lower+(rig.position.y-combatExit.lower)*k;
@@ -406,7 +435,7 @@ export function createHero({ THREE, scene, flowingTravel = false }) {
     }
     // Carry the rendered pose through flash-step launch and recovery. This
     // filter owns no movement; action contact poses always bypass it exactly.
-    const stepFlow=flowingTravel&&!reduced&&!travelBlocked&&!kata&&laserPose<=0&&(!dash||stepping);
+    const stepFlow=flowingTravel&&!reduced&&!travelBlocked&&!kata&&!holdGuard&&laserPose<=0&&(!dash||stepping);
     if(!stepFlow||reset)stepBlendFor=0;
     else stepBlendFor=stepping?.28:Math.max(0,stepBlendFor-elapsed);
     const flowingStep=stepFlow&&stepBlendFor>0&&!reset,stepMix=1-Math.exp(-elapsed*40);

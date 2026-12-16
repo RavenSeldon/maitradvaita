@@ -5,7 +5,9 @@ const origin=process.env.PALACE_ORIGIN||'http://127.0.0.1:4393';
 const out=process.env.TRAVEL_REVIEW_DIR||'/private/tmp/city-travel';await mkdir(out,{recursive:true});
 // Test-only simulation stepping: no debug hooks or baseline switch ship in the game.
 const hook=`
+let reviewedHeroState=null;const originalHeroUpdate=hero.update;hero.update=state=>{reviewedHeroState=state;originalHeroUpdate(state);};
 window.__travelReview={
+ presentation(){return reviewedHeroState;},
  reset(){pause();running=true;keys.clear();clock+=2;dash=pull=null;hitstop=0;stepCd=0;kata=freshKata();
  Object.assign(me,{x:city.spawn.x*S,y:0,z:city.spawn.y*S,vx:0,vy:0,vz:0,onGround:true,airJumps:0,airStep:false,chain:0,chainT:0,coyote:0,jumpBuf:0,speed:0,step:0,yaw:Math.PI,face:Math.PI,lean:0,shake:0});
  cam.yaw=0;progress.ase=60;animate(0);},
@@ -61,10 +63,12 @@ for(const [name,engine] of Object.entries({chromium,webkit})){
     if(!baseline)await p.screenshot({path:`${out}/${name}-kata-${stage}-entry.png`});
     trace.push(...await p.evaluate(n=>__travelReview.advance(n),[8,10,14][stage]));
     assert.equal(await p.evaluate(()=>__p.lanterns[0].hits),hits+stage+1);
+    assert.equal(await p.evaluate(()=>__travelReview.presentation().kata.landed),true,'confirmed target contact reaches animation');
     assert(await p.evaluate(()=>Math.abs(Math.atan2(Math.sin(__p.me.face-__p.me.yaw),Math.cos(__p.me.face-__p.me.yaw)))<1e-8),'body aligns before contact');
     if(!baseline)await p.screenshot({path:`${out}/${name}-kata-${stage}-contact.png`});
     trace.push(...await p.evaluate(()=>__travelReview.advance(30)));
     assert.equal(await p.evaluate(()=>__p.kata.active),false);
+    if(!baseline){assert(await p.evaluate(()=>__p.hero.root.getObjectByName('left shoulder').rotation.x<-.65),'phone combo retains its guard');await p.screenshot({path:`${out}/${name}-kata-${stage}-guard.png`});}
    }
    // Touch-driven ground chains and an air step retain their real travel and Àṣẹ.
    await p.evaluate(()=>__travelReview.reset());

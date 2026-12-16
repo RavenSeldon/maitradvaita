@@ -3221,3 +3221,29 @@ city frames. Capture script: scripts/check-raven-model.mjs. The city action
 screenshots can include existing announcements/ghost trails over the avatar;
 studio views provide the unobstructed surface comparison. No physical-phone FPS
 claim. Seven protected homepage files are byte-identical to 584eca2.
+
+## 15 December 2026 · Raven combo flow and impact weight
+
+Ben requested fluid anime movement for the refined Raven model, phone first,
+with the front page unchanged. The city’s LIGHT coil now leads from the hips,
+eases into exact contact, and uses a continuous, smaller limb smear. Strikes
+recover to a raised guard during the existing follow-up window. Guard entry,
+next strike, travel and expiry hand off continuously. Confirmed hits briefly
+compress the support leg and recoil the torso; misses do not fake this load.
+
+364 unit tests and build pass (10 existing data warnings). New tests cover
+30/60/120 Hz continuity, travel/guard re-entry, expiry, reduced motion, pause,
+confirmed hits versus misses, unchanged roots and bounded smear. Chromium and
+WebKit city checks pass three actual target contacts at 8/10/14 costs, guard
+retention, movement/Àṣẹ trace equality, thumbstick release/cancel, pause and
+320/390/844/1440 layouts. The separate live-clock combat suite passes recovery
+locks, misses, insufficient charge, one duel damage application, keyboard
+activation and reduced-motion touch controls. No gameplay timings changed.
+
+Evidence: Root/output/raven-combo-2026-12-15. Fixed-camera before/after pose sheets
+were inspected through coil, contact, absorption and guard. The standalone rig
+remains 74 calls /20,562 triangles; no new meshes or effects. City test captures
+can retain the two-render-frame impact effect when simulation is manually
+advanced, so the unobstructed pose sheets establish the visual comparison.
+No physical-phone FPS claim. Seven protected homepage files match 6184470
+byte-for-byte. No Manjusri or homepage edits in this pass.

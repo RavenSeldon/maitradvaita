@@ -426,3 +426,27 @@ lip geometry was reduced to fund the more visible silhouettes. The test budget
 is at most 76 calls / 21,000 triangles; this is not a physical-phone FPS claim.
 The front page is unchanged. `scripts/check-raven-model.mjs` captures front, back,
 face and hand views with fixed studio lighting for repeatable visual review.
+
+## Raven combo continuity · 15 December 2026
+
+The city’s existing `flowingTravel` opt-in now also shapes LIGHT presentation.
+The coil takes more of the existing wind-up, hips initiate before the hands,
+and the strike eases into the same authored contact frame. The temporary limb
+smear rises and falls continuously, capped at 18% extension (previously 60%).
+Palm, elbow and crescent recover to a shared guard during the controller's
+existing 0.55-second follow-up window. Travel, new actions and expiry still take
+over; no extra input lock or resource state was added.
+
+`persephone.js` passes actual hit confirmation and the existing combo window to
+`hero.js`. A confirmed hit adds a small support-leg compression and body recoil,
+peaking 65 ms after contact and releasing by 240 ms. Misses get no impact load.
+Contact poses/times, hitstop, ranges, damage, costs and physics remain unchanged.
+Reduced motion retains the previous shared presentation. No new meshes, textures,
+post effects or render calls; no homepage or other-room controller changes.
+
+Coverage: `tests/raven-combo-weight.test.js` checks guard/coil continuity at
+30/60/120 updates per second, travel/expiry exits, hit versus miss, frozen time,
+reduced motion, bounded smear and unchanged world roots. The city browser suite
+also verifies that actual target contacts reach the rig and leave a raised guard.
+Before/after pose sheets live in Root/output/raven-combo-2026-12-15. They are
+fixed-camera inspection views; they do not establish physical-phone frame rates.

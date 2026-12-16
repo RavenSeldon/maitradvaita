@@ -294,7 +294,7 @@ let clock = 0, running = false, started = false, paused = false, last = 0, flare
 const projectiles = []; let selectedArt = 0, castCooldown = 0;
 // ── 念戦 · the Nen battle (./emperor.js) and her laser. #NOGUNSALLOWED #LASERSMUST: light only.
 let laserCd = 0, laserPose = 0;
-let kata = freshKata(), kataContacts = 0, kataMastered = false;
+let kata = freshKata(), kataContacts = 0, kataMastered = false, kataLanded = false;
 const duel = createDuel({ THREE, scene, S, U, N, PITCH, heightAt, glowTex, reduced, coarse, me, $,
   note: (...a) => note(...a), buzz: ms => buzz(ms), say: (...a) => say(...a), cutIn: (...a) => cutIn(...a), wave: (...a) => wave(...a),
   gainAse: n => gainAse(n), getAse: () => progress.ase, setAse: v => { progress.ase = v; renderHud(); }, hitstop: t => { if (!reduced) hitstop = Math.max(hitstop, t); },
@@ -558,7 +558,7 @@ function lightStrike() {
   if (!started || paused || !running || dash || !me.onGround || (duel.active() && !duel.fighting())) return;
   const next = beginKata(kata, progress.ase);
   if (!next) { if (!kata.active) say('LIGHT KATA', '#a4f5ed', 'Build Àṣẹ with flash steps. Palm 8 → Elbow 10 → Crescent 14. J / LIGHT; let each strike recover. Misses still cost.', 4200); return; }
-  kata = next.state; progress.ase = next.charge;
+  kata = next.state; kataLanded = false; progress.ase = next.charge;
   if (duel.fighting()) me.yaw = Math.atan2(duel.E.x-me.x,duel.E.z-me.z);
   if(reduced)me.face=me.yaw; me.vx *= .25; me.vz *= .25;
   note(240+kata.stage*110,.12,'triangle',.025);renderHud();
@@ -589,6 +589,7 @@ function updateKata(dt) {
       else {target.lantern.hits++;target.lantern.until=clock+.4;landed=true;}
       if(landed){kataFX.contact({from:{x:me.x,y:me.y,z:me.z},to:{x:target.x,z:target.z},stage:kata.stage});impactFrame(target,kata.stage);wave(target.x,Math.max(0,target.y-1.25),target.z,['#a4f5ed','#e9b9ce','#fff0c1'][kata.stage],kata.stage===2?5:2.5);if(!reduced){hitstop=Math.max(hitstop,[.05,.06,.08][kata.stage]);me.shake=Math.max(me.shake,.09);}note(540+kata.stage*180,.1,'sine',.04);buzz(10);break;}
     }
+    kataLanded=landed;
     if(!duel.active()) {
       kataContacts=landed?(kata.stage===0?1:kataContacts===kata.stage?kataContacts+1:0):0;
       if(kataContacts===3){kataMastered=true;cutIn('LIGHT KATA · OPEN PRACTICE','THREE CLEAN CONTACTS','Palm. Elbow. Crescent. Teach the rhythm.', '#a4f5ed');}
@@ -868,7 +869,7 @@ function animate(dt) {
     me.face=combat?combatFace:facing.face;me.lean=facing.lean;
   }
   P.rotation.y = me.face;
-  hero.update({ time: clock, dt, heading: me.yaw, speed: me.speed, step: me.step, onGround: me.onGround, vy: me.vy, dash, laserPose, lean: me.lean, reduced, travelBlocked: Boolean(pull || danceOn || danceT > 0), kata: kata.active ? { stage: kata.stage, elapsed: kata.elapsed, ...currentKata(kata) } : null });
+  hero.update({ time: clock, dt, heading: me.yaw, speed: me.speed, step: me.step, onGround: me.onGround, vy: me.vy, dash, laserPose, lean: me.lean, reduced, travelBlocked: Boolean(pull || danceOn || danceT > 0), kataWindow: kata.window, kata: kata.active ? { stage: kata.stage, elapsed: kata.elapsed, landed: kataLanded, ...currentKata(kata) } : null });
   kataFX.update({ dt });
   cityDetail.update({ time: clock, dt, player: me });
   { const d = moveDir() || { x: Math.sin(me.yaw), z: Math.cos(me.yaw) }, n = Math.hypot(d.x, d.z)||1; stepEffects.update({ dt, player: me, floor: roofAt(me.x,me.z), training: school?.active && school.state.course!=='light' && !school.state.finished && !paused, aim: { x:d.x/n, z:d.z/n }, blocked: blockedAt, reach: (flare>0?19:13)*(me.chainT>0&&me.chain===2?1.35:1) }); }
