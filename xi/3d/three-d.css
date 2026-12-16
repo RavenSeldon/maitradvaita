@@ -231,3 +231,22 @@ body.three-d .city-control-guide kbd{font:10px/1.6 ui-monospace,monospace;color:
 body.three-d .city-control-guide p{margin-top:14px;font-size:12px;color:#c7bdcf}
 body.three-d .city-help .fine{font-size:11px;line-height:1.65;color:#cbbacc}
 @media(forced-colors:active){body.three-d .city-control-guide section{background:Canvas;border-color:CanvasText}body.three-d .city-control-guide :is(h3,dt,dd,kbd,p),body.three-d .city-help .fine{color:CanvasText}}
+
+/* Phone focus: extra routes and projectile selection open deliberately. */
+.city-tools-toggle { display:none; }
+@media(max-width:640px), (max-width:900px) and (max-height:500px){
+ body.three-d .city-tools-toggle { display:block; min-width:44px; min-height:44px; padding:4px; background:#0b101be8; border:1px solid #b8c8cc66; border-radius:10px; color:#e4ebe8; font:9px monospace; }
+ body.three-d :is(.hud-pause,.hud-duel) { min-width:44px; min-height:44px; }
+ body.three-d .city-tools-toggle[aria-expanded=true] { background:#24343e; border-color:#b9e6dc; }
+ body.three-d .hud-back { width:44px; min-width:44px; font-size:0; }
+ body.three-d .hud-back::after { content:'←'; font-size:20px; }
+ body.three-d .hud-threads { display:none; }
+ body.three-d.city-tools-open .hud-threads { display:flex; position:fixed; left:12px; bottom:calc(148px + var(--safe-b)); height:28px; padding:4px 8px; background:#0b101be8; border:1px solid #b8c8cc44; border-radius:8px; }
+ body.three-d:not(.city-tools-open) :is(.trial-door,.step-school-entry,.awning-invite,.aura-arts) { display:none; }
+ body.three-d:not(.city-tools-open) .hud-district { top:calc(84px + var(--safe-t)); }
+ body.three-d .hud-district strong { font-size:1rem; }
+ body.three-d .city-caption > span { -webkit-line-clamp:2; }
+ body.three-d .city-caption > b { min-height:36px; }
+ body.three-d .city-caption > span:first-child { margin-top:36px; }
+ body.three-d .city-caption-read { top:4px; }
+}

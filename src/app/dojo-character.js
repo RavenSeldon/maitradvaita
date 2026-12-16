@@ -37,7 +37,11 @@ export function animeHeadGeometry(rival=false){
     }));
   }
   const p=[],ix=[],n=section.length;
-  for(const [y,w,d,z]of profile)for(const [sx,sz]of section)p.push(sx*w,y,sz*d+z);
+  for(const [y,w,d,z]of profile)for(const [sx,sz]of section){
+    const cheek=Math.exp(-(((y+.045)/.036)**2))*Math.exp(-(((Math.abs(sx)-.64)/.32)**2));
+    const temple=Math.exp(-(((y-.065)/.043)**2))*Math.abs(sx)**3;
+    p.push(sx*w*(1-.035*temple),y,sz*d+z+.008*cheek*Math.max(0,sz));
+  }
   for(let row=0;row<profile.length-1;row++)for(let i=0;i<n;i++){const a=row*n+i,b=row*n+(i+1)%n,c=a+n,d=b+n;ix.push(a,b,d,a,d,c);}
   for(let i=1;i<n-1;i++){ix.push(0,i+1,i);const t=(profile.length-1)*n;ix.push(t,t+i,t+i+1);}
   return geometry(p,ix);

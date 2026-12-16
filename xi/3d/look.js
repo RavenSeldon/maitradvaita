@@ -15,10 +15,20 @@ export function createCelRamp(THREE) {
   const ramp = new THREE.DataTexture(new Uint8Array(CEL_BANDS), CEL_BANDS.length, 1, THREE.RedFormat);
   ramp.minFilter = ramp.magFilter = THREE.NearestFilter; ramp.generateMipmaps = false; ramp.needsUpdate = true; return ramp;
 }
-export function createCelMaterial(THREE, {rim=false,...options}) {
+export function createCelMaterial(THREE, {rim=false,softBands=false,...options}) {
   const material = new THREE.MeshToonMaterial(options);
   // Lit cloth/skin stays below the bright-pass threshold; emissive light may bloom.
   material.onBeforeCompile = shader => {
+    if(softBands)shader.fragmentShader=shader.fragmentShader.replace('#include <gradientmap_pars_fragment>',`
+      vec3 getGradientIrradiance(vec3 normal, vec3 lightDirection) {
+        float light=dot(normal,lightDirection)*0.5+0.5;
+        float aa=max(fwidth(light)*0.75,0.035);
+        float level=54.0/255.0;
+        level+=58.0/255.0*smoothstep(.25-aa,.25+aa,light);
+        level+=76.0/255.0*smoothstep(.50-aa,.50+aa,light);
+        level+=67.0/255.0*smoothstep(.75-aa,.75+aa,light);
+        return vec3(level);
+      }`);
     const edge=rim?`float grazing=1.0-clamp(dot(normal,normalize(vViewPosition)),0.0,1.0);
       float edgeAA=max(fwidth(grazing),.015);
       float band=smoothstep(.76-edgeAA,.76+edgeAA,grazing);
@@ -28,7 +38,7 @@ export function createCelMaterial(THREE, {rim=false,...options}) {
         +vec3(.78,.37,.46)*max(dot(normal,roseDirection),0.0)*.18);` : '';
     shader.fragmentShader=shader.fragmentShader.replace('#include <opaque_fragment>',edge+'\noutgoingLight = min(max(outgoingLight - totalEmissiveRadiance, vec3(0.0)), vec3(.8)) + totalEmissiveRadiance;\n#include <opaque_fragment>');
   };
-  material.customProgramCacheKey=()=>rim?'ilu-cel-silver-rose-v2':'ilu-cel-neon-only-v1';return material;
+  material.customProgramCacheKey=()=>`ilu-cel-v3-${rim?'rim':'plain'}-${softBands?'soft':'hard'}`;return material;
 }
 export function starField(count = 1600) {
   const random = rng(4711);

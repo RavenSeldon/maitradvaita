@@ -205,6 +205,7 @@ export function createDojoFighter(scene, rival=false) {
     mesh(leg.foot,bootDetail,bootThread).name='stitched and laced boot upper';
   });
   const strikeArrival=createStrikeArrival(),turnFlow=createTurnFlow(),footwork=createFootwork(),weightShift=createWeightShift(),dodgeFlow=createDodgeFlow(),strideFlow=createStrideFlow(),clothFlow=createClothFlow();
+  const wristBendAxis=new THREE.Vector3(1,0,0);
   let smileBlend=0,dodgeSupport=0;
   const grin=head.getObjectByName('SDZ grin'),quietMouth=head.getObjectByName('quiet mouth'),lowerLip=head.getObjectByName('lower lip plane');
   let headYaw=0,headPitch=.10,headRoll=0,eyeImpact=0;
@@ -395,7 +396,11 @@ export function createDojoFighter(scene, rival=false) {
       arm.surface.update(start,e,hand);arm.fist.position.set(...hand);direction.set(hand[0]-e[0],hand[1]-e[1],hand[2]-e[2]).normalize();arm.fist.quaternion.setFromUnitVectors(up,direction);
       arm.wristBrace=blend(arm.wristBrace,reduced?0:brace,42);
       // Pronate into contact; unwind along the return arc while the elbow folds.
-      wristTurn.setFromAxisAngle(up,side*(.18+reach*.85-arc*.16+arm.wristBrace*.10));arm.fist.quaternion.multiply(wristTurn);arm.cuff.quaternion.copy(arm.fist.quaternion);arm.cuff.position.set(e[0]*.15+hand[0]*.85,e[1]*.15+hand[1]*.85,e[2]*.15+hand[2]*.85);
+      wristTurn.setFromAxisAngle(up,side*(.18+reach*.85-arc*.16+arm.wristBrace*.10));arm.fist.quaternion.multiply(wristTurn);
+      // Let the wrist unfold along the authored recoil arc. At contact arc=0,
+      // so the striking plane and every authoritative target remain unchanged.
+      wristTurn.setFromAxisAngle(wristBendAxis,arc*.20*arm.open);
+      arm.fist.quaternion.multiply(wristTurn);arm.cuff.quaternion.copy(arm.fist.quaternion);arm.cuff.position.set(e[0]*.15+hand[0]*.85,e[1]*.15+hand[1]*.85,e[2]*.15+hand[2]*.85);
     }
     for(const [index,leg] of legs.entries()){const side=leg.side,foot=feet[index];
       const dx=(foot.x-root.position.x)/scale,footZ=(foot.z-root.position.z)/scale;

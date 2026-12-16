@@ -27,13 +27,14 @@
       <div class="hud-threads" title="Threads held"><span aria-hidden="true">✦</span> <span id="threads-count">0 / 13</span></div>
       <div id="ase" class="hud-ase" role="meter" aria-label="Àṣẹ" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span>ÀṢẸ</span><i><b></b></i></div>
       <button id="btn-dance" class="hud-duel hud-dance" aria-pressed="false" aria-label="Dance (X): two seconds starts the Cyberdigital Disco">♪</button><button id="btn-duel" class="hud-duel" aria-label="Nen battle: call the Long Emperor">念 DUEL</button>
+      <button id="btn-city-tools" class="city-tools-toggle" type="button" aria-expanded="false" aria-controls="city-arts city-trial" aria-label="Extra city controls">TOOLS</button>
       <button id="btn-pause" class="hud-pause" aria-label="Pause">❚❚</button>
     </div>
   </header>
-  <a class="trial-door" href="../battle/">LETO’S TRIAL ↗</a>
+  <a id="city-trial" class="trial-door" href="../battle/">LETO’S TRIAL ↗</a>
   <div id="toast" class="toast"></div>
 
-  <div class="aura-arts" aria-label="Aura projectiles"><button id="btn-art">1 · SPARK ↻</button><button id="btn-cast">CAST · 12 ÀṢẸ</button><small id="art-cost"></small></div>
+  <div id="city-arts" class="aura-arts" aria-label="Aura projectiles"><button id="btn-art">1 · SPARK ↻</button><button id="btn-cast">CAST · 12 ÀṢẸ</button><small id="art-cost"></small></div>
 
   <div class="hud-buttons three-buttons">
     <button id="btn-kata" class="btn small" aria-label="Light kata: J; palm, elbow, crescent">LIGHT</button>
@@ -77,7 +78,7 @@
               <div><dt>Look</dt><dd>Drag on the right side to turn the camera.</dd></div>
               <div><dt>Jump</dt><dd>Tap JUMP. Tap again in the air for a sky step.</dd></div>
               <div><dt>Step</dt><dd>Aim with your left thumb, then tap STEP to flash forward.</dd></div></dl>
-            <p>Tap LIGHT for the kata. Tap the art name to choose a projectile, then CAST. LASER sends a line of light.</p>
+            <p>Tap LIGHT for the kata. On phones, TOOLS opens extra routes, thread count and projectile controls. Tap the art name to choose a projectile, then CAST. LASER sends a line of light.</p>
             <p>At full Àṣẹ, the airborne jump button becomes a flare. Step School teaches footwork and the blue → red light sequence.</p>
           </section>
           <section aria-labelledby="keyboard-guide-title"><h3 id="keyboard-guide-title">Keyboard</h3>

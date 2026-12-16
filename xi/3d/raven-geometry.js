@@ -3,7 +3,17 @@ function faceCurve(THREE){
  return new THREE.SplineCurve([[-.19,0],[-.17,.07],[-.125,.113],[-.07,.144],[.005,.16],[.075,.161],[.13,.139],[.177,.075],[.19,0]].map(([y,r])=>new THREE.Vector2(r,y)));
 }
 export function sculptedFace(THREE){
- return new THREE.LatheGeometry(faceCurve(THREE).getPoints(24).map(p=>new THREE.Vector2(Math.max(0,p.x),p.y)),24);
+ const g=new THREE.LatheGeometry(faceCurve(THREE).getPoints(24).map(p=>new THREE.Vector2(Math.max(0,p.x),p.y)),24);
+ const p=g.attributes.position;
+ // Lift the cheek plane and taper the jaw without inflating the cranium.
+ // The eye sockets remain at the authored eye height; no separate cheek blobs.
+ for(let i=0;i<p.count;i++){
+  const x=p.getX(i),y=p.getY(i),z=p.getZ(i),front=Math.max(0,z)/.16;
+  const cheek=Math.exp(-(((y+.035)/.045)**2))*Math.exp(-(((Math.abs(x)-.09)/.06)**2));
+  const jaw=Math.exp(-(((y+.13)/.04)**2));
+  p.setXYZ(i,x*(1-.085*jaw),y,z+front*(.014*cheek+.008*jaw));
+ }
+ g.computeVertexNormals();return g;
 }
 export function sculptedNose(THREE){
  const g=new THREE.BufferGeometry();
@@ -51,4 +61,24 @@ export function croppedHair(THREE){
  }
  for(let j=0;j<rings;j++)for(let i=0;i<sides;i++){const a=j*(sides+1)+i,b=a+sides+1;indices.push(a,a+1,b,a+1,b+1,b);}
  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setIndex(indices);g.computeVertexNormals();return g;
+}
+
+// Four fingers share one morphing draw per hand. GPU morphing keeps every curl
+// attached to the palm without allocating or rebuilding geometry during play.
+export function articulatedFingers(THREE){
+ const positions=[],closed=[],indices=[];
+ for(let f=0;f<4;f++){
+  const length=[.057,.073,.068,.05][f],g=taperedFinger(THREE,length),p=g.attributes.position,offset=positions.length/3;
+  for(let i=0;i<p.count;i++){
+   const x=p.getX(i),y=p.getY(i),z=p.getZ(i),t=-y/length,angle=2.65+(f-1.5)*.08;
+   const bend=angle*t,radial=z-.018*t*t;
+   positions.push(x+(f-1.5)*.024,y-.062,z+.004);
+   closed.push(x+(f-1.5)*.022,-Math.sin(bend)*length/angle-.062+Math.sin(bend)*radial,
+     (1-Math.cos(bend))*length/angle+.004+Math.cos(bend)*radial);
+  }
+  indices.push(...Array.from(g.index.array,i=>i+offset));g.dispose();
+ }
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));g.setIndex(indices);g.computeVertexNormals();
+ const target=g.clone();target.setAttribute('position',new THREE.Float32BufferAttribute(closed,3));target.computeVertexNormals();
+ g.morphAttributes.position=[target.attributes.position.clone()];g.morphAttributes.normal=[target.attributes.normal.clone()];target.dispose();return g;
 }

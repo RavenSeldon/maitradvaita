@@ -25,9 +25,10 @@ for(const [name,engine] of Object.entries({chromium,webkit})){
    assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),`${name} ${width}: overflow`);
    const box=await p.locator('#toast').boundingBox(),read=await p.locator('.city-caption-read').boundingBox();
    assert(box.x>=0&&box.y>=0&&box.x+box.width<=width+1&&box.y+box.height<=height+1,`${name} ${width}: caption bounds ${JSON.stringify(box)}`);
-   assert(await p.locator('.city-caption > span').evaluate(el=>el.scrollHeight<=el.clientHeight+1),`${name} ${width}: full arrival instruction`);
+   assert.equal(await p.locator('.city-caption > span').textContent(),arrival,'The compact caption retains the full accessible text');
+   if(width<=640)assert(box.height<=110,'phone caption stays within two lines plus reading control');
    assert(read.height>=44,`${name} ${width}: Read target`);
-   for(const selector of ['#btn-pause','#btn-duel','#btn-dance','.aura-arts','.hud-buttons'])assert(!overlaps(box,await p.locator(selector).boundingBox()),`${name} ${width}: caption overlaps ${selector}`);
+   for(const selector of ['#btn-pause','#btn-duel','#btn-dance','#btn-city-tools','.aura-arts','.hud-buttons']){const control=await p.locator(selector).boundingBox();if(control)assert(!overlaps(box,control),`${name} ${width}: caption overlaps ${selector}`);}
    if(width<1000){
     assert.equal(await p.locator('.trial-door').evaluate(el=>getComputedStyle(el).visibility),'hidden');
     for(const point of await p.evaluate(()=>__voiceReview.points()))assert(!overlaps(box,point),`${name} ${width}: caption covers Raven ${JSON.stringify({box,point})}`);

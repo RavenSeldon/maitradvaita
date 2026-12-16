@@ -103,7 +103,9 @@ export function palmGeometry(){
     [.006,.049,.025],[.028,.048,.023],[.038,.044,.021],[.045,.040,.020]];
   for(const [y,w,d] of rings)for(let i=0;i<radial;i++){
     const a=i/radial*Math.PI*2,s=Math.sin(a),c=Math.cos(a),power=2/2.8;
-    positions.push(Math.sign(s)*Math.abs(s)**power*w,y,Math.sign(c)*Math.abs(c)**power*d);
+    const x=Math.sign(s)*Math.abs(s)**power*w;
+    const knuckle=Math.exp(-(((y-.028)/.014)**2))*(.5+.5*Math.cos(x/.022*Math.PI*2));
+    positions.push(x,y,Math.sign(c)*Math.abs(c)**power*d*(1+.10*knuckle));
   }
   for(let r=0;r<rings.length-1;r++)for(let i=0;i<radial;i++){
     const a=r*radial+i,b=r*radial+(i+1)%radial,c=a+radial,d=b+radial;indices.push(a,b,d,a,d,c);

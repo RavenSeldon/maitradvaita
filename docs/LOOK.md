@@ -462,3 +462,32 @@ queued-input hints. They introduce no second combat clock or resource meter.
 Older working-tree model revisions were superseded by the current shared rig;
 those copies were not merged. The city tour reuses the existing city destination,
 and adds no renderer, three.js copy or progress store.
+
+
+## Fighter contours, articulated grip and phone focus · 16 December 2026
+
+Raven retains the authored skin tone, cropped silver hair, jewellery and costume.
+The cheek/jaw surface now has bounded relief; smaller irises and a finer moustache
+fit the same eye and mouth planes. The shared cel material has an optional
+softBands path, enabled only for Raven, that filters the existing four lighting
+bands over a screen pixel. Other callers retain their existing shading.
+
+Four fingers per hand share one GPU morph surface. The grip gathers during travel,
+flash step and guard; the lead palm opens into its authored strike. Simulation time
+owns the blend, including pause/reset and reduced motion. No per-frame geometry
+allocation, physics, hit window, root or resource change. Raven's studio view is
+76 draws /20,562 triangles (previously 74 /20,562); the existing 76 /21,000 test
+budget is retained. Morph vertices/normals consume additional GPU storage.
+
+Dojo faces gain subtle cheek/temple relief and palms gain a metacarpal contour.
+Wrist follow-through uses the existing return arc, zero at contact, without moving
+the hand target. The sixteen-pose test remains within 109 draws /21,780 triangles
+and the existing 110 /22,000 budget. These counts are not device-FPS measurements.
+
+Phone city HUD: TOOLS reveals extra destination links, thread count and projectile
+selection/casting. Movement, LIGHT, LASER, step, jump, dance, duel, Àṣẹ and pause
+remain available. Escape closes Tools first; pause closes it too. Full dialogue is
+kept in the existing pause/history view while its live caption uses two lines.
+Portrait and compact landscape use this layout; desktop retains its controls.
+The Dojo shows only the active opponent during phone play and restores the full
+lineup on pause. Vital meters and touch targets remain present. Homepage unchanged.

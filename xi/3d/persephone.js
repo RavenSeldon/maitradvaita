@@ -1,3 +1,4 @@
+import { mountCityHud } from './city-hud.js';
 import { cityTravelSpeed, followCityHeading, createCombatFacing } from './travel-motion.js';
 import { mountCityVoices } from './city-voices.js';
 import { mountPauseMenu } from '../pause-menu.js';
@@ -499,6 +500,7 @@ function note(f, dur = .18, type = 'triangle', vol = .05, when = 0) { try { audi
 const buzz = ms => { try { navigator.vibrate?.(ms); } catch {} };
 
 // ── HUD.
+const cityHud=mountCityHud($('#btn-city-tools'));
 const say = mountCityVoices({ toast: $('#toast'), history: $('#city-voices'), onRead: () => togglePause(true) });
 function renderHud() {
   const art = ARTS[selectedArt];
@@ -697,6 +699,7 @@ function pause() { clearInput(); progress.flush(); school?.tick({ paused: true }
 function togglePause(force) {
   if (!started) return;
   paused = force ?? !paused;
+  if(paused)cityHud.close();
   if (paused) {
     const busy = duel.active() || awning.opened, button = $('#pause-school');
     button.disabled = busy;

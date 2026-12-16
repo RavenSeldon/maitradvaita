@@ -1,4 +1,4 @@
-import { croppedHair, sculptedFace, sculptedNose, sculptedPalm, taperedFinger, drapedCloth } from './raven-geometry.js';
+import { articulatedFingers, croppedHair, sculptedFace, sculptedNose, sculptedPalm, taperedFinger, drapedCloth } from './raven-geometry.js';
 import { createAirFlow, createGroundFlow } from './travel-motion.js';
 import { createTurnFlow } from './motion-flow.js';
 import { createCelRamp, createCelMaterial } from './look.js';
@@ -14,7 +14,7 @@ import { createCelRamp, createCelMaterial } from './look.js';
 export function createHero({ THREE, scene, flowingTravel = false }) {
   const TAU = Math.PI * 2, clamp = (n, a, b) => Math.max(a, Math.min(b, n));
   const ramp = createCelRamp(THREE);
-  const toon = (color, emissive = '#000000') => createCelMaterial(THREE, { color, gradientMap: ramp, emissive, emissiveIntensity: .12, rim: true });
+  const toon = (color, emissive = '#000000') => createCelMaterial(THREE, { color, gradientMap: ramp, emissive, emissiveIntensity: .12, rim: true, softBands: true });
   const mats = {
     skin: toon('#75432e', '#1b0904'), lip: toon('#6f3540'), ink: new THREE.MeshBasicMaterial({ color: '#070811', side: THREE.BackSide }),
     suit: toon('#181c27'), coat: toon('#20202b'), lining: toon('#731f30'), hair: toon('#c8c1c9'), glove: toon('#24232c'), sole: toon('#57535c'), ivory: toon('#d2c8b8'), scarf: toon('#a3263c'),
@@ -127,8 +127,8 @@ export function createHero({ THREE, scene, flowingTravel = false }) {
     mesh(hand,sculptedPalm(THREE),mats.skin,[0,0,0],[1,1,.64],true);
     mesh(hand,sphere(),mats.glove,[0,-.024,-.022],[.046,.052,.014]);
     const thumb=mesh(hand,taperedFinger(THREE,.067,.017),mats.skin,[-side*.038,-.015,.018]);thumb.rotation.set(-.45,0,-side*.65);
-    for(let f=0;f<4;f++)mesh(hand,taperedFinger(THREE,[.057,.073,.068,.05][f]),mats.skin,[(f-1.5)*.024,-.062,.004]);
-    return {shoulder,elbow,hand};
+    const fingers=mesh(hand,articulatedFingers(THREE),mats.skin);fingers.name='articulated fingers';
+    return {shoulder,elbow,hand,fingers,grip:0};
   });
   mesh(torso,new THREE.CylinderGeometry(.074,.083,.17,12),mats.skin,[0,.515,0],[1,1,.9],true);
   const head = group(torso,[0,.735,.008],'head');
@@ -140,9 +140,9 @@ export function createHero({ THREE, scene, flowingTravel = false }) {
   mesh(head,smallSphere(),mats.skin,[0,-.139,.089],[.046,.012,.014]);
   for(const side of [-1,1]) {
     const eye=panel(head,[[side*.026,.013],[side*.049,.028],[side*.081,.032],[side*.122,.019],[side*.091,.003],[side*.051,.002]],mats.eye,.002);eye.position.z=.136;eye.rotation.y=side*.22;
-    mesh(head,smallSphere(),mats.black,[side*.073,.013,.15],[.015,.022,.004]);
-    mesh(head,smallSphere(),mats.gold,[side*.073,.011,.155],[.009,.014,.003]);
-    mesh(head,smallSphere(),mats.black,[side*.073,.012,.158],[.004,.01,.002]);
+    mesh(head,smallSphere(),mats.black,[side*.073,.013,.15],[.013,.017,.004]);
+    mesh(head,smallSphere(),mats.gold,[side*.073,.011,.155],[.008,.012,.003]);
+    mesh(head,smallSphere(),mats.black,[side*.073,.012,.158],[.004,.009,.002]);
     mesh(head,smallSphere(),mats.eye,[side*.069,.018,.16],[.003,.004,.002]);
     const brow=panel(head,[[side*.027,.049],[side*.054,.062],[side*.085,.061],[side*.126,.049],[side*.12,.043],[side*.084,.052],[side*.052,.053]],mats.glove,.002);brow.position.z=.134;
     mesh(head,tube([[side*.029,.018,.15],[side*.052,.03,.151],[side*.083,.033,.149],[side*.122,.02,.137]],.0025,4),mats.black);
@@ -151,20 +151,20 @@ export function createHero({ THREE, scene, flowingTravel = false }) {
   }
   // Silver moustache and a small open gold mark: Vision Kid, grown into a scholar.
   for(const side of [-1,1]) {
-    mesh(head,tube([[0,-.091,.151],[side*.031,-.097,.151],[side*.064,-.09,.134],[side*.075,-.079,.125]],.0065,6),mats.hair);
+    mesh(head,tube([[0,-.091,.151],[side*.031,-.097,.151],[side*.054,-.094,.14],[side*.065,-.087,.133]],.0045,6),mats.hair);
   }
   const mark=mesh(head,new THREE.TorusGeometry(.027,.005,5,18,Math.PI*1.6),mats.gold,[0,.106,.135]);mark.rotation.z=.4;
   mesh(head,croppedHair(THREE),mats.hair,undefined,undefined,true);
   // Ben’s explicit correction: no locs or hanging locks. A close-cropped cap only.
   // Batch static face and garment details per joint. Their originals remain
   // hidden as transform sources for the silhouette capture, never as extra draws.
-  const detailToon = createCelMaterial(THREE, { vertexColors: true, gradientMap: ramp });
+  const detailToon = createCelMaterial(THREE, { vertexColors: true, gradientMap: ramp, softBands: true });
   const detailBasic = new THREE.MeshBasicMaterial({ vertexColors: true });
   function batchDetails(parent) {
     const children = [...parent.children];
     for (const child of children) if (!child.isMesh) batchDetails(child);
     for (const kind of ['toon','basic']) {
-      const selected = children.filter(m => m.isMesh && !m.children.length && !m.material.transparent && (kind === 'toon' ? m.material.isMeshToonMaterial : m.material.isMeshBasicMaterial));
+      const selected = children.filter(m => m.isMesh && !m.children.length && !m.material.transparent && !m.geometry.morphAttributes.position?.length && (kind === 'toon' ? m.material.isMeshToonMaterial : m.material.isMeshBasicMaterial));
       if (selected.length < 2) continue;
       const pos=[],normal=[],color=[],v=new THREE.Vector3(),n=new THREE.Vector3(),nm=new THREE.Matrix3();
       for (const m of selected) {
@@ -452,6 +452,14 @@ export function createHero({ THREE, scene, flowingTravel = false }) {
       const target=rig.position[axis];
       stepPosition[axis]=flowingStep?stepPosition[axis]+clamp((target-stepPosition[axis])*stepMix,-.8*elapsed,.8*elapsed):target;
       rig.position[axis]=stepPosition[axis];
+    }
+    // Hands gather during travel and recoil, then the lead palm opens into
+    // contact. Pose follows simulation time, so pause cannot keep curling them.
+    for(const [i,arm] of arms.entries()){
+      const leadPalm=kata?.stage===0&&i===0;
+      const target=leadPalm ? .08 : (kata||holdGuard) ? .86 : stepping ? .65 : moving ? .42 : .16;
+      arm.grip=reset||reduced?target:arm.grip+(target-arm.grip)*(1-Math.exp(-elapsed*(leadPalm?42:20)));
+      arm.fingers.morphTargetInfluences[0]=arm.grip;
     }
     capturePose(renderedPose);renderedReady=true;
     const targetLag=dash ? .85 : groundTravel ? pace*.28+momentum.brake*.18+flight.landing*.20 : moving ? pace*.28 : Math.max(0,-vy)*.018;

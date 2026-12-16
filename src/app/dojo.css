@@ -245,3 +245,13 @@ body.dojo-active:has(.dojo[data-phase=playing]) .dojo-page,body.dojo-active:has(
  .dojo-actions [data-action=strike]::after { background:ButtonText; }
  .dojo-actions [data-action=strike]:is([data-readiness=recovering],[data-readiness=blocked]) [data-move-hint] { color:ButtonText; }
 }
+
+/* Keep the active opponent and vital meters, let the phone floor breathe. */
+@media(max-width:600px){
+ .dojo[data-phase=playing] .dojo-hud { padding-block:6px; }
+ .dojo[data-phase=playing] .dojo-lineup { margin-bottom:4px; }
+ .dojo[data-phase=playing] .dojo-lineup>span { display:none; }
+ .dojo[data-phase=playing] .dojo-lineup>span[data-active=true] { display:flex; align-items:center; gap:8px; padding:4px 6px; border:0; }
+ .dojo[data-phase=playing] .dojo-lineup small { margin:0; }
+ .dojo[data-phase=playing] .dojo-corner { display:none; }
+}

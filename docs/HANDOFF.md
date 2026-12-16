@@ -3282,3 +3282,34 @@ S23 app captures, browser city/Dojo captures and fixed-camera model inspection.
 No physical-phone web FPS claim. Superseded model drafts, rejected homepage
 experiments and scratch-checkout deletions were not publication candidates.
 AI-drafted claims remain pending author acceptance independently of code release.
+
+
+## 16 December 2026 · Portrait-led fighters and quieter phone HUD
+
+Ben requested closer portrait fidelity, fluid hands/movement and less phone HUD,
+with the homepage frozen. Raven gains cheek/jaw shaping, smaller irises, slimmer
+moustache lines, filtered cel bands and two GPU-driven finger surfaces. The grip
+follows travel/guard/flash-step, opening the lead palm for contact. Dojo gains
+cheek/temple and knuckle relief plus wrist follow-through on the existing recoil
+arc. Identity, hand targets, physics, timing, costs and weapon rules retained.
+
+City secondary routes, thread count and projectile controls now live behind a
+44px TOOLS control on portrait and compact-landscape phones. Primary moves and
+LASER remain visible. Escape closes Tools before pause; pausing closes it too.
+Live dialogue uses two lines with full text in the existing pause/history reader.
+Dojo phone play shows only the current opponent; pause restores all three.
+
+396 unit tests pass, including new grip/morph bounds, continuity, pause and reset
+checks. Build passes with 10 existing data warnings. Chromium and WebKit pass
+model captures, sixteen Dojo poses, full kick framing, city travel/physics equality
+and three actual combo contacts, Dojo guard/hit/dodge and combo rendering, action
+feedback, compact HUD at 320/390/844/1440, and dialogue history/focus/input checks.
+Two harness assumptions were updated for the new collapsed controls and caption;
+a repeated projectile-selection assertion now checks change, not a fixed index.
+
+Evidence: Root/output/fighter-polish-2026-12-16/review.html and sibling images.
+Fixed studio cameras distinguish model review from actual phone-viewport play.
+Raven uses 76 draws /20,562 triangles (two more draws, unchanged triangles); Dojo
+stays within 109 /21,780. No real-phone FPS claim. Seven protected homepage files
+remain byte-identical to 3f0e012. No Manjusri changes in this pass. Release checkout:
+/Users/theda/.codex/worktrees/reading-undo/maitradvaita.
