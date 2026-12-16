@@ -1,3 +1,4 @@
+@import url('./connections.css');
 /* The systems atlas and reading archive share the palace's light and type. */
 .systems-page, .archive-page { padding: 34px clamp(18px, 4vw, 64px) 145px; max-width: 1800px; margin: auto; }
 .atlas-heading { text-align: center; margin: 0 auto 30px; max-width: 850px; }
@@ -214,3 +215,46 @@ body.hide-relation .archive-branches > li::before { display: none; }
 /* Folded records: counted beside the record that holds them, not drawn. */
 .constellation-node text.constellation-eyebrow { font: 600 10px var(--sans); letter-spacing: .22em; text-transform: uppercase; fill: var(--gold, #d8bf8c); }
 .constellation-folded { font: 600 11px var(--sans); letter-spacing: .06em; fill: #d8bf8cb3; pointer-events: none; }
+
+/* Mobile wayfinding: choose a place before exploring its diagram. */
+.system-mobile-index { display:none; }
+.strata-place-picker { max-width:1520px; margin:0 auto 28px; padding:20px 24px; border:1px solid #93b7c13d; border-left:2px solid #9dc5c8; background:linear-gradient(110deg,#8aafc00c,#9b7eb50c); }
+.strata-place-picker label { display:block; margin-bottom:12px; color:#d4dcd6; font:13px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; }
+.strata-place-picker select { width:100%; max-width:660px; height:48px; min-height:48px; padding:10px 34px 10px 14px; border:1px solid #95aeb952; border-radius:2px; color:#e9e4da; background-color:#11151b; font:16px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; appearance:none; -webkit-appearance:none; background-image:linear-gradient(45deg,transparent 50%,#b9ceca 50%),linear-gradient(135deg,#b9ceca 50%,transparent 50%); background-position:calc(100% - 17px) 50%,calc(100% - 12px) 50%; background-size:5px 5px; background-repeat:no-repeat; }
+.strata-place-actions { display:flex; flex-wrap:wrap; gap:8px 24px; margin-top:12px; }
+.strata-place-actions:empty { display:none; }
+.strata-place-actions a { min-height:44px; display:inline-flex; align-items:center; padding:9px 0; font:13px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; color:#c1d7d5; }
+.strata-place-actions a:last-child { color:#ccbce0; }
+@media(max-width:700px) {
+ .system-mobile-index { display:block; margin:0 auto 18px; border-block:1px solid #a4b8bc33; }
+ .system-mobile-index > summary { min-height:48px; padding:14px 0; cursor:pointer; font:12px/1.6 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; color:#c1d2cf; }
+ .system-mobile-index > summary > span { float:right; color:#d3c094; }
+ .system-mobile-index .system-mobile-records { margin-bottom:16px; }
+ .strata-place-picker { padding:16px; margin-bottom:20px; }
+ .strata-place-actions { gap:6px 16px; }
+ .strata-place-actions a { font-size:12px; }
+ .workspace-active .local-system:not([open]) > summary { min-height:52px; border-bottom:1px solid #95bfc330; background:linear-gradient(90deg,#83b6c00b,#9f81bb08); }
+ .workspace-active .local-system:not([open]) > summary::before { content:'＋'; color:#abc7cb; }
+}
+
+@media(max-width:700px) {
+ body.workspace-active:not(.encounter-active):not(.dojo-active) .chamber-page .place-actions > :is(a,button) { font:12px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; }
+ body.workspace-active:not(.encounter-active):not(.dojo-active) .local-system > summary small { display:block; max-width:45%; text-align:right; font:10px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; color:#9bafb5; }
+}
+
+.strata-place-picker .strata-status { min-height:0; max-width:660px; margin:12px 0 0; color:#aebdc0; font:12px/1.7 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; }
+
+/* Record-local outline; the hash continues to identify the record itself. */
+.record-reading-nav { margin:20px 0 30px; padding:18px 20px; border:1px solid #9db7c13d; border-left:2px solid #b4a2cc; background:linear-gradient(120deg,#95b9c00b,#9b7cb70c); }
+.record-reading-nav label { display:block; margin-bottom:10px; color:#c2d0d0; font:12px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; }
+.record-reading-nav select { display:block; width:100%; height:48px; min-height:48px; padding:10px 34px 10px 12px; color:#e4e4da; border:1px solid #9ab8be45; border-radius:2px; background-color:#10151b; font:16px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; appearance:none; -webkit-appearance:none; background-image:linear-gradient(45deg,transparent 50%,#b9ceca 50%),linear-gradient(135deg,#b9ceca 50%,transparent 50%); background-position:calc(100% - 17px) 50%,calc(100% - 12px) 50%; background-size:5px 5px; background-repeat:no-repeat; }
+.record-reading-enabled :is(.primary-record,.citations summary,.child-record h3,.threads h2,.threads h3,.chamber-records h2) { scroll-margin-top:24px; }
+.record-reading-enabled :is(.primary-record,.child-record h3,.threads h2,.threads h3,.chamber-records h2):focus-visible { outline:1px solid #b2cfd0; outline-offset:8px; }
+.record-reading-enabled .citations { overflow-wrap:anywhere; }
+.record-reading-enabled .citations > div { line-height:1.8; }
+.record-reading-enabled .citations article { padding-block:16px; }
+.record-reading-enabled .citations small { font:12px/1.7 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; color:#b5bdc2; }
+.record-reading-enabled .citations .muted { font-size:12px; line-height:1.8; }
+@media(max-width:700px) { .record-reading-nav { padding:16px; } .record-reading-enabled .citations summary { min-height:48px; padding-block:14px; } }
+.record-reading-enabled .citations summary > span:last-child { display:inline-block; float:none; margin-left:10px; font:11px/1.6 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; color:#acb6bc; }
+@media(max-width:700px) { .record-reading-enabled .citations summary { font-size:14px; line-height:1.7; } }

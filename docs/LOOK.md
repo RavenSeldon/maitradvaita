@@ -450,3 +450,15 @@ reduced motion, bounded smear and unchanged world roots. The city browser suite
 also verifies that actual target contacts reach the rig and leave a raised guard.
 Before/after pose sheets live in Root/output/raven-combo-2026-12-15. They are
 fixed-camera inspection views; they do not establish physical-phone frame rates.
+
+
+## Interior reading and action feedback · 16 December 2026
+
+Connection paths, record outlines and return links share the existing palace
+reading shell. Maps fold initially on phones so the record and its actions come
+first. New refinement rules exclude the cosmos screen; the homepage is retained.
+Dojo readiness/recovery rails read the authoritative action state and preserve
+queued-input hints. They introduce no second combat clock or resource meter.
+Older working-tree model revisions were superseded by the current shared rig;
+those copies were not merged. The city tour reuses the existing city destination,
+and adds no renderer, three.js copy or progress store.

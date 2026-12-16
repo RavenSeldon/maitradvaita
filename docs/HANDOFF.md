@@ -3247,3 +3247,38 @@ can retain the two-render-frame impact effect when simulation is manually
 advanced, so the unobstructed pose sheets establish the visual comparison.
 No physical-phone FPS claim. Seven protected homepage files match 6184470
 byte-for-byte. No Manjusri or homepage edits in this pass.
+
+
+## 16 December 2026 · Interior review and outstanding integration
+
+Ben requested a visual/architectural review of Manjusri and the palace, followed
+by publication of outstanding work. Recovered the unpublished reading and Dojo
+control improvements from the older astral-glass-release working tree. Retained
+the current Raven/fighter models, queued combat inputs, pause/pace controls and
+saved-place undo rather than replacing them with older revisions.
+
+Reading now has a connection explorer with explicit relationship types, source
+context, saved paths and return-to-thread links. Record detail precedes diagrams;
+phone maps start folded and system record lists can be disclosed deliberately.
+Dojo actions have quiet readiness/recovery rails driven by existing combat state.
+Recovered the original city tour at /xi/tour/ and corrected its BLUE duration and
+combo recovery instructions against current code. No homepage, source-data or
+city gameplay/model edits. The shared CSS additions are scoped to interiors.
+
+Validation: 394 unit tests pass; build passes with 10 existing data warnings.
+Chromium and WebKit pass connection paths, thread returns, record reading,
+reading order/focus and Dojo feedback checks, including 320/390 widths. Journey
+checks pass. The mobile usability suite passes all eight browser/viewport cases.
+Tour assets and links pass at 320/390/1440. Live-versus-candidate homepage geometry
+and computed styles match at 390x844, including controls after scrolling. Seven
+protected homepage source files remain byte-identical to 3d3b043. The legacy
+check-front-comet script is stale: it assumes controls fit the initial viewport
+and motion starts enabled. It failed those pre-existing assumptions and was not
+used as a release gate; no homepage code or test changes were made to mask them.
+
+Local evidence and illustrated architecture review:
+Root/output/two-project-review-2026-12-16/review.html. Screens distinguish physical
+S23 app captures, browser city/Dojo captures and fixed-camera model inspection.
+No physical-phone web FPS claim. Superseded model drafts, rejected homepage
+experiments and scratch-checkout deletions were not publication candidates.
+AI-drafted claims remain pending author acceptance independently of code release.

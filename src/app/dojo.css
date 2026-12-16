@@ -218,3 +218,30 @@ body.dojo-active:has(.dojo[data-phase=playing]) .dojo-page,body.dojo-active:has(
 .dojo-paused-pace select { appearance:none; width:100%; min-width:0; height:44px; min-height:44px; padding:8px 32px 8px 10px; border:1px solid #c9a8bd77; border-radius:3px; background:#100e18; color:#f0e5df; font:inherit; background-image:linear-gradient(45deg,transparent 50%,#e7dce5 50%),linear-gradient(135deg,#e7dce5 50%,transparent 50%); background-position:calc(100% - 17px) 50%,calc(100% - 12px) 50%; background-size:5px 5px; background-repeat:no-repeat; }
 .dojo-paused-pace small { grid-column:1/-1; color:#c7b3c0; font-size:11px; }
 @media(forced-colors:active) { .dojo-paused-pace,.dojo-paused-pace small,.dojo-paused-pace select { color:CanvasText; } .dojo-paused-pace select { background:Canvas; border-color:CanvasText; } }
+
+/* Thumb-level recovery: a quiet rail and explicit wording, clear of the fighters.
+   Width follows bout state; no independent animation can run through a pause. */
+.dojo-actions button { position:relative; overflow:hidden; }
+.dojo-actions button::after { content:""; position:absolute; left:8px; right:8px; bottom:3px;
+ height:2px; background:#b7dace; transform:scaleX(var(--move-progress,1)); transform-origin:left;
+ opacity:.45; pointer-events:none; }
+.dojo-actions button[data-readiness=recovering]::after { background:#ebc48c; opacity:.9; }
+.dojo-actions button[data-readiness=recovering] [data-move-hint] { color:#efd4ab; opacity:1; }
+.dojo-actions button[data-readiness=blocked] { border-style:dashed; }
+.dojo-actions button[data-readiness=blocked] [data-move-hint] { color:#e6b3ba; opacity:1; }
+.dojo-actions button:is([data-readiness=blocked],[data-readiness=waiting],[data-readiness=inactive])::after { opacity:0; }
+.dojo-actions button[data-readiness=held]::after { background:currentColor; opacity:1; }
+@media(forced-colors:active) {
+ .dojo-actions button::after { background:ButtonText; }
+ .dojo-actions button[data-readiness=recovering]::after { background:Highlight; }
+ .dojo-actions button:is([data-readiness=recovering],[data-readiness=blocked]) [data-move-hint] { color:ButtonText; }
+}
+/* The filled primary move needs dark feedback ink; colour is never the only cue. */
+.dojo-actions [data-action=strike]::after { background:#294d3e; }
+.dojo-actions [data-action=strike][data-readiness=recovering]::after { background:#715020; }
+.dojo-actions [data-action=strike][data-readiness=recovering] [data-move-hint] { color:#59431d; }
+.dojo-actions [data-action=strike][data-readiness=blocked] [data-move-hint] { color:#6c3140; }
+@media(forced-colors:active) {
+ .dojo-actions [data-action=strike]::after { background:ButtonText; }
+ .dojo-actions [data-action=strike]:is([data-readiness=recovering],[data-readiness=blocked]) [data-move-hint] { color:ButtonText; }
+}

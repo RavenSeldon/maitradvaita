@@ -85,7 +85,7 @@ try {
   denied.on('pageerror', e => errors.push(e.message));
   await denied.addInitScript(() => { Storage.prototype.getItem = Storage.prototype.setItem = () => { throw Error('Storage denied for QA'); }; });
   await denied.goto(`${origin}/#/node/sidus-e1`); await denied.locator('.place-actions [data-save-place]').click();
-  await denied.locator('.place-actions a').click(); await denied.locator('.saved-places').waitFor();
+  await denied.locator('.place-actions a[href="#/reading"]').click(); await denied.locator('.saved-places').waitFor();
   assert.equal(await denied.locator('.saved-places li').count(), 1);
   assert.match(await denied.locator('.saved-places').textContent(), /storage is unavailable/);
   await denied.locator('[data-clear-places]').click();

@@ -36,7 +36,7 @@ export function createSavedPlaces(storage) {
 // Keep filter variants apart: a hidden record cannot replace its readable place.
 export function placeKey(hash, layers) {
   hash = resolveRoomRoute(hash);
-  return /^#\/(node\/[^/]+|chamber\/[^/]+(?:\/[^/]+)?|reading)$/.test(hash)
+  return /^#\/(node\/[^/]+|chamber\/[^/]+(?:\/[^/]+)?|reading(?:\/[a-z0-9][a-z0-9-]*\/[a-z0-9][a-z0-9-]*\/(?:documented|all))?)$/.test(hash)
     ? `${hash}|${[...layers].sort().join(',')}` : null;
 }
 export function createReadingPlaces(storage) {

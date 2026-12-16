@@ -1,6 +1,7 @@
 import { DOJO_ID, VOWS, RIVALS, STYLES, vowFor, dojoFor, createBout, beginBout, pauseBout, setBoutPace, act, stepBout } from '../core/dojo.js';
 import { createDojoInput } from '../core/dojo-input.js';
 import { createDojoPresentation } from './dojo-presentation.js';
+import { createActionFeedback } from './dojo-action-feedback.js';
 import { createDojoSound } from './dojo-sound.js';
 import { makeRoof, drawDojo } from './dojo-art.js';
 import { mountFootwork, sparringCue } from './dojo-footwork.js';
@@ -54,6 +55,7 @@ export function mountDojo(visible,id) {
   const abort=new AbortController(), on=(el,type,fn,opts={})=>el.addEventListener(type,fn,{...opts,signal:abort.signal});
   let threeView=null;
   let s=createBout(),frame=0,last=0,acc=0,drawTime=0,paintTime=0,readTime=-1,lastEvent=-1,dead=false,pointerWithin=false,impactTimer=0,seenParries=0,seenHits=0,seenHp=3,seenReleases=0;
+  const actionFeedback=createActionFeedback();
   const sound=createDojoSound({onError(){if(!dead){$('[data-dojo-sound]').textContent='Audio unavailable';$('[data-dojo-sound]').setAttribute('aria-pressed','false');}}});
   const combatInput=createDojoInput(),presentation=createDojoPresentation();
   const keys=new Set(),pointers=new Map(),guardPointers=new Set(),media=matchMedia('(prefers-reduced-motion: reduce)'),compact=matchMedia('(max-width: 600px), (max-width: 900px) and (min-height: 501px)');
@@ -117,16 +119,13 @@ export function mountDojo(visible,id) {
     $('[data-action="dodge"]').disabled=!active||v.dodge===null;
     $('[data-action="dodge"]').title=v.dodge===null?'Your vow trades dodging for stronger strikes.':`Costs ${v.dodge} breath`;
     $('[data-action="laugh"]').disabled=!active||p.laughCooldown>0;
-    const wait=Math.max(p.exposed,p.cooldown,p.dodge),remaining=`${(Math.ceil(wait*10-1e-8)/10).toFixed(1)}s`;
-    const settling=p.exposed>0?`EXPOSED ${remaining}`:wait>0?`RECOVER ${remaining}`:null;
-    const hints={
-      strike:!active?'15 BREATH':settling||(s.vow==='echo'&&!p.token?'PARRY FIRST':p.breath<15?'NEED 15':'15 BREATH'),
-      guard:p.exposed>0?`EXPOSED ${remaining}`:p.dodge>0?'LAND FIRST':p.guard?'HELD':s.stepped?'TOGGLE':'HOLD',
-      dodge:v.dodge===null?'VOW LOCK':!active?`${v.dodge} BREATH`:settling||(p.breath<v.dodge?`NEED ${v.dodge}`:`${v.dodge} BREATH`),
-      laugh:p.laughCooldown>0?`WAIT ${Math.ceil(p.laughCooldown)}s`:'+35 BREATH'
-    };
-    if(combatInput.queuedAction)hints[combatInput.queuedAction]='QUEUED';
-    for(const [name,text]of Object.entries(hints)){const el=$(`[data-move-hint="${name}"]`);if(el.textContent!==text)el.textContent=text;}
+    for(const [name,info]of Object.entries(actionFeedback(s))){
+      const el=$(`[data-move-hint="${name}"]`),button=$(`[data-action="${name}"]`);
+      if(combatInput.queuedAction===name)info.hint='QUEUED';
+      if(el.textContent!==info.hint)el.textContent=info.hint;
+      button.dataset.readiness=info.state;
+      button.style.setProperty('--move-progress',info.progress.toFixed(4));
+    }
 
     $('[data-dojo-charge]').textContent='◆ '.repeat(p.charge)+'◇ '.repeat(3-p.charge);
     $('[data-dojo-charge]').setAttribute('aria-label',`${p.charge} of 3 charge`);

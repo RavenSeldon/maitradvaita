@@ -1,3 +1,4 @@
+import { recordLink } from './constellation.js';
 import { projectDoor } from './project-doors.js';
 // The planes view, drawn in the palace's own light: star dust, realm glows, serif names.
 // Canvas 2D: slow ambient revolution, on-demand rendering in Still/reduced motion.
@@ -52,6 +53,7 @@ export function strataPage(visible, layers, { sources = [] } = {}) {
   return `<section class="strata-page" aria-labelledby="strata-title">
     <div class="cosmos-intro"><p class="eyebrow"><span class="tiny-star">✦</span> THE CANON · FOUR PLANES OF ONE RECORD</p><h1 id="strata-title">Every thread rises <em>to where it belongs.</em></h1><p>Works rest on the record. Links, readings and symbols rise to their own light.</p></div>
     <nav class="strata-way" aria-label="Palace scales"><a href="#/">◎ Cosmos</a><span>/</span><a href="#/systems">Systems</a><span>/</span><span aria-current="page">Four planes</span></nav>
+    <div class="strata-place-picker"><label for="strata-record">Find your place</label><select id="strata-record" aria-describedby="strata-status"><option value="">The whole palace</option>${options}${other.length ? `<optgroup label="Shared records & contributors">${other.map(option).join('')}</optgroup>` : ''}</select><p id="strata-status" class="strata-status" role="status"></p><nav class="strata-place-actions" aria-label="Selected record actions"></nav></div>
     <div class="strata-observatory">
       <figure class="strata-figure">
         <div class="strata-lenses" role="group" aria-label="Emphasize a plane"><button data-plane="all" aria-pressed="true">All planes</button>${model.planes.map(p => `<button data-plane="${p.layer}" aria-pressed="false" style="--ink:rgb(${INK[p.layer]})"><span>${NUMERAL[p.layer]}</span> ${p.layer}</button>`).join('')}</div>
@@ -59,7 +61,7 @@ export function strataPage(visible, layers, { sources = [] } = {}) {
         <div class="strata-controls" role="group" aria-label="View controls"><button data-turn="-1" aria-label="Turn left">⟲</button><button data-turn="0" aria-label="Reset the view">Reset</button><button data-turn="1" aria-label="Turn right">⟳</button><span class="control-divider"></span><button data-zoom="-1" aria-label="Zoom out">−</button><output id="strata-zoom" aria-label="Zoom level">100%</output><button data-zoom="1" aria-label="Zoom in">+</button></div>
         <figcaption>${['DOCUMENTARY', 'METHODOLOGICAL', 'STRUCTURAL_ANALOGY', 'CONTRAST', 'ORIGINAL_INTERPRETATION', 'MOTIF'].map(f => `<span class="dash-${FAMILY[f].dash.length ? (FAMILY[f].dash[0] < 1 ? 'dot' : 'dash') : 'solid'}" style="--ink:rgb(${FAMILY[f].c})">${FAMILY[f].name}</span>`).join('')}<span class="dash-faint" style="--ink:rgb(${FAMILY.CONTRIBUTION.c})">authorship · on the record</span></figcaption>
       </figure>
-      <aside class="strata-navigator" aria-label="Thread navigator"><p class="eyebrow">道 · FOLLOW A THREAD</p><label for="strata-record">Find your place</label><select id="strata-record"><option value="">The whole palace</option>${options}${other.length ? `<optgroup label="Shared records & contributors">${other.map(option).join('')}</optgroup>` : ''}</select>${loreModel(visible).motifs.some(m => m.echoes.length) ? '<button type="button" class="strata-wander" data-wander><span aria-hidden="true">✧</span> Wander an echo<small>Follow one piece of lore to the groves it touches</small></button>' : ''}<p id="strata-status" class="strata-status" role="status"></p><div id="strata-focus" class="strata-focus"></div></aside>
+      <aside class="strata-navigator" aria-label="Thread navigator"><p class="eyebrow">道 · FOLLOW A THREAD</p>${loreModel(visible).motifs.some(m => m.echoes.length) ? '<button type="button" class="strata-wander" data-wander><span aria-hidden="true">✧</span> Wander an echo<small>Follow one piece of lore to the groves it touches</small></button>' : ''}<div id="strata-focus" class="strata-focus"></div></aside>
     </div>
     <p id="strata-instructions" class="strata-note">Height names the kind of claim, never its truth or importance. Choose a plane to bring it into light; the others stay in view. Select a star to follow its threads.</p>
     ${lorePage(visible, sources)}
@@ -361,6 +363,7 @@ export function mountStrata(visible, layers, { still = false, go = () => {}, foc
     selected = n?.id || null; hover = null; activeThread = null;
     if (route) history.replaceState(history.state, '', selected ? `#/strata/${encodeURIComponent(selected)}` : '#/strata');
     picker.value = selected || '';
+    document.querySelector('.strata-place-actions').innerHTML = n ? `<a href="${recordLink(n.id)}">Read this record ↗</a>${n.kind !== 'contributor' ? `<a href="#/reading/${encodeURIComponent(n.id)}">Trace connections ↗</a>` : ''}` : '';
     card.innerHTML = focusContents(visible, selected);
     card.style.setProperty('--realm', n && !shared(n) ? realmFor(contexts.get(n.id).root.id).color : '#d8bf8c');
     status.textContent = n ? `${name(n)} selected. ${contexts.get(n.id).relations.length} semantic threads in view.` : `${visible.nodes.length} records · ${visible.relations.length} recorded connections`;

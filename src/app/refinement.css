@@ -394,3 +394,43 @@ body.still .inner-enter span { transition:none; }
   .about-page .about-practice-grid { grid-template-columns:1fr; gap:28px; }
   .about-page .about-practice-grid section+section { border-top:1px solid var(--line); padding-top:28px; }
 }
+
+/* December interior finish. Explicit route boundary preserves the frozen Cosmos.
+   Existing page layouts and authored artwork remain; no new backdrop animation. */
+body[data-screen]:not([data-screen="cosmos"]) #workspace-center {
+  background:#030507;
+}
+body[data-screen]:not([data-screen="cosmos"]) #workspace-tabs {
+  background:#070a0e; border-bottom-color:#95c9cf36;
+  scrollbar-width:thin; scrollbar-color:#64858a #070a0e;
+}
+body[data-screen]:not([data-screen="cosmos"]) .workspace-tab.active {
+  background:linear-gradient(180deg,#122127,#080d12);
+  color:#e1f1e9; box-shadow:inset 0 2px 0 #a0d8d4;
+}
+body[data-screen]:not([data-screen="cosmos"]) :is(.context-link small,.context-note,.context-empty,.record-summary) { color:#b2bcc8; }
+body[data-screen]:not([data-screen="cosmos"]) :is(.encounter,.council,.archive-page,.chamber-deep) {
+  --interior-edge:#91c7ca40;
+}
+body[data-screen]:not([data-screen="cosmos"]) :is(.encounter-choices,.council-choices) button {
+  border:1px solid var(--interior-edge); background:#0a1016;
+  padding:14px 16px; line-height:1.55; min-height:48px;
+}
+body[data-screen]:not([data-screen="cosmos"]) :is(.encounter-choices,.council-choices) button:is(:hover,[aria-pressed="true"]) {
+  border-color:#b4d7cb; background:#142329; box-shadow:inset 3px 0 #9dd6d0;
+}
+body[data-screen]:not([data-screen="cosmos"]) :is(.encounter-choices,.council-choices) { gap:8px; }
+body[data-screen]:not([data-screen="cosmos"]) :is(.encounter-setting,.encounter-dialogue) { line-height:1.8; }
+body[data-screen]:not([data-screen="cosmos"]) #main :is(a,button,summary,input,select):focus-visible {
+  outline:2px solid #b2eee5; outline-offset:3px;
+}
+@media(max-width:700px) {
+  body[data-screen]:not([data-screen="cosmos"]) .workspace-tab > button { min-width:44px; min-height:44px; }
+  body[data-screen]:not([data-screen="cosmos"]) .workspace-tab > a { padding-block:14px; }
+  body[data-screen]:not([data-screen="cosmos"]) :is(.context-link,.archive-record) { padding-block:16px; }
+  body[data-screen]:not([data-screen="cosmos"]) .council-log { font-size:17px; line-height:1.75; }
+  body[data-screen]:not([data-screen="cosmos"]) .wakanda-intro { padding:24px 18px; }
+}
+@media(forced-colors:active) {
+  body[data-screen]:not([data-screen="cosmos"]) :is(.encounter-choices,.council-choices) button { border-color:ButtonText; }
+}

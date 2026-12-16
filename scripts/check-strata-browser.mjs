@@ -41,7 +41,7 @@ try {
   await page.mouse.move(0,0);await settle();
   const beforeLabels=await page.evaluate(()=>window.planeCoordinates);
   const camera=digest(await page.locator('#strata-canvas').evaluate(c=>c.toDataURL()));
-  await page.locator('.strata-enter').click();
+  await page.locator('.strata-enter:not(.strata-chamber)').click();
   await page.locator('.local-system').waitFor();
   await page.locator('.map-key .planes-link[href^="#/strata"]').click();await picker.waitFor();await settle();
   assert.equal(await picker.inputValue(),'sidus-e1');
@@ -87,7 +87,7 @@ try {
   await page.locator('#music-toggle').click();
   await page.waitForFunction(()=>document.querySelector('audio')?.currentTime>0);
   const audioTime=await page.locator('audio').evaluate(a=>a.currentTime);
-  await page.locator('.strata-enter').click();await page.locator('.local-system').waitFor();
+  await page.locator('.strata-enter:not(.strata-chamber)').click();await page.locator('.local-system').waitFor();
   assert.equal(await page.locator('audio').count(),1);
   assert.ok(await page.locator('audio').evaluate((a,t)=>!a.paused&&a.currentTime>=t,audioTime));
   await page.locator('#music-toggle').click();
@@ -96,8 +96,9 @@ try {
   // Motion can be stopped while the entrance is still running.
   const motion=await browser.newPage({viewport:{width:1440,height:1000},reducedMotion:'no-preference'});
   motion.on('pageerror',e=>errors.push(e.message));
-  await motion.addInitScript(()=>{window.planeFrames=0;const clear=CanvasRenderingContext2D.prototype.clearRect;CanvasRenderingContext2D.prototype.clearRect=function(...args){if(this.canvas.id==='strata-canvas')window.planeFrames++;return clear.apply(this,args);};});
+  await motion.addInitScript(()=>{localStorage.setItem('palace-dojo-calm-v1','yes');localStorage.setItem('palace-still','false');window.planeFrames=0;const clear=CanvasRenderingContext2D.prototype.clearRect;CanvasRenderingContext2D.prototype.clearRect=function(...args){if(this.canvas.id==='strata-canvas')window.planeFrames++;return clear.apply(this,args);};});
   await motion.goto(`${origin}/#/strata`);await motion.locator('#strata-record').waitFor();
+  assert.equal(await motion.locator('#still').getAttribute('aria-pressed'),'false');
   await motion.locator('#still').click();await motion.waitForTimeout(80);
   const stopped=await motion.evaluate(()=>window.planeFrames);await motion.waitForTimeout(250);
   assert.equal(await motion.evaluate(()=>window.planeFrames),stopped);

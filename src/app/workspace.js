@@ -65,10 +65,13 @@ export function syncWorkspace(visible, screen, id, { containment = true, chamber
   const selected = byId.get(id);
   if (screen === 'node' && selected) {
     const links = contextFor(visible, id);
-    context.innerHTML = `<div class="pane-heading">CONTEXT <span>如實</span></div><p class="context-title">${esc(name(selected))}</p><p class="context-kind">${esc(selected.kind)} · ${esc(human(selected.status))}</p>${projectDoor(visible, selected.id, { compact: true })}<h2>Backlinks <small>${links.incoming.length}</small></h2>${contextLinks(links.incoming, 'incoming', byId)}<h2>Outgoing <small>${links.outgoing.length}</small></h2>${contextLinks(links.outgoing, 'outgoing', byId)}<h2>Contains <small>${links.children.length}</small></h2>${links.children.map(n => `<a class="context-link" href="${link(n.id)}">${esc(name(n))}</a>`).join('') || '<p class="context-empty">No child records.</p>'}<p class="context-note">Links retain their type. Authorship does not establish a semantic connection.</p>`;
+    context.innerHTML = `<div class="pane-heading">CONTEXT <span>如實</span></div><p class="context-title">${esc(name(selected))}</p><p class="context-kind">${esc(selected.kind)} · ${esc(human(selected.status))}</p>${projectDoor(visible, selected.id, { compact: true })}${selected.kind !== 'contributor' ? `<a class="context-link" href="#/reading/${encodeURIComponent(selected.id)}">Follow connections from here ↗</a>` : ''}<h2>Backlinks <small>${links.incoming.length}</small></h2>${contextLinks(links.incoming, 'incoming', byId)}<h2>Outgoing <small>${links.outgoing.length}</small></h2>${contextLinks(links.outgoing, 'outgoing', byId)}<h2>Contains <small>${links.children.length}</small></h2>${links.children.map(n => `<a class="context-link" href="${link(n.id)}">${esc(name(n))}</a>`).join('') || '<p class="context-empty">No child records.</p>'}<p class="context-note">Links retain their type. Authorship does not establish a semantic connection.</p>`;
     const map = document.createElement('div'); map.className = 'workspace-map'; map.innerHTML = systemMap(visible, id, containment);
     if (selected.encounter) { map.querySelector('details').open = false; document.getElementById('main').append(map); }
-    else document.getElementById('main').prepend(map);
+    else {
+      if (selected.kind !== 'motif' && window.matchMedia('(max-width: 700px)').matches) map.querySelector('details').open = false;
+      document.getElementById('main').prepend(map);
+    }
     mapView = mountConstellation(map);
   } else {
     context.innerHTML = `<div class="pane-heading">ORIENTATION <span>∞</span></div><h2>You are in the palace.</h2><p class="context-note">Choose a project in the explorer or map. Its records open as tabs; backlinks keep the surrounding context close.</p><h2>Three scales</h2><ol class="scale-list"><li>Galaxy · the whole palace</li><li>System · one project</li><li>Record · a source or idea</li></ol><p class="context-note">Ariela remains an empty room for art. Nothing has been added to its record.</p><a class="context-link" href="#/realm/ariela">Enter Ariela ↗</a>`;

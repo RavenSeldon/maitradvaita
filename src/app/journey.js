@@ -1,3 +1,6 @@
+import { mountRecordReading } from './record-reading.js';
+import { createThreadReturn } from './thread-return.js';
+import { connectionHash } from './connection-model.js';
 import { createSavedPlaces, createReadingPlaces, placeKey } from './journey-model.js';
 import { esc, recordName, recordLink } from './constellation.js';
 
@@ -5,6 +8,7 @@ const storage = kind => { try { return window[kind]; } catch { return null; } };
 export function mountJourney(main) {
   const saved = createSavedPlaces(storage('localStorage'));
   const places = createReadingPlaces(storage('sessionStorage'));
+  const threadReturn = createThreadReturn(storage('sessionStorage'));
   let key = null, visible = { nodes: [] }, active = null, frame = 0, pending = null, undoFocusId = null;
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   const disclosures = () => [...main.querySelectorAll('details')].map((el, i) => [el.dataset.place || el.id || `detail-${i}`, el]);
@@ -60,6 +64,13 @@ export function mountJourney(main) {
     const action = undo ? 'Saved places restored.' : clear ? 'All saved places cleared. Undo is available.' : saved.canUndo ? 'Place removed. Undo is available in Saved places.' : 'Place saved.';
     document.getElementById('announcement').textContent = `${action} ${saved.persistent ? 'Kept in this browser.' : 'For this page only; browser storage is unavailable.'}`;
   });
+  main.addEventListener('palace-follow-thread-record', event => threadReturn.remember(event.detail, visible));
+  // Endpoint edits replace the current URL without rebuilding the archive.
+  // Capture the old thread first, then key its new reading place independently.
+  main.addEventListener('palace-thread-changing', capture);
+  main.addEventListener('palace-thread-changed', () => {
+    key = placeKey(location.hash, visible.layers || []); capture();
+  });
   window.addEventListener('pagehide', capture);
   return {
     capture,
@@ -68,11 +79,17 @@ export function mountJourney(main) {
       key = placeKey(location.hash, layers);
       if (screen === 'node' && !active) key = null;
       if (active) {
+        const thread = threadReturn.forRecord(active, view);
+        if (thread) {
+          const byId = new Map(view.nodes.map(n=>[n.id,n]));
+          main.querySelector('.chamber-heading')?.insertAdjacentHTML('beforebegin', `<nav class="thread-return" aria-label="Return to your connection thread"><a href="${esc(connectionHash(thread.from,thread.to,thread.mode))}"><span>← Return to thread</span><small>${esc(recordName(byId.get(thread.from)))} <span aria-hidden="true">→</span> ${esc(recordName(byId.get(thread.to)))}</small></a></nav>`);
+        }
         const heading = main.querySelector('h1');
         heading.tabIndex = -1;
-        main.querySelector('.chamber-heading')?.insertAdjacentHTML('afterend', `<nav class="place-actions" aria-label="Your reading place">${saveButton()}<a href="#/reading">Saved places ↗</a><button type="button" data-read-start>Read from the start ↑</button></nav>`);
+        main.querySelector('.chamber-heading')?.insertAdjacentHTML('afterend', `<nav class="place-actions" aria-label="Your reading place">${saveButton()}${view.nodes.find(n => n.id === active)?.kind !== 'contributor' ? `<a class="trace-record-link" href="#/reading/${encodeURIComponent(active)}">Trace connections ↗</a>` : ''}<a href="#/reading">Saved places ↗</a><button type="button" data-read-start>Read from the start ↑</button></nav>`);
       }
-      if (screen === 'reading') main.querySelector('.atlas-heading')?.insertAdjacentHTML('afterend', `<section class="saved-places" aria-labelledby="saved-places-title">${shelf()}</section>`);
+      if (active && view.nodes.find(n=>n.id===active)?.kind !== 'motif') mountRecordReading(main.querySelector('.chamber-page'));
+      if (screen === 'reading' && !main.querySelector('.archive-thread-page')) main.querySelector('.atlas-heading')?.insertAdjacentHTML('afterend', `<section class="saved-places" aria-labelledby="saved-places-title">${shelf()}</section>`);
       const place = key && places.get(key);
       if (!place) return;
       const states = new Map(place.details);
