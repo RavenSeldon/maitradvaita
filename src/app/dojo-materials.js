@@ -10,7 +10,7 @@ export function createDojoPalette() {
   const clothRamp=ramp([72,128,208,255]),skinRamp=ramp([90,174,255]);
   function cel(color,{skin=false,edge=false,edgeStrength=1,fabric=false,hair=null,side=THREE.FrontSide}={}) {
     const material=new THREE.MeshToonMaterial({color,gradientMap:skin?skinRamp:clothRamp,side});
-    material.customProgramCacheKey=()=> `dojo-stable-cel-v7-${skin?'skin':'cloth'}-${edge?'edge':'plain'}-${fabric?'weave':'smooth'}-${hair||'none'}`;
+    material.customProgramCacheKey=()=> `dojo-stable-cel-v8-${skin?'skin':'cloth'}-${edge?'edge':'plain'}-${fabric?'weave':'smooth'}-${hair||'none'}`;
     material.onBeforeCompile=shader=>{
       // Keep the authored cel bands, but integrate the boundary over a screen
       // pixel so folds and cheeks do not sparkle as the fighter turns.
@@ -73,8 +73,8 @@ export function createDojoPalette() {
       }
       if(!edge)return;
       shader.uniforms.dojoEdgeStrength={value:edgeStrength};
-      shader.uniforms.dojoCyan={value:new THREE.Color('#c7dce6')};
-      shader.uniforms.dojoMagenta={value:new THREE.Color('#e4aab5')};
+      shader.uniforms.dojoCyan={value:new THREE.Color('#79e8ff')};
+      shader.uniforms.dojoMagenta={value:new THREE.Color('#f18ed0')};
       shader.fragmentShader=shader.fragmentShader.replace('#include <common>',`#include <common>
         uniform float dojoEdgeStrength;
         uniform vec3 dojoCyan;
@@ -100,7 +100,7 @@ export function createDojoPalette() {
 // its colour. This uses the existing panorama draw rather than an overlay.
 export function createDojoVistaMaterial() {
   const material=new THREE.MeshBasicMaterial({color:'#c7d4ef',toneMapped:false});
-  material.customProgramCacheKey=()=> 'dojo-vista-depth-v2';
+  material.customProgramCacheKey=()=> 'dojo-vista-depth-v3';
   material.onBeforeCompile=shader=>{
     shader.vertexShader=shader.vertexShader.replace('#include <common>',`#include <common>
       varying float dojoVistaHeight;`);
@@ -111,7 +111,10 @@ export function createDojoVistaMaterial() {
     shader.fragmentShader=shader.fragmentShader.replace('#include <opaque_fragment>',`
       float quietBand=1.0-smoothstep(-2.0,3.0,dojoVistaHeight);
       float cityValue=dot(outgoingLight,vec3(0.2126,0.7152,0.0722));
-      outgoingLight=mix(outgoingLight,vec3(cityValue),quietBand*0.34)*(1.0-quietBand*0.44);
+      // Enrich only the skyline above combat silhouettes. Preserve a dark
+      // lower band for the fighters, and clamp the grade to displayable colour.
+      vec3 nightGrade=clamp(mix(vec3(cityValue),outgoingLight,1.18),0.0,1.0);
+      outgoingLight=mix(nightGrade,vec3(cityValue),quietBand*0.34)*(1.0-quietBand*0.44);
       #include <opaque_fragment>`);
   };
   return material;

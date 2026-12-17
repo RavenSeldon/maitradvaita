@@ -7,11 +7,19 @@ export function createDojoInput(){
   return {
     get queuedAction(){return queued?.action||null;},
     clear(){queued=null;},
-    request(s,action,direction={}){
+    cancelGuard(){if(queued?.action==='guard')queued=null;},
+    request(s,action,direction={},held=false){
       queued=null;
       if(act(s,action,direction))return 'performed';
-      if(s.phase!=='playing'||s.stepped||s.transition>0||s.player.exposed>0||!['strike','dodge'].includes(action))return 'ignored';
-      const p=s.player,v=vowFor(s.vow),remaining=Math.max(p.cooldown,p.dodge);
+      if(s.phase!=='playing'||s.stepped||s.transition>0||s.player.exposed>0)return 'ignored';
+      const p=s.player;
+      // A deliberate held Guard can catch the tail of a dodge. Unlike a strike,
+      // it can start during ordinary recovery; release cancels it before landing.
+      if(action==='guard'&&held&&p.dodge>0&&p.dodge<=DOJO_INPUT_WINDOW){
+        queued={action,round:s.round,expires:s.time+DOJO_INPUT_WINDOW+1/60};return 'queued';
+      }
+      if(!['strike','dodge'].includes(action))return 'ignored';
+      const v=vowFor(s.vow),remaining=Math.max(p.cooldown,p.dodge);
       const cost=action==='strike'?15:v.dodge;
       if(remaining<=0||remaining>DOJO_INPUT_WINDOW||cost===null||p.breath<cost||(action==='strike'&&s.vow==='echo'&&!p.token))return 'ignored';
       queued={action,direction:{x:Number(direction.x)||0,y:Number(direction.y)||0},round:s.round,expires:s.time+DOJO_INPUT_WINDOW+1/60};
@@ -20,7 +28,7 @@ export function createDojoInput(){
     flush(s){
       if(!queued)return false;
       if(s.phase!=='playing'||s.stepped||s.transition>0||s.round!==queued.round||s.time>queued.expires){queued=null;return false;}
-      if(s.player.cooldown>0||s.player.dodge>0)return false;
+      if(s.player.dodge>0||(queued.action!=='guard'&&s.player.cooldown>0))return false;
       const intent=queued;queued=null;
       return act(s,intent.action,intent.direction);
     }

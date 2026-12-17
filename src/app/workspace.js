@@ -4,6 +4,7 @@ import { NAV_GLYPHS } from './nav-glyphs.js';
 import { constellationSVG, mountConstellation } from './constellation.js';
 import { realms, realmWorks } from './realms.js';
 import { contextFor, localSystem, projectFor } from './workspace-model.js';
+import { mountInteriorGuide, mountInteriorLoadingFallback } from './interior-guide.js';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const name = n => n.id === 'maitradvaita' ? 'The mind palace' : n.title;
@@ -30,6 +31,7 @@ function renderTabs(visible) {
   tabs.innerHTML = `<a class="overview-tab ${active ? '' : 'active'}" href="#/systems">◎ Systems</a>${notes.filter(id => byId.has(id)).map(id => `<span class="workspace-tab ${id === active ? 'active' : ''}"><a href="${link(id)}" ${id === active ? 'aria-current="page"' : ''}>${esc(name(byId.get(id)))}</a><button data-close-note="${esc(id)}" aria-label="Close ${esc(name(byId.get(id)))} tab">×</button></span>`).join('')}`;
 }
 export function mountWorkspace() {
+  mountInteriorLoadingFallback(document.getElementById('main'), location.hash);
   document.getElementById('workspace-tabs').addEventListener('click', event => {
     const close = event.target.closest('[data-close-note]'); if (!close) return;
     const id = close.dataset.closeNote, index = notes.indexOf(id);
@@ -78,4 +80,5 @@ export function syncWorkspace(visible, screen, id, { containment = true, chamber
   }
   document.getElementById('workspace-shell').classList.remove('explorer-open');
   document.getElementById('explorer-toggle').setAttribute('aria-expanded', 'false');
+  mountInteriorGuide(document.getElementById('main'), visible, screen, id);
 }

@@ -255,3 +255,21 @@ body.dojo-active:has(.dojo[data-phase=playing]) .dojo-page,body.dojo-active:has(
  .dojo[data-phase=playing] .dojo-lineup small { margin:0; }
  .dojo[data-phase=playing] .dojo-corner { display:none; }
 }
+
+/* Session review is visible only outside live combat and only styles this room. */
+.dojo-review { margin:24px 0; padding:clamp(14px,3vw,28px); border:1px solid #c6aaba55; border-left:2px solid #dfb7ca; background:#100e18; color:#f0e5df; }
+.dojo-review[hidden] { display:none; }
+.dojo-review h2 { margin:0; color:#f1dce6; font:italic 26px/1.3 var(--serif,Georgia,serif); }
+.dojo-review header p { font-size:12px; color:#c7b3c0; margin:6px 0 18px; }
+.dojo-review-stats { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; }
+.dojo-review-stats>div { display:grid; gap:6px; min-width:0; padding:12px; border:1px solid #c6aaba44; background:#17111b; }
+.dojo-review-stats strong { font:500 clamp(20px,4vw,30px)/1.1 var(--sans,sans-serif); color:#ead1df; font-variant-numeric:tabular-nums; }
+.dojo-review-stats span { font-size:12px; line-height:1.4; color:#d5c8d6; }
+.dojo-review-insight { line-height:1.5; font-size:14px; padding:12px 0; color:#e8d9e2; }
+.dojo-review summary { cursor:pointer; color:#e9c9da; min-height:44px; padding:10px 0; }
+.dojo-review summary:focus-visible { outline:2px solid #e9c9da; outline-offset:3px; }
+.dojo-review ol { list-style:none; padding:0; margin:0; display:grid; gap:0; }
+.dojo-review li { display:flex; flex-wrap:wrap; align-items:baseline; gap:8px 14px; padding:10px 0; border-top:1px solid #c6aaba33; font-size:13px; }
+.dojo-review li small { color:#c7b3c0; font-variant-numeric:tabular-nums; min-width:90px; }
+@media(max-width:560px) { .dojo-review-stats { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(forced-colors:active) { .dojo-review,.dojo-review-stats>div { background:Canvas; color:CanvasText; border-color:CanvasText; } .dojo-review :is(h2,p,strong,span,small,summary) { color:CanvasText; } }

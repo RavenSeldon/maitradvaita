@@ -28,10 +28,32 @@ export function connectionPath(visible, from, to, { mode = 'documented' } = {}) 
       adjacency.get(a).push({ from: a, to: b, relation, reversed: a !== relation.from });
     }
   }
-  const previous = new Map([[from, null]]), queue = [from];
-  for (let i = 0; i < queue.length && !previous.has(to); i++) {
-    for (const step of adjacency.get(queue[i]) || []) if (!previous.has(step.to)) {
-      previous.set(step.to, step); queue.push(step.to);
+  // Breadth first preserves shortest distance. All predecessors of a given
+  // distance are processed before their children, so equal-hop paths can be
+  // improved without enumerating routes. Lexicographic counts prefer fewer
+  // weak relationship tiers, then fewer implicit archive-containment edges.
+  const previous = new Map([[from, null]]), distance = new Map([[from,0]]);
+  const quality = new Map([[from,[0,0,0,0]]]), queue = [from];
+  const better = (a,b) => {
+    for (let j=0;j<a.length;j++) if (a[j] !== b[j]) return a[j] < b[j];
+    return false;
+  };
+  for (let i=0;i<queue.length;i++) {
+    const current=queue[i], nextDistance=distance.get(current)+1;
+    if (distance.has(to) && nextDistance>distance.get(to)) break;
+    for (const step of adjacency.get(current) || []) {
+      const known=distance.get(step.to);
+      if (known !== undefined && known !== nextDistance) continue;
+      const q=quality.get(current).slice();
+      const tier=RELATIONS[step.relation.family].tier;
+      if (tier==='mythic') q[0]++;
+      else if (tier==='proposed') q[1]++;
+      else if (tier==='comparative') q[2]++;
+      if (step.relation.implicit) q[3]++;
+      if (known===undefined || better(q,quality.get(step.to))) {
+        if (known===undefined) { distance.set(step.to,nextDistance);queue.push(step.to); }
+        quality.set(step.to,q);previous.set(step.to,step);
+      }
     }
   }
   if (!previous.has(to)) return null;
@@ -131,4 +153,14 @@ export function sharedConnectionIdeas(visible, from, to, {mode = 'documented'} =
     return {node,sides};
   }).filter(item=>item.sides.every(side=>side.links.length))
     .sort((a,b)=>a.node.title.localeCompare(b.node.title)||a.node.id.localeCompare(b.node.id));
+}
+
+// The path's relationships are classified, never scored as truth or proof.
+export function connectionBreakdown(path) {
+  const counts={documented:0,containment:0,comparative:0,proposed:0,mythic:0};
+  for (const {relation:r} of path.steps) {
+    const key=r.implicit?'containment':RELATIONS[r.family].tier;
+    counts[key]++;
+  }
+  return counts;
 }

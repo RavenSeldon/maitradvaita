@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { connectionEdges, connectionPath, connectionStarts, nearbyQuestions, connectionHash, connectionNeighbours, connectionDestinations, sharedConnectionIdeas } from '../src/app/connection-model.js';
+import { connectionEdges, connectionPath, connectionStarts, nearbyQuestions, connectionHash, connectionNeighbours, connectionDestinations, sharedConnectionIdeas, connectionBreakdown } from '../src/app/connection-model.js';
 import { buildGraph, view } from '../src/core/graph.js';
 import { loadData } from '../src/core/load.js';
 const node = (id, kind = 'concept', parent) => ({ id, title:id, kind, ...(parent ? {parent} : {}) });
@@ -130,4 +130,34 @@ test('real works expose preregistration as a shared method without creating a cl
  const v=view(buildGraph(loadData())), shared=sharedConnectionIdeas(v,'schrodingers-civilization','sidus');
  assert.ok(shared.some(s=>s.node.id==='method-preregistration'));
  for(const item of shared) for(const side of item.sides) for(const link of side.links) assert.ok(v.relations.some(r=>r.id===link.relation.id));
+});
+
+test('equal-hop routes prefer documented links regardless of relation-ID order',()=>{
+ const v={nodes:['s','a','b','t'].map(id=>node(id)),relations:[
+   edge('00','s','a','MOTIF','symbolic_echo'),edge('01','a','t'),
+   edge('90','s','b'),edge('91','b','t')
+ ]};
+ const path=connectionPath(v,'s','t',{mode:'all'});
+ assert.deepEqual(path.nodes.map(n=>n.id),['s','b','t']);
+ assert.equal(path.tier,'documented');
+ assert.deepEqual(connectionBreakdown(path),{documented:2,containment:0,comparative:0,proposed:0,mythic:0});
+ assert.equal(connectionPath({...v,relations:[...v.relations].reverse()},'s','t',{mode:'all'}).steps[0].relation.id,'90');
+});
+test('equal-hop improvement propagates through shared intermediate and prefers explicit edges',()=>{
+ const v={nodes:[node('s'),node('a'),node('b'),node('c'),node('t','artifact','c')],relations:[
+ edge('00','s','a','ORIGINAL_INTERPRETATION','reading'),edge('01','a','c'),
+ edge('90','s','b','STRUCTURAL_ANALOGY','analogy'),edge('91','b','c'),edge('92','c','t')
+ ]};
+ const p=connectionPath(v,'s','t',{mode:'all'});
+ assert.deepEqual(p.nodes.map(n=>n.id),['s','b','c','t']);
+ assert.equal(p.steps.at(-1).relation.id,'92');
+ assert.equal(p.tier,'comparative');assert.equal(p.establishes,null);
+});
+test('shortest hop semantics remain intact: a shorter mythic path can have a longer documented alternative',()=>{
+ const v={nodes:['s','a','b','t'].map(id=>node(id)),relations:[
+   edge('m','s','t','MOTIF','symbolic_echo'),edge('1','s','a'),edge('2','a','b'),edge('3','b','t')
+ ]};
+ assert.equal(connectionPath(v,'s','t',{mode:'all'}).steps.length,1);
+ assert.equal(connectionPath(v,'s','t',{mode:'all'}).tier,'mythic');
+ assert.equal(connectionPath(v,'s','t').steps.length,3);
 });

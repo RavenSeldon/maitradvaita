@@ -92,3 +92,21 @@ test('Stillness keeps the room quiet without pinning combat footwork; OS reduced
  const body=idle.root.getObjectByName('body').position.toArray();
  idle.update({time:.5,quiet:true});assert.deepEqual(idle.root.getObjectByName('body').position.toArray(),body,'Stillness removes idle breathing and shifting');
 });
+
+test('deliberately held guard buffers the last 100ms of a dodge without waiting for strike recovery',()=>{
+ const s=playing(),input=createDojoInput();s.player.dodge=.08;s.player.cooldown=.24;
+ assert.equal(input.request(s,'guard',{},true),'queued');assert.equal(s.player.guard,false);
+ for(let i=0;i<4;i++){stepBout(s,1/60);assert.equal(input.flush(s),false);}
+ stepBout(s,1/60);assert.equal(input.flush(s),true);assert(s.player.cooldown>0);assert.equal(s.player.guard,true);assert.equal(s.player.guardAt,s.time);
+ assert.equal(input.queuedAction,null);assert.equal(input.flush(s),false,'no repeating or automatic guard');
+});
+test('guard buffer is a held live intent, cancelled by release, interruption, and pause',()=>{
+ for(const setup of [s=>s.player.dodge=.2,s=>s.stepped=true,s=>s.player.exposed=.05]){
+  const s=playing(),input=createDojoInput();s.player.dodge=.08;setup(s);assert.equal(input.request(s,'guard',{},true),'ignored');assert.equal(input.queuedAction,null);
+ }
+ const s=playing(),input=createDojoInput();s.player.dodge=.08;s.player.cooldown=.24;
+ assert.equal(input.request(s,'guard'),'ignored','accessible click remains a deliberate toggle only');
+ assert.equal(input.request(s,'guard',{},true),'queued');input.cancelGuard();assert.equal(input.queuedAction,null);
+ s.player.dodge=0;assert.equal(input.flush(s),false);assert.equal(s.player.guard,false);
+ s.player.dodge=.08;input.request(s,'guard',{},true);pauseBout(s);assert.equal(input.flush(s),false);assert.equal(input.queuedAction,null);
+});

@@ -68,6 +68,16 @@ for(const [engine,browserType] of [['chromium',chromium],['webkit',webkit]]) for
   assert.equal(await page.locator('#connection-mode').inputValue(),'all');
   assert.ok((await page.locator('.connection-status').innerText()).includes('mythic'));
   assert.ok(await page.locator('.connection-edge.imagined').count()>0);await overflow();
+  // The all-visible path can be shorter yet less documented; expose a real alternative.
+  await navigate('#/reading/neurascape-reflections-17/rushi/all');
+  assert.equal(await page.locator('.connection-path>li').count(),3);
+  assert.ok(await page.locator('.connection-provenance li').count()>0);
+  await page.locator('[data-connection-documentary]').focus();
+  await page.keyboard.press('Enter');
+  assert.equal(await page.locator('#connection-mode').inputValue(),'documented');
+  assert.equal(await page.locator('.connection-path>li').count(),5);
+  assert.equal(await page.locator('.connection-provenance li[data-tier="mythic"],.connection-provenance li[data-tier="proposed"],.connection-provenance li[data-tier="comparative"]').count(),0);
+  await overflow();
   // Deep links obey layer filtering and cannot show a hidden endpoint.
   await navigate('#/reading/sidus/motif-stillpoint-dojo/all');
   await page.locator('#layers-open').click();await page.locator('#layers-panel input[value="myth"]').uncheck();

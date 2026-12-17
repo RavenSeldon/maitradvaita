@@ -5,11 +5,13 @@ import { turnToward } from './dojo-motion.js';
 import { DOJO_VIEW, dojoCameraDistance, createDojoFrameHold } from './dojo-camera.js';
 import { createConstellationWeave } from './dojo-weave.js';
 import { bootContact, createDojoContactReadout } from './dojo-contact.js';
+import { NEON, makeNeonPanel } from './dojo-neon.js';
+import { ACCENT_TRIANGLES, contactAccents } from './dojo-impact.js';
 import { attackZone } from '../core/dojo.js';
 
 // A presentation of the existing bout, never a second simulation or animation loop.
 export function createDojoThree(stage, onLost) {
-  const scene=new THREE.Scene();scene.background=new THREE.Color('#040810');scene.fog=new THREE.FogExp2('#040810',.025);
+  const scene=new THREE.Scene();scene.background=new THREE.Color(NEON.ink);scene.fog=new THREE.FogExp2(NEON.ink,.025);
   const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false,powerPreference:'high-performance'});
   renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));
   renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
@@ -22,19 +24,20 @@ export function createDojoThree(stage, onLost) {
   const light=color=>{const m=new THREE.MeshBasicMaterial({color});materials.add(m);return m;};
   const steel=standard('#202c33',.4,.45),floorMat=standard('#191820',.44,.28),gold=standard('#bea8b4',.4,.45),wall=standard('#152030',.85,.1);
   const timber=standard('#282432',.85,.04),linen=standard('#aab4b1',.96,0);
+  const neonCyan=light(NEON.cyan),neonMagenta=light(NEON.magenta),neonGold=light(NEON.gold);
   const ice=light('#c7dce6'),violet=light('#b19cbf'),warm=light('#d6a8b9'),red=light('#db6a83');
   function mesh(g,m,x=0,y=0,z=0){geometries.add(g);const o=new THREE.Mesh(g,m);o.position.set(x,y,z);scene.add(o);return o;}
   const box=(w,h,d,m,x,y,z)=>mesh(new THREE.BoxGeometry(w,h,d),m,x,y,z);
   function rod(a,b,r,m){const start=new THREE.Vector3(...a),end=new THREE.Vector3(...b),v=end.clone().sub(start);const o=mesh(new THREE.CylinderGeometry(r,r,v.length(),6),m);o.position.copy(start.add(end).multiplyScalar(.5));o.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),v.normalize());return o;}
   function ring(r,color,x=0,z=0,width=.022){const o=mesh(new THREE.RingGeometry(r-width,r,80),color,x,.025,z);o.rotation.x=-Math.PI/2;return o;}
-  scene.add(new THREE.HemisphereLight('#91a8c0','#30241c',.65));
+  scene.add(new THREE.HemisphereLight('#879dcc','#271831',.65));
   const key=new THREE.DirectionalLight('#ffe7d5',3.2);key.position.set(-3,6,7);scene.add(key);
   // One bounded shadow map grounds the tailored silhouettes without postprocessing.
   key.castShadow=true;const shadowSize=matchMedia('(pointer: coarse)').matches?1024:2048;key.shadow.mapSize.set(shadowSize,shadowSize);
   Object.assign(key.shadow.camera,{left:-9,right:9,top:8,bottom:-8,near:1,far:28});
   key.shadow.bias=-.0004;key.shadow.normalBias=.025;
-  const rim=new THREE.DirectionalLight('#65e6e8',2.4);rim.position.set(5,5,-6);scene.add(rim);
-  const violetRim=new THREE.DirectionalLight('#e66caf',1.15);violetRim.position.set(-6,4,-2);scene.add(violetRim);
+  const rim=new THREE.DirectionalLight(NEON.cyan,2.8);rim.position.set(5,5,-6);scene.add(rim);
+  const violetRim=new THREE.DirectionalLight(NEON.magenta,1.5);violetRim.position.set(-6,4,-2);scene.add(violetRim);
   box(21,.35,17,steel,0,-.25,0);const deck=box(16,.06,10,floorMat,0,-.025,0);deck.receiveShadow=true;
   // Code-drawn timber grain and woven mat; no downloaded textures or extra render pass.
   function surface(kind){
@@ -112,7 +115,7 @@ export function createDojoThree(stage, onLost) {
   glowGradient.addColorStop(0,'rgba(255,255,255,.7)');glowGradient.addColorStop(.3,'rgba(255,255,255,.2)');glowGradient.addColorStop(1,'rgba(255,255,255,0)');glowContext.fillStyle=glowGradient;glowContext.fillRect(0,0,64,64);
   const glowTexture=new THREE.CanvasTexture(glowCanvas);textures.add(glowTexture);
   for(const side of [-1,1]){
-    const glowMat=new THREE.MeshBasicMaterial({color:side<0?'#9b4b9c':'#3da7c5',map:glowTexture,transparent:true,opacity:.40,depthWrite:false,blending:THREE.AdditiveBlending});materials.add(glowMat);
+    const glowMat=new THREE.MeshBasicMaterial({color:side<0?NEON.magenta:NEON.cyan,map:glowTexture,transparent:true,opacity:.34,depthWrite:false,blending:THREE.AdditiveBlending});materials.add(glowMat);
     const pool=mesh(new THREE.PlaneGeometry(5.5,7),glowMat,side*3.7,.022,-2.6);pool.rotation.x=-Math.PI/2;
     mesh(new THREE.PlaneGeometry(3.8,5.8),glowMat,side*3.35,2.5,-6.02);
   }
@@ -153,6 +156,25 @@ export function createDojoThree(stage, onLost) {
     box(.5,2.8,.4,steel,x,1.4,-5.6);box(.025,2.4,.012,x<0?ice:red,x,1.4,-5.38);
     sign(x<0?'EUREKA / SDZ!':'READ · COMMIT · RECOVER',4.4,1.1,x,5.3,-6.20,x<0?'#ff8d9d':'#b8d6d3');
     if(x<0)sign('AKUMA LIGHT DISTRICT',4.4,1.1,x,4.65,-6.20,'#d89cae');
+  }
+  // High-chroma district panels and diagonal light accents. Their reflection
+  // shares the same texture; no render target, post pass, or animated light.
+  for(const side of [-1,1]){
+    const accent=side<0?NEON.magenta:NEON.cyan, emitter=side<0?neonMagenta:neonCyan;
+    const x=side*7.35;
+    const panelTexture=new THREE.CanvasTexture(makeNeonPanel(document,accent,NEON.gold));
+    panelTexture.colorSpace=THREE.SRGBColorSpace;textures.add(panelTexture);
+    const panelMat=new THREE.MeshBasicMaterial({map:panelTexture,toneMapped:false});
+    materials.add(panelMat);
+    box(1.38,2.66,.08,steel,x,2.85,-6.43);
+    mesh(new THREE.PlaneGeometry(1.22,2.5),panelMat,x,2.85,-6.37);
+    const reflectionMat=new THREE.MeshBasicMaterial({map:panelTexture,transparent:true,opacity:.13,
+      depthWrite:false,blending:THREE.AdditiveBlending});
+    materials.add(reflectionMat);
+    const mirror=mesh(new THREE.PlaneGeometry(1.25,3.4),reflectionMat,x,.021,-3.35);mirror.rotation.x=-Math.PI/2;
+    rod([x-side*.78,1.32,-6.31],[x-side*.78,3.88,-6.31],.021,emitter);
+    rod([side*6.7,5.74,-5.9],[side*8.42,6.65,-5.9],.027,emitter);
+    rod([side*6.7,5.82,-5.9],[side*7.28,6.14,-5.9],.012,neonGold);
   }
   // Lightweight fallback until the illustrated vista loads; never layer both skylines.
   const proceduralCity=new THREE.Group();scene.add(proceduralCity);
@@ -214,6 +236,13 @@ export function createDojoThree(stage, onLost) {
   const laneGeometry=new THREE.BufferGeometry();laneGeometry.setAttribute('position',new THREE.Float32BufferAttribute(new Float32Array(12),3));laneGeometry.setIndex([0,1,2,0,2,3]);const lane=mesh(laneGeometry,dangerMat);
   const laneEdgeGeometry=new THREE.BufferGeometry();laneEdgeGeometry.setAttribute('position',new THREE.Float32BufferAttribute(new Float32Array(12),3));geometries.add(laneEdgeGeometry);const laneEdgeMat=new THREE.LineBasicMaterial({color:'#ff9aab'});materials.add(laneEdgeMat);const laneEdge=new THREE.LineLoop(laneEdgeGeometry,laneEdgeMat);scene.add(laneEdge);
   const guard=ring(.70,ice),release=ring(1,ice),impact=ring(.45,warm);guard.visible=release.visible=impact.visible=false;
+  const accentGeometry=new THREE.BufferGeometry();
+  accentGeometry.setAttribute('position',new THREE.Float32BufferAttribute(ACCENT_TRIANGLES.flatMap(triangle=>triangle.flatMap(([x,y])=>[x,y,0])),3));
+  geometries.add(accentGeometry);
+  const contactMarks=Array.from({length:2},()=>{
+    const material=new THREE.MeshBasicMaterial({color:'#ffffff',side:THREE.DoubleSide,transparent:true,depthWrite:false,opacity:0,toneMapped:false});
+    materials.add(material);const mark=mesh(accentGeometry,material);mark.visible=false;return mark;
+  });
   let lastTime=0,lastSlash=0,attackAt=-99,attackHand=1,latest=null,quietMode=true,reducedMode=true,dead=false,lastW=0,lastH=0;
   let cameraLook=null,cameraRound=0;
   const frameHold=createDojoFrameHold(),readContact=createDojoContactReadout();
@@ -252,6 +281,15 @@ export function createDojoThree(stage, onLost) {
     // Keep a brief, stable frame through contact before easing into recovery.
     const cameraDistance=frameHold({time:s.time,required:distance,reduced:reducedMotion,reset:newRound});
     camera.position.copy(cameraLook).addScaledVector(DOJO_VIEW,cameraDistance);camera.lookAt(cameraLook);
+    const accents=contactAccents(s,quiet);
+    contactMarks.forEach((mark,i)=>{
+      const accent=accents[i];mark.visible=!!accent;if(!accent)return;
+      const [x,z]=xy(accent.x,accent.y);
+      mark.position.set(x,1.12,z);mark.quaternion.copy(camera.quaternion);
+      // Keep the rays just in front of the receiving silhouette, not over the telegraph.
+      mark.position.addScaledVector(DOJO_VIEW,.40);mark.scale.setScalar(accent.scale*.82);
+      mark.material.color.set(accent.color);mark.material.opacity=accent.opacity;
+    });
     danger.visible=outline.visible=lane.visible=laneEdge.visible=false;
     if(s.phase==='playing'&&s.enemy.phase==='windup'){
       const z=attackZone(s.enemy),urgent=s.enemy.timer<=.23;dangerMat.color.set(urgent?'#fff2cd':'#ee5575');outlineMat.color.set(urgent?'#fff7dc':'#ff8c9f');laneEdgeMat.color.copy(outlineMat.color);

@@ -1,3 +1,4 @@
+@import url("./interior-guide.css");
 /* The workspace is a navigation scaffold. The galaxy renderer remains separate. */
 #project-explorer, #record-context, #workspace-tabs, #explorer-toggle { display: none; }
 body.workspace-active { --pane-bg: #080a0deb; }

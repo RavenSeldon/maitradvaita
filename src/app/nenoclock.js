@@ -7,16 +7,25 @@ function formatter(zone) {
   });
   return formats.get(zone);
 }
-export function clockReadings(now, localZone = 'UTC') {
+const offsetFormats=new Map();
+function utcOffset(now,zone){
+  if(!offsetFormats.has(zone)){
+    try{offsetFormats.set(zone,new Intl.DateTimeFormat('en-GB',{timeZone:zone,timeZoneName:'longOffset'}));}
+    catch{offsetFormats.set(zone,null);}
+  }
+  const value=offsetFormats.get(zone)?.formatToParts(now).find(part=>part.type==='timeZoneName')?.value;
+  return value?.replace(/^GMT/,'UTC')||'—';
+}
+export function clockReadings(now, localZone = 'UTC', withOffsets=false) {
   return [['Your time', localZone], ['Lagos', 'Africa/Lagos'], ['UTC', 'UTC']].map(([label, zone]) => {
     const format = formatter(zone);
-    return { label, zone, time: format.time.format(now), date: format.date.format(now), iso: now.toISOString() };
+    return { label, zone, time: format.time.format(now), date: format.date.format(now), iso: now.toISOString(), ...(withOffsets?{offset:utcOffset(now,zone)}:{}) };
   });
 }
-export function nenoclock({ compact = false } = {}) {
-  return `<section class="nenoclock${compact ? ' nenoclock-compact' : ''}" data-nenoclock aria-label="NENOCLOCK world clock" lang="en" translate="no">
+export function nenoclock({ compact = false, interior = false } = {}) {
+  return `<section class="nenoclock${compact ? ' nenoclock-compact' : ''}${interior?' nenoclock-interior':''}" data-nenoclock aria-label="NENOCLOCK world clock" lang="en" translate="no">
     <div class="nenoclock-heading"><span class="nenoclock-name"><i aria-hidden="true">◉</i> NENOCLOCK</span><span>ONE WORLD. THIS MOMENT.</span></div>
-    <div class="nenoclock-zones" role="timer" aria-live="off">${['Your time', 'Lagos', 'UTC'].map((label, i) => `<div class="nenoclock-zone" data-clock-zone="${i}"><span class="nenoclock-place">${label}</span><time>—:—:—</time><span class="nenoclock-date"></span></div>`).join('')}</div>
+    <div class="nenoclock-zones" role="timer" aria-live="off">${['Your time', 'Lagos', 'UTC'].map((label, i) => `<div class="nenoclock-zone" data-clock-zone="${i}"><span class="nenoclock-place">${label}</span><time>—:—:—</time><span class="nenoclock-date"></span>${interior?'<span class="nenoclock-offset" data-clock-offset></span>':''}</div>`).join('')}</div>
     <p class="nenoclock-note">Across the digital ocean.<span title="Times follow your device clock">Device time · 24-hour</span></p>
   </section>`;
 }
@@ -26,14 +35,18 @@ export function mountNenoclock(root) {
   const cells = [...root.querySelectorAll('[data-clock-zone]')];
   const mirrors = [...(root.closest('.author-neon')?.querySelectorAll('[data-clock-mirror]') || [])];
   let timer, visible = false, disposed = false;
+  const offsets=cells.map(cell=>cell.querySelector('[data-clock-offset]'));
+  const hasOffsets=offsets.some(Boolean);
   const zone = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
   function paint() {
-    const readings=clockReadings(new Date(), zone);
+    // Interior reads the current device zone; home clock keeps its established markup and behavior.
+    const readings=clockReadings(new Date(), hasOffsets?(Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC'):zone, hasOffsets);
     readings.forEach((reading, i) => {
       const time = cells[i].querySelector('time');
       time.textContent = reading.time; time.dateTime = reading.iso;
       cells[i].querySelector('.nenoclock-date').textContent = reading.date;
       cells[i].title = reading.zone;
+      if(offsets[i]&&offsets[i].textContent!==reading.offset)offsets[i].textContent=reading.offset;
     });
     for(const time of mirrors){
       const reading=readings[Number(time.dataset.clockMirror)];if(!reading)continue;

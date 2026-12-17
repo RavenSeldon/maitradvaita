@@ -1,5 +1,7 @@
 import { drawFighter } from './dojo-fighters.js';
 import { drawNightSky } from '../../xi/3d/look.js';
+import { NEON, makeNeonPanel } from './dojo-neon.js';
+import { ACCENT_TRIANGLES, contactAccents } from './dojo-impact.js';
 import { attackZone } from '../core/dojo.js';
 // Procedural original rooftop: no imported characters, brands, textures or media.
 export function makeRoof() {
@@ -7,7 +9,7 @@ export function makeRoof() {
   const c=bg.getContext('2d');
   const line=(x1,y1,x2,y2,color,width=1)=>{c.strokeStyle=color;c.lineWidth=width;c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.stroke();};
   // The canvas remains transparent above the roof; the palace's black sky survives.
-  const glow=c.createRadialGradient(690,170,10,690,170,410);glow.addColorStop(0,'#743b4755');glow.addColorStop(1,'#00000000');c.fillStyle=glow;c.fillRect(0,0,1000,650);
+  const glow=c.createRadialGradient(690,170,10,690,170,410);glow.addColorStop(0,'#8c2eaa66');glow.addColorStop(1,'#00000000');c.fillStyle=glow;c.fillRect(0,0,1000,650);
   c.fillStyle='#f2bd99';c.beginPath();c.arc(790,86,32,0,Math.PI*2);c.fill();c.fillStyle='#080f19';c.beginPath();c.arc(802,77,25,0,Math.PI*2);c.fill();
   // Distant towers use a repeatable, hand-composed rhythm, not a city photograph.
   for(let i=0;i<27;i++) {
@@ -69,6 +71,13 @@ export function makeRoof() {
     c.fillStyle='#06141c';c.fillRect(x,285,38,82);line(x,285,x+38,285,'#9be5da',2);
     c.save();c.translate(x+24,298);c.rotate(Math.PI/2);c.fillStyle='#abd8d3';c.font='9px monospace';c.fillText(x<500?'STILLPOINT':'NIGHT SHIFT',0,0);c.restore();
   }
+  // Bake the same original light signs into the fallback environment, clear
+  // of combatants and their telegraphs. No new frame-time work.
+  for (const [x,accent] of [[104,NEON.magenta],[852,NEON.cyan]]) {
+    const panel=makeNeonPanel(document,accent,NEON.gold);
+    c.drawImage(panel,x,90,44,100);
+    line(x-1,90,x-1,190,accent,2);
+  }
   // Recessed, broken light strips frame the mat; the danger markings stay dominant.
   for(const y of [304,574])for(let x=260;x<760;x+=80)line(x,y,x+42,y,y<400?'#b8dfd650':'#b99ac94d',1.5);
   for(const x of [177,812]){line(x,350,x,510,'#91c4c240',1);for(let y=360;y<510;y+=28)line(x-6,y,x+6,y,'#91c4c250');}
@@ -118,6 +127,12 @@ export function drawDojo(canvas, roof, s, quiet=false) {
     c.strokeStyle='#88c7bb88';c.lineWidth=1;c.beginPath();c.arc(p.x,p.y,Math.max(10,radius-15),0,Math.PI*2);c.stroke();
   }
   if(e.phase!=='down')drawFighter(c,s,false,quiet);drawFighter(c,s,true,quiet);
+  for(const accent of contactAccents(s,quiet)){
+    c.save();c.translate(accent.x,accent.y-48);c.scale(46*accent.scale,-46*accent.scale);
+    c.globalAlpha=accent.opacity;c.fillStyle=accent.color;c.beginPath();
+    for(const [a,b,d] of ACCENT_TRIANGLES){c.moveTo(...a);c.lineTo(...b);c.lineTo(...d);c.closePath();}
+    c.fill();c.restore();
+  }
   if(p.token){c.fillStyle='#f8d997';c.font='12px monospace';c.textAlign='center';c.fillText('COUNTER READY',p.x,p.y-94);}
   if(p.exposed>0){c.fillStyle='#f0b398';c.font='12px monospace';c.textAlign='center';c.fillText('EXHALE',p.x+50,p.y-60);}
   c.restore();

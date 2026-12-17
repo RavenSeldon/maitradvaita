@@ -1,0 +1,31 @@
+:root { color-scheme: dark; background: #08090e; color: #e6e3dd; font: 17px/1.7 system-ui,sans-serif; }
+* { box-sizing: border-box; }
+body { max-width: 920px; margin: auto; padding-inline: clamp(18px,5vw,48px); }
+a { color:#a6eced; text-underline-offset:.2em; overflow-wrap:anywhere; }
+a:hover { color:#ffe0ae; }
+a:focus-visible, summary:focus-visible { outline:3px solid #f3cd92; outline-offset:4px; }
+.plain-skip { position:absolute; left:12px; top:-200px; background:#0c1018; padding:10px; z-index:1; }
+.plain-skip:focus { top:10px; }
+.plain-header { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 25px; border-bottom:1px solid #74677c; padding:12px 0; }
+.plain-header > a { color:#f1d7a9; font: 23px/1.35 Georgia,serif; text-decoration:none; }
+.plain-header nav { display:flex; flex-wrap:wrap; gap:8px 20px; }
+.plain-header a,.plain-index-jump a { display:inline-flex; align-items:center; min-height:44px; }
+.plain-heading { margin-top:36px; padding:4px 0 14px 20px; border-left:3px solid #e95466; background:linear-gradient(90deg,#28101852,transparent 70%); }
+h1,h2 { color:#f2d9ae; font-family:Georgia,serif; font-weight:500; line-height:1.2; overflow-wrap:anywhere; }
+h1 { font-size:clamp(36px,7vw,60px); margin:8px 0 16px; }
+h2 { font-size:clamp(24px,4vw,31px); margin:0 0 16px; }
+.plain-eyebrow { color:#f5abb3; font-size:13px; letter-spacing:.09em; }
+.plain-meta,small { display:block; color:#c7bfcc; font-size:14px; }
+.plain-notice { border-left:2px solid #bb91ed; padding-inline-start:12px; color:#e7ccff; }
+.plain-summary { font-size:20px; }
+.plain-index-jump { display:flex; flex-wrap:wrap; gap:6px 17px; padding:16px 0; border-bottom:1px solid #52465e; }
+.plain-section { padding-block:22px; border-bottom:1px solid #52465e; scroll-margin-top:18px; }
+.plain-record-list,.plain-citations,.plain-relationships { padding:0; list-style:none; }
+.plain-record-list li,.plain-citations li,.plain-relationships li { padding:12px 0; border-bottom:1px solid #3f384a; }
+.plain-record-list li:last-child,.plain-citations li:last-child,.plain-relationships li:last-child { border:0; }
+.plain-record-list a,.plain-relationships a { display:inline-flex; min-height:44px; align-items:center; }
+.plain-record-list a { font-size:19px; }
+.plain-relationships summary { min-height:44px; padding:8px 0; cursor:pointer; color:#a6eced; }
+footer { padding:18px 0 30px; color:#c4bdc9; font-size:14px; }
+@media (max-width:480px) { .plain-header { align-items:flex-start; flex-direction:column; } .plain-heading { padding-left:13px; } }
+@media (prefers-contrast:more) { :root{background:#000;color:#fff;} a{color:#a7ffff;} }

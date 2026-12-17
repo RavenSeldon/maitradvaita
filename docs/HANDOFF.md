@@ -1,3 +1,90 @@
+## 16 December 2026 · Author-approved cumulative interior publication
+
+Ben requested an explicit push and deployment of the v4 interior candidate. A
+fresh checkout from `69064a18a3a423c4e0cf11ad949583e3704d51bc` reproduced all 413
+unit tests and the static contract/build (10 existing warnings), with all seven
+protected source and built homepage hashes identical. The following historical
+candidate entries describe pre-publication checks. This commit is intended for
+main and the existing Pages CI gate; actual deployment is verified separately.
+Browser runtime, physical-device frame time and visual benchmark parity remain
+unverified, not a release-quality claim. No unrelated branch changes included.
+
+## 16 December 2026 · NENOCLOCK and kinetic contact pass (cumulative candidate v4)
+
+The Reading Room alone enables the clock's UTC-offset detail, including civil
+DST and fractional offsets, and a restrained neon strip. Default/compact home
+clock markup is byte-identical to the cached release; the existing single timer,
+visibility and mirror lifecycle remain intact. No worktree-specific clock work
+was imported or overwritten.
+
+The Dojo uses bounded, open-centred radial facets for confirmed contacts, with
+separate guard/counter/strike/hurt/release colorways in both renderers. No misses
+create an impact; no extra timer, particle system, light or postprocess pass.
+At most two reused WebGL meshes, only visible at a contact. Stillness/reduced
+motion uses a steady, localized accent. Existing attack zones and rules are kept.
+The fallback samples the same interpolated presentation with its established
+render cadence. A live accepted action now requests one immediate draw instead
+of two; queued/ignored actions update the HUD only. A deliberately held Guard
+can queue during the last 100 ms of a dodge, cancelled by release or clearing
+input. It fires once at landing, not before the dodge ends, and one-beat mode
+cannot queue it. No core simulation, vow, cost or timing thresholds changed.
+
+413 unit tests and the static build/contract pass (10 existing warnings).
+Added a browser fixture for clock isolation, synchronized offsets, mobile layout,
+guard cancellation/landing and contact draw count. It is syntax-checked but NOT
+RUN: WebKit aborted at launch; Chromium and local sockets were blocked earlier.
+No visual parity or FPS claim. Seven protected source/built home hashes match;
+no publish, push, installed-device or unrelated working-tree changes.
+
+## 16 December 2026 · Final interior polish (cumulative candidate v3)
+
+The Dojo review now responds to the latest resolved exchange, including a correct
+guard or counter, rather than repeating a superseded mistake. The bounded history
+has an explicit recent/total count; exchanges that cost no resolve are labelled
+accurately even when they were not deliberate guards. The v2 visual treatment and
+Reading paths are retained. 406 unit tests and the static build/contract pass; seven
+protected home hashes remain unchanged. Runtime browser and performance review
+remain pending. Not published.
+
+## 16 December 2026 · Neon interior and evidence-aware threads (cumulative candidate)
+
+Ben requested an original anime-cyberpunk intensity for the Dojo, with the front
+page frozen. The scene has a stronger cyan/magenta keyline contrast, a richer upper
+skyline grade, two static geometric neon circuit panels and restrained reflections.
+The 2D fallback also uses the signs. No third-party art, geometry/character identity,
+game rules, additional animation clocks, image requests, or postprocessing passes
+were introduced. The shared shadow/camera and danger cues remain intact.
+
+The Reading connection finder keeps shortest-hop semantics, but improves equal-hop
+routes lexicographically: fewer mythic, then proposed, then comparative, then
+implicit containment links. A visible count distinguishes each relationship type;
+if the all-visible path is less documented and a documented-only alternative
+exists, the reader can switch directly. No claim standing or provenance changed.
+
+This cumulative candidate supersedes the earlier patch in scratch.
+405 unit tests and static contract/build pass (10 existing warnings); real browser
+render, viewport and device performance checks remain NOT RUN due to denied socket
+and browser bootstrap. The new signs are not visually certified. Run both browser
+engines for Dojo, skyline, contact, framing and Reading connections before release.
+All seven protected home hashes are unchanged. No release or push performed.
+
+## 16 December 2026 · Read your bout (candidate)
+
+Ben requested internal improvements with the established front page frozen. The
+Stillpoint Dojo now records actual resolved incoming and outgoing exchanges at the
+simulation decision points. Paused/finished bouts expose counts, recent exchange
+details and one contextual practice suggestion. The last 12 details are retained
+in memory; totals cover the bout. No telemetry, save, rule, resource, art, author
+credit, homepage presentation or CANON change is intended.
+
+Candidate based on `69064a18a3a423c4e0cf11ad949583e3704d51bc`. 400 unit tests
+and static contract/build pass (10 existing warnings). Seven protected home source
+and built files match the established hashes. Browser checks could not launch
+in the restricted environment (local server socket denied; Chromium process
+bootstrap denied). Run `node scripts/check-dojo-review-browser.mjs` and the
+full Dojo browser regression before publishing; no visual or device certification
+is claimed. Candidate patch only, not deployed.
+
 ## 14 December 2026 · Approved cumulative dojo release
 
 Ben approved publication of the reviewed preview with “we push”. This release
