@@ -71,7 +71,8 @@ export function syncWorkspace(visible, screen, id, { containment = true, chamber
     const map = document.createElement('div'); map.className = 'workspace-map'; map.innerHTML = systemMap(visible, id, containment);
     if (selected.encounter) { map.querySelector('details').open = false; document.getElementById('main').append(map); }
     else {
-      if (selected.kind !== 'motif' && window.matchMedia('(max-width: 700px)').matches) map.querySelector('details').open = false;
+      // Keep the illustrated opening in view. Journey restores explicit disclosure choices.
+      if (id === 'seventh-seat' || (selected.kind !== 'motif' && window.matchMedia('(max-width: 700px)').matches)) map.querySelector('details').open = false;
       document.getElementById('main').prepend(map);
     }
     mapView = mountConstellation(map);

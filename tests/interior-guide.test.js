@@ -60,3 +60,14 @@ test('recorded threads retain type and stronger tier, exclude authorship, never 
     }
   }
 });
+
+test('the illustrated Seventh Seat shortcut follows the Record layer and never links to itself',()=>{
+  const href = '#/node/seventh-seat';
+  const reading = interiorGuide(all,'reading');
+  assert.equal(reading.feature.href,href);
+  assert.ok(!reading.related.some(link=>link.href===href));
+  assert.equal(interiorGuide(all,'node','seventh-seat').feature,null);
+  const myth = view(graph,{layers:new Set(['myth'])});
+  assert.equal(interiorGuide(myth,'reading').feature,null);
+  assert.doesNotMatch(guideMarkup(interiorGuide(myth,'reading')),/seventh-seat/);
+});

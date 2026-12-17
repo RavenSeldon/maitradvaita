@@ -41,6 +41,8 @@ export function interiorGuide(visible, screen, id = '') {
     if (related.length === 4) break;
   }
   return {
+    feature: byId.has('seventh-seat') && id !== 'seventh-seat'
+      ? {label:name(byId.get('seventh-seat')),href:recordHref('seventh-seat')} : null,
     location: selected ? name(selected) : roomLabels[screen],
     tone: passages.find(p=>p.id===selected?.id)?.tone || (selected?.id==='stillpoint' ? 'still' : 'red'),
     links: links.slice(0,3),
@@ -53,9 +55,17 @@ export function guideMarkup(guide) {
   if (!guide) return '';
   const link = l => `<a href="${esc(l.href)}">${esc(l.label)} <span aria-hidden="true">↗</span></a>`;
   return `<nav class="interior-guide interior-tone-${esc(guide.tone)}" aria-label="Interior wayfinder">
-    <div class="guide-bar"><div class="guide-location"><span class="guide-red-light" aria-hidden="true"></span><span class="guide-overline">YOU ARE HERE</span><strong>${esc(guide.location)}</strong></div>
-    <div class="guide-quick">${guide.links.map(link).join('')}<button type="button" data-guide-read>Read this page <span aria-hidden="true">↓</span></button></div></div>
-    <details class="guide-details"><summary>Explore from here</summary><div class="guide-content">
+    <div class="guide-bar">
+      <div class="guide-location"><span class="guide-red-light" aria-hidden="true"></span><strong>${esc(guide.location)}</strong></div>
+      <button class="guide-clock" type="button" lang="en" translate="no" title="NENOCLOCK · Switch time zone">
+        <span>Local</span><time data-clock-mirror="0" aria-live="off">—:—:—</time><b aria-hidden="true">⇄</b>
+      </button>
+      <div class="guide-direct">${guide.links.map(link).join('')}</div>
+      <div class="guide-quick"><button type="button" data-guide-read aria-label="Read this page">Read <span aria-hidden="true">↓</span></button></div>
+    </div>
+    <details class="guide-details" data-place="interior-guide"><summary>Explore</summary><div class="guide-content">
+      <div class="guide-shortcuts">${guide.links.map(link).join('')}</div>
+      ${guide.feature ? `<a class="guide-feature" href="${esc(guide.feature.href)}"><span>Featured work</span><strong>${esc(guide.feature.label)} ↗</strong></a>` : ''}
       ${guide.related.length ? `<section aria-label="Recorded connections"><h2>Follow a recorded thread</h2><ul class="guide-related">${guide.related.map(l=>`<li><a href="${esc(l.href)}"><strong>${esc(l.label)}</strong><small>${esc(l.tier)} · ${esc(l.relation)}</small></a></li>`).join('')}</ul><p>Connections retain their recorded type; a path is not proof.</p></section>` : ''}
       ${guide.passages.length ? `<section aria-label="Atmosphere and practice"><h2>Passages of the palace</h2><div class="guide-passages">${guide.passages.map(p=>`<a class="guide-passage guide-${p.tone}" href="${esc(p.href)}"><span class="guide-symbol" aria-hidden="true"></span><span><strong>${esc(p.label)}</strong><small>${esc(p.note)}</small></span><span aria-hidden="true">↗</span></a>`).join('')}</div><p>Editorial doorways, not evidence of a relationship.</p></section>` : ''}
       <a class="guide-plain" href="./reading/index.html">Plain reading archive <span>Every record · no JavaScript required</span></a>
@@ -73,6 +83,11 @@ export function mountInteriorGuide(main, visible, screen, id) {
   const focused = (screen==='reading' && !!id) || id==='motif-stillpoint-dojo';
   main.insertAdjacentHTML(focused?'beforeend':'afterbegin',markup);
   const nav = main.querySelector('.interior-guide');
+  // Reading already has a full clock. Other rooms supply just the compact display.
+  const clock = nav.querySelector('.guide-clock');
+  if (!main.querySelector('[data-nenoclock]')) clock.setAttribute('data-nenoclock', '');
+  // The dojo breadcrumb disappears during a bout. Its clock sleeps offscreen.
+  main.querySelector('.dojo-breadcrumb a')?.after(clock);
   nav.querySelector('[data-guide-read]').addEventListener('click',()=>{
     const target = main.querySelector('h1') || [...main.children].find(el=>el!==nav);
     if (!target) return;

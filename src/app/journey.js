@@ -89,7 +89,7 @@ export function mountJourney(main) {
         main.querySelector('.chamber-heading')?.insertAdjacentHTML('afterend', `<nav class="place-actions" aria-label="Your reading place">${saveButton()}${view.nodes.find(n => n.id === active)?.kind !== 'contributor' ? `<a class="trace-record-link" href="#/reading/${encodeURIComponent(active)}">Trace connections ↗</a>` : ''}<a href="#/reading">Saved places ↗</a><button type="button" data-read-start>Read from the start ↑</button></nav>`);
       }
       if (active && view.nodes.find(n=>n.id===active)?.kind !== 'motif') mountRecordReading(main.querySelector('.chamber-page'));
-      if (screen === 'reading' && !main.querySelector('.archive-thread-page')) main.querySelector('.atlas-heading')?.insertAdjacentHTML('afterend', `<section class="saved-places" aria-labelledby="saved-places-title">${shelf()}</section>`);
+      if (screen === 'reading' && !main.querySelector('.archive-thread-page')) main.querySelector('.inner-time')?.insertAdjacentHTML('afterend', `<section class="saved-places" aria-labelledby="saved-places-title">${shelf()}</section>`);
       const place = key && places.get(key);
       if (!place) return;
       const states = new Map(place.details);

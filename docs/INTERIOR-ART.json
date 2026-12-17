@@ -1,0 +1,42 @@
+{
+  "date": "2026-12-17",
+  "direction": "Ben Amuwo (BEN.MD)",
+  "illustration": "OpenAI built-in ImageGen, prompted and integrated by Codex. Editorial illustrations only. No change to the records or their status.",
+  "assets": [
+    {
+      "files": [
+        "public/artwork/interiors/lagoon-900.webp",
+        "public/artwork/interiors/lagoon-1920.webp"
+      ],
+      "prompt": "Use case: illustration-story. A single extra wide cinematic 3:1 anime background painting for a digital library in a futuristic Lagos. View from a high, dark archive balcony across a lagoon at luminous blue hour. Strong graphic silhouette of an immense elevated maglev curving away from the lower left into a cluster of stacked brutalist skyscrapers and shanty rooftops with rooftop aerials, red aviation lights, neon strips, industrial cables and a few palms. A very small white train with a streak of warm light. Glowing turquoise mist on water, electric cyan sky behind dark ink silhouettes, wild coral red dusk clouds, sliver of molten yellow sun on right. Left quarter mostly near-black architecture in shadow. Skyline focal point at x=65%, y=50%. Immaculate handmade Japanese cyberpunk anime cel background with intricate pen outlines, patches of fine screen tone and rich pools of navy-black. Dynamic perspective, beautiful atmospheric layers and precise small details at the horizon. Restrained, contemplative. Edge to edge illustration. No words, no numbers, no signage lettering, no people, no graphic overlay, no logos, no frames or gutters."
+    },
+    {
+      "files": [
+        "public/artwork/interiors/gaze-900.webp",
+        "public/artwork/interiors/gaze-1920.webp"
+      ],
+      "prompt": "Use case: illustration-story. Super wide 3:1 single cinematic manga panel. An EXTREME horizontal closeup of the piercing eyes, cheekbones and knitted eyebrows of a mature, handsome Black martial arts teacher with dark skin, very short silver cropped hair and a fine shaved eyebrow slit. His gaze is calm, incisive, slightly downward to camera left. Three quarter angle, brows furrowed, dramatic tilted composition, his right eye at 69% across picture, eye line centered vertically. Deep solid black shadows swallowing the entire left quarter. Hand inked seinen manga, exceptionally intricate tapered crosshatching like engraving, bold dark shapes, geometry of warm ivory light cuts through his face, subtle screen tone. Just black and warm ivory, except a single vivid scarlet vermilion neon band of reflected light stretching over the eyes, tiny golden irises. Masterfully precise intentional ink craftsmanship. No glasses, no tattoos, no long hair, no text, no logos, no border. Full bleed single illustration."
+    },
+    {
+      "files": [
+        "public/artwork/interiors/assembly-900.webp",
+        "public/artwork/interiors/assembly-1920.webp"
+      ],
+      "prompt": "Use case: illustration-story. Ultra widescreen 3:1 anime key visual. A tight lineup of five distinct adult Afrofuturist travellers on an elevated station platform in a futuristic coastal African city, staggered in profile, all looking toward the light off to the right. Powerful diagonal ensemble framing. Extreme graphic character design and precise Japanese cel ink contours. Closest figure on right is a mature dark skinned man with very short silver crop, silver moustache, high collared black gold jacket, vivid streaming red scarf, thoughtful dignified expression. Behind him a tall woman in a sculptural ivory hood and fine brass jewellery, a Black man with a flat top and tinted visor, a woman with long braided hair and a man in a yellow rain jacket, each rendered with distinct personality. Compose like a panoramic strip, shoulders and heads only, all faces along horizontal centre, perspective recession to the left. Leftmost 25 percent empty dark industrial shadow and fluttering red scarf. Bright flat acid yellow sky behind figures with faint futuristic teal city shapes and suspended wires. Graphic spot palette of black, teal, butter yellow, vermilion and cream. Fine halftone shadows and precise details on garments. Cool, charismatic, a little ominous, premium hand-drawn anime poster art. Single continuous edge-to-edge image, no words, no type, no graphic overlays, no logos, no borders, no weapons."
+    },
+    {
+      "files": [
+        "public/artwork/interiors/seventh-seat-900.webp",
+        "public/artwork/interiors/seventh-seat-1920.webp"
+      ],
+      "prompt": "Use case: illustration-story. Single cinematic ultra-widescreen 3:1 editorial illustration for The Seventh Seat, a story of a watershed and the people downstream left out of a council. A single vacant, imposing, elegantly carved dark wood high-back chair in the near foreground at x=70%, turned partially away from us overlooking a vast winding river splitting into a delta. A crimson ceremonial sash draped on one arm lifts in the wind across the lower right. No people. We look out of a roofless monumental basalt council hall with carved Art Deco geometric motifs onto a distant African river valley with tiny fishing boats, stilt villages and misty futuristic towers upstream. Oppressive dark stone pillar and solid black shadow in leftmost quarter, blazing ivory disc of the sun behind the chair, a line of white light tracing the river. Art direction: austere Japanese seinen manga, traditional hand inked pen nib engraving, exquisite dense crosshatching, stipple and fine screen tones, large areas of pure black ink, luminous ivory paper. ENTIRELY monochrome black and white except a single flat deep scarlet accent on the sash. Full bleed to the edges. Quiet, charged with moral gravity. Absolutely no letters, no writing, no logo, no borders, no skulls, no people."
+    },
+    {
+      "files": [
+        "public/artwork/interiors/guardian-900.webp",
+        "public/artwork/interiors/guardian-1920.webp"
+      ],
+      "prompt": "Use case: illustration-story. Ultra-wide 3:1 cinematic illustration of mythic scale, for a chapter about four planes under one sky. Deep pitch black night. On the RIGHT at 68% of width a monumental serene face of a celestial West African guardian, eyes cast down, materializing in the darkness in black and engraved GLINTING GOLD, its enormous hands emerging gently out of shadow as if cradling a tiny human figure. Four thin broken concentric golden orbital arcs emanate from behind its head. In front of this colossal being, a very small solitary adult Black man with close cropped white hair in a tailored ivory mantle and a red scarf stands with his back to us at the edge of a black reflecting pool. A single needle thin shaft of cyan lightning strikes the horizon far right. Huge scale contrast. Cinematic manga panelling, metallic gold scratchboard linework on pure black, dense hand engraved shadows, delicate flecks of turquoise stars. Composition weighted entirely to right, brightest near x=70%, left third is empty black and faint gold arcs. One continuous image, no panel dividers, no writing, no logo, no borders, no typography. Quietude and uncanny power. Distinctive original character design."
+    }
+  ]
+}

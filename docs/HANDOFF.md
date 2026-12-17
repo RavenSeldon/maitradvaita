@@ -1,3 +1,27 @@
+## 17 December 2026 · Illustrated interiors · local candidate
+
+Based on 6b04e0f. Ben Amuwo supplied visual direction for the interior rooms.
+Five original ImageGen panels are encoded at two widths. See INTERIOR-ART.json
+for the prompts and paths. The new artwork is editorial. No changes to the
+records, acceptance states, gameplay rules, author credits or front-page design.
+Keep the front-page freeze in place.
+
+The Reading Room has a direct search action and the three-zone clock before
+saved places. The interior clock cycles through local time, Lagos and UTC using
+the page clock lifecycle, keeping the choice between rooms until reload. The
+Dojo clock sits in the breadcrumb outside live play. The wayfinder's Explore
+menu features The Seventh Seat when visible. Its map starts folded on a fresh
+visit and respects the reader's subsequent choice. The cyan arrival stroke
+runs once and respects Stillness and reduced motion.
+
+423 unit tests and build passed with the 10 existing data warnings. Chromium
+and WebKit checks include scripts/check-interior-art.mjs (seven rooms across
+four viewport sizes), interior guide, clock mirror, mobile reading order,
+reading focus, mobile usability and mobile Dojo controls. The journey check
+also passed in Chromium. Seven protected homepage source and build hashes
+matched the previous baseline. Browser emulation only. No device performance
+claim. Local checkpoint only, no deployment.
+
 ## 16 December 2026 · Author-approved cumulative interior publication
 
 Ben requested an explicit push and deployment of the v4 interior candidate. A

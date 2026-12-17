@@ -33,10 +33,13 @@ for(const [name,engine] of Object.entries({chromium,webkit})){
     for(const width of [320,390,1280]){
       await page.setViewportSize({width,height:844});
       assert.ok(await guide.evaluate(el=>el.scrollWidth<=el.clientWidth+1),'guide fits width');
-      for(const control of await guide.locator('.guide-quick a,.guide-quick button').all()){
+      for(const control of await guide.locator('.guide-direct a:visible,.guide-quick button,.guide-clock,.guide-details summary').all()){
         assert.ok(await control.evaluate(el=>el.getBoundingClientRect().height)>=44,'phone-sized jump target');
       }
       await guide.locator('summary').click();
+      for (const link of await guide.locator('.guide-shortcuts a:visible').all()) {
+        assert.ok(await link.evaluate(el=>el.getBoundingClientRect().height)>=44);
+      }
       assert.ok(await guide.locator('.guide-passage').count()===4);
       assert.ok(await guide.evaluate(el=>el.scrollWidth<=el.clientWidth+1),'opened guide fits width');
       await guide.screenshot({path:resolve(shots,`${name}-guide-${width}.png`)});
@@ -54,6 +57,11 @@ for(const [name,engine] of Object.entries({chromium,webkit})){
     assert.equal(await page.locator('.guide-passage').count(),0,'no hidden myth links');
     await page.goto('https://palace.test/#/reading');
     await page.locator('.archive-summary a[href="./reading/index.html"]').waitFor();
+    await page.goto('https://palace.test/#/reading/connections');
+    await page.locator('.connection-lens').waitFor();
+    await guide.locator('summary').click();
+    await page.evaluate(()=>window.scrollTo(0, document.documentElement.scrollHeight));
+    assert(await guide.locator('.guide-plain').evaluate(el=>el.getBoundingClientRect().bottom<=document.querySelector('.wayfinder').getBoundingClientRect().top),'final link clears dock');
     assert.deepEqual(errors,[]);
     // Independent pages are usable even with all scripts disabled.
     const plain=await browser.newPage({viewport:{width:320,height:844},javaScriptEnabled:false});

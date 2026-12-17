@@ -34,23 +34,45 @@ export function nenoclock({ compact = false, interior = false } = {}) {
     <p class="nenoclock-note">Across the digital ocean.<span title="Times follow your device clock">Device time · 24-hour</span></p>
   </section>`;
 }
+// Carry the visitor's choice between rooms for this visit only.
+let interiorZone = 0;
+const zoneLabels = ['Local', 'Lagos', 'UTC'];
+
 export function mountNenoclock(root) {
   if (!root) return { destroy() {} };
   const lifetime = new AbortController();
   const cells = [...root.querySelectorAll('[data-clock-zone]')];
   const mirrors = [...(root.closest('.author-neon')?.querySelectorAll('[data-clock-mirror]') || [])];
+  const dial = root.closest('main')?.querySelector('.guide-clock');
+  if (dial) {
+    const display = dial.querySelector('time');
+    mirrors.push(display);
+    const selectZone = () => {
+      display.dataset.clockMirror = String(interiorZone);
+      dial.querySelector('span').textContent = zoneLabels[interiorZone];
+      dial.title = 'NENOCLOCK · Show ' + zoneLabels[(interiorZone + 1) % zoneLabels.length] + ' time';
+      dial.setAttribute('aria-description', dial.title);
+    };
+    selectZone();
+    dial.addEventListener('click', () => {
+      interiorZone = (interiorZone + 1) % zoneLabels.length;
+      selectZone();
+      paint();
+    }, { signal: lifetime.signal });
+  }
   let timer, visible = false, disposed = false;
   const offsets=cells.map(cell=>cell.querySelector('[data-clock-offset]'));
   const hasOffsets=offsets.some(Boolean);
   const zone = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
   function paint() {
     // Interior reads the current device zone; home clock keeps its established markup and behavior.
-    const readings=clockReadings(new Date(), hasOffsets?(Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC'):zone, hasOffsets);
-    readings.forEach((reading, i) => {
-      const time = cells[i].querySelector('time');
+    const readings=clockReadings(new Date(), (dial || hasOffsets)?(Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC'):zone, hasOffsets);
+    cells.forEach((cell, i) => {
+      const reading = readings[i];
+      const time = cell.querySelector('time');
       time.textContent = reading.time; time.dateTime = reading.iso;
-      cells[i].querySelector('.nenoclock-date').textContent = reading.date;
-      cells[i].title = reading.zone;
+      cell.querySelector('.nenoclock-date').textContent = reading.date;
+      cell.title = reading.zone;
       if(offsets[i]&&offsets[i].textContent!==reading.offset)offsets[i].textContent=reading.offset;
     });
     for(const time of mirrors){
