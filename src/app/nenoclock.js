@@ -8,13 +8,18 @@ function formatter(zone) {
   return formats.get(zone);
 }
 const offsetFormats=new Map();
+// ICU versions may spell zero as GMT or GMT+00:00. Keep an identical display.
+export function normalizeUtcOffset(value) {
+  const offset=value?.replace(/^GMT/,'UTC').replace('−','-');
+  return /^UTC[+-]00:00$/.test(offset) ? 'UTC' : offset||'—';
+}
 function utcOffset(now,zone){
   if(!offsetFormats.has(zone)){
     try{offsetFormats.set(zone,new Intl.DateTimeFormat('en-GB',{timeZone:zone,timeZoneName:'longOffset'}));}
     catch{offsetFormats.set(zone,null);}
   }
   const value=offsetFormats.get(zone)?.formatToParts(now).find(part=>part.type==='timeZoneName')?.value;
-  return value?.replace(/^GMT/,'UTC')||'—';
+  return normalizeUtcOffset(value);
 }
 export function clockReadings(now, localZone = 'UTC', withOffsets=false) {
   return [['Your time', localZone], ['Lagos', 'Africa/Lagos'], ['UTC', 'UTC']].map(([label, zone]) => {

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { clockReadings, nenoclock } from '../src/app/nenoclock.js';
+import { clockReadings, nenoclock, normalizeUtcOffset } from '../src/app/nenoclock.js';
 
 test('world clocks share one instant across a local and Lagos date boundary', () => {
   // Historical fixture: future civil-time rules can differ between ICU/tzdata versions.
@@ -39,4 +39,11 @@ test('UTC offsets and interior styling are explicitly opt-in, not a home clock r
   const interior=nenoclock({compact:true,interior:true});
   assert.match(interior,/nenoclock-interior/);
   assert.equal((interior.match(/data-clock-offset/g)||[]).length,3);
+});
+
+test('UTC zero offset normalizes across ICU runtimes', () => {
+  for(const value of ['GMT','GMT+00:00','GMT−00:00','UTC+00:00','UTC']) assert.equal(normalizeUtcOffset(value),'UTC');
+  assert.equal(normalizeUtcOffset('GMT−05:00'),'UTC-05:00');
+  assert.equal(normalizeUtcOffset('GMT+05:45'),'UTC+05:45');
+  assert.equal(normalizeUtcOffset(undefined),'—');
 });
