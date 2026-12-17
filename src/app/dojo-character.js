@@ -8,6 +8,21 @@ function geometry(positions,indices){
 function plane(points){
   const shape=new THREE.Shape();shape.moveTo(...points[0]);points.slice(1).forEach(p=>shape.lineTo(...p));shape.closePath();return new THREE.ShapeGeometry(shape);
 }
+// Round the authored eye corners without shifting their fit on the face.
+// Four samples per quadratic keep the silhouette smooth at close camera range.
+function curvedEyePlane(points){
+  const shape=new THREE.Shape();
+  const mix=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];
+  const n=points.length,entry=i=>mix(points[i],points[(i+n-1)%n],.18);
+  shape.moveTo(...entry(0));
+  for(let i=0;i<n;i++){
+    const exit=mix(points[i],points[(i+1)%n],.18);
+    shape.quadraticCurveTo(...points[i],...exit);
+    shape.lineTo(...entry((i+1)%n));
+  }
+  shape.closePath();
+  return new THREE.ShapeGeometry(shape,4);
+}
 function merge(parts){
   const vertices=[],indices=[];
   for(const part of parts){const offset=vertices.length/3,p=part.attributes.position;for(let i=0;i<p.count;i++)vertices.push(p.getX(i),p.getY(i),p.getZ(i));for(const index of part.index.array)indices.push(index+offset);part.dispose();}
@@ -155,12 +170,23 @@ export function sweptHairGeometry(){
 // A rounded bridge, alar wings and tip replace the single triangular nose.
 // All rows join one surface, retaining a broad author profile and narrower rival.
 export function animeNoseGeometry(rival=false){
-  const p=[],ix=[],across=[-1,-.65,0,.65,1],width=rival?.80:1;
+  const p=[],ix=[],across=[-1,-.85,-.65,-.35,0,.35,.65,.85,1],width=rival?.80:1;
   const rows=[[.030,.012,.108,.005],[-.010,.014,.110,.018],
     [-.036,.021,.117,.032],[-.046,.025,.117,.027],
     [-.055,.020,.114,.012],[-.058,.010,.111,.004]];
-  for(const [y,w,z,depth]of rows)for(const x of across)p.push(x*w*width,y,z+depth*Math.pow(1-x*x,1.3));
-  for(let row=0;row<rows.length-1;row++)for(let i=0;i<across.length-1;i++){
+  // Insert bounded cubic half-rings: a smoother bridge and tip, while all
+  // original landmarks, width and nose projection remain exactly authored.
+  const profile=[];
+  for(let i=0;i<rows.length;i++){
+    profile.push(rows[i]);
+    if(i===rows.length-1)continue;
+    profile.push(rows[i].map((b,k)=>{
+      const c=rows[i+1][k],a=rows[Math.max(0,i-1)][k],d=rows[Math.min(rows.length-1,i+2)][k];
+      return THREE.MathUtils.clamp((9*b+9*c-a-d)/16,Math.min(b,c),Math.max(b,c));
+    }));
+  }
+  for(const [y,w,z,depth]of profile)for(const x of across)p.push(x*w*width,y,z+depth*Math.pow(1-x*x,1.3));
+  for(let row=0;row<profile.length-1;row++)for(let i=0;i<across.length-1;i++){
     const a=row*across.length+i,b=a+1,c=a+across.length,d=c+1;ix.push(a,d,b,a,c,d);
   }
   return geometry(p,ix);
@@ -206,11 +232,11 @@ export function createAnimeHead(parent,{cel,rival=false}){
     const ear=mesh(new THREE.SphereGeometry(1,10,8),skin,[side*.135,-.015,-.004]);ear.scale.set(.016,.030,.016);
     const concha=mesh(new THREE.SphereGeometry(1,8,6),cel(rival?'#78513f':'#654534',{skin:true}),[side*.143,-.015,.008]);concha.scale.set(.006,.018,.006);concha.name='inner ear fold';
     const eye=new THREE.Group();eye.position.set(side*.066,.013,.110);eye.rotation.y=side*.25;eye.scale.y=.72;head.add(eye);expression.eyes.push(eye);
-    const shape=(pts,mat,z)=>mesh(plane(pts.map(([x,y])=>[x*side,y])),mat,[0,0,z],eye);
+    const shape=(pts,mat,z,rounded=false)=>mesh((rounded?curvedEyePlane:plane)(pts.map(([x,y])=>[x*side,y])),mat,[0,0,z],eye);
     // Narrow almond eyes and a heavier upper lid read as focused, rather than
     // wide hexagonal stickers. The lower lid is deliberately lighter and shorter.
-    shape([[-.042,-.002],[-.024,.017],[.016,.022],[.041,.010],[.020,-.011],[-.019,-.012]],ink,0);
-    shape([[-.034,-.001],[-.021,.011],[.015,.015],[.031,.008],[.018,-.007],[-.017,-.008]],white,.0015);
+    shape([[-.042,-.002],[-.024,.017],[.016,.022],[.041,.010],[.020,-.011],[-.019,-.012]],ink,0,true);
+    shape([[-.034,-.001],[-.021,.011],[.015,.015],[.031,.008],[.018,-.007],[-.017,-.008]],white,.0015,true);
     const gaze=new THREE.Group();gaze.name='bounded eye gaze';eye.add(gaze);expression.gazes.push(gaze);
     const pupil=mesh(irisSurface,irisPigment,[-side*.002,.005,.003],gaze);pupil.scale.set(.88,.68,1);
     const centre=mesh(new THREE.CircleGeometry(.009,12),ink,[-side*.002,.005,.004],gaze);centre.scale.set(.66,.78,1);
