@@ -112,3 +112,52 @@
 body:not([data-screen="cosmos"]) #main h1:focus { outline: 2px solid #8debf0; outline-offset: 6px; scroll-margin-top: 24px; }
 /* On focused routes the guide follows the content, above the fixed dock. */
 #main > .interior-guide:last-child { padding-bottom:calc(var(--dock-height, 140px) + 20px); }
+
+/* Interior-only editorial finish. The cosmos, carousel and game HUD are untouched. */
+@media screen {
+  body[data-screen]:not([data-screen="cosmos"]) #main .interior-guide {
+    --guide-ink:#f4efeb;
+    --guide-gold:#ead4b9;
+    --guide-muted:#c4bec9;
+  }
+  body[data-screen]:not([data-screen="cosmos"]) #main .guide-bar {
+    border-bottom-color:#cbb9a64d;
+    background:linear-gradient(90deg,#d8a2bb09,transparent 55%,#7ebcc710);
+  }
+  body[data-screen]:not([data-screen="cosmos"]) #main :is(.guide-related a,.guide-passage,.guide-plain) {
+    border-color:#c0b7c252;
+    border-radius:4px;
+    box-shadow:inset 0 1px 0 #f8e4d00a;
+  }
+  body[data-screen]:not([data-screen="cosmos"]) #main .guide-related a {
+    background:linear-gradient(145deg,#c0a1c40b,transparent 65%),#090b10;
+  }
+  body[data-screen]:not([data-screen="cosmos"]) #main .guide-feature {
+    border-radius:4px;
+    box-shadow:inset 0 0 0 1px #e2c6ac4a;
+  }
+  body[data-screen]:not([data-screen="cosmos"]) #main :is(.systems-page > .atlas-heading,.archive-page > .inner-heading,.strata-page > .cosmos-intro) {
+    border-bottom-color:#ccb39e66;
+    box-shadow:inset 0 1px 0 #ead5c228;
+  }
+  body[data-screen]:not([data-screen="cosmos"]) #main :is(.systems-copy,.inner-heading-copy,.strata-page > .cosmos-intro) h1 {
+    color:#fff5ea;
+    text-shadow:0 2px 18px #0009;
+  }
+  body[data-screen]:not([data-screen="cosmos"]) #main .guide-feature:focus-visible {
+    outline:2px solid #f3d8aa; outline-offset:3px;
+  }
+  @media (hover:hover) and (prefers-reduced-motion:no-preference) {
+    body[data-screen]:not([data-screen="cosmos"]):not(.still) #main :is(.guide-related a,.guide-passage,.guide-plain) {
+      transition:border-color 220ms ease,box-shadow 220ms ease;
+    }
+    body[data-screen]:not([data-screen="cosmos"]):not(.still) #main :is(.guide-related a,.guide-passage,.guide-plain):hover {
+      border-color:#e9cfa7; box-shadow:inset 0 1px 0 #f8e4d01a,0 5px 16px #0005;
+    }
+  }
+}
+@media (forced-colors:active) {
+  body[data-screen]:not([data-screen="cosmos"]) #main :is(.guide-related a,.guide-passage,.guide-plain,.guide-feature) {
+    border:1px solid CanvasText; box-shadow:none;
+  }
+}
