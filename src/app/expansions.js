@@ -12,8 +12,13 @@ export const expansions = Object.freeze([
     nickname: 'Working title. The working nickname was GTA2077; the finished game will carry a name the author gives it.',
     play: { href: './xi/', label: 'Walk into the city' },
     also: { href: './xi/3d/', label: 'Run the rooftops · Persephone' },
+    score: { href: './xi/measure/?from=palace', label: 'Play A Measure Between Us' },
     rooms: [] },
 ]);
+
+function playDoor(expansion, door) {
+  return '<a class="expansion-play" href="' + esc(door.href) + '"><span aria-hidden="true">' + esc(expansion.symbol) + '</span><strong>' + esc(door.label) + '</strong><span aria-hidden="true">↗</span></a>';
+}
 
 export function expansionsPage(visible, { href, title }) {
   const room = id => visible.nodes.find(n => n.id === id);
@@ -22,7 +27,9 @@ export function expansionsPage(visible, { href, title }) {
     const body = x.rooms.length
       ? (rooms.length ? `<div class="realm-system-list">${rooms.map(n => `<a class="realm-system-entry" href="${href(n.id)}"><span aria-hidden="true">${esc(x.symbol)}</span><span><strong>${esc(title(n))}</strong><small>${esc(n.summary || '')}</small></span><span aria-hidden="true">↗</span></a>`).join('')}</div>`
         : '<div class="empty"><h2>Out of sight.</h2><p>Turn on the Myth layer to enter.</p></div>')
-      : x.play ? (visible.layers.has('myth') ? `<a class="expansion-play" href="${esc(x.play.href)}"><span aria-hidden="true">${esc(x.symbol)}</span><strong>${esc(x.play.label)}</strong><span aria-hidden="true">↗</span></a>${x.also ? `<a class="expansion-play" href="${esc(x.also.href)}"><span aria-hidden="true">${esc(x.symbol)}</span><strong>${esc(x.also.label)}</strong><span aria-hidden="true">↗</span></a>` : ''}` : '<div class="empty"><h2>Out of sight.</h2><p>Turn on the Myth layer to enter.</p></div>')
+      : x.play ? (visible.layers.has('myth')
+        ? [x.play, x.also, x.score].filter(Boolean).map(door => playDoor(x, door)).join('')
+        : '<div class="empty"><h2>Out of sight.</h2><p>Turn on the Myth layer to enter.</p></div>')
       : '<div class="expansion-blank" role="img" aria-label="An empty, reserved space"><span>XI</span></div>';
     return `<article class="expansion" id="expansion-${esc(x.id)}" style="--realm:${x.color}"><div class="realm-heading"><div><p class="eyebrow">EXPANSION ${esc(x.numeral)}</p><h2>${esc(x.title)} <em>${esc(x.subtitle)}</em></h2><p>${esc(x.description)}</p>${x.nickname ? `<p class="expansion-nickname">${esc(x.nickname)}</p>` : ''}</div></div>${body}</article>`;
   }).join('')}</section>`;

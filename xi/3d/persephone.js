@@ -34,6 +34,7 @@ import { createHero } from './hero.js';
 import { createCityDetail } from './city-detail.js';
 import { mountStepSchool } from './step-school.js';
 import { createStepEffects } from './step-effects.js';
+import { createDojoFloor, createRoofSparrer } from './dojo-floor.js';
 import { freshKata, beginKata, advanceKata, currentKata, kataHits, KATA_MOVES } from './light-kata-state.js';
 import { createKataFX } from './light-kata-fx.js';
 import { createPost, createInk, createNightSky, neonEnvironment, wetAsphalt, createWetStreets, createHorizonGlow } from './look.js';
@@ -204,10 +205,10 @@ const ade = new THREE.Group(); ade.position.set(city.tower.x * S, 0, city.tower.
 const dojoB = city.buildings.find(b => b.roof === 'dojo'), dojoTop = dojoB.h * HSCALE;
 const dojo = new THREE.Group(); dojo.position.set((dojoB.x0 + dojoB.x1) / 2 * S, dojoTop + .05, (dojoB.y0 + dojoB.y1) / 2 * S); scene.add(dojo);
 {
-  const ring = new THREE.Mesh(new THREE.RingGeometry(6.4, 6.8, 64), new THREE.MeshBasicMaterial({ color: '#e8e3d6', side: THREE.DoubleSide })); ring.rotation.x = -Math.PI / 2; dojo.add(ring);
+  dojo.add(createDojoFloor(THREE));
   const ember = new THREE.Mesh(new THREE.RingGeometry(5.2, 5.6, 32, 1, 0, 1.2), new THREE.MeshBasicMaterial({ color: '#e5a181', side: THREE.DoubleSide })); ember.rotation.x = -Math.PI / 2; dojo.add(ember); dojo.userData.ember = ember;
   const mint = new THREE.Mesh(new THREE.RingGeometry(5.2, 5.6, 32, 1, Math.PI, .7), new THREE.MeshBasicMaterial({ color: '#9fc8bb', side: THREE.DoubleSide })); mint.rotation.x = -Math.PI / 2; dojo.add(mint); dojo.userData.mint = mint;
-  dojo.userData.fighters = ['#e5a181', '#e8e3d6'].map(col => { const f = new THREE.Mesh(new THREE.CapsuleGeometry(.35, 1.1, 4, 8), new THREE.MeshLambertMaterial({ color: '#0c1518', emissive: col, emissiveIntensity: .5 })); f.position.y = .9; dojo.add(f); return f; });
+  dojo.userData.fighters = ['ember', 'ivory'].map(stance => { const figure = createRoofSparrer(THREE, stance); dojo.add(figure); return figure; });
   const lbl = signSprite('STILLPOINT DOJO', '#e8e3d6'); lbl.position.y = 7; lbl.scale.multiplyScalar(.55); dojo.add(lbl);
 }
 const stair = new THREE.Group(); stair.position.set(city.dojo.x * S, 0, city.dojo.y * S); scene.add(stair);
@@ -779,7 +780,9 @@ function update(dt) {
   }
   const nearStair = Math.hypot(stair.position.x - me.x, stair.position.z - me.z) < 3;
   const onDojo = me.y > dojoTop - .5 && Math.hypot(dojo.position.x - me.x, dojo.position.z - me.z) < 9;
-  $('#dojo-door').classList.toggle('on', nearStair || onDojo);
+  const dojoDoor = $('#dojo-door');
+  dojoDoor.classList.toggle('on', nearStair || onDojo);
+  dojoDoor.classList.toggle('on-roof', onDojo);
   if (onDojo && !update.dojoSaid) { update.dojoSaid = true; say('The Seventh Seat', '#ee7f86', 'You climbed the long way onto the Dojo roof. The sparring is theirs; the door is open.', 4600); }
   // The city lives.
   stepWalkers(dt); stepCars(dt);
@@ -891,8 +894,12 @@ function animate(dt) {
   for (const w of waves) { const age = clock - w.userData.t; if (age < .7) { const k = age / .7, sz = (w.userData.size || 14) * (.15 + k); w.scale.set(sz, sz, sz); w.material.opacity = 1 - k; } else w.material.opacity = 0; }
   { const age = clock - redLine.userData.t; const life = redBoost ? 2.4 : 1.4; redLine.material.opacity = age < life ? (1 - age / life) * (redBoost ? 1 : .9) : 0; }
   ade.userData.halo.rotation.z += decorationDt * .4; ade.userData.beam.material.opacity = (held.size === 13 ? .32 : .16) + Math.sin(clock * 1.3) * .03;
-  dojo.userData.ember.rotation.z = clock * .9; dojo.userData.mint.rotation.z = clock * .9;
-  dojo.userData.fighters.forEach((f, i) => { const a = clock * .7 + i * Math.PI; f.position.x = Math.cos(a) * 2.2; f.position.z = Math.sin(a) * 2.2; f.position.y = .9 + Math.abs(Math.sin(clock * 3 + i)) * .3; });
+  dojo.userData.ember.rotation.z = phase * .9; dojo.userData.mint.rotation.z = phase * .9;
+  dojo.userData.fighters.forEach((f, i) => {
+    const a = phase * .7 + i * Math.PI;
+    f.position.set(Math.cos(a) * 2.2, reduced ? 0 : Math.abs(Math.sin(phase * 3 + i)) * .12, Math.sin(a) * 2.2);
+    f.rotation.y = Math.atan2(-f.position.x, -f.position.z);
+  });
   towerMat.uniforms.time.value = clock;
   duel.animate(dt, clock);
   { const age = clock - laser.userData.t, k = age < .28 ? 1 - age / .28 : 0; laserCore.material.opacity = k; laserGlow.material.opacity = k * .55; laserGlow.scale.x = laserGlow.scale.y = 1 + (1 - k) * 1.5; laserHit.material.opacity = k; laserHit.scale.setScalar(3 + (1 - k) * 4); }

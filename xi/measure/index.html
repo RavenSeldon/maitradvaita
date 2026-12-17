@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Two eight-beat scores. The second can answer the first, but cannot overwrite it. An interactive study by Ben Amuwo.">
+<title>A Measure Between Us · Maitrādvaita</title>
+<style>
+:root{color-scheme:dark;--ink:#080809;--paper:#f3eee6;--quiet:#bcb2a9;--line:#48413e;--red:#fa897f;--gold:#e8c69a}
+*{box-sizing:border-box}
+body{margin:0;min-width:280px;background:var(--ink);color:var(--paper);font:400 1rem/1.5 system-ui,sans-serif}
+main{width:min(100% - 2.5rem,60rem);margin:auto;padding:clamp(1.5rem,4vw,3.2rem) 0 2rem}
+header{display:flex;justify-content:space-between;gap:1rem;align-items:baseline;padding-bottom:.9rem;border-bottom:1px solid var(--line)}
+.label,small,.number{font:600 .74rem/1.45 ui-monospace,monospace;letter-spacing:.13em;text-transform:uppercase;color:var(--quiet)}
+.mark{color:var(--gold)}
+h1{font:400 clamp(2.75rem,8.8vw,6rem)/.91 Georgia,serif;letter-spacing:-.06em;margin:clamp(1.8rem,4vw,2.7rem) 0 1rem;max-width:9ch}
+.lede{max-width:42ch;color:var(--quiet);margin:0 0 1.35rem;font-size:clamp(.97rem,2.3vw,1.13rem)}
+figure{margin:0}
+.field{position:relative;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:radial-gradient(ellipse at 50% 55%,#271515 0,transparent 58%),#0d0a0b}
+svg{display:block;width:100%;height:clamp(11rem,30vw,17.5rem);overflow:hidden}
+.trace-a{stroke:var(--gold)}.trace-b{stroke:var(--red)}
+figcaption{padding:.75rem 0;display:flex;gap:.5rem 1.5rem;flex-wrap:wrap}
+figcaption span::before{content:"";display:inline-block;width:.9rem;margin:0 .45rem .2rem 0;border-top:2px solid var(--gold)}
+figcaption span+span::before{border-top:2px dashed var(--red)}
+.panel{display:grid;grid-template-columns:1fr auto;gap:.7rem 1rem;align-items:center;border-block:1px solid var(--line);padding:.9rem 0 1rem}
+.panel p{margin:0}.stage{font-weight:700}
+.controls{display:flex;gap:.55rem;flex-wrap:wrap}
+button{font:inherit;font-weight:650;min-height:44px;padding:.53rem .9rem;border:1px solid #82736b;border-radius:.18rem;background:#161213;color:var(--paper);cursor:pointer;touch-action:manipulation}
+button[data-action="mark"]{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+button:hover{outline:1px solid var(--gold);outline-offset:1px}
+button:focus-visible,a:focus-visible{outline:2px solid var(--red);outline-offset:4px}
+[hidden]{display:none!important}
+.coda{border-left:2px solid var(--red);padding-left:1rem;margin:1.1rem 0 0;max-width:44ch}
+.coda p{margin:.4rem 0}
+.coda strong{font:400 1.55rem/1.15 Georgia,serif}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.6rem;margin-top:1.1rem}
+a{color:var(--gold);text-underline-offset:.2em}
+@media(max-width:36rem){.panel{grid-template-columns:1fr}main{width:calc(100% - 1.65rem)}}
+@media(prefers-reduced-motion:no-preference){.trace{transition:d .2s ease}}
+</style>
+</head>
+<body>
+<main>
+<header><span class="label">Maitrādvaita / XI / A score</span><span class="mark" aria-hidden="true">不二</span></header>
+<h1>A Measure Between Us</h1>
+<p class="lede">Leave a phrase. Let someone else answer it, or take the second pass yourself. Neither pass can erase the other.</p>
+<figure>
+<div class="field">
+<svg viewBox="0 0 800 290" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="score-title score-description">
+<title id="score-title">The two-part score</title>
+<desc id="score-description">Eight empty beats for each pass.</desc>
+<defs><linearGradient id="fade" x2="1" y2="0"><stop stop-color="#262021"/><stop offset=".5" stop-color="#756361"/><stop offset="1" stop-color="#262021"/></linearGradient></defs>
+<path d="M0 145 H800" stroke="url(#fade)" fill="none"/>
+<g id="guides" aria-hidden="true"></g>
+<path id="a-line" class="trace trace-a" fill="none" stroke-width="2.8" stroke-linecap="round"/>
+<path id="b-line" class="trace trace-b" fill="none" stroke-width="2.8" stroke-linecap="round" stroke-dasharray="6 4"/>
+<g id="marks" aria-hidden="true"></g>
+</svg>
+</div>
+<figcaption class="label"><span>First pass</span><span>Second pass</span></figcaption>
+</figure>
+<div class="panel" id="panel" hidden>
+<div><p class="number" id="count">Pass 1 of 2 · Beat 1 of 8</p><p id="stage" class="stage" tabindex="-1">Make the first phrase.</p></div>
+<div class="controls">
+<button type="button" id="note" data-action="mark">Mark</button>
+<button type="button" id="rest">Rest</button>
+<button type="button" id="begin" hidden>Begin second pass</button>
+<button type="button" id="reset" hidden>Start over</button>
+</div>
+<p role="status" id="report" class="label" aria-atomic="true">Mark leaves a trace. Rest leaves space.</p>
+</div>
+<section class="coda" id="coda" aria-labelledby="ending" hidden>
+<strong id="ending">Two voices. One measure.</strong>
+<p id="reading"></p>
+</section>
+<noscript><p>On paper, draw two rows of eight boxes. In the first row, mark or leave each box blank. Do it again in the second row, or hand it to someone else. Read down the columns: where did you meet, and where did one of you choose something different?</p></noscript>
+<footer><span class="label">An experimental chamber · Ben Amuwo / BENMD</span><a id="exit" href="../">Return to ÌLÚ</a></footer>
+</main>
+<script type="module" src="./view.js"></script>
+</body>
+</html>

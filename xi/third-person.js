@@ -64,37 +64,63 @@ export function createThirdPerson({ canvas, city, reduced, coarse, onLost, decor
       c: tile === T.WATER ? '#06141b' : tile === T.PARK ? '#111c18' : tile === T.PLAZA ? '#23232a' : '#272a30' });
   }
   batch(paving, mat('#ffffff', .3));
-  for (const b of city.buildings) {
+  for (const [index, b] of city.buildings.entries()) {
     const x = (b.x0 + b.x1) * S / 2, z = (b.y0 + b.y1) * S / 2;
     const w = (b.x1 - b.x0) * S, d = (b.y1 - b.y0) * S, h = 2.2 + b.h * 3.4;
-    const facade = ['#66707c', '#68616a', '#666a6d', '#5e5260'][b.seed % 4];
+    const facade = ['#292938', '#272c39', '#312832'][index % 3];
     buildings.push({ x, y: h / 2, z, w, h, d, c: facade });
     buildings.push({ x, y: h + .12, z, w: w + .13, h: .24, d: d + .13, c: '#26303d' });
     boxes.push({ min: { x: x - w / 2, y: 0, z: z - d / 2 }, max: { x: x + w / 2, y: h + .3, z: z + d / 2 } });
-    const c = b.roof === 'dojo' ? '#d8c6a3' : b.seed % 4 ? '#b72a42' : '#6babb6';
+    const landmark = b.roof === 'dojo';
+    const redFront = !landmark && index % 7 === 2;
+    const rimInk = landmark ? '#af865c' : '#626d7d';
     for (const side of [-1, 1]) {
+      // One restrained light-facing rim. Leave the opposite side as silhouette.
+      if (side === -1 || landmark) {
+        trims.push({ x, y: h - .16, z: z + side * (d / 2 + .02), w, h: .045, d: .04, c: rimInk });
+        trims.push({ x: x + side * (w / 2 + .02), y: h - .16, z, w: .04, h: .045, d, c: rimInk });
+      }
       // Opaque piers and projecting floor bands give the windows actual depth.
-      for (let level = 1.4; level < h - .8; level += 1.7) {
+      for (let level = 3.1; level < h - .8; level += 1.7) {
         structure.push({x, y:level-.45, z:z+side*(d/2+.07), w:w+.14, h:.15, d:.17});
         structure.push({x:x+side*(w/2+.07), y:level-.45, z, w:.17, h:.15, d:d+.14});
         glazing.push({x, y:level, z:z+side*(d/2+.012), w:w-.3, h:.83, d:.025});
         glazing.push({x:x+side*(w/2+.012), y:level, z, w:.025, h:.83, d:d-.3});
       }
       for (let wx = -.5*w+.2; wx < w/2; wx += 1.8) {
-        structure.push({x:x+wx,y:h/2,z:z+side*(d/2+.09),w:.12,h,d:.2});
+        structure.push({x:x+wx,y:(h+2.28)/2,z:z+side*(d/2+.09),w:.12,h:h-2.28,d:.2});
       }
       for (let wz = -.5*d+.2; wz < d/2; wz += 1.8) {
-        structure.push({x:x+side*(w/2+.09),y:h/2,z:z+wz,w:.2,h,d:.12});
+        structure.push({x:x+side*(w/2+.09),y:(h+2.28)/2,z:z+wz,w:.2,h:h-2.28,d:.12});
       }
-      // A sheltered frontage, industrial shutters and a narrow red light line.
-      structure.push({x,y:.43,z:z+side*(d/2+.06),w,h:.8,d:.13});
-      structure.push({x,y:1.86,z:z+side*(d/2+.2),w:w+.2,h:.15,d:.42});
-      trims.push({x,y:1.77,z:z+side*(d/2+.405),w:w*.52,h:.035,d:.025,c});
-      for (let shutter = -.28; shutter <= .3; shutter += .14) {
-        structure.push({x,y:1.18+shutter,z:z+side*(d/2+.045),w:w*.45,h:.045,d:.07});
+      // Recesses frame individual occupied bays at pedestrian height.
+      // They are painted on the existing footprint; the collision boxes never change.
+      for (const sideways of [false, true]) {
+        const tx = Math.floor((sideways ? x + side * (w / 2 + .1) : x) / (TILE * S));
+        const tz = Math.floor((sideways ? z : z + side * (d / 2 + .1)) / (TILE * S));
+        const lot = tx >= 0 && tx < N && tz >= 0 && tz < N ? city.tiles[tz * N + tx] : T.ROAD;
+        if (lot === T.BUILD || lot === T.WATER) continue;
+        const length = sideways ? d : w;
+        const at = (rows, offset, y, width, height, depth, outward, c) => rows.push({
+          x: sideways ? x + side * (w/2 + outward) : x + offset,
+          y, z: sideways ? z + offset : z + side * (d/2 + outward),
+          w: sideways ? depth : width, h: height, d: sideways ? width : depth, c
+        });
+        const accent = landmark ? '#dbab72' : redFront && !sideways ? '#ff3458' : '#9bacb4';
+        const bays = Math.min(coarse ? 2 : 3, Math.max(1, Math.floor(length / 2.5)));
+        at(buildings, 0, 1.13, length - .22, 2.24, .10, .045, '#080913');
+        for (let bay = 0; bay < bays; bay++) {
+          const offset = (bay - (bays - 1)/2) * (length - .3) / bays;
+          const span = Math.min(1.56, (length - .3) / bays - .12);
+          const lit = (index + bay + (sideways ? 2 : 0)) % 3 !== 1;
+          at(windows, offset, 1.13, span, 1.63, .025, .105, lit ? '#665049' : '#263643');
+          at(buildings, offset, 1.04, .07, 1.84, .06, .129, '#11121a');
+          at(buildings, offset, .64, span, .075, .06, .129, '#141622');
+        }
+        at(buildings, 0, 2.17, length - .05, .17, .25, .105, '#292632');
+        at(trims, -length * .17, 2.08, length * (landmark || redFront ? .56 : .25), .045, .025, .23, accent);
       }
-      if (b.seed % 3 === 0) trims.push({x:x+side*(w/2-.15),y:h*.68,z:z-d/2-.13,w:.045,h:h*.36,d:.03,c});
-      for (let level = 1.4; level < h - .8; level += 1.7) {
+      for (let level = 3.1; level < h - .8; level += 1.7) {
         for (let wx = -.5 * w + .6; wx < w / 2 - .3; wx += 1.0) {
           if (Math.sin(wx * 81 + level * 27 + b.seed) > .15) windows.push({ x: x + wx, y: level, z: z + side * (d / 2 + .025), w: .32, h: .82, d: .035, c: Math.sin(wx + level) > 0 ? '#796752' : '#25434d' });
         }
@@ -120,7 +146,7 @@ export function createThirdPerson({ canvas, city, reduced, coarse, onLost, decor
     poles.push({ x: l.x * S, y: 1.55, z: l.y * S, w: .07, h: 3.1, d: .07 });
   }
   batch(poles, metal);
-  batch(city.lamps.map(l => ({ x: l.x * S, y: 3.15, z: l.y * S, w: .22, h: .12, d: .22, c: '#ff3359' })), glow('#ffffff'));
+  batch(city.lamps.map(l => ({ x: l.x * S, y: 3.15, z: l.y * S, w: .22, h: .12, d: .22, c: (Math.floor(l.x / TILE) + Math.floor(l.y / TILE)) % 5 === 0 ? '#f04962' : '#a7b4c8' })), glow('#ffffff'));
   const roadLines = [];
   for (let r = 0; r <= 9; r++) for (let along = 2; along < N; along += 2) {
     const v = (r * 9 + 1) * TILE * S, a = along * TILE * S;
@@ -134,7 +160,7 @@ export function createThirdPerson({ canvas, city, reduced, coarse, onLost, decor
   const lightTexture = new THREE.CanvasTexture(lightCanvas);
   const poolMat = new THREE.MeshBasicMaterial({ map: lightTexture, color: '#ffffff', transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, opacity: .26, toneMapped: false });
   const pools = new THREE.InstancedMesh(new THREE.PlaneGeometry(1, 1), poolMat, city.lamps.length + city.puddles.length);
-  [...city.lamps.map(l => ({ x: l.x, y: l.y, w: 2.4, d: 5.5, c: '#bd1938' })), ...city.puddles.map(p => ({ ...p, w: p.rx * S * 1.7, d: p.ry * S * .4 }))].forEach((p, i) => {
+  [...city.lamps.map(l => ({ x: l.x, y: l.y, w: 2.4, d: 5.5, c: (Math.floor(l.x / TILE) + Math.floor(l.y / TILE)) % 5 === 0 ? '#df2548' : '#435674' })), ...city.puddles.map(p => ({ ...p, w: p.rx * S * 1.7, d: p.ry * S * .4 }))].forEach((p, i) => {
     dummy.position.set(p.x * S, .085, p.y * S); dummy.rotation.set(-Math.PI / 2, 0, 0); dummy.scale.set(p.w, p.d, 1); dummy.updateMatrix(); pools.setMatrixAt(i, dummy.matrix); pools.setColorAt(i, new THREE.Color(p.c));
   }); scene.add(pools);
   // Dark sculptural trees and their red lanterns.

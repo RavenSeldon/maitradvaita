@@ -250,3 +250,20 @@ body.three-d .city-help .fine{font-size:11px;line-height:1.65;color:#cbbacc}
  body.three-d .city-caption > span:first-child { margin-top:36px; }
  body.three-d .city-caption-read { top:4px; }
 }
+
+/* Once on the roof, keep the entry off the mat and out of the combat sightline. */
+.three-d .dojo-door.on-roof {
+  inset: calc(3.6rem + var(--safe-t)) calc(.75rem + var(--safe-r, 0px)) auto auto;
+  width: min(15rem, 47vw);
+  min-height: 44px;
+  padding: .5rem .65rem;
+  text-align: left;
+  transform: none;
+  border-top-width: 1px;
+  border-left: 2px solid #e5a181;
+  box-shadow: 0 4px 16px #0006;
+}
+.three-d .dojo-door.on-roof strong { font-size: clamp(.98rem, 2.5vw, 1.2rem); }
+.three-d .dojo-door.on-roof span { display: none; }
+.three-d .dojo-door:focus-visible { outline: 2px solid #e8e3d6; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .three-d .dojo-door { transition: none; } }

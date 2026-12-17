@@ -52,8 +52,8 @@ export function createCityDetail({ THREE, scene, city, S, coarse = false, reduce
     const b = city.buildings[index], x = (b.x0 + b.x1) * .5 * S, z = (b.y0 + b.y1) * .5 * S;
     const w = (b.x1 - b.x0) * S - .2, d = (b.y1 - b.y0) * S - .2, h = b.h * 4;
     const stone = ambientColors[index % ambientColors.length];
-    // Thin perimeter cap retains the established walkable roof elevation.
-    push('stone', x, h - .13, z, w + .12, .26, d + .12, stone);
+    // Keep the trim under the real roof plane so overlapping faces never shimmer.
+    push('stone', x, h - .21, z, w + .12, .26, d + .12, stone);
     push('dark', x, .27, z, w + .08, .54, d + .08, '#23232c');
     for (let face = 0; face < 4; face++) {
       if (!exposed(b, face)) continue;
