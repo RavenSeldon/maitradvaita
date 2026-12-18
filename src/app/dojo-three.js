@@ -1,7 +1,7 @@
 import * as THREE from '../../xi/vendor/three.min.js';
 import { createDojoFighter } from './dojo-rig.js';
 import { createDojoVistaMaterial } from './dojo-materials.js';
-import { turnToward, createComboFlow } from './dojo-motion.js';
+import { turnToward, createComboFlow, dojoLightingMood } from './dojo-motion.js';
 import { DOJO_VIEW, dojoCameraDistance, createDojoFrameHold } from './dojo-camera.js';
 import { createConstellationWeave } from './dojo-weave.js';
 import { bootContact, createDojoContactReadout } from './dojo-contact.js';
@@ -235,7 +235,8 @@ export function createDojoThree(stage, onLost) {
   const outline=mesh(new THREE.RingGeometry(.985,1,64),outlineMat);outline.rotation.x=-Math.PI/2;
   const laneGeometry=new THREE.BufferGeometry();laneGeometry.setAttribute('position',new THREE.Float32BufferAttribute(new Float32Array(12),3));laneGeometry.setIndex([0,1,2,0,2,3]);const lane=mesh(laneGeometry,dangerMat);
   const laneEdgeGeometry=new THREE.BufferGeometry();laneEdgeGeometry.setAttribute('position',new THREE.Float32BufferAttribute(new Float32Array(12),3));geometries.add(laneEdgeGeometry);const laneEdgeMat=new THREE.LineBasicMaterial({color:'#ff9aab'});materials.add(laneEdgeMat);const laneEdge=new THREE.LineLoop(laneEdgeGeometry,laneEdgeMat);scene.add(laneEdge);
-  const guard=ring(.70,ice),release=ring(1,ice),impact=ring(.45,warm);guard.visible=release.visible=impact.visible=false;
+  const guardMat=ice.clone();materials.add(guardMat);
+  const guard=ring(.70,guardMat),release=ring(1,ice),releaseInner=ring(.72,gold),impact=ring(.45,warm);guard.visible=release.visible=releaseInner.visible=impact.visible=false;
   const accentGeometry=new THREE.BufferGeometry();
   accentGeometry.setAttribute('position',new THREE.Float32BufferAttribute(ACCENT_TRIANGLES.flatMap(triangle=>triangle.flatMap(([x,y])=>[x,y,0])),3));
   geometries.add(accentGeometry);
@@ -260,10 +261,12 @@ export function createDojoThree(stage, onLost) {
       const heading=i?Math.atan2(other[0]-pos[0],other[1]-pos[1]):Math.atan2(Math.cos(t.face)*.018,Math.sin(t.face)*.022);
       rig.root.rotation.y=reducedMotion||rig.headingTime===undefined||s.time<rig.headingTime?heading:turnToward(rig.root.rotation.y,heading,dt);rig.headingTime=s.time;
       if(i===1&&t.phase==='recover'&&rig.lastPhase==='windup')rig.recoverAt=s.time;rig.lastPhase=t.phase;
+      const parried=i===1&&contacts.player?.perfect&&s.time-contacts.player.at<.42;
+      const rivalContact=parried&&(!contacts.enemy||contacts.player.at>=contacts.enemy.at)?{at:contacts.player.at,strength:.75,kind:'hit'}:contacts.enemy;
       let kata=i===0?playerKata:null;
       if(i===1&&t.phase==='windup')kata={stage:s.round-1,elapsed:Math.max(0,((s.stepped?1.1:.9)-s.round*.08)-t.timer),windup:(s.stepped?1.1:.9)-s.round*.08,active:.18,recovery:.2};
-      if(i===1&&t.phase==='recover'&&t.flash<=0)kata={stage:s.round-1,elapsed:.12+Math.max(0,s.time-(rig.recoverAt??s.time)),windup:.12,active:.18,recovery:.2};
-      rig.update({time:s.time,speed,reduced:reducedMotion,quiet,kata,contact:i===0?contacts.player:contacts.enemy,guard:i===0&&t.guard,hurt:(i===0?t.hurt:t.flash)>0,laugh:i===0&&t.laughCooldown>5.2,counterReady:i===0&&t.token,release:i===0?t.release:0,dash:i===0&&t.dodge>0?{t:.24-t.dodge,x:t.dx*.018,z:t.dy*.022}:null});
+      if(i===1&&t.phase==='recover'&&t.flash<=0&&!parried)kata={stage:s.round-1,elapsed:.12+Math.max(0,s.time-(rig.recoverAt??s.time)),windup:.12,active:.18,recovery:.2};
+      rig.update({time:s.time,speed,reduced:reducedMotion,quiet,kata,contact:i===0?contacts.player:rivalContact,guard:i===0&&t.guard,hurt:(i===0?t.hurt:t.flash)>0||parried,laugh:i===0&&t.laughCooldown>5.2,counterReady:i===0&&t.token,release:i===0?t.release:0,dash:i===0&&t.dodge>0?{t:.24-t.dodge,x:t.dx*.018,z:t.dy*.022}:null});
       const soles=rig.root.children.filter(o=>o.name==='contact-sole');
       soles.forEach((sole,j)=>{
         const shadow=contactShadows[i][j],contact=bootContact(sole);
@@ -296,10 +299,16 @@ export function createDojoThree(stage, onLost) {
       if(z.kind==='circle'){const at=xy(z.x,z.y);for(const o of [danger,outline]){o.visible=true;o.position.set(at[0],.04,at[1]);o.scale.set(z.radius*.018,z.radius*.022,1);}}
       else {const pts=[[0,-z.width/2],[z.length,-z.width/2],[z.length,z.width/2],[0,z.width/2]].flatMap(([x,y])=>{const at=xy(z.x+x*Math.cos(z.angle)-y*Math.sin(z.angle),z.y+x*Math.sin(z.angle)+y*Math.cos(z.angle));return[at[0],.04,at[1]];});for(const g of [laneGeometry,laneEdgeGeometry]){g.attributes.position.array.set(pts);g.attributes.position.needsUpdate=true;g.computeBoundingSphere();}lane.visible=laneEdge.visible=true;}
     }
-    guard.visible=s.player.guard;guard.position.set(...[poses[0][0],.045,poses[0][1]]);
-    release.visible=s.player.release>0;release.position.set(poses[0][0],.05,poses[0][1]);release.scale.setScalar((quiet?180:35+(1-s.player.release/.5)*145)*.018);
+    const mood=dojoLightingMood(s,quiet);
+    key.intensity=mood.key;rim.intensity=mood.rim;violetRim.intensity=mood.violetRim;scene.fog.density=mood.fog;
+    guardMat.color.set(mood.counterGlow?'#ffe5a2':'#c7dce6');
+    guard.visible=s.player.guard||mood.counterGlow;guard.position.set(poses[0][0],.045,poses[0][1]);
+    const releaseScale=(quiet?180:35+(1-s.player.release/.5)*145)*.018;
+    release.visible=releaseInner.visible=s.player.release>0;release.position.set(poses[0][0],.05,poses[0][1]);release.scale.setScalar(releaseScale);
+    releaseInner.position.set(poses[0][0],.052,poses[0][1]);releaseInner.scale.setScalar(releaseScale*.72);
     impact.visible=s.enemy.flash>0;impact.position.set(poses[1][0],.055,poses[1][1]);
-    lamps.forEach((o,i)=>{o.visible=i<(s.phase==='won'?8:s.parries);});
+    const lampPulse=1+mood.lampGlow*.16;
+    lamps.forEach((o,i)=>{o.visible=i<(s.phase==='won'?8:s.parries);o.scale.setScalar(o.visible?lampPulse:1);});
     motes.visible=!quiet;if(!quiet){motes.position.y=Math.sin(s.time*.17)*.10;motes.rotation.y=Math.sin(s.time*.11)*.018;}
     renderer.render(scene,camera);
   }

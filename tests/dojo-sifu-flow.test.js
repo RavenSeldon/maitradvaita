@@ -4,7 +4,7 @@ import * as THREE from '../xi/vendor/three.min.js';
 import { createBout, beginBout, pauseBout, stepBout, act } from '../src/core/dojo.js';
 import { createDojoInput } from '../src/core/dojo-input.js';
 import { createDojoContactReadout } from '../src/app/dojo-contact.js';
-import { parryDeflect, releaseWave, createComboFlow } from '../src/app/dojo-motion.js';
+import { parryDeflect, releaseWave, createComboFlow, dojoLightingMood } from '../src/app/dojo-motion.js';
 import { createDojoFighter } from '../src/app/dojo-rig.js';
 import { DOJO_VIEW, dojoCameraDistance } from '../src/app/dojo-camera.js';
 
@@ -170,4 +170,32 @@ test('Release buffers cleanly in the last 100ms of recovery without bypassing ch
   pauseBout(paused);
   paused.player.cooldown = 0;
   assert.equal(pBuf.flush(paused), false);
+});
+
+test('dojo lighting mood warms with parries, crests on Release, freezes on pause and holds baseline in Stillness', () => {
+  const s = playing();
+  const base = dojoLightingMood(s, false);
+  assert.equal(base.key, 3.2);
+  assert.equal(base.rim, 2.8);
+  assert.equal(base.fog, .025);
+  assert.equal(base.counterGlow, false);
+
+  s.parries = 4; s.player.token = true;
+  const lit = dojoLightingMood(s, false);
+  assert(lit.key > base.key && lit.key < 3.5);
+  assert(lit.fog < base.fog && lit.fog > .022);
+  assert(lit.rim > base.rim);
+  assert.equal(lit.counterGlow, true);
+  assert.deepEqual(dojoLightingMood(s, false), lit, 'same bout time produces identical lighting');
+
+  s.player.release = .32;
+  const crest = dojoLightingMood(s, false);
+  assert(crest.key > lit.key + .4 && crest.rim > lit.rim + .3);
+
+  const quiet = dojoLightingMood(s, true);
+  assert.equal(quiet.key, 3.2);
+  assert.equal(quiet.rim, 2.8);
+  assert.equal(quiet.fog, .025);
+  assert.equal(quiet.lampGlow, 0);
+  assert.equal(quiet.counterGlow, true);
 });

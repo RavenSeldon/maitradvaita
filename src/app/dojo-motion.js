@@ -377,3 +377,24 @@ export function createComboFlow(){
     return {stage:activePose.stage,hand:activePose.hand,elapsed:s.time-attackAt,windup:.12,active:.18,recovery:.2};
   };
 }
+
+// Cinematic Dune × Cyberwakanda lighting response on existing hall lights.
+// Driven strictly by bout state (never wall-clock or strobing); quiet mode holds baseline.
+export function dojoLightingMood(s,quiet=false){
+  const base={key:3.2,rim:2.8,violetRim:1.5,fog:.025,lampGlow:0,counterGlow:false};
+  if(!s)return base;
+  const lit=s.phase==='won'?8:Math.max(0,Math.min(8,s.parries||0));
+  const counterGlow=Boolean(s.phase==='playing'&&s.player?.token);
+  if(quiet)return {...base,counterGlow};
+  const warmth=lit/8;
+  const burst=releaseWave(s.player?.release||0,false).burst;
+  const lampGlow=warmth*(.85+.15*Math.sin((s.time||0)*1.4));
+  return {
+    key:base.key+warmth*.36+burst*.55,
+    rim:base.rim+burst*.45+(counterGlow?.18:0),
+    violetRim:base.violetRim+burst*.25,
+    fog:base.fog-warmth*.0025,
+    lampGlow,
+    counterGlow,
+  };
+}

@@ -125,6 +125,10 @@ export function mountChamber(room) {
   if (galaxy) drawRealm(galaxy, galaxy.dataset.galaxy);
   const target = room && host.querySelector(`#room-${CSS.escape(room)}`);
   host.querySelectorAll('[data-room-link]').forEach(a => { if (a.dataset.roomLink === room) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current'); });
-  if (target) { target.scrollIntoView({ block: 'start' }); target.querySelector('h2')?.focus({ preventScroll: true }); }
+  if (target) {
+    const still = document.body.classList.contains('still') || (typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches);
+    target.scrollIntoView({ block: 'start', behavior: still ? 'auto' : 'smooth' });
+    target.querySelector('h2')?.focus({ preventScroll: true });
+  }
   return view;
 }
