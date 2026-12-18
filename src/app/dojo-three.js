@@ -1,7 +1,7 @@
 import * as THREE from '../../xi/vendor/three.min.js';
 import { createDojoFighter } from './dojo-rig.js';
 import { createDojoVistaMaterial } from './dojo-materials.js';
-import { turnToward } from './dojo-motion.js';
+import { turnToward, createComboFlow } from './dojo-motion.js';
 import { DOJO_VIEW, dojoCameraDistance, createDojoFrameHold } from './dojo-camera.js';
 import { createConstellationWeave } from './dojo-weave.js';
 import { bootContact, createDojoContactReadout } from './dojo-contact.js';
@@ -243,14 +243,14 @@ export function createDojoThree(stage, onLost) {
     const material=new THREE.MeshBasicMaterial({color:'#ffffff',side:THREE.DoubleSide,transparent:true,depthWrite:false,opacity:0,toneMapped:false});
     materials.add(material);const mark=mesh(accentGeometry,material);mark.visible=false;return mark;
   });
-  let lastTime=0,lastSlash=0,attackAt=-99,attackHand=1,latest=null,quietMode=true,reducedMode=true,dead=false,lastW=0,lastH=0;
+  let lastTime=0,latest=null,quietMode=true,reducedMode=true,dead=false,lastW=0,lastH=0;
   let cameraLook=null,cameraRound=0;
-  const frameHold=createDojoFrameHold(),readContact=createDojoContactReadout();
+  const frameHold=createDojoFrameHold(),readContact=createDojoContactReadout(),comboFlow=createComboFlow();
   const xy=(x,y)=>[(x-500)*.018,(y-435)*.022];
   function resize(){const w=Math.round(stage.clientWidth),portrait=matchMedia('(max-width: 600px), (max-width: 900px) and (min-height: 501px)').matches;const h=Math.round(w*(portrait?.95:.65));if(!w)return;const short=innerHeight<=500&&innerWidth>=600&&innerWidth<=900;const shortPortrait=innerWidth<=600&&innerHeight<=650;const height=short?Math.min(h,innerHeight-190):shortPortrait?Math.min(h,Math.max(200,innerHeight-355)):h;if(w===lastW&&height===lastH)return;lastW=w;lastH=height;renderer.setPixelRatio(Math.min(devicePixelRatio||1,2,Math.sqrt(2400000/(w*height))));renderer.setSize(w,height,false);camera.aspect=w/height;camera.updateProjectionMatrix();if(latest)draw(latest,quietMode,reducedMode);}
   function draw(s,quiet,reducedMotion=quiet){
-    if(dead)return;latest=s;quietMode=quiet;reducedMode=reducedMotion;const dt=Math.max(0,Math.min(.1,s.time-lastTime));if(s.time<lastTime){attackAt=-99;lastSlash=0;attackHand=1;}lastTime=s.time;
-    if(s.player.slash>lastSlash){attackAt=s.time-.12;attackHand=-attackHand;}lastSlash=s.player.slash;
+    if(dead)return;latest=s;quietMode=quiet;reducedMode=reducedMotion;const dt=Math.max(0,Math.min(.1,s.time-lastTime));lastTime=s.time;
+    const playerKata=comboFlow(s);
     const contacts=readContact(s);
     const bodies=[s.player,s.enemy],rigs=[player,rival],poses=bodies.map(t=>xy(t.x,t.y));
     for(let i=0;i<2;i++){
@@ -260,10 +260,10 @@ export function createDojoThree(stage, onLost) {
       const heading=i?Math.atan2(other[0]-pos[0],other[1]-pos[1]):Math.atan2(Math.cos(t.face)*.018,Math.sin(t.face)*.022);
       rig.root.rotation.y=reducedMotion||rig.headingTime===undefined||s.time<rig.headingTime?heading:turnToward(rig.root.rotation.y,heading,dt);rig.headingTime=s.time;
       if(i===1&&t.phase==='recover'&&rig.lastPhase==='windup')rig.recoverAt=s.time;rig.lastPhase=t.phase;
-      let kata=null;if(i===0&&s.time-attackAt<.5)kata={stage:0,hand:attackHand,elapsed:s.time-attackAt,windup:.12,active:.18,recovery:.2};
+      let kata=i===0?playerKata:null;
       if(i===1&&t.phase==='windup')kata={stage:s.round-1,elapsed:Math.max(0,((s.stepped?1.1:.9)-s.round*.08)-t.timer),windup:(s.stepped?1.1:.9)-s.round*.08,active:.18,recovery:.2};
       if(i===1&&t.phase==='recover'&&t.flash<=0)kata={stage:s.round-1,elapsed:.12+Math.max(0,s.time-(rig.recoverAt??s.time)),windup:.12,active:.18,recovery:.2};
-      rig.update({time:s.time,speed,reduced:reducedMotion,quiet,kata,contact:i===0?contacts.player:contacts.enemy,guard:i===0&&t.guard,hurt:(i===0?t.hurt:t.flash)>0,laugh:i===0&&t.laughCooldown>5.2,dash:i===0&&t.dodge>0?{t:.24-t.dodge,x:t.dx*.018,z:t.dy*.022}:null});
+      rig.update({time:s.time,speed,reduced:reducedMotion,quiet,kata,contact:i===0?contacts.player:contacts.enemy,guard:i===0&&t.guard,hurt:(i===0?t.hurt:t.flash)>0,laugh:i===0&&t.laughCooldown>5.2,counterReady:i===0&&t.token,release:i===0?t.release:0,dash:i===0&&t.dodge>0?{t:.24-t.dodge,x:t.dx*.018,z:t.dy*.022}:null});
       const soles=rig.root.children.filter(o=>o.name==='contact-sole');
       soles.forEach((sole,j)=>{
         const shadow=contactShadows[i][j],contact=bootContact(sole);

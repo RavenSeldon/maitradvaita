@@ -33,9 +33,9 @@ export function createDojoContactReadout(){
     if(reset){player=enemy=null;}
     else{
       if(p.hp<previous.hp)player={at:s.time,strength:1,kind:'hit'};
-      else if(s.parries>previous.parries)player={at:s.time,strength:.65,kind:'guard'};
+      else if(s.parries>previous.parries)player={at:s.time,strength:.65,kind:'guard',perfect:true};
       else if(s.event>previous.event&&previous.enemyPhase==='windup'&&e.phase==='recover'&&p.guard&&p.breath<previous.breath-10)
-        player={at:s.time,strength:.85,kind:'guard'};
+        player={at:s.time,strength:.85,kind:'guard',perfect:false};
       if(e.hp<previous.enemyHp)enemy={at:s.time,strength:Math.min(1.1,.7+(previous.enemyHp-e.hp)*.1),kind:'hit'};
     }
     previous={time:s.time,round:s.round,hp:p.hp,enemyHp:e.hp,enemyPhase:e.phase,breath:p.breath,parries:s.parries,event:s.event};

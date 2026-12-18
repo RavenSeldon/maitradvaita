@@ -172,7 +172,10 @@ export function mountDojo(visible,id) {
   function advance(direction={}){if(s.stepped&&s.phase==='playing')for(let i=0;i<6;i++)stepBout(s,1/60,direction);paint();sync(true);}
   function action(name){
     const result=combatInput.request(s,name,input(),name==='guard'&&(guardPointers.size>0||keys.has('k')));
-    if(result==='queued')document.getElementById('announcement').textContent=`${name==='strike'?'Strike':name==='guard'?'Guard':'Dodge'} queued for the end of ${name==='guard'?'the dodge':'recovery'}.`;
+    if(result==='queued'){
+      const label=name==='strike'?'Strike':name==='guard'?'Guard':name==='release'?'Release':'Dodge';
+      document.getElementById('announcement').textContent=`${label} queued for the end of ${name==='guard'?'the dodge':'recovery'}.`;
+    }
     if(s.stepped){advance(input());return;}
     // The live action already mutated the engine; never render the same input twice.
     // A queued/ignored action only needs immediate HUD feedback.

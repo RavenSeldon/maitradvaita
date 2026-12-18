@@ -4,7 +4,7 @@ import { jacketStitchGeometry, bootUpperDetailGeometry, createFoldedSashGeometry
 import { createAnimeHead, poseDojoFace } from './dojo-character.js';
 import { createDojoPalette, createDojoInk } from './dojo-materials.js';
 import { createLimb, createTorso, bootGeometry, palmGeometry, fingerSegmentGeometry } from './dojo-anatomy.js';
-import { createFootwork, createWeightShift, damp, smooth, strikePose, solveKnee, solveArm, readyPose, createDodgeFlow, strikeReturnArc, strikeTorsoReach, createStrideFlow, createClothFlow, strikeWeight, bootPivotOffset, kickChamber, contactLoad, fingerClosure, createStrikeArrival, contactSettle } from './dojo-motion.js';
+import { createFootwork, createWeightShift, damp, smooth, strikePose, solveKnee, solveArm, readyPose, createDodgeFlow, strikeReturnArc, strikeTorsoReach, createStrideFlow, createClothFlow, strikeWeight, bootPivotOffset, kickChamber, contactLoad, fingerClosure, createStrikeArrival, contactSettle, parryDeflect, releaseWave } from './dojo-motion.js';
 
 // Original dojo-only training rig. Shared city avatars and bout rules stay independent.
 // Tailored anime training silhouettes with planted legs; animation uses bout time only.
@@ -209,8 +209,8 @@ export function createDojoFighter(scene, rival=false) {
   let smileBlend=0,dodgeSupport=0;
   const grin=head.getObjectByName('SDZ grin'),quietMouth=head.getObjectByName('quiet mouth'),lowerLip=head.getObjectByName('lower lip plane');
   let headYaw=0,headPitch=.10,headRoll=0,eyeImpact=0;
-  let previousTime=null,hipLoad=0,counterBlend=0,guardBlend=0,evadeSideBlend=0,evadeForwardBlend=0,evadeUpperBlend=0,hurtBlend=0,movingBlend=0,extensionBlend=0,pelvisBlend=0,torsoBlend=0,returnBlend=0,coilBlend=0,kickBlend=0,chamberBlend=0,sashTilt=.12,poseHand=-1,turnSign=1;
-  function update({time=0,speed=0,reduced=false,quiet=reduced,kata=null,dash=null,contact=null,guard=false,hurt=false,laugh=false}){
+  let previousTime=null,hipLoad=0,counterBlend=0,counterReadyBlend=0,releaseGather=0,releaseBurst=0,guardBlend=0,evadeSideBlend=0,evadeForwardBlend=0,evadeUpperBlend=0,hurtBlend=0,movingBlend=0,extensionBlend=0,pelvisBlend=0,torsoBlend=0,returnBlend=0,coilBlend=0,kickBlend=0,chamberBlend=0,sashTilt=.12,poseHand=-1,turnSign=1;
+  function update({time=0,speed=0,reduced=false,quiet=reduced,kata=null,dash=null,contact=null,guard=false,hurt=false,laugh=false,counterReady=false,release=0}){
     const dt=previousTime===null?0:Math.max(0,Math.min(.1,time-previousTime));
     const reset=previousTime===null||time<previousTime;previousTime=time;
     const blend=(v,target,rate=24)=>reset||reduced?target:damp(v,target,dt,rate);
@@ -288,34 +288,42 @@ export function createDojoFighter(scene, rival=false) {
     // progressively takes ownership of the torso instead of stacking a recoil
     // on top of its forward drive. Cloth follows the same load with its own lag.
     const absorption=contactLoad(time,contact,reduced)*(1-counterBlend*.8)*(1-dodgeBlend*.7);
-    const brace=contact?.kind==='guard'?absorption:0;
+    const deflect=parryDeflect(time,contact,reduced)*(1-counterBlend*.85)*(1-dodgeBlend*.7);
+    const brace=contact?.kind==='guard'&&!contact?.perfect?absorption:0;
+    const recoil=contact?.perfect?absorption*.35:absorption;
     const settling=contactSettle(time,contact,reduced)*(1-counterBlend*.8)*(1-dodgeBlend*.7);
+    counterReadyBlend=blend(counterReadyBlend,counterReady&&!kata&&!dash&&!hurt&&!(release>0)?1:0,26);
+    const wave=releaseWave(release,reduced);
+    releaseGather=blend(releaseGather,wave.gather,42);
+    releaseBurst=blend(releaseBurst,wave.burst,38);
+    const releaseScale=1-dodgeBlend*.8;
+    const gather=releaseGather*releaseScale,burst=releaseBurst*releaseScale;
 
     extension=extensionBlend*(1-dodgeBlend*.85);coil=coilBlend*(1-dodgeBlend*.85);kick=kickBlend*(1-dodgeBlend*.85);
     if(reset)poseHand=-1;if(kata)poseHand=kata.hand===1?1:-1;
     const striking=poseHand;turnSign=blend(turnSign,-striking,6);
-    const sign=turnSign,travel=(1-extension)*(1-dodgeBlend)*(1-guardBlend*.85);
-    body.position.set(balance.x+ready.shift-.05*drive*sign+kick*.045+evade.side*hipCarry*.08,hip-drive*.055*(1-hipLoad*.85)-chamber*.025-absorption*.042-settling*.028,balance.z+drive*.16-coil*.055+evade.forward*hipCarry*.055-absorption*.055-settling*.012);
-    body.rotation.y=balance.twist+ready.turn+stride.twist*travel*.45+(coil*.20-drive*.27)*sign;
+    const sign=turnSign,travel=(1-extension)*(1-dodgeBlend)*(1-guardBlend*.85)*(1-burst*.9);
+    body.position.set(balance.x+ready.shift-.05*drive*sign+kick*.045+evade.side*hipCarry*.08,hip-drive*.055*(1-hipLoad*.85)-chamber*.025-recoil*.042-settling*.028-deflect*.020-counterReadyBlend*.022-gather*.065-burst*.055,balance.z+drive*.16-coil*.055+evade.forward*hipCarry*.055-recoil*.055-settling*.012-gather*.04+burst*.10);
+    body.rotation.y=(balance.twist+ready.turn+stride.twist*travel*.45+(coil*.20-drive*.27)*sign+deflect*.22+counterReadyBlend*.08)*(1-burst*.75);
     // The hips stay higher, move over the loaded leg, and hinge forward.
     body.position.x+=Math.cos(body.rotation.y)*dodgeSupport*.075;
     body.position.z-=Math.sin(body.rotation.y)*dodgeSupport*.075;
-    chest.rotation.set(.10+balance.pitch+hipLoad*.32+torso*.07+evadeUpperBlend*.10+evadeForwardBlend*.08+Math.abs(evadeForwardBlend)*.08-hurtBlend*.24-kick*.16-chamber*.035-absorption*.085+settling*.025,(rival?.16:-.20)*(1-torso*.7)+(coil*.30-torso*.38)*sign-balance.twist*.6-stride.twist*travel,balance.roll-evadeSideBlend*.24+ready.shift*.7);
+    chest.rotation.set(.10+balance.pitch+hipLoad*.32+torso*.07+evadeUpperBlend*.10+evadeForwardBlend*.08+Math.abs(evadeForwardBlend)*.08-hurtBlend*.24-kick*.16-chamber*.035-recoil*.085+settling*.025+gather*.10+burst*.11,((rival?.16:-.20)*(1-torso*.7)+(coil*.30-torso*.38)*sign-balance.twist*.6-stride.twist*travel+deflect*.32+counterReadyBlend*.12*(1-guardBlend*.6))*(1-burst*.85),balance.roll-evadeSideBlend*.24+ready.shift*.7);
     // Ribs trail a change of direction; the gaze counters below. The planted
     // feet and authored strike/guard/evade targets keep their existing ownership.
     chest.rotation.y+=turn*.075;chest.rotation.z-=turn*.025;
-    sashTilt=blend(sashTilt,.12+moving*Math.sin(cycle-.6)*.12+extension*.35+balance.pitch*.8,10);
+    sashTilt=blend(sashTilt,.12+moving*Math.sin(cycle-.6)*.12+extension*.35+balance.pitch*.8+burst*.45,10);
     sash.rotation.x=reduced?.12:sashTilt;sash.rotation.z=reduced?0:-balance.roll*.6;
-    const clothPose=clothFlow({time,pitch:balance.pitch*.45+extension*.12+evadeUpperBlend*.10+moving*.035+absorption*.08,turn:-chest.rotation.y*.22,roll:-balance.roll*.3,reduced});
+    const clothPose=clothFlow({time,pitch:balance.pitch*.45+extension*.12+evadeUpperBlend*.10+moving*.035+absorption*.08+burst*.18,turn:-chest.rotation.y*.22,roll:-balance.roll*.3,reduced});
     // The tail trails the existing cloth load, accepting impacts without
     // swinging the attachment point or adding a clock that continues on pause.
-    sashBend=blend(sashBend,reduced?0:clothPose.pitch*1.4+absorption*.28,12);
+    sashBend=blend(sashBend,reduced?0:clothPose.pitch*1.4+absorption*.28+burst*.32,12);
     sashTurn=blend(sashTurn,reduced?0:clothPose.turn*1.8,10);
     sashCloth.pose(sashBend,sashTurn);
     for(const drape of hems){
       const {hem,cloth,side,back}=drape;
       const legFollow=(side<0?stride.right:stride.left)*travel;
-      const pitch=clothPose.pitch+(reduced?0:side*moving*Math.sin(cycle-.65)*.018-legFollow*.45+(back?hipLoad*.60:0));
+      const pitch=clothPose.pitch+(reduced?0:side*moving*Math.sin(cycle-.65)*.018-legFollow*.45+(back?hipLoad*.60+burst*.38:0));
       // Short front panels clear the stepping knee first; longer rear panels
       // follow the hips and take a little longer to fall after a dodge. Lift
       // promptly for clearance, but ease the release instead of hinging every
@@ -341,11 +349,11 @@ export function createDojoFighter(scene, rival=false) {
     // recoil while a guarded contact keeps the chin tucked. Pause uses dt=0.
     const neckLoad=contact?.kind==='hit'?contactLoad(time-.018,contact,reduced):0;
     headYaw=blend(headYaw,-chest.rotation.y*.7-body.rotation.y*.6,34);
-    headPitch=blend(headPitch,.10-hipLoad*.20+torso*.045+Math.max(0,coil)*.035-balance.pitch*.45-evadeForwardBlend*.045-Math.abs(evadeForwardBlend)*.05+absorption*.055-neckLoad*.14,30);
+    headPitch=blend(headPitch,.10-hipLoad*.20+torso*.045+Math.max(0,coil)*.035-balance.pitch*.45-evadeForwardBlend*.045-Math.abs(evadeForwardBlend)*.05+recoil*.055-neckLoad*.14-burst*.04,30);
     headRoll=blend(headRoll,-balance.roll*.35+evadeSideBlend*.065,32);
     head.rotation.set(headPitch,headYaw,headRoll);
     eyeImpact=blend(eyeImpact,contact?.kind==='hit'?absorption:0,42);
-    poseDojoFace(head,{focus:Math.max(guardBlend,extensionBlend*.8,Math.max(0,coilBlend)*.6),hurt:hurtBlend,laugh:smileBlend,gaze:reduced?0:-headYaw*2,impact:reduced?0:eyeImpact});
+    poseDojoFace(head,{focus:Math.max(guardBlend,extensionBlend*.8,Math.max(0,coilBlend)*.6,counterReadyBlend*.75,deflect*.9,burst),hurt:hurtBlend,laugh:smileBlend,gaze:reduced?0:-headYaw*2,impact:reduced?0:eyeImpact});
     for(const arm of arms){const side=arm.side,lead=side===-1,attacking=side===striking;
       // Each hand finishes its own recovery when the next punch changes sides.
       // Sharing one extension value made alternating punches swap arms abruptly.
@@ -360,20 +368,29 @@ export function createDojoFighter(scene, rival=false) {
       const hand=[side*((lead?.16:.13)-guardBlend*.025),(lead?.425:.55)+guardBlend*(lead?.14:.07)+(lead?ready.lead:ready.rear),(lead?.46:.20)-guardBlend*(lead?.12:.025)];
       e[0]-=.14*wind*side;e[2]-=.18*wind;hand[2]-=.22*wind;e[1]+=.18*reach;e[2]+=.24*reach;hand[0]*=1-reach;hand[1]+=.06*reach;hand[2]+=(lead?.32:.43)*reach;
       if(!attacking){hand[1]+=.14*extension*(1-reach);hand[2]-=.03*extension*(1-reach);e[0]-=side*.07*extension*(1-reach);}
-      if(arm.style===1){hand[0]+=(-.03-hand[0])*reach;hand[2]-=.25*reach;e[0]-=.12*reach;e[2]+=.17*reach;}
+      if(arm.style===1){hand[0]+=(-side*.03-hand[0])*reach;hand[2]-=.25*reach;e[0]-=side*.12*reach;e[2]+=.17*reach;}
       hand[0]-=side*arc*.035;hand[1]+=arc*.075;hand[2]-=arc*.045;e[0]-=side*arc*.035;e[1]-=arc*.035;
       // Carry the guard forward with the loaded ribs, rather than folding both
       // hands back above a seated pelvis. Existing evade/counter envelopes own
       // the transition so this releases into the strike without another timer.
       hand[1]+=dodgeBlend*.07;hand[2]+=dodgeBlend*(lead?.045:.02);
       e[2]+=dodgeBlend*.045;e[0]-=side*dodgeBlend*.035;
-      // Guard contact folds the elbows into the ribs before the counter opens.
+      // Early guard folds the elbows into the ribs; perfect guard sweeps the
+      // lead forearm outward in a clean deflection while the rear hand chambers.
       hand[2]-=brace*.055;hand[1]+=brace*.022;e[2]-=brace*.035;
+      if(lead){hand[0]-=deflect*.18;hand[1]+=deflect*.08;hand[2]+=deflect*.09;e[0]-=deflect*.08;}
+      else{hand[2]-=deflect*.08;hand[1]-=deflect*.04;e[2]-=deflect*.06;}
+      if(lead){hand[1]+=counterReadyBlend*.035;hand[2]+=counterReadyBlend*.045;}
+      else{hand[2]-=counterReadyBlend*.035;}
+      // Stillpoint Release: brief inward gather, then double-palm forward push.
+      hand[2]-=gather*.14;e[2]-=gather*.12;
+      hand[0]+=side*burst*.14;hand[1]+=burst*.07;hand[2]+=burst*.34;e[0]+=side*burst*.10;e[2]+=burst*.18;
       const strideReach=(lead?stride.left:stride.right)*travel;
       hand[2]+=strideReach;hand[1]+=(lead?stride.leftLift:stride.rightLift)*travel;
       const strideElbow=(lead?stride.leftElbow:stride.rightElbow)*travel;
       e[2]+=strideElbow*.65;start[2]-=strideElbow*.22;
-      arm.open=blend(arm.open,(lead?(rival?.45:.95):.06)*(1-guardBlend*.75)*(1-reach)*(1-Math.max(0,wind))*(1-dodgeBlend*.55)*(1-brace*.65),34);
+      const openTarget=Math.min(1,Math.max((lead?(rival?.45:.95):.06)*(1-guardBlend*.75)*(1-reach)*(1-Math.max(0,wind))*(1-dodgeBlend*.55)*(1-brace*.65),lead?deflect*.95:0,burst*.95));
+      arm.open=blend(arm.open,openTarget,34);
       for(const [i,finger] of arm.fingers.entries()){
         const pose=fingerClosure(arm.open,i);
         finger.base.rotation.x=pose.base;finger.base.rotation.z=pose.spread;

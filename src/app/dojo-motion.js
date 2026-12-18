@@ -323,3 +323,57 @@ export function contactSettle(time,contact,reduced=false){
   if(age<=0||age>=.52)return 0;
   return Math.max(0,Math.min(1.1,contact.strength))*smooth(age/.11)*(1-smooth((age-.11)/.41));
 }
+
+// A perfect guard redirects force outward instead of collapsing backward.
+// Bounded on bout time, zero at contact/end and disabled under reduced motion.
+export function parryDeflect(time,contact,reduced=false){
+  if(!contact||reduced||contact.kind!=='guard'||!contact.perfect)return 0;
+  const age=time-contact.at;
+  if(age<=0||age>=.42)return 0;
+  const t=age/.05;
+  return t*Math.exp(1-t)*(1-smooth((age-.24)/.18));
+}
+
+// Stillpoint Release: a brief grounded gather followed by an open double-palm
+// push, evaluated strictly from the bout's 0.5 s release countdown.
+export function releaseWave(release,reduced=false){
+  if(reduced||!(release>0)||release>=.5)return {gather:0,burst:0};
+  const elapsed=.5-release;
+  const gather=smooth(elapsed/.035)*(1-smooth((elapsed-.035)/.045));
+  const burst=smooth((elapsed-.04)/.07)*(1-smooth((elapsed-.26)/.24));
+  return {gather,burst};
+}
+
+// Presentation-only player strike cadence: chains lead palm, rear cross, close
+// driving elbow and chambered kick within a live exchange, and elevates earned
+// counters into decisive elbow/kick answers without altering combat timing.
+const COMBO_SEQUENCE=[
+  {stage:0,hand:-1},
+  {stage:0,hand:1},
+  {stage:1,hand:-1},
+  {stage:2,hand:1},
+];
+export function createComboFlow(){
+  let lastTime=0,lastRound=null,lastSlash=0,hadToken=false,attackAt=-99,beat=0,counterBeat=0,activePose=COMBO_SEQUENCE[0];
+  return s=>{
+    const reset=s.time<lastTime||(lastRound!==null&&s.round!==lastRound)||s.phase==='ready';
+    if(reset){attackAt=-99;lastSlash=s.player.slash;beat=0;counterBeat=0;activePose=COMBO_SEQUENCE[0];hadToken=Boolean(s.player.token);}
+    if(s.player.slash>lastSlash){
+      const counter=hadToken&&!s.player.token;
+      if(counter){
+        activePose=counterBeat%2===0?{stage:1,hand:1}:{stage:2,hand:-1};
+        counterBeat++;
+        beat=1;
+      }else{
+        const chained=s.time-attackAt<=1.15;
+        if(!chained)beat=0;
+        activePose=COMBO_SEQUENCE[beat%COMBO_SEQUENCE.length];
+        beat++;
+      }
+      attackAt=s.time-.12;
+    }
+    lastTime=s.time;lastRound=s.round;lastSlash=s.player.slash;hadToken=Boolean(s.player.token);
+    if(s.time-attackAt>=.5)return null;
+    return {stage:activePose.stage,hand:activePose.hand,elapsed:s.time-attackAt,windup:.12,active:.18,recovery:.2};
+  };
+}

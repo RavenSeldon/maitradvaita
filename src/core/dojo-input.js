@@ -18,6 +18,12 @@ export function createDojoInput(){
       if(action==='guard'&&held&&p.dodge>0&&p.dodge<=DOJO_INPUT_WINDOW){
         queued={action,round:s.round,expires:s.time+DOJO_INPUT_WINDOW+1/60};return 'queued';
       }
+      if(action==='release'){
+        const remaining=Math.max(p.cooldown,p.dodge);
+        if(remaining<=0||remaining>DOJO_INPUT_WINDOW||p.charge<3||p.breath<30)return 'ignored';
+        queued={action,direction:{x:0,y:0},round:s.round,expires:s.time+DOJO_INPUT_WINDOW+1/60};
+        return 'queued';
+      }
       if(!['strike','dodge'].includes(action))return 'ignored';
       const v=vowFor(s.vow),remaining=Math.max(p.cooldown,p.dodge);
       const cost=action==='strike'?15:v.dodge;
