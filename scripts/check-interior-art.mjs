@@ -27,7 +27,12 @@ for (const [engine, type] of Object.entries({chromium, webkit})) {
     assert.equal(await page.locator('.guide-clock').count(),0);
     assert.equal(artwork.length,0);
     assert.equal(await page.locator('.fourth-sight').count(),0);
-    await visit('reading');
+    const frontLink = page.locator('.cosmos-intro .author-fourth-sight-link');
+    assert.equal(await frontLink.isVisible(), true);
+    assert.equal(await frontLink.textContent(), 'FKA twigs');
+    assert.equal(await frontLink.getAttribute('href'), '#/reading/fourth-sight');
+    await frontLink.click();
+    await page.locator('#fourth-sight').waitFor();
     const plate = page.locator('.fourth-sight');
     await plate.scrollIntoViewIfNeeded();
     assert.deepEqual(await plate.locator('img').evaluateAll(async images => {

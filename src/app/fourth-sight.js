@@ -1,6 +1,6 @@
 // A reading-room plate, separate from the archive and its records.
 export function fourthSight() {
-  return `<figure class="fourth-sight" lang="en" translate="no">
+  return `<figure class="fourth-sight" id="fourth-sight" tabindex="-1" lang="en" translate="no">
     <figcaption>
       <span class="fourth-edition">SDZ! <i></i> STUDY IV</span>
       <strong>Fourth <em>Sight</em></strong>

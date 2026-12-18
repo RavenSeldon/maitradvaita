@@ -882,3 +882,13 @@ body.still .author-comet-orbit path { animation:none; }
  body[data-screen=cosmos] .author-wheel[data-comet-motion=true][data-comet-in-view=true][data-page-visible=true] .author-comet-orbit path { animation-play-state:running!important; }
  body[data-screen=cosmos] .author-wheel:has(.author-portrait-focus[open]) .author-comet-orbit path { animation-play-state:paused!important; }
 }
+
+/* Visible front-page link for FKA twigs leading to the full Fourth Sight plate inside Reading. */
+.author-fourth-sight-link { color:inherit; text-decoration:none; border-bottom:1px solid #efb7cd88; padding-bottom:1px; }
+.author-fourth-sight-link::after { content:' ↗'; font:400 .58em/1 var(--hud); color:#efb7cd; vertical-align:.18em; }
+.author-fourth-sight-link:hover { color:#fff; border-bottom-color:#efb7cd; text-shadow:0 0 12px #efb7cd55; }
+.author-fourth-sight-link:focus-visible { outline:2px solid #efb7cd; outline-offset:4px; border-radius:2px; }
+@media(forced-colors:active) {
+ .author-fourth-sight-link { color:LinkText; border-bottom-color:LinkText; text-shadow:none; }
+ .author-fourth-sight-link::after { color:LinkText; }
+}

@@ -291,6 +291,10 @@ function render({ focus = false } = {}) {
   if (screen === 'node') dojoView = mountDojo(current, id);
   if (screen === 'node' && id === 'motif-nirvana') main.querySelector('.chamber-page > .breadcrumb')?.insertAdjacentHTML('afterend', nirvanaArrival());
   journey.restore(current, screen, id, layers);
+  if (screen === 'reading' && id === 'fourth-sight') {
+    const plate = main.querySelector('#fourth-sight');
+    if (plate) { plate.focus({ preventScroll: true }); plate.scrollIntoView({ block: 'center', behavior: 'instant' }); }
+  }
   $('#announcement').textContent = `${main.querySelector('h1')?.innerText.replace(/\s+/g, ' ').trim().replace(/[.。]$/, '') || 'Palace view'}.`;
   motion.enter({ animate:!withinSystems });
   heroClock = mountNenoclock(main.querySelector('[data-nenoclock]'));
