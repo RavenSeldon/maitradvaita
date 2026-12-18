@@ -1,3 +1,4 @@
+import { createWetAsphaltMaps } from './crystal-materials.js';
 // ÌLÚ's look, level up (Baracus, 2026-12-10 †). Ben: "until it looks more #ANIME #GTA than just roblox".
 // Everything here is drawn in code; no models, textures or art from any game or anime.
 // What changes the picture most, in order: (1) a post pass: neon bloom at quarter resolution, a filmic tone curve,
@@ -379,17 +380,41 @@ export function createLook(ctx) {
 // (2) createWetStreets: every nearby lamp lays a streak of its colour on the road, pointing at the viewer;
 // (3) createHorizonGlow: city light caught in low haze at the edge of the world, under a still-black sky.
 export function neonEnvironment(THREE, seed = 4711) {
-  const c = document.createElement('canvas'); c.width = 256; c.height = 128; const g = c.getContext('2d'), r = rng(seed);
-  g.fillStyle = '#000000'; g.fillRect(0, 0, 256, 128);
-  const band = g.createLinearGradient(0, 40, 0, 72); band.addColorStop(0, 'rgba(0,0,0,0)'); band.addColorStop(.6, '#3a1640'); band.addColorStop(1, '#120a1c');
-  g.fillStyle = band; g.fillRect(0, 40, 256, 32);
-  const neon = ['#ff3d6e', '#7ef9ff', '#f2c46d', '#c06bff', '#ff2a3a'];
-  for (let i = 0; i < 70; i++) { g.fillStyle = neon[i % neon.length]; g.globalAlpha = .45 + r() * .55; g.fillRect(r() * 256, 46 + r() * 18, 1 + r() * 3, 2 + r() * 8); }
-  g.globalAlpha = 1; g.fillStyle = '#05040a'; g.fillRect(0, 64, 256, 64);
+  const c = document.createElement('canvas'); c.width = 512; c.height = 256; const g = c.getContext('2d'), r = rng(seed);
+  g.fillStyle = '#010104'; g.fillRect(0, 0, 512, 256);
+  const band = g.createLinearGradient(0, 72, 0, 146);
+  band.addColorStop(0, 'rgba(0,0,0,0)');
+  band.addColorStop(.45, '#300b18');
+  band.addColorStop(.78, '#28131d');
+  band.addColorStop(1, '#09070d');
+  g.fillStyle = band; g.fillRect(0, 72, 512, 74);
+  const neon = ['#e8294a', '#f2be6b', '#45d4e8', '#fff0d8', '#c92140', '#d99a4e'];
+  for (let i = 0; i < 120; i++) {
+    g.fillStyle = neon[i % neon.length];
+    g.globalAlpha = .38 + r() * .62;
+    const x = r() * 512, y = 78 + r() * 44;
+    const w = 1.5 + r() * 5, h = 4 + r() * 26;
+    g.fillRect(x, y, w, h);
+  }
+  g.globalAlpha = 1; g.fillStyle = '#040409'; g.fillRect(0, 134, 512, 122);
   const t = new THREE.CanvasTexture(c); t.mapping = THREE.EquirectangularReflectionMapping; t.colorSpace = THREE.SRGBColorSpace; return t;
 }
 export function wetAsphalt(THREE, { map = null, env = null, coarse = false } = {}) {
-  const m = new THREE.MeshStandardMaterial({ color: '#4a5060', map, roughness: coarse ? .42 : .34, metalness: .5, envMap: env, envMapIntensity: 1.1, emissive: '#ffffff', emissiveMap: map, emissiveIntensity: .05 });
+  const wet = createWetAsphaltMaps(THREE, { coarse });
+  const m = new THREE.MeshStandardMaterial({
+    color: '#323745',
+    map,
+    roughness: 0.92,
+    roughnessMap: wet.roughnessMap,
+    bumpMap: wet.bumpMap,
+    bumpScale: 0.035,
+    metalness: 0.36,
+    envMap: env,
+    envMapIntensity: 1.05,
+    emissive: '#ffffff',
+    emissiveMap: map,
+    emissiveIntensity: 0.05,
+  });
   m.userData.ink = true; return m;
 }
 export function createWetStreets({ THREE, scene, camera, lamps, glowTex, coarse = false, reach = 110 }) {

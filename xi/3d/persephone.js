@@ -35,6 +35,7 @@ import { createCityDetail } from './city-detail.js';
 import { mountStepSchool } from './step-school.js';
 import { createStepEffects } from './step-effects.js';
 import { createDojoFloor, createRoofSparrer } from './dojo-floor.js';
+import { createDojoSanctuary, createStairGate } from './crystal-dojo.js';
 import { freshKata, beginKata, advanceKata, currentKata, kataHits, KATA_MOVES } from './light-kata-state.js';
 import { createKataFX } from './light-kata-fx.js';
 import { createPost, createInk, createNightSky, neonEnvironment, wetAsphalt, createWetStreets, createHorizonGlow } from './look.js';
@@ -128,12 +129,16 @@ const towerMat = new THREE.ShaderMaterial({
       if (vNormal.y < 0.5) {
         vec2 p = abs(vNormal.x) > 0.5 ? vWorld.zy : vWorld.xy; p = vec2(p.x / 1.55, (p.y - 3.1) / 3.3);
         vec2 cell = floor(p), f = fract(p);
-        float win = step(.22, f.x) * step(f.x, .78) * step(.3, f.y) * step(f.y, .72) * step(3.5, vWorld.y);
+        float win = step(.18, f.x) * step(f.x, .82) * step(.26, f.y) * step(f.y, .76) * step(3.5, vWorld.y);
+        float mullionV = 1.0 - step(.47, f.x) * step(f.x, .53);
+        float mullionH = 1.0 - step(.50, f.y) * step(f.y, .55);
+        float blinds = 0.78 + 0.22 * smoothstep(.26, .76, f.y);
+        float slats = 1.0 - 0.16 * step(.72, fract(f.y * 14.0)) * step(.52, f.y);
         float h = hash(cell + floor(vSeed * 91.0 + .5));
-        vec3 lit = h > .93 ? vec3(.91,.72,.81) : h > .86 ? vec3(.95,.77,.43) : h > .8 ? vec3(.5,.97,1.0) : vec3(1.0,.9,.7);
-        col += win * step(.66, h) * lit * (0.22 + 0.38 * hash(cell + 3.0));
-        float floorLine = step(.97,fract((vWorld.y - 3.1) / 3.3));
-        col *= 1.0 - floorLine * .35;
+        vec3 lit = h > .94 ? vec3(.88,.26,.38) : h > .86 ? vec3(.96,.74,.42) : h > .81 ? vec3(.42,.82,.92) : vec3(.98,.82,.56);
+        col += win * mullionV * mullionH * blinds * slats * step(.62, h) * lit * (0.24 + 0.42 * hash(cell + 3.0));
+        float floorLine = step(.96, fract((vWorld.y - 3.1) / 3.3));
+        col *= 1.0 - floorLine * .38;
       } else {
         col = vec3(.06,.05,.13) + 0.05 * step(.92, fract(vWorld.x * .5)) + 0.05 * step(.92, fract(vWorld.z * .5));
       }
@@ -206,13 +211,14 @@ const dojoB = city.buildings.find(b => b.roof === 'dojo'), dojoTop = dojoB.h * H
 const dojo = new THREE.Group(); dojo.position.set((dojoB.x0 + dojoB.x1) / 2 * S, dojoTop + .05, (dojoB.y0 + dojoB.y1) / 2 * S); scene.add(dojo);
 {
   dojo.add(createDojoFloor(THREE));
+  dojo.add(createDojoSanctuary(THREE));
   const ember = new THREE.Mesh(new THREE.RingGeometry(5.2, 5.6, 32, 1, 0, 1.2), new THREE.MeshBasicMaterial({ color: '#e5a181', side: THREE.DoubleSide })); ember.rotation.x = -Math.PI / 2; dojo.add(ember); dojo.userData.ember = ember;
   const mint = new THREE.Mesh(new THREE.RingGeometry(5.2, 5.6, 32, 1, Math.PI, .7), new THREE.MeshBasicMaterial({ color: '#9fc8bb', side: THREE.DoubleSide })); mint.rotation.x = -Math.PI / 2; dojo.add(mint); dojo.userData.mint = mint;
   dojo.userData.fighters = ['ember', 'ivory'].map(stance => { const figure = createRoofSparrer(THREE, stance); dojo.add(figure); return figure; });
   const lbl = signSprite('STILLPOINT DOJO', '#e8e3d6'); lbl.position.y = 7; lbl.scale.multiplyScalar(.55); dojo.add(lbl);
 }
 const stair = new THREE.Group(); stair.position.set(city.dojo.x * S, 0, city.dojo.y * S); scene.add(stair);
-{ const col = new THREE.Mesh(new THREE.CylinderGeometry(.9, .9, 7, 16, 1, true), new THREE.MeshBasicMaterial({ color: '#e5a181', transparent: true, opacity: .25, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, depthWrite: false })); col.position.y = 3.5; stair.add(col); const s = signSprite('ROOF ↑', '#e8e3d6'); s.position.y = 3; s.scale.multiplyScalar(.6); stair.add(s); }
+{ stair.add(createStairGate(THREE)); const s = signSprite('ROOF ↑', '#e8e3d6'); s.position.y = 3.9; s.scale.multiplyScalar(.55); stair.add(s); }
 
 // ── Threads: their project sigils, floating and turning.
 const works = Object.fromEntries(city.threads.map(t => [t.id, { title: t.id.replace(/-/g, ' '), summary: '' }]));
@@ -235,7 +241,7 @@ const threadObjs = city.threads.map(t => {
 const hero = createHero({ THREE, scene, flowingTravel: true }), P = hero.root, combatFacing = createCombatFacing();
 const stepEffects = createStepEffects({ THREE, scene, glowTex, reduced });
 const kataFX = createKataFX({ THREE, scene, reduced });
-const auraLight = new THREE.PointLight('#e9b9ce', 30, 9, 2); auraLight.position.y = 1.4; P.add(auraLight);
+const auraLight = new THREE.PointLight('#e6c294', 4, 8.5, 2); auraLight.position.set(0, 1.9, 0.55); P.add(auraLight);
 
 // Her aura: particles rising in three colours.
 const AURA_N = coarse ? 110 : 180;
@@ -271,7 +277,7 @@ for (let i = 0; i < WALK_N; i++) { const w = {}; placeWalker(w); walkers.push(w)
 
 const lights = new Float32Array(CAR_N * 4 * 3), lightCol = new Float32Array(CAR_N * 4 * 3);
 const lightGeo = new THREE.BufferGeometry(); lightGeo.setAttribute('position', new THREE.BufferAttribute(lights, 3)); lightGeo.setAttribute('color', new THREE.BufferAttribute(lightCol, 3));
-const carLights = new THREE.Points(lightGeo, new THREE.PointsMaterial({ size: 1.6, map: glowTex, vertexColors: true, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false })); carLights.frustumCulled = false; scene.add(carLights);
+const carLights = new THREE.Points(lightGeo, new THREE.PointsMaterial({ size: 0.42, opacity: 0.48, map: glowTex, vertexColors: true, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false })); carLights.frustumCulled = false; scene.add(carLights);
 const laneFor = (k, axis, dir) => (k * PITCH + (axis === 'x' ? (dir > 0 ? 1.5 : .5) : (dir > 0 ? .5 : 1.5))) * U;
 const cars = [];
 function placeCar(c, near) {
@@ -880,7 +886,7 @@ function animate(dt) {
   cityDetail.update({ time: clock, dt, player: me });
   { const d = moveDir() || { x: Math.sin(me.yaw), z: Math.cos(me.yaw) }, n = Math.hypot(d.x, d.z)||1; stepEffects.update({ dt, player: me, floor: roofAt(me.x,me.z), training: school?.active && school.state.course!=='light' && !school.state.finished && !paused, aim: { x:d.x/n, z:d.z/n }, blocked: blockedAt, reach: (flare>0?19:13)*(me.chainT>0&&me.chain===2?1.35:1) }); }
   const pulse = 1 + Math.sin(phase * 3) * .15;
-  auraLight.intensity = (flare > 0 ? 50 : 1 + progress.ase * .05) * pulse; auraLight.color.set(flare > 0 ? '#f2c46d' : dash?.red ? '#ff2a3a' : '#e9b9ce');
+  auraLight.intensity = (flare > 0 ? 38 : 0.9 + progress.ase * .04) * pulse; auraLight.color.set(flare > 0 ? '#f2c46d' : dash?.red ? '#ff2a3a' : '#e6c294');
   // Aura particles spiral up from her feet.
   const level = flare > 0 ? 1.6 : .06 + progress.ase / 200;
   for (let i = 0; i < AURA_N; i++) {

@@ -1,3 +1,4 @@
+import { createCrystalMaterials, createWetAsphaltMaps } from './3d/crystal-materials.js';
 import { createStreetSurfaces, createNightSigns, createStreetBanners } from './street-surfaces.js';
 import { createHero } from './3d/hero.js';
 import { createNightSky, createPost, neonEnvironment } from './3d/look.js';
@@ -26,7 +27,15 @@ export function createThirdPerson({ canvas, city, reduced, coarse, onLost, decor
   const rim = new THREE.DirectionalLight('#ee2446', .75); rim.position.set(20, 12, 20); scene.add(rim);
   const surfaces = createStreetSurfaces(THREE);
   const reflection = neonEnvironment(THREE);
-  surfaces.road.envMap = reflection; surfaces.road.envMapIntensity = .6;
+  const wetRoad = createWetAsphaltMaps(THREE, { coarse });
+  surfaces.road.envMap = reflection;
+  surfaces.road.envMapIntensity = 0.95;
+  surfaces.road.roughness = 0.92;
+  surfaces.road.roughnessMap = wetRoad.roughnessMap;
+  surfaces.road.bumpMap = wetRoad.bumpMap;
+  surfaces.road.bumpScale = 0.03;
+  surfaces.road.metalness = 0.36;
+  const crystal = createCrystalMaterials(THREE, { coarse });
   const mat = (color, metalness = .12) => new THREE.MeshStandardMaterial({ color, roughness: .65, metalness });
   const glow = color => new THREE.MeshBasicMaterial({ color, toneMapped: false });
   const cube = new THREE.BoxGeometry(1, 1, 1), sphere = new THREE.SphereGeometry(1, 10, 8);
@@ -57,6 +66,27 @@ export function createThirdPerson({ canvas, city, reduced, coarse, onLost, decor
     const mesh = new THREE.Mesh(cube, material); mesh.position.set(x, y, z); mesh.scale.set(w, h, d); parent.add(mesh); return mesh;
   }
   const ground = box(scene, surfaces.road, N * TILE * S / 2, -.12, N * TILE * S / 2, 220, .2, 220);
+  {
+    const midX = (N / 2) * TILE * S;
+    const archDefs = [
+      { z: (N - 15) * TILE * S, y: 6.4, main: 'ÌLÚ · 不二 · 24H', sub: 'THE LONG STREET · NIGHT MARKET', glow: '#e8294a' },
+      { z: (N - 27) * TILE * S, y: 6.6, main: '如實 · ỌJÀ NIGHT', sub: 'NON-DUAL DISTRICT · OPEN', glow: '#f2be6b' },
+    ];
+    for (const a of archDefs) {
+      const m = crystal.makeArchSign(a.main, a.sub, a.glow);
+      const sign = new THREE.Mesh(new THREE.PlaneGeometry(8.2, 2.05), m);
+      sign.position.set(midX, a.y, a.z);
+      scene.add(sign);
+      const bar = new THREE.Mesh(new THREE.BoxGeometry(10.6, 0.14, 0.14), new THREE.MeshStandardMaterial({ color: '#1b1d26', roughness: 0.45, metalness: 0.72 }));
+      bar.position.set(midX, a.y + 1.12, a.z);
+      scene.add(bar);
+    }
+    const holoMat = crystal.makeConstellationHolo();
+    const holo = new THREE.Mesh(new THREE.PlaneGeometry(6.8, 10.6), holoMat);
+    holo.position.set(midX - 7.8, 12.2, (N - 22) * TILE * S);
+    holo.rotation.y = 0.28;
+    scene.add(holo);
+  }
   for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
     const tile = city.tiles[y * N + x];
     if (tile === T.ROAD || tile === T.BUILD) continue;
