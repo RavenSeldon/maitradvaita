@@ -26,7 +26,20 @@ for (const [engine, type] of Object.entries({chromium, webkit})) {
     await visit('');
     assert.equal(await page.locator('.guide-clock').count(),0);
     assert.equal(artwork.length,0);
+    assert.equal(await page.locator('.fourth-sight').count(),0);
     await visit('reading');
+    const plate = page.locator('.fourth-sight');
+    await plate.scrollIntoViewIfNeeded();
+    assert.deepEqual(await plate.locator('img').evaluateAll(async images => {
+      await Promise.all(images.map(image => image.decode()));
+      return images.map(image => image.alt);
+    }), ['Death D. Kidd','Tserri','Chrollo Lucifer']);
+    assert(await page.evaluate(() => {
+      const seconds = time => time.split(':').reduce((sum, n) => sum * 60 + Number(n), 0);
+      const now = seconds(document.querySelector('.nenoclock-interior time').textContent);
+      const ahead = seconds(document.querySelector('.fourth-sight [data-ahead]').textContent);
+      return (ahead - now + 86400) % 86400 === 10;
+    }));
     const dial = page.locator('.guide-clock');
     const checkZone = async (label, index) => {
       assert.equal(await dial.locator('span').textContent(), label);

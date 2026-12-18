@@ -41,6 +41,7 @@ const zoneLabels = ['Local', 'Lagos', 'UTC'];
 export function mountNenoclock(root) {
   if (!root) return { destroy() {} };
   const lifetime = new AbortController();
+  const ahead = root.closest('.inner-time')?.querySelector('[data-ahead]');
   const cells = [...root.querySelectorAll('[data-clock-zone]')];
   const mirrors = [...(root.closest('.author-neon')?.querySelectorAll('[data-clock-mirror]') || [])];
   const dial = root.closest('main')?.querySelector('.guide-clock');
@@ -66,7 +67,10 @@ export function mountNenoclock(root) {
   const zone = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
   function paint() {
     // Interior reads the current device zone; home clock keeps its established markup and behavior.
-    const readings=clockReadings(new Date(), (dial || hasOffsets)?(Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC'):zone, hasOffsets);
+    const now = new Date();
+    const local = dial || hasOffsets ? (Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC') : zone;
+    const readings = clockReadings(now, local, hasOffsets);
+    if (ahead) ahead.textContent = formatter(local).time.format(now.getTime() + 10_000);
     cells.forEach((cell, i) => {
       const reading = readings[i];
       const time = cell.querySelector('time');
@@ -90,6 +94,7 @@ export function mountNenoclock(root) {
   // One timer serves the full clock and its compact mobile reading. Observer
   // callbacks can contain only changed entries, so retain each target's state.
   const targets=new Map([root,...mirrors].map(target=>[target,false]));
+  if (ahead) targets.set(ahead, false);
   const observer = new IntersectionObserver(entries => {
     for(const entry of entries)targets.set(entry.target,entry.isIntersecting);
     visible=[...targets.values()].some(Boolean);sync();

@@ -156,3 +156,43 @@ body:not([data-screen=cosmos]) #main {
   #main .archive-actions button { font-size:12px; }
   #main .archive-actions .inner-enter { padding-inline:8px; }
 }
+
+/* Fourth Sight. Keep the plate local to the Reading Room, including its type. */
+#main .fourth-sight {
+  margin:0; display:grid; grid-template-columns: 40% 60%; align-items:center;
+  background:radial-gradient(ellipse at 70% 76%,#84233e80,transparent 39%),
+    linear-gradient(115deg,#170e19,#0a0911 53%,#170d16);
+  border-bottom:1px solid #b8905a; color:#fff1d8; overflow:hidden;
+}
+.fourth-sight figcaption { display:grid; gap:12px; padding:24px clamp(18px,3vw,46px); }
+.fourth-edition,.fourth-dedication,.fourth-reading { font:10px/1.5 var(--hud); letter-spacing:.13em; color:#efcc94; }
+.fourth-edition { display:flex; align-items:center; gap:12px; }
+.fourth-edition i { width:32px; height:1px; background:#cb9158; }
+.fourth-sight figcaption strong { font:400 clamp(34px,4vw,62px)/1 Georgia,serif; letter-spacing:-.045em; }
+.fourth-sight figcaption em { color:#efb7cd; }
+.fourth-verse { color:#f1e1de; font:italic 17px/1.32 Georgia,serif; }
+.fourth-dedication { color:#d1bfd9; letter-spacing:.045em; }
+.fourth-portraits {
+  position:relative; width:100%; max-width:630px; justify-self:center;
+  aspect-ratio:520 / 240; isolation:isolate;
+  background:radial-gradient(ellipse 30% 75% at 50% 50%,#e9946466,transparent);
+}
+.fourth-portraits svg { position:absolute; width:100%; inset:0; stroke-width:.8; }
+.fourth-portraits img { position:absolute; bottom:6%; width:32%; height:74%; object-fit:contain; object-position:center bottom; }
+.fourth-portraits img:first-of-type { left:4%; }
+.fourth-portraits img:last-of-type { right:4%; }
+.fourth-portraits img:nth-of-type(2) { width:46%; left:27%; bottom:0; height:94%; z-index:1; }
+.fourth-reading {
+  position:absolute; z-index:2; bottom:0; left:50%; transform:translateX(-50%); white-space:nowrap;
+  background:#110b13; padding:6px 20px; border-top:1px solid #e6b374;
+  clip-path:polygon(12px 0,calc(100% - 12px) 0,100% 100%,0 100%);
+}
+.fourth-reading b { font-variant-numeric:tabular-nums; color:#fff7e1; }
+@media(max-width:720px) {
+  #main .fourth-sight { grid-template-columns:1fr; background:radial-gradient(ellipse at 50% 80%,#62223a,#100b15 65%); }
+  .fourth-sight figcaption { text-align:center; gap:7px; padding:18px 8px 10px; }
+  .fourth-edition { justify-content:center; }
+  .fourth-verse br { display:none; }
+  .fourth-verse { font-size:15px; }
+  .fourth-reading { font-size:9px; padding:3px 16px; }
+}
