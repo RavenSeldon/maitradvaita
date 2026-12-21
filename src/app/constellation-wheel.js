@@ -7,23 +7,33 @@ export function mountConstellationWheel(root) {
   const all = [...track.querySelectorAll('.author-star')];
   const author = all.find(figure => figure.classList.contains('author-star-central'));
   const slides = [author, ...all.filter(figure => figure !== author)];
-  function loadImage(image,priority='low'){
-    if(!image.hasAttribute('src')&&image.dataset.portraitSrc){
-      image.loading='eager';image.fetchPriority=priority;image.src=image.dataset.portraitSrc;
+  // Request each face once as it approaches the visible arc or thumbnail strip.
+  // Keep the loading cue in place until the browser can paint the decoded pixels.
+  function loadPortrait(frame, priority = 'low', source) {
+    const image = frame.querySelector('img');
+    const src = source || image.dataset.portraitSrc || image.getAttribute('src');
+    if (frame.dataset.portraitState && image.getAttribute('src') === src) return image;
+    const status = frame.querySelector('.portrait-focus-state');
+    function setState(state) {
+      frame.dataset.portraitState = state;
+      frame.setAttribute('aria-busy', String(state === 'loading'));
+      if (status) status.textContent = state === 'loading' ? 'Loading portrait…' : state === 'error' ? 'Portrait unavailable. Choose another star.' : '';
     }
-  }
-  for(const slide of slides){
-    const image=slide.querySelector('img');
-    const settled=()=>{slide.dataset.portraitState=image.naturalWidth?'ready':'error';slide.setAttribute('aria-busy','false');};
-    image.addEventListener('load',settled,options);image.addEventListener('error',settled,options);
-    if(image.complete&&image.naturalWidth)settled();
-  }
-  function loadSlide(slide,priority='low'){
-    const image=slide.querySelector('img');
-    const settled=image.hasAttribute('src')&&image.complete;
-    slide.dataset.portraitState=settled?(image.naturalWidth?'ready':'error'):'loading';
-    slide.setAttribute('aria-busy',String(!settled));
-    loadImage(image,priority);
+    setState('loading');
+    image.loading = 'eager';
+    image.fetchPriority = priority;
+    if (image.getAttribute('src') !== src) image.src = src;
+    const settle = () => {
+      // The detail view reuses its image during rapid changes of selection.
+      if (lifetime.signal.aborted || image.getAttribute('src') !== src || !image.complete) return;
+      setState(image.naturalWidth ? 'ready' : 'error');
+    };
+    if (image.decode) image.decode().then(settle, settle);
+    else if (image.complete) settle();
+    else {
+      image.addEventListener('load', settle, { ...options, once: true });
+      image.addEventListener('error', settle, { ...options, once: true });
+    }
     return image;
   }
   const names = slides.map(slide => slide === author ? 'Itachi · Author' : slide.querySelector('figcaption strong').textContent.trim().replace(/ · Author lore$/, ''));
@@ -45,7 +55,7 @@ export function mountConstellationWheel(root) {
   motionButton.addEventListener('click',()=>{
     if(document.body.dataset.screen==='cosmos'){
       root.dataset.cometMotion=String(root.dataset.cometMotion!=='true');syncMotion();
-    }else root.closest('.author-neon').querySelector('[data-dojo-still]').click();
+    }else document.getElementById('still')?.click();
   },options);
   document.addEventListener('palace-still-change',syncMotion,options);
   reducedMotion.addEventListener('change',syncMotion,options);syncMotion();
@@ -55,14 +65,6 @@ export function mountConstellationWheel(root) {
   focus.innerHTML=`<div class="portrait-focus-shell"><header><span>BEN.MD · CONSTELLATION <span class="portrait-focus-count"></span></span><button type="button" data-portrait-close aria-label="Close portrait detail">×</button></header><figure><div class="portrait-focus-art"><img alt="" draggable="false"><span class="portrait-focus-state" role="status"></span></div><figcaption aria-live="polite" aria-atomic="true"></figcaption></figure><p class="portrait-focus-hint">Swipe or drag to explore <span aria-hidden="true">← →</span></p><nav aria-label="Browse full-size portraits"><button type="button" data-portrait-step="-1" aria-label="Previous full-size portrait">←</button><div class="portrait-focus-strip" role="group" aria-label="Choose a portrait"></div><button type="button" data-portrait-step="1" aria-label="Next full-size portrait">→</button></nav></div>`;
   root.append(focus);
   const art=focus.querySelector('.portrait-focus-art');
-  const focusImage=art.querySelector('img'),focusState=art.querySelector('.portrait-focus-state');
-  function setFocusState(state){
-    art.dataset.portraitState=state;art.setAttribute('aria-busy',String(state==='loading'));
-    focusState.textContent=state==='loading'?'Loading portrait…':state==='error'?'Portrait unavailable. Choose another star.':'';
-  }
-  function settleFocusImage(){setFocusState(focusImage.naturalWidth?'ready':'error');}
-  focusImage.addEventListener('load',settleFocusImage,options);
-  focusImage.addEventListener('error',settleFocusImage,options);
   const portraitPointers=new Set();let portraitGesture=null;
   function resetPortraitGesture(){
     const prior=portraitGesture;portraitGesture=null;
@@ -108,12 +110,11 @@ export function mountConstellationWheel(root) {
     const image=slide.querySelector('img').cloneNode();image.alt='';image.draggable=false;image.width=44;image.height=44;image.loading='lazy';image.removeAttribute('fetchpriority');
     button.append(image);strip.append(button);return button;
   });
-  const thumbObserver=new IntersectionObserver(entries=>{for(const entry of entries)if(entry.isIntersecting){loadImage(entry.target);thumbObserver.unobserve(entry.target);}}, {root:strip,rootMargin:'0px 100px'});
-  thumbnails.forEach(button=>thumbObserver.observe(button.querySelector('img')));
+  const thumbObserver=new IntersectionObserver(entries=>{for(const entry of entries)if(entry.isIntersecting){loadPortrait(entry.target);thumbObserver.unobserve(entry.target);}}, {root:strip,rootMargin:'0px 100px'});
+  thumbnails.forEach(button=>thumbObserver.observe(button));
   function refreshFocus(){
-    const source=loadSlide(slides[index],'high'),img=focus.querySelector('img');
-    if(img.src!==source.src){setFocusState('loading');img.src=source.src;}
-    if(img.complete)settleFocusImage();
+    const source=loadPortrait(slides[index],'high'),img=loadPortrait(art,'high',source.src);
+    img.width=Number(source.getAttribute('width'));img.height=Number(source.getAttribute('height'));
     img.alt=source.alt;focus.dataset.cutout=String(slides[index].hasAttribute('data-portrait-cutout'));
     focus.dataset.framing=slides[index].classList.contains('author-star-beyond-netero')?'wide':slides[index].classList.contains('author-star-chrollo')?'chrollo':'portrait';
     focus.querySelector('figcaption').textContent=slides[index].querySelector('figcaption strong').textContent;
@@ -164,7 +165,7 @@ export function mountConstellationWheel(root) {
       const angle = offset * Math.PI * 2 / 11, distance = Math.abs(offset);
       const shown = distance < (mobile.matches ? 1.65 : 2.65);
       // Preload beyond the visible arc so dragging has the next face ready.
-      if(distance<=(mobile.matches?2:3))loadSlide(slide,distance<.5?'high':'low');
+      if(distance<=(mobile.matches?2:3))loadPortrait(slide,distance<.5?'high':'low');
       slide.style.setProperty('--orbit-x', `${Math.sin(angle) * width * (mobile.matches ? 1.25 : .40)}px`);
       slide.style.setProperty('--orbit-y', `${(1 - Math.cos(angle)) * (mobile.matches ? 14 : -55)}px`);
       slide.style.setProperty('--orbit-scale', Math.max(.40, 1 - distance * (mobile.matches ? .30 : .19)));

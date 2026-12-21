@@ -25,9 +25,9 @@ export function fourthSight() {
           <path d="M0-116l6 10-6 10-6-10z" fill="#ca385c"/>
         </g>
       </svg>
-      <img loading="lazy" decoding="async" src="./public/artwork/death-kidd-constellation.webp" alt="Death D. Kidd">
-      <img loading="lazy" decoding="async" src="./public/artwork/tserri-constellation-clean-v2.webp" alt="Tserri">
-      <img loading="lazy" decoding="async" src="./public/artwork/chrollo-constellation.webp" alt="Chrollo Lucifer">
+      <img loading="lazy" decoding="async" src="./public/artwork/death-kidd-constellation.webp" width="769" height="960" alt="Death D. Kidd">
+      <img loading="lazy" decoding="async" src="./public/artwork/tserri-constellation-clean-v2.webp" width="1122" height="1402" alt="Tserri">
+      <img loading="lazy" decoding="async" src="./public/artwork/chrollo-constellation.webp" width="1254" height="1254" alt="Chrollo Lucifer">
       <span class="fourth-reading">LOCAL +10s &nbsp; <b data-ahead aria-live="off">—:—:—</b></span>
     </div>
   </figure>`;

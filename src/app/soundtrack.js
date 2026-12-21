@@ -64,6 +64,8 @@ export function createSoundtrack(manifest, {
   async function play(handoff = false) {
     if (!tracks.length) return;
     clearRest(); setup();
+    // A failed media resource stays in error until its source is loaded again.
+    if (audio.error) load();
     const token = ++request;
     state.error = ''; state.pending = true; reflect();
     try {
@@ -111,7 +113,7 @@ export function mountSoundtrack(manifest) {
   const player = createSoundtrack({...manifest,tracks:initial}, { storage, createAudio: () => { const audio = document.createElement('audio'); audio.id = 'palace-audio'; audio.hidden = true; document.body.append(audio); return audio; } });
   document.addEventListener('palace-room-audio', () => player.pause());
   const $ = id => document.getElementById(id);
-  const panel = $('music-panel'), toggle = $('music-toggle'), choices = $('music-tracks');
+  const panel = $('music-panel'), open = $('music-open'), toggle = $('music-toggle'), choices = $('music-tracks');
   function addOption(track) {
     const i = choices.options.length;
     const option = document.createElement('option'); option.value = i; option.textContent = `${String(i + 1).padStart(2, '0')} · ${track.title}`; choices.append(option);
@@ -145,7 +147,7 @@ export function mountSoundtrack(manifest) {
     $('music-volume').value = String(Math.round(s.volume * 100));
     $('music-volume-output').textContent = `${Math.round(s.volume * 100)}%`;
     choices.value = String(s.index);
-    if (s.error) panel.hidden = false;
+    if (s.error) { panel.hidden = false; open.setAttribute('aria-expanded', 'true'); }
   });
   toggle.addEventListener('click', player.toggle);
   $('music-panel-toggle').addEventListener('click', player.toggle);
@@ -153,7 +155,6 @@ export function mountSoundtrack(manifest) {
   $('music-prev').addEventListener('click', player.previous);
   choices.addEventListener('change', e => player.select(Number(e.target.value)));
   $('music-volume').addEventListener('input', e => player.setVolume(Number(e.target.value) / 100));
-  const open = $('music-open');
   open.addEventListener('click', () => { panel.hidden = !panel.hidden; open.setAttribute('aria-expanded', String(!panel.hidden)); });
   function close() { panel.hidden = true; open.setAttribute('aria-expanded', 'false'); }
   $('music-close').addEventListener('click', () => { close(); open.focus(); });

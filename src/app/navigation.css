@@ -16,7 +16,26 @@
 .masthead nav > a::after { content: ''; position: absolute; left: 10%; right: 10%; bottom: 8px; height: 1px; background: linear-gradient(90deg, transparent, #d8bf8c, transparent); opacity: 0; transform: scaleX(.4); transition: opacity .3s, transform .3s; }
 .masthead nav > a:is(:hover, :focus-visible)::after { opacity: .8; transform: none; }
 .masthead nav > a:is(:hover, :focus-visible) { color: #f3e8cf; }
-.brand-star { text-shadow: 0 0 18px #d8bf8c55; }
+.brand-star { flex: none; filter: drop-shadow(0 0 9px #d8bf8c55); }
+#cosmos-title { scroll-margin-top: 3rem; }
+.ribbon-symbol svg, .tongue-coordinate svg, #project-explorer summary svg,
+.star-orb svg, .archive-emblem svg, .realm-emblem svg, .system-vacancy svg { vertical-align: -.14em; }
+#project-explorer summary .open-room, .realm-ribbon .open-room {
+  display: inline-flex; align-items: center; gap: 5px; color: #c9aabe;
+  opacity: 1; font: 10px/1.3 var(--sans); white-space: nowrap;
+}
+.realm-heading .ariela-dedication, .system-vacancy .ariela-dedication {
+  margin: 10px 0 14px; color: var(--realm); font: italic 400 clamp(23px, 2.25vw, 32px)/1.3 var(--serif);
+}
+.ariela-dedication span { display: inline-block; color: #d8c5b3; font: 12px/1.5 var(--sans); }
+@media (max-width: 800px) {
+  .system-theater:has(.ariela-dedication) { height: auto; max-height: none; }
+  .system-vacancy:has(.ariela-dedication) { padding: 24px 0; }
+}
+.open-room::before { content: ''; width: 6px; height: 6px; border: 1px solid currentColor; border-radius: 50%; }
+@media (max-width: 1380px) {
+  .realm-ribbon .open-room { font-size: 0; gap: 0; }
+}
 
 /* Search and music share the orbit's glass edge. */
 #search-open, .music-controls { border: 1px solid transparent; border-radius: 999px; background: linear-gradient(var(--orbit-glass), var(--orbit-glass)) padding-box, var(--orbit-edge) border-box; }

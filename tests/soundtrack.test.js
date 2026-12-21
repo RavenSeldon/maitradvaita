@@ -5,8 +5,10 @@ import { createSoundtrack } from '../src/app/soundtrack.js';
 class FakeAudio extends EventTarget {
   paused = true; currentTime = 0; duration = 90; volume = 1;
   playCalls = 0; reject = false; deferred = null;
+  set src(value) { this.currentSrc = value; this.error = null; }
   async play() {
     this.playCalls++;
+    if (this.error) throw new Error('NotSupportedError');
     if (this.reject) throw new Error('NotAllowedError');
     this.paused = false;
     if (this.deferred) await this.deferred;
@@ -35,6 +37,20 @@ test('play, gain and track navigation reuse one element; pause remains idle', as
 test('a rejected play does not claim that sound is playing', async () => {
   const f = fixture(); f.audio.reject = true; await f.player.play();
   assert.equal(f.player.snapshot().playing, false); assert.equal(f.player.snapshot().pending, false); assert.match(f.player.snapshot().error, /did not start/);
+});
+test('retry reloads a failed media resource without switching tracks', async () => {
+  const f = fixture();
+  const start = f.player.play();
+  const source = f.audio.currentSrc;
+  f.audio.error = { code: 4 };
+  f.audio.dispatchEvent(new Event('error'));
+  await start;
+  assert.match(f.player.snapshot().error, /could not be loaded/);
+  await f.player.toggle();
+  assert.equal(f.audio.currentSrc, source);
+  assert.equal(f.created(), 1);
+  assert.equal(f.player.snapshot().playing, true);
+  assert.equal(f.player.snapshot().error, '');
 });
 test('pause during a pending play invalidates the late result', async () => {
   const f = fixture(); let resolve; f.audio.deferred = new Promise(r => { resolve = r; });

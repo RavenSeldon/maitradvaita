@@ -1,18 +1,19 @@
+import { realmSymbol } from './nav-glyphs.js?v=midnight-20261221';
 import { recordHref, resolveRoomRoute } from '../core/room-routes.js';
-import { mountConstellationWheel } from './constellation-wheel.js?v=astral-20261214';
+import { mountConstellationWheel } from './constellation-wheel.js?v=midnight-20261221';
 import { mountNenoclock } from './nenoclock.js';
-import { authorNeon } from './author-neon.js?v=astral-20261214';
+import { authorNeon } from './author-neon.js?v=midnight-20261221';
 import { buildGraph, view, nodeDate, relTier } from '../core/graph.js';
 import { realms, realmWorks, realmFor } from './realms.js';
 import { drawPalace, drawRealm, ornament } from './sky.js';
-import { mountSoundtrack } from './soundtrack.js';
-import { mountWorkspace, syncWorkspace } from './workspace.js';
+import { mountSoundtrack } from './soundtrack.js?v=midnight-20261221';
+import { mountWorkspace, syncWorkspace } from './workspace.js?v=midnight-20261221';
 import { strataPage, mountStrata } from './strata.js';
-import { systemsPage, mountSystems } from './systems.js';
-import { readingPage, mountReading } from './reading.js';
+import { systemsPage, mountSystems, realmDedication } from './systems.js?v=midnight-20261221';
+import { readingPage, mountReading } from './reading.js?v=midnight-20261221';
 import { relationRegister, registerChip, standingNote } from './register.js';
 import { mountI18n, tr, setLanguage, setLens, language, languages, learningLens, onLanguageChange } from './i18n.js';
-import { tonguesPage, tongueLine, wordsFor } from './tongues.js';
+import { tonguesPage, tongueLine, wordsFor } from './tongues.js?v=midnight-20261221';
 import { projectDoor } from './project-doors.js';
 import { sigilIcon } from './project-sigils.js';
 import { mountMotion } from './motion.js';
@@ -26,7 +27,7 @@ import { loreReferences } from './lore-references.js';
 import { encounterPage, mountEncounter } from './encounter.js';
 import { councilPage, mountCouncil, arielaLight, nirvanaArrival } from './council.js';
 import { expansionsPage } from './expansions.js';
-import { openThreshold } from './threshold.js?v=astral-20261214';
+import { openThreshold } from './threshold.js?v=midnight-20261221';
 import { afterHours, nightDoors } from './after-hours.js';
 import { dojoPage, mountDojo } from './dojo.js';
 import { dojoFor } from '../core/dojo.js';
@@ -45,6 +46,17 @@ document.addEventListener('click', e => { if (e.target.closest('[data-threshold-
 const motion = mountMotion(main);
 const layers = new Set(['record', 'relation', 'interpretation', 'myth']);
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+// Let the browser schedule offscreen artwork. The portrait wheel owns its own decoder.
+const lazyArt = '.author-dojo-door img, .fourth-portraits img, .dojo-influences img';
+async function revealArt({ target }) {
+  if (!(target instanceof HTMLImageElement) || !target.matches(lazyArt)) return;
+  if (target.naturalWidth && target.decode) {
+    try { await target.decode(); } catch { /* Leave the native fallback visible. */ }
+  }
+  target.dataset.revealed = '';
+}
+document.addEventListener('load', revealArt, true);
+document.addEventListener('error', revealArt, true);
 let heroClock, heroWheel;
 let data, graph, current, strataView, systemsView, chamberFigure, ambientView, cosmosView, encounterView, councilView, dojoView, lastHash = '', still = reduced.matches;
 try {
@@ -62,13 +74,9 @@ function syncStill() {
   strataView?.setStill(effective || reduced.matches);
   document.dispatchEvent(new CustomEvent('palace-still-change', { detail: effective }));
   $('#still').disabled = frozenHome;
+  $('#still').hidden = frozenHome;
   $('#still').setAttribute('aria-pressed', String(effective));
-  $('#still').innerHTML = `${frozenHome ? 'Still artwork' : effective ? 'Stillness on' : 'Still'} <span lang="zh-Hant">無為</span>`;
-  document.querySelectorAll('[data-dojo-still]').forEach(button => {
-    button.disabled = frozenHome;
-    button.setAttribute('aria-pressed', String(effective));
-    button.textContent = frozenHome ? 'Still artwork' : effective ? 'Stillness on' : 'Turn on stillness';
-  });
+  $('#still').innerHTML = `${effective ? 'Stillness on' : 'Still'} <span lang="zh-Hant">無為</span>`;
 }
 function setStill(value) {
   still = value;
@@ -78,7 +86,6 @@ function setStill(value) {
 setStill(still);
 reduced.addEventListener('change', event => { if (event.matches) setStill(true); else strataView?.setStill(still); });
 $('#still').addEventListener('click', () => setStill(!still));
-document.addEventListener('click', event => { if (event.target.closest('[data-dojo-still]')) setStill(!still); });
 mountDepthSky($('#stars')); // Persistent spatial sky; navigation does not reset its clock.
 let resizeFrame;
 window.addEventListener('resize', () => {
@@ -104,11 +111,11 @@ function workCard(n, i = 0) {
 }
 function realmLink(r) {
   const works = realmWorks(r, current);
-  return `<a class="realm-star" data-realm="${r.id}" href="#/realm/${r.id}" style="--x:${r.x}%;--y:${r.y}%;--realm:${r.color}" aria-label="${r.title}, ${works.length} ${works.length === 1 ? 'work' : 'works'}"><span class="star-orb" aria-hidden="true"><span>${r.symbol}</span></span><span class="realm-title">${r.title}</span><span class="realm-caption">${r.subtitle}</span><span class="realm-count">${r.numeral} <i>·</i> ${String(works.length).padStart(2, '0')} ${works.length === 1 ? 'WORK' : 'WORKS'}${r.id === 'ariela' ? ' · OPEN ROOM' : ''}</span></a>`;
+  return `<a class="realm-star" data-realm="${r.id}" href="#/realm/${r.id}" style="--x:${r.x}%;--y:${r.y}%;--realm:${r.color}" aria-label="${r.title}, ${works.length} ${works.length === 1 ? 'work' : 'works'}"><span class="star-orb" aria-hidden="true"><span>${realmSymbol(r)}</span></span><span class="realm-title">${r.title}</span><span class="realm-caption">${r.subtitle}</span><span class="realm-count">${r.numeral} <i>·</i> ${String(works.length).padStart(2, '0')} ${works.length === 1 ? 'WORK' : 'WORKS'}${r.id === 'ariela' ? ' · OPEN ROOM' : ''}</span></a>`;
 }
 function cosmos() {
   const works = current.nodes.filter(n => n.kind === 'work');
-  main.innerHTML = `<section class="cosmos-page" aria-labelledby="cosmos-title"><div class="cosmos-intro">${authorNeon()}<p class="eyebrow"><span class="tiny-star">✦</span> THE CANON · AN EXPLORABLE UNIVERSE</p><h1 id="cosmos-title">Entire worlds. <em>No rush.</em></h1><p>A constellation of research, creation, and care.</p><a class="cosmos-doorway" href="#/" data-threshold-open>Open the portal <span aria-hidden="true">↗</span></a></div>${nightDoors(current)}<div class="cosmos-field ${layers.has('myth') ? '' : 'without-myth'}"><div class="cosmic-halo" aria-hidden="true"></div><canvas id="palace-canvas" aria-hidden="true"></canvas><a class="pole north invariant-sign" href="#/symbols" aria-label="≡ — explore the principles of the palace" title="≡ · What holds across every view">≡</a><a class="pole south" href="#/symbols" aria-label="∞ — an unfinished, open horizon">∞</a>${realms.map(realmLink).join('')}<a href="#/systems" class="sanctum" aria-label="Enter the palace, all chambers"><span class="sanctum-orbit" aria-hidden="true"></span><span class="sanctum-glyph" lang="zh-Hant">不二</span><span class="sanctum-name">DISTINCT · IN RELATION</span></a><span class="field-coordinate coordinate-left" aria-hidden="true">A T L A S<br>0 0 1 — ∞</span><span class="field-coordinate coordinate-right">${String(works.length).padStart(2, '0')} WORKS<br>${realms.length} DOORWAYS</span></div>${afterHours(current)}<div class="cosmos-caption"><span class="caption-line"></span><p>Each work a world. Each encounter, a possible beginning.</p><span class="caption-line"></span></div><p class="field-note">Choose a constellation to enter <span>·</span> <a href="#/about">Symbolic architecture</a> <span>·</span> <a href="#/expansions">Expansions X · XI</a> <span>·</span> <a href="#/node/motif-council-threshold">Play the Council ↗</a> <span>·</span> <a href="#/" data-threshold-open>How to enter</a></p></section>`;
+  main.innerHTML = `<section class="cosmos-page" aria-labelledby="cosmos-title"><div class="cosmos-intro">${authorNeon()}<p class="eyebrow"><span class="tiny-star">✦</span> THE CANON · AN EXPLORABLE UNIVERSE</p><h1 id="cosmos-title" tabindex="-1">Entire worlds. <em>No rush.</em></h1><p>A constellation of research, creation, and care.</p><a class="cosmos-doorway" href="#/" data-threshold-open>Open the portal <span aria-hidden="true">↗</span></a></div>${nightDoors(current)}<div class="cosmos-field ${layers.has('myth') ? '' : 'without-myth'}"><div class="cosmic-halo" aria-hidden="true"></div><canvas id="palace-canvas" aria-hidden="true"></canvas><a class="pole north invariant-sign" href="#/symbols" aria-label="≡ — explore the principles of the palace" title="≡ · What holds across every view">≡</a><a class="pole south" href="#/symbols" aria-label="∞ — an unfinished, open horizon">∞</a>${realms.map(realmLink).join('')}<a href="#/systems" class="sanctum" aria-label="Enter the palace, all chambers"><span class="sanctum-orbit" aria-hidden="true"></span><span class="sanctum-glyph" lang="zh-Hant">不二</span><span class="sanctum-name">DISTINCT · IN RELATION</span></a><span class="field-coordinate coordinate-left" aria-hidden="true">A T L A S<br>0 0 1 — ∞</span><span class="field-coordinate coordinate-right">${String(works.length).padStart(2, '0')} WORKS<br>${realms.length} DOORWAYS</span></div>${afterHours(current)}<div class="cosmos-caption"><span class="caption-line"></span><p>Each work a world. Each encounter, a possible beginning.</p><span class="caption-line"></span></div><p class="field-note">Choose a constellation to enter <span>·</span> <a href="#/about">Symbolic architecture</a> <span>·</span> <a href="#/expansions">Expansions X · XI</a> <span>·</span> <a href="#/node/motif-council-threshold">Play the Council ↗</a> <span>·</span> <a href="#/" data-threshold-open>How to enter</a></p></section>`;
   drawPalace($('#palace-canvas'));
 }
 function chambers() {
@@ -119,7 +126,7 @@ function realmPage(id) {
   const r = realms.find(r => r.id === id);
   if (!r) return missing();
   const works = realmWorks(r, current);
-  main.innerHTML = `<section class="page realm-page" style="--realm:${r.color}"><a class="breadcrumb" href="#/">The cosmos <span>/</span> ${r.numeral} · ${r.title}</a><div class="realm-heading"><div><p class="eyebrow">CONSTELLATION ${r.numeral} · ${works.length} ${works.length === 1 ? 'WORK' : 'WORKS'}</p><h1>${r.title}<em>${r.subtitle}</em></h1><p>${r.description}</p></div><div class="realm-emblem" aria-hidden="true"><canvas id="realm-galaxy" data-realm="${r.id}"></canvas><span>${r.symbol}</span></div></div><div class="realm-system-list">${works.map(n => `<a class="realm-system-entry" href="${href(n.id)}"><span aria-hidden="true">${sigilIcon(n.id) || '⊙'}</span><span><strong>${esc(title(n))}</strong><small>${current.nodes.filter(child => child.parent === n.id).length} contained records · ${deepChamber(data.chambers, n.id) ? 'a deep chamber' : 'enter system'}</small></span><span aria-hidden="true">↗</span></a>${deepChamber(data.chambers, n.id) ? `<a class="realm-chamber-door" href="${chamberLink(n.id)}">Enter the ${esc(title(n))} chamber ⟶</a>` : ''}`).join('') || (r.id === 'ariela' ? empty('Ariela is open.', 'No works yet. A place for art of all kinds, waiting to be filled.') + arielaLight() : empty('The doorway is quiet.', 'Turn on the Record layer to see its works.'))}</div>${r.id === 'language' ? `<a class="button tongue-door" href="#/tongues"><span lang="zh-Hant" aria-hidden="true">言</span> Language · the tongues ↗</a>` : ''}<nav class="realm-neighbors" aria-label="Other realms">${realms.filter(other => other !== r).map(other => `<a href="#/realm/${other.id}"><small>${other.numeral}</small> ${other.title} <span>↗</span></a>`).join('')}</nav></section>`;
+  main.innerHTML = `<section class="page realm-page" style="--realm:${r.color}"><a class="breadcrumb" href="#/">The cosmos <span>/</span> ${r.numeral} · ${r.title}</a><div class="realm-heading"><div><p class="eyebrow">CONSTELLATION ${r.numeral} · ${works.length} ${works.length === 1 ? 'WORK' : 'WORKS'}</p><h1>${r.title}<em>${r.subtitle}</em></h1>${realmDedication(r)}<p>${r.description}</p></div><div class="realm-emblem" aria-hidden="true"><canvas id="realm-galaxy" data-realm="${r.id}"></canvas><span>${realmSymbol(r)}</span></div></div><div class="realm-system-list">${works.map(n => `<a class="realm-system-entry" href="${href(n.id)}"><span aria-hidden="true">${sigilIcon(n.id) || '⊙'}</span><span><strong>${esc(title(n))}</strong><small>${current.nodes.filter(child => child.parent === n.id).length} contained records · ${deepChamber(data.chambers, n.id) ? 'a deep chamber' : 'enter system'}</small></span><span aria-hidden="true">↗</span></a>${deepChamber(data.chambers, n.id) ? `<a class="realm-chamber-door" href="${chamberLink(n.id)}">Enter the ${esc(title(n))} chamber ⟶</a>` : ''}`).join('') || (r.id === 'ariela' ? empty('Ariela is open.', 'No works yet. A place for art of all kinds, waiting to be filled.') + arielaLight() : empty('The doorway is quiet.', 'Turn on the Record layer to see its works.'))}</div>${r.id === 'language' ? `<a class="button tongue-door" href="#/tongues"><span lang="zh-Hant" aria-hidden="true">言</span> Language · the tongues ↗</a>` : ''}<nav class="realm-neighbors" aria-label="Other realms">${realms.filter(other => other !== r).map(other => `<a href="#/realm/${other.id}"><small>${other.numeral}</small> ${other.title} <span>↗</span></a>`).join('')}</nav></section>`;
   drawRealm($('#realm-galaxy'), r.id);
 }
 function empty(heading, message) { return `<div class="empty"><h2>${esc(heading)}</h2><p>${esc(message)}</p></div>`; }

@@ -1,4 +1,5 @@
-import { fourthSight } from './fourth-sight.js';
+import { realmSymbol } from './nav-glyphs.js?v=midnight-20261221';
+import { fourthSight } from './fourth-sight.js?v=midnight-20261221';
 import { mountConnections } from './connections.js';
 import { innerSculpture } from './inner-sculpture.js';
 import { nenoclock } from './nenoclock.js';
@@ -58,7 +59,7 @@ export function mountReading(visible, { relationCard, chambers = [] }) {
     let records;
     if (mode === 'realms') {
       const groups = collection.grouped.filter(g => g.count || !searching);
-      records = `<div class="archive-realms">${groups.map(({ realm, branches, count }) => `<section class="archive-realm" style="--realm:${realm.color}" aria-labelledby="archive-${realm.id}"><div class="archive-banner"><span class="archive-numeral">${realm.numeral}</span><span class="archive-emblem" aria-hidden="true">${realm.symbol}</span><h2 tabindex="-1" id="archive-${realm.id}">${realm.title}</h2><p>${realm.subtitle}</p><small>${String(count).padStart(2, '0')} ${count === 1 ? 'RECORD' : 'RECORDS'}</small></div><ul class="archive-tree">${branches.map(tree).join('')}</ul>${!branches.length ? `<p class="archive-empty">${realm.id === 'ariela' ? 'An open room.<br>Art yet to arrive.' : 'No records in these layers.'}</p>` : ''}<a class="archive-realm-door" href="#/systems/${realm.id}">${realm.id === 'ariela' ? 'Enter Ariela' : 'Explore systems'} ↗</a></section>`).join('')}</div>`;
+      records = `<div class="archive-realms">${groups.map(({ realm, branches, count }) => `<section class="archive-realm" style="--realm:${realm.color}" aria-labelledby="archive-${realm.id}"><div class="archive-banner"><span class="archive-numeral">${realm.numeral}</span><span class="archive-emblem" aria-hidden="true">${realmSymbol(realm)}</span><h2 tabindex="-1" id="archive-${realm.id}">${realm.title}</h2><p>${realm.subtitle}</p><small>${String(count).padStart(2, '0')} ${count === 1 ? 'RECORD' : 'RECORDS'}</small></div><ul class="archive-tree">${branches.map(tree).join('')}</ul>${!branches.length ? `<p class="archive-empty">${realm.id === 'ariela' ? 'An open room.<br>Art yet to arrive.' : 'No records in these layers.'}</p>` : ''}<a class="archive-realm-door" href="#/systems/${realm.id}">${realm.id === 'ariela' ? 'Enter Ariela' : 'Explore systems'} ↗</a></section>`).join('')}</div>`;
       if (collection.shared.length) records += `<section class="archive-shared" id="archive-shared" tabindex="-1"><div class="archive-section-heading"><p class="eyebrow">HELD ACROSS THE REALMS</p><h2>Methods, meanings <em>& the hands behind them.</em></h2></div><div class="archive-shared-grid">${kinds.map(([id, label]) => {
         const group = collection.shared.filter(n => n.kind === id);
         return group.length ? `<section><h3>${label}<small>${group.length}</small></h3><ul>${group.map(n => `<li>${node(n)}</li>`).join('')}</ul></section>` : '';

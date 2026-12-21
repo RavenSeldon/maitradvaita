@@ -97,8 +97,7 @@ body { font-optical-sizing: auto; }
 .author-neon .author-dojo-subtitle { margin: 0 0 14px; color: #9fc1c3; font: 400 10px/1.8 var(--hud); letter-spacing: .15em; }
 .author-neon .author-dojo-invitation { margin: 0 0 18px; max-width: none; color: #e1e3da; font: 350 clamp(30px, 3.3vw, 46px)/1.3 var(--serif); letter-spacing: -.03em; }
 .author-neon .author-dojo-note { margin: 0 auto 22px; max-width: 26ch; color: #aeb9b9; font: 400 16px/1.7 var(--serif); }
-.author-dojo-still { min-height: 44px; padding: 9px 22px; border: 1px solid #91aaa84d; border-radius: 2px; color: #d2ded9; font: 400 11px/1.6 var(--hud); background: #9bbfb308; }
-.author-dojo-still:focus-visible, .author-dojo-personal summary:focus-visible { outline: 2px solid #b3d6ca; outline-offset: 4px; }
+.author-dojo-personal summary:focus-visible { outline: 2px solid #b3d6ca; outline-offset: 4px; }
 .author-dojo-personal { margin: 22px auto 0; max-width: 470px; border-top: 1px solid #9cb4b12b; }
 .author-dojo-personal summary { display: flex; justify-content: space-between; align-items: center; min-height: 44px; padding: 12px 6px; color: #aebcbb; font: 400 10px/1.6 var(--hud); cursor: pointer; list-style: none; }
 .author-dojo-personal summary::-webkit-details-marker { display: none; }
@@ -266,17 +265,17 @@ body.still .wheel-ready .author-star { transition:none; }
 /* A compact swipe cue and a single cyan trace on the selected constellation. */
 .author-wheel-hint { display:block; color:#9ce6ee; font:8px/1.4 var(--hud); letter-spacing:.1em; text-transform:uppercase; }
 @media(max-width:700px) {
- .wheel-ready .author-star::after { content:''; position:absolute; pointer-events:none; left:20%; right:20%; top:153px; height:2px; opacity:0; background:linear-gradient(90deg,transparent,#84f3ff,transparent); box-shadow:0 0 8px #70dfff66; }
+ .wheel-ready .author-star[data-portrait-state=ready]::after { content:''; position:absolute; pointer-events:none; left:20%; right:20%; top:153px; height:2px; opacity:0; background:linear-gradient(90deg,transparent,#84f3ff,transparent); box-shadow:0 0 8px #70dfff66; }
 }
 @media(max-width:700px) and (prefers-reduced-motion:no-preference) {
- body:not(.still) .wheel-ready .author-star[data-wheel-position=active]::after { animation:constellation-trace 380ms ease-out both; }
+ body:not(.still) .wheel-ready .author-star[data-wheel-position=active][data-portrait-state=ready]::after { animation:constellation-trace 380ms ease-out both; }
 }
 @keyframes constellation-trace {
  0% { opacity:0; transform:translateX(-25%) scaleX(.25); }
  35% { opacity:.7; }
  100% { opacity:0; transform:translateX(25%) scaleX(1); }
 }
-@media(forced-colors:active) { .author-wheel-hint { color:CanvasText; } .wheel-ready .author-star::after { display:none; } }
+@media(forced-colors:active) { .author-wheel-hint { color:CanvasText; } .wheel-ready .author-star[data-portrait-state=ready]::after { display:none; } }
 
 /* Astral Tides: fine orbital lines and pinpoint light, with clear foreground type. */
 .author-neon::before { content:''; position:absolute; z-index:-1; pointer-events:none; inset:0; background:radial-gradient(ellipse at 42% 38%,#14233345,transparent 48%),radial-gradient(ellipse at 75% 64%,#17112730,transparent 42%); }
@@ -788,8 +787,20 @@ body.still .author-comet-orbit path { animation:none; }
 @media(forced-colors:active) { .author-comet-orbit { display:none; } .author-wheel-motion { color:ButtonText; border-color:ButtonText; background:Canvas; } }
 
 
+/* Fade the native lazy images after decode, keeping each frame and its backdrop in place. */
+@media (prefers-reduced-motion: no-preference) {
+  :is(.author-dojo-door, .fourth-portraits, .dojo-influences) img[loading=lazy] { transition: opacity 180ms ease-out !important; }
+  :is(.author-dojo-door, .fourth-portraits, .dojo-influences) img[loading=lazy]:not([data-revealed]) { opacity: 0; }
+}
+
 /* Reserve the existing frame while a newly selected distant portrait arrives. */
-.author-wheel.wheel-ready .author-star[data-portrait-state=loading] img { opacity:0; }
+.author-wheel.wheel-ready [data-portrait-state]:not([data-portrait-state=ready]) img,
+.portrait-focus-strip button:not([data-portrait-state=ready]) img { opacity:0; }
+/* The home sky is still. Only fade the ink as it arrives or enters the visible arc. */
+@media(prefers-reduced-motion:no-preference) {
+ .author-wheel.wheel-ready [data-portrait-state=ready]:not([data-wheel-position=far]) img { animation:portrait-reveal 180ms ease-out!important; }
+}
+@keyframes portrait-reveal { from { opacity:.16; } to { opacity:1; } }
 .author-wheel.wheel-ready .author-star[data-wheel-position=active][data-portrait-state=loading]::after,
 .author-wheel.wheel-ready .author-star[data-wheel-position=active][data-portrait-state=error]::after { content:'Loading portrait…'; position:absolute; top:42%; left:0; width:100%; color:#e1d6e9; font:10px/1.5 var(--hud); text-align:center; }
 .author-wheel.wheel-ready .author-star[data-wheel-position=active][data-portrait-state=error]::after { content:'Portrait unavailable'; }
@@ -858,7 +869,6 @@ body.still .author-comet-orbit path { animation:none; }
 .portrait-focus-art { position:relative; }
 .portrait-focus-state { position:absolute; inset:0; display:grid; place-items:center; padding:24px; color:#d5dce5; text-align:center; font:11px/1.6 var(--hud); pointer-events:none; }
 .portrait-focus-state:empty { display:none; }
-.author-portrait-focus .portrait-focus-art:is([data-portrait-state=loading],[data-portrait-state=error]) img { opacity:0; }
 @media(forced-colors:active) { .portrait-focus-state { color:CanvasText; } }
 
 /* Explicit front-page addition: static Cheshire entrance, Buddha in the sky. */
