@@ -3,11 +3,11 @@ import { projectStar } from './depth-model.js';
 import { createPalaceScene } from './sky.js';
 
 // One bounded frame loop per visible canvas; frozen poses survive Stillness.
-function spatialLoop(canvas, draw, resize, {inspect=null}={}) {
+function spatialLoop(canvas, draw, resize, {inspect=null, wheel=null}={}) {
   const reduced=matchMedia('(prefers-reduced-motion: reduce)'), lifetime=new AbortController();
   let frame=0,last=0,time=0,visible=false,pointing=false,focused=false,disposed=false;
   const on=(target,type,fn)=>target.addEventListener(type,fn,{signal:lifetime.signal});
-  const allowed=()=>!disposed&&visible&&!document.hidden&&!reduced.matches&&!document.body.classList.contains('still')&&!pointing&&!focused;
+  const allowed=()=>!disposed&&visible&&!document.hidden&&!reduced.matches&&(wheel ? wheel.dataset.cometMotion==='true' : !document.body.classList.contains('still'))&&!pointing&&!focused;
   const stop=()=>{cancelAnimationFrame(frame);frame=0;last=0;};
   function sync(){
     stop(); if(!allowed())return;
@@ -22,6 +22,8 @@ function spatialLoop(canvas, draw, resize, {inspect=null}={}) {
   const viewport=new IntersectionObserver(([entry])=>{if(disposed)return;visible=entry.isIntersecting;sync();});viewport.observe(canvas);
   const dimensions=new ResizeObserver(()=>{if(disposed)return;resize();draw(time);});dimensions.observe(canvas);
   for(const [target,type] of [[document,'palace-still-change'],[document,'visibilitychange'],[reduced,'change']])on(target,type,sync);
+  // Only the map shares the entrance's comet switch. The surrounding sky stays frozen.
+  if(wheel) on(wheel,'palace-orbit-change',sync);
   if(inspect){
     on(inspect,'pointerover',e=>{const next=!!e.target.closest('a');if(next!==pointing){pointing=next;sync();}});
     on(inspect,'pointerout',e=>{const next=!!e.relatedTarget?.closest?.('a')&&inspect.contains(e.relatedTarget);if(next!==pointing){pointing=next;sync();}});
@@ -71,6 +73,8 @@ export function mountDepthSky(canvas) {
 export function mountCosmosOrbit(main) {
   const canvas=main.querySelector('#palace-canvas');if(!canvas)return;
   const scene=createPalaceScene(canvas);
-  const loop=spatialLoop(canvas,time=>scene.draw(time*.012),()=>scene.resize(),{inspect:canvas.closest('.cosmos-field')});
+  const loop=spatialLoop(canvas,time=>scene.draw(time*Math.PI/360),()=>scene.resize(),{
+    inspect:canvas.closest('.cosmos-field'), wheel:main.querySelector('.author-wheel')
+  });
   return {destroy(){loop.destroy();scene.destroy();}};
 }

@@ -163,6 +163,16 @@ export function createPalaceScene(canvas) {
       return {el,i,x:(x-w/2)/sx*scale,y:(y-h/2)/sy*scale,z,
         offset:r.y+r.height/2-(orb.y+orb.height/2),half:r.width/2,height:r.height};
     });
+    // Solve the entrance pose once per resize. Never move a link under the reader.
+    anchors=placeDepthDoors(anchors.map(a=>{
+      const q=projectDepth(a,0);return {...a,q,x:w/2+q.x*sx,y:h/2+q.y*sy+a.offset,w:a.half*2,h:a.height};
+    }).sort((a,b)=>a.q.z-b.q.z),w,h,obstacle).reverse();
+    for(const a of anchors){
+      const x=a.x;
+      a.size=(w<650?128:192)*Math.max(.65,Math.min(1.15,a.q.scale));
+      a.el.style.left=`${x}px`;a.el.style.top=`${a.y}px`;
+      a.el.style.zIndex=String(10+Math.round((2-a.q.z)*10));
+    }
   }
   function draw(yaw){
     if(!ctx)return;ctx.clearRect(0,0,w,h);ctx.globalCompositeOperation='screen';
@@ -173,17 +183,15 @@ export function createPalaceScene(canvas) {
         ctx.fillRect(w/2+q.x*sx,h/2+q.y*sy,p.size*q.scale,p.size*q.scale);}
     }
     ctx.globalCompositeOperation='source-over';
-    const projected=placeDepthDoors(anchors.map(a=>{
-      const q=projectDepth(a,yaw);return {...a,q,x:w/2+q.x*sx,y:h/2+q.y*sy+a.offset,w:a.half*2,h:a.height};
-    }).sort((a,b)=>a.q.z-b.q.z),w,h,obstacle).reverse();
-    for(const a of projected){
-      const x=a.x,y=a.y-a.offset;
-      const size=(w<650?128:192)*Math.max(.65,Math.min(1.15,a.q.scale));
-      ctx.globalAlpha=Math.max(.45,Math.min(1,a.q.scale));ctx.drawImage(textures[a.i],x-size/2,y-size/2,size,size);
-      a.el.style.left=`${x}px`;a.el.style.top=`${y+a.offset}px`;
-      a.el.style.zIndex=String(10+Math.round((2-a.q.z)*10));
+    for(const a of anchors){
+      // Each galaxy turns around its own nucleus in four to seven minutes.
+      ctx.save();
+      ctx.translate(a.x,a.y-a.offset);
+      ctx.rotate(yaw*720/(240+30*a.i));
+      ctx.globalAlpha=Math.max(.45,Math.min(1,a.q.scale));
+      ctx.drawImage(textures[a.i],-a.size/2,-a.size/2,a.size,a.size);
+      ctx.restore();
     }
-    ctx.globalAlpha=1;
   }
   return {resize,draw,destroy(){links.forEach(el=>{el.style.removeProperty('left');el.style.removeProperty('top');el.style.removeProperty('z-index');});}};
 }

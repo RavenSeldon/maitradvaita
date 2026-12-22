@@ -49,12 +49,13 @@ export function mountConstellationWheel(root) {
     const running=(home?root.dataset.cometMotion==='true':!document.body.classList.contains('still'))&&!reducedMotion.matches;
     motionButton.disabled=reducedMotion.matches;
     motionButton.setAttribute('aria-pressed',String(running));
-    const label=reducedMotion.matches?'Comet motion follows reduced-motion preference':home?(running?'Pause red comet':'Start red comet'):(running?'Pause sky motion':'Enable sky motion');
+    const label=reducedMotion.matches?'Comet and galaxy motion follows reduced-motion preference':home?(running?'Pause red comet and galaxies':'Start red comet and galaxies'):(running?'Pause sky motion':'Enable sky motion');
     motionButton.setAttribute('aria-label',label);motionButton.title=label;
   }
   motionButton.addEventListener('click',()=>{
     if(document.body.dataset.screen==='cosmos'){
       root.dataset.cometMotion=String(root.dataset.cometMotion!=='true');syncMotion();
+      root.dispatchEvent(new Event('palace-orbit-change'));
     }else document.getElementById('still')?.click();
   },options);
   document.addEventListener('palace-still-change',syncMotion,options);
