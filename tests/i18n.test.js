@@ -121,12 +121,17 @@ test('delegated translation approvals match the exact reviewed wording and exclu
   const {readFile} = await import('node:fs/promises');
   const ledger = JSON.parse(await readFile(new URL('../src/i18n/approved-phrases.json',import.meta.url),'utf8'));
   assert.deepEqual(ledger.columns,['en','fr','zh-Hans','ja','nl']);
+  const flagged = new Map(ledger.flags.map(f=>[f.source,f.reason]));
+  assert.equal(new Set(ledger.rows.map(r=>r[0])).size,ledger.rows.length);
   for (const [english,...approved] of ledger.rows) {
+    assert.equal(approved.includes(null),Boolean(flagged.get(english)),english);
     assert.equal(approved.length,4);
     for (const [i,text] of approved.entries()) {
       const locale = bundle.locales.find(l=>l.meta.code===ledger.columns[i+1]);
+      const actual = locale.strings[english] ?? locale.patterns[english] ?? locale.templates[english];
+      if (text === null) continue;
       assert.ok(text);
-      assert.equal(locale.strings[english],text,english+' needs a fresh review in '+locale.meta.code);
+      assert.equal(actual,text,english+' needs a fresh review in '+locale.meta.code);
     }
   }
 });
