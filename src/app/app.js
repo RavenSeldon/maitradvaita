@@ -142,7 +142,7 @@ function nodePage(id) {
   const n = current.nodes.find(n => n.id === id);
   if (!n) return missing();
   if (dojoFor(current, id)) {
-    main.innerHTML = `<article class="dojo-page" data-node="${esc(n.id)}">${dojoPage(current,id)}<details class="dojo-record"><summary>Record · draft status & provenance</summary>${meta(n)}${recordBody(n)}</details></article>`;
+    main.innerHTML = `<article class="dojo-page" data-node="${esc(n.id)}">${dojoPage(current,id)}<details class="dojo-record"><summary>Record · status & provenance</summary>${meta(n)}${recordBody(n)}</details></article>`;
     return;
   }
   const parent = n.parent ? graph.byId.get(n.parent) : null;
@@ -162,7 +162,7 @@ function nodePage(id) {
     const details = document.createElement('details');
     details.className = 'sanctum-record'; details.dataset.place = 'sanctum-record';
     const summary = document.createElement('summary');
-    summary.textContent = 'Record · draft status & provenance'; details.append(summary);
+    summary.textContent = 'Record · status & provenance'; details.append(summary);
     article.querySelector('.encounter-notes').before(details);
     details.append(heading, article.querySelector('.chamber-content'));
   }

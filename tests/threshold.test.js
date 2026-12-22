@@ -15,7 +15,7 @@ test('every door on the Threshold leads somewhere real', () => {
   }
 });
 test('the Threshold is marked as drafted and remembers only that a browser was welcomed', () => {
-  assert.ok(src.includes('from the Author †'));
+  assert.ok(src.includes('from the Author') && !src.includes('from the Author †'));
   assert.ok(src.includes("palace-came-for-v1")); assert.ok(!/fetch\(|navigator\.sendBeacon/.test(src), 'nothing leaves the browser');
 });
 test('every answer is remembered with a way back, and the Council knows each one', async () => {

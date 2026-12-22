@@ -7,7 +7,7 @@ import { loreReferences } from '../src/app/lore-references.js';
 const data = loadData(), graph = buildGraph(data);
 test('Nirvana references remain myth, with attributed reference groups and a dated latest-chapter limit', () => {
   const node = data.nodes.find(n => n.id === 'motif-nirvana');
-  assert.equal(node.kind, 'motif'); assert.equal(node.status, 'WORKING'); assert.equal(node.verification, 'unchecked'); assert.ok(!node.acceptedBy);
+  assert.equal(node.kind, 'motif'); assert.equal(node.status, 'CANON'); assert.equal(node.verification, 'unchecked'); assert.equal(node.acceptedBy.who,'ben-amuwo');
   assert.deepEqual([...new Set(node.resources.map(r => r.group))], ['Compassion & discernment', 'The theatre of possibility', 'Laplace’s workshop']);
   assert.equal(node.resources.length, 32);
   assert.match(node.resources.find(r => r.source === 'nirvana-luffy-latest').note, /1201.*6 December 2026/);

@@ -35,3 +35,9 @@ Documented the additive `encounter` contract for original interactive fiction on
 At Ben’s explicit request, replaced the layered tiny-door presentation with a large galactic portal and removed the global repeating pattern. Fixed delayed entrance callbacks surviving closure, incomplete keyboard containment, and visual interference from underlying content during entrance fades. Stars now remain as independent decoration when Myth records are hidden; no hidden record is recovered. Source content, stable IDs, claim meanings, verification and acceptance are unchanged.
 
 Release correction: GitHub Pages was restricted to `main`, while the workflow attempted to deploy the palace development branch as well. Previous development-branch builds had never published. Deployment is now explicitly gated to `main`, and per-branch concurrency prevents a development build from cancelling the release. The protected environment’s allowed branches were not altered.
+
+## 22 December 2026 · English author acceptance
+
+Ben Amuwo (BEN.MD) accepted the existing English entries. This covers 78 records and 98 relationships at c85ced8. Of these, 169 move from WORKING to CANON and seven remain open questions with acceptance recorded. Creator credits, citation checks, uncertainties and the distinction between myth and evidence stand. Future entries require their own decision.
+
+The author delegated approval of individually confirmed translations except Yorùbá. See src/i18n/approved-phrases.json for the precise wording checked by Codex. No full translation or native-speaker review is claimed.

@@ -1,0 +1,294 @@
+{
+  "scope": "Exact interface wording only. Approval delegated by Ben Amuwo. Full locales still await native-speaker review.",
+  "approvedBy": "OpenAI Codex",
+  "on": "2026-12-22",
+  "columns": [
+    "en",
+    "fr",
+    "zh-Hans",
+    "ja",
+    "nl"
+  ],
+  "rows": [
+    [
+      "Music",
+      "Musique",
+      "音乐",
+      "音楽",
+      "Muziek"
+    ],
+    [
+      "Search",
+      "Rechercher",
+      "搜索",
+      "検索",
+      "Zoeken"
+    ],
+    [
+      "Research",
+      "Recherche",
+      "研究",
+      "研究",
+      "Onderzoek"
+    ],
+    [
+      "Language",
+      "Langage",
+      "语言",
+      "言語",
+      "Taal"
+    ],
+    [
+      "Imagination",
+      "Imagination",
+      "想象",
+      "想像",
+      "Verbeelding"
+    ],
+    [
+      "Memory",
+      "Mémoire",
+      "记忆",
+      "記憶",
+      "Herinnering"
+    ],
+    [
+      "Three scales",
+      "Trois échelles",
+      "三种尺度",
+      "三つの尺度",
+      "Drie schalen"
+    ],
+    [
+      "System · one project",
+      "Système · un projet",
+      "星系 · 一个项目",
+      "星系 · ひとつのプロジェクト",
+      "Stelsel · één project"
+    ],
+    [
+      "Cosmos",
+      "Cosmos",
+      "宇宙",
+      "宇宙",
+      "Kosmos"
+    ],
+    [
+      "Layers",
+      "Couches",
+      "图层",
+      "レイヤー",
+      "Lagen"
+    ],
+    [
+      "The listening room",
+      "La salle d’écoute",
+      "聆听之室",
+      "聴く部屋",
+      "De luisterkamer"
+    ],
+    [
+      "Choose a track",
+      "Choisir un morceau",
+      "选择曲目",
+      "曲を選ぶ",
+      "Kies een nummer"
+    ],
+    [
+      "Play",
+      "Lecture",
+      "播放",
+      "再生",
+      "Afspelen"
+    ],
+    [
+      "Pause",
+      "Pause",
+      "暂停",
+      "一時停止",
+      "Pauzeren"
+    ],
+    [
+      "Volume",
+      "Volume",
+      "音量",
+      "音量",
+      "Volume"
+    ],
+    [
+      "Playlist & provenance",
+      "Liste de lecture et provenance",
+      "播放列表与来源",
+      "プレイリストと来歴",
+      "Afspeellijst en herkomst"
+    ],
+    [
+      "Ways of seeing",
+      "Manières de voir",
+      "观看的方式",
+      "見るための方法",
+      "Manieren van kijken"
+    ],
+    [
+      "Relation",
+      "Relation",
+      "关系",
+      "関係",
+      "Relatie"
+    ],
+    [
+      "Interpretation",
+      "Interprétation",
+      "诠释",
+      "解釈",
+      "Interpretatie"
+    ],
+    [
+      "Myth",
+      "Mythe",
+      "神话",
+      "神話",
+      "Mythe"
+    ],
+    [
+      "Symbol & atmosphere",
+      "Symbole et atmosphère",
+      "象征与氛围",
+      "象徴と雰囲気",
+      "Symbool en sfeer"
+    ],
+    [
+      "Return to the palace",
+      "Retourner au palais",
+      "回到宫殿",
+      "宮殿へ戻る",
+      "Terug naar het paleis"
+    ],
+    [
+      "Main navigation",
+      "Navigation principale",
+      "主导航",
+      "メインナビゲーション",
+      "Hoofdnavigatie"
+    ],
+    [
+      "Play background music",
+      "Jouer la musique de fond",
+      "播放背景音乐",
+      "背景音楽を再生",
+      "Achtergrondmuziek afspelen"
+    ],
+    [
+      "Search the palace",
+      "Chercher dans le palais",
+      "搜索宫殿",
+      "宮殿を検索",
+      "Doorzoek het paleis"
+    ],
+    [
+      "Explore the palace",
+      "Explorer le palais",
+      "探索宫殿",
+      "宮殿を探索",
+      "Verken het paleis"
+    ],
+    [
+      "Previous track",
+      "Morceau précédent",
+      "上一首",
+      "前の曲",
+      "Vorig nummer"
+    ],
+    [
+      "Next track",
+      "Morceau suivant",
+      "下一首",
+      "次の曲",
+      "Volgend nummer"
+    ],
+    [
+      "Visible layers",
+      "Couches visibles",
+      "可见图层",
+      "表示中のレイヤー",
+      "Zichtbare lagen"
+    ],
+    [
+      "Close search",
+      "Fermer la recherche",
+      "关闭搜索",
+      "検索を閉じる",
+      "Zoeken sluiten"
+    ],
+    [
+      "Previous system",
+      "Système précédent",
+      "上一个星系",
+      "前の星系",
+      "Vorig stelsel"
+    ],
+    [
+      "Next system",
+      "Système suivant",
+      "下一个星系",
+      "次の星系",
+      "Volgend stelsel"
+    ],
+    [
+      "Choose a realm",
+      "Choisir un royaume",
+      "选择一个领域",
+      "領域を選ぶ",
+      "Kies een rijk"
+    ],
+    [
+      "work",
+      "œuvre",
+      "作品",
+      "作品",
+      "werk"
+    ],
+    [
+      "finding",
+      "résultat",
+      "发现",
+      "知見",
+      "bevinding"
+    ],
+    [
+      "method",
+      "méthode",
+      "方法",
+      "方法",
+      "methode"
+    ],
+    [
+      "concept",
+      "concept",
+      "概念",
+      "概念",
+      "begrip"
+    ],
+    [
+      "motif",
+      "motif",
+      "母题",
+      "モチーフ",
+      "motief"
+    ],
+    [
+      "Show",
+      "Afficher",
+      "显示",
+      "表示",
+      "Toon"
+    ],
+    [
+      "Source checks and author acceptance remain separate; neither is a measure of worth.",
+      "Vérification des sources et acceptation de l’auteur restent distinctes ; aucune ne mesure la valeur.",
+      "来源核对与作者接受彼此分开，二者都不衡量价值。",
+      "出典確認と著者の承認は別のもので、どちらも価値の尺度ではありません。",
+      "Broncontrole en aanvaarding door de auteur blijven gescheiden; geen van beide meet waarde."
+    ]
+  ]
+}

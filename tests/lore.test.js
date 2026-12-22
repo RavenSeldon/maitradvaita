@@ -28,14 +28,15 @@ test('lore and glyphs are rejected anywhere but the myth layer, and malformed lo
   assert.ok(errors.some(e => e.startsWith(`${m.id}:`) && e.includes('glyph')));
 });
 
-test('every motif is drafted, unaccepted lore that asserts nothing, and every reading carries its caveat', () => {
+test('every motif is accepted lore that asserts nothing, and every reading carries its caveat', () => {
   const { readings, motifs } = loreModel(view(graph));
   assert.ok(motifs.length >= 10 && readings.length >= 10);
   for (const { node } of motifs) {
     assert.equal(NODE_KINDS[node.kind], 'myth');
-    assert.notEqual(node.status, 'CANON', `${node.id} must not claim CANON`);
-    assert.ok(node.drafted && !node.acceptedBy, `${node.id} stays drafted until Ben accepts it`);
-    assert.equal(standing(node).mark, '†');
+    assert.equal(node.status, 'CANON');
+    assert.ok(node.drafted && node.acceptedBy.who === 'ben-amuwo');
+    assert.equal(standing(node).mark, '');
+    assert.equal(standing({...node,acceptedBy:null}).mark, '†');
   }
   for (const r of readings) {
     assert.ok(r.caveat && r.caveat.trim(), `${r.id} needs a caveat`);

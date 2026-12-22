@@ -70,7 +70,7 @@ test('Sīdus is a deep nested chamber: E0-A, E0-B and E1, each sourced and joine
       assert.ok(n.cites.length && n.cites.every(c => c.checked && /^https:\/\//.test(c.checked.edition)), `${n.id} is checked against a public edition`);
       if (n.kind === 'finding') assert.ok(n.scope, `${n.id} carries its declared scope`);
       if (n.kind === 'question') { assert.equal(n.status, 'OPEN_QUESTION'); assert.ok(n.statusNote); }
-      assert.equal(n.acceptedBy, undefined, `${n.id} stays † until Ben accepts it`);
+      assert.equal(n.acceptedBy.who, 'ben-amuwo');
       for (const f of ['createdAt', 'publishedAt']) if (n.time?.[f]) assert.match(n.time[f], /^2026-(09|10|11)/, `${n.id} ${f} comes from the programme's own record`);
     }
   }
@@ -80,12 +80,12 @@ test('Sīdus is a deep nested chamber: E0-A, E0-B and E1, each sourced and joine
   assert.ok(m.between.flatMap(b => b.relations).every(r => r.family !== 'CONTRIBUTION'));
 });
 
-test('AI-drafted chamber records stay † with no acceptance, and no dates were invented', () => {
+test('Accepted chamber records retain their original dates', () => {
   const m = chamberModel(visible(), schro);
   const records = visible().nodes.filter(n => m.grove.has(n.id));
   for (const n of records) {
-    if (n.drafted) assert.equal(n.acceptedBy, undefined, `${n.id} must not claim acceptance`);
-    assert.notEqual(n.status, 'CANON');
+    if (n.drafted) assert.equal(n.acceptedBy.who, 'ben-amuwo');
+    assert.equal(n.status, n.kind === 'question' ? 'OPEN_QUESTION' : 'CANON');
     for (const f of ['createdAt', 'publishedAt']) if (n.time?.[f]) assert.match(n.time[f], /^2026-09/, `${n.id} ${f} comes from the September 2026 sprint`);
   }
   assert.equal(graph.byId.get('schrociv-reality-before-myth').time.datePrecision, 'unknown');

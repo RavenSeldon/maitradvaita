@@ -257,7 +257,8 @@
           "note": "TheDanielMat VODs. A sampled auto-generated transcript informed the comic timing and willingness to try an absurd choice. No audio, footage or dialogue is reused."
         }
       ],
-      "status": "WORKING",
+      "status": "CANON",
+      "acceptedBy": { "who": "ben-amuwo", "on": "2026-12-22" },
       "verification": "unchecked",
       "drafted": "sol-astra",
       "asOf": "2026-12-08",
@@ -661,7 +662,8 @@
           "locator": "Disco Elysium (Steam app 632470) and Sifu, offered as a hint toward a Fermi solution."
         }
       ],
-      "status": "WORKING",
+      "status": "CANON",
+      "acceptedBy": { "who": "ben-amuwo", "on": "2026-12-22" },
       "verification": "unchecked",
       "drafted": "baracus",
       "asOf": "2026-12-08",
@@ -775,7 +777,7 @@
           {
             "id": "monitor",
             "name": "The Reality Monitor",
-            "role": "After Hakwan Lau's perceptual reality monitoring: not a voice but a stamp, that is to say the check that tags a signal as the world, now, or as only vivid. †",
+            "role": "After Hakwan Lau's perceptual reality monitoring: not a voice but a stamp, that is to say the check that tags a signal as the world, now, or as only vivid.",
             "colour": "#9ef0c4"
           }
         ],
@@ -810,11 +812,11 @@
           },
           "vivid": {
             "name": "Real, or only vivid?",
-            "gloss": "Loud is not the same as true. A voice can be vivid and still be yours. †"
+            "gloss": "Loud is not the same as true. A voice can be vivid and still be yours."
           },
           "clean-seam": {
             "name": "The clean seam",
-            "gloss": "A blade that separates the witnessed from the loud without wounding either. †"
+            "gloss": "A blade that separates the witnessed from the loud without wounding either."
           }
         },
         "turnLines": [
@@ -1333,7 +1335,7 @@
           {
             "id": "reality-monitor",
             "name": "Reality Monitor",
-            "gloss": "Inside, every voice is vivid; outside, the floor is real and it hits back. You learned to stamp the difference, that is to say to tell a signal of the world from a signal of yourself. The voices stay. You stop obeying the loudest. †",
+            "gloss": "Inside, every voice is vivid; outside, the floor is real and it hits back. You learned to stamp the difference, that is to say to tell a signal of the world from a signal of yourself. The voices stay. You stop obeying the loudest.",
             "when": {
               "thought": "vivid"
             },
@@ -1342,7 +1344,7 @@
           {
             "id": "manjushri-edge",
             "name": "Mañjuśrī’s Edge",
-            "gloss": "You held curiosity and discernment in the same hand. The neon blade does not destroy the myth; it draws the clean seam where the record begins. †",
+            "gloss": "You held curiosity and discernment in the same hand. The neon blade does not destroy the myth; it draws the clean seam where the record begins.",
             "when": {
               "thought": "clean-seam"
             },
@@ -1409,7 +1411,8 @@
           "note": "Keeping the boundary between witnessed record and mythic register explicit."
         }
       ],
-      "status": "WORKING",
+      "status": "CANON",
+      "acceptedBy": { "who": "ben-amuwo", "on": "2026-12-22" },
       "verification": "unchecked",
       "drafted": "gemmi",
       "asOf": "2026-12-09",
@@ -1474,7 +1477,8 @@
           "note": "Literally \"striving\" or \"struggling\". The greater jihad is the inner struggle against one's own passions; the lesser is outward, by pen, tongue or sword. The hadith behind the distinction is graded weak and is absent from the authoritative collections, so the pairing here is a reading, not a ruling. Herbert's desert borrows the vocabulary; it does not represent Islam."
         }
       ],
-      "status": "WORKING",
+      "status": "CANON",
+      "acceptedBy": { "who": "ben-amuwo", "on": "2026-12-22" },
       "verification": "unchecked",
       "drafted": "baracus",
       "asOf": "2026-12-09",
@@ -1500,7 +1504,8 @@
           "locator": "self-description and request to add the tag to the Mind Palace"
         }
       ],
-      "status": "WORKING",
+      "status": "CANON",
+      "acceptedBy": { "who": "ben-amuwo", "on": "2026-12-22" },
       "verification": "unchecked",
       "drafted": "sol-astra",
       "asOf": "2026-12-07",
@@ -1528,7 +1533,8 @@
         "datePrecision": "unknown"
       },
       "cites": [],
-      "status": "WORKING",
+      "status": "CANON",
+      "acceptedBy": { "who": "ben-amuwo", "on": "2026-12-22" },
       "verification": "unchecked",
       "drafted": "baracus",
       "asOf": "2026-12-06",
@@ -1561,7 +1567,8 @@
         "datePrecision": "unknown"
       },
       "cites": [],
-      "status": "WORKING",
+      "status": "CANON",
+      "acceptedBy": { "who": "ben-amuwo", "on": "2026-12-22" },
       "verification": "unchecked",
       "drafted": "baracus",
       "asOf": "2026-12-06",
@@ -1594,7 +1601,8 @@
         "datePrecision": "unknown"
       },
       "cites": [],
-      "status": "WORKING",
+      "status": "CANON",
+      "acceptedBy": { "who": "ben-amuwo", "on": "2026-12-22" },
       "verification": "unchecked",
       "drafted": "baracus",
       "asOf": "2026-12-06",
@@ -1627,7 +1635,8 @@
         "datePrecision": "unknown"
       },
       "cites": [],
-      "status": "WORKING",
+      "status": "CANON",
+      "acceptedBy": { "who": "ben-amuwo", "on": "2026-12-22" },
       "verification": "unchecked",
       "drafted": "baracus",
       "asOf": "2026-12-06",
@@ -1660,7 +1669,8 @@
         "datePrecision": "unknown"
       },
       "cites": [],
-      "status": "WORKING",
+      "status": "CANON",
+      "acceptedBy": { "who": "ben-amuwo", "on": "2026-12-22" },
       "verification": "unchecked",
       "drafted": "baracus",
       "asOf": "2026-12-06",
@@ -1693,7 +1703,8 @@
         "datePrecision": "unknown"
       },
       "cites": [],
-      "status": "WORKING",
+      "status": "CANON",
+      "acceptedBy": { "who": "ben-amuwo", "on": "2026-12-22" },
       "verification": "unchecked",
       "drafted": "baracus",
       "asOf": "2026-12-06",
@@ -1721,7 +1732,8 @@
         "datePrecision": "unknown"
       },
       "cites": [],
-      "status": "WORKING",
+      "status": "CANON",
+      "acceptedBy": { "who": "ben-amuwo", "on": "2026-12-22" },
       "verification": "unchecked",
       "drafted": "baracus",
       "asOf": "2026-12-06",
@@ -1754,7 +1766,8 @@
         "datePrecision": "unknown"
       },
       "cites": [],
-      "status": "WORKING",
+      "status": "CANON",
+      "acceptedBy": { "who": "ben-amuwo", "on": "2026-12-22" },
       "verification": "unchecked",
       "drafted": "baracus",
       "asOf": "2026-12-06",
@@ -1787,7 +1800,8 @@
         "datePrecision": "unknown"
       },
       "cites": [],
-      "status": "WORKING",
+      "status": "CANON",
+      "acceptedBy": { "who": "ben-amuwo", "on": "2026-12-22" },
       "verification": "unchecked",
       "drafted": "baracus",
       "asOf": "2026-12-06",
@@ -1820,7 +1834,8 @@
         "datePrecision": "unknown"
       },
       "cites": [],
-      "status": "WORKING",
+      "status": "CANON",
+      "acceptedBy": { "who": "ben-amuwo", "on": "2026-12-22" },
       "verification": "unchecked",
       "drafted": "baracus",
       "asOf": "2026-12-06",
@@ -1848,7 +1863,8 @@
         "datePrecision": "unknown"
       },
       "cites": [],
-      "status": "WORKING",
+      "status": "CANON",
+      "acceptedBy": { "who": "ben-amuwo", "on": "2026-12-22" },
       "verification": "unchecked",
       "drafted": "baracus",
       "asOf": "2026-12-06",
@@ -1876,7 +1892,8 @@
         "datePrecision": "unknown"
       },
       "cites": [],
-      "status": "WORKING",
+      "status": "CANON",
+      "acceptedBy": { "who": "ben-amuwo", "on": "2026-12-22" },
       "verification": "unchecked",
       "drafted": "baracus",
       "asOf": "2026-12-06",
@@ -1909,7 +1926,8 @@
         "datePrecision": "unknown"
       },
       "cites": [],
-      "status": "WORKING",
+      "status": "CANON",
+      "acceptedBy": { "who": "ben-amuwo", "on": "2026-12-22" },
       "verification": "unchecked",
       "drafted": "baracus",
       "asOf": "2026-12-06",
@@ -1935,7 +1953,8 @@
           "locator": "Direct request for a playable Stillpoint Dojo with vows, costs, consequences, room to laugh, and Cyberwakanda / Sifu / GTA7 / Samurai Champloo energy."
         }
       ],
-      "status": "WORKING",
+      "status": "CANON",
+      "acceptedBy": { "who": "ben-amuwo", "on": "2026-12-22" },
       "verification": "unchecked",
       "drafted": "sol-astra",
       "asOf": "2026-12-10",

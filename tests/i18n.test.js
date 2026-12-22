@@ -111,8 +111,22 @@ test('the word of the day is deterministic and never empty; the galaxy keeps no 
 
 test('N’aie pas peur is myth, echoes the Audit as counted-not-endorsed, and quotes a registered source', () => {
   const m = data.nodes.find(n => n.id === 'motif-fear-not');
-  assert.equal(m.kind, 'motif'); assert.ok(m.drafted && !m.acceptedBy);
+  assert.equal(m.kind, 'motif'); assert.ok(m.drafted && m.acceptedBy.who === 'ben-amuwo');
   assert.ok(data.sources.some(s => s.key === m.epigraph.source));
   const r = data.relations.find(r => r.id === 'fear-not-audit');
   assert.match(r.note, /counted, not endorsed/);
+});
+
+test('delegated translation approvals match the exact reviewed wording and exclude Yorùbá', async () => {
+  const {readFile} = await import('node:fs/promises');
+  const ledger = JSON.parse(await readFile(new URL('../src/i18n/approved-phrases.json',import.meta.url),'utf8'));
+  assert.deepEqual(ledger.columns,['en','fr','zh-Hans','ja','nl']);
+  for (const [english,...approved] of ledger.rows) {
+    assert.equal(approved.length,4);
+    for (const [i,text] of approved.entries()) {
+      const locale = bundle.locales.find(l=>l.meta.code===ledger.columns[i+1]);
+      assert.ok(text);
+      assert.equal(locale.strings[english],text,english+' needs a fresh review in '+locale.meta.code);
+    }
+  }
 });

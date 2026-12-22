@@ -85,7 +85,7 @@ test('I · verification is derived from citations; acceptance never upgrades it'
 });
 
 test('I · AI-drafted claims never become CANON until the author accepts them', () => {
-  assert.ok(errorsOf((d) => { node(d, 'sidus').status = 'CANON'; }).some((e) => e.includes('cannot be CANON')));
+  assert.ok(errorsOf((d) => { node(d, 'sidus').status = 'CANON'; delete node(d, 'sidus').acceptedBy; }).some((e) => e.includes('cannot be CANON')));
 });
 
 test('I · no claim upgrade: a finding carries its source\'s scope', () => {

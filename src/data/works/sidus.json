@@ -27,7 +27,8 @@
           }
         }
       ],
-      "status": "WORKING",
+      "status": "CANON",
+      "acceptedBy": { "who": "ben-amuwo", "on": "2026-12-22" },
       "verification": "source",
       "drafted": "baracus",
       "asOf": "2026-12-06",
@@ -82,7 +83,8 @@
           }
         }
       ],
-      "status": "WORKING",
+      "status": "CANON",
+      "acceptedBy": { "who": "ben-amuwo", "on": "2026-12-22" },
       "verification": "source",
       "drafted": "baracus",
       "asOf": "2026-12-06",
@@ -115,7 +117,8 @@
           }
         }
       ],
-      "status": "WORKING",
+      "status": "CANON",
+      "acceptedBy": { "who": "ben-amuwo", "on": "2026-12-22" },
       "verification": "source",
       "drafted": "baracus",
       "asOf": "2026-12-06",
@@ -148,7 +151,8 @@
           }
         }
       ],
-      "status": "WORKING",
+      "status": "CANON",
+      "acceptedBy": { "who": "ben-amuwo", "on": "2026-12-22" },
       "verification": "source",
       "drafted": "baracus",
       "asOf": "2026-12-06",
@@ -186,7 +190,8 @@
         "source": "sidus-e0a-record",
         "locator": "Zenodo record"
       },
-      "status": "WORKING",
+      "status": "CANON",
+      "acceptedBy": { "who": "ben-amuwo", "on": "2026-12-22" },
       "verification": "source",
       "drafted": "baracus",
       "asOf": "2026-12-07",
@@ -224,7 +229,8 @@
           }
         }
       ],
-      "status": "WORKING",
+      "status": "CANON",
+      "acceptedBy": { "who": "ben-amuwo", "on": "2026-12-22" },
       "verification": "source",
       "drafted": "baracus",
       "asOf": "2026-12-07",
@@ -237,6 +243,7 @@
       "title": "What E0-A does not establish",
       "summary": "The brief names four things the result does not show.",
       "status": "OPEN_QUESTION",
+      "acceptedBy": { "who": "ben-amuwo", "on": "2026-12-22" },
       "statusNote": "Not established: metarepresentation, generality to realistic architectures, an ecology of interacting channels, and any claim about biological cognition.",
       "time": {
         "datePrecision": "unknown"
@@ -295,7 +302,8 @@
         "source": "sidus-e0b-zenodo",
         "locator": "Zenodo record"
       },
-      "status": "WORKING",
+      "status": "CANON",
+      "acceptedBy": { "who": "ben-amuwo", "on": "2026-12-22" },
       "verification": "source",
       "drafted": "baracus",
       "asOf": "2026-12-07",
@@ -323,7 +331,8 @@
           }
         }
       ],
-      "status": "WORKING",
+      "status": "CANON",
+      "acceptedBy": { "who": "ben-amuwo", "on": "2026-12-22" },
       "verification": "source",
       "drafted": "baracus",
       "asOf": "2026-12-07",
@@ -336,6 +345,7 @@
       "title": "Redescription, or a useful feature?",
       "summary": "The accessibility gain is real, but matched feature engineering reproduces it.",
       "status": "OPEN_QUESTION",
+      "acceptedBy": { "who": "ben-amuwo", "on": "2026-12-22" },
       "statusNote": "Inconclusive: representational redescription remains non-identified in the tested fixture.",
       "time": {
         "datePrecision": "unknown"
@@ -364,6 +374,7 @@
       "title": "A process, or a per-cell tracker?",
       "summary": "In the registered mapping family, a per-cell tracker matches the structured model.",
       "status": "OPEN_QUESTION",
+      "acceptedBy": { "who": "ben-amuwo", "on": "2026-12-22" },
       "statusNote": "Inconclusive: process representation remains non-identified in U1.",
       "time": {
         "datePrecision": "unknown"
@@ -412,7 +423,8 @@
         "source": "sidus-e1-zenodo",
         "locator": "Zenodo record"
       },
-      "status": "WORKING",
+      "status": "CANON",
+      "acceptedBy": { "who": "ben-amuwo", "on": "2026-12-22" },
       "verification": "source",
       "drafted": "baracus",
       "asOf": "2026-12-07",
@@ -440,7 +452,8 @@
           }
         }
       ],
-      "status": "WORKING",
+      "status": "CANON",
+      "acceptedBy": { "who": "ben-amuwo", "on": "2026-12-22" },
       "verification": "source",
       "drafted": "baracus",
       "asOf": "2026-12-07",
@@ -453,6 +466,7 @@
       "title": "What happened during the 22 October interruption?",
       "summary": "A retained record reports an environment-distribution verification refusal at 20:43 and a driver restart at 20:54, Vancouver time.",
       "status": "OPEN_QUESTION",
+      "acceptedBy": { "who": "ben-amuwo", "on": "2026-12-22" },
       "statusNote": "The cause and remediation remain unresolved; the report claims neither uninterrupted execution nor fully verified recovery.",
       "time": {
         "datePrecision": "unknown"

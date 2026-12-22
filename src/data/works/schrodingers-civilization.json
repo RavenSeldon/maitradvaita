@@ -28,7 +28,8 @@
           }
         }
       ],
-      "status": "WORKING",
+      "status": "CANON",
+      "acceptedBy": { "who": "ben-amuwo", "on": "2026-12-22" },
       "verification": "source",
       "drafted": "baracus",
       "asOf": "2026-12-06",
@@ -74,7 +75,8 @@
           }
         }
       ],
-      "status": "WORKING",
+      "status": "CANON",
+      "acceptedBy": { "who": "ben-amuwo", "on": "2026-12-22" },
       "verification": "source",
       "drafted": "baracus",
       "asOf": "2026-12-06",
@@ -108,7 +110,8 @@
           }
         }
       ],
-      "status": "WORKING",
+      "status": "CANON",
+      "acceptedBy": { "who": "ben-amuwo", "on": "2026-12-22" },
       "verification": "source",
       "drafted": "baracus",
       "asOf": "2026-12-06",
@@ -142,7 +145,8 @@
           }
         }
       ],
-      "status": "WORKING",
+      "status": "CANON",
+      "acceptedBy": { "who": "ben-amuwo", "on": "2026-12-22" },
       "verification": "source",
       "drafted": "baracus",
       "asOf": "2026-12-06",
@@ -180,7 +184,8 @@
         "source": "schrociv-atlas-paper",
         "locator": "derived reading edition"
       },
-      "status": "WORKING",
+      "status": "CANON",
+      "acceptedBy": { "who": "ben-amuwo", "on": "2026-12-22" },
       "verification": "source",
       "drafted": "baracus",
       "asOf": "2026-12-07",
@@ -213,7 +218,8 @@
         "source": "schrociv-repo",
         "locator": "README.md"
       },
-      "status": "WORKING",
+      "status": "CANON",
+      "acceptedBy": { "who": "ben-amuwo", "on": "2026-12-22" },
       "verification": "source",
       "drafted": "baracus",
       "asOf": "2026-12-07",
@@ -252,7 +258,8 @@
           }
         }
       ],
-      "status": "WORKING",
+      "status": "CANON",
+      "acceptedBy": { "who": "ben-amuwo", "on": "2026-12-22" },
       "verification": "source",
       "drafted": "baracus",
       "asOf": "2026-12-07",
@@ -291,7 +298,8 @@
           }
         }
       ],
-      "status": "WORKING",
+      "status": "CANON",
+      "acceptedBy": { "who": "ben-amuwo", "on": "2026-12-22" },
       "verification": "source",
       "drafted": "baracus",
       "asOf": "2026-12-07",
@@ -320,7 +328,8 @@
           }
         }
       ],
-      "status": "WORKING",
+      "status": "CANON",
+      "acceptedBy": { "who": "ben-amuwo", "on": "2026-12-22" },
       "verification": "source",
       "drafted": "baracus",
       "asOf": "2026-12-07",
@@ -333,6 +342,7 @@
       "title": "Would evidence-state cards help readers remember?",
       "summary": "The paper names a preregistered reader evaluation of evidence-state cards as future work.",
       "status": "OPEN_QUESTION",
+      "acceptedBy": { "who": "ben-amuwo", "on": "2026-12-22" },
       "statusNote": "No reader-effect result is reported: no reader-pilot results artifact was present in the approval materials.",
       "time": {
         "datePrecision": "month",
@@ -382,7 +392,8 @@
         "source": "schrociv-audit-paper",
         "locator": "derived reading edition"
       },
-      "status": "WORKING",
+      "status": "CANON",
+      "acceptedBy": { "who": "ben-amuwo", "on": "2026-12-22" },
       "verification": "source",
       "drafted": "baracus",
       "asOf": "2026-12-07",
@@ -421,7 +432,8 @@
           }
         }
       ],
-      "status": "WORKING",
+      "status": "CANON",
+      "acceptedBy": { "who": "ben-amuwo", "on": "2026-12-22" },
       "verification": "source",
       "drafted": "baracus",
       "asOf": "2026-12-07",
@@ -450,7 +462,8 @@
           }
         }
       ],
-      "status": "WORKING",
+      "status": "CANON",
+      "acceptedBy": { "who": "ben-amuwo", "on": "2026-12-22" },
       "verification": "source",
       "drafted": "baracus",
       "asOf": "2026-12-07",
@@ -479,7 +492,8 @@
           }
         }
       ],
-      "status": "WORKING",
+      "status": "CANON",
+      "acceptedBy": { "who": "ben-amuwo", "on": "2026-12-22" },
       "verification": "source",
       "drafted": "baracus",
       "asOf": "2026-12-07",
@@ -492,6 +506,7 @@
       "title": "Containment, or a doctrine that cannot be falsified?",
       "summary": "Was the ceremonial register a motivational technology with a working containment clause, or an ideology that contains its own critique and so cannot be falsified? Both readings predict the observed outputs.",
       "status": "OPEN_QUESTION",
+      "acceptedBy": { "who": "ben-amuwo", "on": "2026-12-22" },
       "statusNote": "Distinguishing the two readings requires a control arm the study does not have.",
       "time": {
         "datePrecision": "month",
@@ -541,7 +556,8 @@
         "source": "schrociv-tale-index",
         "locator": "chapter index"
       },
-      "status": "WORKING",
+      "status": "CANON",
+      "acceptedBy": { "who": "ben-amuwo", "on": "2026-12-22" },
       "verification": "source",
       "drafted": "baracus",
       "asOf": "2026-12-07",
@@ -588,7 +604,8 @@
           }
         }
       ],
-      "status": "WORKING",
+      "status": "CANON",
+      "acceptedBy": { "who": "ben-amuwo", "on": "2026-12-22" },
       "verification": "source",
       "drafted": "baracus",
       "asOf": "2026-12-07",

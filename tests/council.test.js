@@ -7,9 +7,9 @@ import { councilPage } from '../src/app/council.js';
 const data = loadData(), graph = buildGraph(data), node = data.nodes.find(n => n.id === 'motif-council-threshold'), c = node.council;
 const ids = s => visibleChoices(c, s).map(x => x.id);
 
-test('the council is valid, WORKING myth, and carries no scores or dice', () => {
+test('the council is valid, CANON myth, and carries no scores or dice', () => {
   assert.deepEqual(validateCouncil(node), []);
-  assert.equal(node.status, 'WORKING'); assert.equal(node.drafted, 'baracus');
+  assert.equal(node.status, 'CANON'); assert.equal(node.drafted, 'baracus');
   assert.ok(!/"(score|probability|points|dice|roll|level)"/.test(JSON.stringify(c)));
 });
 
@@ -89,7 +89,7 @@ test('the expansions page gathers Nirvana, and XI opens the city without claimin
 
 test('the spice overflows from the Seventh Seat into the council, and stays myth', () => {
   const spice = data.nodes.find(n => n.id === 'motif-water-owed');
-  assert.equal(spice.kind, 'motif'); assert.equal(spice.status, 'WORKING');
+  assert.equal(spice.kind, 'motif'); assert.equal(spice.status, 'CANON');
   assert.ok(data.relations.some(r => r.from === spice.id && r.to === 'seventh-seat' && r.family === 'MOTIF'));
   let s = councilOpening(c, councilState(c)).state;
   s = councilStep(c, s, 'kick').state; s = councilStep(c, s, 'stairs').state;
@@ -136,11 +136,11 @@ test('every level-up has a reveal line, and the page stays silent until asked', 
   assert.ok(html.includes('data-council-sound aria-pressed="false"'), 'sound starts off');
 });
 
-test('Mañjuśrī’s Blade is WORKING myth drafted by Gemmi and unlocks Mañjuśrī’s Edge in the Council', () => {
+test('Mañjuśrī’s Blade is CANON myth drafted by Gemmi and unlocks Mañjuśrī’s Edge in the Council', () => {
   const blade = data.nodes.find(n => n.id === 'motif-manjushri');
   assert.ok(blade, 'motif-manjushri exists');
   assert.equal(blade.kind, 'motif');
-  assert.equal(blade.status, 'WORKING');
+  assert.equal(blade.status, 'CANON');
   assert.equal(blade.drafted, 'gemmi');
   assert.ok(data.relations.some(r => r.from === 'motif-manjushri' && r.to === 'motif-council-threshold' && r.family === 'MOTIF'));
   let s = councilOpening(c, councilState(c)).state;

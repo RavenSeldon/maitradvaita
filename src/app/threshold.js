@@ -41,7 +41,7 @@ function html() {
   return `<div class="threshold threshold-portal" role="dialog" aria-modal="true" aria-labelledby="threshold-title" lang="en" translate="no"><div class="threshold-card" data-step="knock"><div class="threshold-mobile-entry"><button type="button" data-threshold-drift>Enter the palace <span aria-hidden="true">↗</span></button></div><span class="threshold-bloom" aria-hidden="true"></span>
   <span class="threshold-hud tl" aria-hidden="true"></span><span class="threshold-hud tr" aria-hidden="true"></span><span class="threshold-hud bl" aria-hidden="true"></span><span class="threshold-hud br" aria-hidden="true"></span>
   ${authorNeon()}
-  <p class="threshold-kicker"><span lang="yo">Ẹ káàbọ̀</span><span class="threshold-kicker-rest"><i aria-hidden="true">· </i>a first visit · from the Author †</span></p>
+  <p class="threshold-kicker"><span lang="yo">Ẹ káàbọ̀</span><span class="threshold-kicker-rest"><i aria-hidden="true">· </i>a first visit · from the Author</span></p>
   <div class="threshold-knock">
     <div class="portal-copy">
       <p class="portal-eyebrow">THE MIND PALACE / BEN AMUWO</p>
@@ -50,7 +50,7 @@ function html() {
       <div class="portal-actions"><button type="button" class="threshold-primary" data-threshold-enter>Open the portal <span aria-hidden="true">↗</span></button><button type="button" class="threshold-quiet" data-threshold-wander>Take the long way</button></div>
       <p class="portal-signature"><span lang="zh-Hant">如實 · 道 · 愛 · 不二</span><span>TRUTH. THE WAY. LOVE. NOT TWO.</span></p>
     </div>
-    <div class="portal-stage">${PORTAL}<div class="portal-coordinate" aria-hidden="true"><span>01 / EINSTEIN–ROSEN</span><span>∞ / THE OTHER SIDE</span></div><p class="portal-caption">AFTER HOURS <span>·</span> NO RUSH. NOT TWO. †</p></div>
+    <div class="portal-stage">${PORTAL}<div class="portal-coordinate" aria-hidden="true"><span>01 / EINSTEIN–ROSEN</span><span>∞ / THE OTHER SIDE</span></div><p class="portal-caption">AFTER HOURS <span>·</span> NO RUSH. NOT TWO.</p></div>
   </div>
   <div class="threshold-answer" hidden>
     <h2 id="threshold-answer-title">You’re through. <em>Choose your orbit.</em></h2>
@@ -61,7 +61,7 @@ function html() {
     <p class="threshold-foot"><button type="button" class="threshold-astra" data-astra title="Make a wish">Per Aspera, Ad Astra.</button><span class="threshold-star" aria-hidden="true"></span> <span>You can knock again under “How to enter”.</span></p>
   </div>
   <div class="threshold-street" hidden>
-    <p class="threshold-kicker">No knock · the long way †</p>
+    <p class="threshold-kicker">No knock · the long way</p>
     <h2 id="threshold-street-title">You walked past. <em>The city didn’t.</em></h2>
     <p class="threshold-lede">Nobody is owed a door, so here is the street instead. The whole palace is still open to you; it is only uphill, and the climb is the point.</p>
     <p class="threshold-lede threshold-gloss">This palace keeps an old word for that climb: <i>jihād</i>, which means striving. It reads it as the striving a person does on themself first. That reading leans on a hadith scholars grade weak, and the palace says so in <a href="#/node/motif-water-owed">The water owed</a>.</p>
@@ -77,7 +77,7 @@ function html() {
 function greetReturn() {
   const d = DOORS.find(x => x.id === cameFor()), intro = document.querySelector('.cosmos-intro');
   if (!d || !intro || intro.querySelector('.threshold-return')) return;
-  intro.insertAdjacentHTML('beforeend', `<p class="threshold-return" lang="en" translate="no"><span>Welcome back †</span> ${d.back}${auraLit() ? ' <em class="threshold-aura">Ariela is lit now; the light reached this far. †</em>' : ''}${d.backHref ? ` <a href="${d.backHref}">${d.backLabel}</a>` : ''}</p>`);
+  intro.insertAdjacentHTML('beforeend', `<p class="threshold-return" lang="en" translate="no"><span>Welcome back</span> ${d.back}${auraLit() ? ' <em class="threshold-aura">Ariela is lit now; the light reached this far.</em>' : ''}${d.backHref ? ` <a href="${d.backHref}">${d.backLabel}</a>` : ''}</p>`);
 }
 
 // The night watch (Baracus, 2026-12-09 †): between eleven at night and five in the morning, by the visitor's own
@@ -85,7 +85,7 @@ function greetReturn() {
 function nightWatch() {
   const h = new Date().getHours(), intro = document.querySelector('.cosmos-intro');
   if (!(h >= 23 || h < 5) || !intro || intro.querySelector('.threshold-night')) return;
-  intro.insertAdjacentHTML('beforeend', '<p class="threshold-night" lang="en" translate="no"><span aria-hidden="true">☾</span> It is late where you are. The palace keeps its own lights; you may rest. It will remember what you came for. †</p>');
+  intro.insertAdjacentHTML('beforeend', '<p class="threshold-night" lang="en" translate="no"><span aria-hidden="true">☾</span> It is late where you are. The palace keeps its own lights; you may rest. It will remember what you came for.</p>');
 }
 
 export function openThreshold({ force = false } = {}) {

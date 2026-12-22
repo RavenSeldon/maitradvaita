@@ -18,7 +18,7 @@ test('Dojo is wholly Myth and follows all 16 filtered layer combinations',()=>{
  }
  assert.equal(dojoPage({layers:new Set(['myth']),nodes:[]},DOJO_ID),'');
  assert.equal(dojoPage({layers:new Set(['myth']),nodes:[{id:DOJO_ID,kind:'work'}]},DOJO_ID),'');
- const n=graph.byId.get(DOJO_ID);assert.equal(n.verification,'unchecked');assert.equal(n.acceptedBy,undefined);
+ const n=graph.byId.get(DOJO_ID);assert.equal(n.verification,'unchecked');assert.equal(n.acceptedBy.who,'ben-amuwo');
 });
 test('ready, paused, and finished bouts never advance; large deltas are bounded',()=>{
  const s=createBout();const before=structuredClone(s);tick(s,2);assert.deepEqual(s,before);
