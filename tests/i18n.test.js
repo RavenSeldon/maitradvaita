@@ -135,3 +135,15 @@ test('delegated translation approvals match the exact reviewed wording and exclu
     }
   }
 });
+
+test('glossary approvals include exact pronunciation aids and flag unresolved meanings', async () => {
+  const {readFile} = await import('node:fs/promises');
+  const {glossary,columns} = JSON.parse(await readFile(new URL('../src/i18n/approved-phrases.json',import.meta.url),'utf8'));
+  for (const {id,english,approved,held} of glossary) {
+    const word = sources.glossary.words.find(w=>w.id===id);
+    assert.equal(word.en.text,english);
+    assert.deepEqual([...Object.keys(approved),...Object.keys(held)].sort(),columns.slice(1).sort());
+    for (const [code,entry] of Object.entries(approved)) assert.deepEqual(word[code],entry);
+    for (const reason of Object.values(held)) assert.ok(reason.trim());
+  }
+});

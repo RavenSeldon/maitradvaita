@@ -2109,6 +2109,2057 @@
       "在其他语言中",
       "ほかの言葉で",
       null
+    ],
+    [
+      "Black dialectics",
+      "Black dialectics",
+      "Black dialectics",
+      "Black dialectics",
+      "Black dialectics"
+    ],
+    [
+      "Ben’s words: “I am, in my opinion, the Fermi Filter | Darwinian Emperor | Temperature Check”.",
+      "Les mots de Ben : “I am, in my opinion, the Fermi Filter | Darwinian Emperor | Temperature Check”.",
+      "Ben 的原话：“I am, in my opinion, the Fermi Filter | Darwinian Emperor | Temperature Check”。",
+      "Ben の言葉：“I am, in my opinion, the Fermi Filter | Darwinian Emperor | Temperature Check”。",
+      "Bens woorden: “I am, in my opinion, the Fermi Filter | Darwinian Emperor | Temperature Check”."
+    ],
+    [
+      "A name meets its reflection. The conversation stays open.",
+      "Un nom rencontre son reflet. La conversation reste ouverte.",
+      null,
+      null,
+      "Een naam ontmoet zijn spiegelbeeld. Het gesprek blijft open."
+    ],
+    [
+      "Honour what came before. Leave room to play.",
+      "Honorez ce qui vous précède. Gardez une place pour le jeu.",
+      "尊重前人留下的一切。为游戏留一点空间。",
+      "先人が残したものを大切に。遊びの余地を残そう。",
+      "Eer wat eraan voorafging. Laat ruimte om te spelen."
+    ],
+    [
+      "The Council at the Threshold",
+      "Le Conseil au seuil",
+      "门槛前的议会",
+      "敷居の評議会",
+      "De raad op de drempel"
+    ],
+    [
+      "Expansion X · a playable door. Inner voices argue before you enter; you pass a check by what you carry, and every failure turns the wheel and teaches you a thought.",
+      "Expansion X · une porte jouable. Des voix intérieures débattent avant que tu entres ; tu réussis une épreuve grâce à ce que tu portes, et chaque échec fait tourner la roue et t’apprend une pensée.",
+      null,
+      "拡張X · 遊べる扉。入る前に内なる声たちが言い争う。試練に通るかどうかは何を携えているかで決まり、失敗するたびに輪が回り、ひとつの想いを授かる。",
+      "Uitbreiding X · een speelbare deur. Innerlijke stemmen twisten voordat je binnengaat; je slaagt voor een proef door wat je bij je draagt, en elke mislukking draait het wiel en leert je een gedachte."
+    ],
+    [
+      "No dice. No numbers. Only what you carry.",
+      "Pas de dés. Pas de chiffres. Seulement ce que tu portes.",
+      "没有骰子。没有数字。只有你所携带的。",
+      "サイコロも数字もない。あるのは携えているものだけ。",
+      "Geen dobbelstenen. Geen getallen. Alleen wat je draagt."
+    ],
+    [
+      "Failing is where the best sentences live.",
+      null,
+      "最好的句子住在失败里。",
+      "最良の文は、失敗の中に住んでいる。",
+      null
+    ],
+    [
+      "The tenth door appears to those who have gone round enough.",
+      "La dixième porte apparaît à qui a assez tourné.",
+      "第十扇门，只向转够了圈的人显现。",
+      "十番目の扉は、十分に巡った者の前に現れる。",
+      "De tiende deur verschijnt voor wie vaak genoeg is rondgegaan."
+    ],
+    [
+      "Every fall costs years. Nothing you learned is lost.",
+      "Chaque chute coûte des années. Rien de ce que tu as appris n’est perdu.",
+      "每一次跌倒都要付出岁月。学到的一切都不会失去。",
+      "転ぶたびに歳月を払う。学んだことは何ひとつ失われない。",
+      "Elke val kost jaren. Niets van wat je leerde gaat verloren."
+    ],
+    [
+      "# WORKS",
+      "{0} ŒUVRES",
+      "{0} 部作品",
+      "{0} 作品",
+      "{0} WERKEN"
+    ],
+    [
+      "# WORK",
+      "{0} ŒUVRE",
+      "{0} 部作品",
+      "{0} 作品",
+      "{0} WERK"
+    ],
+    [
+      "# DOORWAYS",
+      "{0} PORTES",
+      "{0} 道门",
+      "{0} つの戸口",
+      "{0} DEUREN"
+    ],
+    [
+      "# records · # relationships",
+      "{0} notices · {1} relations",
+      "{0} 条记录 · {1} 个关系",
+      "{0} 件の記録 · {1} 件の関係",
+      "{0} records · {1} relaties"
+    ],
+    [
+      "# records · # recorded connections",
+      "{0} notices · {1} liens enregistrés",
+      "{0} 条记录 · {1} 个记录在案的联系",
+      "{0} 件の記録 · {1} 件の記録されたつながり",
+      "{0} records · {1} vastgelegde verbanden"
+    ],
+    [
+      "# CONTAINED RECORDS · # CONNECTIONS",
+      "{0} NOTICES CONTENUES · {1} LIENS",
+      "包含 {0} 条记录 · {1} 个联系",
+      "含まれる記録 {0} · つながり {1}",
+      "{0} ONDERLIGGENDE RECORDS · {1} VERBANDEN"
+    ],
+    [
+      "# contained records",
+      "{0} notices contenues",
+      "包含 {0} 条记录",
+      "含まれる記録 {0} 件",
+      "{0} onderliggende records"
+    ],
+    [
+      "# records",
+      "{0} notices",
+      "{0} 条记录",
+      "{0} 件の記録",
+      "{0} records"
+    ],
+    [
+      "# direct threads",
+      "{0} fils directs",
+      "{0} 条直接的线",
+      "直接の糸 {0} 本",
+      "{0} directe draden"
+    ],
+    [
+      "# direct thread",
+      "{0} fil direct",
+      "{0} 条直接的线",
+      "直接の糸 {0} 本",
+      "{0} directe draad"
+    ],
+    [
+      "# visible records",
+      "{0} notices visibles",
+      "{0} 条可见记录",
+      "表示中の記録 {0} 件",
+      "{0} zichtbare records"
+    ],
+    [
+      "# citations",
+      "{0} citations",
+      "{0} 条引证",
+      "引用 {0} 件",
+      null
+    ],
+    [
+      "# citation",
+      "{0} citation",
+      "{0} 条引证",
+      "引用 {0} 件",
+      null
+    ],
+    [
+      "# semantic threads in view.",
+      "{0} fils de sens visibles.",
+      "视野中有 {0} 条意义之线。",
+      "意味の糸が {0} 本見えています。",
+      "{0} betekenisdraden in beeld."
+    ],
+    [
+      "Authorship & contributions · #",
+      null,
+      "作者身份与贡献 · {0}",
+      "著者性と貢献 · {0}",
+      "Auteurschap en bijdragen · {0}"
+    ],
+    [
+      "CONSTELLATION I · # WORKS",
+      "CONSTELLATION I · {0} ŒUVRES",
+      "星座 I · {0} 部作品",
+      "星座 I · {0} 作品",
+      "STERRENBEELD I · {0} WERKEN"
+    ],
+    [
+      "CONSTELLATION VII · # WORKS",
+      "CONSTELLATION VII · {0} ŒUVRES",
+      "星座 VII · {0} 部作品",
+      "星座 VII · {0} 作品",
+      "STERRENBEELD VII · {0} WERKEN"
+    ],
+    [
+      "finding · #",
+      "résultat · {0}",
+      "发现 · {0}",
+      "知見 · {0}",
+      "bevinding · {0}"
+    ],
+    [
+      "Read {0}",
+      "Lire {0}",
+      "阅读{0}",
+      "{0}を読む",
+      "Lees {0}"
+    ],
+    [
+      "Explore {0}",
+      "Explorer {0}",
+      "探索{0}",
+      "{0}を探索",
+      "Verken {0}"
+    ],
+    [
+      "Close {0} tab",
+      "Fermer l’onglet {0}",
+      "关闭“{0}”标签",
+      "{0}のタブを閉じる",
+      "Sluit tabblad {0}"
+    ],
+    [
+      "Records and connections within {0}",
+      "Notices et liens dans {0}",
+      "{0}之中的记录与联系",
+      "{0}のなかの記録とつながり",
+      "Records en verbanden binnen {0}"
+    ],
+    [
+      "Within {0}",
+      "Dans {0}",
+      "在{0}之中",
+      "{0}のなか",
+      "Binnen {0}"
+    ],
+    [
+      "{0}, {1} works",
+      "{0}, {1} œuvres",
+      "{0}，{1} 部作品",
+      "{0}、{1} 作品",
+      "{0}, {1} werken"
+    ],
+    [
+      "{0}, {1} work",
+      "{0}, {1} œuvre",
+      "{0}，{1} 部作品",
+      "{0}、{1} 作品",
+      "{0}, {1} werk"
+    ],
+    [
+      "Check recorded {0} by {1}",
+      "Vérification enregistrée le {0} par {1}",
+      "{1} 于 {0} 记录核对",
+      "{0}に{1}が確認を記録",
+      "Controle vastgelegd op {0} door {1}"
+    ],
+    [
+      "{0} · nested CHAMBER",
+      "{0} · CHAMBRE imbriquée",
+      "{0} · 嵌套的室",
+      "{0} · 入れ子の部屋",
+      "{0} · geneste KAMER"
+    ],
+    [
+      "{0} · derived from earliest dated child",
+      null,
+      "{0} · 由最早有日期的子记录推得",
+      "{0} · 日付のある最古の子記録から導出",
+      "{0} · afgeleid van het vroegst gedateerde onderdeel"
+    ],
+    [
+      "Language · {0}",
+      "Langue · {0}",
+      "语言 · {0}",
+      "言語 · {0}",
+      "Taal · {0}"
+    ],
+    [
+      "{0} selected. {1} semantic threads in view.",
+      "{0} sélectionné. {1} fils de sens visibles.",
+      "已选择{0}。视野中有 {1} 条意义之线。",
+      "{0}を選択中。意味の糸が {1} 本見えています。",
+      "{0} geselecteerd. {1} betekenisdraden in beeld."
+    ],
+    [
+      "Echo {0} of {1}: {2}. Imagined lore; it asserts nothing about the record. {3} echoes lit.",
+      "Écho {0} sur {1} : {2}. Légende imaginée ; elle n’affirme rien sur la notice. {3} échos allumés.",
+      "第 {0} 个回声，共 {1} 个：{2}。想象的传说，不对记录作任何断言。已点亮 {3} 个回声。",
+      "こだま {0}/{1}：{2}。想像の伝承で、記録については何も主張しません。{3} のこだまが灯りました。",
+      null
+    ],
+    [
+      "Echo {0} of {1}: {2}. Imagined lore; it asserts nothing about the record. {3} echo lit.",
+      "Écho {0} sur {1} : {2}. Légende imaginée ; elle n’affirme rien sur la notice. {3} écho allumé.",
+      "第 {0} 个回声，共 {1} 个：{2}。想象的传说，不对记录作任何断言。已点亮 {3} 个回声。",
+      "こだま {0}/{1}：{2}。想像の伝承で、記録については何も主張しません。{3} のこだまが灯りました。",
+      null
+    ],
+    [
+      "Drafted by {0}.",
+      "Rédigé par {0}.",
+      "由 {0} 起草。",
+      "{0}による下書き。",
+      "Opgesteld door {0}."
+    ],
+    [
+      "Light in {0}",
+      null,
+      null,
+      null,
+      null
+    ],
+    [
+      "This palace · website address reserved",
+      "Ce palais · adresse web réservée",
+      null,
+      null,
+      "Dit paleis · webadres gereserveerd"
+    ],
+    [
+      "Project resources",
+      "Ressources du projet",
+      "项目资源",
+      "プロジェクト資料",
+      "Projectbronnen"
+    ],
+    [
+      "Stillpoint Dojo",
+      "Dojo Stillpoint",
+      "Stillpoint 道场",
+      "Stillpoint 道場",
+      "Stillpoint-dojo"
+    ],
+    [
+      "The city is loud. Your next move does not have to be.",
+      "La ville est bruyante. Votre prochain geste n’a pas à l’être.",
+      "城市喧闹。你的下一步不必如此。",
+      "街は騒がしい。次の一手まで騒がしくなくていい。",
+      "De stad is luid. Je volgende beweging hoeft dat niet te zijn."
+    ],
+    [
+      "Read the terms. Keep your feet. Leave room to laugh.",
+      "Lisez les conditions. Gardez l’équilibre. Faites une place au rire.",
+      "看清条件。站稳脚步。留点欢笑的余地。",
+      null,
+      "Lees de voorwaarden. Blijf in balans. Laat ruimte om te lachen."
+    ],
+    [
+      "Expansions X · XI",
+      "Expansions X · XI",
+      "扩展 X · XI",
+      "拡張 X · XI",
+      "Uitbreidingen X · XI"
+    ],
+    [
+      "The expansions",
+      "Les expansions",
+      "扩展",
+      "拡張",
+      "De uitbreidingen"
+    ],
+    [
+      "The expansions.",
+      "Les expansions.",
+      "扩展。",
+      "拡張。",
+      "De uitbreidingen."
+    ],
+    [
+      "Room left to grow.",
+      "De la place pour grandir.",
+      "留给生长的空间。",
+      "育つための余白。",
+      "Ruimte om te groeien."
+    ],
+    [
+      "BEYOND THE SEVEN REALMS",
+      "AU-DELÀ DES SEPT ROYAUMES",
+      "七界之外",
+      "七つの領域の彼方",
+      "VOORBIJ DE ZEVEN RIJKEN"
+    ],
+    [
+      "Spaces the author added after the realms. They live on the myth plane and assert nothing.",
+      "Des espaces que l’auteur a ajoutés après les royaumes. Ils vivent sur le plan du mythe et n’affirment rien.",
+      "作者在诸界之后加入的空间。它们位于神话平面，不作任何断言。",
+      null,
+      "Ruimtes die de auteur na de rijken toevoegde. Ze leven op het mythevlak en beweren niets."
+    ],
+    [
+      "Curiosity tempered with wisdom",
+      "La curiosité tempérée par la sagesse",
+      "以智慧调和的好奇",
+      null,
+      "Nieuwsgierigheid, getemperd door wijsheid"
+    ],
+    [
+      "Blank space",
+      "Espace vierge",
+      "留白",
+      "余白",
+      "Lege ruimte"
+    ],
+    [
+      "Reserved",
+      "Réservé",
+      "保留",
+      "予約済み",
+      "Gereserveerd"
+    ],
+    [
+      "The tenth expansion. A room after hours and a council at a door, on the myth plane. Play rewards; it never obliges.",
+      "La dixième expansion. Une salle après la fermeture et un conseil devant une porte, sur le plan du mythe. Le jeu récompense ; il n’oblige jamais.",
+      "第十个扩展。神话平面上，一间打烊后的房间，一扇门前的议会。游戏给予回报，从不强迫。",
+      null,
+      "De tiende uitbreiding. Een kamer na sluitingstijd en een raad bij een deur, op het mythevlak. Spel beloont; het verplicht nooit."
+    ],
+    [
+      "Kept empty on purpose. A free, original anime crime-world game will be built here one day, its own world and legally its own. Nothing has been made yet.",
+      null,
+      null,
+      null,
+      null
+    ],
+    [
+      "Working nickname: GTA2077. The finished game will carry a name of its own.",
+      "Surnom de travail : GTA2077. Le jeu achevé portera un nom bien à lui.",
+      "暂用昵称：GTA2077。完成后的游戏会有自己的名字。",
+      "仮の呼び名：GTA2077。完成したゲームには独自の名前がつく。",
+      "Werkbijnaam: GTA2077. Het voltooide spel krijgt een eigen naam."
+    ],
+    [
+      "Play the Council ↗",
+      "Jouer le Conseil ↗",
+      null,
+      "評議会で遊ぶ ↗",
+      "Speel de Raad ↗"
+    ],
+    [
+      "How to enter",
+      "Comment entrer",
+      "如何进入",
+      "入り方",
+      "Hoe binnen te gaan"
+    ],
+    [
+      "CYBERHALLA",
+      "CYBERHALLA",
+      "CYBERHALLA",
+      "CYBERHALLA",
+      "CYBERHALLA"
+    ],
+    [
+      "0 SAMSARA · VALHALLA",
+      "0 SAMSARA · VALHALLA",
+      "0 SAMSARA · VALHALLA",
+      "0 SAMSARA · VALHALLA",
+      "0 SAMSARA · VALHALLA"
+    ],
+    [
+      "Violet at the threshold. A deep-red point named HEL. A laugh somewhere beyond the stars.",
+      "Du violet sur le seuil. Un point rouge profond nommé HEL. Un rire, quelque part au-delà des étoiles.",
+      "门槛上闪着紫光。一个名为 HEL 的深红光点。星辰之外，某处传来笑声。",
+      "敷居に紫の光。HELと名づけられた深紅の光点。星々の向こうのどこかで、笑い声。",
+      "Violet op de drempel. Een dieprood lichtpunt genaamd HEL. Een lach, ergens voorbij de sterren."
+    ],
+    [
+      "Nirvana",
+      "Nirvana",
+      "Nirvana",
+      "Nirvana",
+      "Nirvana"
+    ],
+    [
+      "Gold at the threshold. A laugh somewhere beyond the stars.",
+      "De l’or sur le seuil. Un rire, quelque part au-delà des étoiles.",
+      "门槛上闪着金光。星辰之外，某处传来笑声。",
+      "敷居に金色の光。星々の向こうのどこかで、笑い声。",
+      "Goud op de drempel. Een lach, ergens voorbij de sterren."
+    ],
+    [
+      "Bring the swagger. Keep the open hand.",
+      "Viens avec ton panache. Garde la main ouverte.",
+      null,
+      "堂々と来よう。手は開いたままで。",
+      "Breng je bravoure mee. Houd je hand open."
+    ],
+    [
+      "Curiosity asks. Wisdom listens. Care decides what happens next.",
+      "La curiosité questionne. La sagesse écoute. La sollicitude décide de la suite.",
+      "好奇发问。智慧倾听。关怀决定下一步。",
+      "好奇心が問い、知恵が聴く。思いやりが次の一歩を決める。",
+      "Nieuwsgierigheid vraagt. Wijsheid luistert. Zorg bepaalt wat volgt."
+    ],
+    [
+      "Lucifer, Naruto, Sasuke and Rimuru wait in the wings; every imagined world may bring a chair.",
+      "Lucifer, Naruto, Sasuke et Rimuru attendent en coulisses ; chaque monde imaginé peut apporter une chaise.",
+      "Lucifer、Naruto、Sasuke 和 Rimuru 在侧幕等候；每个想象中的世界都可以带来一把椅子。",
+      "Lucifer、Naruto、Sasuke、Rimuru が舞台袖で待つ。想像の世界はどれも、椅子を一脚持ち込める。",
+      "Lucifer, Naruto, Sasuke en Rimuru wachten in de coulissen; elke verbeelde wereld mag een stoel meebrengen."
+    ],
+    [
+      "Laplace’s workshop keeps a spare chair for uncertainty.",
+      "L’atelier de Laplace garde une chaise pour l’incertitude.",
+      "拉普拉斯的工坊为不确定性留着一把椅子。",
+      "ラプラスの工房には、不確かさのための椅子が一脚ある。",
+      "De werkplaats van Laplace houdt een stoel vrij voor onzekerheid."
+    ],
+    [
+      "Joy + 愛. Try, notice, revise. The door stays open.",
+      "Joie + 愛. Essayer, observer, réviser. La porte reste ouverte.",
+      "喜悦 + 愛。尝试，留意，修正。门始终敞开。",
+      "喜び + 愛。試し、気づき、改める。扉は開いたまま。",
+      "Vreugde + 愛. Probeer, merk op, herzie. De deur blijft open."
+    ],
+    [
+      "Creative references",
+      "Références créatives",
+      "创作参考",
+      "創作の参考",
+      "Creatieve verwijzingen"
+    ],
+    [
+      "THE DOORS BEHIND THE IMAGINATION",
+      "LES PORTES DERRIÈRE L’IMAGINATION",
+      "想象背后的门",
+      "想像の奥にある扉",
+      "DE DEUREN ACHTER DE VERBEELDING"
+    ],
+    [
+      "Enter with curiosity.",
+      "Entrez avec curiosité.",
+      "怀着好奇走进来。",
+      "好奇心を持って入ろう。",
+      "Kom nieuwsgierig binnen."
+    ],
+    [
+      "Compassion & discernment",
+      "Compassion et discernement",
+      "慈悲与明辨",
+      null,
+      "Mededogen en onderscheidingsvermogen"
+    ],
+    [
+      "The theatre of possibility",
+      "Le théâtre des possibles",
+      "可能性的剧场",
+      "可能性の劇場",
+      "Het theater van mogelijkheden"
+    ],
+    [
+      "Laplace’s workshop",
+      "L’atelier de Laplace",
+      "拉普拉斯的工坊",
+      "ラプラスの工房",
+      "De werkplaats van Laplace"
+    ],
+    [
+      "Mañjuśrī’s Blade",
+      "La lame de Mañjuśrī",
+      "文殊之剑",
+      "文殊の剣",
+      "Het lemmet van Mañjuśrī"
+    ],
+    [
+      "wisdom, discernment",
+      "sagesse, discernement",
+      "智慧，明辨",
+      "智慧、見極め",
+      "wijsheid, onderscheidingsvermogen"
+    ],
+    [
+      "The sword of discernment, forged in neon indigo and gold: cutting confusion without harming the witness. An authored myth entry drafted by Gemmi.",
+      "L’épée du discernement, forgée d’indigo néon et d’or : trancher la confusion sans blesser le témoin. Une entrée mythique rédigée par Gemmi.",
+      "以霓虹靛蓝与金锻造的明辨之剑：斩断迷惑，而不伤及见证者。由 Gemmi 起草的神话层条目。",
+      null,
+      "Het zwaard van onderscheidingsvermogen, gesmeed in neon-indigo en goud: verwarring doorsnijden zonder de getuige te schaden. Een mythe-invoer opgesteld door Gemmi."
+    ],
+    [
+      "The sword is not for winning an argument. It is for separating what is witnessed from what is merely loud.",
+      null,
+      null,
+      "剣は議論に勝つためのものではない。見届けられたことと、ただ声が大きいだけのことを分けるためのものだ。",
+      "Het zwaard dient niet om een discussie te winnen. Het scheidt wat gezien is van wat enkel luid klinkt."
+    ],
+    [
+      "In the adire dark, an edge of cyan and gold draws a clean seam between the record and the dream.",
+      "Dans le sombre adire, un fil de cyan et d’or trace une couture nette entre l’archive et le rêve.",
+      null,
+      null,
+      "In het donker van adire trekt een rand van cyaan en goud een zuivere naad tussen het verslag en de droom."
+    ],
+    [
+      "Chrollo reads the page before he steals it; Mañjuśrī cuts the binding so the page can breathe.",
+      "Chrollo lit la page avant de la voler ; Mañjuśrī tranche la reliure pour que la page respire.",
+      "库洛洛在偷走书页之前先读完它；文殊则斩开装订，好让书页得以呼吸。",
+      "クロロは奪う前にその頁を読む。文殊は頁が息をできるように綴じ糸を断つ。",
+      "Chrollo leest de bladzijde voordat hij haar steelt; Mañjuśrī snijdt de band door zodat zij kan ademen."
+    ],
+    [
+      "Every false binary falls into two halves, and neither half needs to die for the truth to stand.",
+      "Chaque fausse binarité se sépare en deux moitiés, et aucune n’a besoin de mourir pour que la vérité tienne debout.",
+      null,
+      "誤った二項対立は二つに分かれるが、真実が立つためにどちらの半分も死ぬ必要はない。",
+      "Elke valse tweedeling valt in twee helften, en geen van beide hoeft te sterven om de waarheid te laten staan."
+    ],
+    [
+      "Hold the blade lightly. Wisdom that forgets tenderness is only another kind of noise.",
+      "Tiens la lame avec légèreté. Une sagesse qui oublie la tendresse n’est qu’une autre forme de bruit.",
+      "轻握剑柄。忘记温柔的智慧，不过是另一种喧嚣。",
+      "刃は軽く握れ。優しさを忘れた智慧は、別の種類の雑音にすぎない。",
+      "Houd het lemmet licht vast. Wijsheid die tederheid vergeet is slechts een andere vorm van ruis."
+    ],
+    [
+      "The water owed",
+      "L’eau due",
+      "所欠之水",
+      null,
+      "Het verschuldigde water"
+    ],
+    [
+      "The spice, read through the Seventh Seat: whatever a world cannot live without, and the debt it owes downstream. Dune, jihad as striving, and Vīrya, held side by side.",
+      null,
+      null,
+      null,
+      null
+    ],
+    [
+      "From this lens the spice is water wearing a crown: that is to say, whatever a world cannot live without becomes the thing it is governed by.",
+      "Sous cet angle, l’épice est de l’eau qui porte une couronne : autrement dit, ce dont un monde ne peut se passer devient ce qui le gouverne.",
+      "从这个角度看，香料是戴着王冠的水：也就是说，一个世界离不开什么，就会被什么所统治。",
+      "この見方では、スパイスは王冠をかぶった水だ。つまり、世界がそれなしに生きられないものが、その世界を統べるものになる。",
+      "Vanuit deze lens is de specerij water met een kroon: dat wil zeggen, wat een wereld niet kan missen, wordt datgene waardoor ze geregeerd wordt."
+    ],
+    [
+      "Six seats drink first. The seventh sits downstream, and downstream is where every debt is finally collected.",
+      "Six sièges boivent les premiers. Le septième est en aval, et c’est en aval que toute dette finit par être réclamée.",
+      "六席先饮。第七席在下游，而下游正是每一笔债最终被追讨的地方。",
+      "六つの席が先に飲む。七つ目は下流に座り、下流こそ、あらゆる借りが最後に取り立てられる場所だ。",
+      "Zes zetels drinken eerst. De zevende zit stroomafwaarts, en stroomafwaarts wordt elke schuld uiteindelijk geïnd."
+    ],
+    [
+      "Jihad, first of all, is a verb: to strive. The greater struggle, the tradition says, is the one against one’s own appetite.",
+      null,
+      null,
+      null,
+      null
+    ],
+    [
+      "Vīrya is the same effort in another tongue: vigour that must begin with the self, because it may not end there.",
+      null,
+      null,
+      null,
+      null
+    ],
+    [
+      "Herbert folded a warning into the desert: beware of heroes. I keep it on the seventh chair, where a hero would like to sit.",
+      "Herbert a plié un avertissement dans le désert : méfiez-vous des héros. Je le garde sur la septième chaise, là où un héros aimerait s’asseoir.",
+      "赫伯特把一句警告折进了沙漠：当心英雄。我把它放在第七把椅子上，那正是英雄想坐的位置。",
+      "ハーバートは砂漠にひとつの警告を折り込んだ。英雄に用心せよ。私はそれを七番目の椅子に置いておく。英雄が座りたがる場所に。",
+      null
+    ],
+    [
+      "The river does not know it is a metaphor. The village downstream was never asked whether it wanted to be one.",
+      "La rivière ne sait pas qu’elle est une métaphore. On n’a jamais demandé au village en aval s’il voulait en être une.",
+      "河流不知道自己是一个隐喻。下游的村庄从未被问过，是否愿意成为隐喻。",
+      "川は自分が比喩だと知らない。下流の村は、比喩になりたいかと一度も尋ねられなかった。",
+      "De rivier weet niet dat ze een metafoor is. Het dorp stroomafwaarts werd nooit gevraagd of het er een wilde zijn."
+    ],
+    [
+      "# RECORDS",
+      "{0} NOTICES",
+      "{0} 条记录",
+      "{0} 件の記録",
+      "{0} RECORDS"
+    ],
+    [
+      "# RECORD",
+      "{0} NOTICE",
+      "{0} 条记录",
+      "{0} 件の記録",
+      "{0} RECORD"
+    ],
+    [
+      "methodological",
+      "méthodologique",
+      "方法上的",
+      "方法論的",
+      "methodologisch"
+    ],
+    [
+      "uses method",
+      "utilise la méthode",
+      "使用方法",
+      "方法を用いる",
+      "gebruikt methode"
+    ],
+    [
+      "structural analogy",
+      "analogie structurelle",
+      "结构类比",
+      "構造的類比",
+      "structurele analogie"
+    ],
+    [
+      "cross domain parallel",
+      "parallèle entre domaines",
+      null,
+      null,
+      "parallel tussen domeinen"
+    ],
+    [
+      "comparable pattern",
+      "motif comparable",
+      "可比的模式",
+      "比較できるパターン",
+      "vergelijkbaar patroon"
+    ],
+    [
+      "contains",
+      "contient",
+      "包含",
+      "含む",
+      "bevat"
+    ],
+    [
+      "original interpretation",
+      "interprétation originale",
+      "原创诠释",
+      "独自の解釈",
+      null
+    ],
+    [
+      "philosophical reading",
+      "lecture philosophique",
+      "哲学解读",
+      "哲学的な読み",
+      "filosofische lezing"
+    ],
+    [
+      "proposed synthesis",
+      "synthèse proposée",
+      "拟议的综合",
+      "提案された総合",
+      "voorgestelde synthese"
+    ],
+    [
+      "documentary",
+      "documentaire",
+      "文献的",
+      "文書上の",
+      "documentair"
+    ],
+    [
+      "names concept",
+      "nomme un concept",
+      null,
+      null,
+      "benoemt begrip"
+    ],
+    [
+      "comparative",
+      "comparatif",
+      "比较的",
+      null,
+      "vergelijkend"
+    ],
+    [
+      "proposed",
+      "proposé",
+      "拟议",
+      "提案",
+      "voorgesteld"
+    ],
+    [
+      "mythic",
+      "mythique",
+      "神话的",
+      "神話的",
+      "mythisch"
+    ],
+    [
+      "symbolic echo",
+      "écho symbolique",
+      "象征的回声",
+      "象徴的なこだま",
+      "symbolische echo"
+    ],
+    [
+      "qualifies",
+      "nuance",
+      "限定",
+      "限定する",
+      "nuanceert"
+    ],
+    [
+      "authorship",
+      null,
+      "作者身份",
+      "著者性",
+      "auteurschap"
+    ],
+    [
+      "authored",
+      "écrit",
+      "撰写",
+      "執筆",
+      "geschreven"
+    ],
+    [
+      "developed",
+      "développé",
+      "开发",
+      "開発",
+      "ontwikkeld"
+    ],
+    [
+      "contributed",
+      "contribué",
+      "贡献",
+      "貢献",
+      "bijgedragen"
+    ],
+    [
+      "unchecked",
+      "non vérifié",
+      "未核对",
+      "未確認",
+      "niet gecontroleerd"
+    ],
+    [
+      "author",
+      "auteur",
+      "作者",
+      "著者",
+      "auteur"
+    ],
+    [
+      "collective",
+      "collectif",
+      "集体",
+      "集団",
+      "collectief"
+    ],
+    [
+      "Timeline",
+      "Chronologie",
+      "时间线",
+      "年表",
+      "Tijdlijn"
+    ],
+    [
+      "artist not recorded",
+      "artiste non enregistré",
+      "未记录艺术家",
+      "アーティスト未記録",
+      "artiest niet vastgelegd"
+    ],
+    [
+      "Rushi soundtrack",
+      "Bande sonore de Rushi",
+      null,
+      "Rushiのサウンドトラック",
+      "Soundtrack van Rushi"
+    ],
+    [
+      "THE TONGUES",
+      "LES LANGUES",
+      "诸语",
+      null,
+      null
+    ],
+    [
+      "Enter stillness",
+      "Entrer dans l’immobilité",
+      "进入静止",
+      null,
+      null
+    ],
+    [
+      "Shared records & contributors",
+      "Notices partagées et contributeurs",
+      "共享记录与贡献者",
+      "共有された記録と貢献者",
+      "Gedeelde records en bijdragers"
+    ],
+    [
+      "An open room.",
+      "Une salle ouverte.",
+      "一间开放的屋子。",
+      "開かれた部屋。",
+      "Een open kamer."
+    ],
+    [
+      "Art yet to arrive.",
+      "L’art encore à venir.",
+      "艺术尚未到来。",
+      "まだ来ない芸術。",
+      "Kunst die nog moet komen."
+    ],
+    [
+      "HELD ACROSS THE REALMS",
+      "TENU À TRAVERS LES ROYAUMES",
+      null,
+      "領域をこえて保たれる",
+      "GEDRAGEN DOOR DE RIJKEN"
+    ],
+    [
+      "Methods, meanings",
+      "Méthodes, sens",
+      "方法、意义",
+      "方法、意味",
+      "Methoden, betekenissen"
+    ],
+    [
+      "& the hands behind them.",
+      "et les mains derrière eux.",
+      "以及背后的双手。",
+      "そしてその背後の手。",
+      "en de handen erachter."
+    ],
+    [
+      "Compound readings",
+      "Lectures composées",
+      "复合解读",
+      "複合的な読み",
+      "Samengestelde lezingen"
+    ],
+    [
+      "The collected threads.",
+      "Les fils rassemblés.",
+      "汇集的线。",
+      "集められた糸。",
+      "De verzamelde draden."
+    ],
+    [
+      "Choose a project in the explorer or map. Its records open as tabs; backlinks keep the surrounding context close.",
+      "Choisissez un projet dans l’explorateur ou la carte. Ses notices s’ouvrent en onglets ; les rétroliens gardent le contexte à portée.",
+      "在浏览栏或地图中选择一个项目。它的记录以标签打开；反向链接让周围的上下文近在手边。",
+      "エクスプローラーか地図でプロジェクトを選ぶ。記録はタブで開き、被リンクがまわりの文脈を近くに保ちます。",
+      "Kies een project in de verkenner of op de kaart. De records openen als tabbladen; terugverwijzingen houden de context dichtbij."
+    ],
+    [
+      "Ariela remains an empty room for art. Nothing has been added to its record.",
+      "Ariela reste une salle vide pour l’art. Rien n’a été ajouté à sa notice.",
+      "Ariela 仍是一间空着的艺术之室。它的记录中尚未添加任何东西。",
+      "Arielaは芸術のための空の部屋のままです。記録にはまだ何も加えられていません。",
+      "Ariela blijft een lege kamer voor kunst. Er is niets aan haar record toegevoegd."
+    ],
+    [
+      "A doorway into the existing records. The deeper chamber remains planned.",
+      "Une porte vers les notices existantes. La chambre plus profonde reste à venir.",
+      "通往现有记录的一道门。更深的室仍在计划中。",
+      "既存の記録への戸口。より深い部屋はまだ計画中です。",
+      "Een deur naar de bestaande records. De diepere kamer staat nog op de planning."
+    ],
+    [
+      "marks a claim drafted by an AI collaborator that Ben has not yet accepted.",
+      "signale une affirmation rédigée par un collaborateur IA que Ben n’a pas encore acceptée.",
+      "标记由 AI 合作者起草、Ben 尚未接受的主张。",
+      "AI協力者が下書きし、Benがまだ承認していない主張を示します。",
+      "markeert een bewering opgesteld door een AI-medewerker die Ben nog niet heeft aanvaard."
+    ],
+    [
+      "Drafted by Baracus; awaiting the author's acceptance",
+      "Rédigé par Baracus ; en attente de l’acceptation de l’auteur",
+      "由 Baracus 起草；等待作者接受",
+      "Baracusによる下書き。著者の承認待ち",
+      "Opgesteld door Baracus; wacht op aanvaarding door de auteur"
+    ],
+    [
+      "Works are groves, records are clearings, shared ideas are paths. Above them, readings compare and lore imagines. A reading is inferred and carries its caveat. Lore asserts nothing about the record.",
+      "Les œuvres sont des bosquets, les notices des clairières, les idées partagées des sentiers. Au-dessus, les lectures comparent et la légende imagine. Une lecture est inférée et porte sa réserve. La légende n’affirme rien sur la notice.",
+      "作品是林，记录是林间空地，共享的想法是小径。在它们之上，解读作比较，传说作想象。解读是推断，带着它的保留意见。传说对记录不作任何断言。",
+      "作品は林、記録は空き地、分かちあう考えは小径。その上で、読みは比べ、伝承は想像する。読みは推論であり、但し書きを伴う。伝承は記録について何も主張しない。",
+      null
+    ],
+    [
+      "A palace of attention.",
+      "Un palais de l’attention.",
+      "一座专注的宫殿。",
+      null,
+      "Een paleis van aandacht."
+    ],
+    [
+      "A practice of care.",
+      "Une pratique du soin.",
+      "一种关怀的修习。",
+      "ケアの実践。",
+      "Een beoefening van zorg."
+    ],
+    [
+      "An enduring, authored home for Ben Amuwo’s body of work: a cosmos to explore, a record to question, a place to return.",
+      "Une demeure durable et signée pour l’ensemble de l’œuvre de Ben Amuwo : un cosmos à explorer, une notice à interroger, un lieu où revenir.",
+      "Ben Amuwo 全部作品的一个持久、有作者署名的家：可探索的宇宙，可质询的记录，可回归的地方。",
+      null,
+      null
+    ],
+    [
+      "As it really is.",
+      "Tel que c’est vraiment.",
+      null,
+      "ありのままに。",
+      "Zoals het werkelijk is."
+    ],
+    [
+      "Beauty is not evidence. A record carries its sources; an interpretation carries its caveats. Editorial acceptance and source verification remain separate.",
+      "La beauté n’est pas une preuve. Une notice porte ses sources ; une interprétation porte ses réserves. L’acceptation éditoriale et la vérification des sources restent distinctes.",
+      "美不是证据。记录带着它的来源；诠释带着它的保留意见。编辑上的接受与来源核对彼此分开。",
+      "美しさは証拠ではありません。記録は出典を、解釈は但し書きを伴います。編集上の承認と出典の確認は別のものです。",
+      "Schoonheid is geen bewijs. Een record draagt zijn bronnen; een interpretatie draagt haar kanttekeningen. Redactionele aanvaarding en broncontrole blijven gescheiden."
+    ],
+    [
+      "A way through.",
+      "Un passage.",
+      "一条通途。",
+      "通り抜ける道。",
+      "Een weg erdoorheen."
+    ],
+    [
+      "Enter anywhere. Every work is reachable in the reading index, and every original work keeps its own home. Exploration is an invitation, never an obligation.",
+      "Entrez par où vous voulez. Chaque œuvre est accessible dans l’index de lecture, et chaque œuvre originale garde sa propre demeure. L’exploration est une invitation, jamais une obligation.",
+      "从任何地方进入。每部作品都可在阅读索引中找到，每部原作都保有自己的家。探索是邀请，从不是义务。",
+      "どこからでも入れます。どの作品も読書索引から届き、どの原作も自分の家を保ちます。探索は招待であり、義務ではありません。",
+      null
+    ],
+    [
+      "Honour the hands.",
+      "Honorer les mains.",
+      "敬重那些手。",
+      "手に敬意を。",
+      "Eer de handen."
+    ],
+    [
+      "Works have authors, communities and predecessors. AI collaborators are named as AI. Specific contributions are recorded only where documented.",
+      "Les œuvres ont des auteurs, des communautés et des prédécesseurs. Les collaborateurs IA sont nommés comme IA. Les contributions précises ne sont enregistrées que là où elles sont documentées.",
+      "作品有作者、社群与前人。AI 合作者被标明为 AI。具体贡献只在有据可查之处记录。",
+      "作品には著者、共同体、先人がいます。AI協力者はAIとして名指されます。具体的な貢献は記録がある場合にのみ記されます。",
+      "Werken hebben auteurs, gemeenschappen en voorgangers. AI-medewerkers worden als AI benoemd. Specifieke bijdragen worden alleen vastgelegd waar ze gedocumenteerd zijn."
+    ],
+    [
+      "Relation, without erasure.",
+      "La relation, sans effacement.",
+      "关系，而不抹除。",
+      "消さずに、関係を。",
+      "Relatie, zonder uitwissing."
+    ],
+    [
+      "The seven realms and the woven sanctuary are an artistic map. Proximity, rings and light imply neither a historical sequence nor an evidential relationship.",
+      "Les sept royaumes et le sanctuaire tissé sont une carte artistique. La proximité, les anneaux et la lumière n’impliquent ni une séquence historique ni un lien de preuve.",
+      "七个领域与编织的圣所是一幅艺术地图。远近、环与光既不意味着历史顺序，也不意味着证据关系。",
+      "七つの領域と織られた聖域は芸術的な地図です。近さや輪や光は、歴史的な順序も証拠の関係も意味しません。",
+      "De zeven rijken en het geweven heiligdom zijn een artistieke kaart. Nabijheid, ringen en licht impliceren geen historische volgorde en geen bewijsrelatie."
+    ],
+    [
+      "About this expression",
+      "À propos de cette expression",
+      "关于这一表达",
+      "この表現について",
+      "Over deze uitdrukking"
+    ],
+    [
+      "inspires the quiet cosmic atmosphere and care with claims.",
+      "inspire l’atmosphère cosmique et paisible, et le soin apporté aux affirmations.",
+      "启发了宁静的宇宙氛围，以及对待主张的审慎。",
+      "静かな宇宙の雰囲気と、主張への慎重さに着想を与えています。",
+      "inspireert de stille kosmische sfeer en de zorg voor beweringen."
+    ],
+    [
+      "THE AUTHOR & THE COLLABORATORS",
+      "L’AUTEUR ET LES COLLABORATEURS",
+      "作者与合作者",
+      "著者と協力者たち",
+      "DE AUTEUR EN DE MEDEWERKERS"
+    ],
+    [
+      "Honour all who came before.",
+      "Honorer tous ceux qui sont venus avant.",
+      "敬重所有先行者。",
+      "先に来たすべての人に敬意を。",
+      "Eer allen die voorgingen."
+    ],
+    [
+      "SIGNS THAT DO SOMETHING",
+      "DES SIGNES QUI AGISSENT",
+      "有所作为的符号",
+      "はたらく記号",
+      "TEKENS DIE IETS DOEN"
+    ],
+    [
+      "The form carries",
+      "La forme porte",
+      "形式承载着",
+      "形が運ぶのは",
+      "De vorm draagt"
+    ],
+    [
+      "the commitment.",
+      "l’engagement.",
+      "承诺。",
+      "約束。",
+      null
+    ],
+    [
+      "These signs belong to the way the palace is read, inhabited and cared for. Their uses here are distinguished from historical or linguistic claims.",
+      "Ces signes appartiennent à la manière dont le palais est lu, habité et soigné. Leurs usages ici se distinguent de toute affirmation historique ou linguistique.",
+      "这些符号属于宫殿被阅读、居住与照料的方式。它们在此的用法与历史或语言学上的主张有别。",
+      "これらの記号は、宮殿が読まれ、住まわれ、手入れされる仕方に属します。ここでの用法は、歴史的・言語学的な主張とは区別されます。",
+      "Deze tekens horen bij de manier waarop het paleis gelezen, bewoond en verzorgd wordt. Hun gebruik hier staat los van historische of taalkundige beweringen."
+    ],
+    [
+      "Let the record speak.",
+      "Laisser parler la notice.",
+      "让记录说话。",
+      "記録に語らせる。",
+      "Laat het record spreken."
+    ],
+    [
+      "A beautiful sky cannot verify a claim. Sources, scopes, uncertainty and acceptance remain distinct in every reading. The mark appears at the point where a record opens into its provenance.",
+      "Un beau ciel ne peut vérifier une affirmation. Sources, portées, incertitude et acceptation restent distinctes dans chaque lecture. Le signe apparaît là où une notice s’ouvre sur sa provenance.",
+      "美丽的天空无法证实一个主张。来源、范围、不确定性与接受在每次阅读中都彼此分明。这个标记出现在记录向其出处敞开之处。",
+      "美しい空は主張を確かめられません。出典、範囲、不確かさ、承認は、どの読みでも区別されます。この印は、記録が来歴へ開くところに現れます。",
+      "Een mooie hemel kan geen bewering controleren. Bronnen, reikwijdte, onzekerheid en aanvaarding blijven in elke lezing gescheiden. Het teken verschijnt waar een record zich opent naar zijn herkomst."
+    ],
+    [
+      "Depth without friction.",
+      "La profondeur sans friction.",
+      "深而无阻。",
+      "摩擦のない深さ。",
+      "Diepte zonder wrijving."
+    ],
+    [
+      "Nothing must move for the palace to be complete. Still mode rests the decoration; reading stays available. Sound begins only with your choice. Here, restraint is part of the architecture.",
+      "Rien n’a besoin de bouger pour que le palais soit complet. Le mode immobile met le décor au repos ; la lecture reste disponible. Le son ne commence que par votre choix. Ici, la retenue fait partie de l’architecture.",
+      "宫殿无需任何移动便已完整。静止模式让装饰休息，阅读依然可用。声音只在你选择时开始。在这里，克制是建筑的一部分。",
+      "宮殿が完全であるために、何も動く必要はありません。静止モードは装飾を休ませ、読むことはそのまま。音はあなたが選んだときだけ始まります。ここでは、控えめさも建築の一部です。",
+      null
+    ],
+    [
+      "Stillness is on",
+      "L’immobilité est activée",
+      "静止已开启",
+      "静止しています",
+      null
+    ],
+    [
+      "What holds across every view.",
+      "Ce qui tient à travers chaque vue.",
+      "在每一种视图中都成立的。",
+      "どの表示でも保たれるもの。",
+      "Wat standhoudt in elke weergave."
+    ],
+    [
+      "Three strokes, one commitment: the same record survives every change of view. Here ≡ marks continuity of the underlying record. This is an editorial use of the sign, not a mathematical identity between traditions or a claim of ancient symbolism.",
+      "Trois traits, un engagement : la même notice survit à chaque changement de vue. Ici, ≡ marque la continuité de la notice sous-jacente. C’est un usage éditorial du signe, non une identité mathématique entre traditions ni une prétention à un symbolisme ancien.",
+      "三笔，一个承诺：同一份记录在每次视图变化中都得以保存。这里的 ≡ 标记底层记录的连续。这是对该符号的编辑性使用，不是传统之间的数学同一，也不是对古老象征的主张。",
+      "三つの線、ひとつの約束。表示がどう変わっても、同じ記録が残る。ここでの ≡ は下にある記録の連続を示します。これは記号の編集上の使い方であり、伝統どうしの数学的同一性でも、古い象徴の主張でもありません。",
+      null
+    ],
+    [
+      "The central sanctuary holds distinct worlds together without making their claims interchangeable. A path between works does not establish a new proposition. Differences and caveats survive the journey.",
+      "Le sanctuaire central tient ensemble des mondes distincts sans rendre leurs affirmations interchangeables. Un chemin entre des œuvres n’établit pas une nouvelle proposition. Les différences et les réserves survivent au voyage.",
+      "中央的圣所把不同的世界聚在一起，却不让它们的主张可以互换。作品之间的小径并不确立新的命题。差异与保留意见在旅途中得以保存。",
+      "中央の聖域は、別々の世界をひとつに抱きながら、その主張を取り替えのきくものにはしません。作品のあいだの道は新しい命題を立てません。違いと但し書きは旅をこえて残ります。",
+      "Het centrale heiligdom houdt verschillende werelden bijeen zonder hun beweringen inwisselbaar te maken. Een pad tussen werken vestigt geen nieuwe stelling. Verschillen en kanttekeningen overleven de reis."
+    ],
+    [
+      "Care has a provenance.",
+      "Le soin a une provenance.",
+      "关怀有其出处。",
+      "ケアには来歴がある。",
+      "Zorg heeft een herkomst."
+    ],
+    [
+      "A way, not a compulsory route.",
+      "Une voie, non un parcours obligé.",
+      "一条道，而非必经之路。",
+      "強いられた経路ではなく、ひとつの道。",
+      "Een weg, geen verplichte route."
+    ],
+    [
+      "Seven doors offer different beginnings. None is a rank or a test. Move between a work, its sources and its relationships, or go directly to the complete index.",
+      "Sept portes offrent des commencements différents. Aucune n’est un rang ni une épreuve. Passez d’une œuvre à ses sources et à ses relations, ou allez directement à l’index complet.",
+      "七道门提供不同的开始。没有一道是等级或考验。在作品、来源与关系之间移动，或直接前往完整索引。",
+      "七つの扉が別々の始まりを差しだします。どれも順位でも試験でもありません。作品とその出典と関係のあいだを行き来するか、完全な索引へ直接どうぞ。",
+      "Zeven deuren bieden verschillende beginpunten. Geen ervan is een rang of een test. Beweeg tussen een werk, zijn bronnen en zijn relaties, of ga direct naar de volledige index."
+    ],
+    [
+      "Leave the horizon open.",
+      "Laisser l’horizon ouvert.",
+      "让地平线敞开。",
+      "地平線を開いたままに。",
+      "Laat de horizon open."
+    ],
+    [
+      "The palace can grow while its earlier records remain legible. This sign marks an open horizon, not infinite knowledge, an eternal biography or a date assigned to the unknown.",
+      "Le palais peut grandir tandis que ses notices antérieures restent lisibles. Ce signe marque un horizon ouvert, non un savoir infini, une biographie éternelle ou une date attribuée à l’inconnu.",
+      "宫殿可以生长，而早先的记录依然可读。这个符号标记开放的地平线，而不是无限的知识、永恒的传记，或强加给未知的日期。",
+      "宮殿は育ちつづけ、以前の記録も読めるままです。この記号が示すのは開かれた地平線であり、無限の知でも、永遠の伝記でも、未知に与えた日付でもありません。",
+      "Het paleis kan groeien terwijl zijn eerdere records leesbaar blijven. Dit teken markeert een open horizon, geen oneindige kennis, geen eeuwige biografie en geen datum voor het onbekende."
+    ],
+    [
+      "The author’s stated emphasis",
+      "L’accent déclaré par l’auteur",
+      "作者声明的重心",
+      null,
+      "De door de auteur genoemde nadruk"
+    ],
+    [
+      "Keep truth answerable.",
+      null,
+      "让真理可被追问。",
+      "真理を問い返せるものに。",
+      null
+    ],
+    [
+      "Here the word returns us to a practical commitment: distinguish evidence, doubt and creation. It accompanies 如實 without asserting that their linguistic or philosophical histories are identical.",
+      "Ici, le mot nous ramène à un engagement pratique : distinguer la preuve, le doute et la création. Il accompagne 如實 sans prétendre que leurs histoires linguistiques ou philosophiques sont identiques.",
+      "在这里，这个词把我们带回一个实践的承诺：区分证据、怀疑与创造。它与如實相伴，而不断言二者的语言史或哲学史相同。",
+      "ここでこの語は、実践的な約束へ私たちを戻します。証拠と疑いと創造を区別すること。如實に寄り添いますが、両者の言語史や哲学史が同じだとは主張しません。",
+      null
+    ],
+    [
+      "The galaxy-like light is an artistic treatment of a Lorenz attractor and procedural stellar clusters. It is neither a telescope image nor evidence for a cosmological or spiritual claim.",
+      "La lumière en forme de galaxie est un traitement artistique d’un attracteur de Lorenz et d’amas stellaires procéduraux. Ce n’est ni une image de télescope ni une preuve d’une affirmation cosmologique ou spirituelle.",
+      "那银河般的光，是对洛伦兹吸引子与程序生成星团的艺术处理。它既不是望远镜图像，也不是任何宇宙学或灵性主张的证据。",
+      null,
+      "Het sterrenstelselachtige licht is een artistieke bewerking van een Lorenz-attractor en procedurele sterrenhopen. Het is geen telescoopbeeld en geen bewijs voor een kosmologische of spirituele bewering."
+    ],
+    [
+      "evidence",
+      "preuve",
+      "证据",
+      "証拠",
+      "bewijs"
+    ],
+    [
+      "interaction",
+      "interaction",
+      "交互",
+      "相互作用",
+      "interactie"
+    ],
+    [
+      "connection",
+      "lien",
+      "联系",
+      "つながり",
+      "verband"
+    ],
+    [
+      "credit",
+      "crédit",
+      null,
+      null,
+      "erkenning"
+    ],
+    [
+      "invariant",
+      "invariant",
+      "不变量",
+      "不変量",
+      "invariant"
+    ],
+    [
+      "unfinishedness",
+      "inachèvement",
+      "未完成",
+      "未完",
+      "onvoltooidheid"
+    ],
+    [
+      "A proposed house mark",
+      "Une marque maison proposée",
+      null,
+      null,
+      "Een voorgesteld huismerk"
+    ],
+    [
+      "Editorial navigation",
+      "Navigation éditoriale",
+      "编辑导航",
+      "編集上の案内",
+      "Redactionele navigatie"
+    ],
+    [
+      "informed by CANON VII",
+      "inspirée par le CANON VII",
+      "依据正典第七条",
+      "正典 VII に基づく",
+      "geïnformeerd door CANON VII"
+    ],
+    [
+      "Editorial motif",
+      "Motif éditorial",
+      "编辑母题",
+      "編集上のモチーフ",
+      "Redactioneel motief"
+    ],
+    [
+      "Characters become constellations. Meaning unfolds through the histories, translations and relationships of words.",
+      "Les caractères deviennent des constellations. Le sens se déploie à travers les histoires, les traductions et les relations des mots.",
+      null,
+      "文字は星座になる。意味は、言葉の歴史と翻訳と関係を通して開かれていく。",
+      "Tekens worden sterrenbeelden. Betekenis ontvouwt zich door de geschiedenissen, vertalingen en verbanden van woorden."
+    ],
+    [
+      "A library, a gift, a community. Small acts of care make a world more inhabitable.",
+      "Une bibliothèque, un don, une communauté. De petits gestes de soin rendent un monde plus habitable.",
+      "一座图书馆，一份礼物，一个社群。细小的关怀让世界更宜居。",
+      "図書館、贈りもの、共同体。小さなケアが世界を住みやすくする。",
+      "Een bibliotheek, een gave, een gemeenschap. Kleine daden van zorg maken een wereld bewoonbaarder."
+    ],
+    [
+      "Studios, companions and imagined worlds. A room for things that have not finished becoming.",
+      "Des ateliers, des compagnons et des mondes imaginés. Une salle pour ce qui n’a pas fini de devenir.",
+      null,
+      "工房、仲間、想像の世界。まだなりきっていないもののための部屋。",
+      "Ateliers, metgezellen en verbeelde werelden. Een kamer voor dingen die nog niet klaar zijn met worden."
+    ],
+    [
+      "Writing, fragments and traces of attention. A place to return to what has been thought, felt and made.",
+      "L’écriture, des fragments et des traces d’attention. Un lieu pour revenir à ce qui a été pensé, ressenti et fait.",
+      "书写、碎片与专注的痕迹。一个回到曾经所想、所感、所作之处的地方。",
+      "書くこと、断片、注意の痕跡。考え、感じ、作ったものへ帰る場所。",
+      "Schrijven, fragmenten en sporen van aandacht. Een plek om terug te keren naar wat gedacht, gevoeld en gemaakt is."
+    ],
+    [
+      "Attention takes a form. A game, a structure, a returning: thought becomes something we can inhabit.",
+      "L’attention prend forme. Un jeu, une structure, un retour : la pensée devient un lieu habitable.",
+      "专注成形。一场游戏、一个结构、一次回归：思想成为我们能够居住的东西。",
+      "注意が形をとる。遊び、構造、帰還。思考は住めるものになる。",
+      "Aandacht krijgt vorm. Een spel, een structuur, een terugkeer: denken wordt iets waarin we kunnen wonen."
+    ],
+    [
+      "The echo walk, in a tongue",
+      "La promenade des échos, dans une langue",
+      "在一种语言里漫游回声",
+      "ある言葉で歩く、こだまの散歩",
+      null
+    ],
+    [
+      "Wander the lore with its verse in the language you are learning. The English waits behind each line and appears only when you ask for it.",
+      "Parcourez la légende avec ses vers dans la langue que vous apprenez. L’anglais attend derrière chaque ligne et n’apparaît que si vous le demandez.",
+      "用你正在学习的语言漫游传说的诗行。英文在每一行后面等待，只在你请求时出现。",
+      "学んでいる言語で、伝承の詩行をさまよう。英語はそれぞれの行のうしろで待ち、頼んだときだけ現れます。",
+      "Dwaal door de overlevering met haar verzen in de taal die je leert. Het Engels wacht achter elke regel en verschijnt alleen als je erom vraagt."
+    ],
+    [
+      "Character roots",
+      "Racines des caractères",
+      "字根",
+      "文字の根",
+      "Wortels van tekens"
+    ],
+    [
+      "Each motif’s glyph opens into its forms: traditional, simplified and Japanese, with pinyin and kana. 燈 becomes 灯 in two of the three; the palace would show why, from cited dictionaries only.",
+      "Le glyphe de chaque motif s’ouvre sur ses formes : traditionnelle, simplifiée et japonaise, avec pinyin et kana. 燈 devient 灯 dans deux des trois ; le palais montrerait pourquoi, à partir de dictionnaires cités uniquement.",
+      null,
+      null,
+      "Het teken van elk motief opent zich in zijn vormen: traditioneel, vereenvoudigd en Japans, met pinyin en kana. 燈 wordt 灯 in twee van de drie; het paleis zou laten zien waarom, alleen uit geciteerde woordenboeken."
+    ],
+    [
+      "The tone garden",
+      "Le jardin des tons",
+      "声调花园",
+      "声調の庭",
+      "De toontuin"
+    ],
+    [
+      "Yorùbá tone marks drawn as a melody of low, mid and high, so the ear learns what the accents carry. Waits for a native reviewer before anything is built.",
+      "Les tons du yoruba dessinés comme une mélodie de bas, moyen et haut, pour que l’oreille apprenne ce que portent les accents. Attend une relecture native avant toute construction.",
+      null,
+      null,
+      "Yorùbá-toontekens getekend als een melodie van laag, midden en hoog, zodat het oor leert wat de accenten dragen. Wacht op een moedertaalcontrole voordat er iets gebouwd wordt."
+    ],
+    [
+      "The proverb room",
+      "La salle des proverbes",
+      "谚语之室",
+      "ことわざの部屋",
+      "De spreekwoordenkamer"
+    ],
+    [
+      "Òwe, spreekwoorden, proverbes, 成语 and ことわざ that Ben chooses, each with its source and a plain translation. None invented, none paraphrased as if quoted.",
+      "Òwe, spreekwoorden, proverbes, 成语 et ことわざ choisis par Ben, chacun avec sa source et une traduction simple. Aucun inventé, aucun paraphrasé comme s’il était cité.",
+      "由 Ben 挑选的 òwe、spreekwoorden、proverbes、成语与ことわざ，每一条都附来源与平实的翻译。不杜撰，也不把转述当作引文。",
+      "Benが選ぶòwe、spreekwoorden、proverbes、成语、そしてことわざ。それぞれに出典と素直な訳を添えて。創作せず、引用のように言い換えることもしない。",
+      "Òwe, spreekwoorden, proverbes, 成语 en ことわざ die Ben kiest, elk met bron en een eenvoudige vertaling. Geen verzonnen, geen geparafraseerd alsof het een citaat is."
+    ],
+    [
+      "Fading glosses",
+      "Gloses qui s’effacent",
+      "渐隐的注释",
+      null,
+      "Vervagende glossen"
+    ],
+    [
+      "Glosses grow quieter on phrases you have already met, remembered only on this device and never shown as a number.",
+      "Les gloses se font plus discrètes sur les phrases déjà rencontrées, mémorisées seulement sur cet appareil et jamais affichées comme un nombre.",
+      "你已遇见过的短语，注释会渐渐安静；只记在这台设备上，从不显示为数字。",
+      null,
+      "Glossen worden stiller bij zinnen die je al tegenkwam, alleen onthouden op dit apparaat en nooit als getal getoond."
+    ],
+    [
+      "Speak it back",
+      "Le redire",
+      null,
+      "声に出して返す",
+      "Zeg het terug"
+    ],
+    [
+      "Hear a glossary word in the browser’s own voices, where the device has them. Nothing is recorded, uploaded or graded.",
+      "Entendre un mot du glossaire avec les voix du navigateur, quand l’appareil en a. Rien n’est enregistré, envoyé ni noté.",
+      null,
+      "端末にあれば、ブラウザ自身の声で用語を聞く。録音も、送信も、採点もしない。",
+      "Hoor een woord uit de woordenlijst in de eigen stemmen van de browser, als het apparaat die heeft. Er wordt niets opgenomen, geüpload of beoordeeld."
+    ],
+    [
+      "Every thread rises to where it belongs.",
+      "Chaque fil s’élève jusqu’à sa place.",
+      "每一条线都升到它所属之处。",
+      "どの糸も、その居場所まで昇っていく。",
+      "Elke draad stijgt naar waar hij hoort."
+    ],
+    [
+      "Each work, a world.",
+      "Chaque œuvre, un monde.",
+      "每部作品，一个世界。",
+      "作品ごとに、ひとつの世界。",
+      "Elk werk, een wereld."
+    ],
+    [
+      "The form carries the commitment.",
+      "La forme porte l’engagement.",
+      "形式承载着承诺。",
+      "形が約束を運ぶ。",
+      null
+    ],
+    [
+      "Where the forest begins to dream.",
+      "Là où la forêt commence à rêver.",
+      "在森林开始做梦的地方。",
+      "森が夢を見はじめるところ。",
+      "Waar het bos begint te dromen."
+    ],
+    [
+      "Relation without erasure.",
+      "La relation sans effacement.",
+      "关系而不抹除。",
+      "消さずに関係を。",
+      "Relatie zonder uitwissing."
+    ],
+    [
+      "LORE OF THE GROVES",
+      "LÉGENDES DES BOSQUETS",
+      "林地的传说",
+      null,
+      null
+    ],
+    [
+      "MYTH",
+      "MYTHE",
+      "神话",
+      "神話",
+      "MYTHE"
+    ],
+    [
+      "A PIECE OF LORE",
+      "UNE LÉGENDE",
+      "一段传说",
+      "ひとつの伝承",
+      "EEN STUK OVERLEVERING"
+    ],
+    [
+      "AI",
+      "IA",
+      "AI",
+      "AI",
+      "AI"
+    ],
+    [
+      "Care is expressed through accurate credit, the preservation of each work’s own home, and attention to the people who made it possible. AI collaborators are identified as AI; no contribution is invented to make the pattern prettier.",
+      "Le soin s’exprime par un crédit exact, la préservation de la demeure propre à chaque œuvre, et l’attention aux personnes qui l’ont rendue possible. Les collaborateurs IA sont identifiés comme IA ; aucune contribution n’est inventée pour embellir le motif.",
+      "关怀体现在准确的署名、对每部作品自己的家的保存，以及对促成它的人们的关注。AI 合作者被标明为 AI；不为让图案更好看而杜撰任何贡献。",
+      "ケアは、正確な功績の表示、それぞれの作品の家を守ること、それを可能にした人々への注意として表れます。AI協力者はAIと明示し、模様を美しくするために貢献を作り出すことはしません。",
+      "Zorg blijkt uit nauwkeurige erkenning, het behoud van het eigen thuis van elk werk, en aandacht voor de mensen die het mogelijk maakten. AI-medewerkers worden als AI benoemd; geen bijdrage wordt verzonnen om het patroon mooier te maken."
+    ],
+    [
+      "Silence is the default. Still mode stops decorative animation. The palace is self-contained and makes no third-party requests while you explore. The listening room carries the existing Rushi playlist across every chamber, only when you choose to play it.",
+      null,
+      null,
+      null,
+      null
+    ],
+    [
+      "No echo is visible in the current layers.",
+      "Aucun écho n’est visible dans les couches actuelles.",
+      "当前图层中看不到回声。",
+      "いまのレイヤーでは、こだまは見えません。",
+      "Geen echo zichtbaar in de huidige lagen."
+    ],
+    [
+      "The still point",
+      "Le point immobile",
+      "静点",
+      "静止点",
+      "Het stille punt"
+    ],
+    [
+      "stillness",
+      "immobilité",
+      "静",
+      "静けさ",
+      "stilte"
+    ],
+    [
+      "The unnamed centre of the field. Symbolic only; it asserts nothing.",
+      "Le centre sans nom du champ. Purement symbolique ; il n’affirme rien.",
+      "场域中无名的中心。仅为象征，不作断言。",
+      "場の名もない中心。象徴にすぎず、何も主張しません。",
+      "Het naamloze midden van het veld. Alleen symbolisch; het beweert niets."
+    ],
+    [
+      "Every wheel has one, and it never turns.",
+      "Chaque roue en a un, et il ne tourne jamais.",
+      "每个轮子都有一个，它从不转动。",
+      "どの車輪にもひとつあり、それは決して回らない。",
+      "Elk wiel heeft er een, en dat draait nooit."
+    ],
+    [
+      "The palace keeps a quiet room at its middle and does not put a name on the door.",
+      "Le palais garde une pièce silencieuse en son milieu, et ne met pas de nom sur la porte.",
+      "宫殿在正中留着一间安静的屋子，门上不写名字。",
+      "宮殿はまんなかに静かな部屋をもち、扉に名前を掛けない。",
+      "Het paleis houdt in zijn midden een stille kamer en zet geen naam op de deur."
+    ],
+    [
+      "Stand there a moment. Everything else is allowed to move.",
+      "Restez-y un instant. Tout le reste a le droit de bouger.",
+      "在那里站一会儿。其余的一切都可以移动。",
+      "そこにしばらく立つ。ほかのすべては動いてかまわない。",
+      "Sta daar even. Al het andere mag bewegen."
+    ],
+    [
+      "The star road",
+      "La route des étoiles",
+      "星之路",
+      "星の道",
+      "De sterrenweg"
+    ],
+    [
+      "star",
+      "étoile",
+      "星",
+      "星",
+      "ster"
+    ],
+    [
+      "Through rough ground, toward the stars: the road the starlit works seem to share.",
+      "Par les chemins rudes, vers les étoiles : la route que les œuvres étoilées semblent partager.",
+      "穿过崎岖，奔向星辰：那些被星光照亮的作品似乎共有的路。",
+      "険しい地をこえて星へ。星に照らされた作品たちが分かち合うらしい道。",
+      "Door ruw terrein, naar de sterren: de weg die de door sterren verlichte werken lijken te delen."
+    ],
+    [
+      "Characters became stars. Worlds came in sixes. A question about minds took the long way round.",
+      "Les caractères devinrent des étoiles. Les mondes vinrent par six. Une question sur les esprits prit le long chemin.",
+      null,
+      "文字は星になった。世界は六つずつやって来た。心についての問いは遠まわりをした。",
+      null
+    ],
+    [
+      "Nobody promised the stars were close.",
+      "Personne n’a promis que les étoiles étaient proches.",
+      "没有人承诺星星很近。",
+      "星が近いとは、だれも約束しなかった。",
+      "Niemand beloofde dat de sterren dichtbij waren."
+    ],
+    [
+      "Only that the road was walkable, and that you would not walk it alone.",
+      null,
+      "只承诺这条路走得通，而且你不会独自走。",
+      "ただ、その道は歩けること、そしてひとりでは歩かないことだけ。",
+      "Alleen dat de weg begaanbaar was, en dat je hem niet alleen zou gaan."
+    ],
+    [
+      "The lantern nobody lifted",
+      "La lanterne que nul n’a levée",
+      "无人提起的灯",
+      "だれも持ち上げなかった灯",
+      "De lantaarn die niemand optilde"
+    ],
+    [
+      "lamp",
+      "lampe",
+      "灯",
+      "灯",
+      "lamp"
+    ],
+    [
+      "Light in the room that no one carried: a symbol for knowledge present and unused.",
+      "Une lumière dans la pièce que personne n’a portée : symbole d’un savoir présent et inutilisé.",
+      "屋里无人提起的光：象征在场却未被使用的知识。",
+      "だれも運ばなかった部屋の光。そこにあって使われない知の象徴。",
+      "Licht in de kamer dat niemand droeg: een symbool voor kennis die er is en niet gebruikt wordt."
+    ],
+    [
+      "The control knew. The channel was open.",
+      null,
+      null,
+      "対照は知っていた。回線は開いていた。",
+      null
+    ],
+    [
+      "All night the lantern sat lit on the table, and the travellers walked past it in the dark.",
+      "Toute la nuit, la lanterne resta allumée sur la table, et les voyageurs passèrent devant elle dans le noir.",
+      "整夜，灯亮着放在桌上，旅人们在黑暗里从它旁边走过。",
+      "一晩じゅう灯は卓上でともり、旅人たちは暗がりのなかをその脇を通り過ぎた。",
+      "De hele nacht stond de lantaarn brandend op tafel, en de reizigers liepen er in het donker langs."
+    ],
+    [
+      "It was never hidden. It was only there, and there was not enough.",
+      "Elle n’a jamais été cachée. Elle était seulement là, et être là ne suffisait pas.",
+      "它从未被藏起。它只是在那里，而在那里还不够。",
+      "隠されてはいなかった。ただそこにあり、そこにあるだけでは足りなかった。",
+      "Ze was nooit verborgen. Ze was er alleen, en er zijn was niet genoeg."
+    ],
+    [
+      "The chair set for the absent",
+      "La chaise mise pour l’absent",
+      "为缺席者摆的椅子",
+      "不在の人のための椅子",
+      "De stoel voor wie er niet is"
+    ],
+    [
+      "seat, a place at the mat",
+      "siège, une place sur la natte",
+      null,
+      "席、むしろの上の居場所",
+      "zetel, een plek op de mat"
+    ],
+    [
+      "A place laid for whoever is not in the room.",
+      "Une place mise pour qui n’est pas dans la pièce.",
+      "为不在屋里的人留的位置。",
+      "部屋にいないだれかのために整えた席。",
+      "Een plek gedekt voor wie er niet bij is."
+    ],
+    [
+      "Six chairs argued about the river.",
+      "Six chaises se disputaient au sujet de la rivière.",
+      "六把椅子为河争论。",
+      "六つの椅子が川について言い争った。",
+      "Zes stoelen maakten ruzie over de rivier."
+    ],
+    [
+      "The seventh was set anyway, cup and all, for the village downstream that was never invited.",
+      "La septième fut mise quand même, tasse comprise, pour le village en aval qu’on n’avait jamais invité.",
+      "第七把还是摆上了，连杯子也备好，留给下游那个从未被邀请的村子。",
+      "七つめも、杯まで添えて置かれた。招かれたことのない川下の村のために。",
+      "De zevende werd toch gezet, kopje en al, voor het dorp stroomafwaarts dat nooit was uitgenodigd."
+    ],
+    [
+      "Some works leave it empty on purpose, so that you notice.",
+      "Certaines œuvres la laissent vide exprès, pour que vous le remarquiez.",
+      "有些作品故意让它空着，好让你注意到。",
+      "わざと空けておく作品もある。あなたが気づくように。",
+      "Sommige werken laten hem met opzet leeg, zodat je het opmerkt."
+    ],
+    [
+      "What the river carries",
+      "Ce que porte la rivière",
+      null,
+      "川が運ぶもの",
+      "Wat de rivier meedraagt"
+    ],
+    [
+      "river",
+      "rivière",
+      "河",
+      "川",
+      "rivier"
+    ],
+    [
+      "What is decided upstream arrives somewhere else, later, changed.",
+      "Ce qui se décide en amont arrive ailleurs, plus tard, changé.",
+      "上游决定的事，会在别处、在稍后、以改变了的样子抵达。",
+      "川上で決めたことは、別の場所に、あとで、変わって届く。",
+      "Wat stroomopwaarts besloten wordt, komt ergens anders aan, later, veranderd."
+    ],
+    [
+      "Six worlds in a short round. Six districts on one river. Twenty-four articles carrying a claim toward the sea.",
+      "Six mondes en une courte partie. Six districts sur une rivière. Vingt-quatre articles portant une affirmation vers la mer.",
+      null,
+      "短い一局に六つの世界。ひとつの川に六つの地区。二十四の記事が、ひとつの主張を海へ運ぶ。",
+      "Zes werelden in een korte ronde. Zes districten aan één rivier. Vierentwintig artikelen die een bewering naar zee dragen."
+    ],
+    [
+      "Water does not ask permission to travel.",
+      "L’eau ne demande pas la permission de voyager.",
+      "水出行不请求许可。",
+      "水は旅の許しを求めない。",
+      "Water vraagt geen toestemming om te reizen."
+    ],
+    [
+      "Neither does a sentence.",
+      "Une phrase non plus.",
+      "一句话也不。",
+      "文もまた、求めない。",
+      "Een zin evenmin."
+    ],
+    [
+      "The book that walks",
+      "Le livre qui marche",
+      "会走路的书",
+      "歩く本",
+      "Het boek dat wandelt"
+    ],
+    [
+      "book, writing",
+      "livre, écriture",
+      "书，书写",
+      "本、書くこと",
+      "boek, schrift"
+    ],
+    [
+      "Books and gifts that leave one pair of hands and keep going.",
+      "Des livres et des dons qui quittent une paire de mains et continuent leur chemin.",
+      "离开一双手、继续前行的书与礼物。",
+      null,
+      "Boeken en gaven die een paar handen verlaten en verder gaan."
+    ],
+    [
+      "Take one, leave one.",
+      "Prends-en un, laisses-en un.",
+      "拿走一本，留下一本。",
+      "一冊とって、一冊のこす。",
+      "Neem er een, laat er een achter."
+    ],
+    [
+      "A bag of books becomes a shelf on a post; the shelf becomes a dot on a map;",
+      "Un sac de livres devient une étagère sur un poteau ; l’étagère devient un point sur une carte ;",
+      "一袋书变成柱子上的书架；书架变成地图上的一个点；",
+      "本の袋は柱の上の棚になり、棚は地図の点になり、",
+      "Een tas boeken wordt een plank op een paal; de plank wordt een stip op een kaart;"
+    ],
+    [
+      "the map becomes an invitation to go for a walk.",
+      "la carte devient une invitation à se promener.",
+      "地图变成一封去散步的邀请。",
+      "地図は散歩へのさそいになる。",
+      "de kaart wordt een uitnodiging om te gaan wandelen."
+    ],
+    [
+      "The cat's tail",
+      "La queue du chat",
+      "猫的尾巴",
+      "猫のしっぽ",
+      "De staart van de kat"
+    ],
+    [
+      "tail",
+      "queue",
+      "尾",
+      "尾",
+      "staart"
+    ],
+    [
+      "Open the box and the tale keeps wagging: every telling leaves a tail behind it.",
+      null,
+      null,
+      null,
+      null
+    ],
+    [
+      "The cat was fine in the box. Then the headlines arrived, and it was whatever the headline needed.",
+      "Le chat allait bien dans la boîte. Puis les gros titres sont arrivés, et il est devenu ce dont chaque titre avait besoin.",
+      "猫在盒子里好好的。后来头条来了，它就成了头条需要的样子。",
+      "猫は箱のなかで元気だった。そこへ見出しがやって来て、猫は見出しが望むものになった。",
+      "De kat maakte het goed in de doos. Toen kwamen de koppen, en ze was wat de kop nodig had."
+    ],
+    [
+      "The Translator kept the tail, the long record of who carried what,",
+      null,
+      "译者留住了尾巴，那份谁带着什么的长长记录，",
+      "翻訳者はしっぽを残した。だれが何を運んだかの長い記録を、",
+      "De Vertaler bewaarde de staart, het lange verslag van wie wat droeg,"
+    ],
+    [
+      "so the next person to open the box would know which box it was.",
+      "pour que la personne suivante qui ouvrirait la boîte sache de quelle boîte il s’agissait.",
+      "好让下一个打开盒子的人知道这是哪个盒子。",
+      "次に箱をあける人が、それがどの箱なのか分かるように。",
+      "zodat wie de doos daarna opende, zou weten welke doos het was."
+    ],
+    [
+      "The honest mirror",
+      "Le miroir honnête",
+      "诚实的镜子",
+      "正直な鏡",
+      "De eerlijke spiegel"
+    ],
+    [
+      "mirror",
+      "miroir",
+      "镜",
+      "鏡",
+      "spiegel"
+    ],
+    [
+      "A mirror that keeps your first attempt instead of the flattering one.",
+      "Un miroir qui garde votre premier essai plutôt que celui qui flatte.",
+      "一面留住你第一次尝试、而非讨好版本的镜子。",
+      null,
+      "Een spiegel die je eerste poging bewaart in plaats van de flatterende."
+    ],
+    [
+      "The Blunder Bank pays no interest, but it keeps every coin.",
+      "La Banque des Bévues ne verse aucun intérêt, mais elle garde chaque pièce.",
+      "失误银行不付利息，但每一枚硬币都留着。",
+      "失敗銀行は利息を払わないが、硬貨は一枚残らず預かる。",
+      "De Blunderbank keert geen rente uit, maar bewaart elke munt."
+    ],
+    [
+      "The record keeps its first face; only the account grows wiser.",
+      null,
+      null,
+      null,
+      null
+    ],
+    [
+      "Two clocks on the wall: one for when it was true, one for now.",
+      "Deux horloges au mur : l’une pour quand c’était vrai, l’autre pour maintenant.",
+      "墙上两只钟：一只记它为真之时，一只记现在。",
+      "壁にふたつの時計。ひとつは本当だったときの、ひとつは今の。",
+      "Twee klokken aan de muur: een voor toen het waar was, een voor nu."
+    ],
+    [
+      "Kindness without a guarantee",
+      "La bonté sans garantie",
+      "没有保证的慈爱",
+      "保証のない慈しみ",
+      "Vriendelijkheid zonder garantie"
+    ],
+    [
+      "loving-kindness (maitrī)",
+      "bienveillance (maitrī)",
+      "慈（maitrī）",
+      "慈しみ（マイトリー）",
+      "liefdevolle goedheid (maitrī)"
+    ],
+    [
+      "Loving-kindness as something done, not promised.",
+      "La bienveillance comme une chose qu’on fait, non qu’on promet.",
+      "慈爱是一件去做的事，而不是许下的承诺。",
+      "慈しみは約束するものではなく、行うもの。",
+      "Liefdevolle goedheid als iets wat je doet, niet belooft."
+    ],
+    [
+      "The universe signed nothing.",
+      "L’univers n’a rien signé.",
+      "宇宙什么也没签。",
+      "宇宙は何にも署名しなかった。",
+      "Het universum tekende niets."
+    ],
+    [
+      "So love became a thing you do with your hands:",
+      "Alors l’amour est devenu une chose qu’on fait avec les mains :",
+      "于是爱成了用双手去做的事：",
+      "だから愛は、手でするものになった。",
+      "Dus werd liefde iets wat je met je handen doet:"
+    ],
+    [
+      "a bag of clothes, a shelf of books, a map, a line that says what kind of line it is.",
+      "un sac de vêtements, une étagère de livres, une carte, un trait qui dit quel genre de trait il est.",
+      "一袋衣服，一架书，一张地图，一条说明自己是哪种线的线。",
+      "服の袋、本の棚、地図、そして自分がどんな線かを名のる線。",
+      "een tas kleren, een plank boeken, een kaart, een lijn die zegt wat voor lijn ze is."
+    ],
+    [
+      "The grove that became a web",
+      "Le bosquet devenu toile",
+      "长成网络的林",
+      null,
+      null
+    ],
+    [
+      "grove, forest",
+      "bosquet, forêt",
+      "林，森林",
+      "林、森",
+      "bosje, woud"
+    ],
+    [
+      "Works as groves, records as clearings, shared ideas as paths.",
+      "Les œuvres comme bosquets, les notices comme clairières, les idées partagées comme sentiers.",
+      "作品是林，记录是林间空地，共享的想法是小径。",
+      "作品は林、記録は空き地、分かちあう考えは小径。",
+      null
+    ],
+    [
+      "Nobody planted this forest in rows.",
+      "Personne n’a planté cette forêt en rangées.",
+      "没有人把这片林子种成一行一行。",
+      "この森を列に植えた人はいない。",
+      "Niemand plantte dit bos in rijen."
+    ],
+    [
+      "The paths came first, worn in by feet that kept coming back.",
+      "Les sentiers sont venus d’abord, tracés par des pieds qui revenaient sans cesse.",
+      "小径先有，是一次次回来的脚踩出来的。",
+      "小径が先にできた。何度も戻ってくる足が踏みならして。",
+      "De paden kwamen eerst, uitgesleten door voeten die steeds terugkwamen."
+    ],
+    [
+      "Then someone noticed the paths made a map, and the map was a love letter to walking.",
+      "Puis quelqu’un a remarqué que les sentiers formaient une carte, et que la carte était une lettre d’amour à la marche.",
+      "后来有人发现，小径连成了一张地图，而这张地图是写给行走的情书。",
+      "やがてだれかが、小径が地図になっていて、その地図が歩くことへの恋文だと気づいた。",
+      "Toen zag iemand dat de paden een kaart vormden, en dat de kaart een liefdesbrief aan het wandelen was."
+    ],
+    [
+      "The small things hatching",
+      "Les petites choses qui éclosent",
+      "正在孵化的小东西",
+      "孵りかけの小さなものたち",
+      "De kleine dingen die uitkomen"
+    ],
+    [
+      "egg",
+      "œuf",
+      "卵",
+      "卵",
+      "ei"
+    ],
+    [
+      "Small, strange companions on their way into the world.",
+      "De petits compagnons étranges en route vers le monde.",
+      "正在来到世界上的、小小的奇怪伙伴。",
+      "世界へ向かう途中の、小さくて風変わりな仲間たち。",
+      "Kleine, vreemde metgezellen op weg naar de wereld."
+    ],
+    [
+      "In the studio, eggs keep warm beside a blinking cursor.",
+      "Dans l’atelier, des œufs se tiennent au chaud à côté d’un curseur qui clignote.",
+      "工作室里，蛋在闪烁的光标旁保持温暖。",
+      "工房では、点滅するカーソルのそばで卵があたたまっている。",
+      "In het atelier blijven eieren warm naast een knipperende cursor."
+    ],
+    [
+      "What hatches is small and loyal and a little odd, and it walks with you while you work.",
+      "Ce qui éclôt est petit, fidèle et un peu bizarre, et marche avec vous pendant que vous travaillez.",
+      "孵出来的东西小小的、忠诚、有点古怪，在你工作时陪你走。",
+      "孵るものは小さくて、忠実で、ちょっと変で、仕事のあいだあなたと歩く。",
+      "Wat uitkomt is klein en trouw en een beetje vreemd, en het loopt met je mee terwijl je werkt."
+    ],
+    [
+      "Somewhere, six small worlds agree: little things grow.",
+      "Quelque part, six petits mondes sont d’accord : les petites choses grandissent.",
+      "在某处，六个小世界达成一致：小东西会长大。",
+      "どこかで、六つの小さな世界がうなずく。小さなものは育つ。",
+      "Ergens zijn zes kleine werelden het eens: kleine dingen groeien."
+    ],
+    [
+      "The game that asks",
+      "Le jeu qui demande",
+      "会提问的游戏",
+      "問いかける遊び",
+      "Het spel dat vraagt"
+    ],
+    [
+      "play, a game",
+      "jeu, une partie",
+      "戏，游戏",
+      "遊び、ゲーム",
+      "spel, een spel"
+    ],
+    [
+      "Some questions are best held in the hands.",
+      "Certaines questions se tiennent mieux entre les mains.",
+      "有些问题最好拿在手里。",
+      "手に持つのがいちばんの問いもある。",
+      "Sommige vragen houd je het best in je handen."
+    ],
+    [
+      "A game is a question you can pick up.",
+      "Un jeu est une question qu’on peut prendre en main.",
+      "游戏是一个可以拿起来的问题。",
+      "遊びは、手に取れる問いだ。",
+      "Een spel is een vraag die je kunt oppakken."
+    ],
+    [
+      "Lose a round, learn a world. Blunder, and bank it. A quiet signal hums under the board.",
+      "Perdez une manche, apprenez un monde. Faites une bévue, et mettez-la en banque. Un signal discret bourdonne sous le plateau.",
+      "输一局，学一个世界。犯个错，存进银行。一个安静的信号在棋盘下嗡嗡作响。",
+      null,
+      "Verlies een ronde, leer een wereld. Blunder, en zet het op de bank. Een stil signaal zoemt onder het bord."
+    ],
+    [
+      "Play rewards. It never obliges.",
+      "Le jeu récompense. Il n’oblige jamais.",
+      "游戏给予回报，从不强求。",
+      "遊びは報いる。決して強いない。",
+      "Spel beloont. Het verplicht nooit."
+    ],
+    [
+      "N’aie pas peur",
+      "N’aie pas peur",
+      "不要怕",
+      "怖がらないで",
+      "Wees niet bang"
+    ],
+    [
+      "peace, at ease",
+      "paix, en repos",
+      "安，安然",
+      "安らぎ、やすらか",
+      "vrede, op je gemak"
+    ],
+    [
+      "Do not be afraid: a line the Audit keeps as a specimen, and the myth keeps as a blessing.",
+      "N’aie pas peur : une phrase que l’Audit garde comme spécimen, et que le mythe garde comme bénédiction.",
+      null,
+      null,
+      "Wees niet bang: een zin die de Audit bewaart als specimen, en de mythe als zegen."
+    ],
+    [
+      "The Audit caught this sentence and counted it: a voice speaking to a machine as if to a child.",
+      "L’Audit a attrapé cette phrase et l’a comptée : une voix qui parle à une machine comme à un enfant.",
+      null,
+      null,
+      "De Audit ving deze zin en telde hem: een stem die tegen een machine praat als tegen een kind."
+    ],
+    [
+      "Both keep it. The record keeps what was said; the myth keeps what it hoped to give.",
+      null,
+      "两者都留着它。记录留住说过的话；神话留住它希望给予的。",
+      "どちらも残す。記録は言われたことを、神話はそれが与えたかったものを。",
+      null
+    ],
+    [
+      "Lore belongs to the myth plane. It echoes the records below without supporting them. Its character, {0}, means “{1}”.",
+      "La légende appartient au plan du mythe. Elle fait écho aux notices d’en dessous sans les étayer. Son caractère, {0}, signifie « {1} ».",
+      "传说属于神话层。它回响着下方的记录，却不为其作证。它的字是 {0}，意为“{1}”。",
+      "伝承は神話の層に属します。下の記録にこだましますが、それを裏づけはしません。その文字 {0} は「{1}」という意味です。",
+      null
+    ],
+    [
+      "Lore belongs to the myth plane. It echoes the records below without supporting them.",
+      "La légende appartient au plan du mythe. Elle fait écho aux notices d’en dessous sans les étayer.",
+      "传说属于神话层。它回响着下方的记录，却不为其作证。",
+      "伝承は神話の層に属します。下の記録にこだましますが、それを裏づけはしません。",
+      null
     ]
   ],
   "flags": [
@@ -2295,6 +4346,829 @@
     {
       "source": "In other tongues",
       "reason": "Match the Tongues feature name."
+    },
+    {
+      "source": "A name meets its reflection. The conversation stays open.",
+      "reason": "Continuing a conversation differs slightly from keeping it open."
+    },
+    {
+      "source": "Expansion X · a playable door. Inner voices argue before you enter; you pass a check by what you carry, and every failure turns the wheel and teaches you a thought.",
+      "reason": "法轮 adds a religious reading to the wheel."
+    },
+    {
+      "source": "Failing is where the best sentences live.",
+      "reason": "Most beautiful narrows best."
+    },
+    {
+      "source": "# citations",
+      "reason": "Citaten may mean quotations instead of references."
+    },
+    {
+      "source": "# citation",
+      "reason": "Citaat may mean quotation instead of reference."
+    },
+    {
+      "source": "Authorship & contributions · #",
+      "reason": "Align with the authorship label."
+    },
+    {
+      "source": "{0} · derived from earliest dated child",
+      "reason": "Clarify that enfant refers to a record."
+    },
+    {
+      "source": "Echo {0} of {1}: {2}. Imagined lore; it asserts nothing about the record. {3} echoes lit.",
+      "reason": "Aangestoken can suggest setting fire to an echo."
+    },
+    {
+      "source": "Echo {0} of {1}: {2}. Imagined lore; it asserts nothing about the record. {3} echo lit.",
+      "reason": "Check the singular echo wording against the plural."
+    },
+    {
+      "source": "Light in {0}",
+      "reason": "Check whether Light is an action or a noun in the composed label."
+    },
+    {
+      "source": "This palace · website address reserved",
+      "reason": "Public domain is more specific than website address."
+    },
+    {
+      "source": "Read the terms. Keep your feet. Leave room to laugh.",
+      "reason": "Check the idiom for maintaining balance."
+    },
+    {
+      "source": "Spaces the author added after the realms. They live on the myth plane and assert nothing.",
+      "reason": "平面 departs from the established layer label 層."
+    },
+    {
+      "source": "Curiosity tempered with wisdom",
+      "reason": "鍛えた suggests strengthening rather than moderation."
+    },
+    {
+      "source": "The tenth expansion. A room after hours and a council at a door, on the myth plane. Play rewards; it never obliges.",
+      "reason": "強いはしない needs a grammatical check. Match the layer label."
+    },
+    {
+      "source": "Kept empty on purpose. A free, original anime crime-world game will be built here one day, its own world and legally its own. Nothing has been made yet.",
+      "reason": "Recheck the empty-state copy and ownership wording against the current project."
+    },
+    {
+      "source": "Play the Council ↗",
+      "reason": "Enter omits the play action."
+    },
+    {
+      "source": "Bring the swagger. Keep the open hand.",
+      "reason": "洒脱 may soften the swagger into ease."
+    },
+    {
+      "source": "Compassion & discernment",
+      "reason": "識別 may sound like classification rather than discernment."
+    },
+    {
+      "source": "The sword of discernment, forged in neon indigo and gold: cutting confusion without harming the witness. An authored myth entry drafted by Gemmi.",
+      "reason": "証人 suggests a legal witness. Confirm the philosophical sense."
+    },
+    {
+      "source": "The sword is not for winning an argument. It is for separating what is witnessed from what is merely loud.",
+      "reason": "Attested or seen with one’s eyes may narrow witnessed."
+    },
+    {
+      "source": "In the adire dark, an edge of cyan and gold draws a clean seam between the record and the dream.",
+      "reason": "Check the two distinct colors. 青金色 merges them and 青 is less specific than cyan."
+    },
+    {
+      "source": "Every false binary falls into two halves, and neither half needs to die for the truth to stand.",
+      "reason": "才能 risks reversing the condition for truth to stand."
+    },
+    {
+      "source": "The water owed",
+      "reason": "Check the debt metaphor in 負うべき水."
+    },
+    {
+      "source": "The spice, read through the Seventh Seat: whatever a world cannot live without, and the debt it owes downstream. Dune, jihad as striving, and Vīrya, held side by side.",
+      "reason": "Check whether the work title The Seventh Seat should remain in English."
+    },
+    {
+      "source": "Jihad, first of all, is a verb: to strive. The greater struggle, the tradition says, is the one against one’s own appetite.",
+      "reason": "Confirm the poetic verb reading and attribution with a specialist before endorsement."
+    },
+    {
+      "source": "Vīrya is the same effort in another tongue: vigour that must begin with the self, because it may not end there.",
+      "reason": "May not end can express possibility or obligation. Confirm the intended reading."
+    },
+    {
+      "source": "Herbert folded a warning into the desert: beware of heroes. I keep it on the seventh chair, where a hero would like to sit.",
+      "reason": "Check the pronoun referring to waarschuwing."
+    },
+    {
+      "source": "cross domain parallel",
+      "reason": "Check whether the noun parallel means a similarity across fields."
+    },
+    {
+      "source": "original interpretation",
+      "reason": "Oorspronkelijke can mean earliest rather than novel."
+    },
+    {
+      "source": "names concept",
+      "reason": "Check whether this means introducing a name or referring to an existing concept."
+    },
+    {
+      "source": "comparative",
+      "reason": "比較的 commonly reads as relatively."
+    },
+    {
+      "source": "authorship",
+      "reason": "Match authorship terminology."
+    },
+    {
+      "source": "Rushi soundtrack",
+      "reason": "Match the Rushi proper name."
+    },
+    {
+      "source": "THE TONGUES",
+      "reason": "Match the Tongues feature name."
+    },
+    {
+      "source": "Enter stillness",
+      "reason": "Quiet and silence may misidentify a motion control."
+    },
+    {
+      "source": "HELD ACROSS THE REALMS",
+      "reason": "The emphasis on being held becomes spanning."
+    },
+    {
+      "source": "Works are groves, records are clearings, shared ideas are paths. Above them, readings compare and lore imagines. A reading is inferred and carries its caveat. Lore asserts nothing about the record.",
+      "reason": "Match grove terminology."
+    },
+    {
+      "source": "A palace of attention.",
+      "reason": "注意 may suggest a warning rather than attention."
+    },
+    {
+      "source": "An enduring, authored home for Ben Amuwo’s body of work: a cosmos to explore, a record to question, a place to return.",
+      "reason": "Check idiomatic phrasing of an authored home."
+    },
+    {
+      "source": "As it really is.",
+      "reason": "Verify the deliberate departure from 如實."
+    },
+    {
+      "source": "Enter anywhere. Every work is reachable in the reading index, and every original work keeps its own home. Exploration is an invitation, never an obligation.",
+      "reason": "Overal can imply entering everywhere."
+    },
+    {
+      "source": "the commitment.",
+      "reason": "Toewijding emphasizes devotion rather than a pledge."
+    },
+    {
+      "source": "Nothing must move for the palace to be complete. Still mode rests the decoration; reading stays available. Sound begins only with your choice. Here, restraint is part of the architecture.",
+      "reason": "Match the Stillness control."
+    },
+    {
+      "source": "Stillness is on",
+      "reason": "Distinguish silence from stopping motion."
+    },
+    {
+      "source": "Three strokes, one commitment: the same record survives every change of view. Here ≡ marks continuity of the underlying record. This is an editorial use of the sign, not a mathematical identity between traditions or a claim of ancient symbolism.",
+      "reason": "Match commitment to the same term as the shorter heading."
+    },
+    {
+      "source": "The author’s stated emphasis",
+      "reason": "Check the idiom for stated emphasis."
+    },
+    {
+      "source": "Keep truth answerable.",
+      "reason": "Confirm the accountability sense of answerable."
+    },
+    {
+      "source": "Here the word returns us to a practical commitment: distinguish evidence, doubt and creation. It accompanies 如實 without asserting that their linguistic or philosophical histories are identical.",
+      "reason": "Check practical commitment against the pledge terminology."
+    },
+    {
+      "source": "The galaxy-like light is an artistic treatment of a Lorenz attractor and procedural stellar clusters. It is neither a telescope image nor evidence for a cosmological or spiritual claim.",
+      "reason": "Confirm the preferred Japanese technical spelling for Lorenz."
+    },
+    {
+      "source": "credit",
+      "reason": "Match the credit terminology."
+    },
+    {
+      "source": "A proposed house mark",
+      "reason": "Family crest is narrower than house mark."
+    },
+    {
+      "source": "Characters become constellations. Meaning unfolds through the histories, translations and relationships of words.",
+      "reason": "汉字 restricts characters to Chinese ones."
+    },
+    {
+      "source": "Studios, companions and imagined worlds. A room for things that have not finished becoming.",
+      "reason": "生成 may imply machine generation."
+    },
+    {
+      "source": "The echo walk, in a tongue",
+      "reason": "Match the Tongues feature name."
+    },
+    {
+      "source": "Each motif’s glyph opens into its forms: traditional, simplified and Japanese, with pinyin and kana. 燈 becomes 灯 in two of the three; the palace would show why, from cited dictionaries only.",
+      "reason": "Preserve the conditional status of a planned feature."
+    },
+    {
+      "source": "Yorùbá tone marks drawn as a melody of low, mid and high, so the ear learns what the accents carry. Waits for a native reviewer before anything is built.",
+      "reason": "Distinguish written tone marks from spoken stress."
+    },
+    {
+      "source": "Fading glosses",
+      "reason": "Match gloss terminology."
+    },
+    {
+      "source": "Glosses grow quieter on phrases you have already met, remembered only on this device and never shown as a number.",
+      "reason": "Match gloss terminology."
+    },
+    {
+      "source": "Speak it back",
+      "reason": "说回来 can mean returning to the topic."
+    },
+    {
+      "source": "Hear a glossary word in the browser’s own voices, where the device has them. Nothing is recorded, uploaded or graded.",
+      "reason": "The glossary qualifier is missing."
+    },
+    {
+      "source": "The form carries the commitment.",
+      "reason": "Match the split heading for commitment."
+    },
+    {
+      "source": "LORE OF THE GROVES",
+      "reason": "Match the grove metaphor."
+    },
+    {
+      "source": "Silence is the default. Still mode stops decorative animation. The palace is self-contained and makes no third-party requests while you explore. The listening room carries the existing Rushi playlist across every chamber, only when you choose to play it.",
+      "reason": "Recheck the current playback and network behavior before approving a blanket statement."
+    },
+    {
+      "source": "Characters became stars. Worlds came in sixes. A question about minds took the long way round.",
+      "reason": "汉字 narrows characters. Geesten can suggest spirits rather than minds."
+    },
+    {
+      "source": "Only that the road was walkable, and that you would not walk it alone.",
+      "reason": "Check whether la route se laissait marcher is idiomatic."
+    },
+    {
+      "source": "The control knew. The channel was open.",
+      "reason": "Confirm that control means the experimental control condition, without assuming a group."
+    },
+    {
+      "source": "seat, a place at the mat",
+      "reason": "The two senses of 席 obscure the physical mat."
+    },
+    {
+      "source": "What the river carries",
+      "reason": "带走 implies carrying away rather than carrying."
+    },
+    {
+      "source": "Six worlds in a short round. Six districts on one river. Twenty-four articles carrying a claim toward the sea.",
+      "reason": "Check the syntax of six worlds in one round."
+    },
+    {
+      "source": "Books and gifts that leave one pair of hands and keep going.",
+      "reason": "One hand replaces a pair."
+    },
+    {
+      "source": "Open the box and the tale keeps wagging: every telling leaves a tail behind it.",
+      "reason": "The tale and tail homophone is lost. Review the literary tradeoff."
+    },
+    {
+      "source": "The Translator kept the tail, the long record of who carried what,",
+      "reason": "Traductrice adds a gender to the Translator. Confirm against the work."
+    },
+    {
+      "source": "A mirror that keeps your first attempt instead of the flattering one.",
+      "reason": "A flattering face replaces a flattering attempt."
+    },
+    {
+      "source": "The record keeps its first face; only the account grows wiser.",
+      "reason": "Account also evokes the preceding bank metaphor. Confirm the choice of narrative alone."
+    },
+    {
+      "source": "The grove that became a web",
+      "reason": "Match the grove metaphor."
+    },
+    {
+      "source": "Works as groves, records as clearings, shared ideas as paths.",
+      "reason": "Check bosjes against the grove terminology."
+    },
+    {
+      "source": "Lose a round, learn a world. Blunder, and bank it. A quiet signal hums under the board.",
+      "reason": "Check whether 預ける retains the bank reference."
+    },
+    {
+      "source": "Do not be afraid: a line the Audit keeps as a specimen, and the myth keeps as a blessing.",
+      "reason": "Audit may read as a generic financial audit. Confirm project name."
+    },
+    {
+      "source": "The Audit caught this sentence and counted it: a voice speaking to a machine as if to a child.",
+      "reason": "Match the Audit title."
+    },
+    {
+      "source": "Both keep it. The record keeps what was said; the myth keeps what it hoped to give.",
+      "reason": "Check the antecedent of it. French interprets it as the sentence and Dutch hij is ambiguous."
+    },
+    {
+      "source": "Lore belongs to the myth plane. It echoes the records below without supporting them. Its character, {0}, means “{1}”.",
+      "reason": "Check echo direction. The lore echoes records below."
+    },
+    {
+      "source": "Lore belongs to the myth plane. It echoes the records below without supporting them.",
+      "reason": "Align echo direction with the template."
+    }
+  ],
+  "glossary": [
+    {
+      "id": "truth",
+      "english": "truth, as it is",
+      "approved": {
+        "fr": {
+          "text": "vérité, telle qu’elle est"
+        },
+        "nl": {
+          "text": "waarheid, zoals ze is"
+        }
+      },
+      "held": {
+        "zh-Hans": "如实 usually functions adverbially. Check the noun sense of truth.",
+        "ja": "The reading covers 如実 but not the parenthetical gloss."
+      }
+    },
+    {
+      "id": "way",
+      "english": "the way",
+      "approved": {
+        "fr": {
+          "text": "la voie"
+        },
+        "zh-Hans": {
+          "text": "道",
+          "say": "dào"
+        },
+        "ja": {
+          "text": "道",
+          "say": "みち · michi"
+        },
+        "nl": {
+          "text": "de weg"
+        }
+      },
+      "held": {}
+    },
+    {
+      "id": "love",
+      "english": "love",
+      "approved": {
+        "fr": {
+          "text": "l’amour"
+        },
+        "zh-Hans": {
+          "text": "爱",
+          "say": "ài"
+        },
+        "ja": {
+          "text": "愛",
+          "say": "あい · ai"
+        },
+        "nl": {
+          "text": "liefde"
+        }
+      },
+      "held": {}
+    },
+    {
+      "id": "kindness",
+      "english": "loving-kindness",
+      "approved": {
+        "fr": {
+          "text": "la bienveillance"
+        },
+        "zh-Hans": {
+          "text": "慈",
+          "say": "cí"
+        },
+        "ja": {
+          "text": "慈しみ",
+          "say": "いつくしみ · itsukushimi"
+        },
+        "nl": {
+          "text": "liefdevolle vriendelijkheid"
+        }
+      },
+      "held": {}
+    },
+    {
+      "id": "not-two",
+      "english": "not two",
+      "approved": {
+        "fr": {
+          "text": "non-deux"
+        },
+        "ja": {
+          "text": "不二",
+          "say": "ふに · funi"
+        },
+        "nl": {
+          "text": "niet-twee"
+        }
+      },
+      "held": {
+        "zh-Hans": "Check the tone change of 不 before èr against the spoken convention used for 不要怕."
+      }
+    },
+    {
+      "id": "stillness",
+      "english": "stillness",
+      "approved": {
+        "zh-Hans": {
+          "text": "静",
+          "say": "jìng"
+        },
+        "ja": {
+          "text": "静けさ",
+          "say": "しずけさ · shizukesa"
+        },
+        "nl": {
+          "text": "stilte"
+        }
+      },
+      "held": {
+        "fr": "Immobility may narrow contemplative quiet to physical stillness."
+      }
+    },
+    {
+      "id": "fear-not",
+      "english": "do not be afraid",
+      "approved": {
+        "fr": {
+          "text": "n’aie pas peur"
+        },
+        "zh-Hans": {
+          "text": "不要怕",
+          "say": "bú yào pà"
+        },
+        "ja": {
+          "text": "怖がらないで",
+          "say": "こわがらないで · kowagaranaide"
+        },
+        "nl": {
+          "text": "wees niet bang"
+        }
+      },
+      "held": {}
+    },
+    {
+      "id": "star",
+      "english": "star",
+      "approved": {
+        "fr": {
+          "text": "étoile"
+        },
+        "zh-Hans": {
+          "text": "星星",
+          "say": "xīng xing"
+        },
+        "ja": {
+          "text": "星",
+          "say": "ほし · hoshi"
+        },
+        "nl": {
+          "text": "ster"
+        }
+      },
+      "held": {}
+    },
+    {
+      "id": "lamp",
+      "english": "lamp",
+      "approved": {
+        "fr": {
+          "text": "lampe"
+        },
+        "zh-Hans": {
+          "text": "灯",
+          "say": "dēng"
+        },
+        "nl": {
+          "text": "lamp"
+        }
+      },
+      "held": {
+        "ja": "灯り primarily names light or illumination. Check whether the object is intended."
+      }
+    },
+    {
+      "id": "seat",
+      "english": "seat",
+      "approved": {
+        "fr": {
+          "text": "siège"
+        },
+        "zh-Hans": {
+          "text": "座位",
+          "say": "zuò wèi"
+        },
+        "ja": {
+          "text": "席",
+          "say": "せき · seki"
+        },
+        "nl": {
+          "text": "zetel"
+        }
+      },
+      "held": {}
+    },
+    {
+      "id": "river",
+      "english": "river",
+      "approved": {
+        "fr": {
+          "text": "rivière"
+        },
+        "zh-Hans": {
+          "text": "河",
+          "say": "hé"
+        },
+        "ja": {
+          "text": "川",
+          "say": "かわ · kawa"
+        },
+        "nl": {
+          "text": "rivier"
+        }
+      },
+      "held": {}
+    },
+    {
+      "id": "book",
+      "english": "book",
+      "approved": {
+        "fr": {
+          "text": "livre"
+        },
+        "zh-Hans": {
+          "text": "书",
+          "say": "shū"
+        },
+        "ja": {
+          "text": "本",
+          "say": "ほん · hon"
+        },
+        "nl": {
+          "text": "boek"
+        }
+      },
+      "held": {}
+    },
+    {
+      "id": "tail",
+      "english": "tail",
+      "approved": {
+        "fr": {
+          "text": "queue"
+        },
+        "zh-Hans": {
+          "text": "尾巴",
+          "say": "wěi ba"
+        },
+        "ja": {
+          "text": "しっぽ",
+          "say": "しっぽ · shippo"
+        },
+        "nl": {
+          "text": "staart"
+        }
+      },
+      "held": {}
+    },
+    {
+      "id": "mirror",
+      "english": "mirror",
+      "approved": {
+        "fr": {
+          "text": "miroir"
+        },
+        "zh-Hans": {
+          "text": "镜子",
+          "say": "jìng zi"
+        },
+        "ja": {
+          "text": "鏡",
+          "say": "かがみ · kagami"
+        },
+        "nl": {
+          "text": "spiegel"
+        }
+      },
+      "held": {}
+    },
+    {
+      "id": "forest",
+      "english": "forest, grove",
+      "approved": {
+        "fr": {
+          "text": "forêt, bosquet"
+        },
+        "zh-Hans": {
+          "text": "树林",
+          "say": "shù lín"
+        },
+        "ja": {
+          "text": "林",
+          "say": "はやし · hayashi"
+        }
+      },
+      "held": {
+        "nl": "Bos does not distinguish the grove from the forest."
+      }
+    },
+    {
+      "id": "path",
+      "english": "path",
+      "approved": {
+        "fr": {
+          "text": "sentier"
+        },
+        "zh-Hans": {
+          "text": "小路",
+          "say": "xiǎo lù"
+        },
+        "ja": {
+          "text": "小道",
+          "say": "こみち · komichi"
+        },
+        "nl": {
+          "text": "pad"
+        }
+      },
+      "held": {}
+    },
+    {
+      "id": "egg",
+      "english": "egg",
+      "approved": {
+        "fr": {
+          "text": "œuf"
+        },
+        "zh-Hans": {
+          "text": "蛋",
+          "say": "dàn"
+        },
+        "ja": {
+          "text": "卵",
+          "say": "たまご · tamago"
+        },
+        "nl": {
+          "text": "ei"
+        }
+      },
+      "held": {}
+    },
+    {
+      "id": "play",
+      "english": "play",
+      "approved": {
+        "fr": {
+          "text": "jeu"
+        },
+        "zh-Hans": {
+          "text": "游戏",
+          "say": "yóu xì"
+        },
+        "ja": {
+          "text": "遊び",
+          "say": "あそび · asobi"
+        },
+        "nl": {
+          "text": "spel"
+        }
+      },
+      "held": {}
+    },
+    {
+      "id": "light",
+      "english": "light",
+      "approved": {
+        "fr": {
+          "text": "lumière"
+        },
+        "zh-Hans": {
+          "text": "光",
+          "say": "guāng"
+        },
+        "ja": {
+          "text": "光",
+          "say": "ひかり · hikari"
+        },
+        "nl": {
+          "text": "licht"
+        }
+      },
+      "held": {}
+    },
+    {
+      "id": "record",
+      "english": "record",
+      "approved": {
+        "zh-Hans": {
+          "text": "记录",
+          "say": "jì lù"
+        },
+        "ja": {
+          "text": "記録",
+          "say": "きろく · kiroku"
+        }
+      },
+      "held": {
+        "fr": "Trace écrite narrows record to a written trace.",
+        "nl": "Verslag suggests a report. Align with the archive label."
+      }
+    },
+    {
+      "id": "question",
+      "english": "question",
+      "approved": {
+        "fr": {
+          "text": "question"
+        },
+        "zh-Hans": {
+          "text": "问题",
+          "say": "wèn tí"
+        },
+        "ja": {
+          "text": "問い",
+          "say": "とい · toi"
+        },
+        "nl": {
+          "text": "vraag"
+        }
+      },
+      "held": {}
+    },
+    {
+      "id": "language",
+      "english": "language",
+      "approved": {
+        "fr": {
+          "text": "langue"
+        },
+        "zh-Hans": {
+          "text": "语言",
+          "say": "yǔ yán"
+        },
+        "ja": {
+          "text": "言葉",
+          "say": "ことば · kotoba"
+        },
+        "nl": {
+          "text": "taal"
+        }
+      },
+      "held": {}
+    },
+    {
+      "id": "effort",
+      "english": "diligent effort (vīrya)",
+      "approved": {
+        "fr": {
+          "text": "effort persévérant"
+        },
+        "zh-Hans": {
+          "text": "精进",
+          "say": "jīng jìn"
+        },
+        "ja": {
+          "text": "精進",
+          "say": "しょうじん · shōjin"
+        }
+      },
+      "held": {
+        "nl": "Volharding emphasizes perseverance rather than diligent effort."
+      }
+    },
+    {
+      "id": "home",
+      "english": "home",
+      "approved": {
+        "fr": {
+          "text": "foyer"
+        },
+        "zh-Hans": {
+          "text": "家",
+          "say": "jiā"
+        },
+        "ja": {
+          "text": "家",
+          "say": "いえ · ie"
+        },
+        "nl": {
+          "text": "thuis"
+        }
+      },
+      "held": {}
     }
   ]
 }
