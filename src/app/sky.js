@@ -136,7 +136,20 @@ export function drawPalace(canvas) {
 
 // Rushi's orbit/projection design, adapted to the existing Canvas renderer.
 // Cache grain and galaxy textures once; project both nuclei and their DOM doors.
+export const orbitSeconds = 180;
+// Signed period in seconds, apparent tilt, and number of tilts per turn.
+const spins = {
+  spiral:    [ 144, .05, 2],
+  'edge-on': [-240, .12, 1],
+  globular:  [ 195, .17, 2],
+  irregular: [-165, .08, 3],
+  shell:     [ 270, .09, 1],
+  ring:      [-210, .18, 2],
+  pinwheel:  [ 120, .04, 3],
+};
+
 export function createPalaceScene(canvas) {
+  const orbit=canvas.parentElement.querySelector('.sanctum-orbit');
   const links=[...canvas.parentElement.querySelectorAll('.realm-star')];
   const textures=realms.map((realm,i)=>{
     const tile=document.createElement('canvas');tile.width=tile.height=192;
@@ -175,7 +188,10 @@ export function createPalaceScene(canvas) {
     }
   }
   function draw(yaw){
-    if(!ctx)return;ctx.clearRect(0,0,w,h);ctx.globalCompositeOperation='screen';
+    if(!ctx)return;
+    // The entrance freezes CSS animations. Share the visible map's pausable clock.
+    if(orbit) orbit.style.rotate=canvas.closest('.hide-myth') ? '' : yaw+'rad';
+    ctx.clearRect(0,0,w,h);ctx.globalCompositeOperation='screen';
     const colors=['rgba(158,191,232,.5)','rgba(217,225,237,.5)','rgba(220,190,146,.45)','rgba(174,155,196,.45)'];
     for(let color=0;color<4;color++){
       ctx.fillStyle=colors[color];
@@ -184,16 +200,20 @@ export function createPalaceScene(canvas) {
     }
     ctx.globalCompositeOperation='source-over';
     for(const a of anchors){
-      // Each galaxy turns around its own nucleus in four to seven minutes.
+      const [period,tilt,cycles]=spins[realms[a.i].galaxy];
+      const phase=yaw*orbitSeconds/period;
       ctx.save();
       ctx.translate(a.x,a.y-a.offset);
-      ctx.rotate(yaw*720/(240+30*a.i));
+      ctx.rotate(phase);
+      ctx.scale(1,1-tilt*Math.sin(phase*cycles));
       ctx.globalAlpha=Math.max(.45,Math.min(1,a.q.scale));
       ctx.drawImage(textures[a.i],-a.size/2,-a.size/2,a.size,a.size);
+      // One bright grain makes the spin readable even in nearly circular clusters.
+      star(ctx,a.size*.21,0,1.35,rgb(realms[a.i].color).join(','));
       ctx.restore();
     }
   }
-  return {resize,draw,destroy(){links.forEach(el=>{el.style.removeProperty('left');el.style.removeProperty('top');el.style.removeProperty('z-index');});}};
+  return {resize,draw,destroy(){orbit?.style.removeProperty('rotate');links.forEach(el=>{el.style.removeProperty('left');el.style.removeProperty('top');el.style.removeProperty('z-index');});}};
 }
 export function ornament(grammar = 'knot', color = '#d8bf8c') {
   let paths = '';

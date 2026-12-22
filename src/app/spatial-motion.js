@@ -1,6 +1,6 @@
 import { random } from './stellar-model.js';
 import { projectStar } from './depth-model.js';
-import { createPalaceScene } from './sky.js';
+import { createPalaceScene, orbitSeconds } from './sky.js';
 
 // One bounded frame loop per visible canvas; frozen poses survive Stillness.
 function spatialLoop(canvas, draw, resize, {inspect=null, wheel=null}={}) {
@@ -73,7 +73,7 @@ export function mountDepthSky(canvas) {
 export function mountCosmosOrbit(main) {
   const canvas=main.querySelector('#palace-canvas');if(!canvas)return;
   const scene=createPalaceScene(canvas);
-  const loop=spatialLoop(canvas,time=>scene.draw(time*Math.PI/360),()=>scene.resize(),{
+  const loop=spatialLoop(canvas,time=>scene.draw(time*2*Math.PI/orbitSeconds),()=>scene.resize(),{
     inspect:canvas.closest('.cosmos-field'), wheel:main.querySelector('.author-wheel')
   });
   return {destroy(){loop.destroy();scene.destroy();}};

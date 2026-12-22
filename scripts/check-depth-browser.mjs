@@ -21,7 +21,10 @@ try{
   const switcher=page.locator('[data-wheel-motion]');
   const seeMap=async()=>{await map.evaluate(el=>el.scrollIntoView({block:'center'}));await page.mouse.move(0,0);await page.waitForTimeout(250);};
   await seeMap();
-  const before=await counts();await page.waitForTimeout(400);const after=await counts();
+  const marker=()=>page.locator('.sanctum-orbit').evaluate(el=>parseFloat(el.style.rotate));
+  const startAngle=await marker();
+  const before=await counts();await page.waitForTimeout(400);
+  assert.ok(await marker()>startAngle,'gold marker follows map');const after=await counts();
   assert.ok(after.stars===before.stars&&after['palace-canvas']>before['palace-canvas']);
   await page.locator('.realm-star').first().hover();await rests(['palace-canvas']);
   await page.mouse.move(0,0);await page.locator('.realm-star').first().focus();await rests(['palace-canvas']);
@@ -33,7 +36,7 @@ try{
   const resumed=await counts();await page.waitForTimeout(300);
   assert.ok((await counts())['palace-canvas']>resumed['palace-canvas']);
   await page.emulateMedia({reducedMotion:'reduce'});await rests(['stars','palace-canvas']);
-  // Inspect complete-orbit poses without waiting twelve minutes in a browser.
+  // Inspect complete-orbit poses without waiting three minutes in a browser.
   await page.evaluate(async()=>{const {createPalaceScene}=await import('/src/app/sky.js');window.sceneCheck=createPalaceScene(document.querySelector('#palace-canvas'));window.sceneCheck.resize();});
   for(const width of [1440,390,320]){
     await page.setViewportSize({width,height:1000});await page.waitForTimeout(200);
@@ -42,6 +45,7 @@ try{
     const initial=await positions();
     for(const [name,angle] of Array.from({length:24},(_,i)=>[`${i*15}deg`,i*Math.PI/12])){
       await page.evaluate(angle=>window.sceneCheck.draw(angle),angle);
+      assert.ok(Math.abs(await marker()-angle)<.0001);
       assert.deepEqual(await positions(),initial);
       const rects=await page.locator('.realm-star').evaluateAll(els=>els.map(el=>{const r=el.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height};}));
       assert.ok(rects.every(r=>r.x>=-1&&r.x+r.w<=width+1),`${width} ${name} doors stay within viewport: ${JSON.stringify(rects)}`);
