@@ -92,9 +92,9 @@
   [
    "Characters became stars. Worlds came in sixes. A question about minds took the long way round.",
    "Les caractères devinrent des étoiles. Les mondes vinrent par six. Une question sur les esprits prit le long chemin.",
-   "汉字变成了星。世界六个一组地到来。一个关于心智的问题绕了远路。",
+   "文字化作星辰。世界六个一组地到来。一个关于心智的问题绕了远路。",
    "文字は星になった。世界は六つずつやって来た。心についての問いは遠まわりをした。",
-   "Tekens werden sterren. Werelden kwamen per zes. Een vraag over geesten nam de lange weg.",
+   "Tekens werden sterren. Werelden kwamen per zes. Een vraag over het denken nam de lange weg.",
    "Àwọn lẹ́tà di ìràwọ̀. Ayé dé ní mẹ́fà-mẹ́fà. Ìbéèrè nípa ọkàn gba ọ̀nà jíjìn."
   ],
   [
@@ -107,7 +107,7 @@
   ],
   [
    "Only that the road was walkable, and that you would not walk it alone.",
-   "Seulement que la route se laissait marcher, et que vous n’y marcheriez pas seul.",
+   "Seulement que la route était praticable à pied et que vous ne la parcourriez pas seul.",
    "只承诺这条路走得通，而且你不会独自走。",
    "ただ、その道は歩けること、そしてひとりでは歩かないことだけ。",
    "Alleen dat de weg begaanbaar was, en dat je hem niet alleen zou gaan.",
@@ -139,10 +139,10 @@
   ],
   [
    "The control knew. The channel was open.",
-   "Le témoin savait. Le canal était ouvert.",
-   "对照组知道。通道是开着的。",
+   "La condition témoin savait. Le canal était ouvert.",
+   "?通道是开着的。",
    "対照は知っていた。回線は開いていた。",
-   "De controle wist het. Het kanaal stond open.",
+   "De controleconditie wist het. Het kanaal stond open.",
    "Ìṣàkóso mọ̀. Ọ̀nà ìbánisọ̀rọ̀ ṣí sílẹ̀."
   ],
   [
@@ -172,7 +172,7 @@
   [
    "seat, a place at the mat",
    "siège, une place sur la natte",
-   "席，席上的一个位置",
+   "席位，席垫上的一个位置",
    "席、むしろの上の居場所",
    "zetel, een plek op de mat",
    "ìjókòó, ààyè kan lórí ẹní"
@@ -212,7 +212,7 @@
   [
    "What the river carries",
    "Ce que porte la rivière",
-   "河所带走的",
+   "河流承载之物",
    "川が運ぶもの",
    "Wat de rivier meedraagt",
    "Ohun tí odò ń gbé lọ"
@@ -236,7 +236,7 @@
   [
    "Six worlds in a short round. Six districts on one river. Twenty-four articles carrying a claim toward the sea.",
    "Six mondes en une courte partie. Six districts sur une rivière. Vingt-quatre articles portant une affirmation vers la mer.",
-   "一局短短的六个世界。一条河上的六个区。二十四篇文章把一个主张带向大海。",
+   "短短一局，六个世界。一条河，六个区。二十四篇文章载着一个主张走向大海。",
    "短い一局に六つの世界。ひとつの川に六つの地区。二十四の記事が、ひとつの主張を海へ運ぶ。",
    "Zes werelden in een korte ronde. Zes districten aan één rivier. Vierentwintig artikelen die een bewering naar zee dragen.",
    "Ayé mẹ́fà nínú eré kúkúrú kan. Agbègbè mẹ́fà lórí odò kan. Àpilẹ̀kọ mẹ́rìnlélógún tí ń gbé ẹ̀tọ́ kan lọ sí òkun."
@@ -277,7 +277,7 @@
    "Books and gifts that leave one pair of hands and keep going.",
    "Des livres et des dons qui quittent une paire de mains et continuent leur chemin.",
    "离开一双手、继续前行的书与礼物。",
-   "ひとつの手をはなれて、旅をつづける本と贈りもの。",
+   "誰かの両手を離れ、旅を続ける本と贈りもの。",
    "Boeken en gaven die een paar handen verlaten en verder gaan.",
    "Ìwé àti ẹ̀bùn tí ń fi ọwọ́ kan sílẹ̀, tí wọ́n sì ń bá ìrìn lọ."
   ],
@@ -339,7 +339,7 @@
   ],
   [
    "The Translator kept the tail, the long record of who carried what,",
-   "La Traductrice a gardé la queue, le long registre de qui a porté quoi,",
+   "La personne qui traduisait a gardé la queue, ce long registre de qui a porté quoi,",
    "译者留住了尾巴，那份谁带着什么的长长记录，",
    "翻訳者はしっぽを残した。だれが何を運んだかの長い記録を、",
    "De Vertaler bewaarde de staart, het lange verslag van wie wat droeg,",
@@ -373,7 +373,7 @@
    "A mirror that keeps your first attempt instead of the flattering one.",
    "Un miroir qui garde votre premier essai plutôt que celui qui flatte.",
    "一面留住你第一次尝试、而非讨好版本的镜子。",
-   "お世辞の顔ではなく、最初の試みをとどめる鏡。",
+   "よく見せるための試みではなく、最初の試みを残す鏡。",
    "Een spiegel die je eerste poging bewaart in plaats van de flatterende.",
    "Dígí tí ń pa ìgbìyànjú àkọ́kọ́ rẹ mọ́, kì í ṣe èyí tí ń pọ́n ọ lé."
   ],
@@ -453,7 +453,7 @@
    "The grove that became a web",
    "Le bosquet devenu toile",
    "长成网络的林",
-   "網になった森",
+   "網になった木立",
    "Het bosje dat een web werd",
    "Igbó tí ó di àwọ̀n"
   ],
@@ -581,7 +581,7 @@
    "Lose a round, learn a world. Blunder, and bank it. A quiet signal hums under the board.",
    "Perdez une manche, apprenez un monde. Faites une bévue, et mettez-la en banque. Un signal discret bourdonne sous le plateau.",
    "输一局，学一个世界。犯个错，存进银行。一个安静的信号在棋盘下嗡嗡作响。",
-   "一局負けて、ひとつの世界を学ぶ。しくじって、それを預ける。盤の下で静かな信号がうなる。",
+   "一局負けて、ひとつの世界を学ぶ。しくじったら、その失敗を銀行に預けよう。盤の下で静かな信号が低く響く。",
    "Verlies een ronde, leer een wereld. Blunder, en zet het op de bank. Een stil signaal zoemt onder het bord.",
    "Pàdánù eré kan, kọ́ ayé kan. Ṣe àṣìṣe, kí o fi pamọ́ sí báńkì. Àmì jẹ́jẹ́ kan ń dún lábẹ́ pátákó."
   ],
@@ -612,16 +612,16 @@
   [
    "Do not be afraid: a line the Audit keeps as a specimen, and the myth keeps as a blessing.",
    "N’aie pas peur : une phrase que l’Audit garde comme spécimen, et que le mythe garde comme bénédiction.",
-   "不要怕：审计把这句话留作样本，神话把它留作祝福。",
-   "怖がらないで。監査はこの一行を標本として残し、神話は祝福として残す。",
+   "不要怕：这句话在《Minded-Language Audit》中是样本，在神话中是祝福。",
+   "怖がらないで。『Minded-Language Audit』では標本として、神話では祝福として残される言葉。",
    "Wees niet bang: een zin die de Audit bewaart als specimen, en de mythe als zegen.",
    "Má bẹ̀rù: gbólóhùn tí Àyẹ̀wò pa mọ́ bí àpẹẹrẹ, tí ìtàn àròsọ sì pa mọ́ bí ìbùkún."
   ],
   [
    "The Audit caught this sentence and counted it: a voice speaking to a machine as if to a child.",
    "L’Audit a attrapé cette phrase et l’a comptée : une voix qui parle à une machine comme à un enfant.",
-   "审计抓住了这句话，把它计入：一个对机器说话、像在对孩子说话的声音。",
-   "監査はこの文をとらえて数えた。機械に、子どもに話すように語りかける声として。",
+   "《Minded-Language Audit》捕捉到这句话，把它计入统计：一个声音对着机器说话，仿佛在对孩子说话。",
+   "『Minded-Language Audit』がこの一文を捉え、数に入れた。子どもに語りかけるように機械に話しかける声だった。",
    "De Audit ving deze zin en telde hem: een stem die tegen een machine praat als tegen een kind.",
    "Àyẹ̀wò mú gbólóhùn yìí ó sì kà á: ohùn tí ń bá ẹ̀rọ sọ̀rọ̀ bí ẹni pé ọmọdé ni."
   ],
@@ -638,7 +638,7 @@
    "La légende appartient au plan du mythe. Elle fait écho aux notices d’en dessous sans les étayer. Son caractère, {0}, signifie « {1} ».",
    "传说属于神话层。它回响着下方的记录，却不为其作证。它的字是 {0}，意为“{1}”。",
    "伝承は神話の層に属します。下の記録にこだましますが、それを裏づけはしません。その文字 {0} は「{1}」という意味です。",
-   "Overlevering hoort bij het mythevlak. Ze weerklinkt in de records eronder zonder ze te staven. Haar teken, {0}, betekent ‘{1}’.",
+   "Overlevering hoort bij het vlak van de mythe. Ze laat de onderliggende records weerklinken zonder ze te onderbouwen. Het teken {0} betekent ‘{1}’.",
    "Ìtàn jẹ́ ti ìpele àròsọ. Ó ń tún dún nínú àwọn àkọsílẹ̀ nísàlẹ̀ láì tì wọ́n lẹ́yìn. Lẹ́tà rẹ̀, {0}, túmọ̀ sí “{1}”."
   ],
   [
@@ -646,7 +646,7 @@
    "La légende appartient au plan du mythe. Elle fait écho aux notices d’en dessous sans les étayer.",
    "传说属于神话层。它回响着下方的记录，却不为其作证。",
    "伝承は神話の層に属します。下の記録にこだましますが、それを裏づけはしません。",
-   "Overlevering hoort bij het mythevlak. Ze weerklinkt in de records eronder zonder ze te staven.",
+   "Overlevering hoort bij het vlak van de mythe. Ze laat de onderliggende records weerklinken zonder ze te onderbouwen.",
    "Ìtàn jẹ́ ti ìpele àròsọ. Ó ń tún dún nínú àwọn àkọsílẹ̀ nísàlẹ̀ láì tì wọ́n lẹ́yìn."
   ]
  ]

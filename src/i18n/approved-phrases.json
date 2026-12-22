@@ -321,14 +321,14 @@
     [
       "Explorer",
       "Explorateur",
-      null,
+      "资源管理器",
       "エクスプローラー",
       "Verkenner"
     ],
     [
       "EXPLORER",
       "EXPLORATEUR",
-      null,
+      "资源管理器",
       "エクスプローラー",
       "VERKENNER"
     ],
@@ -425,15 +425,15 @@
     ],
     [
       "The discipline of wondering",
-      null,
+      "La discipline du questionnement",
       "好奇的修炼",
       "問い続ける修練",
-      null
+      "De discipline van het blijven vragen stellen"
     ],
     [
       "Worlds within a word",
       "Des mondes dans un mot",
-      null,
+      "一个词里的万千世界",
       "一語のなかの世界",
       "Werelden in een woord"
     ],
@@ -510,15 +510,15 @@
     [
       "Symbolic architecture",
       "Architecture symbolique",
-      null,
+      "象征体系的结构",
       "象徴の建築",
       "Symbolische architectuur"
     ],
     [
       "ORIENTATION",
       "ORIENTATION",
-      null,
-      null,
+      "导览",
+      "ご案内",
       "ORIËNTATIE"
     ],
     [
@@ -558,22 +558,22 @@
     ],
     [
       "Still",
-      null,
+      "Suspendre les animations",
       "静",
       "静",
-      null
+      "Beweging pauzeren"
     ],
     [
       "Stillness on",
       "Immobilité activée",
       "静止已开启",
       "静止中",
-      null
+      "Beweging gepauzeerd"
     ],
     [
       "A CONTINUOUS THREAD · FROM RUSHI",
       "UN FIL CONTINU · DEPUIS RUSHI",
-      null,
+      "一条延续的线索 · 来自 Rushi",
       "途切れない糸 · RUSHIから",
       "EEN DOORLOPENDE DRAAD · UIT RUSHI"
     ],
@@ -638,7 +638,7 @@
       "Accueil de Maitrādvaita",
       "Maitrādvaita 首页",
       "Maitrādvaita ホーム",
-      null
+      "Startpagina van Maitrādvaita"
     ],
     [
       "Soundtrack settings",
@@ -719,7 +719,7 @@
     ],
     [
       "Find it in the reading archive",
-      null,
+      "Retrouver dans les archives de lecture",
       "在阅读档案中找到它",
       "読書アーカイブで見つける",
       "Vind het in het leesarchief"
@@ -776,7 +776,7 @@
     [
       "artifact",
       "artefact",
-      null,
+      "产出物",
       "成果物",
       "artefact"
     ],
@@ -846,7 +846,7 @@
     [
       "Artifacts",
       "Artefacts",
-      null,
+      "产出物",
       "成果物",
       "Artefacten"
     ],
@@ -999,7 +999,7 @@
     ],
     [
       "Authorship",
-      null,
+      "Attribution de l’œuvre",
       "作者身份",
       "著者性",
       "Auteurschap"
@@ -1007,8 +1007,8 @@
     [
       "credit, never meaning",
       "un crédit, jamais un sens",
-      null,
-      null,
+      "只表明贡献归属，不代表意义上的联系",
+      "貢献者の明記であり、意味上のつながりを示すものではない",
       "erkenning, nooit betekenis"
     ],
     [
@@ -1121,7 +1121,7 @@
       "Aucune citation enregistrée pour cette entrée.",
       "此条目没有引证记录。",
       "この項目には引用の記録がありません。",
-      null
+      "Geen bronverwijzingen vastgelegd voor dit item."
     ],
     [
       "Realms are editorial groupings. Branches show the records a work contains.",
@@ -1212,7 +1212,7 @@
       "Réinitialiser",
       "重置",
       "リセット",
-      null
+      "Resetten"
     ],
     [
       "shared method",
@@ -1237,7 +1237,7 @@
     ],
     [
       "authorship · on the record",
-      null,
+      "attribution de l’œuvre · dans la notice",
       "作者身份 · 记录在案",
       "著者性 · 記録上",
       "auteurschap · in het record"
@@ -1274,8 +1274,8 @@
       "Follow one piece of lore to the groves it touches",
       "Suivre une légende jusqu’aux bosquets qu’elle touche",
       "追随一段传说，走向它触及的林地",
-      null,
-      null
+      "ひとつの伝承をたどり、ゆかりのある木立を訪ねる",
+      "Volg een verhaal naar de bosjes die ermee verbonden zijn"
     ],
     [
       "One palace.",
@@ -1337,8 +1337,8 @@
       "Lore of the groves",
       "Légendes des bosquets",
       "林地的传说",
-      null,
-      null
+      "木立の伝承",
+      "Verhalen uit de bosjes"
     ],
     [
       "Echoes in",
@@ -1352,7 +1352,7 @@
       "Allumer ses échos",
       "点亮它的回声",
       "こだまを灯す",
-      null
+      "Laat de echo’s oplichten"
     ],
     [
       "The planes in words",
@@ -1391,10 +1391,10 @@
     ],
     [
       "Positions are editorial. A thread is a recorded relation, not a proof. Authorship stays on the record floor.",
-      null,
+      "Les positions sont un choix éditorial. Un fil représente une relation consignée, sans constituer une preuve. L’attribution de l’œuvre reste au niveau de la notice.",
       "位置是编辑上的安排。一条线是记录在案的关系，不是证明。作者身份留在记录层。",
-      null,
-      null
+      "配置は編集上のものです。糸は記録された関係を示すもので、証明ではありません。著者の情報は記録の層に残ります。",
+      "De plaatsing is een redactionele keuze. Een draad geeft een vastgelegde relatie weer en vormt geen bewijs. Het auteurschap blijft op het niveau van het record."
     ],
     [
       "Palace scales",
@@ -1531,7 +1531,7 @@
     ],
     [
       "Positions are illustrative. Authorship appears in the context pane.",
-      null,
+      "Les positions sont données à titre indicatif. Le volet de contexte indique qui a créé l’œuvre.",
       "位置仅作示意。作者身份显示在上下文面板中。",
       "位置は説明のためのものです。著者性は文脈パネルに表示されます。",
       "Posities zijn illustratief. Auteurschap staat in het contextpaneel."
@@ -1540,7 +1540,7 @@
       "The chambers",
       "Les chambres",
       "诸室",
-      null,
+      "各部屋",
       "De kamers"
     ],
     [
@@ -1629,7 +1629,7 @@
     ],
     [
       "Links retain their type. Authorship does not establish a semantic connection.",
-      null,
+      "Les liens gardent leur type. L’attribution d’une œuvre à son auteur n’établit pas de lien de sens.",
       "联系保留其类型。作者身份不构成意义上的联系。",
       "つながりは種類を保ちます。著者性は意味のつながりを作りません。",
       "Links behouden hun soort. Auteurschap legt geen betekenisverband."
@@ -1688,14 +1688,14 @@
       "Voir ses échos sur les plans",
       "在层面上看它的回声",
       "層の上でこだまを見る",
-      null
+      "Bekijk de bijbehorende echo’s op de vlakken"
     ],
     [
       "A piece of lore. It hangs on the myth plane, above the groves it echoes.",
       "Une légende. Elle flotte sur le plan du mythe, au-dessus des bosquets dont elle se fait l’écho.",
       "一段传说。它悬在神话层，位于它所回响的林地之上。",
-      null,
-      null
+      "ひとつの伝承。下にある木立の響きを映しながら、神話の層に浮かんでいる。",
+      "Een verhaal op het vlak van de mythe, boven de bosjes waarvan het de klanken laat weerklinken."
     ],
     [
       "Lore",
@@ -1869,22 +1869,22 @@
       "Language · the tongues",
       "Langage · les langues",
       "语言 · 诸语",
-      null,
-      null
+      "言語 · 世界の言葉",
+      "Taal · de talen"
     ],
     [
       "The tongues",
       "Les langues",
       "诸语",
-      null,
-      null
+      "世界の言葉",
+      "De talen"
     ],
     [
       "Tongues",
       "Langues",
       "诸语",
-      null,
-      null
+      "世界の言葉",
+      "Talen"
     ],
     [
       "Language of the palace",
@@ -1895,7 +1895,7 @@
     ],
     [
       "Learning lens",
-      null,
+      "Mode d’apprentissage",
       "学习视角",
       "学びのレンズ",
       "Leerlens"
@@ -1911,12 +1911,12 @@
       "Glosses",
       "Gloses",
       "注释",
-      null,
+      "対訳注",
       "Glossen"
     ],
     [
       "Reach",
-      null,
+      "Aide à la demande",
       "伸手",
       "手を伸ばす",
       "Reiken"
@@ -1930,7 +1930,7 @@
     ],
     [
       "Drafted by Baracus and not yet reviewed by a native speaker. English stays the record.",
-      null,
+      "Traduction rédigée par Baracus. Elle attend encore la relecture d’une personne dont c’est la langue maternelle. L’anglais fait foi.",
       "由 Baracus 起草，尚未经母语者审校。以英文为准。",
       "Baracusによる下書きで、まだ母語話者の校閲を受けていません。英語が正本です。",
       "Opgesteld door Baracus en nog niet nagekeken door een moedertaalspreker. Het Engels blijft het record."
@@ -1960,21 +1960,21 @@
       "Learn with the tongues",
       "Apprendre avec les langues",
       "随诸语学习",
-      null,
-      null
+      "世界の言葉で学ぶ",
+      "Leer met de talen"
     ],
     [
       "Six tongues.",
       "Six langues.",
       "六种语言。",
       "六つの言語。",
-      null
+      "Zes talen."
     ],
     [
       "Read the palace in a language you are growing into. English stays the source; every other language is a draft, waiting for a native speaker’s review.",
       "Explorez le palais dans une langue que vous apprenez. L’anglais reste le texte de référence ; les traductions sont des ébauches à faire relire par des locuteurs natifs.",
-      null,
-      null,
+      "用你正在学习的语言阅读这座宫殿。英文仍是原文，其他语言的译文均为草稿，尚待母语者审校。",
+      "学んでいる言語で宮殿を読んでみましょう。原文は英語です。ほかの言語の訳はすべて下書きで、母語話者による校閲を待っています。",
       "Lees het paleis in een taal waarin je groeit. Het Engels blijft de bron; elke andere taal is een concept dat wacht op een moedertaalspreker."
     ],
     [
@@ -2007,14 +2007,14 @@
     ],
     [
       "Choose a language above the palace, then a lens. Nothing is scored.",
-      null,
+      "Choisissez une langue en haut du palais, puis un mode d’apprentissage. Rien n’est noté.",
       "在宫殿上方选择一种语言，再选择一个视角。不计任何分数。",
       "宮殿の上で言語を選び、次にレンズを選んでください。点数はつきません。",
       "Kies boven het paleis een taal en dan een lens. Er wordt niets gescoord."
     ],
     [
       "Lenses take effect once a language other than English is chosen.",
-      null,
+      "Les modes d’apprentissage s’activent dès que vous choisissez une autre langue que l’anglais.",
       "选择英文以外的语言后，视角才会生效。",
       "英語以外の言語を選ぶと、レンズが働きます。",
       "Lenzen werken zodra je een andere taal dan het Engels kiest."
@@ -2028,9 +2028,9 @@
     ],
     [
       "No glosses. Point at or focus a phrase to peek at the English, then let it go.",
-      null,
+      "Sans gloses. Survolez une expression ou placez-y le focus au clavier pour voir l’anglais. Éloignez le pointeur ou déplacez le focus pour le masquer.",
       "没有注释。指向或聚焦一个短语，瞥一眼英文，然后放下。",
-      null,
+      "対訳注はありません。語句にポインターを合わせるか、キーボードでフォーカスを移すと英語が表示されます。離れると消えます。",
       "Geen glossen. Wijs een zin aan of focus erop om het Engels te zien, en laat het dan los."
     ],
     [
@@ -2063,7 +2063,7 @@
     ],
     [
       "Drafted by Baracus. Pronunciation aids are pinyin and kana · rōmaji. Yorùbá tone marks are included and need native review.",
-      null,
+      "Rédigé par Baracus. Le pinyin, les kana et le rōmaji aident à la prononciation. Les tons du yorùbá sont indiqués et doivent être vérifiés par une personne dont le yorùbá est la langue maternelle.",
       "由 Baracus 起草。发音辅助为拼音与假名 · 罗马字。约鲁巴语的声调符号已标注，需要母语者审校。",
       "Baracusによる下書き。発音の手がかりはピンインと仮名・ローマ字です。ヨルバ語の声調記号は含まれていますが、母語話者の校閲が必要です。",
       "Opgesteld door Baracus. Uitspraakhulp: pinyin en kana · rōmaji. De Yorùbá-toontekens staan erbij en moeten door een moedertaalspreker worden nagekeken."
@@ -2079,7 +2079,7 @@
       "A SCAFFOLD, NOT YET BUILT",
       "UN ÉCHAFAUDAGE, PAS ENCORE CONSTRUIT",
       "脚手架，尚未建成",
-      null,
+      "これから組み立てる足場",
       "EEN STEIGER, NOG NIET GEBOUWD"
     ],
     [
@@ -2108,7 +2108,7 @@
       "Dans d’autres langues",
       "在其他语言中",
       "ほかの言葉で",
-      null
+      "In andere talen"
     ],
     [
       "Black dialectics",
@@ -2127,8 +2127,8 @@
     [
       "A name meets its reflection. The conversation stays open.",
       "Un nom rencontre son reflet. La conversation reste ouverte.",
-      null,
-      null,
+      "一个名字遇见自己的倒影。对话仍有继续的余地。",
+      "名前が自分の映し姿と出会う。対話の扉は開いたままだ。",
       "Een naam ontmoet zijn spiegelbeeld. Het gesprek blijft open."
     ],
     [
@@ -2148,7 +2148,7 @@
     [
       "Expansion X · a playable door. Inner voices argue before you enter; you pass a check by what you carry, and every failure turns the wheel and teaches you a thought.",
       "Expansion X · une porte jouable. Des voix intérieures débattent avant que tu entres ; tu réussis une épreuve grâce à ce que tu portes, et chaque échec fait tourner la roue et t’apprend une pensée.",
-      null,
+      "第十扩展 · 一扇可以游玩的门。进门前，内心的声音争论不休。能否通过考验取决于你带着什么。每次失败都会让轮盘转动，教给你一个新想法。",
       "拡張X · 遊べる扉。入る前に内なる声たちが言い争う。試練に通るかどうかは何を携えているかで決まり、失敗するたびに輪が回り、ひとつの想いを授かる。",
       "Uitbreiding X · een speelbare deur. Innerlijke stemmen twisten voordat je binnengaat; je slaagt voor een proef door wat je bij je draagt, en elke mislukking draait het wiel en leert je een gedachte."
     ],
@@ -2161,10 +2161,10 @@
     ],
     [
       "Failing is where the best sentences live.",
-      null,
+      "C’est dans l’échec que vivent les meilleures phrases.",
       "最好的句子住在失败里。",
       "最良の文は、失敗の中に住んでいる。",
-      null
+      "In het falen wonen de beste zinnen."
     ],
     [
       "The tenth door appears to those who have gone round enough.",
@@ -2262,14 +2262,14 @@
       "{0} citations",
       "{0} 条引证",
       "引用 {0} 件",
-      null
+      "{0} bronverwijzingen"
     ],
     [
       "# citation",
       "{0} citation",
       "{0} 条引证",
       "引用 {0} 件",
-      null
+      "{0} bronverwijzing"
     ],
     [
       "# semantic threads in view.",
@@ -2280,7 +2280,7 @@
     ],
     [
       "Authorship & contributions · #",
-      null,
+      "Attribution de l’œuvre et contributions · {0}",
       "作者身份与贡献 · {0}",
       "著者性と貢献 · {0}",
       "Auteurschap en bijdragen · {0}"
@@ -2371,7 +2371,7 @@
     ],
     [
       "{0} · derived from earliest dated child",
-      null,
+      "{0} · date déduite de la plus ancienne notice enfant datée",
       "{0} · 由最早有日期的子记录推得",
       "{0} · 日付のある最古の子記録から導出",
       "{0} · afgeleid van het vroegst gedateerde onderdeel"
@@ -2395,14 +2395,14 @@
       "Écho {0} sur {1} : {2}. Légende imaginée ; elle n’affirme rien sur la notice. {3} échos allumés.",
       "第 {0} 个回声，共 {1} 个：{2}。想象的传说，不对记录作任何断言。已点亮 {3} 个回声。",
       "こだま {0}/{1}：{2}。想像の伝承で、記録については何も主張しません。{3} のこだまが灯りました。",
-      null
+      "Echo {0} van {1}: {2}. Een verzonnen verhaal dat niets beweert over het record. {3} echo’s lichten op."
     ],
     [
       "Echo {0} of {1}: {2}. Imagined lore; it asserts nothing about the record. {3} echo lit.",
       "Écho {0} sur {1} : {2}. Légende imaginée ; elle n’affirme rien sur la notice. {3} écho allumé.",
       "第 {0} 个回声，共 {1} 个：{2}。想象的传说，不对记录作任何断言。已点亮 {3} 个回声。",
       "こだま {0}/{1}：{2}。想像の伝承で、記録については何も主張しません。{3} のこだまが灯りました。",
-      null
+      "Echo {0} van {1}: {2}. Een verzonnen verhaal dat niets beweert over het record. {3} echo licht op."
     ],
     [
       "Drafted by {0}.",
@@ -2421,8 +2421,8 @@
     [
       "This palace · website address reserved",
       "Ce palais · adresse web réservée",
-      null,
-      null,
+      "这座宫殿 · 网站地址已预留",
+      "この宮殿 · ウェブサイトのアドレスは確保済み",
       "Dit paleis · webadres gereserveerd"
     ],
     [
@@ -2450,7 +2450,7 @@
       "Read the terms. Keep your feet. Leave room to laugh.",
       "Lisez les conditions. Gardez l’équilibre. Faites une place au rire.",
       "看清条件。站稳脚步。留点欢笑的余地。",
-      null,
+      "条件を読み、足元をしっかり固め、笑う余地を残そう。",
       "Lees de voorwaarden. Blijf in balans. Laat ruimte om te lachen."
     ],
     [
@@ -2492,14 +2492,14 @@
       "Spaces the author added after the realms. They live on the myth plane and assert nothing.",
       "Des espaces que l’auteur a ajoutés après les royaumes. Ils vivent sur le plan du mythe et n’affirment rien.",
       "作者在诸界之后加入的空间。它们位于神话平面，不作任何断言。",
-      null,
+      "七つの領域の後に作者が加えた空間。神話の層にあり、何も主張しない。",
       "Ruimtes die de auteur na de rijken toevoegde. Ze leven op het mythevlak en beweren niets."
     ],
     [
       "Curiosity tempered with wisdom",
       "La curiosité tempérée par la sagesse",
       "以智慧调和的好奇",
-      null,
+      "知恵でほどよく抑えた好奇心",
       "Nieuwsgierigheid, getemperd door wijsheid"
     ],
     [
@@ -2520,7 +2520,7 @@
       "The tenth expansion. A room after hours and a council at a door, on the myth plane. Play rewards; it never obliges.",
       "La dixième expansion. Une salle après la fermeture et un conseil devant une porte, sur le plan du mythe. Le jeu récompense ; il n’oblige jamais.",
       "第十个扩展。神话平面上，一间打烊后的房间，一扇门前的议会。游戏给予回报，从不强迫。",
-      null,
+      "十番目の拡張。神話の層に、閉館後の部屋と扉の前の評議会がある。遊びは報いを与えるが、何も強制しない。",
       "De tiende uitbreiding. Een kamer na sluitingstijd en een raad bij een deur, op het mythevlak. Spel beloont; het verplicht nooit."
     ],
     [
@@ -2540,7 +2540,7 @@
     [
       "Play the Council ↗",
       "Jouer le Conseil ↗",
-      null,
+      "游玩议会篇 ↗",
       "評議会で遊ぶ ↗",
       "Speel de Raad ↗"
     ],
@@ -2589,7 +2589,7 @@
     [
       "Bring the swagger. Keep the open hand.",
       "Viens avec ton panache. Garde la main ouverte.",
-      null,
+      "昂首阔步地来，依然摊开手掌。",
       "堂々と来よう。手は開いたままで。",
       "Breng je bravoure mee. Houd je hand open."
     ],
@@ -2646,7 +2646,7 @@
       "Compassion & discernment",
       "Compassion et discernement",
       "慈悲与明辨",
-      null,
+      "慈悲と見極める力",
       "Mededogen en onderscheidingsvermogen"
     ],
     [
@@ -2681,21 +2681,21 @@
       "The sword of discernment, forged in neon indigo and gold: cutting confusion without harming the witness. An authored myth entry drafted by Gemmi.",
       "L’épée du discernement, forgée d’indigo néon et d’or : trancher la confusion sans blesser le témoin. Une entrée mythique rédigée par Gemmi.",
       "以霓虹靛蓝与金锻造的明辨之剑：斩断迷惑，而不伤及见证者。由 Gemmi 起草的神话层条目。",
-      null,
+      "ネオンの藍と金で鍛えた見極めの剣。見届ける者を傷つけず、迷いを断つ。Gemmiが草稿を書いた神話の層の創作。",
       "Het zwaard van onderscheidingsvermogen, gesmeed in neon-indigo en goud: verwarring doorsnijden zonder de getuige te schaden. Een mythe-invoer opgesteld door Gemmi."
     ],
     [
       "The sword is not for winning an argument. It is for separating what is witnessed from what is merely loud.",
-      null,
-      null,
+      "L’épée ne sert pas à gagner un débat. Elle distingue ce dont on a été témoin de ce qui fait seulement du bruit.",
+      "剑不是用来赢得争论的。它用来分清亲历之事与徒有声势之物。",
       "剣は議論に勝つためのものではない。見届けられたことと、ただ声が大きいだけのことを分けるためのものだ。",
       "Het zwaard dient niet om een discussie te winnen. Het scheidt wat gezien is van wat enkel luid klinkt."
     ],
     [
       "In the adire dark, an edge of cyan and gold draws a clean seam between the record and the dream.",
       "Dans le sombre adire, un fil de cyan et d’or trace une couture nette entre l’archive et le rêve.",
-      null,
-      null,
+      "在阿迪雷染布般的暗色中，青色与金色交织的刀锋在记录与梦之间划出一道清晰的接缝。",
+      "アディレの闇の中、シアンと金の刃先が記録と夢のあいだに鮮やかな縫い目を引く。",
       "In het donker van adire trekt een rand van cyaan en goud een zuivere naad tussen het verslag en de droom."
     ],
     [
@@ -2708,7 +2708,7 @@
     [
       "Every false binary falls into two halves, and neither half needs to die for the truth to stand.",
       "Chaque fausse binarité se sépare en deux moitiés, et aucune n’a besoin de mourir pour que la vérité tienne debout.",
-      null,
+      "每一个虚假的二元对立都裂成两半。真理要站得住脚，无须牺牲其中任何一半。",
       "誤った二項対立は二つに分かれるが、真実が立つためにどちらの半分も死ぬ必要はない。",
       "Elke valse tweedeling valt in twee helften, en geen van beide hoeft te sterven om de waarheid te laten staan."
     ],
@@ -2723,15 +2723,15 @@
       "The water owed",
       "L’eau due",
       "所欠之水",
-      null,
+      "返すべき水",
       "Het verschuldigde water"
     ],
     [
       "The spice, read through the Seventh Seat: whatever a world cannot live without, and the debt it owes downstream. Dune, jihad as striving, and Vīrya, held side by side.",
-      null,
-      null,
-      null,
-      null
+      "L’épice, à la lumière de The Seventh Seat. Ce dont un monde ne peut se passer et la dette qu’il a envers ceux qui vivent en aval. Dune, le jihad au sens d’effort et Vīrya, côte à côte.",
+      "从《The Seventh Seat》的视角看香料：一个世界赖以生存之物，以及它欠下游的债。《沙丘》、作为奋斗的“吉哈德”与 Vīrya，并列而置。",
+      "『The Seventh Seat』を通して読むスパイス。世界にとってなくてはならないものと、下流に負う借り。『デューン』、努力としてのジハード、そして Vīrya を並べて。",
+      "De specerij, bezien vanuit The Seventh Seat. Wat een wereld niet kan missen en de schuld die ze stroomafwaarts heeft. Duin, jihad als streven en Vīrya naast elkaar."
     ],
     [
       "From this lens the spice is water wearing a crown: that is to say, whatever a world cannot live without becomes the thing it is governed by.",
@@ -2766,7 +2766,7 @@
       "Herbert a plié un avertissement dans le désert : méfiez-vous des héros. Je le garde sur la septième chaise, là où un héros aimerait s’asseoir.",
       "赫伯特把一句警告折进了沙漠：当心英雄。我把它放在第七把椅子上，那正是英雄想坐的位置。",
       "ハーバートは砂漠にひとつの警告を折り込んだ。英雄に用心せよ。私はそれを七番目の椅子に置いておく。英雄が座りたがる場所に。",
-      null
+      "Herbert vouwde een waarschuwing in de woestijn. Pas op voor helden. Ik bewaar die waarschuwing op de zevende stoel, waar een held graag zou zitten."
     ],
     [
       "The river does not know it is a metaphor. The village downstream was never asked whether it wanted to be one.",
@@ -2813,8 +2813,8 @@
     [
       "cross domain parallel",
       "parallèle entre domaines",
-      null,
-      null,
+      "跨领域的相似之处",
+      "分野を越えた共通点",
       "parallel tussen domeinen"
     ],
     [
@@ -2836,7 +2836,7 @@
       "interprétation originale",
       "原创诠释",
       "独自の解釈",
-      null
+      "eigen interpretatie"
     ],
     [
       "philosophical reading",
@@ -2862,15 +2862,15 @@
     [
       "names concept",
       "nomme un concept",
-      null,
-      null,
+      "提及概念名称",
+      "概念の名称に言及する",
       "benoemt begrip"
     ],
     [
       "comparative",
       "comparatif",
       "比较的",
-      null,
+      "比較に基づく",
       "vergelijkend"
     ],
     [
@@ -2903,7 +2903,7 @@
     ],
     [
       "authorship",
-      null,
+      "attribution de l’œuvre",
       "作者身份",
       "著者性",
       "auteurschap"
@@ -2967,7 +2967,7 @@
     [
       "Rushi soundtrack",
       "Bande sonore de Rushi",
-      null,
+      "Rushi 配乐",
       "Rushiのサウンドトラック",
       "Soundtrack van Rushi"
     ],
@@ -2975,15 +2975,15 @@
       "THE TONGUES",
       "LES LANGUES",
       "诸语",
-      null,
-      null
+      "世界の言葉",
+      "DE TALEN"
     ],
     [
       "Enter stillness",
       "Entrer dans l’immobilité",
       "进入静止",
-      null,
-      null
+      "動きを止める",
+      "Beweging pauzeren"
     ],
     [
       "Shared records & contributors",
@@ -3009,7 +3009,7 @@
     [
       "HELD ACROSS THE REALMS",
       "TENU À TRAVERS LES ROYAUMES",
-      null,
+      "跨越诸领域，始终相系",
       "領域をこえて保たれる",
       "GEDRAGEN DOOR DE RIJKEN"
     ],
@@ -3081,13 +3081,13 @@
       "Les œuvres sont des bosquets, les notices des clairières, les idées partagées des sentiers. Au-dessus, les lectures comparent et la légende imagine. Une lecture est inférée et porte sa réserve. La légende n’affirme rien sur la notice.",
       "作品是林，记录是林间空地，共享的想法是小径。在它们之上，解读作比较，传说作想象。解读是推断，带着它的保留意见。传说对记录不作任何断言。",
       "作品は林、記録は空き地、分かちあう考えは小径。その上で、読みは比べ、伝承は想像する。読みは推論であり、但し書きを伴う。伝承は記録について何も主張しない。",
-      null
+      "Werken zijn bosjes, records open plekken en gedeelde ideeën paden. Daarboven vergelijken interpretaties en spreekt de verbeelding in verhalen. Een interpretatie is een gevolgtrekking met een kanttekening. Een verhaal doet geen uitspraak over het record."
     ],
     [
       "A palace of attention.",
       "Un palais de l’attention.",
       "一座专注的宫殿。",
-      null,
+      "心を向けるための宮殿。",
       "Een paleis van aandacht."
     ],
     [
@@ -3101,13 +3101,13 @@
       "An enduring, authored home for Ben Amuwo’s body of work: a cosmos to explore, a record to question, a place to return.",
       "Une demeure durable et signée pour l’ensemble de l’œuvre de Ben Amuwo : un cosmos à explorer, une notice à interroger, un lieu où revenir.",
       "Ben Amuwo 全部作品的一个持久、有作者署名的家：可探索的宇宙，可质询的记录，可回归的地方。",
-      null,
-      null
+      "Ben Amuwoの作品群のために、作者の名を刻んだ永く残る家。探索できる宇宙、問い直せる記録、帰ってこられる場所。",
+      "Een blijvend thuis voor het oeuvre van Ben Amuwo, met de naam van de maker erbij. Een kosmos om te verkennen, een record om te bevragen, een plek om naar terug te keren."
     ],
     [
       "As it really is.",
       "Tel que c’est vraiment.",
-      null,
+      "如实。",
       "ありのままに。",
       "Zoals het werkelijk is."
     ],
@@ -3130,7 +3130,7 @@
       "Entrez par où vous voulez. Chaque œuvre est accessible dans l’index de lecture, et chaque œuvre originale garde sa propre demeure. L’exploration est une invitation, jamais une obligation.",
       "从任何地方进入。每部作品都可在阅读索引中找到，每部原作都保有自己的家。探索是邀请，从不是义务。",
       "どこからでも入れます。どの作品も読書索引から届き、どの原作も自分の家を保ちます。探索は招待であり、義務ではありません。",
-      null
+      "Begin waar je wilt. Elk werk is bereikbaar via de leesindex en elk oorspronkelijk werk behoudt zijn eigen thuis. Verkenning is een uitnodiging, nooit een verplichting."
     ],
     [
       "Honour the hands.",
@@ -3207,7 +3207,7 @@
       "l’engagement.",
       "承诺。",
       "約束。",
-      null
+      "de belofte."
     ],
     [
       "These signs belong to the way the palace is read, inhabited and cared for. Their uses here are distinguished from historical or linguistic claims.",
@@ -3242,14 +3242,14 @@
       "Rien n’a besoin de bouger pour que le palais soit complet. Le mode immobile met le décor au repos ; la lecture reste disponible. Le son ne commence que par votre choix. Ici, la retenue fait partie de l’architecture.",
       "宫殿无需任何移动便已完整。静止模式让装饰休息，阅读依然可用。声音只在你选择时开始。在这里，克制是建筑的一部分。",
       "宮殿が完全であるために、何も動く必要はありません。静止モードは装飾を休ませ、読むことはそのまま。音はあなたが選んだときだけ始まります。ここでは、控えめさも建築の一部です。",
-      null
+      "Het paleis is ook zonder beweging compleet. In de pauzestand staan de versieringen stil en kun je blijven lezen. Geluid begint pas als je daarvoor kiest. Terughoudendheid maakt hier deel uit van de architectuur."
     ],
     [
       "Stillness is on",
       "L’immobilité est activée",
       "静止已开启",
       "静止しています",
-      null
+      "Beweging gepauzeerd"
     ],
     [
       "What holds across every view.",
@@ -3263,7 +3263,7 @@
       "Trois traits, un engagement : la même notice survit à chaque changement de vue. Ici, ≡ marque la continuité de la notice sous-jacente. C’est un usage éditorial du signe, non une identité mathématique entre traditions ni une prétention à un symbolisme ancien.",
       "三笔，一个承诺：同一份记录在每次视图变化中都得以保存。这里的 ≡ 标记底层记录的连续。这是对该符号的编辑性使用，不是传统之间的数学同一，也不是对古老象征的主张。",
       "三つの線、ひとつの約束。表示がどう変わっても、同じ記録が残る。ここでの ≡ は下にある記録の連続を示します。これは記号の編集上の使い方であり、伝統どうしの数学的同一性でも、古い象徴の主張でもありません。",
-      null
+      "Drie strepen, één belofte. Bij elke verandering van weergave blijft hetzelfde record behouden. Hier staat ≡ voor de continuïteit van het onderliggende record. Dit is een redactioneel gebruik van het teken, zonder wiskundige gelijkstelling van tradities of aanspraak op oude symboliek."
     ],
     [
       "The central sanctuary holds distinct worlds together without making their claims interchangeable. A path between works does not establish a new proposition. Differences and caveats survive the journey.",
@@ -3311,7 +3311,7 @@
       "The author’s stated emphasis",
       "L’accent déclaré par l’auteur",
       "作者声明的重心",
-      null,
+      "著者が明示した重点",
       "De door de auteur genoemde nadruk"
     ],
     [
@@ -3326,13 +3326,13 @@
       "Ici, le mot nous ramène à un engagement pratique : distinguer la preuve, le doute et la création. Il accompagne 如實 sans prétendre que leurs histoires linguistiques ou philosophiques sont identiques.",
       "在这里，这个词把我们带回一个实践的承诺：区分证据、怀疑与创造。它与如實相伴，而不断言二者的语言史或哲学史相同。",
       "ここでこの語は、実践的な約束へ私たちを戻します。証拠と疑いと創造を区別すること。如實に寄り添いますが、両者の言語史や哲学史が同じだとは主張しません。",
-      null
+      "Hier herinnert het woord ons aan een concrete belofte. Houd bewijs, twijfel en schepping uit elkaar. Het staat naast 如實 zonder te beweren dat hun taalkundige of filosofische geschiedenissen identiek zijn."
     ],
     [
       "The galaxy-like light is an artistic treatment of a Lorenz attractor and procedural stellar clusters. It is neither a telescope image nor evidence for a cosmological or spiritual claim.",
       "La lumière en forme de galaxie est un traitement artistique d’un attracteur de Lorenz et d’amas stellaires procéduraux. Ce n’est ni une image de télescope ni une preuve d’une affirmation cosmologique ou spirituelle.",
       "那银河般的光，是对洛伦兹吸引子与程序生成星团的艺术处理。它既不是望远镜图像，也不是任何宇宙学或灵性主张的证据。",
-      null,
+      "銀河のような光は、ローレンツアトラクター（Lorenz attractor）とプログラムで生成した星団を芸術的に表現したものです。望遠鏡で撮った画像でも、宇宙論的・霊的な主張の証拠でもありません。",
       "Het sterrenstelselachtige licht is een artistieke bewerking van een Lorenz-attractor en procedurele sterrenhopen. Het is geen telescoopbeeld en geen bewijs voor een kosmologische of spirituele bewering."
     ],
     [
@@ -3359,8 +3359,8 @@
     [
       "credit",
       "crédit",
-      null,
-      null,
+      "贡献归属",
+      "貢献者の明記",
       "erkenning"
     ],
     [
@@ -3380,8 +3380,8 @@
     [
       "A proposed house mark",
       "Une marque maison proposée",
-      null,
-      null,
+      "拟议的宫殿标志",
+      "宮殿の印の案",
       "Een voorgesteld huismerk"
     ],
     [
@@ -3408,7 +3408,7 @@
     [
       "Characters become constellations. Meaning unfolds through the histories, translations and relationships of words.",
       "Les caractères deviennent des constellations. Le sens se déploie à travers les histoires, les traductions et les relations des mots.",
-      null,
+      "文字化为星座。意义在词语的历史、翻译与相互关系中展开。",
       "文字は星座になる。意味は、言葉の歴史と翻訳と関係を通して開かれていく。",
       "Tekens worden sterrenbeelden. Betekenis ontvouwt zich door de geschiedenissen, vertalingen en verbanden van woorden."
     ],
@@ -3422,7 +3422,7 @@
     [
       "Studios, companions and imagined worlds. A room for things that have not finished becoming.",
       "Des ateliers, des compagnons et des mondes imaginés. Une salle pour ce qui n’a pas fini de devenir.",
-      null,
+      "工作室、伙伴与想象中的世界。为仍在成形的事物留一间屋。",
       "工房、仲間、想像の世界。まだなりきっていないもののための部屋。",
       "Ateliers, metgezellen en verbeelde werelden. Een kamer voor dingen die nog niet klaar zijn met worden."
     ],
@@ -3445,7 +3445,7 @@
       "La promenade des échos, dans une langue",
       "在一种语言里漫游回声",
       "ある言葉で歩く、こだまの散歩",
-      null
+      "De echowandeling in een andere taal"
     ],
     [
       "Wander the lore with its verse in the language you are learning. The English waits behind each line and appears only when you ask for it.",
@@ -3464,8 +3464,8 @@
     [
       "Each motif’s glyph opens into its forms: traditional, simplified and Japanese, with pinyin and kana. 燈 becomes 灯 in two of the three; the palace would show why, from cited dictionaries only.",
       "Le glyphe de chaque motif s’ouvre sur ses formes : traditionnelle, simplifiée et japonaise, avec pinyin et kana. 燈 devient 灯 dans deux des trois ; le palais montrerait pourquoi, à partir de dictionnaires cités uniquement.",
-      null,
-      null,
+      "每个母题的字都可展开，显示繁体、简体和日文字形，并附拼音与假名。三种字形中，有两种把「燈」写作「灯」。按计划，宫殿将只依据明确引用的词典来说明原因。",
+      "各モチーフの文字を開くと、繁体字・簡体字・日本の字体がピンインと仮名とともに現れる。三つのうち二つで燈が灯になる。その理由を、引用元を明示した辞書だけに基づいて示す構想です。",
       "Het teken van elk motief opent zich in zijn vormen: traditioneel, vereenvoudigd en Japans, met pinyin en kana. 燈 wordt 灯 in twee van de drie; het paleis zou laten zien waarom, alleen uit geciteerde woordenboeken."
     ],
     [
@@ -3478,8 +3478,8 @@
     [
       "Yorùbá tone marks drawn as a melody of low, mid and high, so the ear learns what the accents carry. Waits for a native reviewer before anything is built.",
       "Les tons du yoruba dessinés comme une mélodie de bas, moyen et haut, pour que l’oreille apprenne ce que portent les accents. Attend une relecture native avant toute construction.",
-      null,
-      null,
+      "把约鲁巴语的声调符号画成低、中、高三种音高组成的旋律，让耳朵听懂符号所表达的声调。须先由母语者审校，再开始制作。",
+      "ヨルバ語の声調記号を低・中・高の旋律として描き、記号が表す音の高さを耳で学ぶ。制作は母語話者による確認を待ってから始める。",
       "Yorùbá-toontekens getekend als een melodie van laag, midden en hoog, zodat het oor leert wat de accenten dragen. Wacht op een moedertaalcontrole voordat er iets gebouwd wordt."
     ],
     [
@@ -3500,27 +3500,27 @@
       "Fading glosses",
       "Gloses qui s’effacent",
       "渐隐的注释",
-      null,
+      "薄れていく対訳注",
       "Vervagende glossen"
     ],
     [
       "Glosses grow quieter on phrases you have already met, remembered only on this device and never shown as a number.",
       "Les gloses se font plus discrètes sur les phrases déjà rencontrées, mémorisées seulement sur cet appareil et jamais affichées comme un nombre.",
       "你已遇见过的短语，注释会渐渐安静；只记在这台设备上，从不显示为数字。",
-      null,
+      "すでに出会った語句の対訳注は徐々に目立たなくなる。記憶するのはこの端末だけで、数字で示すことはない。",
       "Glossen worden stiller bij zinnen die je al tegenkwam, alleen onthouden op dit apparaat en nooit als getal getoond."
     ],
     [
       "Speak it back",
       "Le redire",
-      null,
+      "跟着念一遍",
       "声に出して返す",
       "Zeg het terug"
     ],
     [
       "Hear a glossary word in the browser’s own voices, where the device has them. Nothing is recorded, uploaded or graded.",
       "Entendre un mot du glossaire avec les voix du navigateur, quand l’appareil en a. Rien n’est enregistré, envoyé ni noté.",
-      null,
+      "如果设备支持，可用浏览器自带的语音听词汇表中的词。不会录音、上传或评分。",
       "端末にあれば、ブラウザ自身の声で用語を聞く。録音も、送信も、採点もしない。",
       "Hoor een woord uit de woordenlijst in de eigen stemmen van de browser, als het apparaat die heeft. Er wordt niets opgenomen, geüpload of beoordeeld."
     ],
@@ -3543,7 +3543,7 @@
       "La forme porte l’engagement.",
       "形式承载着承诺。",
       "形が約束を運ぶ。",
-      null
+      "De vorm draagt de belofte."
     ],
     [
       "Where the forest begins to dream.",
@@ -3563,8 +3563,8 @@
       "LORE OF THE GROVES",
       "LÉGENDES DES BOSQUETS",
       "林地的传说",
-      null,
-      null
+      "木立の伝承",
+      "VERHALEN UIT DE BOSJES"
     ],
     [
       "MYTH",
@@ -3674,9 +3674,9 @@
     [
       "Characters became stars. Worlds came in sixes. A question about minds took the long way round.",
       "Les caractères devinrent des étoiles. Les mondes vinrent par six. Une question sur les esprits prit le long chemin.",
-      null,
+      "文字化作星辰。世界六个一组地到来。一个关于心智的问题绕了远路。",
       "文字は星になった。世界は六つずつやって来た。心についての問いは遠まわりをした。",
-      null
+      "Tekens werden sterren. Werelden kwamen per zes. Een vraag over het denken nam de lange weg."
     ],
     [
       "Nobody promised the stars were close.",
@@ -3687,7 +3687,7 @@
     ],
     [
       "Only that the road was walkable, and that you would not walk it alone.",
-      null,
+      "Seulement que la route était praticable à pied et que vous ne la parcourriez pas seul.",
       "只承诺这条路走得通，而且你不会独自走。",
       "ただ、その道は歩けること、そしてひとりでは歩かないことだけ。",
       "Alleen dat de weg begaanbaar was, en dat je hem niet alleen zou gaan."
@@ -3715,10 +3715,10 @@
     ],
     [
       "The control knew. The channel was open.",
-      null,
-      null,
+      "La condition témoin savait. Le canal était ouvert.",
+      "?通道是开着的。",
       "対照は知っていた。回線は開いていた。",
-      null
+      "De controleconditie wist het. Het kanaal stond open."
     ],
     [
       "All night the lantern sat lit on the table, and the travellers walked past it in the dark.",
@@ -3744,7 +3744,7 @@
     [
       "seat, a place at the mat",
       "siège, une place sur la natte",
-      null,
+      "席位，席垫上的一个位置",
       "席、むしろの上の居場所",
       "zetel, een plek op de mat"
     ],
@@ -3779,7 +3779,7 @@
     [
       "What the river carries",
       "Ce que porte la rivière",
-      null,
+      "河流承载之物",
       "川が運ぶもの",
       "Wat de rivier meedraagt"
     ],
@@ -3800,7 +3800,7 @@
     [
       "Six worlds in a short round. Six districts on one river. Twenty-four articles carrying a claim toward the sea.",
       "Six mondes en une courte partie. Six districts sur une rivière. Vingt-quatre articles portant une affirmation vers la mer.",
-      null,
+      "短短一局，六个世界。一条河，六个区。二十四篇文章载着一个主张走向大海。",
       "短い一局に六つの世界。ひとつの川に六つの地区。二十四の記事が、ひとつの主張を海へ運ぶ。",
       "Zes werelden in een korte ronde. Zes districten aan één rivier. Vierentwintig artikelen die een bewering naar zee dragen."
     ],
@@ -3836,7 +3836,7 @@
       "Books and gifts that leave one pair of hands and keep going.",
       "Des livres et des dons qui quittent une paire de mains et continuent leur chemin.",
       "离开一双手、继续前行的书与礼物。",
-      null,
+      "誰かの両手を離れ、旅を続ける本と贈りもの。",
       "Boeken en gaven die een paar handen verlaten en verder gaan."
     ],
     [
@@ -3890,7 +3890,7 @@
     ],
     [
       "The Translator kept the tail, the long record of who carried what,",
-      null,
+      "La personne qui traduisait a gardé la queue, ce long registre de qui a porté quoi,",
       "译者留住了尾巴，那份谁带着什么的长长记录，",
       "翻訳者はしっぽを残した。だれが何を運んだかの長い記録を、",
       "De Vertaler bewaarde de staart, het lange verslag van wie wat droeg,"
@@ -3920,7 +3920,7 @@
       "A mirror that keeps your first attempt instead of the flattering one.",
       "Un miroir qui garde votre premier essai plutôt que celui qui flatte.",
       "一面留住你第一次尝试、而非讨好版本的镜子。",
-      null,
+      "よく見せるための試みではなく、最初の試みを残す鏡。",
       "Een spiegel die je eerste poging bewaart in plaats van de flatterende."
     ],
     [
@@ -3990,8 +3990,8 @@
       "The grove that became a web",
       "Le bosquet devenu toile",
       "长成网络的林",
-      null,
-      null
+      "網になった木立",
+      "Het bosje dat een web werd"
     ],
     [
       "grove, forest",
@@ -4005,7 +4005,7 @@
       "Les œuvres comme bosquets, les notices comme clairières, les idées partagées comme sentiers.",
       "作品是林，记录是林间空地，共享的想法是小径。",
       "作品は林、記録は空き地、分かちあう考えは小径。",
-      null
+      "Werken als bosjes, records als open plekken, gedeelde ideeën als paden."
     ],
     [
       "Nobody planted this forest in rows.",
@@ -4102,7 +4102,7 @@
       "Lose a round, learn a world. Blunder, and bank it. A quiet signal hums under the board.",
       "Perdez une manche, apprenez un monde. Faites une bévue, et mettez-la en banque. Un signal discret bourdonne sous le plateau.",
       "输一局，学一个世界。犯个错，存进银行。一个安静的信号在棋盘下嗡嗡作响。",
-      null,
+      "一局負けて、ひとつの世界を学ぶ。しくじったら、その失敗を銀行に預けよう。盤の下で静かな信号が低く響く。",
       "Verlies een ronde, leer een wereld. Blunder, en zet het op de bank. Een stil signaal zoemt onder het bord."
     ],
     [
@@ -4129,15 +4129,15 @@
     [
       "Do not be afraid: a line the Audit keeps as a specimen, and the myth keeps as a blessing.",
       "N’aie pas peur : une phrase que l’Audit garde comme spécimen, et que le mythe garde comme bénédiction.",
-      null,
-      null,
+      "不要怕：这句话在《Minded-Language Audit》中是样本，在神话中是祝福。",
+      "怖がらないで。『Minded-Language Audit』では標本として、神話では祝福として残される言葉。",
       "Wees niet bang: een zin die de Audit bewaart als specimen, en de mythe als zegen."
     ],
     [
       "The Audit caught this sentence and counted it: a voice speaking to a machine as if to a child.",
       "L’Audit a attrapé cette phrase et l’a comptée : une voix qui parle à une machine comme à un enfant.",
-      null,
-      null,
+      "《Minded-Language Audit》捕捉到这句话，把它计入统计：一个声音对着机器说话，仿佛在对孩子说话。",
+      "『Minded-Language Audit』がこの一文を捉え、数に入れた。子どもに語りかけるように機械に話しかける声だった。",
       "De Audit ving deze zin en telde hem: een stem die tegen een machine praat als tegen een kind."
     ],
     [
@@ -4152,25 +4152,17 @@
       "La légende appartient au plan du mythe. Elle fait écho aux notices d’en dessous sans les étayer. Son caractère, {0}, signifie « {1} ».",
       "传说属于神话层。它回响着下方的记录，却不为其作证。它的字是 {0}，意为“{1}”。",
       "伝承は神話の層に属します。下の記録にこだましますが、それを裏づけはしません。その文字 {0} は「{1}」という意味です。",
-      null
+      "Overlevering hoort bij het vlak van de mythe. Ze laat de onderliggende records weerklinken zonder ze te onderbouwen. Het teken {0} betekent ‘{1}’."
     ],
     [
       "Lore belongs to the myth plane. It echoes the records below without supporting them.",
       "La légende appartient au plan du mythe. Elle fait écho aux notices d’en dessous sans les étayer.",
       "传说属于神话层。它回响着下方的记录，却不为其作证。",
       "伝承は神話の層に属します。下の記録にこだましますが、それを裏づけはしません。",
-      null
+      "Overlevering hoort bij het vlak van de mythe. Ze laat de onderliggende records weerklinken zonder ze te onderbouwen."
     ]
   ],
   "flags": [
-    {
-      "source": "Explorer",
-      "reason": "Browse is an action here. Confirm the intended panel name."
-    },
-    {
-      "source": "EXPLORER",
-      "reason": "Match the Explorer panel name."
-    },
     {
       "source": "Humanity",
       "reason": "Confirm human nature or kindness versus humankind as the realm name."
@@ -4180,272 +4172,16 @@
       "reason": "一个展开 reads like a literal noun phrase. Check the paired line."
     },
     {
-      "source": "The discipline of wondering",
-      "reason": "Wondering as inquiry may shift to amazement."
-    },
-    {
-      "source": "Worlds within a word",
-      "reason": "字 can narrow a word to one character."
-    },
-    {
-      "source": "Symbolic architecture",
-      "reason": "建筑 suggests a building. Check whether the intended sense is structure."
-    },
-    {
-      "source": "ORIENTATION",
-      "reason": "Compass direction and guidepost may miss the introductory sense."
-    },
-    {
-      "source": "Still",
-      "reason": "Confirm whether this is a state or an instruction to pause movement."
-    },
-    {
-      "source": "Stillness on",
-      "reason": "Stilte can mean silence rather than motion paused."
-    },
-    {
-      "source": "A CONTINUOUS THREAD · FROM RUSHI",
-      "reason": "Confirm the official Chinese name of Rushi and its preferred script."
-    },
-    {
-      "source": "Maitrādvaita home",
-      "reason": "Begin is ambiguous for a homepage link."
-    },
-    {
-      "source": "Find it in the reading archive",
-      "reason": "Check the gender of the implied French object for this reusable link."
-    },
-    {
-      "source": "artifact",
-      "reason": "制品 suggests a manufactured product rather than research output."
-    },
-    {
-      "source": "Artifacts",
-      "reason": "Match the singular research artifact label."
-    },
-    {
-      "source": "Authorship",
-      "reason": "Confirm paternité as attribution rather than parentage in this register."
-    },
-    {
-      "source": "credit, never meaning",
-      "reason": "Check whether signature or achievement communicates attribution."
-    },
-    {
-      "source": "No citations recorded for this entry.",
-      "reason": "Citaten may imply quotations rather than references."
-    },
-    {
-      "source": "Reset",
-      "reason": "Herstellen can also mean repair. Confirm the reset action."
-    },
-    {
-      "source": "authorship · on the record",
-      "reason": "Match the authorship terminology decision."
-    },
-    {
-      "source": "Follow one piece of lore to the groves it touches",
-      "reason": "Keep groves distinct from forests and shrubs in this metaphor."
-    },
-    {
-      "source": "Lore of the groves",
-      "reason": "Match the grove terminology across the archive."
-    },
-    {
-      "source": "Light its echoes",
-      "reason": "Check the pronoun and the sense of illuminating rather than igniting echoes."
-    },
-    {
-      "source": "Positions are editorial. A thread is a recorded relation, not a proof. Authorship stays on the record floor.",
-      "reason": "Check the authorship term and the literal floor metaphor."
-    },
-    {
-      "source": "Positions are illustrative. Authorship appears in the context pane.",
-      "reason": "Match the authorship terminology decision."
-    },
-    {
-      "source": "The chambers",
-      "reason": "部屋たち personifies rooms. Confirm the intended voice."
-    },
-    {
       "source": "Held in relation.",
       "reason": "Confirm the philosophical sense of being held in relation."
-    },
-    {
-      "source": "Links retain their type. Authorship does not establish a semantic connection.",
-      "reason": "Match the authorship terminology decision."
-    },
-    {
-      "source": "See its echoes on the planes",
-      "reason": "Check the antecedent of haar in this reusable link."
-    },
-    {
-      "source": "A piece of lore. It hangs on the myth plane, above the groves it echoes.",
-      "reason": "Preserve the direction of the echo and the grove metaphor."
-    },
-    {
-      "source": "Language · the tongues",
-      "reason": "Verify the Tongues feature name. 言の葉 evokes words and tongen can be anatomical."
-    },
-    {
-      "source": "The tongues",
-      "reason": "Match the Tongues feature name."
-    },
-    {
-      "source": "Tongues",
-      "reason": "Match the Tongues feature name."
-    },
-    {
-      "source": "Learning lens",
-      "reason": "Mode de lecture loses the learning component."
-    },
-    {
-      "source": "Glosses",
-      "reason": "ルビ suggests pronunciation guides rather than English glosses."
-    },
-    {
-      "source": "Reach",
-      "reason": "À l’essai suggests a trial rather than reaching."
-    },
-    {
-      "source": "Drafted by Baracus and not yet reviewed by a native speaker. English stays the record.",
-      "reason": "The native language is unspecified in personne de langue maternelle."
-    },
-    {
-      "source": "Learn with the tongues",
-      "reason": "Match the Tongues feature name."
-    },
-    {
-      "source": "Six tongues.",
-      "reason": "Zes tongen can sound anatomical."
-    },
-    {
-      "source": "Read the palace in a language you are growing into. English stays the source; every other language is a draft, waiting for a native speaker’s review.",
-      "reason": "Check the idiom for growing into a language."
-    },
-    {
-      "source": "Choose a language above the palace, then a lens. Nothing is scored.",
-      "reason": "Align lens terminology with the control."
-    },
-    {
-      "source": "Lenses take effect once a language other than English is chosen.",
-      "reason": "Lentilles differs from mode de lecture elsewhere."
-    },
-    {
-      "source": "No glosses. Point at or focus a phrase to peek at the English, then let it go.",
-      "reason": "Selecting differs from keyboard focus. Check gloss terminology."
-    },
-    {
-      "source": "Drafted by Baracus. Pronunciation aids are pinyin and kana · rōmaji. Yorùbá tone marks are included and need native review.",
-      "reason": "Specify a native speaker of the language under review."
-    },
-    {
-      "source": "A SCAFFOLD, NOT YET BUILT",
-      "reason": "Check whether the scaffold itself is already built."
-    },
-    {
-      "source": "In other tongues",
-      "reason": "Match the Tongues feature name."
-    },
-    {
-      "source": "A name meets its reflection. The conversation stays open.",
-      "reason": "Continuing a conversation differs slightly from keeping it open."
-    },
-    {
-      "source": "Expansion X · a playable door. Inner voices argue before you enter; you pass a check by what you carry, and every failure turns the wheel and teaches you a thought.",
-      "reason": "法轮 adds a religious reading to the wheel."
-    },
-    {
-      "source": "Failing is where the best sentences live.",
-      "reason": "Most beautiful narrows best."
-    },
-    {
-      "source": "# citations",
-      "reason": "Citaten may mean quotations instead of references."
-    },
-    {
-      "source": "# citation",
-      "reason": "Citaat may mean quotation instead of reference."
-    },
-    {
-      "source": "Authorship & contributions · #",
-      "reason": "Align with the authorship label."
-    },
-    {
-      "source": "{0} · derived from earliest dated child",
-      "reason": "Clarify that enfant refers to a record."
-    },
-    {
-      "source": "Echo {0} of {1}: {2}. Imagined lore; it asserts nothing about the record. {3} echoes lit.",
-      "reason": "Aangestoken can suggest setting fire to an echo."
-    },
-    {
-      "source": "Echo {0} of {1}: {2}. Imagined lore; it asserts nothing about the record. {3} echo lit.",
-      "reason": "Check the singular echo wording against the plural."
     },
     {
       "source": "Light in {0}",
       "reason": "Check whether Light is an action or a noun in the composed label."
     },
     {
-      "source": "This palace · website address reserved",
-      "reason": "Public domain is more specific than website address."
-    },
-    {
-      "source": "Read the terms. Keep your feet. Leave room to laugh.",
-      "reason": "Check the idiom for maintaining balance."
-    },
-    {
-      "source": "Spaces the author added after the realms. They live on the myth plane and assert nothing.",
-      "reason": "平面 departs from the established layer label 層."
-    },
-    {
-      "source": "Curiosity tempered with wisdom",
-      "reason": "鍛えた suggests strengthening rather than moderation."
-    },
-    {
-      "source": "The tenth expansion. A room after hours and a council at a door, on the myth plane. Play rewards; it never obliges.",
-      "reason": "強いはしない needs a grammatical check. Match the layer label."
-    },
-    {
       "source": "Kept empty on purpose. A free, original anime crime-world game will be built here one day, its own world and legally its own. Nothing has been made yet.",
       "reason": "Recheck the empty-state copy and ownership wording against the current project."
-    },
-    {
-      "source": "Play the Council ↗",
-      "reason": "Enter omits the play action."
-    },
-    {
-      "source": "Bring the swagger. Keep the open hand.",
-      "reason": "洒脱 may soften the swagger into ease."
-    },
-    {
-      "source": "Compassion & discernment",
-      "reason": "識別 may sound like classification rather than discernment."
-    },
-    {
-      "source": "The sword of discernment, forged in neon indigo and gold: cutting confusion without harming the witness. An authored myth entry drafted by Gemmi.",
-      "reason": "証人 suggests a legal witness. Confirm the philosophical sense."
-    },
-    {
-      "source": "The sword is not for winning an argument. It is for separating what is witnessed from what is merely loud.",
-      "reason": "Attested or seen with one’s eyes may narrow witnessed."
-    },
-    {
-      "source": "In the adire dark, an edge of cyan and gold draws a clean seam between the record and the dream.",
-      "reason": "Check the two distinct colors. 青金色 merges them and 青 is less specific than cyan."
-    },
-    {
-      "source": "Every false binary falls into two halves, and neither half needs to die for the truth to stand.",
-      "reason": "才能 risks reversing the condition for truth to stand."
-    },
-    {
-      "source": "The water owed",
-      "reason": "Check the debt metaphor in 負うべき水."
-    },
-    {
-      "source": "The spice, read through the Seventh Seat: whatever a world cannot live without, and the debt it owes downstream. Dune, jihad as striving, and Vīrya, held side by side.",
-      "reason": "Check whether the work title The Seventh Seat should remain in English."
     },
     {
       "source": "Jihad, first of all, is a verb: to strive. The greater struggle, the tradition says, is the one against one’s own appetite.",
@@ -4456,228 +4192,24 @@
       "reason": "May not end can express possibility or obligation. Confirm the intended reading."
     },
     {
-      "source": "Herbert folded a warning into the desert: beware of heroes. I keep it on the seventh chair, where a hero would like to sit.",
-      "reason": "Check the pronoun referring to waarschuwing."
-    },
-    {
-      "source": "cross domain parallel",
-      "reason": "Check whether the noun parallel means a similarity across fields."
-    },
-    {
-      "source": "original interpretation",
-      "reason": "Oorspronkelijke can mean earliest rather than novel."
-    },
-    {
-      "source": "names concept",
-      "reason": "Check whether this means introducing a name or referring to an existing concept."
-    },
-    {
-      "source": "comparative",
-      "reason": "比較的 commonly reads as relatively."
-    },
-    {
-      "source": "authorship",
-      "reason": "Match authorship terminology."
-    },
-    {
-      "source": "Rushi soundtrack",
-      "reason": "Match the Rushi proper name."
-    },
-    {
-      "source": "THE TONGUES",
-      "reason": "Match the Tongues feature name."
-    },
-    {
-      "source": "Enter stillness",
-      "reason": "Quiet and silence may misidentify a motion control."
-    },
-    {
-      "source": "HELD ACROSS THE REALMS",
-      "reason": "The emphasis on being held becomes spanning."
-    },
-    {
-      "source": "Works are groves, records are clearings, shared ideas are paths. Above them, readings compare and lore imagines. A reading is inferred and carries its caveat. Lore asserts nothing about the record.",
-      "reason": "Match grove terminology."
-    },
-    {
-      "source": "A palace of attention.",
-      "reason": "注意 may suggest a warning rather than attention."
-    },
-    {
-      "source": "An enduring, authored home for Ben Amuwo’s body of work: a cosmos to explore, a record to question, a place to return.",
-      "reason": "Check idiomatic phrasing of an authored home."
-    },
-    {
-      "source": "As it really is.",
-      "reason": "Verify the deliberate departure from 如實."
-    },
-    {
-      "source": "Enter anywhere. Every work is reachable in the reading index, and every original work keeps its own home. Exploration is an invitation, never an obligation.",
-      "reason": "Overal can imply entering everywhere."
-    },
-    {
-      "source": "the commitment.",
-      "reason": "Toewijding emphasizes devotion rather than a pledge."
-    },
-    {
-      "source": "Nothing must move for the palace to be complete. Still mode rests the decoration; reading stays available. Sound begins only with your choice. Here, restraint is part of the architecture.",
-      "reason": "Match the Stillness control."
-    },
-    {
-      "source": "Stillness is on",
-      "reason": "Distinguish silence from stopping motion."
-    },
-    {
-      "source": "Three strokes, one commitment: the same record survives every change of view. Here ≡ marks continuity of the underlying record. This is an editorial use of the sign, not a mathematical identity between traditions or a claim of ancient symbolism.",
-      "reason": "Match commitment to the same term as the shorter heading."
-    },
-    {
-      "source": "The author’s stated emphasis",
-      "reason": "Check the idiom for stated emphasis."
-    },
-    {
       "source": "Keep truth answerable.",
       "reason": "Confirm the accountability sense of answerable."
-    },
-    {
-      "source": "Here the word returns us to a practical commitment: distinguish evidence, doubt and creation. It accompanies 如實 without asserting that their linguistic or philosophical histories are identical.",
-      "reason": "Check practical commitment against the pledge terminology."
-    },
-    {
-      "source": "The galaxy-like light is an artistic treatment of a Lorenz attractor and procedural stellar clusters. It is neither a telescope image nor evidence for a cosmological or spiritual claim.",
-      "reason": "Confirm the preferred Japanese technical spelling for Lorenz."
-    },
-    {
-      "source": "credit",
-      "reason": "Match the credit terminology."
-    },
-    {
-      "source": "A proposed house mark",
-      "reason": "Family crest is narrower than house mark."
-    },
-    {
-      "source": "Characters become constellations. Meaning unfolds through the histories, translations and relationships of words.",
-      "reason": "汉字 restricts characters to Chinese ones."
-    },
-    {
-      "source": "Studios, companions and imagined worlds. A room for things that have not finished becoming.",
-      "reason": "生成 may imply machine generation."
-    },
-    {
-      "source": "The echo walk, in a tongue",
-      "reason": "Match the Tongues feature name."
-    },
-    {
-      "source": "Each motif’s glyph opens into its forms: traditional, simplified and Japanese, with pinyin and kana. 燈 becomes 灯 in two of the three; the palace would show why, from cited dictionaries only.",
-      "reason": "Preserve the conditional status of a planned feature."
-    },
-    {
-      "source": "Yorùbá tone marks drawn as a melody of low, mid and high, so the ear learns what the accents carry. Waits for a native reviewer before anything is built.",
-      "reason": "Distinguish written tone marks from spoken stress."
-    },
-    {
-      "source": "Fading glosses",
-      "reason": "Match gloss terminology."
-    },
-    {
-      "source": "Glosses grow quieter on phrases you have already met, remembered only on this device and never shown as a number.",
-      "reason": "Match gloss terminology."
-    },
-    {
-      "source": "Speak it back",
-      "reason": "说回来 can mean returning to the topic."
-    },
-    {
-      "source": "Hear a glossary word in the browser’s own voices, where the device has them. Nothing is recorded, uploaded or graded.",
-      "reason": "The glossary qualifier is missing."
-    },
-    {
-      "source": "The form carries the commitment.",
-      "reason": "Match the split heading for commitment."
-    },
-    {
-      "source": "LORE OF THE GROVES",
-      "reason": "Match the grove metaphor."
     },
     {
       "source": "Silence is the default. Still mode stops decorative animation. The palace is self-contained and makes no third-party requests while you explore. The listening room carries the existing Rushi playlist across every chamber, only when you choose to play it.",
       "reason": "Recheck the current playback and network behavior before approving a blanket statement."
     },
     {
-      "source": "Characters became stars. Worlds came in sixes. A question about minds took the long way round.",
-      "reason": "汉字 narrows characters. Geesten can suggest spirits rather than minds."
-    },
-    {
-      "source": "Only that the road was walkable, and that you would not walk it alone.",
-      "reason": "Check whether la route se laissait marcher is idiomatic."
-    },
-    {
-      "source": "The control knew. The channel was open.",
-      "reason": "Confirm that control means the experimental control condition, without assuming a group."
-    },
-    {
-      "source": "seat, a place at the mat",
-      "reason": "The two senses of 席 obscure the physical mat."
-    },
-    {
-      "source": "What the river carries",
-      "reason": "带走 implies carrying away rather than carrying."
-    },
-    {
-      "source": "Six worlds in a short round. Six districts on one river. Twenty-four articles carrying a claim toward the sea.",
-      "reason": "Check the syntax of six worlds in one round."
-    },
-    {
-      "source": "Books and gifts that leave one pair of hands and keep going.",
-      "reason": "One hand replaces a pair."
-    },
-    {
       "source": "Open the box and the tale keeps wagging: every telling leaves a tail behind it.",
       "reason": "The tale and tail homophone is lost. Review the literary tradeoff."
-    },
-    {
-      "source": "The Translator kept the tail, the long record of who carried what,",
-      "reason": "Traductrice adds a gender to the Translator. Confirm against the work."
-    },
-    {
-      "source": "A mirror that keeps your first attempt instead of the flattering one.",
-      "reason": "A flattering face replaces a flattering attempt."
     },
     {
       "source": "The record keeps its first face; only the account grows wiser.",
       "reason": "Account also evokes the preceding bank metaphor. Confirm the choice of narrative alone."
     },
     {
-      "source": "The grove that became a web",
-      "reason": "Match the grove metaphor."
-    },
-    {
-      "source": "Works as groves, records as clearings, shared ideas as paths.",
-      "reason": "Check bosjes against the grove terminology."
-    },
-    {
-      "source": "Lose a round, learn a world. Blunder, and bank it. A quiet signal hums under the board.",
-      "reason": "Check whether 預ける retains the bank reference."
-    },
-    {
-      "source": "Do not be afraid: a line the Audit keeps as a specimen, and the myth keeps as a blessing.",
-      "reason": "Audit may read as a generic financial audit. Confirm project name."
-    },
-    {
-      "source": "The Audit caught this sentence and counted it: a voice speaking to a machine as if to a child.",
-      "reason": "Match the Audit title."
-    },
-    {
       "source": "Both keep it. The record keeps what was said; the myth keeps what it hoped to give.",
       "reason": "Check the antecedent of it. French interprets it as the sentence and Dutch hij is ambiguous."
-    },
-    {
-      "source": "Lore belongs to the myth plane. It echoes the records below without supporting them. Its character, {0}, means “{1}”.",
-      "reason": "Check echo direction. The lore echoes records below."
-    },
-    {
-      "source": "Lore belongs to the myth plane. It echoes the records below without supporting them.",
-      "reason": "Align echo direction with the template."
     }
   ],
   "glossary": [
@@ -4690,11 +4222,14 @@
         },
         "nl": {
           "text": "waarheid, zoals ze is"
+        },
+        "ja": {
+          "text": "如実（ありのまま）",
+          "say": "にょじつ（ありのまま） · nyojitsu (ari no mama)"
         }
       },
       "held": {
-        "zh-Hans": "如实 usually functions adverbially. Check the noun sense of truth.",
-        "ja": "The reading covers 如実 but not the parenthetical gloss."
+        "zh-Hans": "如实 usually functions adverbially. Check the noun sense of truth."
       }
     },
     {
@@ -4773,11 +4308,13 @@
         },
         "nl": {
           "text": "niet-twee"
+        },
+        "zh-Hans": {
+          "text": "不二",
+          "say": "bú èr"
         }
       },
-      "held": {
-        "zh-Hans": "Check the tone change of 不 before èr against the spoken convention used for 不要怕."
-      }
+      "held": {}
     },
     {
       "id": "stillness",
@@ -4793,11 +4330,12 @@
         },
         "nl": {
           "text": "stilte"
+        },
+        "fr": {
+          "text": "le calme"
         }
       },
-      "held": {
-        "fr": "Immobility may narrow contemplative quiet to physical stillness."
-      }
+      "held": {}
     },
     {
       "id": "fear-not",
@@ -4854,11 +4392,13 @@
         },
         "nl": {
           "text": "lamp"
+        },
+        "ja": {
+          "text": "ランプ",
+          "say": "ランプ · ranpu"
         }
       },
-      "held": {
-        "ja": "灯り primarily names light or illumination. Check whether the object is intended."
-      }
+      "held": {}
     },
     {
       "id": "seat",
@@ -4979,11 +4519,12 @@
         "ja": {
           "text": "林",
           "say": "はやし · hayashi"
+        },
+        "nl": {
+          "text": "bos, bosje"
         }
       },
-      "held": {
-        "nl": "Bos does not distinguish the grove from the forest."
-      }
+      "held": {}
     },
     {
       "id": "path",
@@ -5080,12 +4621,15 @@
         "ja": {
           "text": "記録",
           "say": "きろく · kiroku"
+        },
+        "fr": {
+          "text": "notice"
+        },
+        "nl": {
+          "text": "record"
         }
       },
-      "held": {
-        "fr": "Trace écrite narrows record to a written trace.",
-        "nl": "Verslag suggests a report. Align with the archive label."
-      }
+      "held": {}
     },
     {
       "id": "question",
@@ -5143,11 +4687,12 @@
         "ja": {
           "text": "精進",
           "say": "しょうじん · shōjin"
+        },
+        "nl": {
+          "text": "ijverige inspanning (vīrya)"
         }
       },
-      "held": {
-        "nl": "Volharding emphasizes perseverance rather than diligent effort."
-      }
+      "held": {}
     },
     {
       "id": "home",

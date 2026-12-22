@@ -102,7 +102,7 @@
    "{0} citations",
    "{0} 条引证",
    "引用 {0} 件",
-   "{0} citaten",
+   "{0} bronverwijzingen",
    "ìtọ́kasí {0}"
   ],
   [
@@ -110,7 +110,7 @@
    "{0} citation",
    "{0} 条引证",
    "引用 {0} 件",
-   "{0} citaat",
+   "{0} bronverwijzing",
    "ìtọ́kasí {0}"
   ],
   [
@@ -123,7 +123,7 @@
   ],
   [
    "Authorship & contributions · #",
-   "Paternité et contributions · {0}",
+   "Attribution de l’œuvre et contributions · {0}",
    "作者身份与贡献 · {0}",
    "著者性と貢献 · {0}",
    "Auteurschap en bijdragen · {0}",
@@ -227,7 +227,7 @@
   ],
   [
    "{0} · derived from earliest dated child",
-   "{0} · déduit de l’enfant daté le plus ancien",
+   "{0} · date déduite de la plus ancienne notice enfant datée",
    "{0} · 由最早有日期的子记录推得",
    "{0} · 日付のある最古の子記録から導出",
    "{0} · afgeleid van het vroegst gedateerde onderdeel",
@@ -254,7 +254,7 @@
    "Écho {0} sur {1} : {2}. Légende imaginée ; elle n’affirme rien sur la notice. {3} échos allumés.",
    "第 {0} 个回声，共 {1} 个：{2}。想象的传说，不对记录作任何断言。已点亮 {3} 个回声。",
    "こだま {0}/{1}：{2}。想像の伝承で、記録については何も主張しません。{3} のこだまが灯りました。",
-   "Echo {0} van {1}: {2}. Verbeelde overlevering; ze beweert niets over het record. {3} echo’s aangestoken.",
+   "Echo {0} van {1}: {2}. Een verzonnen verhaal dat niets beweert over het record. {3} echo’s lichten op.",
    "Àtúnkọ {0} nínú {1}: {2}. Ìtàn àròsọ ni; kò sọ ohunkóhun nípa àkọsílẹ̀. A tan àtúnkọ {3}."
   ],
   [
@@ -262,7 +262,7 @@
    "Écho {0} sur {1} : {2}. Légende imaginée ; elle n’affirme rien sur la notice. {3} écho allumé.",
    "第 {0} 个回声，共 {1} 个：{2}。想象的传说，不对记录作任何断言。已点亮 {3} 个回声。",
    "こだま {0}/{1}：{2}。想像の伝承で、記録については何も主張しません。{3} のこだまが灯りました。",
-   "Echo {0} van {1}: {2}. Verbeelde overlevering; ze beweert niets over het record. {3} echo aangestoken.",
+   "Echo {0} van {1}: {2}. Een verzonnen verhaal dat niets beweert over het record. {3} echo licht op.",
    "Àtúnkọ {0} nínú {1}: {2}. Ìtàn àròsọ ni; kò sọ ohunkóhun nípa àkọsílẹ̀. A tan àtúnkọ {3}."
   ],
   [

@@ -20,7 +20,7 @@
    },
    "ja": {
     "text": "如実（ありのまま）",
-    "say": "にょじつ · nyojitsu"
+    "say": "にょじつ（ありのまま） · nyojitsu (ari no mama)"
    },
    "nl": {
     "text": "waarheid, zoals ze is"
@@ -119,7 +119,7 @@
    },
    "zh-Hans": {
     "text": "不二",
-    "say": "bù èr"
+    "say": "bú èr"
    },
    "ja": {
     "text": "不二",
@@ -141,7 +141,7 @@
     "text": "stillness"
    },
    "fr": {
-    "text": "l’immobilité"
+    "text": "le calme"
    },
    "zh-Hans": {
     "text": "静",
@@ -226,8 +226,8 @@
     "say": "dēng"
    },
    "ja": {
-    "text": "灯り",
-    "say": "あかり · akari"
+    "text": "ランプ",
+    "say": "ランプ · ranpu"
    },
    "nl": {
     "text": "lamp"
@@ -386,7 +386,7 @@
     "say": "はやし · hayashi"
    },
    "nl": {
-    "text": "bos"
+    "text": "bos, bosje"
    },
    "yo": {
     "text": "igbó"
@@ -503,7 +503,7 @@
     "text": "record"
    },
    "fr": {
-    "text": "trace écrite"
+    "text": "notice"
    },
    "zh-Hans": {
     "text": "记录",
@@ -514,7 +514,7 @@
     "say": "きろく · kiroku"
    },
    "nl": {
-    "text": "verslag"
+    "text": "record"
    },
    "yo": {
     "text": "àkọsílẹ̀"
@@ -590,7 +590,7 @@
     "say": "しょうじん · shōjin"
    },
    "nl": {
-    "text": "volharding"
+    "text": "ijverige inspanning (vīrya)"
    },
    "yo": {
     "text": "ìtẹramọ́ṣẹ́"
