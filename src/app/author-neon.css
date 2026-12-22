@@ -902,3 +902,20 @@ body.still .author-comet-orbit path { animation:none; }
  .author-fourth-sight-link { color:LinkText; border-bottom-color:LinkText; text-shadow:none; }
  .author-fourth-sight-link::after { color:LinkText; }
 }
+
+/* Keep the edition mark in place and give the exhibit a larger tap area. */
+.author-neon .author-neon-edition a.author-sdz-seal {
+  min-height: 36px; margin-block: -10px; padding-inline: 9px;
+  font-size: 11px; text-decoration: none; clip-path: none;
+  background: linear-gradient(transparent 6px, #dfebbc 6px 30px, transparent 30px);
+}
+.author-neon .author-neon-edition a.author-sdz-seal:is(:hover,:focus-visible) {
+  background: #ffe7ea; color: #700019; outline: 2px solid #ff5069; outline-offset: 1px;
+}
+@media (forced-colors: active) {
+  .author-neon .author-neon-edition a.author-sdz-seal { color: LinkText; text-decoration: underline; }
+}
+@media (max-width: 480px) {
+  .author-neon .author-neon-edition { align-items:center; row-gap: 10px; }
+  .author-neon .author-neon-edition a.author-sdz-seal { margin-block: -6px; }
+}
