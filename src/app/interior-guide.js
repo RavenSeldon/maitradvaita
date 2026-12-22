@@ -1,3 +1,4 @@
+import { moonWalk, moonPanel, mountMoon } from './dark-moon.js';
 import { recordHref } from '../core/room-routes.js';
 import { relTier } from '../core/graph.js';
 import { projectFor } from './workspace-model.js';
@@ -41,6 +42,7 @@ export function interiorGuide(visible, screen, id = '') {
     if (related.length === 4) break;
   }
   return {
+    walk: moonWalk(byId,id),
     feature: byId.has('seventh-seat') && id !== 'seventh-seat'
       ? {label:name(byId.get('seventh-seat')),href:recordHref('seventh-seat')} : null,
     location: selected ? name(selected) : roomLabels[screen],
@@ -56,14 +58,15 @@ export function guideMarkup(guide) {
   const link = l => `<a href="${esc(l.href)}">${esc(l.label)} <span aria-hidden="true">↗</span></a>`;
   return `<nav class="interior-guide interior-tone-${esc(guide.tone)}" aria-label="Interior wayfinder">
     <div class="guide-bar">
-      <div class="guide-location"><span class="guide-red-light" aria-hidden="true"></span><strong>${esc(guide.location)}</strong></div>
+      <div class="guide-location">${guide.walk.length>1 ? '<button type="button" class="moon-trigger" aria-label="Explore under the Dark Moon" title="Explore under the Dark Moon" aria-controls="moon-explore"></button>' : '<span class="guide-red-light" aria-hidden="true"></span>'}<strong>${esc(guide.location)}</strong></div>
       <button class="guide-clock" type="button" lang="en" translate="no" title="NENOCLOCK · Switch time zone">
         <span>Local</span><time data-clock-mirror="0" aria-live="off">—:—:—</time><b aria-hidden="true">⇄</b>
       </button>
       <div class="guide-direct">${guide.links.map(link).join('')}</div>
       <div class="guide-quick"><button type="button" data-guide-read aria-label="Read this page">Read <span aria-hidden="true">↓</span></button></div>
     </div>
-    <details class="guide-details" data-place="interior-guide"><summary>Explore</summary><div class="guide-content">
+    <details id="moon-explore" class="guide-details" data-place="interior-guide"><summary>Explore</summary><div class="guide-content">
+      ${guide.walk.length>1 ? moonPanel : ''}
       <div class="guide-shortcuts">${guide.links.map(link).join('')}</div>
       ${guide.feature ? `<a class="guide-feature" href="${esc(guide.feature.href)}"><span>Featured work</span><strong>${esc(guide.feature.label)} ↗</strong></a>` : ''}
       ${guide.related.length ? `<section aria-label="Recorded connections"><h2>Follow a recorded thread</h2><ul class="guide-related">${guide.related.map(l=>`<li><a href="${esc(l.href)}"><strong>${esc(l.label)}</strong><small>${esc(l.tier)} · ${esc(l.relation)}</small></a></li>`).join('')}</ul><p>Connections retain their recorded type; a path is not proof.</p></section>` : ''}
@@ -76,13 +79,15 @@ export function guideMarkup(guide) {
 export function mountInteriorGuide(main, visible, screen, id) {
   if (!main) return;
   main.querySelector('.interior-guide')?.remove();
-  const markup = guideMarkup(interiorGuide(visible,screen,id));
+  const guide = interiorGuide(visible,screen,id);
+  const markup = guideMarkup(guide);
   if (!markup) return;
   // A focused connection workspace and live training floor keep their controls
   // in the first viewport. The guide is still reachable at the end.
   const focused = (screen==='reading' && !!id) || id==='motif-stillpoint-dojo';
   main.insertAdjacentHTML(focused?'beforeend':'afterbegin',markup);
   const nav = main.querySelector('.interior-guide');
+  mountMoon(nav, guide.walk);
   // Reading already has a full clock. Other rooms supply just the compact display.
   const clock = nav.querySelector('.guide-clock');
   if (!main.querySelector('[data-nenoclock]')) clock.setAttribute('data-nenoclock', '');

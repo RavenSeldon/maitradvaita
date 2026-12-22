@@ -161,3 +161,80 @@ body:not([data-screen="cosmos"]) #main h1:focus { outline: 2px solid #8debf0; ou
     border:1px solid CanvasText; box-shadow:none;
   }
 }
+
+/* The open sky shares the existing Explore disclosure and clock. */
+.guide-location .moon-trigger {
+  flex:none; display:grid; place-items:center; width:44px; height:44px;
+  padding:0; margin:0 -6px; cursor:pointer; border:none; background:none;
+}
+.moon-trigger::before,.moon-body {
+  content:''; border-radius:50%; display:block;
+  background:radial-gradient(circle at 36% 32%,#02030d 24%,#071122 56%,#304782 69%,#a1e8ff 75%,#fff);
+  box-shadow:inset -1px -1px 2px #fff,0 0 2px #ddf7ff,0 0 15px #598dff9c;
+}
+.moon-trigger::before { width:24px; height:24px; }
+.moon-trigger:is(:hover,[aria-expanded=true])::before { box-shadow:inset -2px -2px 3px white,0 0 14px #9ddcff; }
+.moon-walk {
+  position:relative; isolation:isolate; display:grid; align-items:center;
+  background:#040710; border-block:1px solid #8ba1c64a; overflow:hidden;
+}
+.moon-walk .moon-sky {
+  position:absolute; inset:0 0 0 auto; width:64%; height:100%; padding:0;
+  background:radial-gradient(ellipse 63% 19% at 50% 70%,#448cf578,transparent),
+    radial-gradient(ellipse at 50% 47%,#293686,#101638 51%,#040710 81%);
+  border:none; cursor:pointer; mask-image:linear-gradient(90deg,transparent,#000 27%);
+}
+.moon-sky:focus-visible { outline-offset:-4px; }
+.moon-sky canvas { position:absolute; inset:0; width:100%; height:100%; }
+.moon-body {
+  position:absolute; top:38%; left:50%; translate:-50% -50%;
+  height:46%; aspect-ratio:1;
+  box-shadow:inset -3px -3px 5px white,inset -9px -7px 17px var(--tide),0 0 2px white,0 0 24px var(--tide),0 0 85px #799aff;
+}
+.moon-body::before,.moon-body::after {
+  content:''; position:absolute; inset:37% -46%; border-radius:50%; rotate:-14deg;
+  border-bottom:1px solid var(--tide); border-top:1px solid #bcdcff55;
+}
+.moon-body::after { inset:41% -68%; rotate:9deg; border-color:#e5c18988; }
+.moon-body i { position:absolute; inset:-13%; border:1px dashed #daedff38; border-radius:50%; rotate:var(--moon-second,0deg); }
+.moon-body i::before { content:''; position:absolute; top:-3px; left:calc(50% - 3px); width:6px; height:6px; border-radius:50%; background:white; box-shadow:0 0 8px 2px var(--tide); }
+.moon-copy { position:relative; width:49%; padding:clamp(20px,3.5cqi,50px) 0 clamp(20px,3.5cqi,50px) 4%; }
+.moon-caption { font:11px/1.6 var(--hud); letter-spacing:.16em; text-transform:uppercase; color:var(--tide); }
+.moon-copy h2 { font:400 clamp(28px,3.7cqi,52px)/1.07 var(--serif); letter-spacing:-.035em; margin:18px 0 10px; }
+.moon-copy a { color:#fff7ef; text-decoration:none; }
+.moon-copy p { font:italic 400 clamp(16px,1.55cqi,21px)/1.45 var(--serif); color:#ccd9f5; margin:0; max-width:36ch; }
+.moon-controls { display:flex; align-items:center; gap:8px; margin-top:22px; font:12px var(--hud); }
+.moon-controls button,.moon-controls a {
+  background:none; border:1px solid #b2d5ff66; color:white; padding:0;
+  min-width:44px; min-height:44px; border-radius:50%; font:20px var(--serif); cursor:pointer;
+}
+.moon-controls button:hover { border-color:var(--tide); }
+.moon-controls a { display:flex; align-items:center; margin-left:8px; color:var(--tide); border:none; border-radius:0; font-size:16px; }
+@container wayfinder (max-width:690px) {
+  .moon-walk .moon-sky { position:relative; width:100%; height:clamp(145px,47cqi,240px); mask-image:linear-gradient(#000 84%,transparent); }
+  .moon-copy { width:100%; padding:10px 6% 18px; }
+  .moon-copy h2 { margin-top:8px; }
+  .moon-controls { margin-top:14px; }
+}
+@container wayfinder (max-width:370px) {
+  .guide-location:has(.moon-trigger) { gap:5px; }
+  .moon-controls { gap:4px; flex-wrap:wrap; }
+}
+@media (prefers-reduced-motion:no-preference) {
+  body:not(.still) .moon-sky:active .moon-body { scale:.9; }
+  body:not(.still) .moon-strike .moon-body { animation:moon-release 380ms ease-out; }
+  @keyframes moon-release {
+    from { scale:.85; box-shadow:inset 0 0 30px #fa462d,0 0 25px #e23515; }
+    35% { scale:1.035; }
+  }
+}
+@media (prefers-reduced-motion:reduce) { .moon-body i { rotate:0deg; } }
+.still .moon-body i { rotate:0deg; }
+@media (forced-colors:active) { .moon-trigger::before,.moon-body { border:2px solid ButtonText; } }
+.moon-pages { display:grid; }
+.moon-pages > div { grid-area:1/1; }
+.moon-body svg {
+  position:absolute; width:60%; height:60%; inset:20%; color:var(--tide);
+  stroke:currentColor; fill:none; stroke-width:2; stroke-linecap:round;
+  filter:drop-shadow(0 0 5px var(--tide));
+}

@@ -71,3 +71,17 @@ test('the illustrated Seventh Seat shortcut follows the Record layer and never l
   assert.equal(interiorGuide(myth,'reading').feature,null);
   assert.doesNotMatch(guideMarkup(interiorGuide(myth,'reading')),/seventh-seat/);
 });
+
+test('the Dark Moon walk rotates through visible motifs and never links to itself',()=>{
+  const walk = interiorGuide(all,'reading').walk;
+  assert.equal(walk.length,7);
+  assert.equal(new Set(walk.map(stop=>stop.seal)).size,7);
+  for (const [i,stop] of walk.entries()) {
+    const room = interiorGuide(all,'node',stop.id);
+    assert.ok(!room.walk.some(other=>other.id===stop.id));
+    assert.equal(room.walk[0].id,walk[(i+1)%walk.length].id);
+    assert.equal(stop.title,all.nodes.find(n=>n.id===stop.id).title);
+  }
+  const records = view(graph,{layers:new Set(['record'])});
+  assert.doesNotMatch(guideMarkup(interiorGuide(records,'reading')),/moon-trigger|moon-walk/);
+});
