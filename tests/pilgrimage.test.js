@@ -10,7 +10,7 @@ test('pilgrimage is restricted to Cyberhalla and visible room destinations',()=>
 });
 test('all existing named references and distinct Death Stranding 2 figures remain represented',()=>{
  const names=influences.flatMap(g=>g.names);
- for(const name of ['Tserriednich Hui Guo Rou','Chrollo Lucilfer','Hisoka Morow','Meruem','Modulo Yuji','Dabura','Satoru Gojo','Ryōmen Sukuna','Mahoraga','Gon Freecss','Killua Zoldyck','Coco','Qifrey','Malenia','Miquella','Messmer','Fragile','Rainy','Dollman','Tomorrow','Sam Porter Bridges']) assert.ok(names.includes(name),name);
+ for(const name of ['Tserriednich Hui Guo Rou','Chrollo Lucilfer','Hisoka Morow','Meruem','Modulo Yuji','Dabura','Satoru Gojo','Ryōmen Sukuna','Mahoraga','Gon Freecss','Killua Zoldyck','Coco','Qifrey','Godwyn the Golden','St. Trina','The Tarnished','Akuma','Frieren','Wolf','Kuro','Urek Mazino','Kisuke Urahara','Yuta Okkotsu','Malenia','Miquella','Messmer','Fragile','Rainy','Dollman','Tomorrow','Sam Porter Bridges']) assert.ok(names.includes(name),name);
  assert.equal(new Set(names).size,names.length);
  const html=pilgrimageMarkup(view(['motif-nirvana',...passages.map(p=>p.id)]));
  assert.match(html,/not evidence or claims of ownership/);

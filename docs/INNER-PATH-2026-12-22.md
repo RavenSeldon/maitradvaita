@@ -1,8 +1,8 @@
-# CYBERHALLA · The Inner Path (review candidate)
+# CYBERHALLA · The Inner Path
 
-Author direction: Ben Amuwo / BEN.MD. Implementation candidate, not author acceptance of new claims.
+Author direction: Ben Amuwo / BEN.MD. This release leaves source claims and acceptance unchanged.
 
-The existing palace has a playable council, CYBERHALLA encounter and Stillpoint Dojo. This small cut links those existing rooms through four editorial passages: threshold, dojo, blade, and seventh chair. The influence atlas preserves the character names recovered from the current references, council, mural and SDZ, adds an explicit Elden Ring / Shadow of the Erdtree lineage, and includes Fragile, Rainy, Dollman, Tomorrow and Sam Porter Bridges from Death Stranding 2. The roster is not a guarantee of completeness across unavailable prior images or private accounts. No borrowed game assets or scripted character dialogue were added.
+The existing palace has a playable council, CYBERHALLA encounter and Stillpoint Dojo. This small cut links those existing rooms through four editorial passages to the threshold, dojo, blade and seventh chair. The influence atlas preserves the character names recovered from the current references, council, mural and SDZ, adds an explicit Elden Ring / Shadow of the Erdtree lineage, and includes Fragile, Rainy, Dollman, Tomorrow and Sam Porter Bridges from Death Stranding 2. The atlas also draws on the stellar roster, the available visual references, Sekiro, Street Fighter, Frieren, Night City and the first Death Stranding. Some historical attachments were unavailable. No borrowed game assets or scripted character dialogue were added.
 
 ## Scope
 - Interior-only. Existing protected homepage files, images, carousel, game rules, records, acceptance and graph semantics untouched.
@@ -19,4 +19,7 @@ The existing palace has a playable council, CYBERHALLA encounter and Stillpoint 
 - Existing palace character reference list, Council and visual lineage; SDZ inspected live. Instagram could not be inspected and is not represented as consulted evidence.
 
 ## Verification
-Two focused Node tests and encounter module syntax check passed. Full build, existing suite and responsive rendered browser validation remain pending. Review the layout at 320px and desktop; validate no difference in home/carousel, no new console errors, no hidden-layer destination leak, keyboard focus, and all four links. Keep as a draft until those gates pass.
+
+The data check, 446 tests and production build passed. The ten existing warnings concern undated records and unchecked claims. The protected entrance and carousel match the previous main revision in source and dist. Browser checks passed in Chromium and WebKit for the four doors, focus, history, layer filtering, Stillness, the interior guide and Dark Moon. The door checks cover widths of 320, 390 and 1360 CSS pixels.
+
+After `npm run build`, run `npm run preview` and `node scripts/check-pilgrimage-browser.mjs` in separate shells. The script uses Playwright. Set PLAYWRIGHT_MODULE for an external installation and PALACE_URL for a nondefault preview origin.
