@@ -86,3 +86,21 @@
 
 .cyberhalla-aliases{margin:0 0 12px;color:#e0d8ed;font:11px/1.7 var(--hud);letter-spacing:.17em}
 @media(max-width:760px){.wakanda-hero .wakanda-intro h1{font-size:clamp(18px,5.5vw,42px)}.cyberhalla-aliases{font-size:9px;letter-spacing:.13em}}
+
+/* Interior-only, static editorial wayfinder. No effect on the exterior shell. */
+.cyberhalla-pilgrimage{container-type:inline-size;margin:clamp(18px,4vw,42px) 0;padding:clamp(16px,3vw,30px);border:1px solid #9bb4b44d;background:linear-gradient(140deg,#101820,#0b1016 72%);color:#e1ebeb;min-width:0}
+.cyberhalla-pilgrimage header{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.cyberhalla-pilgrimage h2{font-size:clamp(25px,4vw,42px);line-height:1.12;margin:8px 0;color:#ebddaf}
+.cyberhalla-pilgrimage header>p{max-width:38ch;color:#c1d1d4;margin:0;font-size:14px;line-height:1.55}
+.pilgrimage-doors{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+@container (min-width:460px){.pilgrimage-doors{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container (min-width:930px){.pilgrimage-doors{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.pilgrimage-doors a{display:flex;flex-direction:column;gap:10px;min-width:0;padding:16px;border:1px solid #78949c65;background:#0b131a;color:#e1ebeb;text-decoration:none;min-height:44px}
+.pilgrimage-doors a{border-top:2px solid #d5b87a;scroll-margin-block:24px}
+.pilgrimage-doors a:nth-child(2){border-top-color:#8ad8cf}
+.pilgrimage-doors a:nth-child(3){border-top-color:#9bbaf0}
+.pilgrimage-doors a:nth-child(4){border-top-color:#c4addc}
+.pilgrimage-doors a:hover,.pilgrimage-doors a:focus-visible{border-color:#f0d59c;outline:2px solid #f0d59c;outline-offset:2px}
+.pilgrimage-doors strong{font-size:19px;color:#f2e6c9}.pilgrimage-doors em{color:#c0dfdb;font-style:normal;font-size:15px}.pilgrimage-doors span{font-size:14px;line-height:1.55;color:#c1d1d4}.pilgrimage-doors small{margin-top:auto;padding-top:10px;border-top:1px solid #78949c45;font-size:11px;line-height:1.5;color:#d7c7a1}.pilgrimage-doors b{float:right}
+.pilgrimage-atlas{margin-top:18px;border-top:1px solid #78949c65}.pilgrimage-atlas summary{padding:14px 0;min-height:44px;cursor:pointer;color:#e9dcae}.pilgrimage-atlas summary span{display:inline-block;color:#b5c9ce;font-size:11px;margin-left:10px}.pilgrimage-atlas>p,.pilgrimage-groups p{color:#bdcdd1;line-height:1.6;font-size:14px}.pilgrimage-groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px}.pilgrimage-groups section{padding:14px;border:1px solid #78949c45;min-width:0}.pilgrimage-groups h3{font-size:17px;margin:0 0 10px}.pilgrimage-groups h3 a{color:#e9dcae}.pilgrimage-groups ul{display:flex;flex-wrap:wrap;gap:6px;padding:0;list-style:none}.pilgrimage-groups li{font-size:12px;padding:5px 8px;border:1px solid #78949c50;color:#e0e7e8}.pilgrimage-atlas a:focus-visible,.pilgrimage-atlas summary:focus-visible{outline:2px solid #f0d59c;outline-offset:3px}
+@media(forced-colors:active){.cyberhalla-pilgrimage,.pilgrimage-doors a,.pilgrimage-groups section,.pilgrimage-groups li{background:Canvas;color:CanvasText;border-color:CanvasText}.pilgrimage-doors a *,.pilgrimage-atlas *{color:CanvasText}.pilgrimage-atlas a{color:LinkText}}
