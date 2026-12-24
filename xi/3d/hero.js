@@ -1,3 +1,4 @@
+import { portraitLight } from './portrait-light.js';
 import { handSurface, poseHand } from './hand-surface.js';
 import { sculptedPalm, drapedCloth } from './raven-geometry.js';
 import { embroidered, silverCrop, facing, runningBoot } from './raven-tailoring.js';
@@ -19,7 +20,7 @@ export function createHero({ THREE, scene, flowingTravel = false }) {
   const ramp = createCelRamp(THREE);
   const toon = (color, emissive = '#000000') => createCelMaterial(THREE, { color, gradientMap: ramp, emissive, emissiveIntensity: .12, rim: true, softBands: true });
   const mats = {
-    skin: toon('#75432e', '#1b0904'), lip: toon('#6f3540'), ink: new THREE.MeshBasicMaterial({ color: '#070811', side: THREE.BackSide }),
+    skin: toon('#75432e', '#1b0904'), face: portraitLight(toon('#75432e', '#1b0904')), ink: new THREE.MeshBasicMaterial({ color: '#070811', side: THREE.BackSide }),
     suit: toon('#131726'), coat: toon('#283044'), tails: embroidered(toon('#273249')), silk: embroidered(toon('#cb183e'),true), lining: toon('#731f30'), hair: silverCrop(toon('#c4c9da')), glove: toon('#24232c'), sole: toon('#57535c'), ivory: toon('#d2c8b8'), scarf: toon('#a3263c'),
     silver: toon('#b9c5d2'), gold: toon('#d4a158'), rose: toon('#9b7c53'), eye: new THREE.MeshBasicMaterial({ color: '#ead6b4' }),
     black: new THREE.MeshBasicMaterial({ color: '#100e19' }), red: new THREE.MeshBasicMaterial({ color: '#ed4a61' }), cyan: new THREE.MeshBasicMaterial({ color: '#8ee9ed' }),
@@ -157,8 +158,10 @@ export function createHero({ THREE, scene, flowingTravel = false }) {
     fingers.rotation.z=Math.PI;fingers.name='articulated fingers';
     return {shoulder,elbow,hand,fingers,grip:0};
   });
-  mesh(torso,new THREE.CylinderGeometry(.074,.083,.17,12),mats.skin,[0,.515,0],[1,1,.9],true);
-  const head = group(torso,[0,.735,.008],'head');
+  mesh(torso,profile([[.42,.095],[.49,.081],[.56,.073],[.625,.075],[.669,.083]],16),
+    mats.skin,[0,0,-.005],[1,1,.93],false,true);
+  const head = group(torso,[0,.715,.012],'head');
+  head.scale.set(.862,.886,.89);
   const poseEyes=buildPortrait(THREE,head,mesh,mats);
   // Batch static face and garment details per joint. Their originals remain
   // hidden as transform sources for the silhouette capture, never as extra draws.
@@ -168,7 +171,7 @@ export function createHero({ THREE, scene, flowingTravel = false }) {
     const children = [...parent.children];
     for (const child of children) if (!child.isMesh) batchDetails(child);
     for (const kind of ['toon','basic']) {
-      const selected = children.filter(m => m.isMesh && m.material!==mats.silk && !m.children.length && !m.material.transparent && !m.geometry.morphAttributes.position?.length && (kind === 'toon' ? m.material.isMeshToonMaterial : m.material.isMeshBasicMaterial));
+      const selected = children.filter(m => m.isMesh && m.material!==mats.silk && m.material!==mats.face && m.material!==mats.hair && !m.children.length && !m.material.transparent && !m.geometry.morphAttributes.position?.length && (kind === 'toon' ? m.material.isMeshToonMaterial : m.material.isMeshBasicMaterial));
       if (selected.length < 2) continue;
       const pos=[],normal=[],color=[],v=new THREE.Vector3(),n=new THREE.Vector3(),nm=new THREE.Matrix3();
       for (const m of selected) {

@@ -1,9 +1,11 @@
 // Cross sections in head space. The front flattens across the eyes and turns
 // more sharply at the temples. Skin, silver crop and inlays share this profile.
 const skull = [
-  [-.184,.036,.038,.074],[-.175,.061,.054,.066],[-.153,.086,.073,.053],
-  [-.118,.111,.097,.038],[-.087,.126,.113,.026],[-.055,.14,.125,.013],
-  [-.032,.148,.134,.005],[0,.151,.135,0],[.028,.151,.134,0],
+  [-.184,.019,.026,.076],[-.18,.044,.048,.069],[-.17,.067,.066,.059],[-.156,.089,.076,.049],[-.142,.102,.083,.044],
+  [-.128,.115,.093,.036],[-.116,.119,.099,.035],[-.103,.123,.106,.032],
+  [-.089,.126,.111,.026],[-.072,.133,.118,.019],[-.055,.14,.125,.013],
+  [-.032,.148,.134,.005],[-.015,.15,.135,.002],[0,.151,.135,0],[.015,.151,.135,0],
+  [.031,.15,.134,0],[.044,.15,.137,-.001],
   [.055,.149,.138,-.002],[.09,.148,.136,-.005],[.123,.142,.125,-.007],
   [.148,.127,.108,-.009],[.17,.098,.083,-.011],[.185,.058,.05,-.012],[.192,0,0,-.012]
 ];
@@ -13,10 +15,22 @@ function section(y) {
   const a=skull[k-1],b=skull[k],t=(y-a[0])/(b[0]-a[0]);
   return a.map((v,i)=>v+(b[i]-v)*t);
 }
-export function faceDepth(x,y) {
-  const [,w,d,z]=section(y),u=Math.min(1,Math.abs(x)/Math.max(.0001,w));
-  const cheek=.006*Math.exp(-(((y+.036)/.034)**2+((u-.61)/.28)**2));
-  return z+(d+cheek)*Math.sqrt(1-u**2.65);
+// All details use the same section through the skull. Vary the mandible
+// without distorting the orbit, ears or hairline when changing character.
+function jawWidth(w,y,jaw){
+  const t=Math.min(1,Math.max(0,(-y-.038)/.112));
+  return w*(1+jaw*t*t*(3-2*t));
+}
+export function faceDepth(x,y,jaw=0) {
+  const [,w,d,z]=section(y),ax=Math.abs(x);
+  const u=Math.min(1,ax/Math.max(.0001,jawWidth(w,y,jaw)));
+  const plane=(cx,cy,rx,ry)=>Math.exp(-(((ax-cx)/rx)**2+((y-cy)/ry)**2));
+  const cheek=.011*plane(.089,-.035,.04,.034)-.005*plane(.096,-.082,.033,.027);
+  const orbit=-.009*plane(.063,.016,.043,.023)+.006*plane(.064,.048,.062,.019);
+  const muzzle=.009*plane(0,-.098,.066,.026)-.003*plane(0,-.082,.009,.015);
+  const lips=.006*plane(.016,-.098,.022,.006)+.009*plane(.008,-.112,.031,.006);
+  const chin=.008*plane(0,-.155,.052,.022)-.004*plane(0,-.129,.04,.012);
+  return z+(d+cheek+orbit+muzzle+lips+chin)*Math.sqrt(1-u**2.65);
 }
 function surface(T,points,indices) {
   const g=new T.BufferGeometry();
@@ -38,10 +52,12 @@ function shell(T,rows,sides,sample) {
   for(let j=1;j<sides-1;j++)ix.push(0,j+1,j);
   return surface(T,p,ix);
 }
-export function sculptedFace(T){
-  return shell(T,skull.length,32,(i,a)=>{
-    const [y,w,d,z]=skull[i],x=w*Math.sin(a);
-    return [x,y,Math.cos(a)>0?faceDepth(x,y):z+d*Math.cos(a)];
+export function sculptedFace(T,jaw=0){
+  return shell(T,skull.length,40,(i,a)=>{
+    const [y,w,d,z]=skull[i],x=jawWidth(w,y,jaw)*Math.sin(a);
+    const back=Math.max(0,-Math.cos(a));
+    const nape=.046*Math.exp(-(((y+.107)/.051)**2));
+    return [x,y,Math.cos(a)>0?faceDepth(x,y,jaw):z-d*back-nape*back*back];
   });
 }
 export function croppedHair(T){
@@ -56,15 +72,15 @@ export function croppedHair(T){
     return [x+raise*Math.sin(a),y+.01*t,depth+raise*front];
   });
 }
-export function sculptedNose(T){
+export function sculptedNose(T,width=1,jaw=0){
   const p=[],ix=[],n=12;
   // Bridge, tip, alar wings and columella meet the same cheek plane.
   const profile=[[.043,.017,0,0],[.018,.014,.009,0],[-.018,.017,.021,0],
-    [-.041,.023,.033,.002],[-.052,.032,.038,.011],[-.059,.034,.03,.014],
+    [-.04,.025,.031,.003],[-.047,.03,.034,.008],[-.053,.033,.034,.011],[-.06,.035,.027,.015],
     [-.065,.032,.019,.009],[-.071,.021,.009,0],[-.076,.012,0,0]];
   for(const [r,[y,w,depth,wing]] of profile.entries())for(let i=0;i<=n;i++){
-    const u=i*2/n-1,x=u*w,ala=Math.exp(-(((Math.abs(u)-.7)/.205)**2));
-    p.push(x,y,faceDepth(x,y)+depth*(1-u*u)**2+wing*ala-.002);
+    const u=i*2/n-1,x=u*w*width,ala=Math.exp(-(((Math.abs(u)-.7)/.205)**2));
+    p.push(x,y,faceDepth(x,y,jaw)+depth*(1-u*u)**2+wing*ala-.001);
     if(r&&i){const k=p.length/3-1;ix.push(k-n-2,k-1,k,k-n-2,k,k-n-1);}
   }
   return surface(T,p,ix);

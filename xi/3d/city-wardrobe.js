@@ -1,3 +1,4 @@
+import {eyePatch} from './raven-portrait.js';
 import {sculptedFace,sculptedNose,croppedHair,faceDepth,sculptedPalm} from './raven-geometry.js';
 import {runningBoot} from './raven-tailoring.js';
 import {handSurface,poseHand} from './hand-surface.js';
@@ -27,7 +28,7 @@ export function residentGeometry(T,index,guard=false){
   const dye=cuts[index],{cloth,lining,trim,skin,hair,glint}=dye;
   const alternate=index>=3;
   index%=3;
-  const points=[],colors=[],indices=[],bones=[],weights=[],pigment=new T.Color();
+  const points=[],colors=[],features=[],indices=[],bones=[],weights=[],pigment=new T.Color();
   const origins=[];
   for(const [,parent,x,y,z] of joints)origins.push(new T.Vector3(x,y,z).add(origins[parent]||new T.Vector3()));
   // Seam rows at the elbow and knee share weights so steep bends stay closed.
@@ -37,7 +38,13 @@ export function residentGeometry(T,index,guard=false){
     const v=new T.Vector3(),s=new T.Vector3(...scale),a=new T.Vector3(...at);
     pigment.set(tint);
     for(let i=0;i<p.count;i++){
-      v.fromBufferAttribute(p,i).multiply(s).applyQuaternion(rotation).add(a);
+      v.fromBufferAttribute(p,i);
+      if(geo.userData.skin)features.push(v.x,v.y,v.z,[.89,.12,.51][index]);
+      else if(geo.userData.eye){
+        const uv=geo.attributes.uv;
+        features.push(uv.getX(i),uv.getY(i),Math.sign(v.x)*2,[.21,.055,.14][index]);
+      }else features.push(0,0,0,0);
+      v.multiply(s).applyQuaternion(rotation).add(a);
       const w=blend?blend(v.y):0;
       v.add(origins[bone]);points.push(v.x,v.y,v.z);
       colors.push(pigment.r,pigment.g,pigment.b);
@@ -114,20 +121,21 @@ export function residentGeometry(T,index,guard=false){
   // Cheek and eyelid detail follow a shared curved surface. Eye whites, pupils
   // and catchlights sit on an independent blink bone under the eyebrows.
   // The cheek taper, lip bow and outer canthus vary with each face.
-  const h=.71,face=sculptedFace(T),vertices=face.attributes.position;
-  for(let i=0;i<vertices.count;i++){
-    const y=vertices.getY(i),amount=T.MathUtils.smoothstep(-y,.02,.155);
-    vertices.setX(i,vertices.getX(i)*(1+[-.12,.14,-.04][index]*amount));
-  }
+  const h=.71,jaw=[-.11,.044,-.045][index];
+  const face=sculptedFace(T,jaw),nose=sculptedNose(T,[.91,1.13,1][index],jaw);
+  face.userData.skin=nose.userData.skin=true;
   add(2,face,skin,undefined,[h,h,h]);
-  add(2,sculptedNose(T),skin,undefined,[h*(index===0 ? .86 : 1.02),h,h]);
+  add(2,nose,skin,undefined,[h,h,h]);
+  const eyes=eyePatch(T,[.045,.041,.048][index],[.064,.062,.066][index]);
+  eyes.userData.eye=true;
+  add(3,eyes,'#f4dfc9',[0,-.006,0],[h,h,h]);
   // Curved ink and pigment strips, clipped to the planes of the face.
   function ribbon(b,rows,lift,c){
     const p=[],ix=[];
     for(const [i,[x,y,w]] of rows.entries()){
       for(const sign of [-1,1]){
         const v=y+w*sign;
-        p.push(x*h,v*h-(b===3 ? .006 : 0),faceDepth(x,v)*h+lift);
+        p.push(x*h,v*h,faceDepth(x,v,jaw)*h+lift);
       }
       if(i){
         const a=i*2-2;
@@ -143,23 +151,13 @@ export function residentGeometry(T,index,guard=false){
     ring(2,trim,[s*.113,-.068,.002],index===1 ? .013 : .022,.0035,[0,s*.83,0]);
     const wing=[.012,-.001,.007][index];
     const arc=(b,p,z,c)=>ribbon(b,p.map(([x,y,w])=>[x*s,y+wing*(x-.065)*10,w]),z,c);
-    arc(2,[[.023,.04,.002],[.04,.047,.006],[.08,.053,index===1 ? .008 : .005],[.104,.051,.004],[.123,.043,0]],.003,ink);
-    arc(3,[[.018,.006,0],[.039,.01,.012],[.068,.014,.017],[.092,.017,.013],[.127,.024,0]],.003,ink);
-    arc(3,[[.025,.006,0],[.041,.009,.009],[.067,.011,.012],[.091,.014,.009],[.11,.019,0]],.004,'#f4dfc9');
-    const x=.064*s,z=faceDepth(x,.009)*h;
-    oval(3,ink,[x*h,.002,z+.005],[.009,.009,.003],[0,s*.29,0]);
-    oval(3,index===1?'#ba853f':'#7f5142',[x*h,.002,z+.0067],[.007,.007,.0025],[0,s*.29,0]);
-    oval(3,ink,[x*h,.003,z+.008],[.0046,.005,.002]);
-    oval(3,'#fffeed',[x*h-.002,.006,z+.01],[.0018,.0018,.001]);
-    arc(2,[[.034,.029,0],[.065,.035,.0015],[.098,.034,0]],.002,'#551c22');
+    const arch=[.058,.048,.064][index];
+    arc(2,[[.023,index===2?.05:.04,.002],[.04,arch-.006,.006],[.075,arch,index===1 ? .008 : .005],[.098,arch-.004,.004],[.118,.039,0]],.003,ink);
+    arc(2,[[.03,.024,0],[.053,.032,.001],[.083,.036,.0015],[.11,.029,0]],.002,'#562827');
+    arc(2,[[.032,-.004,0],[.059,-.009,.001],[.074,-.009,.001],[.098,-.004,0]],.002,'#562827');
     if(index!==1)arc(2,[[.083,-.014,0],[.108,-.011,.002],[.119,-.006,0]],.003,trim);
     arc(2,[[.011,-.067,0],[.018,-.066,.002],[.026,-.066,0]],.007,'#441a21');
   }
-  const lip=index===1?'#803a34':'#ac4654';
-  ribbon(2,[[-.049,-.101,0],[-.019,-.098,.006],[0,-.101,.004],[.019,-.097,.005],[.049,-.1,0]],.003,'#65212f');
-  ribbon(2,[[-.046,-.103,0],[-.024,-.109,.005],[0,-.11,.008],[.022,-.108,.006],[.046,-.1,0]],.003,lip);
-  ribbon(2,[[-.048,-.101,0],[-.015,-.104,.002],[.01,-.105,.002],[.032,-.102,.0015],[.049,-.099,0]],.005,ink);
-  ribbon(2,[[-.02,-.113,0],[.002,-.114,.0016],[.014,-.113,0]],.005,'#e38d79');
   add(2,croppedHair(T),hair,undefined,[h,h,h]);
   if(alternate&&index===0){
     // Paired coils held by narrow brass bands above the ears.
@@ -218,7 +216,7 @@ export function residentGeometry(T,index,guard=false){
     for(const sole of [true,false])add(a+5,runningBoot(T,sole),sole?lining:boot,undefined,[.76,.63,.76]);
   }
   const g=new T.BufferGeometry();
-  for(const [key,values,n] of [['position',points,3],['color',colors,3],['skinWeight',weights,4]])g.setAttribute(key,new T.Float32BufferAttribute(values,n));
+  for(const [key,values,n] of [['position',points,3],['features',features,4],['color',colors,3],['skinWeight',weights,4]])g.setAttribute(key,new T.Float32BufferAttribute(values,n));
   g.setAttribute('skinIndex',new T.Uint16BufferAttribute(bones,4));g.setIndex(indices);g.computeVertexNormals();
   g.boundingSphere=new T.Sphere(new T.Vector3(0,.95,0),1.42);
   return g;

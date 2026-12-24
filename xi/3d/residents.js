@@ -1,3 +1,4 @@
+import {portraitLight} from './portrait-light.js';
 import {cuts,joints,residentGeometry} from './city-wardrobe.js';
 import {createCelMaterial,createCelRamp} from './look.js';
 
@@ -15,7 +16,7 @@ export function stepFoot(distance,side){
 export function residentMaterial(T){
   const mat=createCelMaterial(T,{vertexColors:true,gradientMap:createCelRamp(T),rim:true,softBands:true});
   mat.emissive.setRGB(.012,.006,.015);
-  return mat;
+  return portraitLight(mat,true);
 }
 export function createResident(T,index,geometry=residentGeometry(T,index),material=residentMaterial(T)){
   const mesh=new T.SkinnedMesh(geometry,material),bones=[],dye=cuts[index];
