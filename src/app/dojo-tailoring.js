@@ -1,3 +1,4 @@
+import {jacketDepth} from './dojo-anatomy.js';
 import * as THREE from '../../xi/vendor/three.min.js';
 
 // All raised topstitches share one skinned draw and the torso's shoulder weights.
@@ -14,7 +15,11 @@ export function jacketStitchGeometry(){
     for(let distance=0;distance+.007<length;distance+=.016){
       const a=curve.getPointAt(distance/length),b=curve.getPointAt((distance+.007)/length);
       const part=new THREE.TubeGeometry(new THREE.LineCurve3(a,b),1,.0014,4,false);
-      const offset=positions.length/3;positions.push(...part.attributes.position.array);
+      const offset=positions.length/3,verts=part.attributes.position;
+      for(let i=0;i<verts.count;i++){
+        const x=verts.getX(i),y=verts.getY(i),z=verts.getZ(i);
+        positions.push(x,y,z<0?-jacketDepth(x,y)-.011+z+.159:z);
+      }
       for(const index of part.index.array)indices.push(index+offset);part.dispose();
     }
   }
@@ -111,4 +116,28 @@ export function createCoatFlex(geometry,length){
     }
     position.needsUpdate=true;geometry.computeVertexNormals();geometry.computeBoundingSphere();
   }};
+}
+
+// A fitted shield of fabric, with two inset channels pointing to the belt.
+export function backWeave(stripes=false){
+  const v=[],ix=[];
+  for(const side of stripes?[-1,1]:[0]){
+    const across=stripes?1:14,offset=v.length/3;
+    for(let j=0;j<=12;j++){
+      const t=j/12;
+      for(let i=0;i<=across;i++){
+        const u=i/across;
+        const x=stripes?side*(.096+.073*t+.008*u):(.153+.055*t)*(2*u-1);
+        const y=stripes?.09+.28*t:-.083+.50*t+.097*(1-t)*Math.abs(2*u-1)-.036*t*Math.abs(2*u-1);
+        v.push(x,y,-jacketDepth(x,y)-(stripes?.014:.007));
+        if(i&&j){
+          const b=offset+j*(across+1)+i,a=b-across-1;
+          if(side<0)ix.push(a-1,a,b,b,b-1,a-1);
+          else ix.push(a-1,b,a,b,a-1,b-1);
+        }
+      }
+    }
+  }
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(v,3));
+  g.setIndex(ix);g.computeVertexNormals();return g;
 }

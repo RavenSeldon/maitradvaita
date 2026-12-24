@@ -117,13 +117,26 @@ export function palmGeometry(){
 // Tailored shoulder and chest planes, with a softer waist and a distinct trapezius.
 // Three bones let the garment follow the arm sockets rather than remaining a
 // rigid oval while the shoulders move. All deformation stays on the GPU.
-export function createTorso(parent,{material,outline}){
-  // A shallow ribcage, rounded deltoid and sloping trapezius keep the jacket
-  // athletic without a rectangular shoulder shelf. Socket positions stay fixed.
-  const rings=[[-.13,.185,.122,2],[-.05,.195,.130,2],[.12,.202,.138,2.35],
+const torsoRings=[[-.13,.185,.122,2],[-.05,.195,.130,2],[.12,.202,.138,2.35],
     [.26,.242,.142,2.5],[.35,.271,.136,2.6],[.40,.280,.126,2.65],
     [.435,.258,.116,2.6],[.47,.208,.103,2.4],[.51,.140,.087,2.2],
     [.54,.092,.075,2]];
+
+// Sample the same superellipse as the jacket. Edge piping and seams travel
+// with the shoulder weights instead of standing clear of the shoulder blades.
+export function jacketDepth(x,y){
+  let i=1;
+  while(i<torsoRings.length-1&&torsoRings[i][0]<y)i++;
+  const a=torsoRings[i-1],b=torsoRings[i],t=THREE.MathUtils.clamp((y-a[0])/(b[0]-a[0]),0,1);
+  const value=k=>a[k]+(b[k]-a[k])*t;
+  const p=value(3);
+  return value(2)*Math.max(0,1-(Math.abs(x)/value(1))**p)**(1/p);
+}
+
+export function createTorso(parent,{material,outline}){
+  // A shallow ribcage, rounded deltoid and sloping trapezius keep the jacket
+  // athletic without a rectangular shoulder shelf. Socket positions stay fixed.
+  const rings=torsoRings;
   const radial=24,positions=[],indices=[];
   for(const [y,w,d,p] of rings)for(let i=0;i<radial;i++){
     const angle=i/radial*Math.PI*2,s=Math.sin(angle),c=Math.cos(angle);

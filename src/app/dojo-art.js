@@ -111,7 +111,7 @@ export function drawDojo(canvas, roof, s, quiet=false) {
     for(let i=0;i<3;i++){const x=((s.time*18+i*310)%1100)-50,y=200+i*15;c.beginPath();c.moveTo(x,y);c.lineTo(x+17,y);c.stroke();}
   }
   if(e.phase==='windup' && s.phase==='playing') {
-    const urgent=e.timer<=0.23;
+    const urgent=s.previewGuard??(e.timer<=0.23);
     c.fillStyle=urgent?'#f6dfb822':'#ec795b22';c.strokeStyle=urgent?'#fff2d4':'#f39579';c.lineWidth=urgent?3:2;
     const z=attackZone(e);
     c.save();c.beginPath();

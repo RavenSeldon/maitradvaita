@@ -3,7 +3,7 @@ import { schools } from './dojo-roster.js';
 import { RIVALS } from '../core/dojo.js';
 import { createTurnFlow } from '../../xi/3d/motion-flow.js';
 import * as THREE from '../../xi/vendor/three.min.js';
-import { jacketStitchGeometry, bootUpperDetailGeometry, createFoldedSashGeometry, createCoatFlex } from './dojo-tailoring.js';
+import { backWeave, jacketStitchGeometry, bootUpperDetailGeometry, createFoldedSashGeometry, createCoatFlex } from './dojo-tailoring.js';
 import { createAnimeHead, poseDojoFace } from './dojo-character.js';
 import { createDojoPalette, createDojoInk } from './dojo-materials.js';
 import { createLimb, createTorso, bootGeometry, palmGeometry } from './dojo-anatomy.js';
@@ -75,12 +75,8 @@ export function createDojoFighter(scene, rival=false) {
   for(const side of [-1,1]){
     const dart=panel(chest,[[side*.21,.26],[side*.16,.20],[side*.14,.04],[side*.155,.10]],lining,.001);dart.position.z=.144;
   }
-  const back=panel(chest,[[-.20,.40],[.20,.40],[.18,.02],[.05,-.10],[-.05,-.10],[-.18,.02]],armor,.006);
-  back.position.z=-.152;
-  for(const side of [-1,1]){
-    const piping=panel(chest,[[side*.17,.37],[side*.178,.37],[side*.105,.10],[side*.098,.10]],seam,.002);
-    piping.position.z=-.163;
-  }
+  torsoSurface.bindPanel(backWeave(),armor,'fitted back panel');
+  torsoSurface.bindPanel(backWeave(true),seam,'shoulder piping');
   // The author's Orca is a garment constellation, not a rectangular image.
   // Its eye patch / dorsal fin stay recognizable when the fighter turns away.
   let authorComet=null;

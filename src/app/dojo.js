@@ -1,3 +1,4 @@
+import {studyMarkup,mountStudy,tips} from './dojo-study.js';
 import { DOJO_ID, VOWS, RIVALS, STYLES, vowFor, dojoFor, createBout, beginBout, pauseBout, setBoutPace, act, stepBout } from '../core/dojo.js';
 import { mountBoutReview } from './dojo-review.js';
 import { createDojoInput, canRequestRelease } from '../core/dojo-input.js';
@@ -13,6 +14,7 @@ export function dojoPage(visible, id) {
     <nav class="dojo-breadcrumb" aria-label="Dojo navigation"><a class="dojo-home" href="#/cyberhalla">← CYBERHALLA</a><a class="dojo-home" href="#/">THE PALACE ↗</a></nav><header class="dojo-heading"><div><p class="dojo-kicker">CYBERWAKANDA / STILLPOINT 01 <span>MYTH · ORIGINAL PLAY</span></p><h1 id="dojo-title">Stillpoint<span>Dojo<span class="dojo-period">.</span></span></h1><p>Train with intent. <br>Leave lighter.</p></div><div class="dojo-stamp" aria-hidden="true">不二<small>FIND YOUR FEET.</small></div></header>
     <p class="dojo-signature">READ THE ROOM <span>／</span> KEEP YOUR WORD <span>／</span> LEAVE LIGHT</p><div class="dojo-layout">
       <div class="dojo-floor">
+        ${studyMarkup()}
         <div class="dojo-hud"><div><small>BEN.MD / RESOLVE</small><strong data-dojo-health></strong></div><div><small>BREATH <output data-dojo-breath-value aria-hidden="true">100</output></small><meter data-dojo-breath min="0" max="100" value="100" aria-label="Breath">100</meter></div><div><small data-dojo-rival>CINDER</small><strong data-dojo-round>01 / 03</strong></div></div>
         <div class="dojo-lineup" aria-label="Three opponents"><span data-rival-step="1"><b>01</b> Cinder <small>MARK</small></span><span data-rival-step="2"><b>02</b> Velvet <small>CUT</small></span><span data-rival-step="3"><b>03</b> The Evening <small>SWEEP</small></span></div><div class="dojo-stage" tabindex="0" role="group" aria-label="Sparring floor. Arrow keys or WASD move. J strikes, K guards, Space dodges, L laughs, I releases charged power, P pauses." aria-describedby="dojo-instructions dojo-readout">
           <canvas width="1000" height="650" class="dojo-canvas" role="img" aria-label="An original midnight rooftop above a futuristic city. Two sparring partners face each other inside a circular floor."></canvas>
@@ -87,7 +89,16 @@ export function mountDojo(visible,id) {
     }
   }
   function releaseGuard(){if(!guardPointers.size&&!keys.has('k')){combatInput.cancelGuard();act(s,'guard-off');sync();}}
-  function paint(alpha=1){const quiet=document.body.classList.contains('still')||media.matches;const display=presentation.sample(s,typeof alpha==='number'?alpha:1);if(threeView){threeView.draw(display,quiet,media.matches);return;}const height=compact.matches?800:650;if(canvas.height!==height)canvas.height=height;drawDojo(canvas,roof,display,quiet);}
+  const study=mountStudy(root,on,paint,()=>s);
+  function paint(alpha=1){
+    const preview=study.frame();
+    const quiet=!!preview||document.body.classList.contains('still')||media.matches;
+    const display=preview||presentation.sample(s,typeof alpha==='number'?alpha:1);
+    if(threeView){threeView.draw(display,quiet,!!preview||media.matches);return;}
+    const height=compact.matches?800:650;
+    if(canvas.height!==height)canvas.height=height;
+    drawDojo(canvas,roof,display,quiet);
+  }
   function impact(text){
     const el=$('.dojo-impact');clearTimeout(impactTimer);el.textContent=text;el.hidden=false;
     impactTimer=setTimeout(()=>{if(!dead)el.hidden=true;},650);
@@ -95,9 +106,6 @@ export function mountDojo(visible,id) {
   const updateText=(el,value)=>{if(el.textContent!==value)el.textContent=value;};
   function rangePanel(){
     const distance=Math.hypot(s.enemy.x-s.player.x,s.enemy.y-s.player.y);
-    const tips=['Step off the mark, or guard as it turns white.',
-      'Step sideways to leave the cut, or guard as the lane turns white.',
-      'Back out of the sweep, or guard as the circle turns white.'];
     updateText($('[data-range-round]'),RIVALS[s.round-1]+' / '+STYLES[s.round-1]);
     updateText($('[data-range-title]'),s.transition>0?'Round clear':distance<=108?'In striking range':distance<=180?'In release range':'Out of reach');
     updateText($('[data-range-tip]'),tips[s.round-1]);
@@ -212,7 +220,7 @@ export function mountDojo(visible,id) {
   }
   function pause(){if(s.phase==='playing'){pauseBout(s);clear();cancelAnimationFrame(frame);frame=0;sync();paint();}}
   function togglePause(){if(s.phase==='paused'){pauseBout(s);stage.focus({preventScroll:true});sync();run();}else pause();}
-  function select(){combatInput.clear();presentation.reset();clearTimeout(impactTimer);$('.dojo-impact').hidden=true;seenParries=seenHits=seenReleases=0;s=createBout(root.querySelector('[name="dojo-vow"]:checked').value,$('[data-dojo-pace]').value==='step');lastEvent=-1;seenHp=s.player.hp;sync(true);paint();}
+  function select(){study.close();combatInput.clear();presentation.reset();clearTimeout(impactTimer);$('.dojo-impact').hidden=true;seenParries=seenHits=seenReleases=0;s=createBout(root.querySelector('[name="dojo-vow"]:checked').value,$('[data-dojo-pace]').value==='step');lastEvent=-1;seenHp=s.player.hp;sync(true);paint();}
   on($('[data-dojo-sound]'),'click',async()=>{
     const value=!sound.enabled;
     if(value)document.dispatchEvent(new Event('palace-room-audio'));
@@ -231,7 +239,7 @@ export function mountDojo(visible,id) {
     }else if(e.target.matches('[data-dojo-footwork]')){clear();sync();}
     else if(e.target.matches('[name="dojo-vow"],[data-dojo-pace]'))select();
   });
-  on($('[data-dojo-begin]'),'click',()=>{if(['won','lost'].includes(s.phase))select();beginBout(s);stage.focus({preventScroll:true});sync(true);paint();$('.dojo-floor').scrollIntoView({block:'start',behavior:'instant'});run();});
+  on($('[data-dojo-begin]'),'click',()=>{if(['won','lost'].includes(s.phase))select();study.close();beginBout(s);stage.focus({preventScroll:true});sync(true);paint();$('.dojo-floor').scrollIntoView({block:'start',behavior:'instant'});run();});
   on($('[data-dojo-revise]'),'click',()=>{pause();clear();select();$('[data-dojo-contract-note]').textContent='Bout reset. All round progress is gone; choose the terms again.';root.querySelector('[name="dojo-vow"]:checked').focus();});
   on($('[data-dojo-pause]'),'click',togglePause);on($('[data-dojo-beat]'),'click',()=>advance());
   for(const button of root.querySelectorAll('[data-action]')) {

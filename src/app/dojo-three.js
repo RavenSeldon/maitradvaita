@@ -287,7 +287,19 @@ export function createDojoThree(stage, onLost) {
     if(!cameraLook||reducedMotion||cameraRound!==s.round||cameraLook.distanceTo(midpoint)>2)cameraLook=midpoint.clone();
     else cameraLook.lerp(midpoint,1-Math.exp(-8*dt));
     const newRound=cameraRound!==s.round;cameraRound=s.round;
-    const distance=dojoCameraDistance([...player.framingEnvelopes(),...rival.framingEnvelopes()],cameraLook,camera.aspect);
+    const bounds=[...player.framingEnvelopes(),...rival.framingEnvelopes()];
+    if(s.previewGuard!==undefined){
+      // Fit the actual footprint of the study, including the near rim of Sweep.
+      const zone=attackZone(s.enemy);
+      for(let j=0;j<16;j++){
+        const a=j*Math.PI/8;
+        const [x,z]=zone.kind==='circle'
+          ?xy(zone.x+zone.radius*Math.cos(a),zone.y+zone.radius*Math.sin(a))
+          :xy(zone.x-zone.length*(j%2),zone.y+zone.width*(j%4<2?.5:-.5));
+        bounds.push({center:new THREE.Vector3(x,.04,z),radius:.025});
+      }
+    }
+    const distance=dojoCameraDistance(bounds,cameraLook,camera.aspect);
     // Keep a brief, stable frame through contact before easing into recovery.
     const cameraDistance=frameHold({time:s.time,required:distance,reduced:reducedMotion,reset:newRound});
     camera.position.copy(cameraLook).addScaledVector(DOJO_VIEW,cameraDistance);camera.lookAt(cameraLook);
@@ -302,7 +314,7 @@ export function createDojoThree(stage, onLost) {
     });
     danger.visible=outline.visible=lane.visible=laneEdge.visible=false;
     if(s.phase==='playing'&&s.enemy.phase==='windup'){
-      const z=attackZone(s.enemy),urgent=s.enemy.timer<=.23;dangerMat.color.set(urgent?'#fff2cd':'#ee5575');outlineMat.color.set(urgent?'#fff7dc':'#ff8c9f');laneEdgeMat.color.copy(outlineMat.color);
+      const z=attackZone(s.enemy),urgent=s.previewGuard??(s.enemy.timer<=.23);dangerMat.color.set(urgent?'#fff2cd':'#ee5575');outlineMat.color.set(urgent?'#fff7dc':'#ff8c9f');laneEdgeMat.color.copy(outlineMat.color);
       if(z.kind==='circle'){const at=xy(z.x,z.y);for(const o of [danger,outline]){o.visible=true;o.position.set(at[0],.04,at[1]);o.scale.set(z.radius*.018,z.radius*.022,1);}}
       else {const pts=[[0,-z.width/2],[z.length,-z.width/2],[z.length,z.width/2],[0,z.width/2]].flatMap(([x,y])=>{const at=xy(z.x+x*Math.cos(z.angle)-y*Math.sin(z.angle),z.y+x*Math.sin(z.angle)+y*Math.cos(z.angle));return[at[0],.04,at[1]];});for(const g of [laneGeometry,laneEdgeGeometry]){g.attributes.position.array.set(pts);g.attributes.position.needsUpdate=true;g.computeBoundingSphere();}lane.visible=laneEdge.visible=true;}
     }

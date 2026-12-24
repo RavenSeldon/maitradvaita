@@ -22,7 +22,7 @@ export const vowFor = id => VOWS.find(v => v.id === id) || VOWS[0];
 export const dojoFor = (visible, id) => id === DOJO_ID && visible.layers.has('myth') && visible.nodes.some(n => n.id === id && n.kind === 'motif');
 const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
 const distance = (a,b) => Math.hypot(a.x-b.x,a.y-b.y);
-const rival = round => ({ pattern:['mark','cut','sweep'][round-1], x: 715, y: 415, hp: round+2, maxHp: round+2, phase: 'approach', timer: 0.8, aimX: 0, aimY: 0, flash: 0 });
+export const rival = round => ({ pattern:['mark','cut','sweep'][round-1], x: 715, y: 415, hp: round+2, maxHp: round+2, phase: 'approach', timer: 0.8, aimX: 0, aimY: 0, flash: 0 });
 export function createBout(vow = 'feather', stepped = false) {
   const v = vowFor(vow);
   return { vow: v.id, stepped: !!stepped, phase: 'ready', round: 1, time: 0, player: { x: 330, y: 430, hp: v.hp, breath: 100, face: 0, guard: false, guardAt: -99, guardCooldown: 0, dodge: 0, dx: 1, dy: 0, cooldown: 0, hurt: 0, slash: 0, exposed: 0, laughCooldown: 0, token: false, charge: 0, release: 0 }, enemy: rival(1), parries: 0, hits: 0, laughs: 0, releases: 0, message: 'Three rounds. Read the wind-up. There is no hurry.', event: 0, transition: 0, review: createBoutReview() };
