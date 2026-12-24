@@ -400,8 +400,11 @@ const ink = createInk(THREE); ink.toonify(scene); ink.outline(duel.group, .035);
 // Wet street, level two (Baracus): glossy asphalt mirroring a neon horizon, lamp streaks, haze at the edge.
 ground.material = wetAsphalt(THREE, { map: ground.material.map, env: neonEnvironment(THREE), coarse });
 const wetLamps = [];
-const wetStreets = createWetStreets({ THREE, scene, camera, glowTex, coarse, lamps: wetLamps });
+const wetStreets = createWetStreets({ THREE, scene, camera, coarse, lamps: wetLamps });
 wetLamps.push(...[
+  ...lanternRow.plan.strings.flatMap(({x0,x1,z})=>[.27,.5,.73].map((t,i)=>({
+    x:x0+(x1-x0)*t,z,c:new THREE.Color(i===1?'#ffb457':'#fe324d'),big:true
+  }))),
   ...city.lamps.map(l => ({ x: l.x * S, z: l.y * S, c: new THREE.Color(l.c) })),
   ...city.buildings.filter(b => b.sign).map(b => ({ x: (b.x0 + b.x1) / 2 * S, z: (b.y0 + b.y1) / 2 * S, c: new THREE.Color(b.neon) })),
   { x: city.tower.x * S, z: city.tower.y * S + 8, c: new THREE.Color('#f2c46d'), big: true }]);
@@ -808,7 +811,7 @@ function stepWalkers(dt) {
     if (w.dance > 0) { w.dance -= dt; }
     else { const nx = w.x + Math.sin(w.a) * w.s * dt, nz = w.z + Math.cos(w.a) * w.s * dt; if (walkable(nx, nz) && Math.random() > dt * .15) { w.x = nx; w.z = nz; } else w.a += (Math.random() < .5 ? 1 : -1) * Math.PI / 2; }
     const hop = w.dance > 0 ? Math.abs(Math.sin(clock * 12 + i)) * .6 : 0;
-    streetLife.walker(i, { x: w.x, z: w.z, yaw: w.dance > 0 ? clock * 8 + i : w.a, phase: clock * w.s * 4 + i, hop });
+    streetLife.walker(i, { x: w.x, z: w.z, yaw: w.dance > 0 ? clock * 8 + i : w.a, phase: clock * w.s * 4 + i, hop, still: reduced });
   });
 
 }
@@ -864,7 +867,7 @@ function animate(dt) {
   { const nearO = started && Math.hypot(me.x - oracleAt.x, me.z - oracleAt.z) < ORACLE.near; if (nearO && !oracleSaid && tideT < 0) { oracleSaid = true; tides.say(fortuneFor(oracleN++), 'The Eight-Ball Oracle'); setTimeout(() => { if (tideT < 0) tides.hide(); }, 4500); } if (!nearO) oracleSaid = false; }
   { const near = started && nearGang(me, gangAt); gang.update(near); if (near && !gangSaid && tideT < 0) { gangSaid = true; tides.say('Galaxy Gang', `${GANG[0][0]} · ${GANG[0][1]} · and friends`); setTimeout(() => { if (tideT < 0) tides.hide(); }, 6000); } if (!near) gangSaid = false; }
   if (danceT > 0) { danceT -= dt; if (!reduced) { me.face += dt * 11; } if (me.onGround && !reduced && Math.sin(danceT * 18) > .96) me.vy = Math.max(me.vy, 3.2); }
-  sky.update(clock); orcaSky.update(clock); wetStreets.update(dt); blueFX.update(dt, me);
+  sky.update(clock); orcaSky.update(clock); blueFX.update(dt, me);
   { const b = notTwoNow() ? 'nt' : (started && !paused && Boolean(blueTarget())) ? 'blue' : 'red'; if (b !== update.blue) { update.blue = b; const el = $('#btn-red'); el.classList.toggle('blue', b === 'blue'); el.classList.toggle('not-two', b === 'nt'); el.textContent = b === 'nt' ? '不二' : b === 'blue' ? '青光' : '赤光'; el.setAttribute('aria-label', b === 'nt' ? 'Not-two light: red and blue fused' : b === 'blue' ? 'Blue light pull' : 'Red light dash'); } }
   if (baal.group.visible) { baalEvent({ type: 'tick' }); baal.update(dt, clock, me);
     const bx = me.x - baal.position.x, bz = me.z - baal.position.z, bd = Math.hypot(bx, bz);
@@ -942,6 +945,7 @@ function loop(now) {
   const dt = Math.max(0, Math.min(.05, (now - last) / 1000)); last = now;
   if (hitstop > 0) hitstop -= dt; else update(dt);
   animate(hitstop > 0 ? 0 : dt);
+  wetStreets.update(dt);
   post.render();
   if (running) loopFrame = requestAnimationFrame(loop);
 }
@@ -971,7 +975,7 @@ school = mountStepSchool({ available: () => started && !paused && !duel.active()
   }
 });
 // Before you begin: the city, lit, from a slow angle on the street.
-cam.yaw = 0; me.yaw = Math.PI; cam.pitch = .22; animate(0.016); camera.position.copy(camPos); camera.lookAt(target); post.render();
+cam.yaw = 0; me.yaw = Math.PI; cam.pitch = .22; animate(0.016); camera.position.copy(camPos); camera.lookAt(target); wetStreets.update(0); post.render();
 $('#controls-hint').textContent = coarse ? 'Left thumb: run. Right thumb: look. JUMP twice to step on the sky. STEP: flash step. 赤光: red light (40 Àṣẹ). Full Àṣẹ: JUMP in the air to flare.' : 'WASD run · drag to look · Space jump, again to sky-step · Shift sprint · Q flash step · R red light · F cast · 1–3 art · G flare · Esc pause';
 renderHud();
 $('#begin-school').disabled = false; $('#begin').disabled = false; $('#begin').removeAttribute('aria-busy'); $('#begin').textContent = held.size ? `Run back in (${held.size}/13 held)` : 'Run in';

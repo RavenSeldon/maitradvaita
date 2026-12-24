@@ -417,27 +417,48 @@ export function wetAsphalt(THREE, { map = null, env = null, coarse = false } = {
   });
   m.userData.ink = true; return m;
 }
-export function createWetStreets({ THREE, scene, camera, lamps, glowTex, coarse = false, reach = 110 }) {
+// The same tiny, mipmapped plate breaks each reflection into ripples. Lay the
+// long axis along the sightline, keeping the bright end under its own lamp.
+function reflectionPlate(THREE){
+  const canvas=document.createElement('canvas');canvas.width=128;canvas.height=384;
+  const g=canvas.getContext('2d'),random=rng(787);
+  for(let row=0;row<384;row++){
+    const t=row/383,fade=Math.sin(Math.PI*t)**.7*(1-.68*t);
+    const x=64+(random()-.5)*32*t+Math.sin(t*40)*3;
+    const w=(.58+.42*random())*(24+37*t),line=g.createLinearGradient(x-w,0,x+w,0);
+    for(const [k,a] of [[0,0],[.27,.17],[.46,.65],[.5,1],[.54,.65],[.73,.17],[1,0]])
+      line.addColorStop(k,'rgba(255,255,255,'+a+')');
+    g.fillStyle=line;g.globalAlpha=fade*(.18+.82*random());g.fillRect(0,row,128,1);
+  }
+  return new THREE.CanvasTexture(canvas);
+}
+export function createWetStreets({ THREE, scene, camera, lamps, coarse = false, reach = 110, height=.04 }) {
   const N = coarse ? 48 : 90;
   const geo = new THREE.PlaneGeometry(1, 1); geo.rotateX(-Math.PI / 2); geo.translate(0, 0, .5);
-  const mesh = new THREE.InstancedMesh(geo, new THREE.MeshBasicMaterial({ map: glowTex, transparent: true, opacity: .42, blending: THREE.AdditiveBlending, depthWrite: false, fog: true }), N);
+  const mesh = new THREE.InstancedMesh(geo, new THREE.MeshBasicMaterial({ map: reflectionPlate(THREE), transparent: true, opacity: .46, blending: THREE.AdditiveBlending, depthWrite: false, fog: true }), N);
   mesh.frustumCulled = false; mesh.renderOrder = 1; mesh.userData.ink = true; scene.add(mesh);
   const black = new THREE.Color(0, 0, 0); for (let i = 0; i < N; i++) mesh.setColorAt(i, black);
   const m = new THREE.Matrix4(), q = new THREE.Quaternion(), s = new THREE.Vector3(), p = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0), c = new THREE.Color();
   let t = 0;
-  function refresh() {
-    const cx = camera.position.x, cz = camera.position.z, near = [];
+  const near=[];
+  function refresh(cx,cz) {
+    near.length=0;
     for (const l of lamps) { const d = Math.hypot(l.x - cx, l.z - cz); if (d < reach && d > 1) near.push([d, l]); }
     near.sort((a, b) => a[0] - b[0]);
-    for (let i = 0; i < N; i++) {
-      const e = near[i]; if (!e) { m.makeScale(0, 0, 0); mesh.setMatrixAt(i, m); continue; }
-      const [d, l] = e; q.setFromAxisAngle(up, Math.atan2(cx - l.x, cz - l.z));
-      s.set(l.big ? 6 : 1.6, 1, clamp(d * .32, 2, l.big ? 26 : 11)); p.set(l.x, .04, l.z); m.compose(p, q, s); mesh.setMatrixAt(i, m);
+    mesh.count=Math.min(N,near.length);
+  }
+  function update(dt){
+    const cx=camera.position.x,cz=camera.position.z;
+    t-=dt;if(t<=0){t=.15;refresh(cx,cz);}
+    for(let i=0;i<mesh.count;i++){
+      const l=near[i][1],d=Math.hypot(cx-l.x,cz-l.z);
+      q.setFromAxisAngle(up, Math.atan2(cx - l.x, cz - l.z));
+      s.set(l.big ? 3.3 : 1.95, 1, clamp(d * .69, 2, l.big ? 28 : 15)); p.set(l.x, height, l.z); m.compose(p, q, s); mesh.setMatrixAt(i, m);
       mesh.setColorAt(i, c.copy(l.c).multiplyScalar(clamp(1.3 - d / reach, .15, 1)));
     }
     mesh.instanceMatrix.needsUpdate = true; mesh.instanceColor.needsUpdate = true;
   }
-  return { mesh, update(dt) { t -= dt; if (t <= 0) { t = .1; refresh(); } } };
+  return {mesh,update};
 }
 export function createHorizonGlow({ THREE, scene, center, radius = 300, height = 70 }) {
   const c = document.createElement('canvas'); c.width = 4; c.height = 128; const g = c.getContext('2d');

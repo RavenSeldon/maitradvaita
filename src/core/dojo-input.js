@@ -2,6 +2,13 @@ import {act,vowFor} from './dojo.js';
 
 // One deliberate follow-up near the end of recovery, never a combo macro.
 export const DOJO_INPUT_WINDOW=.10;
+// The button and keyboard share the same live window. A one-beat
+// action must be possible on this beat, never deferred.
+export function canRequestRelease(s){
+  const p=s.player;
+  return s.phase==='playing'&&s.transition<=0&&p.exposed<=0&&p.charge>=3&&p.breath>=30
+    &&Math.max(p.cooldown,p.dodge)<=(s.stepped?0:DOJO_INPUT_WINDOW);
+}
 export function createDojoInput(){
   let queued=null;
   return {
@@ -19,8 +26,7 @@ export function createDojoInput(){
         queued={action,round:s.round,expires:s.time+DOJO_INPUT_WINDOW+1/60};return 'queued';
       }
       if(action==='release'){
-        const remaining=Math.max(p.cooldown,p.dodge);
-        if(remaining<=0||remaining>DOJO_INPUT_WINDOW||p.charge<3||p.breath<30)return 'ignored';
+        if(!canRequestRelease(s))return 'ignored';
         queued={action,direction:{x:0,y:0},round:s.round,expires:s.time+DOJO_INPUT_WINDOW+1/60};
         return 'queued';
       }

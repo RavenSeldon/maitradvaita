@@ -318,3 +318,17 @@ body.dojo-active:has(.dojo[data-phase=playing]) .dojo-page,body.dojo-active:has(
   .dojo .dojo-breadcrumb .guide-clock time { grid-column:span 2; grid-row:2; font-size:12px; }
   .dojo .dojo-breadcrumb .guide-clock b { font-size:12px; }
 }
+
+/* During play, trade the locked setup form for the selected vow and reach. */
+.dojo-distance,.dojo-footwork-choice[hidden] {display:none}
+@media(min-width:901px) {
+ .dojo:is([data-phase=playing],[data-phase=paused]) .dojo-contract :is(.dojo-contract-intro,.dojo-vow:not(:has(input:checked)),.dojo-begin,.dojo-contract-note) {display:none}
+ .dojo:is([data-phase=playing],[data-phase=paused]) .dojo-distance {display:block; margin:20px 0; padding:20px 0; border-block:1px solid #a5835d66}
+ .dojo-distance small {font:10px/1.6 var(--hud); color:#a0e6df; letter-spacing:.12em; text-transform:uppercase}
+ .dojo-distance h3 {font:italic 24px/1.2 var(--serif); color:#ffebbe; margin:9px 0 19px}
+ .dojo-distance p {margin:12px 0 0; font:14px/1.5 var(--sans,sans-serif); color:#d1ced7}
+ .dojo-reach {position:relative; height:5px; background:linear-gradient(90deg,#8bd9cb 27%,#e3ac66 27% 45%,#4c4256 45%)}
+ .dojo-reach i {position:absolute; left:var(--distance); top:-4px; height:13px; width:3px; background:white; box-shadow:0 0 6px #000; transform:translateX(-50%)}
+ .dojo-reach-key {display:flex; gap:16px; margin-top:9px; font:10px/1.5 var(--hud); color:#8bd9cb}
+ .dojo-reach-key span+span {color:#e3ac66}
+}

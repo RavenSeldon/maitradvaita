@@ -1,4 +1,6 @@
-import { articulatedFingers, croppedHair, sculptedFace, sculptedNose, sculptedPalm, taperedFinger, drapedCloth } from './raven-geometry.js';
+import { articulatedFingers, sculptedPalm, taperedFinger, drapedCloth } from './raven-geometry.js';
+import { embroidered, silverCrop, facing, runningBoot } from './raven-tailoring.js';
+import { buildPortrait } from './raven-portrait.js';
 import { createAirFlow, createGroundFlow } from './travel-motion.js';
 import { createTurnFlow } from './motion-flow.js';
 import { createCelRamp, createCelMaterial } from './look.js';
@@ -17,8 +19,8 @@ export function createHero({ THREE, scene, flowingTravel = false }) {
   const toon = (color, emissive = '#000000') => createCelMaterial(THREE, { color, gradientMap: ramp, emissive, emissiveIntensity: .12, rim: true, softBands: true });
   const mats = {
     skin: toon('#75432e', '#1b0904'), lip: toon('#6f3540'), ink: new THREE.MeshBasicMaterial({ color: '#070811', side: THREE.BackSide }),
-    suit: toon('#181c27'), coat: toon('#20202b'), lining: toon('#731f30'), hair: toon('#c8c1c9'), glove: toon('#24232c'), sole: toon('#57535c'), ivory: toon('#d2c8b8'), scarf: toon('#a3263c'),
-    silver: toon('#b9c5d2'), gold: toon('#c4a16c'), rose: toon('#9b7c53'), eye: new THREE.MeshBasicMaterial({ color: '#ead6b4' }),
+    suit: toon('#131726'), coat: toon('#283044'), tails: embroidered(toon('#273249')), silk: embroidered(toon('#cb183e'),true), lining: toon('#731f30'), hair: silverCrop(toon('#c4c9da')), glove: toon('#24232c'), sole: toon('#57535c'), ivory: toon('#d2c8b8'), scarf: toon('#a3263c'),
+    silver: toon('#b9c5d2'), gold: toon('#d4a158'), rose: toon('#9b7c53'), eye: new THREE.MeshBasicMaterial({ color: '#ead6b4' }),
     black: new THREE.MeshBasicMaterial({ color: '#100e19' }), red: new THREE.MeshBasicMaterial({ color: '#ed4a61' }), cyan: new THREE.MeshBasicMaterial({ color: '#8ee9ed' }),
   };
   const root = new THREE.Group(); root.name = 'Raven Seldon · Vision Kid study'; scene?.add(root);
@@ -32,21 +34,18 @@ export function createHero({ THREE, scene, flowingTravel = false }) {
     }
     return m;
   }
-  const sphere = (r = 1) => new THREE.SphereGeometry(r, 16, 12);
-  const smallSphere = () => new THREE.SphereGeometry(1, 10, 6);
+  const sphere = (r = 1) => new THREE.SphereGeometry(r, 12, 8);
   const tube = (points, radius, radial = 6) => new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points.map(p => new THREE.Vector3(...p))), 12, radius, radial, false);
   // Ring profiles describe the garment's silhouette, rather than stacked boxes.
   function profile(rings, sides = 16) {
     const points = rings.map(([y, r]) => new THREE.Vector2(r, y));
     return new THREE.LatheGeometry(points, sides);
   }
-  function panel(parent, points, material, depth = .018, outlined = false) {
-    const shape = new THREE.Shape(); shape.moveTo(points[0][0], points[0][1]); for (const p of points.slice(1)) shape.lineTo(p[0], p[1]); shape.closePath();
-    return mesh(parent, new THREE.ExtrudeGeometry(shape, { depth, bevelEnabled: false }), material, [0, 0, 0], [1, 1, 1], outlined, outlined);
-  }
   function group(parent, at, name) { const g = new THREE.Group(); g.position.set(...at); g.name = name; parent.add(g); return g; }
   function segment(parent, length, top, bottom, material, zScale = 1) {
-    const g = profile([[-length,bottom*.65],[-length+.02,bottom*.95],[-length*.6,bottom*.35+top*.65],[-.065,top],[-.025,top*.9],[0,top*.7]],16);
+    const g = profile([[-length-.032,bottom*.26],[-length-.016,bottom*.74],[-length,bottom],
+      [-length*.76,bottom*.94],[-length*.51,top*.96],[-.068,top],[-.02,top*.95],
+      [.017,top*.74],[.038,top*.4],[.043,0]],14);
     return mesh(parent, g, material, [0, 0, 0], [1, 1, zScale], true);
   }
   // Long-legged runner: planted sole at y=0, head/circlet at approximately 2.15 m.
@@ -59,27 +58,40 @@ export function createHero({ THREE, scene, flowingTravel = false }) {
     const strip = mesh(thigh, new THREE.CylinderGeometry(.012, .012, .29, 5), mats.gold, [side * .113, -.19, .015]); strip.rotation.z = side * .015;
     mesh(knee, new THREE.CylinderGeometry(.011, .011, .23, 5), mats.gold, [side * .077, -.21, .017]);
     const ankle = group(knee, [0,-.43,0], 'ankle');
-    mesh(ankle, profile([[-.04,.071],[.035,.078],[.16,.075]]), mats.glove, [0, 0, 0], [1,1,1.03], true);
+    mesh(ankle, profile([[-.04,.071],[.035,.078],[.16,.075]]), mats.glove, [0, 0, 0], [1,1,1.03], false, true);
     // A shaped running boot: low toe, bevelled white sole, raised heel and two straps.
-    mesh(ankle, sphere(), mats.glove, [0,-.075,.067], [.105,.09,.18], true);
-    mesh(ankle, sphere(), mats.sole, [0,-.135,.07], [.11,.032,.185]);
-    mesh(ankle, new THREE.BoxGeometry(.17,.025,.05), mats.suit, [0,-.035,.12]);
-    mesh(ankle, new THREE.BoxGeometry(.17,.025,.04), mats.suit, [0,.005,.065]);
-    mesh(ankle, new THREE.BoxGeometry(.065,.025,.012), mats.gold, [0,-.07,.245]);
+    mesh(ankle,runningBoot(THREE),mats.glove,undefined,undefined,true);
+    mesh(ankle,runningBoot(THREE,true),mats.sole);
+    for(let k=0;k<3;k++){
+      const y=-.024-k*.015,z=.113+k*.026;
+      mesh(ankle,tube([[-.067,y-.012,z-.043],[0,y,z],[.067,y+.008,z-.044]],.005,4),k===0?mats.gold:mats.suit);
+    }
     return { thigh, knee, ankle, cap };
   });
   const torso = group(rig, [0, 1.19, 0], 'chest');
   mesh(torso, profile([[-.1,.19],[0,.175],[.2,.22],[.36,.26],[.43,.21],[.46,.1]]), mats.suit, [0,0,0], [1,1,.63], true);
   // Tailored open jacket, asymmetrical shoulders and lapels expose the underlying fitted suit.
-  const jacket = mesh(torso, profile([[-.08,.205],[.02,.205],[.23,.255],[.39,.285],[.44,.205]]), mats.coat, [0,0,-.018], [1,1,.69], true);
-  const opening = panel(torso, [[-.105,-.075],[.1,-.075],[.08,.35],[0,.425],[-.09,.35]], mats.suit);
-  opening.position.z = .178;
-  const leftLapel = panel(torso, [[-.22,.34],[-.12,.43],[-.015,.25],[-.13,.16]], mats.lining); leftLapel.position.z = .185;
-  const rightLapel = panel(torso, [[.2,.35],[.1,.435],[.018,.26],[.105,.22]], mats.coat); rightLapel.position.z = .191;
-  mesh(torso, new THREE.CylinderGeometry(.015,.015,.33,5), mats.gold, [-.035,.11,.196]).rotation.z = -.13;
-  mesh(torso, new THREE.BoxGeometry(.16,.027,.022), mats.gold, [.125,.265,.185]).rotation.z = .14;
+  mesh(torso, profile([[-.08,.205],[.02,.205],[.23,.255],[.39,.285],[.44,.205]]), mats.coat, [0,0,-.018], [1,1,.69], true);
+  const jacketDepth=(x,y)=>{
+    const r=Math.min(.28,.205+Math.max(0,y-.02)*.22);
+    return .69*Math.sqrt(Math.max(.001,r*r-x*x))-.003;
+  };
+  const lapels=[
+    [[.44,-.13,-.078],[.36,-.184,-.045],[.27,-.121,.017],[.18,-.055,.071],[.07,.028,.095],[-.035,.075,.101]],
+    [[.44,.065,.132],[.36,.034,.174],[.27,-.016,.115],[.19,-.082,.058],[.09,-.095,-.046],[.04,-.084,-.08]]
+  ];
+  lapels.forEach((rows,i)=>{
+    const depth=(x,y)=>jacketDepth(x,y)+(i?0:.015);
+    mesh(torso,facing(THREE,rows,depth),i?mats.coat:mats.lining);
+    const trim=rows.map(([y,l,r])=>[y,r-.008,r]);
+    mesh(torso,facing(THREE,trim,(x,y)=>depth(x,y)+.003),mats.gold);
+  });
+  for(const y of [.035,.09,.145]){
+    const points=[.094,.125,.161].map(x=>[x,y,jacketDepth(x,y)+.004]);
+    mesh(torso,tube(points,.004,4),mats.gold);
+  }
   // A raised half collar and a small original split-wheel emblem across the back.
-  const collar = mesh(torso, new THREE.CylinderGeometry(.115,.19,.16,18,1,true,.55,TAU-1.1), mats.coat, [0,.455,-.015], [1,1,.9], true);
+  mesh(torso, new THREE.CylinderGeometry(.115,.19,.16,18,1,true,.55,TAU-1.1), mats.coat, [0,.455,-.015], [1,1,.9], true);
   const emblem = group(torso, [0,.24,-.21], 'split wheel emblem');
   for (const angle of [0, Math.PI]) {
     const arc = mesh(emblem, new THREE.TorusGeometry(.107,.011,5,20,Math.PI*.82), mats.gold); arc.rotation.z=angle+.12;
@@ -94,32 +106,37 @@ export function createHero({ THREE, scene, flowingTravel = false }) {
   mesh(torso, tube([[-.23,.36,-.14],[-.2,.22,-.2],[-.1,.15,-.235],[.035,.2,-.225]],.009), mats.silver);
   for (const side of [-1,1]) mesh(torso, tube([[side*.18,.13,-.175],[side*.14,.02,-.175],[side*.135,-.06,-.16]],.007), mats.silver);
   // Belt and clasp read from both street camera and portrait view.
-  const belt = mesh(rig, new THREE.CylinderGeometry(.208,.218,.055,20), mats.glove, [0,1.135,0], [1,1,.72]);
-  mesh(rig,new THREE.BoxGeometry(.085,.065,.025),mats.gold,[0,1.135,.165]);
-  mesh(rig,new THREE.BoxGeometry(.045,.033,.028),mats.suit,[0,1.135,.178]);
+  mesh(rig, new THREE.CylinderGeometry(.226,.23,.067,20), mats.glove, [0,1.135,0], [1,1,.72]);
+  mesh(rig,new THREE.BoxGeometry(.085,.065,.025),mats.gold,[0,1.135,.179]);
+  mesh(rig,new THREE.BoxGeometry(.045,.033,.028),mats.suit,[0,1.135,.194]);
   // Two independently hinged coat tails. Curved volumetric panels make their side silhouette readable.
   const tails = [-1,1].map(side => {
     const hinge = group(rig,[side*.115,1.15,-.135],side<0?'left coat tail':'right coat tail');
-    const rows=[[0,-.115,.15],[-.22,-.08,.23],[-.55,-.065,.24],[side<0?-.91:-.83,-.035,.17]].map(([y,a,b])=>[y,...[a*side,b*side].sort((a,b)=>a-b)]);
-    const outer=mesh(hinge,drapedCloth(THREE,rows,{depth:.018,bend:-.055}),mats.coat,undefined,undefined,true);outer.rotation.y=side*.22;
-    const lining=mesh(hinge,drapedCloth(THREE,rows,{depth:.006,bend:-.055}),mats.lining,[0,0,.008]);lining.rotation.y=side*.22;
-    const stripe = mesh(hinge,new THREE.CylinderGeometry(.009,.009,side<0?.64:.53,5),mats.gold,[side*.145,side<0?-.36:-.3,.04]); stripe.rotation.z=side*-.1;
+    const rows=[[0,-.112,.117],[-.18,-.085,.177],[-.45,-.07,.22],[-.69,-.051,.248],
+      [side<0?-.93:-.83,.117,.204]].map(([y,a,b])=>[y,...[a*side,b*side].sort((a,b)=>a-b)]);
+    const outer=mesh(hinge,drapedCloth(THREE,rows,{depth:.014,bend:-.093,fold:.041}),mats.tails,undefined,undefined,true);
+    outer.rotation.y=side*.32;
+    const lining=mesh(hinge,drapedCloth(THREE,rows,{depth:.006,bend:-.093,fold:.041}),mats.lining,[0,0,.009]);
+    lining.rotation.y=side*.32;
     return hinge;
   });
   // Ivory waist wrap and a tailored open coat carry the reference without armour plates.
   for(const side of [-1,1]) {
-    const wrap=mesh(legs[side<0?0:1].thigh,drapedCloth(THREE,[[.065,-.08,.085],[-.12,-.075,.09],[-.31,-.055,.08],[side<0?-.49:-.44,-.025,.055]],{depth:.012,bend:.045,fold:.022}),mats.ivory,[0,0,.17],undefined,true);wrap.rotation.y=side*.12;
-    const seam=mesh(torso,tube([[side*.15,.4,.14],[side*.23,.21,.15],[side*.19,-.07,.14]],.009),mats.gold);
+    const wrap=mesh(legs[side<0?0:1].thigh,drapedCloth(THREE,[[.06,-.089,.082],[-.06,-.081,.091],[-.2,-.064,.073],
+      [side<0?-.37:-.28,-.016,.022]],{depth:.009,bend:.02,fold:.016}),mats.ivory,[side*.035,0,.126],undefined,true);
+    wrap.rotation.y=side*.43;
   }
   // A scarf is cloth, not a light source; its two ends follow the same motion clock as the coat.
   const scarf=group(torso,[0,.47,-.04],'crimson scarf');
   mesh(scarf,new THREE.TorusGeometry(.137,.042,8,28),mats.scarf,[0,0,0],[1,1,.8],true).rotation.x=Math.PI/2;
-  const scarfTail=group(scarf,[-.12,-.015,-.08],'scarf tail');
-  const cloth=mesh(scarfTail,drapedCloth(THREE,[[0,-.07,.09],[-.16,-.23,.02],[-.4,-.3,-.04],[-.61,-.17,.025],[-.73,-.015,.05]],{depth:.012,bend:.025,fold:.024}),mats.scarf,undefined,undefined,true);cloth.rotation.x=.55;cloth.rotation.y=-.4;
+  const scarfTail=group(scarf,[-.13,-.015,-.123],'scarf tail');
+  const cloth=mesh(scarfTail,drapedCloth(THREE,[[0,-.07,.09],[-.16,-.17,.01],[-.39,-.249,-.076],[-.62,-.192,-.023],[-.80,-.022,.03]],{depth:.012,bend:-.064,fold:.03}),mats.silk,undefined,undefined,false,true);cloth.rotation.x=.55;cloth.rotation.y=-.25;
   const arms = [-1,1].map(side => {
     const shoulder = group(torso,[side*.295,.38,0],side<0?'left shoulder':'right shoulder');
     segment(shoulder,.285,.092,.071,mats.coat,.95);
-    mesh(shoulder,sphere(),mats.coat,[0,-.035,0],[.09,.075,.095],false);
+    for(const [y,r,mat] of [[-.078,.095,mats.lining],[-.099,.094,mats.gold]]){
+      mesh(shoulder,new THREE.CylinderGeometry(r,r-.001,mat===mats.gold?.009:.029,16,1,true),mat,[0,y,0],[1,1,.95]);
+    }
     const elbow = group(shoulder,[0,-.285,0],'elbow');segment(elbow,.265,.075,.055,mats.suit,.95);
     mesh(elbow,new THREE.CylinderGeometry(.066,.066,.065,12),mats.glove,[0,-.235,0]);
     mesh(elbow,new THREE.CylinderGeometry(.067,.067,.016,12),mats.gold,[0,-.215,0]);
@@ -132,30 +149,7 @@ export function createHero({ THREE, scene, flowingTravel = false }) {
   });
   mesh(torso,new THREE.CylinderGeometry(.074,.083,.17,12),mats.skin,[0,.515,0],[1,1,.9],true);
   const head = group(torso,[0,.735,.008],'head');
-  // Sculpted angular face: narrower jaw, cheekbones and brow rather than a sphere.
-  const faceGeo=sculptedFace(THREE);
-  mesh(head,faceGeo,mats.skin,[0,0,0],[1,1,.83],true);
-  mesh(head,sculptedNose(THREE),mats.skin);
-  const mouth=mesh(head,smallSphere(),mats.lip,[0,-.115,.105],[.045,.012,.015]);
-  mesh(head,smallSphere(),mats.skin,[0,-.139,.089],[.046,.012,.014]);
-  for(const side of [-1,1]) {
-    const eye=panel(head,[[side*.026,.013],[side*.049,.028],[side*.081,.032],[side*.122,.019],[side*.091,.003],[side*.051,.002]],mats.eye,.002);eye.position.z=.136;eye.rotation.y=side*.22;
-    mesh(head,smallSphere(),mats.black,[side*.073,.013,.15],[.013,.017,.004]);
-    mesh(head,smallSphere(),mats.gold,[side*.073,.011,.155],[.008,.012,.003]);
-    mesh(head,smallSphere(),mats.black,[side*.073,.012,.158],[.004,.009,.002]);
-    mesh(head,smallSphere(),mats.eye,[side*.069,.018,.16],[.003,.004,.002]);
-    const brow=panel(head,[[side*.027,.049],[side*.054,.062],[side*.085,.061],[side*.126,.049],[side*.12,.043],[side*.084,.052],[side*.052,.053]],mats.glove,.002);brow.position.z=.134;
-    mesh(head,tube([[side*.029,.018,.15],[side*.052,.03,.151],[side*.083,.033,.149],[side*.122,.02,.137]],.0025,4),mats.black);
-    mesh(head,sphere(),mats.skin,[side*.155,-.035,-.008],[.035,.059,.029]);
-    const hoop=mesh(head,new THREE.TorusGeometry(.037,.007,6,16),mats.gold,[side*.163,-.095,.005]);hoop.rotation.y=side*.25;
-  }
-  // Silver moustache and a small open gold mark: Vision Kid, grown into a scholar.
-  for(const side of [-1,1]) {
-    mesh(head,tube([[0,-.091,.151],[side*.031,-.097,.151],[side*.054,-.094,.14],[side*.065,-.087,.133]],.0045,6),mats.hair);
-  }
-  const mark=mesh(head,new THREE.TorusGeometry(.027,.005,5,18,Math.PI*1.6),mats.gold,[0,.106,.135]);mark.rotation.z=.4;
-  mesh(head,croppedHair(THREE),mats.hair,undefined,undefined,true);
-  // Ben’s explicit correction: no locs or hanging locks. A close-cropped cap only.
+  const poseEyes=buildPortrait(THREE,head,mesh,mats);
   // Batch static face and garment details per joint. Their originals remain
   // hidden as transform sources for the silhouette capture, never as extra draws.
   const detailToon = createCelMaterial(THREE, { vertexColors: true, gradientMap: ramp, softBands: true });
@@ -164,7 +158,7 @@ export function createHero({ THREE, scene, flowingTravel = false }) {
     const children = [...parent.children];
     for (const child of children) if (!child.isMesh) batchDetails(child);
     for (const kind of ['toon','basic']) {
-      const selected = children.filter(m => m.isMesh && !m.children.length && !m.material.transparent && !m.geometry.morphAttributes.position?.length && (kind === 'toon' ? m.material.isMeshToonMaterial : m.material.isMeshBasicMaterial));
+      const selected = children.filter(m => m.isMesh && m.material!==mats.silk && !m.children.length && !m.material.transparent && !m.geometry.morphAttributes.position?.length && (kind === 'toon' ? m.material.isMeshToonMaterial : m.material.isMeshBasicMaterial));
       if (selected.length < 2) continue;
       const pos=[],normal=[],color=[],v=new THREE.Vector3(),n=new THREE.Vector3(),nm=new THREE.Matrix3();
       for (const m of selected) {
@@ -342,7 +336,7 @@ export function createHero({ THREE, scene, flowingTravel = false }) {
       torso.rotation.set(0,-.1,-.035);head.rotation.y=.12;
       legs[1].thigh.rotation.set(-.12,-.08,-.06);legs[1].knee.rotation.x=.19;
       arms[0].elbow.rotation.x=-.23;
-      arms[1].shoulder.rotation.set(.12,0,.42);arms[1].elbow.rotation.set(-.6,0,-.9);
+      arms[1].shoulder.rotation.set(.07,0,.48);arms[1].elbow.rotation.set(-.78,0,-.81);
     }
     if(groundTravel){
       // Look into the intended turn before the hips catch up. The outside leg
@@ -464,6 +458,7 @@ export function createHero({ THREE, scene, flowingTravel = false }) {
     capturePose(renderedPose);renderedReady=true;
     const targetLag=dash ? .85 : groundTravel ? pace*.28+momentum.brake*.18+flight.landing*.20 : moving ? pace*.28 : Math.max(0,-vy)*.018;
     coatLag+=(targetLag-coatLag)*(1-Math.exp(-elapsed*7));
+    poseEyes(phase,kata||dash||laserPose>0?1:0,reduced?0:turn);
     const clothTurn=clothTurnFlow({time,yaw:root.rotation.y+torso.rotation.y,reduced:reduced||!flowingTravel||travelBlocked});
     scarfTail.rotation.y=-clothTurn*.12;
     scarfTail.rotation.x=reduced?0:coatLag*.6+Math.sin(phase*2.2)*.025;

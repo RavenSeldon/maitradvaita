@@ -1,3 +1,4 @@
+import { paintMat, sentinel } from './dojo-inlay.js';
 import * as THREE from '../../xi/vendor/three.min.js';
 import { createDojoFighter } from './dojo-rig.js';
 import { createDojoVistaMaterial } from './dojo-materials.js';
@@ -48,12 +49,12 @@ export function createDojoThree(stage, onLost) {
       for(let i=0;i<650;i++){const y=random()*512;ctx.strokeStyle=`rgba(35,21,14,${.02+random()*.12})`;ctx.beginPath();ctx.moveTo(0,y);ctx.bezierCurveTo(180,y+random()*5,340,y-random()*5,512,y);ctx.stroke();}
       for(let y=0;y<512;y+=64){ctx.fillStyle='#554235';ctx.fillRect(0,y,512,2);ctx.fillRect(y%128?170:370,y,1,64);}
     }else{
-      for(let i=0;i<512;i+=4){ctx.fillStyle=i%8?'#727b76':'#838b83';ctx.fillRect(0,i,512,1);ctx.fillStyle='rgba(30,42,39,.16)';ctx.fillRect(i,0,1,512);}
+      paintMat(ctx);
     }
-    const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(kind==='wood'?3:5,kind==='wood'?3:5);t.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());t.colorSpace=THREE.SRGBColorSpace;textures.add(t);return t;
+    const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(kind==='wood'?3:1,kind==='wood'?3:1);t.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());t.colorSpace=THREE.SRGBColorSpace;textures.add(t);return t;
   }
   floorMat.map=surface('wood');
-  const mat=standard('#363742',.82,.08);mat.map=surface('weave');
+  const mat=standard('#c5c5d6',.64,.16);mat.map=surface('weave');
   const trainingMat=mesh(new THREE.CircleGeometry(4.68,96),mat,0,.017,0);trainingMat.rotation.x=-Math.PI/2;trainingMat.receiveShadow=true;
   // Brass runners frame the charcoal deck; the sparring circle stays visually quiet.
   for(const x of [-7.8,7.8])box(.025,.01,9.6,gold,x,.015,0);
@@ -136,12 +137,9 @@ export function createDojoThree(stage, onLost) {
     mesh(new THREE.CylinderGeometry(.30,.30,.018,24),warm,x,3.91,-4.9);
   }
   box(5.9,.08,.07,gold,0,.15,-6.05);
-  // Original angular panther-like crest: no external logo or character asset.
-  const shape=new THREE.Shape();const points=[[-1.35,1.4],[-.5,.9],[0,1.1],[.5,.9],[1.35,1.4],[1.05,-.2],[.42,-.95],[0,-1.2],[-.42,-.95],[-1.05,-.2]];
-  shape.moveTo(...points[0]);points.slice(1).forEach(p=>shape.lineTo(...p));shape.closePath();
-  mesh(new THREE.ExtrudeGeometry(shape,{depth:.14,bevelEnabled:true,bevelSize:.06,bevelThickness:.04,bevelSegments:2,steps:1}),steel,0,3.65,-6.03).scale.setScalar(.55);
-  rod([-.43,3.76,-5.90],[-.14,3.68,-5.90],.022,ice);rod([.14,3.68,-5.90],[.43,3.76,-5.90],.022,ice);
-  rod([-.29,3.35,-5.90],[0,3.16,-5.90],.014,gold);rod([0,3.16,-5.90],[.29,3.35,-5.90],.014,gold);
+  const enamel=new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.DoubleSide,toneMapped:false});
+  materials.add(enamel);
+  mesh(sentinel(THREE),enamel,0,3.62,-5.92);
   for(const x of [-2.75,2.75]){box(.025,3.3,.018,ice,x,2.8,-6.10);box(.065,.018,1.8,ice,x,.024,-4.7);}
   for(const z of [-4.8,4.8]){box(2.5,.009,.014,ice,0,.025,z);}
   function sign(text,w,h,x,y,z,color='#d4e3d9'){

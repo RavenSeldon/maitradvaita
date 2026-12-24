@@ -104,3 +104,35 @@
 .pilgrimage-doors strong{font-size:19px;color:#f2e6c9}.pilgrimage-doors em{color:#c0dfdb;font-style:normal;font-size:15px}.pilgrimage-doors span{font-size:14px;line-height:1.55;color:#c1d1d4}.pilgrimage-doors small{margin-top:auto;padding-top:10px;border-top:1px solid #78949c45;font-size:11px;line-height:1.5;color:#d7c7a1}.pilgrimage-doors b{float:right}
 .pilgrimage-atlas{margin-top:18px;border-top:1px solid #78949c65}.pilgrimage-atlas summary{padding:14px 0;min-height:44px;cursor:pointer;color:#e9dcae}.pilgrimage-atlas summary span{display:inline-block;color:#b5c9ce;font-size:11px;margin-left:10px}.pilgrimage-atlas>p,.pilgrimage-groups p{color:#bdcdd1;line-height:1.6;font-size:14px}.pilgrimage-groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px}.pilgrimage-groups section{padding:14px;border:1px solid #78949c45;min-width:0}.pilgrimage-groups h3{font-size:17px;margin:0 0 10px}.pilgrimage-groups h3 a{color:#e9dcae}.pilgrimage-groups ul{display:flex;flex-wrap:wrap;gap:6px;padding:0;list-style:none}.pilgrimage-groups li{font-size:12px;padding:5px 8px;border:1px solid #78949c50;color:#e0e7e8}.pilgrimage-atlas a:focus-visible,.pilgrimage-atlas summary:focus-visible{outline:2px solid #f0d59c;outline-offset:3px}
 @media(forced-colors:active){.cyberhalla-pilgrimage,.pilgrimage-doors a,.pilgrimage-groups section,.pilgrimage-groups li{background:Canvas;color:CanvasText;border-color:CanvasText}.pilgrimage-doors a *,.pilgrimage-atlas *{color:CanvasText}.pilgrimage-atlas a{color:LinkText}}
+
+/* The guard's outstretched hand leads into the doorway. The figure remains
+   uncropped, and the caption keeps the original artwork credit in view. */
+.wakanda-hero { container: training-hall / inline-size; }
+@media (forced-colors:none) {
+ .wakanda-intro { border-color:#e3b968; background:linear-gradient(115deg,#111728,#0a0c17 65%,#191122); }
+ .wakanda-intro .nirvana-seal { background:#f3c677; }
+ .wakanda-intro .wakanda-spar-link {
+   border:1px solid #f0cd8b99; border-left:3px solid #f3c677;
+   background:linear-gradient(108deg,#2d2018f2,#15111aee);
+   color:#ffdf9e; font-weight:700;
+ }
+ .wakanda-intro .wakanda-spar-link small { color:#e2dcd3; font-weight:400; }
+ .wakanda-intro .wakanda-spar-link:is(:hover,:focus-visible) { background:#46341f; border-color:#ffdc95; }
+ @container training-hall (min-width:680px) {
+  .wakanda-mural { grid-area:intro; display:grid; grid-template-rows:1fr auto; border-top:2px solid #e3b968; }
+  .wakanda-mural img { grid-area:1/1; height:100%; min-height:0; object-fit:cover; object-position:22% 45%; }
+  .wakanda-mural::after { content:""; grid-area:1/1; position:relative; background:linear-gradient(90deg,transparent 23%,#06071028 34%,#060811e0 51%,#080912eb 72%,#100917ad); }
+  .wakanda-intro { z-index:1; align-self:center; padding:26px 3cqi 64px 45cqi; border:0; background:transparent; pointer-events:none; }
+  .wakanda-intro a { pointer-events:auto; }
+  .wakanda-hero .wakanda-intro h1 { font-size:4.55cqi; margin:1.7cqi 0 1cqi; color:#fff8e8; }
+  .wakanda-intro .wakanda-motto { font-size:clamp(17px,2cqi,26px); color:#fff4dc; font-style:italic; }
+  .wakanda-intro .wakanda-kicker { color:#e0e6e7; }
+  .wakanda-intro .cyberhalla-aliases { margin-bottom:2.8cqi; }
+ }
+ @container training-hall (max-width:679px) {
+  .wakanda-mural { grid-row:1; }
+  .wakanda-intro { grid-row:2; border-top:0; padding:18px; }
+  .wakanda-hero .wakanda-intro h1 { font-size:7.9cqi; }
+  .wakanda-spar-link { width:100%; box-sizing:border-box; }
+ }
+}

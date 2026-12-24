@@ -1,24 +1,73 @@
-// Original Raven surfaces. Small indexed meshes keep the existing articulated rig.
-function faceCurve(THREE){
- return new THREE.SplineCurve([[-.19,0],[-.17,.07],[-.125,.113],[-.07,.144],[.005,.16],[.075,.161],[.13,.139],[.177,.075],[.19,0]].map(([y,r])=>new THREE.Vector2(r,y)));
+// Cross sections in head space. The front flattens across the eyes and turns
+// more sharply at the temples. Skin, silver crop and inlays share this profile.
+const skull = [
+  [-.184,.036,.038,.074],[-.175,.061,.054,.066],[-.153,.086,.073,.053],
+  [-.118,.111,.097,.038],[-.087,.126,.113,.026],[-.055,.14,.125,.013],
+  [-.032,.148,.134,.005],[0,.151,.135,0],[.028,.151,.134,0],
+  [.055,.149,.138,-.002],[.09,.148,.136,-.005],[.123,.142,.125,-.007],
+  [.148,.127,.108,-.009],[.17,.098,.083,-.011],[.185,.058,.05,-.012],[.192,0,0,-.012]
+];
+function section(y) {
+  const k=skull.findIndex(row=>row[0]>=y);
+  if(k<=0)return skull[k===0?0:skull.length-1];
+  const a=skull[k-1],b=skull[k],t=(y-a[0])/(b[0]-a[0]);
+  return a.map((v,i)=>v+(b[i]-v)*t);
 }
-export function sculptedFace(THREE){
- const g=new THREE.LatheGeometry(faceCurve(THREE).getPoints(24).map(p=>new THREE.Vector2(Math.max(0,p.x),p.y)),24);
- const p=g.attributes.position;
- // Lift the cheek plane and taper the jaw without inflating the cranium.
- // The eye sockets remain at the authored eye height; no separate cheek blobs.
- for(let i=0;i<p.count;i++){
-  const x=p.getX(i),y=p.getY(i),z=p.getZ(i),front=Math.max(0,z)/.16;
-  const cheek=Math.exp(-(((y+.035)/.045)**2))*Math.exp(-(((Math.abs(x)-.09)/.06)**2));
-  const jaw=Math.exp(-(((y+.13)/.04)**2));
-  p.setXYZ(i,x*(1-.085*jaw),y,z+front*(.014*cheek+.008*jaw));
- }
- g.computeVertexNormals();return g;
+export function faceDepth(x,y) {
+  const [,w,d,z]=section(y),u=Math.min(1,Math.abs(x)/Math.max(.0001,w));
+  const cheek=.006*Math.exp(-(((y+.036)/.034)**2+((u-.61)/.28)**2));
+  return z+(d+cheek)*Math.sqrt(1-u**2.65);
 }
-export function sculptedNose(THREE){
- const g=new THREE.BufferGeometry();
- g.setAttribute('position',new THREE.Float32BufferAttribute([-.012,.036,.136,.012,.036,.136,-.022,-.049,.14,.022,-.049,.14,0,-.045,.182,-.028,-.067,.145,.028,-.067,.145,0,-.073,.158],3));
- g.setIndex([0,2,4,0,4,1,1,4,3,2,5,4,3,4,6,5,7,4,4,7,6,0,1,2,1,3,2,2,3,5,3,6,5,5,6,7]);g.computeVertexNormals();return g;
+function surface(T,points,indices) {
+  const g=new T.BufferGeometry();
+  g.setAttribute('position',new T.Float32BufferAttribute(points,3));
+  g.setIndex(indices);g.computeVertexNormals();return g;
+}
+function shell(T,rows,sides,sample) {
+  const p=[],ix=[];
+  for(let r=0;r<rows-1;r++)for(let j=0;j<sides;j++){
+    p.push(...sample(r,j*2*Math.PI/sides));
+    if(!r)continue;
+    const a=(r-1)*sides+j,b=(r-1)*sides+(j+1)%sides;
+    ix.push(a,b,b+sides,a,b+sides,a+sides);
+  }
+  // Weld the crown to a single pole so its normals stay continuous.
+  const pole=p.length/3;
+  p.push(...sample(rows-1,0));
+  for(let j=0;j<sides;j++)ix.push(pole-sides+j,pole-sides+(j+1)%sides,pole);
+  for(let j=1;j<sides-1;j++)ix.push(0,j+1,j);
+  return surface(T,p,ix);
+}
+export function sculptedFace(T){
+  return shell(T,skull.length,32,(i,a)=>{
+    const [y,w,d,z]=skull[i],x=w*Math.sin(a);
+    return [x,y,Math.cos(a)>0?faceDepth(x,y):z+d*Math.cos(a)];
+  });
+}
+export function croppedHair(T){
+  const levels=[0,.055,.14,.28,.43,.59,.73,.84,.92,.97,1];
+  return shell(T,levels.length,32,(i,a)=>{
+    const front=Math.cos(a),t=levels[i];
+    const hairline=.021+.104*front-.017*Math.exp(-(((front-.43)/.17)**2))
+      -.009*Math.cos(a*5)*Math.max(0,front);
+    const y=hairline+(.192-hairline)*t,[,w,d,z]=section(y);
+    const raise=(i===0?.002:.008)*(1-t**6);
+    const x=w*Math.sin(a),depth=front>0?faceDepth(x,y):z+d*front;
+    return [x+raise*Math.sin(a),y+.01*t,depth+raise*front];
+  });
+}
+export function sculptedNose(T){
+  const p=[],ix=[],n=12;
+  // Bridge, tip, alar wings and columella meet the same cheek plane.
+  const profile=[[.043,.017,0,0],[.018,.014,.009,0],[-.018,.017,.021,0],
+    [-.041,.023,.033,.002],[-.052,.032,.038,.011],[-.059,.034,.03,.014],
+    [-.065,.032,.019,.009],[-.071,.021,.009,0],[-.076,.012,0,0]];
+  for(const [r,[y,w,depth,wing]] of profile.entries())for(let i=0;i<=n;i++){
+    const u=i*2/n-1,x=u*w,ala=Math.exp(-(((Math.abs(u)-.7)/.205)**2));
+    p.push(x,y,faceDepth(x,y)+depth*(1-u*u)**2+wing*ala-.002);
+    if(r&&i){const k=p.length/3-1;ix.push(k-n-2,k-1,k,k-n-2,k,k-n-1);}
+  }
+  return surface(T,p,ix);
 }
 export function sculptedPalm(THREE){
  return new THREE.LatheGeometry([[.018,0],[.012,.026],[-.006,.039],[-.027,.051],[-.052,.053],[-.071,.042],[-.08,.024],[-.083,0]].reverse().map(([y,r])=>new THREE.Vector2(r,y)),14);
@@ -33,12 +82,12 @@ export function taperedFinger(THREE,length,radius=.012){
  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setIndex(indices);g.computeVertexNormals();return g;
 }
 export function drapedCloth(THREE,rows,{depth=.012,bend=.035,fold=.018}={}){
- const pos=[],indices=[],across=4,down=8,count=(across+1)*(down+1);
+ const pos=[],uv=[],indices=[],across=6,down=10,count=(across+1)*(down+1);
  for(const back of [false,true])for(let j=0;j<=down;j++){
   const t=j/down,f=t*(rows.length-1),k=Math.min(rows.length-2,Math.floor(f)),v=f-k;
   const [y,left,right]=rows[k].map((n,i)=>n+(rows[k+1][i]-n)*v);
   for(let i=0;i<=across;i++){
-   const u=i/across;
+   const u=i/across;uv.push(u,t);
    pos.push(left+(right-left)*u,y,bend*t*t+fold*Math.sin(u*Math.PI*2+t*.8)*(.3+.7*Math.sin(Math.PI*t))+(back?-depth:0));
   }
  }
@@ -48,19 +97,7 @@ export function drapedCloth(THREE,rows,{depth=.012,bend=.035,fold=.018}={}){
  }
  const edge=[];for(let i=0;i<=across;i++)edge.push(i);for(let j=1;j<=down;j++)edge.push(j*(across+1)+across);for(let i=across-1;i>=0;i--)edge.push(down*(across+1)+i);for(let j=down-1;j>0;j--)edge.push(j*(across+1));
  for(let i=0;i<edge.length;i++){const a=edge[i],b=edge[(i+1)%edge.length];indices.push(a,b,a+count,b,b+count,a+count);}
- const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setIndex(indices);g.computeVertexNormals();return g;
-}
-
-export function croppedHair(THREE){
- const contour=faceCurve(THREE).getPoints(24),pos=[],indices=[],sides=24,rings=10;
- const radius=y=>{if(y>=.19)return 0;const i=contour.findIndex(p=>p.y>=y),a=contour[Math.max(0,i-1)],b=contour[Math.max(0,i)];return a.x+(b.x-a.x)*(y-a.y)/Math.max(.00001,b.y-a.y);};
- for(let j=0;j<=rings;j++)for(let i=0;i<=sides;i++){
-  const angle=i/sides*Math.PI*2,bottom=.025+.095*Math.cos(angle),y=bottom+(.195-bottom)*j/rings;
-  const r=j===rings?0:Math.max(0,radius(y))+.006;
-  pos.push(r*Math.sin(angle),y,r*Math.cos(angle)*.84);
- }
- for(let j=0;j<rings;j++)for(let i=0;i<sides;i++){const a=j*(sides+1)+i,b=a+sides+1;indices.push(a,a+1,b,a+1,b+1,b);}
- const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setIndex(indices);g.computeVertexNormals();return g;
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setIndex(indices);g.computeVertexNormals();return g;
 }
 
 // Four fingers share one morphing draw per hand. GPU morphing keeps every curl

@@ -1,7 +1,8 @@
+import { createCrowd } from './3d/crowd.js';
 import { createCrystalMaterials, createWetAsphaltMaps } from './3d/crystal-materials.js';
 import { createStreetSurfaces, createNightSigns, createStreetBanners } from './street-surfaces.js';
 import { createHero } from './3d/hero.js';
-import { createNightSky, createPost, neonEnvironment } from './3d/look.js';
+import { createNightSky, createPost, neonEnvironment, createWetStreets } from './3d/look.js';
 // Original procedural city presentation. Physics, saves, vows and authorship stay in game.js.
 // Three.js r187 is vendored with its MIT license; no CDN or remote asset requests.
 import * as THREE from './vendor/three.min.js';
@@ -38,9 +39,9 @@ export function createThirdPerson({ canvas, city, reduced, coarse, onLost, decor
   const crystal = createCrystalMaterials(THREE, { coarse });
   const mat = (color, metalness = .12) => new THREE.MeshStandardMaterial({ color, roughness: .65, metalness });
   const glow = color => new THREE.MeshBasicMaterial({ color, toneMapped: false });
-  const cube = new THREE.BoxGeometry(1, 1, 1), sphere = new THREE.SphereGeometry(1, 10, 8);
+  const cube = new THREE.BoxGeometry(1, 1, 1);
   const metal = mat('#333c48', .35), red = glow('#ff2348'), gold = glow('#ffcb77'), white = glow('#c9f9ff');
-  const skin = mat('#713d28', .05), sole = mat('#03040a');
+  const sole = mat('#03040a');
   const boxes = [], buildings = [], windows = [], trims = [], paving = [], poles = [], structure = [], glazing = [];
   const dummy = new THREE.Object3D();
   function batch(items, material, parent = scene, geometry = cube, partition = true) {
@@ -189,6 +190,8 @@ export function createThirdPerson({ canvas, city, reduced, coarse, onLost, decor
   gradient.addColorStop(0, 'rgba(255,255,255,.65)'); gradient.addColorStop(.25, 'rgba(255,255,255,.26)'); gradient.addColorStop(1, 'rgba(255,255,255,0)'); lg.fillStyle = gradient; lg.fillRect(0, 0, 64, 64);
   const lightTexture = new THREE.CanvasTexture(lightCanvas);
   const poolMat = new THREE.MeshBasicMaterial({ map: lightTexture, color: '#ffffff', transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, opacity: .26, toneMapped: false });
+  const reflections=createWetStreets({THREE,scene,camera,coarse,reach:52,height:.087,
+    lamps:city.lamps.map(l=>({x:l.x*S,z:l.y*S,c:new THREE.Color(l.c)}))});
   const pools = new THREE.InstancedMesh(new THREE.PlaneGeometry(1, 1), poolMat, city.lamps.length + city.puddles.length);
   [...city.lamps.map(l => ({ x: l.x, y: l.y, w: 2.4, d: 5.5, c: (Math.floor(l.x / TILE) + Math.floor(l.y / TILE)) % 5 === 0 ? '#df2548' : '#435674' })), ...city.puddles.map(p => ({ ...p, w: p.rx * S * 1.7, d: p.ry * S * .4 }))].forEach((p, i) => {
     dummy.position.set(p.x * S, .085, p.y * S); dummy.rotation.set(-Math.PI / 2, 0, 0); dummy.scale.set(p.w, p.d, 1); dummy.updateMatrix(); pools.setMatrixAt(i, dummy.matrix); pools.setColorAt(i, new THREE.Color(p.c));
@@ -255,11 +258,7 @@ export function createThirdPerson({ canvas, city, reduced, coarse, onLost, decor
     box(group, metal, l*.48, .29, 0, .04, .07, w*.8);
     return group;
   }
-  const bodyGeometry = new THREE.CapsuleGeometry(.19, .4, 2, coarse ? 6 : 8);
-  const limbGeometry = new THREE.CapsuleGeometry(.075, .5, 1, coarse ? 4 : 6);
-  const walkersBody = new THREE.InstancedMesh(bodyGeometry, mat('#ffffff'), 100), walkersHead = new THREE.InstancedMesh(sphere, skin, 100);
-  const walkersLimbs = new THREE.InstancedMesh(limbGeometry, sole, 400);
-  scene.add(walkersBody, walkersHead, walkersLimbs);
+  const crowd=createCrowd(THREE,scene,100);
   const droneMeshes = new Map();
   const markers = [];
   function label(text, color = '#ffb7c2', drawing) {
@@ -341,21 +340,12 @@ export function createThirdPerson({ canvas, city, reduced, coarse, onLost, decor
         m.position.set((c.rx ?? c.x) * S, c.type === 'okada' ? .12 + Math.sin(t * 3) * .04 : 0, (c.ry ?? c.y) * S); m.rotation.y = -(c.ra ?? c.a);
         m.visible = Math.hypot(c.x - here.x, c.y - here.y) < 1700;
       }
-      walkersBody.count = walkersHead.count = Math.min(100, walkers.length);
-      walkersLimbs.count = walkersBody.count * 4;
-      walkers.slice(0, 100).forEach((w, i) => {
-        const bounce = w.dance > 0 ? Math.abs(Math.sin(t * 8)) * .13 : 0;
-        dummy.position.set(w.x * S, 1.02 + bounce, w.y * S); dummy.scale.set(1, 1, .7); dummy.rotation.set(0, -w.a, 0); dummy.updateMatrix(); walkersBody.setMatrixAt(i, dummy.matrix); walkersBody.setColorAt(i, new THREE.Color(w.c).multiplyScalar(.45));
-        for (let limb=0;limb<4;limb++) {
-          const side=limb%2?1:-1, arm=limb>1, offset=side*(arm ? .255 : .11);
-          const stride=reduced?0:Math.sin(t*5+i)*.12*side;
-          dummy.position.set(w.x*S+Math.cos(w.a)*offset, (arm ? .95 : .37)+bounce, w.y*S+Math.sin(w.a)*offset);
-          dummy.rotation.set(stride, -w.a, arm?side*.12:0);dummy.scale.set(arm ? .8 : 1,1,1);dummy.updateMatrix();walkersLimbs.setMatrixAt(i*4+limb,dummy.matrix);
-        }
-        dummy.position.set(w.x*S,1.49+bounce,w.y*S); dummy.rotation.set(0,-w.a,0); dummy.scale.set(.17, .2, .17); dummy.updateMatrix(); walkersHead.setMatrixAt(i, dummy.matrix);
-      });
-      walkersBody.instanceMatrix.needsUpdate = walkersHead.instanceMatrix.needsUpdate = walkersLimbs.instanceMatrix.needsUpdate = true; if (walkersBody.instanceColor) walkersBody.instanceColor.needsUpdate = true;
-      walkersBody.computeBoundingSphere(); walkersHead.computeBoundingSphere(); walkersLimbs.computeBoundingSphere();
+      const visible=Math.min(walkers.length,100);
+      for(let i=0;i<visible;i++){
+        const w=walkers[i],hop=w.dance>0?Math.abs(Math.sin(t*8))*.13:0;
+        crowd.walk(i,w.x*S,w.y*S,Math.PI/2-w.a,t*w.s*S*4+i,hop,reduced);
+      }
+      crowd.commit(visible);
       for (const [d, m] of droneMeshes) if (!drones.includes(d)) { m.geometry.dispose(); scene.remove(m); droneMeshes.delete(d); }
       for (const d of drones) {
         let m = droneMeshes.get(d); if (!m) { m = new THREE.Mesh(new THREE.OctahedronGeometry(.6), red); scene.add(m); droneMeshes.set(d, m); }
@@ -376,11 +366,12 @@ export function createThirdPerson({ canvas, city, reduced, coarse, onLost, decor
         else if (p.art.id === 'disc') m.rotation.set(Math.PI / 2, 0, t * 8);
         else m.rotation.set(t * 2, t * 3, 0);
       }
+      reflections.update(dt);
       sky.update(time);
       decoration?.render(state.battle);
       post.render();
     },
     inspect: () => ({ hero: hero.inspect(), post: post.enabled, yaw, pitch, distance, camera: camera.position.toArray(), calls: renderer.info.render.calls, triangles: renderer.info.render.triangles, geometries: renderer.info.memory.geometries }),
-    dispose() { post.dispose(); surfaces.dispose(); reflection.dispose(); canvas.removeEventListener('webglcontextlost', lost); const gs = new Set(), ms = new Set(), ts = new Set(); scene.traverse(o => { if (o.geometry) gs.add(o.geometry); if (o.material) for (const m of Array.isArray(o.material) ? o.material : [o.material]) { ms.add(m); if (m.map) ts.add(m.map); if (m.gradientMap) ts.add(m.gradientMap); } }); Object.values(artGeometries).forEach(g => gs.add(g)); Object.values(artMaterials).forEach(m => ms.add(m)); gs.forEach(g => g.dispose()); ms.forEach(m => m.dispose()); ts.forEach(t => t.dispose()); renderer.dispose(); }
+    dispose() { reflections.mesh.dispose(); post.dispose(); surfaces.dispose(); reflection.dispose(); canvas.removeEventListener('webglcontextlost', lost); const gs = new Set(), ms = new Set(), ts = new Set(); scene.traverse(o => { if (o.geometry) gs.add(o.geometry); if (o.material) for (const m of Array.isArray(o.material) ? o.material : [o.material]) { ms.add(m); if (m.map) ts.add(m.map); if (m.gradientMap) ts.add(m.gradientMap); } }); Object.values(artGeometries).forEach(g => gs.add(g)); Object.values(artMaterials).forEach(m => ms.add(m)); gs.forEach(g => g.dispose()); ms.forEach(m => m.dispose()); ts.forEach(t => t.dispose()); renderer.dispose(); }
   };
 }

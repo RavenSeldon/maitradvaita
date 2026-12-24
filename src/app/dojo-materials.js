@@ -10,7 +10,7 @@ export function createDojoPalette() {
   const clothRamp=ramp([72,128,208,255]),skinRamp=ramp([90,174,255]);
   function cel(color,{skin=false,edge=false,edgeStrength=1,fabric=false,hair=null,side=THREE.FrontSide}={}) {
     const material=new THREE.MeshToonMaterial({color,gradientMap:skin?skinRamp:clothRamp,side});
-    material.customProgramCacheKey=()=> `dojo-stable-cel-v8-${skin?'skin':'cloth'}-${edge?'edge':'plain'}-${fabric?'weave':'smooth'}-${hair||'none'}`;
+    material.customProgramCacheKey=()=> `dojo-stable-cel-v9-${skin?'skin':'cloth'}-${edge?'edge':'plain'}-${fabric?'weave':'smooth'}-${hair||'none'}`;
     material.onBeforeCompile=shader=>{
       // Keep the authored cel bands, but integrate the boundary over a screen
       // pixel so folds and cheeks do not sparkle as the fighter turns.
@@ -24,6 +24,14 @@ export function createDojoPalette() {
           ${bands}
           return vec3(level);
         }`);
+      if(skin){
+        shader.fragmentShader=shader.fragmentShader.replace('#include <opaque_fragment>',`
+          float keySide=dot(normal,normalize(mat3(viewMatrix)*vec3(-3.,6.,7.)));
+          float cheekRim=pow(1.-max(0.,dot(normal,normalize(vViewPosition))),3.);
+          outgoingLight*=mix(vec3(.74,.62,.74),vec3(1.03,1.,.96),smoothstep(-.22,.53,keySide));
+          outgoingLight+=cheekRim*mix(vec3(.034,.097,.15),vec3(.16,.088,.046),smoothstep(-.1,.24,keySide));
+          #include <opaque_fragment>`);
+      }
       if(fabric){
         // Bind-pose coordinates keep the weave attached to moving/skinned fabric.
         // Fade before threads become subpixel, avoiding moire in the full bout.
@@ -37,7 +45,13 @@ export function createDojoPalette() {
           vec2 threads=dojoFabricPoint.xy*280.0;
           vec2 resolved=1.0-smoothstep(vec2(0.22),vec2(0.65),fwidth(threads));
           vec2 weave=sin(threads*6.2831853)*resolved;
-          diffuseColor.rgb*=1.0+0.035*(weave.x+weave.y);`);
+          vec2 warp=(dojoFabricPoint.xy+dojoFabricPoint.z*vec2(.42,.31))*vec2(11.,7.);
+          float aa=length(fwidth(warp));
+          vec2 cell=abs(fract(warp)-.5);
+          float embroidery=1.-smoothstep(.012,.044+aa*.3,abs(cell.x+cell.y-.43));
+          float thread=embroidery*(1.-smoothstep(.08,.34,aa));
+          diffuseColor.rgb*=1.0+0.035*(weave.x+weave.y);
+          diffuseColor.rgb+=vec3(.014,.012,.017)*thread;`);
       }
       if(hair){
         // Object-space strands stay attached to the crown. Fine detail fades out
