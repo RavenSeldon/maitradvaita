@@ -322,7 +322,10 @@ export function createThirdPerson({ canvas, city, reduced, coarse, onLost, decor
       avatar.rotation.y=Math.PI/2-(here.ra??here.a);
       const stride=previousStep===null?0:Math.max(0,player.step-previousStep);previousStep=player.step;
       const moving=stride>0&&stride<2;
-      hero.update({time,dt:Math.min(dt,.05),riding,speed:riding?Math.abs(here.v)*S:moving?stride/Math.max(dt,.001)*.65:0,step:player.step,onGround:true,reduced});
+      const near=neighborhood.update(walkers,{x:target.x,z:target.z,face:player.car?undefined:avatar.rotation.y},time);
+      const speed=riding?Math.abs(here.v)*S:moving?stride/Math.max(dt,.001)*.65:0;
+      const glance=dance>0||flare>0||state.battle?0:neighborhood.glance;
+      hero.update({time,dt:Math.min(dt,.05),riding,speed,step:player.step,onGround:true,reduced,glance});
       if(!riding&&dance>0&&!reduced)avatar.position.y+=Math.abs(Math.sin(time*9))*.15;
       shadow.position.set(player.x * S, .085, player.y * S); shadow.visible = !player.car;
       aura.position.set(here.x * S, .07, here.y * S); const power = ase / 100;
@@ -338,7 +341,6 @@ export function createThirdPerson({ canvas, city, reduced, coarse, onLost, decor
         m.position.set((c.rx ?? c.x) * S, c.type === 'okada' ? hover : 0, (c.ry ?? c.y) * S); m.rotation.y = -(c.ra ?? c.a);
         m.visible = Math.hypot(c.x - here.x, c.y - here.y) < 1700;
       }
-      const near=neighborhood.update(walkers,{x:target.x,z:target.z},time);
       let far=0;
       for(const w of walkers){
         if(near.has(w))continue;

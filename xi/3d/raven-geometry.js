@@ -52,23 +52,27 @@ function shell(T,rows,sides,sample) {
   for(let j=1;j<sides-1;j++)ix.push(0,j+1,j);
   return surface(T,p,ix);
 }
+// Keep the crop on the occiput through the curve down into the neck.
+function skullDepth(y,d,z,front){
+  const nape=.046*Math.exp(-(((y+.107)/.051)**2));
+  return z+d*front-nape*front*front;
+}
 export function sculptedFace(T,jaw=0){
   return shell(T,skull.length,40,(i,a)=>{
     const [y,w,d,z]=skull[i],x=jawWidth(w,y,jaw)*Math.sin(a);
-    const back=Math.max(0,-Math.cos(a));
-    const nape=.046*Math.exp(-(((y+.107)/.051)**2));
-    return [x,y,Math.cos(a)>0?faceDepth(x,y,jaw):z-d*back-nape*back*back];
+    const front=Math.cos(a);
+    return [x,y,front>0?faceDepth(x,y,jaw):skullDepth(y,d,z,front)];
   });
 }
-export function croppedHair(T){
+export function croppedHair(T,jaw=0){
   const levels=[0,.055,.14,.28,.43,.59,.73,.84,.92,.97,1];
   return shell(T,levels.length,32,(i,a)=>{
     const front=Math.cos(a),t=levels[i];
     const hairline=.021+.104*front-.017*Math.exp(-(((front-.43)/.17)**2))
       -.009*Math.cos(a*5)*Math.max(0,front);
     const y=hairline+(.192-hairline)*t,[,w,d,z]=section(y);
-    const raise=(i===0?.002:.008)*(1-t**6);
-    const x=w*Math.sin(a),depth=front>0?faceDepth(x,y):z+d*front;
+    const raise=(i===0 ? .003 : .008)*(1-t**6);
+    const x=jawWidth(w,y,jaw)*Math.sin(a),depth=front>0?faceDepth(x,y,jaw):skullDepth(y,d,z,front);
     return [x+raise*Math.sin(a),y+.01*t,depth+raise*front];
   });
 }

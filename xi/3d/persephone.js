@@ -907,7 +907,8 @@ function animate(dt) {
     me.face=combat?combatFace:facing.face;me.lean=facing.lean;
   }
   P.rotation.y = me.face;
-  hero.update({ time: clock, dt, heading: me.yaw, speed: me.speed, step: me.step, onGround: me.onGround, vy: me.vy, dash, laserPose, lean: me.lean, reduced, travelBlocked: Boolean(pull || danceOn || danceT > 0), kataWindow: kata.window, kata: kata.active ? { stage: kata.stage, elapsed: kata.elapsed, landed: kataLanded, ...currentKata(kata) } : null });
+  const glance=duel.active()||school?.active?0:neighborhood.glance;
+  hero.update({ time: clock, dt, glance, heading: me.yaw, speed: me.speed, step: me.step, onGround: me.onGround, vy: me.vy, dash, laserPose, lean: me.lean, reduced, travelBlocked: Boolean(pull || danceOn || danceT > 0), kataWindow: kata.window, kata: kata.active ? { stage: kata.stage, elapsed: kata.elapsed, landed: kataLanded, ...currentKata(kata) } : null });
   kataFX.update({ dt });
   cityDetail.update({ time: clock, dt, player: me });
   { const d = moveDir() || { x: Math.sin(me.yaw), z: Math.cos(me.yaw) }, n = Math.hypot(d.x, d.z)||1; stepEffects.update({ dt, player: me, floor: roofAt(me.x,me.z), training: school?.active && school.state.course!=='light' && !school.state.finished && !paused, aim: { x:d.x/n, z:d.z/n }, blocked: blockedAt, reach: (flare>0?19:13)*(me.chainT>0&&me.chain===2?1.35:1) }); }

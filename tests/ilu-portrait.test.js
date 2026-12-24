@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as T from '../xi/vendor/three.min.js';
-import {sculptedFace,faceDepth} from '../xi/3d/raven-geometry.js';
+import {sculptedFace,faceDepth,croppedHair} from '../xi/3d/raven-geometry.js';
 import {cuts,residentGeometry} from '../xi/3d/city-wardrobe.js';
 import {eyePatch} from '../xi/3d/raven-portrait.js';
 
@@ -38,5 +38,18 @@ test('every outfit carries exactly two eye patches on the blink joint and all pi
       }else if(z!==0)assert.equal(skinIndex.getX(i),2);
     }
     assert.ok(eyes[0]>0&&eyes[0]===eyes[1]);
+  }
+});
+
+test('the silver crop clears the rear of the skull down to the nape',()=>{
+  const head=sculptedFace(T),hair=croppedHair(T);
+  const target=new T.Mesh(head,new T.MeshBasicMaterial());
+  const p=hair.attributes.position,point=new T.Vector3(),forward=new T.Vector3(0,0,1);
+  for(let i=0;i<p.count;i++){
+    point.fromBufferAttribute(p,i);
+    if(point.z>-.09||point.y>.08)continue;
+    const ray=new T.Raycaster(point.addScaledVector(forward,-.1),forward);
+    const [hit]=ray.intersectObject(target);
+    assert.ok(hit&&hit.distance>.099);
   }
 });

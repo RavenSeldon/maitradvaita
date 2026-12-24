@@ -8,7 +8,12 @@ for(const engine of [chromium,webkit]) {
   page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
   await page.goto(`${origin}/xi/?lofi`);await page.locator('#begin').tap();
   await page.waitForFunction(()=>__xi.renderer3d?.hero);assert.match(await page.evaluate(()=>__xi.renderer3d.hero.name),/Raven Seldon/);
-  const start=await page.evaluate(()=>({x:__xi.player.x,y:__xi.player.y}));await page.keyboard.down('w');await page.waitForTimeout(350);await page.keyboard.up('w');
+  const start=await page.evaluate(()=>({x:__xi.player.x,y:__xi.player.y}));await page.keyboard.down('w');
+  // On a cold software renderer the first city frame can take longer than
+  // the old 350 ms sleep. Require forward progress before releasing W.
+  try {
+   await page.waitForFunction(y=>__xi.player.y<y-5,start.y,{timeout:20000});
+  } finally { await page.keyboard.up('w'); }
   const end=await page.evaluate(()=>({x:__xi.player.x,y:__xi.player.y}));assert.ok(Math.hypot(end.x-start.x,end.y-start.y)>0);
   await page.screenshot({path:`/tmp/raven-street-${engine.name()}.png`});
   await page.goto(`${origin}/xi/battle/?lofi`);await page.locator('#begin').tap();assert.equal(await page.evaluate(()=>__leto.three),true);assert.match(await page.evaluate(()=>__leto.renderer().hero.name),/Raven Seldon/);

@@ -51,3 +51,20 @@ test('a ghost freezes its own copy of a bent sleeve and does not own the live ge
   sleeve.geometry.addEventListener('dispose',()=>assert.fail('ghost released live geometry'));
   trail.userData.dispose();
 });
+
+test('a glance turns the eyes and head without steering or changing an action pose',()=>{
+  const hero=createHero({THREE:T}),control=createHero({THREE:T});
+  const read=h=>h.root.getObjectByName('head').rotation.y;
+  const pupils=h=>h.root.getObjectByName('amber eyes').material.uniforms.gaze.value;
+  for(const [i,state] of [{},{riding:true},{reduced:true},{speed:8},{onGround:false},
+    {kata:{stage:0,elapsed:.18,windup:.18,active:.12,recovery:.25}}].entries()){
+    hero.update({...state,time:i,glance:.7});control.update({...state,time:i});
+    if(i===0){
+      assert.ok(read(hero)>read(control)&&pupils(hero)>pupils(control));
+    }else{
+      assert.equal(read(hero),read(control));
+      assert.equal(pupils(hero),pupils(control));
+    }
+    assert.deepEqual(hero.root.quaternion.toArray(),control.root.quaternion.toArray());
+  }
+});

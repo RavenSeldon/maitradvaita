@@ -158,7 +158,7 @@ export function residentGeometry(T,index,guard=false){
     if(index!==1)arc(2,[[.083,-.014,0],[.108,-.011,.002],[.119,-.006,0]],.003,trim);
     arc(2,[[.011,-.067,0],[.018,-.066,.002],[.026,-.066,0]],.007,'#441a21');
   }
-  add(2,croppedHair(T),hair,undefined,[h,h,h]);
+  add(2,croppedHair(T,jaw),hair,undefined,[h,h,h]);
   if(alternate&&index===0){
     // Paired coils held by narrow brass bands above the ears.
     for(const s of [-1,1]){

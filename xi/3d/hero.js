@@ -302,7 +302,7 @@ export function createHero({ THREE, scene, flowingTravel = false }) {
       support.thigh.rotation.x-=.05*weight;support.knee.rotation.x+=.1*weight;support.ankle.rotation.x-=.05*weight;
     }
   }
-  function update({ time=0, dt=0, speed=0, step=0, onGround=true, vy=0, dash=null, laserPose=0, lean=0, reduced=false, kata=null, kataWindow=0, travelBlocked=false, riding=false, heading=null }={}) {
+  function update({ time=0, dt=0, speed=0, step=0, onGround=true, vy=0, dash=null, laserPose=0, lean=0, reduced=false, kata=null, kataWindow=0, travelBlocked=false, riding=false, glance=0, heading=null }={}) {
     const reset=previousTime===null||time<previousTime;
     const elapsed=reset?0:clamp(time-previousTime,0,.05),blend=1-Math.exp(-elapsed*12),moving=onGround&&speed>.1;
     previousTime=time;
@@ -498,6 +498,12 @@ export function createHero({ THREE, scene, flowingTravel = false }) {
         hand.rotation.set(-.19,Math.PI,0);
       }
     }
+    // Glances are visual only. Apply after the pose filters so a strike or
+    // step can assume its exact authored orientation on the very next frame.
+    const free=onGround&&!reduced&&!riding&&!travelBlocked&&!dash&&!kata&&kataWindow<=0&&laserPose<=0;
+    const look=free?glance*(1-THREE.MathUtils.smoothstep(speed,2,6)):0;
+    head.rotation.y+=look*.47;
+    head.rotation.x+=Math.abs(look)*.055;
     for(const limb of limbs)limb.update();
     // Hands gather during travel and recoil, then the lead palm opens into
     // contact. Pose follows simulation time, so pause cannot keep curling them.
@@ -510,7 +516,7 @@ export function createHero({ THREE, scene, flowingTravel = false }) {
     capturePose(renderedPose);renderedReady=true;
     const targetLag=dash ? .85 : groundTravel ? pace*.28+momentum.brake*.18+flight.landing*.20 : moving ? pace*.28 : Math.max(0,-vy)*.018;
     coatLag+=(targetLag-coatLag)*(1-Math.exp(-elapsed*7));
-    poseEyes(phase,kata||dash||laserPose>0?1:0,reduced?0:turn);
+    poseEyes(phase,kata||dash||laserPose>0?1:0,reduced?0:turn+look);
     const clothTurn=clothTurnFlow({time,yaw:root.rotation.y+torso.rotation.y,reduced:reduced||!flowingTravel||travelBlocked});
     scarfTail.rotation.y=-clothTurn*.12;
     scarfTail.rotation.x=reduced?0:coatLag*.6+Math.sin(phase*2.2)*.025;

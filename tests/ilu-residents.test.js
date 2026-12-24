@@ -112,3 +112,18 @@ test('partners meet at the knuckles and recover over planted feet',()=>{
     else assert.ok(d>.074&&d<.114,String(d));
   }
 });
+
+test('a passing glance stays on one neighbour, releases and ignores people behind or above',()=>{
+  const pool=createNeighborhood(T,new T.Scene());
+  const me={x:0,y:0,z:0,face:0},a={x:1.4,z:2,a:Math.PI},b={x:-1,z:1,a:Math.PI};
+  pool.update([a],me,0);
+  pool.update([a],me,.1);
+  const gaze=pool.glance;assert.ok(gaze>.2);
+  pool.update([a,b],me,.1);assert.equal(pool.glance,gaze);
+  pool.update([a,b],me,.2);assert.ok(pool.glance>gaze);
+  for(let i=3;i<=23;i++)pool.update([a,b],me,i/10);
+  assert.ok(pool.glance<.001);
+  pool.update([b],{...me,y:4},4);assert.equal(pool.glance,0);
+  pool.update([b],{...me,face:Math.PI},4.1);assert.equal(pool.glance,0);
+  pool.dispose();
+});
