@@ -51,3 +51,25 @@ test('Release follows the same recovery boundary for buttons and buffered input'
     assert.equal(s.releases,enabled?1:0);
   }
 });
+
+import { hallStructure } from '../src/app/dojo-architecture.js';
+test('hall batches preserve rod ends and leave shadows, glass and the fallback skyline independent',()=>{
+  const scene=new T.Scene(),city=new T.Group(),geometries=new Set();
+  scene.add(city);
+  const {box,rod,bake}=hallStructure(T,scene,geometries);
+  const steel=new T.MeshBasicMaterial(),glass=new T.MeshBasicMaterial({transparent:true});
+  const deck=box(16,.06,10,steel,0,0,0);deck.receiveShadow=true;
+  for(let i=0;i<3;i++){
+    rod([i,2,0],[i+1,3,-2],.03,steel);
+    box(2,1,1,glass,i,0,0);
+    city.add(box(1,2,3,steel,i,1,0));
+  }
+  bake(city);bake(scene);
+  assert.equal(city.children.length,1);assert.equal(city.children[0].count,3);
+  assert.equal(scene.children.filter(o=>o.material===glass).length,3);
+  assert.equal(deck.parent,scene);
+  const batch=scene.children.find(o=>o.isInstancedMesh),matrix=new T.Matrix4();
+  assert.equal(batch.count,3);batch.getMatrixAt(1,matrix);
+  for(const [y,end] of [[-.5,[1,2,0]],[.5,[2,3,-2]]])
+    assert.ok(new T.Vector3(0,y,0).applyMatrix4(matrix).distanceTo(new T.Vector3(...end))<1e-6);
+});

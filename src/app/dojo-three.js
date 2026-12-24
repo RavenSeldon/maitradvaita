@@ -1,3 +1,4 @@
+import { hallStructure } from './dojo-architecture.js';
 import { paintMat, sentinel } from './dojo-inlay.js';
 import * as THREE from '../../xi/vendor/three.min.js';
 import { createDojoFighter } from './dojo-rig.js';
@@ -28,8 +29,7 @@ export function createDojoThree(stage, onLost) {
   const neonCyan=light(NEON.cyan),neonMagenta=light(NEON.magenta),neonGold=light(NEON.gold);
   const ice=light('#c7dce6'),violet=light('#b19cbf'),warm=light('#d6a8b9'),red=light('#db6a83');
   function mesh(g,m,x=0,y=0,z=0){geometries.add(g);const o=new THREE.Mesh(g,m);o.position.set(x,y,z);scene.add(o);return o;}
-  const box=(w,h,d,m,x,y,z)=>mesh(new THREE.BoxGeometry(w,h,d),m,x,y,z);
-  function rod(a,b,r,m){const start=new THREE.Vector3(...a),end=new THREE.Vector3(...b),v=end.clone().sub(start);const o=mesh(new THREE.CylinderGeometry(r,r,v.length(),6),m);o.position.copy(start.add(end).multiplyScalar(.5));o.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),v.normalize());return o;}
+  const {box,rod,bake}=hallStructure(THREE,scene,geometries);
   function ring(r,color,x=0,z=0,width=.022){const o=mesh(new THREE.RingGeometry(r-width,r,80),color,x,.025,z);o.rotation.x=-Math.PI/2;return o;}
   scene.add(new THREE.HemisphereLight('#879dcc','#271831',.65));
   const key=new THREE.DirectionalLight('#ffe7d5',3.2);key.position.set(-3,6,7);scene.add(key);
@@ -213,6 +213,7 @@ export function createDojoThree(stage, onLost) {
   }
   const auroraMat=new THREE.MeshBasicMaterial({color:'#854cba',map:glowTexture,transparent:true,opacity:.36,depthWrite:false,blending:THREE.AdditiveBlending});materials.add(auroraMat);
   mesh(new THREE.PlaneGeometry(7.5,5.5),auroraMat,0,3.5,-6.04);
+  bake(proceduralCity);bake(scene);
   const player=createDojoFighter(scene),rival=createDojoFighter(scene,true);
   player.root.scale.setScalar(1.15);rival.root.scale.setScalar(1.15);
   for(const rig of [player,rival])rig.root.traverse(o=>{
@@ -246,7 +247,15 @@ export function createDojoThree(stage, onLost) {
   let cameraLook=null,cameraRound=0;
   const frameHold=createDojoFrameHold(),readContact=createDojoContactReadout(),comboFlow=createComboFlow();
   const xy=(x,y)=>[(x-500)*.018,(y-435)*.022];
-  function resize(){const w=Math.round(stage.clientWidth),portrait=matchMedia('(max-width: 600px), (max-width: 900px) and (min-height: 501px)').matches;const h=Math.round(w*(portrait?.95:.65));if(!w)return;const short=innerHeight<=500&&innerWidth>=600&&innerWidth<=900;const shortPortrait=innerWidth<=600&&innerHeight<=650;const height=short?Math.min(h,innerHeight-190):shortPortrait?Math.min(h,Math.max(200,innerHeight-355)):h;if(w===lastW&&height===lastH)return;lastW=w;lastH=height;renderer.setPixelRatio(Math.min(devicePixelRatio||1,2,Math.sqrt(2400000/(w*height))));renderer.setSize(w,height,false);camera.aspect=w/height;camera.updateProjectionMatrix();if(latest)draw(latest,quietMode,reducedMode);}
+  // Use the actual CSS box, including the laptop height cap and phone rotation.
+  function resize(){
+    const w=element.clientWidth,height=element.clientHeight;
+    if(!w||!height||(w===lastW&&height===lastH))return;
+    lastW=w;lastH=height;
+    renderer.setPixelRatio(Math.min(devicePixelRatio||1,2,Math.sqrt(2400000/(w*height))));
+    renderer.setSize(w,height,false);camera.aspect=w/height;camera.updateProjectionMatrix();
+    if(latest)draw(latest,quietMode,reducedMode);
+  }
   function draw(s,quiet,reducedMotion=quiet){
     if(dead)return;latest=s;quietMode=quiet;reducedMode=reducedMotion;const dt=Math.max(0,Math.min(.1,s.time-lastTime));lastTime=s.time;
     const playerKata=comboFlow(s);
@@ -312,6 +321,6 @@ export function createDojoThree(stage, onLost) {
   }
   function lost(event){event.preventDefault();if(!dead)onLost();}
   element.addEventListener('webglcontextlost',lost);stage.prepend(element);stage.dataset.renderer='3d';
-  const observer=new ResizeObserver(resize);observer.observe(stage);resize();
-  return {draw,destroy(){if(dead)return;dead=true;observer.disconnect();element.removeEventListener('webglcontextlost',lost);scene.traverse(o=>{if(o.isSkinnedMesh)o.skeleton.dispose();if(o.geometry)geometries.add(o.geometry);for(const m of Array.isArray(o.material)?o.material:o.material?[o.material]:[]){materials.add(m);for(const v of Object.values(m))if(v?.isTexture)textures.add(v);}});for(const g of geometries)g.dispose();for(const m of materials)m.dispose();for(const t of textures)t.dispose();key.shadow.map?.dispose();renderer.dispose();renderer.forceContextLoss();element.remove();delete stage.dataset.renderer;delete stage.dataset.skyline;}};
+  const observer=new ResizeObserver(resize);observer.observe(element);resize();
+  return {draw,destroy(){if(dead)return;dead=true;observer.disconnect();element.removeEventListener('webglcontextlost',lost);scene.traverse(o=>{if(o.isInstancedMesh)o.dispose();if(o.isSkinnedMesh)o.skeleton.dispose();if(o.geometry)geometries.add(o.geometry);for(const m of Array.isArray(o.material)?o.material:o.material?[o.material]:[]){materials.add(m);for(const v of Object.values(m))if(v?.isTexture)textures.add(v);}});for(const g of geometries)g.dispose();for(const m of materials)m.dispose();for(const t of textures)t.dispose();key.shadow.map?.dispose();renderer.dispose();renderer.forceContextLoss();element.remove();delete stage.dataset.renderer;delete stage.dataset.skyline;}};
 }

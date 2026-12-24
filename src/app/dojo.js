@@ -42,6 +42,7 @@ export function dojoPage(visible, id) {
           <div class="dojo-reach" aria-hidden="true"><i></i></div>
           <div class="dojo-reach-key"><span>Strike · 108</span><span>Release · 180</span></div>
           <p data-range-tip></p>
+          <div class="dojo-release-cost"><b>Stillpoint Release</b> · 3 perfect guards<br>3 damage · 30 breath · 0.65s exposed<br>A miss still spends the charge and breath.</div>
         </section>
         <fieldset class="dojo-vows"><legend class="sr-only">Choose a vow</legend>${VOWS.map((v,i)=>`<label class="dojo-vow"><input type="radio" name="dojo-vow" value="${v.id}" ${i===0?'checked':''}><span><strong>${v.name}</strong><em>${v.line}</em><small class="dojo-gain">↑ ${v.gain}</small><small>↓ ${v.cost}</small></span></label>`).join('')}</fieldset>
         <label class="dojo-pace">Your pace<select data-dojo-pace><option value="live">Live bout</option><option value="step">One beat at a time</option></select></label>

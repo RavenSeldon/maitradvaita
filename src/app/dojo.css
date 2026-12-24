@@ -332,3 +332,40 @@ body.dojo-active:has(.dojo[data-phase=playing]) .dojo-page,body.dojo-active:has(
  .dojo-reach-key {display:flex; gap:16px; margin-top:9px; font:10px/1.5 var(--hud); color:#8bd9cb}
  .dojo-reach-key span+span {color:#e3ac66}
 }
+
+/* Keep the full move set in reach while the camera fits both silhouettes. */
+@media(min-width:901px) {
+ .dojo:is([data-phase=playing],[data-phase=paused]) .dojo-floor {
+   display:grid; grid-template-columns:minmax(0,1fr) clamp(96px,10vw,150px);
+   column-gap:8px; align-items:center;
+ }
+ .dojo:is([data-phase=playing],[data-phase=paused]) .dojo-floor>* { grid-column:1/-1; min-width:0 }
+ .dojo-release-cost { margin-top:12px; color:#b8b3bf; font:12px/1.55 var(--sans,sans-serif) }
+ .dojo-release-cost b { color:#eaca94; font-weight:500 }
+ .dojo-floor .dojo-actions kbd,.dojo-floor .dojo-release kbd {
+   width:fit-content; padding:1px 5px; margin:4px auto; color:inherit;
+   font:10px/1.25 var(--hud); border:1px solid currentColor; opacity:.85;
+ }
+ .dojo-floor .dojo-actions [data-move-hint] { font-size:9px; opacity:1 }
+ .dojo-floor .dojo-hud small,.dojo-floor .dojo-cue>small { font-size:11px }
+ .dojo-floor .dojo-lineup>span { font-size:11px }
+ .dojo-floor .dojo-lineup small { font-size:9px; color:#bcb0bf }
+ .dojo-floor .dojo-lineup>span[data-active=true] small { color:#ffd497 }
+ .dojo-floor .dojo-corner { display:none }
+ .dojo:is([data-phase=playing],[data-phase=paused]) .dojo-hud { padding:7px 4px }
+ .dojo:is([data-phase=playing],[data-phase=paused]) .dojo-lineup { margin:0 0 6px }
+ .dojo:is([data-phase=playing],[data-phase=paused]) .dojo-lineup>span { padding:7px 8px }
+ .dojo:is([data-phase=playing],[data-phase=paused]) .dojo-lineup small { display:inline; margin-left:8px }
+ .dojo:is([data-phase=playing],[data-phase=paused]) .dojo-webgl { max-height:max(225px,calc(100svh - 326px)) }
+ .dojo:is([data-phase=playing],[data-phase=paused]) .dojo-controls { grid-column:1; grid-row:5; padding-top:8px }
+ .dojo:is([data-phase=playing],[data-phase=paused]) .dojo-release {
+   grid-column:2; grid-row:5; margin:8px 0 0; flex-direction:column; gap:4px;
+   padding:5px; border:1px solid #ad855855; border-radius:3px;
+ }
+ .dojo:is([data-phase=playing],[data-phase=paused]) .dojo-release :is(strong,small) { display:none }
+ .dojo:is([data-phase=playing],[data-phase=paused]) .dojo-charge { font-size:13px; margin:0 }
+ .dojo:is([data-phase=playing],[data-phase=paused]) .dojo-release button { width:100%; min-width:0; font-size:11px; padding:6px 2px }
+ .dojo:is([data-phase=playing],[data-phase=paused]) .dojo-transport { grid-row:6; margin-top:6px }
+ .dojo:is([data-phase=playing],[data-phase=paused]) .dojo-actions button { padding-inline:2px; min-width:0 }
+ .dojo:is([data-phase=playing],[data-phase=paused]) .dojo-actions [data-move-hint] { white-space:normal }
+}
