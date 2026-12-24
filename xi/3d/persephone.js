@@ -34,6 +34,9 @@ import { createHero } from './hero.js';
 import { createCityDetail } from './city-detail.js';
 import { mountStepSchool } from './step-school.js';
 import { createStepEffects } from './step-effects.js';
+import { createNeighborhood } from './neighborhood.js';
+import { createResident } from './residents.js';
+import { residentGeometry } from './city-wardrobe.js';
 import { createDojoFloor, createRoofSparrer } from './dojo-floor.js';
 import { createDojoSanctuary, createStairGate } from './crystal-dojo.js';
 import { freshKata, beginKata, advanceKata, currentKata, kataHits, KATA_MOVES } from './light-kata-state.js';
@@ -268,12 +271,20 @@ redLine.userData.t = -9; scene.add(redLine);
 // ── Walkers and traffic, instanced.
 const WALK_N = coarse ? 50 : 80, CAR_N = coarse ? 22 : 34;
 const streetLife = createStreetLife({ THREE, scene, carCount: CAR_N, walkerCount: WALK_N });
+const neighborhood=createNeighborhood(THREE,scene,{coarse,reduced});
+let farWalkers=WALK_N;
 const walkers = [];
 const walkable = (x, z) => { const tx = Math.floor(x / U), tz = Math.floor(z / U); if (tx < 0 || tz < 0 || tx >= N || tz >= N) return false; const t = city.tiles[tz * N + tx]; return t === T.WALK || t === T.PLAZA || t === T.PARK; };
 function placeWalker(w, near) {
   for (let k = 0; k < 60; k++) { const x = near ? near.x + (Math.random() - .5) * 140 : Math.random() * WORLD, z = near ? near.z + (Math.random() - .5) * 140 : Math.random() * WORLD; if (walkable(x, z)) { w.x = x; w.z = z; w.a = Math.floor(Math.random() * 4) * Math.PI / 2; w.s = 1.2 + Math.random() * 1.2; w.dance = 0; return; } }
 }
 for (let i = 0; i < WALK_N; i++) { const w = {}; placeWalker(w); walkers.push(w); }
+
+// Keep the first block inhabited, then let the ordinary sidewalk logic take over.
+[[-52,-76,0],[52,-113,0],[-72,-33,Math.PI]].forEach(([dx,dz,a],i)=>{
+  const x=(city.spawn.x+dx)*S,z=(city.spawn.y+dz)*S;
+  if(walkable(x,z))Object.assign(walkers[i],{x,z,a,s:1.35+i*.12});
+});
 
 const lights = new Float32Array(CAR_N * 4 * 3), lightCol = new Float32Array(CAR_N * 4 * 3);
 const lightGeo = new THREE.BufferGeometry(); lightGeo.setAttribute('position', new THREE.BufferAttribute(lights, 3)); lightGeo.setAttribute('color', new THREE.BufferAttribute(lightCol, 3));
@@ -286,7 +297,13 @@ function placeCar(c, near) {
   const along = near ? clamp((c.axis === 'x' ? near.x : near.z) + (Math.random() - .5) * 220, 8, WORLD - 8) : 8 + Math.random() * (WORLD - 16);
   const lane = laneFor(c.k, c.axis, c.dir); c.x = c.axis === 'x' ? along : lane; c.z = c.axis === 'x' ? lane : along; c.v = 10 + Math.random() * 8;
 }
-for (let i = 0; i < CAR_N; i++) { const car = { danfo: i % 4 === 0 }; placeCar(car); cars.push(car); }
+for (let i = 0; i < CAR_N; i++) {
+  const car = { danfo: i % 4 === 0 };
+  placeCar(car);
+  // Keep the initial view of Raven clear, including the lane behind the camera.
+  if(Math.hypot(car.x-city.spawn.x*S,car.z-city.spawn.y*S)<14)car[car.axis]+=24;
+  cars.push(car);
+}
 
 // Rain: short streaks around the camera.
 const RAIN_N = reduced ? 0 : coarse ? 500 : 900, rainPos = new Float32Array(RAIN_N * 6);
@@ -806,13 +823,19 @@ function take(o) {
   card.classList.add('on'); setTimeout(() => card.classList.remove('on'), 6000);
 }
 function stepWalkers(dt) {
-  walkers.forEach((w, i) => {
+  for(const w of walkers){
     if (Math.hypot(w.x - me.x, w.z - me.z) > 150) placeWalker(w, { x: me.x, z: me.z });
     if (w.dance > 0) { w.dance -= dt; }
     else { const nx = w.x + Math.sin(w.a) * w.s * dt, nz = w.z + Math.cos(w.a) * w.s * dt; if (walkable(nx, nz) && Math.random() > dt * .15) { w.x = nx; w.z = nz; } else w.a += (Math.random() < .5 ? 1 : -1) * Math.PI / 2; }
-    const hop = w.dance > 0 ? Math.abs(Math.sin(clock * 12 + i)) * .6 : 0;
-    streetLife.walker(i, { x: w.x, z: w.z, yaw: w.dance > 0 ? clock * 8 + i : w.a, phase: clock * w.s * 4 + i, hop, still: reduced });
-  });
+  }
+  const near=neighborhood.update(walkers,me,clock);
+  farWalkers=0;
+  for(const w of walkers){
+    if(near.has(w))continue;
+    const id=neighborhood.identity(w),dancing=!reduced&&w.dance>0;
+    streetLife.walker(farWalkers++,{id,x:w.x,z:w.z,yaw:dancing?clock*8+id:w.a,
+      phase:clock*w.s*4+id,hop:dancing?Math.abs(Math.sin(clock*12+id))*.13:0,still:reduced});
+  }
 
 }
 function stepCars(dt) {
@@ -832,7 +855,7 @@ function stepCars(dt) {
     const fx = Math.sin(yaw), fz = Math.cos(yaw), rx = Math.cos(yaw), rz = -Math.sin(yaw), L = c.danfo ? 2.36 : 2.04;
     [[1, 1], [1, -1], [-1, 1], [-1, -1]].forEach(([f, side], j) => { const o = (i * 4 + j) * 3; lights[o] = c.x + fx * L * f + rx * .6 * side; lights[o + 1] = .7; lights[o + 2] = c.z + fz * L * f + rz * .6 * side; lightCol.set(f > 0 ? warm : red, o); });
   });
-  streetLife.commit(); lightGeo.attributes.position.needsUpdate = true; lightGeo.attributes.color.needsUpdate = true;
+  streetLife.commit(farWalkers); lightGeo.attributes.position.needsUpdate = true; lightGeo.attributes.color.needsUpdate = true;
 }
 
 // ── Drawing.
@@ -904,10 +927,26 @@ function animate(dt) {
   { const age = clock - redLine.userData.t; const life = redBoost ? 2.4 : 1.4; redLine.material.opacity = age < life ? (1 - age / life) * (redBoost ? 1 : .9) : 0; }
   ade.userData.halo.rotation.z += decorationDt * .4; ade.userData.beam.material.opacity = (held.size === 13 ? .32 : .16) + Math.sin(clock * 1.3) * .03;
   dojo.userData.ember.rotation.z = phase * .9; dojo.userData.mint.rotation.z = phase * .9;
-  dojo.userData.fighters.forEach((f, i) => {
-    const a = phase * .7 + i * Math.PI;
-    f.position.set(Math.cos(a) * 2.2, reduced ? 0 : Math.abs(Math.sin(phase * 3 + i)) * .12, Math.sin(a) * 2.2);
-    f.rotation.y = Math.atan2(-f.position.x, -f.position.z);
+  const onCourt=Math.hypot(me.x-dojo.position.x,me.y-dojo.position.y,me.z-dojo.position.z)<28;
+  if(onCourt&&!dojo.userData.students){
+    dojo.userData.students=[0,1].map(i=>{
+      const student=createResident(THREE,i,residentGeometry(THREE,i,true),neighborhood.material);
+      dojo.add(student.mesh);
+      return student;
+    });
+  }
+  dojo.userData.fighters.forEach((f,i)=>{
+    const student=dojo.userData.students?.[i],side=i?1:-1;
+    f.visible=!onCourt;
+    if(student)student.mesh.visible=onCourt;
+    const body=onCourt?student.mesh:f;
+    body.position.set(side*.72,0,0);
+    body.rotation.y=-side*Math.PI/2+.18;
+    if(onCourt){
+      // Each partner answers the other after a short recovery in guard.
+      const reach=Math.max(0,Math.sin(phase*2.55+i*Math.PI))**8;
+      student.pose({time:phase,seed:i,guard:1,reach,still:reduced});
+    }
   });
   towerMat.uniforms.time.value = clock;
   duel.animate(dt, clock);
@@ -979,7 +1018,7 @@ cam.yaw = 0; me.yaw = Math.PI; cam.pitch = .22; animate(0.016); camera.position.
 $('#controls-hint').textContent = coarse ? 'Left thumb: run. Right thumb: look. JUMP twice to step on the sky. STEP: flash step. 赤光: red light (40 Àṣẹ). Full Àṣẹ: JUMP in the air to flare.' : 'WASD run · drag to look · Space jump, again to sky-step · Shift sprint · Q flash step · R red light · F cast · 1–3 art · G flare · Esc pause';
 renderHud();
 $('#begin-school').disabled = false; $('#begin').disabled = false; $('#begin').removeAttribute('aria-busy'); $('#begin').textContent = held.size ? `Run back in (${held.size}/13 held)` : 'Run in';
-window.__p = { toggleDance, get discoLevel() { return discoLevel; }, oracleAt, get mischiefT() { return mischiefT; }, flashStep, gangAt, get tideT() { return tideT; }, tides, setAse: v => { progress.ase = v; renderHud(); }, notTwoLight: () => { if (notTwoNow()) { notTwoLight(); return true; } return false; }, get notTwoReady() { return notTwoNow(); }, get danceT() { return danceT; }, orcaSky, get midnight() { return midnight; }, blueLight: () => { const t = blueTarget(); if (t) blueLight(t); return t; }, get stillFor() { return stillFor; }, get pull() { return pull; }, baal, baalRoof, lanternRow, get baalState() { return baalState; }, baalSpot, get kata() { return { ...kata }; }, lightStrike, get kataContacts() { return kataContacts; }, get kataMastered() { return kataMastered; }, school, hero, inspect: () => ({ hero: hero.inspect(), calls: renderer.info.render.calls, triangles: renderer.info.render.triangles, streetLifeCalls: streetLife.drawCalls, cameraDistance: camera.position.distanceTo(target), cameraYaw: Math.atan2(camera.position.x-target.x,camera.position.z-target.z), post: post.enabled }), awning, duel, fireLaser, projectiles, castArt, lanterns, me, cam, city, jump, flashStep, redLight, flareUp, begin, set ase(v) { progress.ase = v; renderHud(); }, get ase() { return progress.ase; }, held, togglePause, threadObjs, take };
+window.__p = { toggleDance, get discoLevel() { return discoLevel; }, oracleAt, get mischiefT() { return mischiefT; }, flashStep, gangAt, get tideT() { return tideT; }, tides, setAse: v => { progress.ase = v; renderHud(); }, notTwoLight: () => { if (notTwoNow()) { notTwoLight(); return true; } return false; }, get notTwoReady() { return notTwoNow(); }, get danceT() { return danceT; }, orcaSky, get midnight() { return midnight; }, blueLight: () => { const t = blueTarget(); if (t) blueLight(t); return t; }, get stillFor() { return stillFor; }, get pull() { return pull; }, baal, baalRoof, lanternRow, get baalState() { return baalState; }, baalSpot, get kata() { return { ...kata }; }, lightStrike, get kataContacts() { return kataContacts; }, get kataMastered() { return kataMastered; }, school, hero, inspect: () => ({ residents: neighborhood.count, students: dojo.userData.students?.filter(s=>s.mesh.visible).length||0, hero: hero.inspect(), calls: renderer.info.render.calls, triangles: renderer.info.render.triangles, streetLifeCalls: streetLife.drawCalls, cameraDistance: camera.position.distanceTo(target), cameraYaw: Math.atan2(camera.position.x-target.x,camera.position.z-target.z), post: post.enabled }), awning, duel, fireLaser, projectiles, castArt, lanterns, me, cam, city, jump, flashStep, redLight, flareUp, begin, set ase(v) { progress.ase = v; renderHud(); }, get ase() { return progress.ase; }, held, togglePause, threadObjs, take };
 
 progress.subscribe(() => { for (const o of threadObjs) o.grp.visible = !held.has(o.t.id); renderHud(); });
 

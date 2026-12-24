@@ -9,6 +9,12 @@ export const cuts=[
   {name:'Ivory',cloth:'#efe0bf',lining:'#234648',trouser:'#193338',trim:'#c08438',skin:'#683c2f',hair:'#dfc9ad',glint:'#62e9df',width:1.06,height:1.08},
   {name:'Indigo',cloth:'#163759',lining:'#168183',trouser:'#1b2134',trim:'#ffcd77',skin:'#aa6344',hair:'#151320',glint:'#80ffd6',width:1,height:.98}
 ];
+// Alternate dye lots, hair and fittings share the same three patterns.
+cuts.push(
+  {...cuts[0],name:'Marigold',cloth:'#a65318',lining:'#411f37',skin:'#643326',hair:'#171326',trim:'#ffe5a1',width:1.01,height:.95},
+  {...cuts[1],name:'Night market',cloth:'#30253f',lining:'#c26734',hair:'#24142a',skin:'#96503c',trim:'#efa763',width:1.08,height:1},
+  {...cuts[2],name:'Verdigris',cloth:'#174d47',lining:'#a2bd89',skin:'#603428',hair:'#693448',glint:'#ffe394',width:.95,height:1.06}
+);
 export const joints=[
   ['pelvis',-1,0,.892,0],['chest',0,0,.105,0],['head',1,0,.55,.01],['eyes',2,0,.006,0],
   ...[-1,1].flatMap((s,i)=>[
@@ -19,6 +25,8 @@ export const joints=[
 const ink='#130f1e',boot='#191925';
 export function residentGeometry(T,index,guard=false){
   const dye=cuts[index],{cloth,lining,trim,skin,hair,glint}=dye;
+  const alternate=index>=3;
+  index%=3;
   const points=[],colors=[],indices=[],bones=[],weights=[],pigment=new T.Color();
   const origins=[];
   for(const [,parent,x,y,z] of joints)origins.push(new T.Vector3(x,y,z).add(origins[parent]||new T.Vector3()));
@@ -153,7 +161,13 @@ export function residentGeometry(T,index,guard=false){
   ribbon(2,[[-.048,-.101,0],[-.015,-.104,.002],[.01,-.105,.002],[.032,-.102,.0015],[.049,-.099,0]],.005,ink);
   ribbon(2,[[-.02,-.113,0],[.002,-.114,.0016],[.014,-.113,0]],.005,'#e38d79');
   add(2,croppedHair(T),hair,undefined,[h,h,h]);
-  if(index===0){
+  if(alternate&&index===0){
+    // Paired coils held by narrow brass bands above the ears.
+    for(const s of [-1,1]){
+      oval(2,hair,[s*.097,.093,-.052],[.065,.072,.073]);
+      ring(2,trim,[s*.095,.093,-.052],.071,.003,[0,.9*s,.33]);
+    }
+  }else if(index===0){
     oval(2,hair,[0,.142,-.071],[.09,.081,.089]);
     ring(2,trim,[0,.115,-.066],.084,.005,[1.32,0,0]);
     for(let j=-3;j<=3;j++){
@@ -165,8 +179,10 @@ export function residentGeometry(T,index,guard=false){
       const k=j/3;
       line(2,[[.082*k,.081-.017*k*k,.066-.024*k*k],[.076*k-.022,.143-.035*k*k,.081],[.073*k+.017,.152-.03*k*k,-.023],[.072*k,.08,-.075]],.023,j%2?'#b59d80':hair);
     }
+    if(!alternate){
     for(const s of [-1,1])ring(2,trim,[s*.047,.007,.103],.034,.0026,[0,s*.25,0]);
     line(2,[[-.014,.012,.11],[0,.016,.112],[.014,.012,.11]],.0025,trim);
+    }
   }else{
     for(let j=-5;j<=5;j++){
       const a=j*.31,x=.12*Math.sin(a),z=-.11*Math.cos(a);

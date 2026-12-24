@@ -69,9 +69,9 @@ export function createStreetLife({ THREE, scene, carCount, walkerCount }) {
       part(shadows,i,0,.018,0,2.2,4.4*l,1,-Math.PI/2);
     },
     walker(i,w) {
-      crowd.walk(i,w.x,w.z,w.yaw,w.phase,w.hop,w.still);
+      crowd.walk(i,w.x,w.z,w.yaw,w.phase,w.hop,w.still,w.id);
     },
-    commit() {crowd.commit();root.children.forEach(m=>{m.instanceMatrix.needsUpdate=true;});},
+    commit(visible=walkerCount) {crowd.commit(visible);root.children.forEach(m=>{m.instanceMatrix.needsUpdate=true;});},
     get drawCalls(){return root.children.length+crowd.drawCalls;},
   };
 }

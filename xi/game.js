@@ -125,6 +125,11 @@ function spawnTraffic(n) {
 }
 spawnTraffic(coarse ? 22 : 30);
 for (let i = 0; i < (coarse ? 46 : 64); i++) spawnWalker();
+// The two pavements at the arrival crossing carry opposing foot traffic.
+[[-52,-116,1,30],[52,-161,1,34],[-71,-42,-1,29],[70,-201,1,27]].forEach(([dx,dy,dir,s],i)=>{
+  const x=city.spawn.x+dx,y=city.spawn.y+dy;
+  if(walkers[i]&&!blocked(city,x,y,5))Object.assign(walkers[i],{x,y,a:dir*Math.PI/2,s,turnT:7});
+});
 function spawnWalker(near) {
   for (let tries = 0; tries < 40; tries++) {
     const tx = Math.floor(Math.random() * N), ty = Math.floor(Math.random() * N), t = city.tiles[ty * N + tx];

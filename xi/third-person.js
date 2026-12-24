@@ -1,3 +1,4 @@
+import { createNeighborhood } from './3d/neighborhood.js';
 import { createCrowd } from './3d/crowd.js';
 import { createCrystalMaterials, createWetAsphaltMaps } from './3d/crystal-materials.js';
 import { createStreetSurfaces, createNightSigns, createStreetBanners } from './street-surfaces.js';
@@ -259,6 +260,8 @@ export function createThirdPerson({ canvas, city, reduced, coarse, onLost, decor
     return group;
   }
   const crowd=createCrowd(THREE,scene,100);
+  const neighborhood=createNeighborhood(THREE,scene,{coarse,reduced,streetScale:S,
+    floor:w=>city.tiles[Math.floor(w.y/TILE)*N+Math.floor(w.x/TILE)]===T.ROAD?0:.065});
   const droneMeshes = new Map();
   const markers = [];
   function label(text, color = '#ffb7c2', drawing) {
@@ -340,12 +343,15 @@ export function createThirdPerson({ canvas, city, reduced, coarse, onLost, decor
         m.position.set((c.rx ?? c.x) * S, c.type === 'okada' ? .12 + Math.sin(t * 3) * .04 : 0, (c.ry ?? c.y) * S); m.rotation.y = -(c.ra ?? c.a);
         m.visible = Math.hypot(c.x - here.x, c.y - here.y) < 1700;
       }
-      const visible=Math.min(walkers.length,100);
-      for(let i=0;i<visible;i++){
-        const w=walkers[i],hop=w.dance>0?Math.abs(Math.sin(t*8))*.13:0;
-        crowd.walk(i,w.x*S,w.y*S,Math.PI/2-w.a,t*w.s*S*4+i,hop,reduced);
+      const near=neighborhood.update(walkers,{x:target.x,z:target.z},time);
+      let far=0;
+      for(const w of walkers){
+        if(near.has(w))continue;
+        if(far>=100)break;
+        const id=neighborhood.identity(w),hop=w.dance>0?Math.abs(Math.sin(t*8))*.13:0;
+        crowd.walk(far++,w.x*S,w.y*S,Math.PI/2-w.a,t*w.s*S*4+id,hop,reduced,id);
       }
-      crowd.commit(visible);
+      crowd.commit(far);
       for (const [d, m] of droneMeshes) if (!drones.includes(d)) { m.geometry.dispose(); scene.remove(m); droneMeshes.delete(d); }
       for (const d of drones) {
         let m = droneMeshes.get(d); if (!m) { m = new THREE.Mesh(new THREE.OctahedronGeometry(.6), red); scene.add(m); droneMeshes.set(d, m); }
@@ -371,7 +377,7 @@ export function createThirdPerson({ canvas, city, reduced, coarse, onLost, decor
       decoration?.render(state.battle);
       post.render();
     },
-    inspect: () => ({ hero: hero.inspect(), post: post.enabled, yaw, pitch, distance, camera: camera.position.toArray(), calls: renderer.info.render.calls, triangles: renderer.info.render.triangles, geometries: renderer.info.memory.geometries }),
-    dispose() { reflections.mesh.dispose(); post.dispose(); surfaces.dispose(); reflection.dispose(); canvas.removeEventListener('webglcontextlost', lost); const gs = new Set(), ms = new Set(), ts = new Set(); scene.traverse(o => { if (o.geometry) gs.add(o.geometry); if (o.material) for (const m of Array.isArray(o.material) ? o.material : [o.material]) { ms.add(m); if (m.map) ts.add(m.map); if (m.gradientMap) ts.add(m.gradientMap); } }); Object.values(artGeometries).forEach(g => gs.add(g)); Object.values(artMaterials).forEach(m => ms.add(m)); gs.forEach(g => g.dispose()); ms.forEach(m => m.dispose()); ts.forEach(t => t.dispose()); renderer.dispose(); }
+    inspect: () => ({ residents: neighborhood.count, hero: hero.inspect(), post: post.enabled, yaw, pitch, distance, camera: camera.position.toArray(), calls: renderer.info.render.calls, triangles: renderer.info.render.triangles, geometries: renderer.info.memory.geometries }),
+    dispose() { neighborhood.dispose(); reflections.mesh.dispose(); post.dispose(); surfaces.dispose(); reflection.dispose(); canvas.removeEventListener('webglcontextlost', lost); const gs = new Set(), ms = new Set(), ts = new Set(); scene.traverse(o => { if (o.geometry) gs.add(o.geometry); if (o.material) for (const m of Array.isArray(o.material) ? o.material : [o.material]) { ms.add(m); if (m.map) ts.add(m.map); if (m.gradientMap) ts.add(m.gradientMap); } }); Object.values(artGeometries).forEach(g => gs.add(g)); Object.values(artMaterials).forEach(m => ms.add(m)); gs.forEach(g => g.dispose()); ms.forEach(m => m.dispose()); ts.forEach(t => t.dispose()); renderer.dispose(); }
   };
 }

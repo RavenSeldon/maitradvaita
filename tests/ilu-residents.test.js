@@ -54,3 +54,41 @@ test('blink, gaze and celebration stop under reduced motion',()=>{
   pose({still:true,time:9,distance:.8,look:.5,dance:1,seed:4});
   assert.deepEqual(capture(),base);
 });
+
+import {createNeighborhood} from '../xi/3d/neighborhood.js';
+import {createStreetLife} from '../xi/3d/street-life.js';
+
+test('two city scales preserve identity, bound detail and release pooled skeletons',()=>{
+  for(const coarse of [true,false]){
+    const scene=new T.Scene(),size=coarse?4:6;
+    const pool=createNeighborhood(T,scene,{coarse,streetScale:coarse?.05:0});
+    const pedestrians=Array.from({length:9},(_,i)=>({x:i*(coarse?20:1),y:0,z:0,a:0}));
+    const me={x:0,z:0};
+    const visible=()=>scene.children.filter(m=>m.isSkinnedMesh&&m.visible);
+    const near=pool.update(pedestrians,me,0);
+    assert.equal(near.size,size);
+    assert.equal(visible().length,size);
+    const first=visible()[0].geometry;
+    const id=pool.identity(pedestrians[0]);
+    me.x=8;pool.update(pedestrians,me,.05);
+    assert.ok(!near.has(pedestrians[0]));
+    me.x=0;pool.update(pedestrians.reverse(),me,.1);
+    assert.equal(visible()[0].geometry,first);
+    assert.equal(pool.identity(pedestrians.at(-1)),id);
+    me.y=30;pool.update(pedestrians,me,.2);
+    assert.equal(visible().length,0);
+    pool.dispose();assert.equal(scene.children.length,0);
+  }
+});
+
+test('distant commuters keep their colours as foreground people leave the batch',()=>{
+  const scene=new T.Scene(),life=createStreetLife({THREE:T,scene,carCount:1,walkerCount:3});
+  const coat=scene.getObjectByName('high-collared jackets'),sample=new T.Color();
+  const w={x:2,z:0,yaw:0,phase:0,id:4};
+  life.walker(2,w);life.commit();coat.getColorAt(2,sample);
+  life.walker(0,w);life.commit(1);
+  assert.equal(coat.count,1);
+  const now=new T.Color();coat.getColorAt(0,now);
+  assert.equal(sample.getHex(),now.getHex());
+  assert.equal(now.getHex(),new T.Color(cuts[4].cloth).getHex());
+});

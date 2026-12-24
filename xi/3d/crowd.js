@@ -1,3 +1,4 @@
+import {cuts} from './city-wardrobe.js';
 // A shared pedestrian rig for both scales of ÌLÚ. Each section describes
 // [height, width radius, depth radius, forward offset, pigment]. One material,
 // six instanced draws regardless of crowd size. All distances are in metres.
@@ -50,17 +51,20 @@ export function createCrowd(T, scene, capacity) {
     [-.89,.054,.054,0,hem],[-.85,.055,.055],[-.28,.069,.07],[.01,.064,.065],[.13,.036,.037]]],4);
   const shoes=batch('walking shoes',[[[-.085,.072,.138,.05,hem],[-.058,.074,.141,.053,hem],
     [-.035,.072,.131,.045,slate],[.006,.063,.092,.014,ink],[.069,.056,.06,0,ink]]],2);
-  const coats=['#c9884d','#398996','#845280','#435577','#d24647','#7d8b6a'];
-  const skin=['#a36a49','#6d4133','#c18862','#97593c','#754531'];
-  const cut=['#171422','#321f2a','#27202e','#ab8b65'];
-  const color=new T.Color();
-  for(let i=0;i<capacity;i++){
-    jackets.setColorAt(i,color.set(coats[i%coats.length]));
+  const color=new T.Color(),outfits=new Int8Array(capacity).fill(-1);
+  function dress(i,id){
+    const index=id%cuts.length;
+    if(outfits[i]===index)return;
+    outfits[i]=index;
+    const dye=cuts[index];
+    jackets.setColorAt(i,color.set(dye.cloth));
     for(let k=0;k<4;k++)arms.setColorAt(4*i+k,color);
-    heads.setColorAt(i,color.set(skin[i%skin.length]));
-    hair.setColorAt(i,color.set(cut[i%cut.length]));
-    for(let k=0;k<4;k++)legs.setColorAt(4*i+k,color.set(k%2?'#222237':'#292a40'));
+    heads.setColorAt(i,color.set(dye.skin));
+    hair.setColorAt(i,color.set(dye.hair));
+    for(let k=0;k<4;k++)legs.setColorAt(4*i+k,color.set(dye.trouser));
+    for(const m of [jackets,heads,hair,arms,legs])m.instanceColor.needsUpdate=true;
   }
+  for(let i=0;i<capacity;i++)dress(i,i);
   const origin=new T.Matrix4(),joint=new T.Matrix4(),result=new T.Matrix4();
   function set(m,index,x,y,z,w,h,d,angle=0){
     joint.makeRotationX(angle);
@@ -68,13 +72,14 @@ export function createCrowd(T, scene, capacity) {
     e[0]*=w;e[5]*=h;e[6]*=h;e[9]*=d;e[10]*=d;
     joint.setPosition(x,y,z);m.setMatrixAt(index,result.multiplyMatrices(origin,joint));
   }
-  function walk(i,x,z,yaw,phase,hop=0,still=false){
+  function walk(i,x,z,yaw,phase,hop=0,still=false,id=i){
+    dress(i,id);
     origin.makeRotationY(yaw);origin.setPosition(x,hop,z);
-    const width=.91+.065*(i%4),height=.94+.04*(i%5);
+    const {width,height}=cuts[id%cuts.length];
     const swing=still?0:Math.sin(phase),hip=.881-.03*swing*swing;
     set(jackets,i,0,hip,0,width,height,1);
     set(heads,i,0,hip,0,1,height,1);
-    set(hair,i,0,hip+.768*height,0,1,.78+.29*(i%3),1);
+    set(hair,i,0,hip+.768*height,0,1,id%3===0?1.45:1,1);
     for(let k=0;k<2;k++){
       const side=k?1:-1,b=4*i+2*k,stride=swing*side,footZ=.242*stride;
       const footY=.085+(still?0:.093*Math.max(0,Math.cos(phase)*side));
