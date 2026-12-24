@@ -1,8 +1,8 @@
 // Local palm space. +Y follows the forearm into the middle finger, +Z faces
 // the palm. Each digit has continuous skin across the phalanges. Shape keys
 // are baked at construction so a held pose never rebuilds vertices.
-const slices=8;
-function loft(T,points,widths,positions,indices){
+function loft(T,points,widths,positions,indices,fine){
+  const slices=fine?12:8;
   const start=positions.length/3,n=points.length;
   let across=new T.Vector3(1,0,0);
   for(let i=0;i<n;i++){
@@ -26,16 +26,16 @@ function loft(T,points,widths,positions,indices){
     indices.push(start,start+j+1,start+j,end,end+j,end+j+1);
   }
 }
-function fingers(T,side,grip,positions,indices){
+function fingers(T,side,grip,positions,indices,fine){
   for(let i=0;i<4;i++){
     const len=[.076,.083,.077,.062][i],width=[.0112,.0116,.0106,.0094][i];
     const curl=T.MathUtils.smoothstep(grip+(i-1.5)*.15*grip*(1-grip),0,1);
-    const spread=side*(1.5-i)*.066*(1-curl);
+    const spread=side*(1.5-i)*(fine?.133:.066)*(1-curl);
     const x=side*[.033,.0105,-.0115,-.032][i],y=[.044,.046,.044,.040][i];
     const base=new T.Vector3(x,y,-.002);
     const points=[new T.Vector3(x*.93,y-.014,-.002),base];
     // The index leads the punching plane. Flexion increases towards the little finger.
-    const bend=.11+i*.06+(1.23-i*.042)*curl;
+    const bend=(fine?.065+i*.071:.11+i*.06)+(1.23-i*.042)*curl;
     const angles=[bend,bend+.12+curl*1.18,bend+.21+curl*2.01];
     const direction=a=>new T.Vector3(spread,Math.cos(a),Math.sin(a)).normalize();
     let joint=base;
@@ -45,10 +45,10 @@ function fingers(T,side,grip,positions,indices){
       joint=points.at(-1);
     }
     const radii=[.85,1.04,1,.92,1.01,.89,.85,.87,.78,.75,.53,.22];
-    loft(T,points,radii.map(v=>v*width),positions,indices);
+    loft(T,points,radii.map(v=>v*width),positions,indices,fine);
   }
 }
-function thumb(T,side,grip,positions,indices){
+function thumb(T,side,grip,positions,indices,fine){
   // Broad thenar pad, saddle joint, a single interphalangeal flexion and a
   // tapering pad. Opposition brings the thumb across the folded fingers.
   const open=[[.026,-.026,.009],[.033,-.014,.015],[.044,.001,.020],[.055,.012,.024],
@@ -61,14 +61,14 @@ function thumb(T,side,grip,positions,indices){
     p.x=side*(p.x+.013*Math.sin(t*Math.PI)*i/8);
     return p;
   });
-  loft(T,points,[.012,.018,.017,.0135,.014,.0118,.0113,.008,.0035],positions,indices);
+  loft(T,points,[.012,.018,.017,.0135,.014,.0118,.0113,.008,.0035],positions,indices,fine);
 }
-export function handSurface(T,side,part='all'){
+export function handSurface(T,side,part='all',fine=false){
   const indices=[],poses=[];
   for(const grip of [0,1,.25,.5,.75]){
     const p=[],ix=grip===0?indices:null;
-    if(part!=='thumb')fingers(T,side,grip,p,ix);
-    if(part!=='fingers')thumb(T,side,grip,p,ix);
+    if(part!=='thumb')fingers(T,side,grip,p,ix,fine);
+    if(part!=='fingers')thumb(T,side,grip,p,ix,fine);
     const g=new T.BufferGeometry();g.setIndex(indices);
     g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.computeVertexNormals();
     poses.push(g);

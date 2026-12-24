@@ -219,7 +219,7 @@ body:not(.playing) .aura-arts { display: none; }
 @media (max-width: 600px) { .camera-controls { left: auto; right: .6rem; max-width: min(245px, calc(100vw - 120px)); } .camera-controls a { font-size: .53rem; padding: .35rem; } }
 
 /* A quiet doorway, outside the active play controls. */
-.rain-door{display:flex;align-items:center;justify-content:center;min-height:44px;color:#e9b9ce!important;font:12px/1.5 monospace;margin:8px auto;text-decoration:none;max-width:100%}.rain-door:focus-visible{outline:2px solid #8ee9ed;outline-offset:3px}
+.violet-door,.rain-door{display:flex;align-items:center;justify-content:center;min-height:44px;color:#e9b9ce!important;font:12px/1.5 monospace;margin:8px auto;text-decoration:none;max-width:100%}.violet-door:focus-visible,.rain-door:focus-visible{outline:2px solid #8ee9ed;outline-offset:3px}
 .title{overflow-y:auto}.title-inner{max-height:calc(100svh - 2.4rem);overflow-y:auto}
 
 /* Midnight street: oxblood glass, silver type, clear controls. */
@@ -287,3 +287,5 @@ body.touch .toast{bottom:calc(12.7rem + var(--safe-b));padding:9px 12px;font-siz
 #pause .panel { border-color:#d6b4c25c; background:linear-gradient(145deg,#211424f2,#08090ff5); }
 .title-sub { color:#d7c4d0; }
 .hud-pause,.hud-duel { min-width:44px; min-height:44px; }
+
+.violet-door{color:#d3bcff!important}

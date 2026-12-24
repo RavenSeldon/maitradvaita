@@ -36,7 +36,7 @@ function eyes(T){
       uniform float aperture,gaze;
       ${eyePaint}
       void main(){
-        gl_FragColor=vec4(paintEye(eye,side,aperture,gaze,.135,0.),1.);
+        gl_FragColor=vec4(paintEye(eye,side,aperture,gaze,.135,-1.),1.);
         #include <colorspace_fragment>
       }`
   });
@@ -62,7 +62,7 @@ function stroke(T,points,lift) {
 export function buildPortrait(T,head,mesh,mats){
   mesh(head,sculptedFace(T),mats.face,undefined,undefined,false,true);
   mesh(head,sculptedNose(T),mats.face);
-  const gaze=eyes(T);gaze.name='amber eyes';head.add(gaze);
+  const gaze=eyes(T);gaze.name='amethyst eyes';head.add(gaze);
   const shadow=new T.MeshBasicMaterial({color:'#502023'});
   const line=(pts,mat,lift=.003)=>mesh(head,stroke(T,pts,lift),mat);
   for(const s of [-1,1]){
@@ -71,7 +71,7 @@ export function buildPortrait(T,head,mesh,mats){
     mark([[.029,.024,0],[.049,.032,.001],[.074,.036,.0015],[.102,.032,.0006],[.114,.027,0]],shadow);
     mark([[.032,-.004,0],[.057,-.009,.001],[.076,-.009,.001],[.098,-.004,0]],shadow);
     mark([[.01,-.067,0],[.016,-.064,.0018],[.022,-.063,.0016],[.028,-.065,0]],shadow,.014);
-    mark([[0,-.084,0],[.013,-.084,.002],[.024,-.086,.0027],[.034,-.088,.0025],[.046,-.088,.0015],[.056,-.086,0]],mats.hair,.004);
+    mark([[0,-.084,0],[.013,-.084,.002],[.024,-.086,.0027],[.034,-.088,.0025],[.046,-.088,.0015],[.056,-.086,0]],mats.black,.006);
     mesh(head,new T.SphereGeometry(1,10,7),mats.skin,[s*.15,-.027,-.008],[.023,.046,.022]);
     mesh(head,new T.SphereGeometry(1,8,5),shadow,[s*.16,-.024,.009],[.009,.026,.005]);
     const hoop=mesh(head,new T.TorusGeometry(.032,.005,6,20),mats.gold,[s*.16,-.092,.001]);

@@ -2,7 +2,7 @@ import {createLimbSurface,fitInlays} from './raven-limbs.js';
 import { portraitLight } from './portrait-light.js';
 import { handSurface, poseHand } from './hand-surface.js';
 import { sculptedPalm, drapedCloth } from './raven-geometry.js';
-import { embroidered, silverCrop, facing, runningBoot } from './raven-tailoring.js';
+import { embroidered, coiledCrop, facing, runningBoot } from './raven-tailoring.js';
 import { buildPortrait } from './raven-portrait.js';
 import { createAirFlow, createGroundFlow } from './travel-motion.js';
 import { createTurnFlow } from './motion-flow.js';
@@ -16,13 +16,13 @@ import { createCelRamp, createCelMaterial } from './look.js';
 // flowingTravel opts the rooftop city into velocity-driven air poses and landing recovery.
 // Optional kata: {stage:0|1|2,elapsed,windup,active,recovery,landed}; durations are seconds.
 // kataWindow is the controller-owned follow-up grace period; presentation never extends it.
-export function createHero({ THREE, scene, flowingTravel = false }) {
+export function createHero({ THREE, scene, flowingTravel = false, atelier = null }) {
   const TAU = Math.PI * 2, clamp = (n, a, b) => Math.max(a, Math.min(b, n));
   const ramp = createCelRamp(THREE);
   const toon = (color, emissive = '#000000') => createCelMaterial(THREE, { color, gradientMap: ramp, emissive, emissiveIntensity: .12, rim: true, softBands: true });
   const mats = {
-    skin: toon('#75432e', '#1b0904'), face: portraitLight(toon('#75432e', '#1b0904')), ink: new THREE.MeshBasicMaterial({ color: '#070811', side: THREE.BackSide }),
-    suit: toon('#131726'), coat: toon('#283044'), tails: embroidered(toon('#273249')), silk: embroidered(toon('#cb183e'),true), lining: toon('#731f30'), hair: silverCrop(toon('#c4c9da')), glove: toon('#24232c'), sole: toon('#57535c'), ivory: toon('#bcb09c'), scarf: toon('#a3263c'),
+    skin: atelier ? new THREE.MeshStandardMaterial({color:'#633c32',roughness:.57}) : toon('#75432e', '#1b0904'), face: portraitLight(toon('#75432e', '#1b0904')), ink: new THREE.MeshBasicMaterial({ color: '#070811', side: THREE.BackSide }),
+    suit: toon('#131726'), coat: toon('#283044'), tails: embroidered(toon('#273249')), silk: embroidered(toon('#cb183e'),true), lining: toon('#731f30'), hair: coiledCrop(toon('#be2944')), glove: toon('#24232c'), sole: toon('#57535c'), ivory: toon('#bcb09c'), scarf: toon('#a3263c'),
     silver: toon('#b9c5d2'), gold: toon('#d4a158'), rose: toon('#9b7c53'), eye: new THREE.MeshBasicMaterial({ color: '#ead6b4' }),
     black: new THREE.MeshBasicMaterial({ color: '#100e19' }), red: new THREE.MeshBasicMaterial({ color: '#ed4a61' }), cyan: new THREE.MeshBasicMaterial({ color: '#8ee9ed' }),
   };
@@ -32,7 +32,7 @@ export function createHero({ THREE, scene, flowingTravel = false }) {
   function mesh(parent, geometry, material, at = [0, 0, 0], scale = [1, 1, 1], outline = false, ghost = outline) {
     const m = new THREE.Mesh(geometry, material); m.position.set(...at); m.scale.set(...scale); parent.add(m);
     if (ghost) mainMeshes.push(m);
-    if (outline) {
+    if (outline && !atelier) {
       const ink = new THREE.Mesh(geometry, mats.ink); ink.scale.setScalar(1.035); ink.userData.ink = true; m.add(ink); inkMeshes.push(ink);
     }
     return m;
@@ -47,7 +47,7 @@ export function createHero({ THREE, scene, flowingTravel = false }) {
   const limbs=[];
   const fabric=fitInlays(createCelMaterial(THREE,{vertexColors:true,gradientMap:ramp,rim:true,softBands:true}));
   function fitLimb(parent,joint,arm,side){
-    const surface=createLimbSurface(THREE,joint,arm,side);
+    const surface=createLimbSurface(THREE,joint,arm,side,!!atelier);
     const cloth=mesh(parent,surface.geometry,fabric,undefined,undefined,false,true);
     cloth.name=arm?'continuous sleeve':'continuous trouser';
     limbs.push(surface);
@@ -55,7 +55,7 @@ export function createHero({ THREE, scene, flowingTravel = false }) {
   // Long-legged runner. Both feet and all joint pivots retain their game coordinates.
   const pelvis = mesh(rig, profile([[-.092,.083],[-.067,.16],[-.022,.212],[.042,.235],[.105,.222],[.154,.18]]), mats.suit, [0,.99,0], [1,1,.69], true);
   const legs = [-1, 1].map(side => {
-    const thigh = group(rig, [side * .135, 1.04, 0], side < 0 ? 'left hip' : 'right hip');
+    const thigh = group(rig, [side * (atelier ? .114 : .135), 1.04, 0], side < 0 ? 'left hip' : 'right hip');
     const knee = group(thigh, [0, -.43, 0], 'knee'); fitLimb(thigh,knee,false,side);
     const ankle = group(knee, [0,-.43,0], 'ankle');
     mesh(ankle, profile([[-.04,.071],[.015,.078],[.053,.072],[.082,.072],[.135,.078],[.157,.082],[.164,.074]]), mats.glove, [0, 0, 0], [1,1,1.03], false, true);
@@ -157,7 +157,7 @@ export function createHero({ THREE, scene, flowingTravel = false }) {
   const scarfTail=group(scarf,[-.13,-.015,-.123],'scarf tail');
   const cloth=mesh(scarfTail,drapedCloth(THREE,[[0,-.07,.09],[-.16,-.17,.01],[-.39,-.249,-.076],[-.62,-.192,-.023],[-.80,-.022,.03]],{depth:.012,bend:-.064,fold:.03}),mats.silk,undefined,undefined,false,true);cloth.rotation.x=.55;cloth.rotation.y=-.25;
   const arms = [-1,1].map(side => {
-    const shoulder = group(torso,[side*.295,.38,0],side<0?'left shoulder':'right shoulder');
+    const shoulder = group(torso,[side*(atelier ? .248 : .295),atelier ? .405 : .38,0],side<0?'left shoulder':'right shoulder');
     const elbow=group(shoulder,[0,-.285,0],'elbow');
     fitLimb(shoulder,elbow,true,side);
     for(const [y,r,mat] of [[-.078,.095,mats.lining],[-.099,.094,mats.gold]]){
@@ -166,19 +166,20 @@ export function createHero({ THREE, scene, flowingTravel = false }) {
     mesh(elbow,new THREE.CylinderGeometry(.066,.066,.065,12),mats.glove,[0,-.235,0]);
     mesh(elbow,new THREE.CylinderGeometry(.067,.067,.016,12),mats.gold,[0,-.215,0]);
     const hand = group(elbow,[0,-.29,.005],'hand');
-    mesh(hand,sculptedPalm(THREE),mats.skin,[0,0,0],[1,1,.64],true);
+    mesh(hand,sculptedPalm(THREE,atelier ? 28 : 12),mats.skin,[0,0,0],[1,1,.64],true);
     mesh(hand,new THREE.SphereGeometry(1,10,6),mats.glove,[0,-.024,-.022],[.046,.051,.012]);
     // The street rig points down the local arm. Rotate the whole grasp into
     // that frame so the thumb opposes the index through travel and combat.
-    const fingers=mesh(hand,handSurface(THREE,-side),mats.skin,[0,-.028,.004]);
+    const fingers=mesh(hand,handSurface(THREE,-side,'all',!!atelier),mats.skin,[0,-.028,.004]);
     fingers.rotation.z=Math.PI;fingers.name='articulated fingers';
     return {shoulder,elbow,hand,fingers,grip:0};
   });
-  mesh(torso,profile([[.42,.095],[.49,.081],[.56,.073],[.625,.075],[.669,.083]],16),
+  mesh(torso,atelier ? profile([[.41,.092],[.457,.082],[.49,.076],[.536,.074],[.603,.072],[.653,.075]],32) : profile([[.42,.095],[.49,.081],[.56,.073],[.625,.075],[.669,.083]],16),
     mats.skin,[0,0,-.005],[1,1,.93],false,true);
-  const head = group(torso,[0,.715,.012],'head');
-  head.scale.set(.862,.886,.89);
-  const poseEyes=buildPortrait(THREE,head,mesh,mats);
+  const head = group(torso,atelier ? [0,.686,.025] : [0,.715,.012],'head');
+  if(atelier)head.scale.setScalar(1.055);
+  else head.scale.set(.862,.886,.89);
+  const poseEyes=atelier ? atelier.sculpt(head) : buildPortrait(THREE,head,mesh,mats);
   // Batch static face and garment details per joint. Their originals remain
   // hidden as transform sources for the silhouette capture, never as extra draws.
   const detailToon = createCelMaterial(THREE, { vertexColors: true, gradientMap: ramp, softBands: true });
@@ -200,7 +201,8 @@ export function createHero({ THREE, scene, flowingTravel = false }) {
       parent.add(new THREE.Mesh(geo,kind==='toon'?detailToon:detailBasic));
     }
   }
-  batchDetails(rig);
+  // The atelier dresses individual meshes. Batch only the city rig.
+  if(!atelier)batchDetails(rig);
   let leanState=0, coatLag=0, settleStep=0, wasStepping=false, previousTime=null, stepBlendFor=0;
   const turnFlow=createTurnFlow(),clothTurnFlow=createTurnFlow(), airFlow=createAirFlow(), groundFlow=createGroundFlow(), locomotionPose=new Map();
   const SETTLE=.18,COMBAT_RELEASE=.22;
@@ -370,7 +372,11 @@ export function createHero({ THREE, scene, flowingTravel = false }) {
       torso.rotation.set(0,-.1,-.035);head.rotation.y=.12;
       legs[1].thigh.rotation.set(-.12,-.08,-.06);legs[1].knee.rotation.x=.19;
       arms[0].elbow.rotation.x=-.23;
-      arms[1].shoulder.rotation.set(.07,0,.48);arms[1].elbow.rotation.set(-.78,0,-.81);
+      if(atelier){
+        arms[1].shoulder.rotation.set(.09,0,.165);arms[1].elbow.rotation.set(-.23,0,-.12);arms[1].hand.rotation.y=-1.22;
+      }else{
+        arms[1].shoulder.rotation.set(.07,0,.48);arms[1].elbow.rotation.set(-.78,0,-.81);
+      }
     }
     if(groundTravel){
       // Look into the intended turn before the hips catch up. The outside leg
@@ -504,6 +510,8 @@ export function createHero({ THREE, scene, flowingTravel = false }) {
     const look=free?glance*(1-THREE.MathUtils.smoothstep(speed,2,6)):0;
     head.rotation.y+=look*.47;
     head.rotation.x+=Math.abs(look)*.055;
+    const take=atelier && root.userData.take;
+    if(take)atelier.gesture(take,torso,head,arms,rig,legs);
     for(const limb of limbs)limb.update();
     // Hands gather during travel and recoil, then the lead palm opens into
     // contact. Pose follows simulation time, so pause cannot keep curling them.
@@ -511,7 +519,7 @@ export function createHero({ THREE, scene, flowingTravel = false }) {
       const leadPalm=kata?.stage===0&&i===0;
       const target=riding ? .76 : leadPalm ? .08 : (kata||holdGuard) ? .86 : stepping ? .65 : moving ? .42 : .16;
       arm.grip=riding||reset||reduced?target:arm.grip+(target-arm.grip)*(1-Math.exp(-elapsed*(leadPalm?42:20)));
-      poseHand(arm.fingers,arm.grip);
+      poseHand(arm.fingers,take ? .228+.59*take.step.gather-(i ? .211*take.hand : .05*take.lean) : arm.grip);
     }
     capturePose(renderedPose);renderedReady=true;
     const targetLag=dash ? .85 : groundTravel ? pace*.28+momentum.brake*.18+flight.landing*.20 : moving ? pace*.28 : Math.max(0,-vy)*.018;

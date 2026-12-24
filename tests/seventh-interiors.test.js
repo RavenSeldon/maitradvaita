@@ -8,7 +8,7 @@ import { beginBout, createBout, stepBout } from '../src/core/dojo.js';
 import { canRequestRelease, createDojoInput } from '../src/core/dojo-input.js';
 
 test('both eyes follow the facial surface and the blink follows only the pose clock',()=>{
-  const hero=createHero({THREE:T}),eyes=hero.root.getObjectByName('amber eyes');
+  const hero=createHero({THREE:T}),eyes=hero.root.getObjectByName('amethyst eyes');
   const p=eyes.geometry.attributes.position, aperture=eyes.material.uniforms.aperture;
   for(let i=0;i<p.count;i++){
     const depth=p.getZ(i)-faceDepth(p.getX(i),p.getY(i));

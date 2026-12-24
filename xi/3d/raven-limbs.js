@@ -20,8 +20,11 @@ const trouser=[
 // A single closed surface follows the existing joint frames. Interpolating
 // rotations instead of positions retains the volume on the outside of a
 // bent elbow. Only the inside of the fold compresses on a deep bend.
-export function createLimbSurface(T,joint,arm,side){
-  const rows=arm?sleeve:trouser,pivot=-joint.position.y,n=14;
+const fittedSleeve=[[-.055,.014,.015,0],[-.036,.041,.038,0],[-.021,.062,.057,0],[.03,.083,.078,0],...sleeve.slice(4)];
+const fittedTrouser=[[-.033,.048,.048,-.012],[-.003,.081,.088,-.008],[.044,.104,.109,-.004],...trouser.slice(3)];
+export function createLimbSurface(T,joint,arm,side,fine=false){
+  const rows=fine ? (arm?fittedSleeve:fittedTrouser) : (arm?sleeve:trouser);
+  const pivot=-joint.position.y,n=fine?30:14;
   const g=new T.BufferGeometry(),idx=[],rest=[],colors=[],pattern=[];
   const points=new T.BufferAttribute(new Float32Array(rows.length*n*3),3);
   points.setUsage(T.DynamicDrawUsage);

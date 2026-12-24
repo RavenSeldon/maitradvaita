@@ -1,3 +1,4 @@
+import { landingDial } from './3d/violet-dial.js';
 import { coachwork } from './3d/coachwork.js';
 import { createNeighborhood } from './3d/neighborhood.js';
 import { createCrowd } from './3d/crowd.js';
@@ -283,6 +284,7 @@ export function createThirdPerson({ canvas, city, reduced, coarse, onLost, decor
   for (const j of city.jobs) { marker(j.a, 'ASK · JOB', '#f2c46d', 'job', j.id); marker(j.b, 'DELIVER', '#7ef9ff', 'drop', j.id); }
   marker(city.golden, 'NOT TWO', '#f2c46d', 'golden');
   const welcome = label(welcomeText, '#ff4b64'); welcome.position.set(city.spawn.x * S, 4, city.spawn.y * S - 9); welcome.scale.set(4.8, 1.2, 1); scene.add(welcome);
+  const drawDial=landingDial(THREE,scene,reduced);
   const waveMeshes = Array.from({ length: 12 }, () => ring(scene, auraMat.clone(), 0, .12, 0, 1));
   const ghostMeshes = Array.from({ length: 24 }, () => { const m = new THREE.Mesh(new THREE.CapsuleGeometry(.25, .9, 3, 6), new THREE.MeshBasicMaterial({ color: '#ff5972', transparent: true, opacity: .3, depthWrite: false, blending: THREE.AdditiveBlending })); scene.add(m); return m; });
 
@@ -359,6 +361,9 @@ export function createThirdPerson({ canvas, city, reduced, coarse, onLost, decor
         m.core.rotation.y = t; m.core.position.y = 1.3 + Math.sin(t * 2 + m.p.x) * .12;
         m.glyph.visible = Math.hypot(m.p.x - here.x, m.p.y - here.y) < 750;
       }
+      const triple=waves.findLast(w=>w.triple);
+      if(triple)drawDial(time-triple.t,triple.x*S,.06,triple.y*S);
+      else drawDial(1);
       waveMeshes.forEach((m, i) => { const w = waves[i], age = w ? time - w.t : 1; m.visible = age < .6; if (m.visible) { m.position.set(w.x * S, .12, w.y * S); m.scale.setScalar(w.r * S * age / .6); m.material.opacity = 1 - age / .6; } });
       ghostMeshes.forEach((m, i) => { const gh = ghosts[i], age = gh ? time - gh.t : 1; m.visible = age < .45; if (m.visible) { m.position.set(gh.x * S, .9, gh.y * S); m.material.opacity = (.45 - age) * .7; } });
       for (const [p, m] of projectileMeshes) if (!projectiles.includes(p)) { scene.remove(m); projectileMeshes.delete(p); }

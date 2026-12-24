@@ -15,6 +15,7 @@ vec3 paintEye(vec2 eye,float side,float aperture,float gaze,float slope,float hu
   vec3 gold=mix(vec3(.86,.39,.082),vec3(.26,.128,.071),hue);
   float grain=sin(atan(q.y,q.x+.00001)*31.+r*19.);
   vec3 iris=mix(gold,vec3(.095,.022,.012),smoothstep(-.21,.15,q.y));
+  if(hue<0.)iris=mix(vec3(.65,.31,1.),vec3(.14,.029,.29),smoothstep(-.23,.16,q.y));
   iris*=1.+.105*grain*(1.-smoothstep(.019,.051,edge));
   iris=mix(ink,iris,smoothstep(.119-edge,.119+edge,r)*(1.-smoothstep(.236-edge,.266+edge,r)));
   vec3 sclera=mix(vec3(.86,.743,.63),vec3(.39,.19,.17),smoothstep(.46,1.,abs(x)));

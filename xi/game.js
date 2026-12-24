@@ -380,7 +380,7 @@ function dash() {
   if (swift) { progress.ase -= 50; stillCharge = 0; heat = Math.max(0, heat - 1); renderWheel(); technique('swift'); shockwave(player.x, player.y, 220); }
   // Three Steps, One Flash: three steps inside 1.2 seconds, and the third one cracks the air.
   chain = chain.filter(t => time - t < 1.2); chain.push(time);
-  if (chain.length >= 3 && !swift) { chain = []; technique('three'); shockwave(player.x, player.y, 160); }
+  if (chain.length >= 3 && !swift) { chain = []; technique('three'); shockwave(player.x, player.y, 160, true); }
   // Answering a Warden: a step taken right past one is a counter.
   if (drones.some(d => Math.hypot(d.x - player.x, d.y - player.y) < 110)) { gainAse(10, 'answer'); for (const d of drones) if (Math.hypot(d.x - player.x, d.y - player.y) < 160) { d.x += (d.x - player.x) * 2; d.y += (d.y - player.y) * 2; } bubbleOnce('COUNTER'); hit(.06, .25); }
   note(1320, .07, 'sine', .03); note(1980, .09, 'sine', .02, .03);
@@ -395,8 +395,8 @@ function technique(id) {
 // Hitstop and an impact frame: the world holds its breath for a beat, then the colours turn inside out.
 function hit(stop, flash) { if (reduced) { impact = Math.min(impact, 0); return; } hitstop = Math.max(hitstop, stop); impact = Math.max(impact, flash); cam.shake = Math.max(cam.shake, 7); buzz(30); }
 const waves = [];
-function shockwave(x, y, r) {
-  waves.push({ x, y, r, t: time });
+function shockwave(x, y, r, triple = false) {
+  waves.push({ x, y, r, t: time, triple });
   for (const w of walkers) if (Math.hypot(w.x - x, w.y - y) < r * 1.4) { w.dance = 2 + Math.random(); if (Math.random() < .4) { w.say = ['SUGOI— I mean, Ẹ kú iṣẹ́!', 'Did the air just crack?', 'Again! Again!', 'That was clean.'][Math.floor(Math.random() * 4)]; w.sayT = 2; } }
   for (const d of drones) { const dd = Math.hypot(d.x - x, d.y - y); if (dd < r * 2) { d.x += (d.x - x) / (dd || 1) * r * 1.6; d.y += (d.y - y) / (dd || 1) * r * 1.6; } }
 }

@@ -32,9 +32,9 @@ export function embroidered(material, scarf=false){
   return material;
 }
 
-export function silverCrop(material){
+export function coiledCrop(material){
   const shade=material.onBeforeCompile,key=material.customProgramCacheKey();
-  material.customProgramCacheKey=()=>key+'-silver';
+  material.customProgramCacheKey=()=>key+'-coils';
   material.onBeforeCompile=shader=>{
     shade(shader);
     shader.vertexShader='varying vec3 hair;\n'+shader.vertexShader.replace('#include <begin_vertex>',

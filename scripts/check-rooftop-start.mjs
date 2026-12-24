@@ -6,7 +6,7 @@ for(const [name,engine] of Object.entries({chromium,webkit})){
  const browser=await engine.launch();try{
   const p=await browser.newPage({viewport:{width:320,height:568},hasTouch:true,isMobile:true}),errors=[];p.on('pageerror',e=>errors.push(e.message));
   await p.goto(origin+'/xi/3d/');await p.locator('#begin:not([disabled])').waitFor();await p.evaluate(()=>document.fonts.ready);
-  assert.match(await p.locator('.title-sub').textContent(),/Raven Seldon.*Silver hair/);assert.doesNotMatch(await p.locator('.title-sub').textContent(),/locs|locks/i);
+  assert.match(await p.locator('.title-sub').textContent(),/Raven Seldon.*Red hair, violet eyes/);assert.doesNotMatch(await p.locator('.title-sub').textContent(),/locs|locks/i);
   for(const [width,height] of [[320,568],[390,844],[844,390],[1440,900]]){
    await p.setViewportSize({width,height});await p.locator('#title-name').scrollIntoViewIfNeeded();
    const box=await p.locator('#title-name').evaluate(el=>{const r=document.createRange();r.selectNodeContents(el);const glyph=r.getBoundingClientRect(),panel=el.closest('.title-inner').getBoundingClientRect();return {left:glyph.left,right:glyph.right,top:glyph.top,bottom:glyph.bottom,panelLeft:panel.left,panelRight:panel.right};});

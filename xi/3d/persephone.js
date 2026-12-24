@@ -1,3 +1,4 @@
+import { landingDial } from './violet-dial.js';
 import { mountCityHud } from './city-hud.js';
 import { cityTravelSpeed, followCityHeading, createCombatFacing } from './travel-motion.js';
 import { mountCityVoices } from './city-voices.js';
@@ -242,6 +243,8 @@ const threadObjs = city.threads.map(t => {
 
 // ── Persephone.
 const hero = createHero({ THREE, scene, flowingTravel: true }), P = hero.root, combatFacing = createCombatFacing();
+const drawDial=landingDial(THREE,scene,reduced);
+let lastTriple=null;
 const stepEffects = createStepEffects({ THREE, scene, glowTex, reduced });
 const kataFX = createKataFX({ THREE, scene, reduced });
 const auraLight = new THREE.PointLight('#e6c294', 4, 8.5, 2); auraLight.position.set(0, 1.9, 0.55); P.add(auraLight);
@@ -782,6 +785,7 @@ function update(dt) {
   }
   if (!vaulted) { me.x = moved.x; me.z = moved.y; }
   me.x = clamp(me.x, 1, WORLD - 1); me.z = clamp(me.z, 1, WORLD - 1);
+  if (finishedStep?.chain===3) lastTriple={x:me.x,y:me.y,z:me.z,t:clock};
   if (finishedStep) stepEffects.burst({ from: finishedStep.from, to: { x: me.x, y: me.y, z: me.z }, color: finishedStep.col });
   if (finishedStep) baalEvent({ type: 'step', at: { x: me.x, z: me.z } });
   if (finishedStep) school?.recordStep({ distance: Math.hypot(me.x - finishedStep.from.x, me.z - finishedStep.from.z), airborne: finishedStep.airborne, chain: finishedStep.chain, kind: 'flash' });
@@ -911,6 +915,11 @@ function animate(dt) {
   hero.update({ time: clock, dt, glance, heading: me.yaw, speed: me.speed, step: me.step, onGround: me.onGround, vy: me.vy, dash, laserPose, lean: me.lean, reduced, travelBlocked: Boolean(pull || danceOn || danceT > 0), kataWindow: kata.window, kata: kata.active ? { stage: kata.stage, elapsed: kata.elapsed, landed: kataLanded, ...currentKata(kata) } : null });
   kataFX.update({ dt });
   cityDetail.update({ time: clock, dt, player: me });
+  if(lastTriple){
+    const age=clock-lastTriple.t;
+    drawDial(age,lastTriple.x,lastTriple.y,lastTriple.z);
+    if(age>=.6)lastTriple=null;
+  }
   { const d = moveDir() || { x: Math.sin(me.yaw), z: Math.cos(me.yaw) }, n = Math.hypot(d.x, d.z)||1; stepEffects.update({ dt, player: me, floor: roofAt(me.x,me.z), training: school?.active && school.state.course!=='light' && !school.state.finished && !paused, aim: { x:d.x/n, z:d.z/n }, blocked: blockedAt, reach: (flare>0?19:13)*(me.chainT>0&&me.chain===2?1.35:1) }); }
   const pulse = 1 + Math.sin(phase * 3) * .15;
   auraLight.intensity = (flare > 0 ? 38 : 0.9 + progress.ase * .04) * pulse; auraLight.color.set(flare > 0 ? '#f2c46d' : dash?.red ? '#ff2a3a' : '#e6c294');

@@ -41,7 +41,7 @@ test('every outfit carries exactly two eye patches on the blink joint and all pi
   }
 });
 
-test('the silver crop clears the rear of the skull down to the nape',()=>{
+test('the red crop clears the rear of the skull down to the nape',()=>{
   const head=sculptedFace(T),hair=croppedHair(T);
   const target=new T.Mesh(head,new T.MeshBasicMaterial());
   const p=hair.attributes.position,point=new T.Vector3(),forward=new T.Vector3(0,0,1);

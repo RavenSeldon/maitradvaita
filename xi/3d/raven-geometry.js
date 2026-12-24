@@ -89,10 +89,10 @@ export function sculptedNose(T,width=1,jaw=0){
   }
   return surface(T,p,ix);
 }
-export function sculptedPalm(THREE){
+export function sculptedPalm(THREE,sides=12){
  // From the knuckle shelf to a narrow wrist that extends inside the sleeve.
  const g=new THREE.LatheGeometry([[-.081,0],[-.075,.038],[-.064,.047],[-.042,.051],
-   [-.019,.048],[.002,.038],[.032,.037],[.041,0]].map(([y,r])=>new THREE.Vector2(r,y)),12);
+   [-.019,.048],[.002,.038],[.032,.037],[.041,0]].map(([y,r])=>new THREE.Vector2(r,y)),sides);
  const p=g.attributes.position;
  for(let i=0;i<p.count;i++){
    const x=p.getX(i),y=p.getY(i),z=p.getZ(i);

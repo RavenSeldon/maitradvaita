@@ -266,8 +266,8 @@ export function createAnimeHead(parent,{cel,rival=false}){
   const skin=cel(rival?'#9c664c':'#80533e',{skin:true});
   const ink=new THREE.MeshBasicMaterial({color:'#12151e'}),white=new THREE.MeshBasicMaterial({color:'#cfd5c6'});
   const iris=new THREE.MeshBasicMaterial({color:rival?'#b89b65':'#839b76'}),light=new THREE.MeshBasicMaterial({color:'#f3fff4'});
-  const dark=cel('#1e2b39',{edge:true,edgeStrength:.32,hair:rival?'swept':'crop'});
-  const irisSurface=irisGeometry(rival?'#c2a16b':'#91ad82'),irisPigment=new THREE.MeshBasicMaterial({vertexColors:true});
+  const dark=cel(rival?'#1e2b39':'#be2944',{edge:true,edgeStrength:.32,hair:rival?'swept':'crop'});
+  const irisSurface=irisGeometry(rival?'#c2a16b':'#aa6bff'),irisPigment=new THREE.MeshBasicMaterial({vertexColors:true});
   const mesh=(g,m,at=[0,0,0],parentNode=head)=>{const o=new THREE.Mesh(g,m);o.position.set(...at);parentNode.add(o);return o;};
   const shell=mesh(animeHeadGeometry(rival),skin);
   const shadow=cel(rival?'#78513f':'#654534',{skin:true});
