@@ -45,3 +45,26 @@ test('rival identities survive reverse study and reset on the same articulated s
     assert(triangles<=22000,round+' · '+triangles);
   }
 });
+
+test('a matching guard meets the lead strike at the rehearsal distance without moving the feet',()=>{
+  for(const fps of [30,60,120])for(const round of [1,2]){
+    const scene=new T.Scene(),player=createDojoFighter(scene),rival=createDojoFighter(scene,true);
+    for(const rig of [player,rival]){
+      const sign=rig===player?1:-1;
+      rig.root.position.x=-.9*sign;rig.root.rotation.y=sign*Math.PI/2;rig.root.scale.setScalar(1.15);
+    }
+    const solo=player.root.getObjectByName('contact-sole');
+    const at=obj=>obj.getWorldPosition(new T.Vector3());
+    player.update({time:0});const start=at(solo);
+    for(let i=1;i<=fps;i++){
+      const time=i/fps;
+      player.update({time,guard:time>.8});
+      rival.update({time,round,kata:{stage:round-1,elapsed:time,windup:1,active:.18,recovery:.2}});
+    }
+    const wrist=at(rival.root.getObjectByName('wrapped fist'));
+    const block=at(player.root.getObjectByName('wrapped fist'));
+    assert(Math.abs(wrist.z)<.14,'strike stays near opponent centreline');
+    assert(wrist.distanceTo(block)<.20,'both wrists reach the same guard plane');
+    assert(start.distanceTo(at(solo))<.01,'lead boot stays planted');
+  }
+});

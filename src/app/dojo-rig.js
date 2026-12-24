@@ -203,7 +203,7 @@ export function createDojoFighter(scene, rival=false) {
   });
   const strikeArrival=createStrikeArrival(),turnFlow=createTurnFlow(),footwork=createFootwork(),weightShift=createWeightShift(),dodgeFlow=createDodgeFlow(),strideFlow=createStrideFlow(),clothFlow=createClothFlow();
   const wristBendAxis=new THREE.Vector3(1,0,0);
-  let smileBlend=0,dodgeSupport=0;
+  let smileBlend=0,dodgeSupport=0,guardTurn=0;
   const grin=head.getObjectByName('SDZ grin'),quietMouth=head.getObjectByName('quiet mouth'),lowerLip=head.getObjectByName('lower lip plane');
   let headYaw=0,headPitch=.10,headRoll=0,eyeImpact=0;
   let previousTime=null,hipLoad=0,counterBlend=0,counterReadyBlend=0,releaseGather=0,releaseBurst=0,guardBlend=0,evadeSideBlend=0,evadeForwardBlend=0,evadeUpperBlend=0,hurtBlend=0,movingBlend=0,extensionBlend=0,pelvisBlend=0,torsoBlend=0,returnBlend=0,coilBlend=0,kickBlend=0,chamberBlend=0,sashTilt=.12,poseHand=-1,turnSign=1;
@@ -312,15 +312,21 @@ export function createDojoFighter(scene, rival=false) {
     if(reset)poseHand=-1;if(kata)poseHand=kata.hand===1?1:-1;
     const striking=poseHand;turnSign=blend(turnSign,-striking,6);
     const sign=turnSign,travel=(1-extension)*(1-dodgeBlend)*(1-guardBlend*.85)*(1-burst*.9);
+    // Positive local yaw carries the left shoulder (+Z) into the target.
+    // Keep the established hip turn for the roundhouse and its planted pivot.
+    const punch=1-smooth(kick*2+chamber);
+    const hipTurn=drive*(.40*punch-.27);
+    const shoulderTurn=torso*(.49*punch-.38);
     body.position.set(balance.x+ready.shift-.05*drive*sign+kick*.045+evade.side*hipCarry*.08,hip-drive*.055*(1-hipLoad*.85)-chamber*.025-recoil*.042-settling*.028-deflect*.020-counterReadyBlend*.022-gather*.065-burst*.055,balance.z+drive*.16-coil*.055+evade.forward*hipCarry*.055-recoil*.055-settling*.012-gather*.04+burst*.10);
-    body.rotation.y=(balance.twist+ready.turn+stride.twist*travel*.45+(coil*.20-drive*.27)*sign+deflect*.22+counterReadyBlend*.08)*(1-burst*.75);
+    body.rotation.y=(balance.twist+ready.turn+stride.twist*travel*.45+(coil*.20+hipTurn)*sign+deflect*.22+counterReadyBlend*.08)*(1-burst*.75);
     // The hips stay higher, move over the loaded leg, and hinge forward.
     body.position.x+=Math.cos(body.rotation.y)*dodgeSupport*.075;
     body.position.z-=Math.sin(body.rotation.y)*dodgeSupport*.075;
-    chest.rotation.set(.10+balance.pitch+hipLoad*.32+torso*.07+evadeUpperBlend*.10+evadeForwardBlend*.08+Math.abs(evadeForwardBlend)*.08-hurtBlend*.24-kick*.16-chamber*.035-recoil*.085+settling*.025+gather*.10+burst*.11,((rival?.16:-.20)*(1-torso*.7)+(coil*.30-torso*.38)*sign-balance.twist*.6-stride.twist*travel+deflect*.32+counterReadyBlend*.12*(1-guardBlend*.6))*(1-burst*.85),balance.roll-evadeSideBlend*.24+ready.shift*.7);
+    chest.rotation.set(.10+balance.pitch+hipLoad*.32+torso*(.07+.08*punch)+evadeUpperBlend*.10+evadeForwardBlend*.08+Math.abs(evadeForwardBlend)*.08-hurtBlend*.24-kick*.16-chamber*.035-recoil*.085+settling*.025+gather*.10+burst*.11,((rival?.16:-.20)*(1-torso*.7)+(coil*.30+shoulderTurn)*sign-balance.twist*.6-stride.twist*travel+deflect*.32+counterReadyBlend*.12*(1-guardBlend*.6))*(1-burst*.85),balance.roll-evadeSideBlend*.24+ready.shift*.7);
     // Ribs trail a change of direction; the gaze counters below. The planted
     // feet and authored strike/guard/evade targets keep their existing ownership.
-    chest.rotation.y+=turn*.075;chest.rotation.z-=turn*.025;
+    guardTurn=blend(guardTurn,guard?.32:0,20);
+    chest.rotation.y+=turn*.075+guardTurn;chest.rotation.z-=turn*.025;
     sashTilt=blend(sashTilt,.12+moving*Math.sin(cycle-.6)*.12+extension*.35+balance.pitch*.8+burst*.45,10);
     sash.rotation.x=reduced?.12:sashTilt;sash.rotation.z=reduced?0:-balance.roll*.6;
     const clothPose=clothFlow({time,pitch:balance.pitch*.45+extension*.12+evadeUpperBlend*.10+moving*.035+absorption*.08+burst*.18,turn:-chest.rotation.y*.22,roll:-balance.roll*.3,reduced});
@@ -374,7 +380,7 @@ export function createDojoFighter(scene, rival=false) {
       const scapula=reach*.048-wind*.016;
       const start=[side*(.274-reach*.018),(lead?.366:.397)+ready.shoulder*(lead?1:.65)+reach*.026,scapula];
       const e=[side*(lead?.28:.26),(lead?.15:.23)+guardBlend*.12,lead?.27:.12];
-      const hand=[side*((lead?.16:.13)-guardBlend*.025),(lead?.425:.55)+guardBlend*(lead?.14:.07)+(lead?ready.lead:ready.rear),(lead?.46:.20)-guardBlend*(lead?.12:.025)];
+      const hand=[side*((lead?.16:.13)-guardBlend*.025),(lead?.425:.55)+guardBlend*(lead?.096:.07)+(lead?ready.lead:ready.rear),(lead?.46:.20)+guardBlend*(lead?.065:.018)];
       // Velvet measures the cut with a high lead. The Evening opens low
       // before the sweep. Fade to the shared IK targets during commitment.
       const stance=(1-Math.min(1,Math.abs(wind)+reach+kick+chamber))*(1-hurtBlend);
@@ -383,6 +389,11 @@ export function createDojoFighter(scene, rival=false) {
       e[0]-=.14*wind*side;e[2]-=.18*wind;hand[2]-=.22*wind;e[1]+=.18*reach;e[2]+=.24*reach;hand[0]*=1-reach;hand[1]+=.06*reach;hand[2]+=(lead?.32:.43)*reach;
       if(!attacking){hand[1]+=.14*extension*(1-reach);hand[2]-=.03*extension*(1-reach);e[0]-=side*.07*extension*(1-reach);}
       if(arm.style===1){hand[0]+=(-side*.03-hand[0])*reach;hand[2]-=.25*reach;e[0]-=side*.12*reach;e[2]+=.17*reach;}
+      // Bring the raised wrist onto the opponent’s centreline before the
+      // existing two-bone solver caps reach. The elbow still has room to bend.
+      hand[0]+=side*(rival?.11:.065)*reach*punch;
+      hand[1]+=(lead?.23:.055)*reach*punch;
+      hand[2]+=(arm.style===1?.22:.035)*reach*punch;
       hand[0]-=side*arc*.035;hand[1]+=arc*.075;hand[2]-=arc*.045;e[0]-=side*arc*.035;e[1]-=arc*.035;
       // Carry the guard forward with the loaded ribs, rather than folding both
       // hands back above a seated pelvis. Existing evade/counter envelopes own

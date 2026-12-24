@@ -47,7 +47,8 @@ export function mountStudy(root,on,paint,state){
   let clip=null;
   function frame(){
     if(!clip||state().phase!=='ready')return null;
-    return clip.frames[Number(slider.value)];
+    const snapshot=clip.frames[Number(slider.value)];
+    return snapshot.previewGuard?{...snapshot,player:{...snapshot.player,guard:true}}:snapshot;
   }
   function render(){
     const s=frame();
