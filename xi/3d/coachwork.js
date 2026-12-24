@@ -46,8 +46,10 @@ export function coachwork(T,type,length,width){
   if(bike){
     panel(paint,white,[[.18,-.33,.33,.24],[.37,-.43,.37,.43],[.53,-.27,.35,.3],[.64,.1,.3,.15]]);
     panel(trim,rubber,[[.44,-.39,.13,.25],[.56,-.37,.08,.24],[.58,-.35,.07,.2]]);
-    part(trim,new T.CylinderGeometry(.018,.018,.34,8).rotateZ(-.45),steel,.35,.66,0);
-    box(trim,rubber,.29,.81,0,.06,.05,.57);
+    part(trim,new T.CylinderGeometry(.018,.018,.37,8).rotateZ(.45),steel,.365,.67,0);
+    box(trim,rubber,.283,.835,0,.045,.04,.59);
+    box(trim,steel,.034,.12,0,.087,.026,.744);
+    for(const side of [-1,1])box(trim,steel,.283,.835,side*.293,.05,.046,.014);
     box(light,ice,.52,.49,0,.04,.054,.21);
     box(light,red,-.59,.39,0,.037,.044,.22);
   }else{

@@ -283,7 +283,7 @@ export function createHero({ THREE, scene, flowingTravel = false }) {
       support.thigh.rotation.x-=.05*weight;support.knee.rotation.x+=.1*weight;support.ankle.rotation.x-=.05*weight;
     }
   }
-  function update({ time=0, dt=0, speed=0, step=0, onGround=true, vy=0, dash=null, laserPose=0, lean=0, reduced=false, kata=null, kataWindow=0, travelBlocked=false, heading=null }={}) {
+  function update({ time=0, dt=0, speed=0, step=0, onGround=true, vy=0, dash=null, laserPose=0, lean=0, reduced=false, kata=null, kataWindow=0, travelBlocked=false, riding=false, heading=null }={}) {
     const reset=previousTime===null||time<previousTime;
     const elapsed=reset?0:clamp(time-previousTime,0,.05),blend=1-Math.exp(-elapsed*12),moving=onGround&&speed>.1;
     previousTime=time;
@@ -457,12 +457,29 @@ export function createHero({ THREE, scene, flowingTravel = false }) {
       stepPosition[axis]=flowingStep?stepPosition[axis]+clamp((target-stepPosition[axis])*stepMix,-.8*elapsed,.8*elapsed):target;
       rig.position[axis]=stepPosition[axis];
     }
+    // The street okada moves as one rigid frame. Seat, grips and foot pegs
+    // are fixed in that frame, even at full speed or with reduced motion.
+    if(riding){
+      rig.position.set(0,-.267,-.202);
+      rig.rotation.set(0,0,0);
+      torso.rotation.set(.29,0,0);
+      head.rotation.set(-.27,0,0);
+      for(let i=0;i<2;i++){
+        const s=i?1:-1,{thigh,knee,ankle}=legs[i],{shoulder,elbow,hand}=arms[i];
+        thigh.rotation.set(-1.38,0,s*.386);
+        knee.rotation.set(1.75,0,s*.225);
+        ankle.quaternion.multiplyQuaternions(thigh.quaternion,knee.quaternion).invert();
+        shoulder.rotation.set(-.53,0,-s*.048);
+        elbow.rotation.set(-1.12,0,0);
+        hand.rotation.set(-.19,Math.PI,0);
+      }
+    }
     // Hands gather during travel and recoil, then the lead palm opens into
     // contact. Pose follows simulation time, so pause cannot keep curling them.
     for(const [i,arm] of arms.entries()){
       const leadPalm=kata?.stage===0&&i===0;
-      const target=leadPalm ? .08 : (kata||holdGuard) ? .86 : stepping ? .65 : moving ? .42 : .16;
-      arm.grip=reset||reduced?target:arm.grip+(target-arm.grip)*(1-Math.exp(-elapsed*(leadPalm?42:20)));
+      const target=riding ? .76 : leadPalm ? .08 : (kata||holdGuard) ? .86 : stepping ? .65 : moving ? .42 : .16;
+      arm.grip=riding||reset||reduced?target:arm.grip+(target-arm.grip)*(1-Math.exp(-elapsed*(leadPalm?42:20)));
       poseHand(arm.fingers,arm.grip);
     }
     capturePose(renderedPose);renderedReady=true;
@@ -473,7 +490,7 @@ export function createHero({ THREE, scene, flowingTravel = false }) {
     scarfTail.rotation.y=-clothTurn*.12;
     scarfTail.rotation.x=reduced?0:coatLag*.6+Math.sin(phase*2.2)*.025;
     scarfTail.rotation.z=reduced?0:Math.sin(phase*1.8)*.035-turn*.09;
-    tails.forEach((tail,i)=> {tail.rotation.y=-clothTurn*.18;tail.rotation.x=reduced?0:coatLag+Math.sin(phase*3.2+i*1.2)*(.015+pace*.02);tail.rotation.z=(i?1:-1)*(.035+(reduced?0:pace*.055))+clothTurn*.045;});
+    tails.forEach((tail,i)=> {tail.rotation.y=-clothTurn*.18;tail.rotation.x=riding?1.12+(reduced?0:coatLag*.32):reduced?0:coatLag+Math.sin(phase*3.2+i*1.2)*(.015+pace*.02);tail.rotation.z=(i?1:-1)*(.035+(reduced?0:pace*.055))+clothTurn*.045;});
 
   }
   update();

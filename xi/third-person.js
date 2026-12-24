@@ -315,11 +315,15 @@ export function createThirdPerson({ canvas, city, reduced, coarse, onLost, decor
       else camera.position.lerp(desired, dt ? 1 - Math.exp(-dt * 16) : 1);
       initialized = true;
       camera.lookAt(target.x + Math.cos(yaw) * 1.2, target.y + .15, target.z + Math.sin(yaw) * 1.2);
-      avatar.position.set(player.x * S, .12, player.y * S); avatar.rotation.y = Math.PI / 2 - player.a; avatar.visible = !player.car;
+      const riding=player.car?.type==='okada';
+      const hover=.12+Math.sin(t*3)*.04;
+      avatar.visible=!player.car||riding;
+      avatar.position.set((here.rx??here.x)*S,riding?hover:.12,(here.ry??here.y)*S);
+      avatar.rotation.y=Math.PI/2-(here.ra??here.a);
       const stride=previousStep===null?0:Math.max(0,player.step-previousStep);previousStep=player.step;
       const moving=stride>0&&stride<2;
-      hero.update({time,dt:Math.min(dt,.05),speed:moving?stride/Math.max(dt,.001)*.65:0,step:player.step,onGround:true,reduced});
-      if(dance>0&&!reduced)avatar.position.y+=Math.abs(Math.sin(time*9))*.15;
+      hero.update({time,dt:Math.min(dt,.05),riding,speed:riding?Math.abs(here.v)*S:moving?stride/Math.max(dt,.001)*.65:0,step:player.step,onGround:true,reduced});
+      if(!riding&&dance>0&&!reduced)avatar.position.y+=Math.abs(Math.sin(time*9))*.15;
       shadow.position.set(player.x * S, .085, player.y * S); shadow.visible = !player.car;
       aura.position.set(here.x * S, .07, here.y * S); const power = ase / 100;
       aura.scale.setScalar(flare > 0 ? 2.3 : .8 + power * .65); auraMat.opacity = .26 + power * .45;
@@ -331,7 +335,7 @@ export function createThirdPerson({ canvas, city, reduced, coarse, onLost, decor
       for (const [c, m] of carMeshes) if (!alive.has(c)) { disposeCar(m); carMeshes.delete(c); }
       for (const c of cars) {
         let m = carMeshes.get(c); if (!m) { m = carModel(c); carMeshes.set(c, m); }
-        m.position.set((c.rx ?? c.x) * S, c.type === 'okada' ? .12 + Math.sin(t * 3) * .04 : 0, (c.ry ?? c.y) * S); m.rotation.y = -(c.ra ?? c.a);
+        m.position.set((c.rx ?? c.x) * S, c.type === 'okada' ? hover : 0, (c.ry ?? c.y) * S); m.rotation.y = -(c.ra ?? c.a);
         m.visible = Math.hypot(c.x - here.x, c.y - here.y) < 1700;
       }
       const near=neighborhood.update(walkers,{x:target.x,z:target.z},time);
