@@ -1,3 +1,4 @@
+import { coachwork } from './3d/coachwork.js';
 import { createNeighborhood } from './3d/neighborhood.js';
 import { createCrowd } from './3d/crowd.js';
 import { createCrystalMaterials, createWetAsphaltMaps } from './3d/crystal-materials.js';
@@ -41,8 +42,7 @@ export function createThirdPerson({ canvas, city, reduced, coarse, onLost, decor
   const mat = (color, metalness = .12) => new THREE.MeshStandardMaterial({ color, roughness: .65, metalness });
   const glow = color => new THREE.MeshBasicMaterial({ color, toneMapped: false });
   const cube = new THREE.BoxGeometry(1, 1, 1);
-  const metal = mat('#333c48', .35), red = glow('#ff2348'), gold = glow('#ffcb77'), white = glow('#c9f9ff');
-  const sole = mat('#03040a');
+  const metal = mat('#333c48', .35), red = glow('#ff2348'), gold = glow('#ffcb77');
   const boxes = [], buildings = [], windows = [], trims = [], paving = [], poles = [], structure = [], glazing = [];
   const dummy = new THREE.Object3D();
   function batch(items, material, parent = scene, geometry = cube, partition = true) {
@@ -234,29 +234,20 @@ export function createThirdPerson({ canvas, city, reduced, coarse, onLost, decor
   const shadowMat = new THREE.MeshBasicMaterial({ color: '#000000', transparent: true, opacity: .6, depthWrite: false });
   const shadow = new THREE.Mesh(new THREE.CircleGeometry(.45, 24), shadowMat); shadow.rotation.x = -Math.PI / 2; scene.add(shadow);
   const carMeshes = new Map();
-  const tireGeometry = new THREE.CylinderGeometry(.19, .19, .12, 10);
-  const disposeCar = m => { m.traverse(o => { if (o.material?.userData.carOwned) o.material.dispose(); }); scene.remove(m); };
-  function carModel(c) {
-    const group = new THREE.Group(); scene.add(group); const w = c.wid * S, l = c.len * S;
-    const paint = mat(new THREE.Color(c.body || c.color).multiplyScalar(.55), .46); paint.userData.carOwned = true;
-    const shapes = surfaces.coachwork(c.type, l, w);
-    group.add(new THREE.Mesh(shapes.body, paint), new THREE.Mesh(shapes.cabin, surfaces.glass));
-    box(group, metal, 0, .21, 0, l*.88, .12, w*.9);
-    box(group, paint, -.06, c.type === 'danfo' ? 1.075 : .8, 0, l*(c.type === 'danfo' ? .64 : .29), .035, w*.81);
-    for (const side of [-1,1]) {
-      box(group, surfaces.chrome, -.05, .52, side*w*.505, l*.72, .025, .018);
-      box(group, metal, l*.05, .66, side*w*.41, .035, .24, .025);
-      if (c.type === 'danfo') {
-        box(group, metal, 0, .42, side*w*.51, l*.9, .055, .018);
-        for (let pillar=-.3;pillar<.3;pillar+=.2) box(group, paint, l*pillar, .8, side*w*.4, .04, .48, .03);
-      }
-    }
-    for (const side of [-1, 1]) {
-      box(group, red, -l * .51, .42, side * w * .3, .03, .045, w * .25);
-      box(group, white, l * .51, .42, side * w * .3, .03, .045, w * .25);
-      for (const ax of [-1, 1]) { const tire = new THREE.Mesh(tireGeometry, sole); tire.rotation.x = Math.PI / 2; tire.position.set(ax * l * .32, .19, side * w * .51); group.add(tire); }
-    }
-    box(group, metal, l*.48, .29, 0, .04, .07, w*.8);
+  const fleet=new Map();
+  const fittings=new THREE.MeshStandardMaterial({vertexColors:true,metalness:.31,roughness:.39,envMap:reflection,envMapIntensity:.5});
+  const runningLights=new THREE.MeshBasicMaterial({vertexColors:true,toneMapped:false});
+  function disposeCar(group){
+    group.userData.paint.dispose();scene.remove(group);
+  }
+  function carModel(c){
+    const group=new THREE.Group();
+    if(!fleet.has(c.type))fleet.set(c.type,coachwork(THREE,c.type,c.len*S,c.wid*S));
+    const parts=fleet.get(c.type);
+    const paint=new THREE.MeshStandardMaterial({color:c.body||c.color,metalness:.47,roughness:.32,envMap:reflection,envMapIntensity:.58});
+    group.userData.paint=paint;
+    group.add(new THREE.Mesh(parts.paint,paint),new THREE.Mesh(parts.trim,fittings),new THREE.Mesh(parts.light,runningLights));
+    scene.add(group);
     return group;
   }
   const crowd=createCrowd(THREE,scene,100);
@@ -378,6 +369,6 @@ export function createThirdPerson({ canvas, city, reduced, coarse, onLost, decor
       post.render();
     },
     inspect: () => ({ residents: neighborhood.count, hero: hero.inspect(), post: post.enabled, yaw, pitch, distance, camera: camera.position.toArray(), calls: renderer.info.render.calls, triangles: renderer.info.render.triangles, geometries: renderer.info.memory.geometries }),
-    dispose() { neighborhood.dispose(); reflections.mesh.dispose(); post.dispose(); surfaces.dispose(); reflection.dispose(); canvas.removeEventListener('webglcontextlost', lost); const gs = new Set(), ms = new Set(), ts = new Set(); scene.traverse(o => { if (o.geometry) gs.add(o.geometry); if (o.material) for (const m of Array.isArray(o.material) ? o.material : [o.material]) { ms.add(m); if (m.map) ts.add(m.map); if (m.gradientMap) ts.add(m.gradientMap); } }); Object.values(artGeometries).forEach(g => gs.add(g)); Object.values(artMaterials).forEach(m => ms.add(m)); gs.forEach(g => g.dispose()); ms.forEach(m => m.dispose()); ts.forEach(t => t.dispose()); renderer.dispose(); }
+    dispose() { neighborhood.dispose(); reflections.mesh.dispose(); post.dispose(); surfaces.dispose(); reflection.dispose(); canvas.removeEventListener('webglcontextlost', lost); const gs = new Set(), ms = new Set(), ts = new Set(); scene.traverse(o => { if (o.geometry) gs.add(o.geometry); if (o.material) for (const m of Array.isArray(o.material) ? o.material : [o.material]) { ms.add(m); if (m.map) ts.add(m.map); if (m.gradientMap) ts.add(m.gradientMap); } }); for(const parts of fleet.values())Object.values(parts).forEach(g=>gs.add(g));ms.add(fittings);ms.add(runningLights); Object.values(artGeometries).forEach(g => gs.add(g)); Object.values(artMaterials).forEach(m => ms.add(m)); gs.forEach(g => g.dispose()); ms.forEach(m => m.dispose()); ts.forEach(t => t.dispose()); renderer.dispose(); }
   };
 }

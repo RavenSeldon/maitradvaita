@@ -2,7 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as T from '../xi/vendor/three.min.js';
 import {residentGeometry, cuts, joints} from '../xi/3d/city-wardrobe.js';
-import {createResident,stepFoot} from '../xi/3d/residents.js';
+import {createResident,posePartner,stepFoot} from '../xi/3d/residents.js';
+import {createNeighborhood} from '../xi/3d/neighborhood.js';
+import {createStreetLife} from '../xi/3d/street-life.js';
 
 test('each city outfit and its guard variant bind to one continuous rig',()=>{
   for(const index of cuts.keys())for(const guard of [false,true]){
@@ -55,9 +57,6 @@ test('blink, gaze and celebration stop under reduced motion',()=>{
   assert.deepEqual(capture(),base);
 });
 
-import {createNeighborhood} from '../xi/3d/neighborhood.js';
-import {createStreetLife} from '../xi/3d/street-life.js';
-
 test('two city scales preserve identity, bound detail and release pooled skeletons',()=>{
   for(const coarse of [true,false]){
     const scene=new T.Scene(),size=coarse?4:6;
@@ -91,4 +90,25 @@ test('distant commuters keep their colours as foreground people leave the batch'
   const now=new T.Color();coat.getColorAt(0,now);
   assert.equal(sample.getHex(),now.getHex());
   assert.equal(now.getHex(),new T.Color(cuts[4].cloth).getHex());
+});
+
+test('partners meet at the knuckles and recover over planted feet',()=>{
+  const pair=[0,1].map(i=>createResident(T,i,residentGeometry(T,i,true)));
+  const soles=[];
+  for(const phase of [0,Math.PI/2,Math.PI,3*Math.PI/2]){
+    const fists=pair.map((student,i)=>{
+      const {mesh}=student;
+      posePartner(mesh,student,i,phase/2.55,false);
+      mesh.updateMatrixWorld(true);
+      for(const j of [9,15]){
+        const ankle=mesh.skeleton.bones[j].getWorldPosition(new T.Vector3());
+        const start=soles[i*16+j]??=ankle;
+        assert.ok(start.distanceTo(ankle)<1e-6);
+      }
+      return mesh.skeleton.bones[6].localToWorld(new T.Vector3(0,-.06,0));
+    });
+    const d=fists[0].distanceTo(fists[1]);
+    if(phase%Math.PI===0)assert.ok(d>.21);
+    else assert.ok(d>.074&&d<.114,String(d));
+  }
 });

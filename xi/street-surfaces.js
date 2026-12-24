@@ -35,29 +35,8 @@ export function createStreetSurfaces(THREE) {
   const wall = new THREE.MeshStandardMaterial({color: '#ffffff', map: concrete, roughness: .87, metalness: .12});
   const road = new THREE.MeshStandardMaterial({color: '#373d49', map: asphalt, roughness: .39, metalness: .24});
   const glass = new THREE.MeshStandardMaterial({color: '#14242c', roughness: .24, metalness: .7});
-  const chrome = new THREE.MeshStandardMaterial({color: '#909aa3', roughness: .32, metalness: .72});
-  // Side profiles extruded across each vehicle: angled windscreen, bonnet and tail.
-  function hull(points, width) {
-    const shape = new THREE.Shape(); shape.moveTo(...points[0]);
-    for (const p of points.slice(1)) shape.lineTo(...p); shape.closePath();
-    const geo = new THREE.ExtrudeGeometry(shape, {depth: width, bevelEnabled: true, bevelSegments: 1, steps: 1, bevelSize: .025, bevelThickness: .025});
-    geo.translate(0, 0, -width / 2); return geo;
-  }
-  const bodies = new Map(), cabins = new Map();
-  function coachwork(type, l, w) {
-    if (!bodies.has(type)) {
-      const bus = type === 'danfo', bike = type === 'okada';
-      bodies.set(type, hull([[-l*.48,.23],[-l*.5,.43],[-l*.32,.55],[l*.17,.52],[l*.49,.4],[l*.46,.24]], bike ? w*.55 : w));
-      cabins.set(type, hull(bus
-        ? [[-l*.43,.52],[-l*.43,1.05],[l*.26,1.05],[l*.42,.78],[l*.4,.52]]
-        : [[-l*.3,.51],[-l*.19,.78],[l*.09,.78],[l*.29,.5]], bike ? w*.2 : w*.79));
-    }
-    return {body:bodies.get(type), cabin:cabins.get(type)};
-  }
-  return {wall, road, glass, chrome, coachwork, architecture, dispose() {
-    // Coachwork may belong only to cars which have already left the scene.
-    for (const geo of [...bodies.values(), ...cabins.values()]) geo.dispose();
-    architecture.dispose(); concrete.dispose(); asphalt.dispose(); wall.dispose(); road.dispose(); glass.dispose(); chrome.dispose();
+  return {wall, road, glass, architecture, dispose() {
+    architecture.dispose(); concrete.dispose(); asphalt.dispose(); wall.dispose(); road.dispose(); glass.dispose();
   }};
 }
 

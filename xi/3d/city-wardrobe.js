@@ -64,7 +64,7 @@ export function residentGeometry(T,index,guard=false){
   const ring=(b,c,at,r,t,tilt)=>add(b,new T.TorusGeometry(r,t,5,16),c,at,undefined,tilt);
 
   // Fitted jacket, standing collar, woven sash and twin swept lapels.
-  const waist=index===0?.14:.162,chest=index===1?.216:.197;
+  const waist=index===0 ? .14 : .162,chest=index===1 ? .216 : .197;
   const pattern=[[-.094,.166,.119],[-.078,.164,.118],[-.035,waist,.112],[.075,waist+.006,.111],
     [.19,chest-.012,.133,.009],[.26,chest,.138,.008],[.32,.215,.116],[.37,.157,.086],[.403,.089,.075]];
   shape(0,[[-.112,.158,.092],[-.074,.192,.119],[-.014,.19,.122],[.034,.173,.112],[.064,.143,.101]],dye.trouser,20);
@@ -120,14 +120,14 @@ export function residentGeometry(T,index,guard=false){
     vertices.setX(i,vertices.getX(i)*(1+[-.12,.14,-.04][index]*amount));
   }
   add(2,face,skin,undefined,[h,h,h]);
-  add(2,sculptedNose(T),skin,undefined,[h*(index===0?.86:1.02),h,h]);
+  add(2,sculptedNose(T),skin,undefined,[h*(index===0 ? .86 : 1.02),h,h]);
   // Curved ink and pigment strips, clipped to the planes of the face.
   function ribbon(b,rows,lift,c){
     const p=[],ix=[];
     for(const [i,[x,y,w]] of rows.entries()){
       for(const sign of [-1,1]){
         const v=y+w*sign;
-        p.push(x*h,v*h-(b===3?.006:0),faceDepth(x,v)*h+lift);
+        p.push(x*h,v*h-(b===3 ? .006 : 0),faceDepth(x,v)*h+lift);
       }
       if(i){
         const a=i*2-2;
@@ -140,10 +140,10 @@ export function residentGeometry(T,index,guard=false){
   for(const s of [-1,1]){
     oval(2,skin,[s*.106,-.019,0],[.016,.031,.015]);
     oval(2,'#53282a',[s*.112,-.019,.011],[.006,.018,.007]);
-    ring(2,trim,[s*.113,-.068,.002],index===1?.013:.022,.0035,[0,s*.83,0]);
+    ring(2,trim,[s*.113,-.068,.002],index===1 ? .013 : .022,.0035,[0,s*.83,0]);
     const wing=[.012,-.001,.007][index];
     const arc=(b,p,z,c)=>ribbon(b,p.map(([x,y,w])=>[x*s,y+wing*(x-.065)*10,w]),z,c);
-    arc(2,[[.023,.04,.002],[.04,.047,.006],[.08,.053,index===1?.008:.005],[.104,.051,.004],[.123,.043,0]],.003,ink);
+    arc(2,[[.023,.04,.002],[.04,.047,.006],[.08,.053,index===1 ? .008 : .005],[.104,.051,.004],[.123,.043,0]],.003,ink);
     arc(3,[[.018,.006,0],[.039,.01,.012],[.068,.014,.017],[.092,.017,.013],[.127,.024,0]],.003,ink);
     arc(3,[[.025,.006,0],[.041,.009,.009],[.067,.011,.012],[.091,.014,.009],[.11,.019,0]],.004,'#f4dfc9');
     const x=.064*s,z=faceDepth(x,.009)*h;
@@ -180,8 +180,8 @@ export function residentGeometry(T,index,guard=false){
       line(2,[[.082*k,.081-.017*k*k,.066-.024*k*k],[.076*k-.022,.143-.035*k*k,.081],[.073*k+.017,.152-.03*k*k,-.023],[.072*k,.08,-.075]],.023,j%2?'#b59d80':hair);
     }
     if(!alternate){
-    for(const s of [-1,1])ring(2,trim,[s*.047,.007,.103],.034,.0026,[0,s*.25,0]);
-    line(2,[[-.014,.012,.11],[0,.016,.112],[.014,.012,.11]],.0025,trim);
+      for(const s of [-1,1])ring(2,trim,[s*.047,.007,.103],.034,.0026,[0,s*.25,0]);
+      line(2,[[-.014,.012,.11],[0,.016,.112],[.014,.012,.11]],.0025,trim);
     }
   }else{
     for(let j=-5;j<=5;j++){
@@ -205,7 +205,7 @@ export function residentGeometry(T,index,guard=false){
     for(const y of [-.248,-.203])shape(a+1,[[y,.049,.051],[y+.009,.05,.052]],trim);
     add(a+2,sculptedPalm(T),skin,undefined,[.89,.9,.58]);
     const g=handSurface(T,-s),hand=new T.Mesh(g);
-    poseHand(hand,guard?.96:.27);
+    poseHand(hand,guard ? .96 : .27);
     const v=new T.Vector3(),p=g.attributes.position;
     for(let j=0;j<p.count;j++)hand.getVertexPosition(j,v).toArray(p.array,j*3);
     hand.material.dispose();

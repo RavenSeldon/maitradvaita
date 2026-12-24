@@ -35,7 +35,7 @@ import { createCityDetail } from './city-detail.js';
 import { mountStepSchool } from './step-school.js';
 import { createStepEffects } from './step-effects.js';
 import { createNeighborhood } from './neighborhood.js';
-import { createResident } from './residents.js';
+import { createResident, posePartner } from './residents.js';
 import { residentGeometry } from './city-wardrobe.js';
 import { createDojoFloor, createRoofSparrer } from './dojo-floor.js';
 import { createDojoSanctuary, createStairGate } from './crystal-dojo.js';
@@ -936,17 +936,10 @@ function animate(dt) {
     });
   }
   dojo.userData.fighters.forEach((f,i)=>{
-    const student=dojo.userData.students?.[i],side=i?1:-1;
+    const student=dojo.userData.students?.[i];
     f.visible=!onCourt;
     if(student)student.mesh.visible=onCourt;
-    const body=onCourt?student.mesh:f;
-    body.position.set(side*.72,0,0);
-    body.rotation.y=-side*Math.PI/2+.18;
-    if(onCourt){
-      // Each partner answers the other after a short recovery in guard.
-      const reach=Math.max(0,Math.sin(phase*2.55+i*Math.PI))**8;
-      student.pose({time:phase,seed:i,guard:1,reach,still:reduced});
-    }
+    posePartner(onCourt?student.mesh:f,onCourt?student:null,i,phase,reduced);
   });
   towerMat.uniforms.time.value = clock;
   duel.animate(dt, clock);
