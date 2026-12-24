@@ -217,6 +217,49 @@ function irisGeometry(color){
   const g=geometry(p,ix);g.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));return g;
 }
 
+// Plaits gather into an off-centre crown above the back of the head.
+// Skin, eyebrows and eyelids stay on the original expression rig.
+function knottedPlaits(){
+  const parts=[hairScalpGeometry()];
+  for(let i=-4;i<=4;i++){
+    const x=i/4,edge=Math.abs(x);
+    const curve=new THREE.CatmullRomCurve3([
+      new THREE.Vector3(.122*x,.100-edge*.032,.088-edge*edge*.07),
+      new THREE.Vector3(.130*x,.153-edge**2*.063,.07),
+      new THREE.Vector3(.108*x,.205-edge**2*.067,-.016),
+      new THREE.Vector3(.048*x,.18,-.112)
+    ]);
+    parts.push(new THREE.TubeGeometry(curve,10,.018,6,false));
+  }
+  const bun=new THREE.SphereGeometry(1,14,10);
+  const v=bun.attributes.position;
+  for(let i=0;i<v.count;i++){
+    const x=v.getX(i),y=v.getY(i),z=v.getZ(i),r=1+.1*Math.cos(Math.atan2(z,x)*7+y*2);
+    v.setXYZ(i,.105*x*r,.217+.104*y,-.136+.099*z*r);
+  }
+  parts.push(bun);return merge(parts);
+}
+
+// A single fluted silhouette. Short coils catch a narrow band of moonlight.
+function silverCrown(){
+  const p=[],ix=[],n=40,rows=17;
+  for(let j=0;j<rows;j++){
+    const t=j/rows,lat=-1.06+t*(Math.PI/2+1.06);
+    for(let i=0;i<n;i++){
+      const a=i*2*Math.PI/n,f=Math.cos(a),r=(1+.046*Math.sin(a*10+t*4)*Math.sin(t*Math.PI))*Math.cos(lat);
+      p.push(.199*r*Math.sin(a),.136+.144*Math.sin(lat)+(.075*f-.029)*(1-t)**2,
+        -.032+.183*r*f);
+    }
+  }
+  const top=p.length/3;p.push(0,.28,-.032);
+  for(let j=0;j<rows;j++)for(let i=0;i<n;i++){
+    const a=j*n+i,b=j*n+(i+1)%n;
+    if(j===rows-1)ix.push(a,b,top);
+    else ix.push(a,b,b+n,a,b+n,a+n);
+  }
+  return merge([hairScalpGeometry(),geometry(p,ix)]);
+}
+
 export function createAnimeHead(parent,{cel,rival=false}){
   const head=new THREE.Group();head.name='head';parent.add(head);
   const expression={eyes:[],brows:[],gazes:[]};head.userData.expression=expression;
@@ -227,10 +270,11 @@ export function createAnimeHead(parent,{cel,rival=false}){
   const irisSurface=irisGeometry(rival?'#c2a16b':'#91ad82'),irisPigment=new THREE.MeshBasicMaterial({vertexColors:true});
   const mesh=(g,m,at=[0,0,0],parentNode=head)=>{const o=new THREE.Mesh(g,m);o.position.set(...at);parentNode.add(o);return o;};
   const shell=mesh(animeHeadGeometry(rival),skin);
+  const shadow=cel(rival?'#78513f':'#654534',{skin:true});
   const contour=new THREE.Mesh(shell.geometry,new THREE.MeshBasicMaterial({color:'#070d17',side:THREE.BackSide}));contour.scale.setScalar(1.018);shell.add(contour);
   for(const side of [-1,1]){
     const ear=mesh(new THREE.SphereGeometry(1,10,8),skin,[side*.135,-.015,-.004]);ear.scale.set(.016,.030,.016);
-    const concha=mesh(new THREE.SphereGeometry(1,8,6),cel(rival?'#78513f':'#654534',{skin:true}),[side*.143,-.015,.008]);concha.scale.set(.006,.018,.006);concha.name='inner ear fold';
+    const concha=mesh(new THREE.SphereGeometry(1,8,6),shadow,[side*.143,-.015,.008]);concha.scale.set(.006,.018,.006);concha.name='inner ear fold';
     const eye=new THREE.Group();eye.position.set(side*.066,.013,.110);eye.rotation.y=side*.25;eye.scale.y=.72;head.add(eye);expression.eyes.push(eye);
     const shape=(pts,mat,z,rounded=false)=>mesh((rounded?curvedEyePlane:plane)(pts.map(([x,y])=>[x*side,y])),mat,[0,0,z],eye);
     // Narrow almond eyes and a heavier upper lid read as focused, rather than
@@ -245,7 +289,7 @@ export function createAnimeHead(parent,{cel,rival=false}){
     brow.name='expressive brow';expression.brows.push({brow,side});
     const lowerLid=plane([[-.027,-.022],[-.008,-.026],[.015,-.021],[.006,-.024],[-.009,-.028]].map(([x,y])=>[x*side,y]));
     const crease=new THREE.CatmullRomCurve3([[-.033,.023,.001],[-.014,.029,.003],[.015,.030,.003],[.033,.020,.001]].map(([x,y,z])=>new THREE.Vector3(x*side,y,z)));
-    const lid=mesh(merge([lowerLid,new THREE.TubeGeometry(crease,16,.0018,4,false)]),cel(rival?'#78513f':'#654534',{skin:true}),[0,0,-.001],eye);lid.name='sculpted lid crease';
+    const lid=mesh(merge([lowerLid,new THREE.TubeGeometry(crease,16,.0018,4,false)]),shadow,[0,0,-.001],eye);lid.name='sculpted lid crease';
   }
   mesh(animeNoseGeometry(rival),skin).name='sculpted nose';
   const nostrils=[];
@@ -263,6 +307,75 @@ export function createAnimeHead(parent,{cel,rival=false}){
 
   const hair=mesh(rival?sweptHairGeometry():naturalHairGeometry(),dark);hair.name=rival?'swept anime hair':'natural coiled hair';
   const hairContour=new THREE.Mesh(hair.geometry,new THREE.MeshBasicMaterial({color:'#060b16',side:THREE.BackSide}));hairContour.scale.set(1.018,1.015,1.018);hair.add(hairContour);
+  if(rival){
+    const styles=[hair,mesh(knottedPlaits(),dark),mesh(silverCrown(),cel('#bdb5aa',{edge:true,edgeStrength:.32,hair:'crop'}))];
+    styles[1].name='knotted plaits';styles[2].name='silver crown';
+    for(const style of styles.slice(1)){
+      const edge=new THREE.Mesh(style.geometry,hairContour.material);
+      edge.scale.copy(hairContour.scale);style.add(edge);style.visible=false;
+    }
+    const gold=new THREE.MeshStandardMaterial({color:'#ffc164',metalness:.42,roughness:.35});
+    const cuff=mesh(new THREE.TorusGeometry(.082,.009,6,24),gold,[0,.158,-.106]);
+    cuff.rotation.x=.98;cuff.visible=false;
+    // Fine copper braids sweep from the brow into the knot. Silver wings
+    // are mounted just under each outer brow, clear of the moving pupils.
+    const strands=[],wings=[];
+    for(const side of [-1,1]){
+      for(const i of [1,2,3]){
+        const x=side*i/4,k=x*x;
+        const line=new THREE.CatmullRomCurve3([
+          new THREE.Vector3(.122*x,.094-k*.026,.118-k*.057),
+          new THREE.Vector3(.132*x,.160-k*.065,.088),
+          new THREE.Vector3(.113*x,.222-k*.067,-.016),
+          new THREE.Vector3(.051*x,.194,-.11)
+        ]);
+        strands.push(new THREE.TubeGeometry(line,14,.005,5,false));
+      }
+      const wing=plane([[.065,.028],[.104,.032],[.123,.046],[.104,.026],[.085,.029]].map(([x,y])=>[x*side,y]));
+      const attr=wing.attributes.position;
+      for(let j=0;j<attr.count;j++)attr.setZ(j,.114-(Math.abs(attr.getX(j))-.066)*.30);
+      wings.push(wing);
+      for(let j=0;j<3;j++){
+        const star=new THREE.OctahedronGeometry(.0036-.00045*j);
+        star.translate(side*(.025+.011*j),.049+.006*j,.125-.004*j);
+        star.setIndex(Array.from({length:star.attributes.position.count},(_,i)=>i));
+        wings.push(star);
+      }
+    }
+    const thread=mesh(merge(strands),new THREE.MeshStandardMaterial({color:'#e35349',metalness:.23,roughness:.56}));
+    const paint=mesh(merge(wings),new THREE.MeshBasicMaterial({color:'#ffebdc',side:THREE.DoubleSide}));
+    thread.visible=paint.visible=false;
+    const jewels=[];
+    for(const side of [-1,1]){
+      const hoop=new THREE.TorusGeometry(.026,.004,5,16);
+      hoop.rotateY(side*1.3);hoop.translate(side*.151,-.054,.004);jewels.push(hoop);
+    }
+    const hoops=mesh(merge(jewels),gold);hoops.visible=false;
+    const base=shell.geometry.attributes.position.array.slice();
+    head.userData.dress=(round,dyes)=>{
+      // Change the jaw below the eye sockets, keeping the skin under the lids.
+      const pos=shell.geometry.attributes.position;
+      for(let i=0;i<pos.count;i++){
+        const weight=THREE.MathUtils.smoothstep(-pos.getY(i),.015,.14);
+        pos.setX(i,base[3*i]*(1+weight*[0,-.11,.21][round-1]));
+      }
+      pos.needsUpdate=true;shell.geometry.computeVertexNormals();shell.geometry.computeBoundingSphere();
+      expression.aperture=[.67,.78,.57][round-1];
+      expression.brows.forEach(({side,brow},i)=>{
+        const eye=expression.eyes[i];
+        eye.rotation.z=side*[.055,.135,-.036][round-1];
+        eye.scale.x=[1,1.04,.95][round-1];
+        brow.scale.y=[1.1,.95,1.25][round-1];
+      });
+      mouth.scale.x=lip.scale.x=[1,1.14,.88][round-1];
+      irisPigment.color.set(['#ffc87e','#dfb1ff','#96fffa'][round-1]);
+      irisPigment.color.multiplyScalar(round===1?1:1.45);
+      for(const gaze of expression.gazes)gaze.scale.x=round===2?1.18:1.08;
+      styles.forEach((style,i)=>style.visible=i===round-1);
+      skin.color.set(dyes.skin);shadow.color.set(dyes.shadow);lip.material.color.set(dyes.lip);
+      styles[round-1].material.color.set(dyes.hair);thread.visible=paint.visible=cuff.visible=round===2;hoops.visible=round>1;
+    };
+  }
   if(!rival){
     // Fine round frames from Ben's supplied portrait. Open lenses preserve the
     // eyes and avoid transparent sorting; one combined mesh holds both rims.
@@ -292,7 +405,7 @@ export function poseDojoFace(head,{focus=0,hurt=0,laugh=0,gaze=0,impact=0}={}){
   const clamp=x=>Math.max(0,Math.min(1,x));
   focus=clamp(focus);hurt=clamp(hurt);laugh=clamp(laugh);impact=clamp(impact);
   for(const eye of head.userData.expression.gazes)eye.position.x=Math.max(-1,Math.min(1,gaze))*.004;
-  for(const eye of head.userData.expression.eyes)eye.scale.y=.72*Math.max(.12,1-.18*focus-.55*hurt-.22*laugh-.12*impact);
+  for(const eye of head.userData.expression.eyes)eye.scale.y=(head.userData.expression.aperture??.72)*Math.max(.12,1-.18*focus-.55*hurt-.22*laugh-.12*impact);
   for(const {brow,side} of head.userData.expression.brows){
     brow.rotation.z=side*(-.13*focus+.10*hurt+.09*laugh);
     brow.position.y=-.003*focus+.003*hurt+.006*laugh;

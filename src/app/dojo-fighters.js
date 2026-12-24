@@ -1,3 +1,4 @@
+import { schools } from './dojo-roster.js';
 import { LOOK } from '../../xi/3d/look.js';
 
 // Original articulated silhouettes. Poses read existing bout state; they never alter it.
@@ -11,8 +12,9 @@ export function drawFighter(c, s, player, quiet) {
   const recoil=(player?p.hurt:e.flash)>0;
   const lean=(recoil?-9:striking?8:winding?-5:guarding?3:0)*facing;
   const shoulder=[lean,duck?-28:-39], head=[lean+facing*2,duck?-43:-56];
-  const coat=player?'#ddd7c7':'#192536', trim=player?'#a9e6df':'#e78091';
-  const skin=player?LOOK.skin:'#a67456';
+  const dyes=schools[s.round-1];
+  const coat=player?'#ddd7c7':dyes.coat, trim=player?'#a9e6df':dyes.accent;
+  const skin=player?LOOK.skin:dyes.skin;
   c.save(); c.translate(x,y); c.scale(1.35,1.35);
   c.fillStyle='#0009'; c.beginPath(); c.ellipse(0,19,31,10,0,0,Math.PI*2); c.fill();
   if(duck&&!quiet) {
@@ -46,7 +48,9 @@ export function drawFighter(c, s, player, quiet) {
   for(const hand of [rearHand,leadHand]){c.fillStyle=skin;c.beginPath();c.arc(...hand,3.8,0,Math.PI*2);c.fill();}
   limb([[head[0],head[1]+6],[shoulder[0],shoulder[1]]],skin,5);
   c.fillStyle=skin;c.beginPath();c.ellipse(head[0],head[1],7,9,0,0,Math.PI*2);c.fill();
-  c.fillStyle=player?'#c8d0d5':'#080e17';c.beginPath();c.ellipse(head[0]-facing,head[1]-4,7,5,-facing*.2,Math.PI,Math.PI*2);c.fill();
+  c.fillStyle=player?'#c8d0d5':dyes.hair;c.beginPath();c.ellipse(head[0]-facing,head[1]-4,7,5,-facing*.2,Math.PI,Math.PI*2);c.fill();
+  if(!player&&s.round===2){c.beginPath();c.arc(head[0]-facing*6,head[1]-9,4,0,Math.PI*2);c.fill();}
+  if(!player&&s.round===3){c.beginPath();c.ellipse(head[0]-facing,head[1]-4,10,8,0,Math.PI,Math.PI*2);c.fill();}
   limb([[head[0]+facing*3,head[1]-1],[head[0]+facing*6,head[1]-1]],'#e6d5c5',1);
   if(guarding){c.strokeStyle=p.token?'#ffe7a2':'#a8f0e6';c.lineWidth=2;c.beginPath();c.arc(0,-20,34,angle-.85,angle+.85);c.stroke();}
   // A short strike trace follows the hand; impact light appears only on an actual hit.

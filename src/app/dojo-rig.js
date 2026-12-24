@@ -1,9 +1,12 @@
+import { handSurface,poseHand as poseDigits } from '../../xi/3d/hand-surface.js';
+import { schools } from './dojo-roster.js';
+import { RIVALS } from '../core/dojo.js';
 import { createTurnFlow } from '../../xi/3d/motion-flow.js';
 import * as THREE from '../../xi/vendor/three.min.js';
 import { jacketStitchGeometry, bootUpperDetailGeometry, createFoldedSashGeometry, createCoatFlex } from './dojo-tailoring.js';
 import { createAnimeHead, poseDojoFace } from './dojo-character.js';
 import { createDojoPalette, createDojoInk } from './dojo-materials.js';
-import { createLimb, createTorso, bootGeometry, palmGeometry, fingerSegmentGeometry } from './dojo-anatomy.js';
+import { createLimb, createTorso, bootGeometry, palmGeometry } from './dojo-anatomy.js';
 import { createFootwork, createWeightShift, damp, smooth, strikePose, solveKnee, solveArm, readyPose, createDodgeFlow, strikeReturnArc, strikeTorsoReach, createStrideFlow, createClothFlow, strikeWeight, bootPivotOffset, kickChamber, contactLoad, fingerClosure, createStrikeArrival, contactSettle, parryDeflect, releaseWave } from './dojo-motion.js';
 
 // Original dojo-only training rig. Shared city avatars and bout rules stay independent.
@@ -19,7 +22,6 @@ export function createDojoFighter(scene, rival=false) {
   const seam=material(rival?'#e267ae':'#80d6d4',.6,.2);seam.emissive.set(rival?'#8b245c':'#126a7a');seam.emissiveIntensity=.65;
   const contour=new THREE.MeshBasicMaterial({color:'#070d19',side:THREE.BackSide});
   function outline(o){const edge=new THREE.Mesh(o.geometry,contour);edge.scale.setScalar(1.022);edge.name='ink contour';o.add(edge);return o;}
-  const digit=fingerSegmentGeometry();
   const sphere=new THREE.SphereGeometry(1,16,12),cylinder=new THREE.CylinderGeometry(1,1,1,12);
   function mesh(parent,g,m,at=[0,0,0],scale=[1,1,1]){const o=new THREE.Mesh(g,m);o.position.set(...at);o.scale.set(...scale);parent.add(o);return o;}
   function ellipsoid(parent,m,at,scale){return mesh(parent,sphere,m,at,scale);}
@@ -68,7 +70,8 @@ export function createDojoFighter(scene, rival=false) {
   const mantleGeometry=new THREE.BufferGeometry(),mantleIndices=[];
   for(let i=0;i<7;i++){const a=i*2;mantleIndices.push(a,a+1,a+2,a+1,a+3,a+2);}
   mantleGeometry.setAttribute('position',new THREE.Float32BufferAttribute(mantlePoints.flat(),3));mantleGeometry.setIndex(mantleIndices);mantleGeometry.computeVertexNormals();
-  torsoSurface.bindPanel(mantleGeometry,cel(rival?'#bd8e8d':'#cedcd5',{side:THREE.DoubleSide}),'continuous ivory shoulder wrap');
+  const mantle=cel(rival?'#bd8e8d':'#cedcd5',{side:THREE.DoubleSide});
+  torsoSurface.bindPanel(mantleGeometry,mantle,'continuous ivory shoulder wrap');
   for(const side of [-1,1]){
     const dart=panel(chest,[[side*.21,.26],[side*.16,.20],[side*.14,.04],[side*.155,.10]],lining,.001);dart.position.z=.144;
   }
@@ -167,20 +170,18 @@ export function createDojoFighter(scene, rival=false) {
     profile(cuff,[[.029,.054],[.038,.054]],seam,[0,0,0]);
     mesh(cuff,bindingGeometry,binding).name='raised bracer binding';
     mesh(fist,palmGeometry(),glove);
+    const digits=mesh(fist,handSurface(THREE,side),skin);
+    digits.name='articulated digits';
     const fingers=[];
     for(let i=0;i<4;i++){
       const finger=group(fist,'finger hinge'),length=[.061,.072,.067,.052][i];
-      finger.position.set(-.033+i*.022,.034,.006);
-      mesh(finger,digit,skin,[0,length*.28,0],[.0105,length*.30,.0115]);
+      finger.position.set(side*[.033,.0105,-.0115,-.032][i],[.044,.046,.044,.04][i],-.002);
       const tip=group(finger,'distal finger hinge');tip.position.y=length*.54;
-      mesh(tip,digit,skin,[0,length*.22,0],[.0095,length*.25,.0105]);
       fingers.push({base:finger,tip});
     }
     const thumb=group(fist,'opposed thumb hinge');thumb.position.set(side*.043,-.012,.025);
-    mesh(thumb,digit,skin,[0,.014,0],[.0135,.023,.014]);
     const thumbTip=group(thumb,'distal thumb hinge');thumbTip.position.y=.029;
-    mesh(thumbTip,digit,skin,[0,.009,0],[.012,.019,.012]);
-    return {side,surface,cuff,fist,fingers,thumb,thumbTip,open:0,wristBrace:0,reach:0,coil:0,returning:0,tail:0,style:0};
+    return {side,surface,cuff,fist,digits,fingers,thumb,thumbTip,open:0,wristBrace:0,reach:0,coil:0,returning:0,tail:0,style:0};
   });
   profile(body,[[-.12,.19],[0,.21],[.06,.19]],pants,[0,-.065,0],[1,1,.8]);
   const boot=bootGeometry(),outsole=bootGeometry(true),bootDetail=bootUpperDetailGeometry();
@@ -210,7 +211,19 @@ export function createDojoFighter(scene, rival=false) {
   const grin=head.getObjectByName('SDZ grin'),quietMouth=head.getObjectByName('quiet mouth'),lowerLip=head.getObjectByName('lower lip plane');
   let headYaw=0,headPitch=.10,headRoll=0,eyeImpact=0;
   let previousTime=null,hipLoad=0,counterBlend=0,counterReadyBlend=0,releaseGather=0,releaseBurst=0,guardBlend=0,evadeSideBlend=0,evadeForwardBlend=0,evadeUpperBlend=0,hurtBlend=0,movingBlend=0,extensionBlend=0,pelvisBlend=0,torsoBlend=0,returnBlend=0,coilBlend=0,kickBlend=0,chamberBlend=0,sashTilt=.12,poseHand=-1,turnSign=1;
-  function update({time=0,speed=0,reduced=false,quiet=reduced,kata=null,dash=null,contact=null,guard=false,hurt=false,laugh=false,counterReady=false,release=0}){
+  let opponent=0;
+  function dress(round){
+    const dyes=schools[round-1];
+    opponent=round;root.name=RIVALS[round-1];
+    head.userData.dress(round,dyes);
+    for(const m of [cloth,fabric,armor])m.color.set(dyes.coat);
+    for(const m of [mantle,ivory,binding,wrap])m.color.set(dyes.binding);
+    lining.color.set(dyes.lining);skin.color.set(dyes.skin);pants.color.set(dyes.pants);
+    seam.color.set(dyes.accent);seam.emissive.set(dyes.accent);
+    framing[0].size=round===2?.38:.31;
+  }
+  function update({time=0,round=1,speed=0,reduced=false,quiet=reduced,kata=null,dash=null,contact=null,guard=false,hurt=false,laugh=false,counterReady=false,release=0}){
+    if(rival&&round!==opponent)dress(round);
     const dt=previousTime===null?0:Math.max(0,Math.min(.1,time-previousTime));
     const reset=previousTime===null||time<previousTime;previousTime=time;
     const blend=(v,target,rate=24)=>reset||reduced?target:damp(v,target,dt,rate);
@@ -366,6 +379,11 @@ export function createDojoFighter(scene, rival=false) {
       const start=[side*(.274-reach*.018),(lead?.366:.397)+ready.shoulder*(lead?1:.65)+reach*.026,scapula];
       const e=[side*(lead?.28:.26),(lead?.15:.23)+guardBlend*.12,lead?.27:.12];
       const hand=[side*((lead?.16:.13)-guardBlend*.025),(lead?.425:.55)+guardBlend*(lead?.14:.07)+(lead?ready.lead:ready.rear),(lead?.46:.20)-guardBlend*(lead?.12:.025)];
+      // Velvet measures the cut with a high lead. The Evening opens low
+      // before the sweep. Fade to the shared IK targets during commitment.
+      const stance=(1-Math.min(1,Math.abs(wind)+reach+kick+chamber))*(1-hurtBlend);
+      if(opponent===2){hand[1]+=stance*(lead?.112:-.064);hand[2]+=stance*(lead?.055:.035);}
+      if(opponent===3){hand[1]-=stance*(lead?.143:.056);hand[0]+=side*.10*stance;e[0]+=side*.065*stance;}
       e[0]-=.14*wind*side;e[2]-=.18*wind;hand[2]-=.22*wind;e[1]+=.18*reach;e[2]+=.24*reach;hand[0]*=1-reach;hand[1]+=.06*reach;hand[2]+=(lead?.32:.43)*reach;
       if(!attacking){hand[1]+=.14*extension*(1-reach);hand[2]-=.03*extension*(1-reach);e[0]-=side*.07*extension*(1-reach);}
       if(arm.style===1){hand[0]+=(-side*.03-hand[0])*reach;hand[2]-=.25*reach;e[0]-=side*.12*reach;e[2]+=.17*reach;}
@@ -391,6 +409,7 @@ export function createDojoFighter(scene, rival=false) {
       e[2]+=strideElbow*.65;start[2]-=strideElbow*.22;
       const openTarget=Math.min(1,Math.max((lead?(rival?.45:.95):.06)*(1-guardBlend*.75)*(1-reach)*(1-Math.max(0,wind))*(1-dodgeBlend*.55)*(1-brace*.65),lead?deflect*.95:0,burst*.95));
       arm.open=blend(arm.open,openTarget,34);
+      poseDigits(arm.digits,1-arm.open);
       for(const [i,finger] of arm.fingers.entries()){
         const pose=fingerClosure(arm.open,i);
         finger.base.rotation.x=pose.base;finger.base.rotation.z=pose.spread;

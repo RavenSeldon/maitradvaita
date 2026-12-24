@@ -70,7 +70,17 @@ export function sculptedNose(T){
   return surface(T,p,ix);
 }
 export function sculptedPalm(THREE){
- return new THREE.LatheGeometry([[.018,0],[.012,.026],[-.006,.039],[-.027,.051],[-.052,.053],[-.071,.042],[-.08,.024],[-.083,0]].reverse().map(([y,r])=>new THREE.Vector2(r,y)),14);
+ // From the knuckle shelf to a narrow wrist that extends inside the sleeve.
+ const g=new THREE.LatheGeometry([[-.081,0],[-.075,.038],[-.064,.047],[-.042,.051],
+   [-.019,.048],[.002,.038],[.032,.037],[.041,0]].map(([y,r])=>new THREE.Vector2(r,y)),12);
+ const p=g.attributes.position;
+ for(let i=0;i<p.count;i++){
+   const x=p.getX(i),y=p.getY(i),z=p.getZ(i);
+   const pad=THREE.MathUtils.smoothstep(-y,.002,.06);
+   p.setZ(i,z*(1-.31*pad)+pad*.002*Math.abs(z)/.05);
+   p.setY(i,y+pad*x*x*2.2);
+ }
+ g.computeVertexNormals();return g;
 }
 export function taperedFinger(THREE,length,radius=.012){
  const pos=[],indices=[],sides=8,rings=7;

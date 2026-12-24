@@ -273,7 +273,7 @@ export function createDojoThree(stage, onLost) {
       let kata=i===0?playerKata:null;
       if(i===1&&t.phase==='windup')kata={stage:s.round-1,elapsed:Math.max(0,((s.stepped?1.1:.9)-s.round*.08)-t.timer),windup:(s.stepped?1.1:.9)-s.round*.08,active:.18,recovery:.2};
       if(i===1&&t.phase==='recover'&&t.flash<=0&&!parried)kata={stage:s.round-1,elapsed:.12+Math.max(0,s.time-(rig.recoverAt??s.time)),windup:.12,active:.18,recovery:.2};
-      rig.update({time:s.time,speed,reduced:reducedMotion,quiet,kata,contact:i===0?contacts.player:rivalContact,guard:i===0&&t.guard,hurt:(i===0?t.hurt:t.flash)>0||parried,laugh:i===0&&t.laughCooldown>5.2,counterReady:i===0&&t.token,release:i===0?t.release:0,dash:i===0&&t.dodge>0?{t:.24-t.dodge,x:t.dx*.018,z:t.dy*.022}:null});
+      rig.update({time:s.time,round:s.round,speed,reduced:reducedMotion,quiet,kata,contact:i===0?contacts.player:rivalContact,guard:i===0&&t.guard,hurt:(i===0?t.hurt:t.flash)>0||parried,laugh:i===0&&t.laughCooldown>5.2,counterReady:i===0&&t.token,release:i===0?t.release:0,dash:i===0&&t.dodge>0?{t:.24-t.dodge,x:t.dx*.018,z:t.dy*.022}:null});
       const soles=rig.root.children.filter(o=>o.name==='contact-sole');
       soles.forEach((sole,j)=>{
         const shadow=contactShadows[i][j],contact=bootContact(sole);

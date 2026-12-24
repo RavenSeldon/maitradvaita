@@ -1,4 +1,5 @@
-import { articulatedFingers, sculptedPalm, taperedFinger, drapedCloth } from './raven-geometry.js';
+import { handSurface, poseHand } from './hand-surface.js';
+import { sculptedPalm, drapedCloth } from './raven-geometry.js';
 import { embroidered, silverCrop, facing, runningBoot } from './raven-tailoring.js';
 import { buildPortrait } from './raven-portrait.js';
 import { createAirFlow, createGroundFlow } from './travel-motion.js';
@@ -133,7 +134,14 @@ export function createHero({ THREE, scene, flowingTravel = false }) {
   const cloth=mesh(scarfTail,drapedCloth(THREE,[[0,-.07,.09],[-.16,-.17,.01],[-.39,-.249,-.076],[-.62,-.192,-.023],[-.80,-.022,.03]],{depth:.012,bend:-.064,fold:.03}),mats.silk,undefined,undefined,false,true);cloth.rotation.x=.55;cloth.rotation.y=-.25;
   const arms = [-1,1].map(side => {
     const shoulder = group(torso,[side*.295,.38,0],side<0?'left shoulder':'right shoulder');
-    segment(shoulder,.285,.092,.071,mats.coat,.95);
+    // Ease the sleeve head into the trapezius, leaving room at the armpit.
+    const jacket=segment(shoulder,.285,.092,.071,mats.coat,.95);
+    const sleeve=jacket.geometry.attributes.position;
+    for(let i=0;i<sleeve.count;i++){
+      const t=THREE.MathUtils.smoothstep(sleeve.getY(i),-.07,.043);
+      sleeve.setXYZ(i,sleeve.getX(i)-side*.032*t,sleeve.getY(i)+.032*t,sleeve.getZ(i));
+    }
+    jacket.geometry.computeVertexNormals();
     for(const [y,r,mat] of [[-.078,.095,mats.lining],[-.099,.094,mats.gold]]){
       mesh(shoulder,new THREE.CylinderGeometry(r,r-.001,mat===mats.gold?.009:.029,16,1,true),mat,[0,y,0],[1,1,.95]);
     }
@@ -142,9 +150,11 @@ export function createHero({ THREE, scene, flowingTravel = false }) {
     mesh(elbow,new THREE.CylinderGeometry(.067,.067,.016,12),mats.gold,[0,-.215,0]);
     const hand = group(elbow,[0,-.29,.005],'hand');
     mesh(hand,sculptedPalm(THREE),mats.skin,[0,0,0],[1,1,.64],true);
-    mesh(hand,sphere(),mats.glove,[0,-.024,-.022],[.046,.052,.014]);
-    const thumb=mesh(hand,taperedFinger(THREE,.067,.017),mats.skin,[-side*.038,-.015,.018]);thumb.rotation.set(-.45,0,-side*.65);
-    const fingers=mesh(hand,articulatedFingers(THREE),mats.skin);fingers.name='articulated fingers';
+    mesh(hand,new THREE.SphereGeometry(1,10,6),mats.glove,[0,-.024,-.022],[.046,.051,.012]);
+    // The street rig points down the local arm. Rotate the whole grasp into
+    // that frame so the thumb opposes the index through travel and combat.
+    const fingers=mesh(hand,handSurface(THREE,side),mats.skin,[0,-.028,.004]);
+    fingers.rotation.z=Math.PI;fingers.name='articulated fingers';
     return {shoulder,elbow,hand,fingers,grip:0};
   });
   mesh(torso,new THREE.CylinderGeometry(.074,.083,.17,12),mats.skin,[0,.515,0],[1,1,.9],true);
@@ -453,7 +463,7 @@ export function createHero({ THREE, scene, flowingTravel = false }) {
       const leadPalm=kata?.stage===0&&i===0;
       const target=leadPalm ? .08 : (kata||holdGuard) ? .86 : stepping ? .65 : moving ? .42 : .16;
       arm.grip=reset||reduced?target:arm.grip+(target-arm.grip)*(1-Math.exp(-elapsed*(leadPalm?42:20)));
-      arm.fingers.morphTargetInfluences[0]=arm.grip;
+      poseHand(arm.fingers,arm.grip);
     }
     capturePose(renderedPose);renderedReady=true;
     const targetLag=dash ? .85 : groundTravel ? pace*.28+momentum.brake*.18+flight.landing*.20 : moving ? pace*.28 : Math.max(0,-vy)*.018;
