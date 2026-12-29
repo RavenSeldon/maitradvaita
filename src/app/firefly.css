@@ -1,0 +1,70 @@
+/* A margin light that follows a line of type without changing its measure. */
+#main [data-firefly-host=relative] {position:relative;}
+#main #reading-firefly {
+  position:absolute; display:block; pointer-events:none; user-select:none;
+  padding:0; margin:0; border:none; z-index:1; border-radius:3px;
+  background:linear-gradient(95deg,#ff444a28,#ffac6916 55%,#ff644900);
+  mix-blend-mode:screen;
+}
+#main #reading-firefly::after {
+  content:''; position:absolute; height:1px; bottom:-1px; left:-5px; right:0;
+  background:linear-gradient(90deg,#ffe998,#ff3b5c 10%,#ef465f84 66%,transparent);
+  box-shadow:0 2px 7px #ff22333b;
+}
+#main #reading-firefly > svg {
+  position:absolute; width:var(--wing); height:auto; max-width:none; top:50%; right:calc(100% + 1px);
+  transform:translateY(-53%) rotate(-13deg); overflow:visible;
+  filter:drop-shadow(0 0 3px #ff6642) drop-shadow(0 0 8px #ff1849);
+}
+#thread-panel .firefly-tools {
+  margin:0 0 12px 14px; border:1px solid #ea996e36; border-radius:12px;
+  background:linear-gradient(110deg,#f3404712,#ed936007 60%,transparent);
+}
+#thread-panel .firefly-tools button {
+  width:100%; min-height:44px; display:flex; align-items:center; gap:10px;
+  padding:9px 14px; border-radius:12px; text-align:left;
+  font:17px/1.2 var(--serif); color:#ffedcf;
+}
+#thread-panel .firefly-tools svg {width:28px; flex:none;filter:drop-shadow(0 0 7px #fa3154ab);}
+#thread-panel .firefly-tools small {
+  font:12px/1.5 var(--sans); letter-spacing:normal; text-transform:none; margin:4px 0 0;
+  color:#d8c4c5; text-wrap:pretty;
+}
+#thread-panel .firefly-tools b {
+  margin-left:auto; font:12px/1 var(--sans); border:1px solid #eac8b84a; border-radius:20px;
+  padding:8px 0; min-width:44px; color:#d9c1bc; text-align:center;
+}
+#thread-panel [aria-checked=true] b {background:#821b34; border-color:#ff8886; color:#fff5df;}
+#thread-panel [data-firefly-return] {
+  border-radius:0 0 12px 12px; border-top:1px solid #ea996e36;
+  justify-content:space-between; font-size:15px; color:var(--blush);
+}
+#thread-panel [data-firefly-return] span {font-size:19px;}
+.display-controls #red-thread[data-firefly-on] {
+  border-color:#ff936c; color:#ffedba; box-shadow:inset 0 0 16px #f635442d,0 0 10px #ff3a5121;
+}
+@media(max-width:400px) {
+  #thread-panel .firefly-tools {margin-left:10px;}
+  #thread-panel .firefly-tools button {gap:7px;padding-inline:9px;}
+  #thread-panel .firefly-tools svg {width:23px;}
+}
+@media(forced-colors:active) {
+  #main #reading-firefly {outline:1px solid Highlight; mix-blend-mode:normal;}
+}
+.display-controls #red-thread[data-firefly-on] svg {width:32px; height:24px;}
+@media(max-width:520px) {
+  .display-controls #red-thread[data-firefly-on] svg {width:24px; height:22px;}
+}
+@media(prefers-reduced-motion:no-preference) {
+  body:not(.still) #main #reading-firefly.returning::before {
+    content:''; position:absolute; bottom:-1px; height:2px; left:0; width:28%;
+    background:linear-gradient(90deg,#fff7bf,#ff3849 18%,transparent);
+    filter:drop-shadow(0 0 3px #ff363d); opacity:0;
+    animation:firefly-return 440ms cubic-bezier(.4,.1,.2,1);
+  }
+  @keyframes firefly-return {
+    from {opacity:0; transform:translateX(250%);}
+    18%,75% {opacity:1;}
+    to {opacity:0;transform:translateX(0);}
+  }
+}

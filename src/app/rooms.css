@@ -1,4 +1,5 @@
 @import url("./red-thread.css");
+@import url("./firefly.css");
 /* Interior reading rhythm. Keep the entrance and cosmos on their own sheet. */
 html:has(body[data-screen]:not([data-screen=cosmos])) {
   scroll-padding-block:56px calc(var(--dock-height,120px) + 12px);

@@ -1,3 +1,4 @@
+import { mountFirefly } from './firefly.js';
 import { resolveRoomRoute } from '../core/room-routes.js';
 import { esc, recordLink, recordName } from './constellation.js';
 import { realms, realmFor } from './realms.js';
@@ -74,12 +75,13 @@ const strand = `<svg class="strand" viewBox="0 0 470 72" preserveAspectRatio="no
   <g fill="#ffc0af"><circle cx="118" cy="27" r="1"/><circle cx="199" cy="58" r="1.2"/><circle cx="244" cy="24" r=".8"/><circle cx="328" cy="9" r=".9"/><circle cx="383" cy="45" r="1"/></g>
 </svg>`;
 
-function panel(current, trail, galaxy) {
+function panel(current, trail, galaxy, tools) {
   const step = (s, i) => `<li><a href="${esc(s.href)}"><span><small>${i ? esc(s.kind) : 'Back · ' + esc(s.kind)}</small>${esc(s.label)}</span><b aria-hidden="true">↶</b></a></li>`;
   return `<header><h2 id="trail-title">The red <em>thread</em></h2>
     <button type="button" data-dismiss aria-label="Close the red thread" autofocus>×</button>${strand}</header>
     <nav class="footsteps" aria-label="Retrace your steps">
       <div aria-current="location"><small>You are here${current ? ' · ' + esc(current.kind) : ''}</small>${esc(current?.label || 'Outside the visible layers')}</div>
+      ${tools}
       <ol>${trail.slice(0,3).map(step).join('')}</ol>
       ${trail.length > 3 ? `<details><summary>Earlier steps (${trail.length-3})</summary><ol>${trail.slice(3).map((s,i)=>step(s,i+3)).join('')}</ol></details>` : ''}
     </nav>
@@ -105,6 +107,7 @@ export function mountRedThread() {
   light.setAttribute('aria-haspopup','dialog');
   light.setAttribute('aria-label','Trail · Open the red thread');
   light.innerHTML = spark + 'Trail';
+  const fly = mountFirefly(document.getElementById('main'), light);
   const sheet = document.createElement('dialog');
   sheet.id = 'thread-panel';
   sheet.lang = 'en';
@@ -124,7 +127,7 @@ export function mountRedThread() {
     const [, screen, id] = resolveRoomRoute(location.hash).split('/');
     const work = projectFor(view, id);
     const galaxy = work ? realmFor(work.id).id : ['systems','realm'].includes(screen) ? id : '';
-    sheet.innerHTML = panel(here, trail, galaxy);
+    sheet.innerHTML = panel(here, trail, galaxy, fly.controls());
     sheet.scrollTop = 0;
   }
   light.addEventListener('click', () => {
@@ -133,7 +136,14 @@ export function mountRedThread() {
     sheet.showModal();
   });
   sheet.addEventListener('click', event => {
-    if (event.target.closest('[data-clear]')) {
+    if (event.target.closest('[data-firefly-switch]')) {
+      sheet.close();
+      fly.toggle();
+    } else if (event.target.closest('[data-firefly-return]')) {
+      sheet.close();
+      fly.find();
+    } else if (event.target.closest('[data-clear]')) {
+      fly.forget();
       route = [];
       draw();
       sheet.querySelector('[data-dismiss]').focus({preventScroll:true});
@@ -143,13 +153,19 @@ export function mountRedThread() {
       if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) sheet.close();
     }
   });
-  document.addEventListener('palace-thread-changed', () => { if (view) remember(); });
-  document.addEventListener('palace-plane-changed', () => { if (view) remember(); });
+  const changed = () => {
+    if (!view) return;
+    remember();
+    fly.visit(document.body.dataset.screen, view.layers);
+  };
+  document.addEventListener('palace-thread-changed', changed);
+  document.addEventListener('palace-plane-changed', changed);
   return (visible, rooms, screen) => {
     if (sheet.open) sheet.close();
     sheet.replaceChildren();
     view = visible;
     chambers = rooms;
+    fly.visit(screen, view.layers);
     if (screen === 'cosmos') {
       light.remove(); sheet.remove();
       return;

@@ -23,7 +23,7 @@ import { mountDepthSky, mountCosmosOrbit } from './spatial-motion.js';
 import { chamberPage, chamberTrail, chamberLink, mountChamber } from './chamber.js?v=red-thread-1';
 import { deepChamber, chamberOf, roomFor } from './chamber-model.js';
 import { projectFor } from './workspace-model.js';
-import { mountRedThread } from './red-thread.js';
+import { mountRedThread } from './red-thread.js?v=firefly-1';
 import { mountJourney } from './journey.js';
 import { loreReferences } from './lore-references.js';
 import { encounterPage, mountEncounter } from './encounter.js';
