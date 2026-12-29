@@ -26,12 +26,13 @@
   font:17px/1.2 var(--serif); color:#ffedcf;
 }
 #thread-panel .firefly-tools svg {width:28px; flex:none;filter:drop-shadow(0 0 7px #fa3154ab);}
+#thread-panel [data-firefly-switch] > span {display:block; flex:1; min-width:0;}
 #thread-panel .firefly-tools small {
   font:12px/1.5 var(--sans); letter-spacing:normal; text-transform:none; margin:4px 0 0;
-  color:#d8c4c5; text-wrap:pretty;
+  color:#d8c4c5; text-wrap:wrap;
 }
 #thread-panel .firefly-tools b {
-  margin-left:auto; font:12px/1 var(--sans); border:1px solid #eac8b84a; border-radius:20px;
+  margin-left:auto; flex:none; font:12px/1 var(--sans); border:1px solid #eac8b84a; border-radius:20px;
   padding:8px 0; min-width:44px; color:#d9c1bc; text-align:center;
 }
 #thread-panel [aria-checked=true] b {background:#821b34; border-color:#ff8886; color:#fff5df;}

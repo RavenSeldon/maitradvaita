@@ -36,6 +36,9 @@ for (const engine of [chromium,webkit]) {
       await p.evaluate(()=>document.fonts.ready);
       await tap('#red-thread');
       await shot('switch');
+      assert.ok(await p.locator('#firefly-hint').evaluate(e=>
+        e.clientHeight<=2*parseFloat(getComputedStyle(e).lineHeight)+1 && e.scrollWidth<=e.clientWidth+1
+      ),'The two lines of guidance should fit even at 320px');
       assert.equal(await marker.count(),0);
       const text = await quote.textContent();
       await tap('[data-firefly-switch]');
