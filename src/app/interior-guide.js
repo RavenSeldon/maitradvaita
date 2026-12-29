@@ -46,6 +46,7 @@ export function interiorGuide(visible, screen, id = '') {
     feature: byId.has('seventh-seat') && id !== 'seventh-seat'
       ? {label:name(byId.get('seventh-seat')),href:recordHref('seventh-seat')} : null,
     location: selected ? name(selected) : roomLabels[screen],
+    compactLocation: selected && name(selected).length > 9 ? roomLabels[screen] : '',
     tone: passages.find(p=>p.id===selected?.id)?.tone || (selected?.id==='stillpoint' ? 'still' : 'red'),
     links: links.slice(0,3),
     related,
@@ -58,7 +59,7 @@ export function guideMarkup(guide) {
   const link = l => `<a href="${esc(l.href)}">${esc(l.label)} <span aria-hidden="true">↗</span></a>`;
   return `<nav class="interior-guide interior-tone-${esc(guide.tone)}" aria-label="Interior wayfinder">
     <div class="guide-bar">
-      <div class="guide-location">${guide.walk.length>1 ? '<button type="button" class="moon-trigger" aria-label="Explore under the Dark Moon" title="Explore under the Dark Moon" aria-controls="moon-explore"></button>' : '<span class="guide-red-light" aria-hidden="true"></span>'}<strong>${esc(guide.location)}</strong></div>
+      <div class="guide-location">${guide.walk.length>1 ? '<button type="button" class="moon-trigger" aria-label="Explore under the Dark Moon" title="Explore under the Dark Moon" aria-controls="moon-explore"></button>' : '<span class="guide-red-light" aria-hidden="true"></span>'}<strong title="${esc(guide.location)}">${guide.compactLocation ? `<span class="guide-full-name">${esc(guide.location)}</span><span class="guide-short-name">${esc(guide.compactLocation)}</span>` : esc(guide.location)}</strong></div>
       <button class="guide-clock" type="button" lang="en" translate="no" title="NENOCLOCK · Switch time zone">
         <span>Local</span><time data-clock-mirror="0" aria-live="off">—:—:—</time><b aria-hidden="true">⇄</b>
       </button>
@@ -86,6 +87,17 @@ export function mountInteriorGuide(main, visible, screen, id) {
   // in the first viewport. The guide is still reachable at the end.
   const focused = (screen==='reading' && !!id) || id==='motif-stillpoint-dojo';
   main.insertAdjacentHTML(focused?'beforeend':'afterbegin',markup);
+  const partner = id === 'motif-manjushri' ? 'motif-honest-mirror'
+    : id === 'motif-honest-mirror' ? 'motif-manjushri' : null;
+  const verse = partner && main.querySelector('.lore-verse');
+  if (verse && visible.nodes.some(n => n.id === partner) && visible.relations.some(r =>
+    r.family === 'MOTIF' && r.subtype === 'symbolic_echo' &&
+    ((r.from === id && r.to === partner) || (r.to === id && r.from === partner)))) {
+    const other = visible.nodes.find(n => n.id === partner);
+    verse.insertAdjacentHTML('afterend', `<a class="echo-door" href="#/reading/${id}/${partner}/all">
+      <span aria-hidden="true" lang="zh-Hant">${esc(other.glyph?.text)}</span>
+      <span><small>Read together · symbolic echo</small>${esc(name(other))}</span> <span aria-hidden="true">↗</span></a>`);
+  }
   const nav = main.querySelector('.interior-guide');
   mountMoon(nav, guide.walk);
   // Reading already has a full clock. Other rooms supply just the compact display.

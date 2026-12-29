@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144 120" fill="none">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#0d1330"/>
+      <stop offset=".55" stop-color="#553b58"/>
+      <stop offset=".88" stop-color="#d88b9e"/>
+      <stop offset="1" stop-color="#ffe5b6"/>
+    </linearGradient>
+    <linearGradient id="water" x2="0" y2="1">
+      <stop stop-color="#bc7d96" stop-opacity=".46"/>
+      <stop offset="1" stop-color="#e9b9ce" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <path d="M34 84V33Q72-12 110 33V84" stroke="#d8bf8c" stroke-opacity=".8"/>
+  <path d="M41 84V36Q72-1 103 36V84Z" fill="url(#sky)" stroke="#e9b9ce"/>
+  <path d="M41 84H103L140 118H4Z" fill="url(#water)"/>
+  <path d="M58 84A14 14 0 0 1 86 84" fill="#fff0cc"/>
+  <path d="M41 71 51 75 64 82 76 80 84 76 88 77 103 65V84H41Z" fill="#2b233e"/>
+  <path d="M72 11Q73 17 79 18 73 19 72 25 71 19 65 18 71 17 72 11" fill="#ffe5b6"/>
+  <path d="M52 46h1m28-10h1m9 14h1M63 55h1m12-10h1" stroke="#fff0cc" stroke-linecap="round"/>
+  <path d="M12 84H132M47 88h12m5 0h25m-31 5h21m5 0h10m-29 6h12m-18 6h7m5 0h12" stroke="#ffdec7" stroke-opacity=".54"/>
+</svg>

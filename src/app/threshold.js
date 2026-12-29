@@ -35,10 +35,14 @@ export const auraLit = () => { try { const l = JSON.parse(localStorage.getItem('
 export function markAura() { const lit = auraLit(); document.body.classList.toggle('ariela-aura', lit); return lit; }
 
 // The original knock and choices remain; the doorway is now an inhabitable visual stage.
-const PORTAL = `<button type="button" class="portal-mouth" data-knock aria-label="Open the galactic portal"><canvas class="portal-art" aria-hidden="true"></canvas><span class="portal-centre" aria-hidden="true">不二<span>NOT TWO</span></span></button>`;
+const PORTAL = `<button type="button" class="portal-mouth" data-knock aria-label="Choose a path through the galactic portal"><canvas class="portal-art" aria-hidden="true"></canvas><span class="portal-centre" aria-hidden="true">不二<span>NOT TWO</span></span></button>`;
 
 function html() {
-  return `<div class="threshold threshold-portal" role="dialog" aria-modal="true" aria-labelledby="threshold-title" lang="en" translate="no"><div class="threshold-card" data-step="knock"><div class="threshold-mobile-entry"><button type="button" data-threshold-drift>Enter the palace <span aria-hidden="true">↗</span></button></div><span class="threshold-bloom" aria-hidden="true"></span>
+  return `<div class="threshold threshold-portal" role="dialog" aria-modal="true" aria-labelledby="threshold-title" lang="en" translate="no"><div class="threshold-card" data-step="knock"><div class="threshold-mobile-entry">
+    <span class="portal-brand"><span aria-hidden="true">✧</span> Maitrādvaita</span>
+    <button type="button" data-enter-map>Enter the palace <span aria-hidden="true">↗</span></button>
+    <a href="#/" data-knock role="button">Choose a path</a>
+  </div><span class="threshold-bloom" aria-hidden="true"></span>
   <span class="threshold-hud tl" aria-hidden="true"></span><span class="threshold-hud tr" aria-hidden="true"></span><span class="threshold-hud bl" aria-hidden="true"></span><span class="threshold-hud br" aria-hidden="true"></span>
   ${authorNeon()}
   <p class="threshold-kicker"><span lang="yo">Ẹ káàbọ̀</span><span class="threshold-kicker-rest"><i aria-hidden="true">· </i>a first visit · from the Author</span></p>
@@ -47,10 +51,10 @@ function html() {
       <p class="portal-eyebrow">THE MIND PALACE / BEN AMUWO</p>
       <h2 id="threshold-title">The night<br>is <em>yours.</em></h2>
       <p class="threshold-lede" aria-live="polite">Research, care and a little play. Come through. Take your time.</p>
-      <div class="portal-actions"><button type="button" class="threshold-primary" data-threshold-enter>Open the portal <span aria-hidden="true">↗</span></button><button type="button" class="threshold-quiet" data-threshold-wander>Take the long way</button></div>
+      <div class="portal-actions"><button type="button" class="threshold-primary" data-threshold-enter>Enter the palace <span aria-hidden="true">↗</span></button><button type="button" class="threshold-quiet" data-threshold-wander>Take the long way</button></div>
       <p class="portal-signature"><span lang="zh-Hant">如實 · 道 · 愛 · 不二</span><span>TRUTH. THE WAY. LOVE. NOT TWO.</span></p>
     </div>
-    <div class="portal-stage">${PORTAL}<div class="portal-coordinate" aria-hidden="true"><span>01 / EINSTEIN–ROSEN</span><span>∞ / THE OTHER SIDE</span></div><p class="portal-caption">AFTER HOURS <span>·</span> NO RUSH. NOT TWO.</p></div>
+    <div class="portal-stage">${PORTAL}<div class="portal-coordinate" aria-hidden="true"><span>01 / EINSTEIN–ROSEN</span><span>∞ / THE OTHER SIDE</span></div><p class="portal-caption">TOUCH THE PORTAL <span>·</span> CHOOSE A PATH</p></div>
   </div>
   <div class="threshold-answer" hidden>
     <h2 id="threshold-answer-title">You’re through. <em>Choose your orbit.</em></h2>
@@ -88,6 +92,12 @@ function nightWatch() {
   intro.insertAdjacentHTML('beforeend', '<p class="threshold-night" lang="en" translate="no"><span aria-hidden="true">☾</span> It is late where you are. The palace keeps its own lights; you may rest. It will remember what you came for.</p>');
 }
 
+export function enterCosmos() {
+  const heading = document.getElementById('cosmos-title');
+  heading?.focus({ preventScroll: true });
+  heading?.scrollIntoView({ block: 'start', behavior: 'instant' });
+}
+
 export function openThreshold({ force = false } = {}) {
   markAura();
   nightWatch();
@@ -114,26 +124,26 @@ export function openThreshold({ force = false } = {}) {
     cleanup(); root.remove(); document.body.classList.remove('threshold-open');
     document.removeEventListener('keydown', keys, true);
     if (door?.href) location.hash = door.href;
+    else if (door?.id === 'wander') { greetReturn(); enterCosmos(); }
     else { greetReturn(); (before?.isConnected && before !== document.body ? before : document.querySelector('.sanctum'))?.focus?.({ preventScroll: true }); }
   };
-  const buttons = () => [...root.querySelectorAll('button, a[href], summary')].filter(b => !b.closest('[hidden]') && !b.disabled && b.getClientRects().length);
+  const buttons = () => [...root.querySelectorAll('button, a[href], summary, select')].filter(b => !b.closest('[hidden]') && !b.disabled && b.getClientRects().length);
   function keys(e) {
     // The nested portrait dialog owns Escape and Tab while it is open.
     if (root.querySelector('.author-portrait-focus[open]')) return;
-    if (e.key === 'Escape') { e.preventDefault(); close(DOORS[3]); }
+    if (e.key === ' ' && e.target.matches('a[data-knock]')) { e.preventDefault(); e.target.click(); return; }
+    if (e.key === 'Escape') { e.preventDefault(); close(); }
     if (e.key === 'Tab') { const b = buttons(), i = b.indexOf(document.activeElement); if (e.shiftKey && i <= 0) { e.preventDefault(); b.at(-1).focus(); } else if (!e.shiftKey && i === b.length - 1) { e.preventDefault(); b[0].focus(); } }
   }
   document.addEventListener('keydown', keys, true);
   root.addEventListener('click', e => {
     if (e.target.closest('[data-astra]')) { shootingStar(root); return; }
-    if (e.target.closest('[data-threshold-enter]')) {
+    if (e.target.closest('[data-threshold-enter], [data-enter-map]')) {
       // The same Midnight artwork tops both views. Land beyond it, at the palace doors.
       const enter = () => {
         if (!root.isConnected) return;
         close();
-        const heading = document.getElementById('cosmos-title');
-        heading?.focus({ preventScroll: true });
-        heading?.scrollIntoView({ block: 'start', behavior: 'instant' });
+        enterCosmos();
       };
       if (!root.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) return enter();
       root.inert = true;
@@ -142,7 +152,8 @@ export function openThreshold({ force = false } = {}) {
       return;
     }
     if (e.target.closest('[data-knock]')) {
-      if (card.dataset.step === 'knocked') return;
+      e.preventDefault();
+      if (card.dataset.step !== 'knock') return;
       card.dataset.step = 'knocked';
       // The knock wakes the city (Baracus †): one wave of rose and gold, out from the knocker, once.
       const door = root.querySelector('.portal-mouth')?.getBoundingClientRect();
@@ -173,7 +184,10 @@ export function openThreshold({ force = false } = {}) {
       card.dataset.step = 'knock'; root.classList.remove('on-street');
       root.querySelector('.threshold-street').hidden = true; root.querySelector('.threshold-knock').hidden = false;
       root.querySelector('.threshold-knock .threshold-lede').textContent = 'Research, care and a little play. Come through. Take your time.';
-      root.scrollTop = 0; root.setAttribute('aria-labelledby', 'threshold-title'); root.querySelector('[data-threshold-enter]')?.focus({ preventScroll: true });
+      root.setAttribute('aria-labelledby', 'threshold-title');
+      const gate = root.querySelector('[data-threshold-enter]');
+      gate.focus({ preventScroll: true });
+      gate.scrollIntoView({ block: 'center', behavior: 'instant' });
       return;
     }
     if (e.target.closest('[data-threshold-strive]')) return close(DOORS.find(d => d.id === 'strive'));
@@ -181,10 +195,11 @@ export function openThreshold({ force = false } = {}) {
     if (e.target.closest('a[href^="#/"]')) { set(KEY, 'yes'); cleanup(); root.remove(); document.body.classList.remove('threshold-open'); document.removeEventListener('keydown', keys, true); return; }
     const b = e.target.closest('[data-threshold]');
     if (b) return close(DOORS[+b.dataset.threshold]);
-    if (e.target === root) close(DOORS[3]);
+    if (e.target === root) close();
   });
   window.addEventListener('hashchange', () => { if (root.isConnected) close(); }, { signal: lifetime.signal });
-  buttons()[0].focus({ preventScroll: true });
+  root.tabIndex = -1;
+  root.focus({ preventScroll: true });
 }
 
 // Whimsy, ad astra (Baracus, 2026-12-09 †). Each plays once per touch and then is gone: no loop, nothing when

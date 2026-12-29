@@ -101,10 +101,13 @@ export function constellationLayout(system) {
   return points;
 }
 
+// Match common unaccented input while preserving the recorded spelling on screen.
+export const searchKey = text => text.toLowerCase().normalize('NFD').replace(/(\p{Script=Latin})\p{M}+/gu, '$1').replace(/[’‘]/g, "'").trim();
+
 export function readingCollection(visible, { query = '', kind = 'all' } = {}) {
-  const q = query.toLocaleLowerCase().trim();
+  const q = searchKey(query);
   const byId = new Map(visible.nodes.map(n => [n.id, n]));
-  const matches = n => [n.id, n.title, n.summary, n.kind, n.system, n.scope, n.note, ...(Array.isArray(n.lore) ? n.lore : []), n.glyph?.text, n.glyph?.gloss].join(' ').toLocaleLowerCase().includes(q);
+  const matches = n => searchKey([n.id, n.title, n.summary, n.kind, n.system, n.scope, n.note, ...(Array.isArray(n.lore) ? n.lore : []), n.glyph?.text, n.glyph?.gloss].join(' ')).includes(q);
   const nodes = visible.nodes.filter(n => (kind === 'all' || n.kind === kind) && matches(n));
   const ids = new Set(nodes.map(n => n.id));
   const grouped = realms.map(realm => {
@@ -118,7 +121,7 @@ export function readingCollection(visible, { query = '', kind = 'all' } = {}) {
   const shared = nodes.filter(n => !projectFor(visible, n.id));
   const relations = visible.relations.filter(r => {
     if (kind !== 'all' && !ids.has(r.from) && !ids.has(r.to)) return false;
-    return [r.id, r.family, r.subtype, r.note, r.caveat, byId.get(r.from)?.title, byId.get(r.to)?.title].join(' ').replaceAll('_', ' ').toLocaleLowerCase().includes(q.replaceAll('_', ' '));
+    return searchKey([r.id, r.family, r.subtype, r.note, r.caveat, byId.get(r.from)?.title, byId.get(r.to)?.title].join(' ').replaceAll('_', ' ')).includes(q.replaceAll('_', ' '));
   });
   return { nodes, grouped, shared, relations };
 }

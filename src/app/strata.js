@@ -362,6 +362,7 @@ export function mountStrata(visible, layers, { still = false, go = () => {}, foc
     stopLight();
     selected = n?.id || null; hover = null; activeThread = null;
     if (route) history.replaceState(history.state, '', selected ? `#/strata/${encodeURIComponent(selected)}` : '#/strata');
+    if (route) document.dispatchEvent(new Event('palace-plane-changed'));
     picker.value = selected || '';
     document.querySelector('.strata-place-actions').innerHTML = n ? `<a href="${recordLink(n.id)}">Read this record ↗</a>${n.kind !== 'contributor' ? `<a href="#/reading/${encodeURIComponent(n.id)}">Trace connections ↗</a>` : ''}` : '';
     card.innerHTML = focusContents(visible, selected);

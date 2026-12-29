@@ -61,11 +61,21 @@ function roomSection(room, model, byId, visible, sourceTitle) {
     return `<li>${registerChip('imagined')}<p><a href="${recordLink(motif.id)}">${motif.glyph ? `<span lang="zh-Hant">${esc(motif.glyph.text)}</span> ` : ''}${esc(recordName(motif))}</a></p><p class="path-note">${esc(r.note)}</p></li>`;
   }).join('');
   const passages = room.passages ? `<details class="chamber-passages"><summary><span>The passages</span> <small>${room.passages.items.length} chapters · on the original site ↗</small></summary><ol>${room.passages.items.map(p => `<li><a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer" translate="no">${esc(p.title)}</a></li>`).join('')}</ol><p class="muted">From ${esc(sourceTitle(room.passages.source))} · ${esc(room.passages.locator)}. The chapters live on the original site; the palace only points to them.</p></details>` : '';
+  const direction = (delta, rel, arrow) => {
+    const other = model.rooms[room.index + delta];
+    if (!other) return '';
+    return `<a href="${chamberLink(model.work.id, other.id)}" rel="${rel}"><span aria-hidden="true">${arrow}</span>${esc(other.label)}</a>`;
+  };
   return `<section class="chamber-room" id="room-${esc(room.id)}" data-room="${esc(room.id)}" aria-labelledby="room-title-${esc(room.id)}">
     <header class="room-heading"><p class="eyebrow">ROOM ${numeral(room.index)} · ${esc(room.label.toUpperCase())}</p><h2 id="room-title-${esc(room.id)}" tabindex="-1"><a href="${recordLink(room.node.id)}">${esc(recordName(room.node))}</a></h2>${room.invitation ? `<p class="room-invitation">${esc(room.invitation)}</p>` : ''}${room.node.summary ? `<p class="room-summary">${esc(room.node.summary)}</p>` : ''}${standingLine(room.node, byId)}${projectDoor(visible, room.node.id)}</header>
     ${groups || '<p class="context-empty">No clearings are visible in this room with the current layers.</p>'}${passages}
     ${toRooms || toShared || toGroves ? `<div class="room-paths"><h3>Paths from this room</h3>${toRooms ? `<h4>To the other rooms</h4><ul>${toRooms}</ul>` : ''}${toShared ? `<h4>To shared ideas</h4><ul>${toShared}</ul>` : ''}${toGroves ? `<h4>To other groves</h4><ul>${toGroves}</ul>` : ''}</div>` : ''}
     ${echoes ? `<div class="room-echoes"><h3>Lore above this room</h3><ul>${echoes}</ul><p class="muted">Lore echoes a record without supporting it.</p></div>` : ''}
+    <nav class="room-turn" aria-label="Rooms near ${esc(room.label)}">
+      ${direction(-1, 'prev', '←')}
+      <a href="${chamberLink(model.work.id)}">All rooms</a>
+      ${direction(1, 'next', '→')}
+    </nav>
   </section>`;
 }
 

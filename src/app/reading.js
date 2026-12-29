@@ -1,16 +1,17 @@
 import { realmSymbol } from './nav-glyphs.js?v=midnight-20261221';
 import { fourthSight } from './fourth-sight.js?v=midnight-20261221';
-import { mountConnections } from './connections.js';
+import { mountConnections } from './connections.js?v=red-thread-1';
 import { innerSculpture } from './inner-sculpture.js';
 import { nenoclock } from './nenoclock.js';
 import { projectDoor } from './project-doors.js';
 import { sigilIcon } from './project-sigils.js';
-import { readingCollection } from './atlas-model.js';
+import { readingCollection } from './atlas-model.js?v=red-thread-1';
 import { esc, recordName, recordLink } from './constellation.js';
 import { deepChamber } from './chamber-model.js';
 import { chamberLink } from './chamber.js';
 
 const kinds = [['work', 'Works'], ['artifact', 'Artifacts'], ['finding', 'Findings'], ['method', 'Methods'], ['concept', 'Concepts'], ['question', 'Open questions'], ['contributor', 'People & collaborators'], ['motif', 'Symbols & motifs']];
+let returnRecord;
 let query = '', kind = 'all', mode = 'realms';
 const verification = n => n.verification === 'source' ? 'Source checked' : n.verification === 'partial' ? 'Partially checked' : 'Unchecked';
 
@@ -18,7 +19,7 @@ export function readingPage() {
   if (/^#\/reading\/.+/.test(location.hash) && !/^#\/reading\/fourth-sight\/?$/.test(location.hash)) return `<section class="archive-page archive-thread-page" aria-labelledby="archive-title"><header class="atlas-heading thread-heading"><a href="#/reading" class="thread-back">← Collection</a><div><p class="eyebrow">THE READING ROOM / CONNECTIONS</p><h1 id="archive-title">Between ideas.</h1></div><span class="thread-room-mark" aria-hidden="true">◇ / 02</span></header><div data-connection-explorer></div></section>`;
   return `<section class="archive-page" aria-labelledby="archive-title"><header class="atlas-heading inner-heading"><div class="inner-heading-copy"><p class="eyebrow">如實 · THE LIVING ARCHIVE</p><h1 id="archive-title">Many branches. <br><em>One open record.</em></h1><p>Read across the realms, or follow a work down to its roots.</p><div class="archive-actions"><button type="button" class="inner-enter" data-archive-enter>Explore the collection <span aria-hidden="true">↘</span></button><button type="button" data-archive-search>Find a record <span aria-hidden="true">⌕</span></button></div></div></header><div class="inner-time">${nenoclock({compact:true,interior:true})}${fourthSight()}</div>
     <a class="archive-connect-entry" href="#/reading/connections">${innerSculpture()}<span><small>CONNECTION EXPLORER</small><strong>Find the thread between ideas.</strong><span>Trace a path, read its sources, and keep it for later.</span></span><b aria-hidden="true">↗</b></a>
-    <div class="archive-tools"><div class="archive-search"><label for="index-query">Find a thread</label><input id="index-query" type="search" placeholder="A work, an idea, a name…" value="${esc(query)}" autocomplete="off"></div><div class="archive-kind"><label for="index-kind">Show</label><select id="index-kind"><option value="all">All records</option>${kinds.map(([id, label]) => `<option value="${id}" ${kind === id ? 'selected' : ''}>${label}</option>`).join('')}</select></div><div class="archive-view" role="group" aria-label="Archive arrangement"><button data-arrangement="realms" aria-pressed="${mode === 'realms'}">≣ Realms</button><button data-arrangement="index" aria-pressed="${mode === 'index'}">≡ Index</button></div></div>
+    <div class="archive-tools"><div class="archive-search"><label for="index-query">Find a record</label><input id="index-query" type="search" enterkeyhint="next" placeholder="A work, an idea, a name…" value="${esc(query)}" autocomplete="off"></div><div class="archive-kind"><label for="index-kind">Show</label><select id="index-kind"><option value="all">All records</option>${kinds.map(([id, label]) => `<option value="${id}" ${kind === id ? 'selected' : ''}>${label}</option>`).join('')}</select></div><div class="archive-view" role="group" aria-label="Archive arrangement"><button data-arrangement="realms" aria-pressed="${mode === 'realms'}">≣ Realms</button><button data-arrangement="index" aria-pressed="${mode === 'index'}">≡ Index</button></div></div>
     <div class="archive-summary"><p id="index-count" role="status"></p><button id="index-reset" type="button">Clear filters</button><a href="#/systems">Explore the systems ↗</a><a href="./reading/index.html">Plain HTML archive ↗</a><a href="https://benamuwo.com/" target="_blank" rel="noopener noreferrer" translate="no">benamuwo.com ↗</a></div><label class="archive-jump">Go directly to <select id="archive-jump"><option value="">Choose a section…</option></select></label><div id="reading-entries" tabindex="-1"></div><p class="atlas-footnote">Realms are editorial groupings. Branches show the records a work contains.<br>Source checks and author acceptance remain separate; neither is a measure of worth.</p></section>`;
 }
 
@@ -28,7 +29,20 @@ export function mountReading(visible, { relationCard, chambers = [] }) {
   host.querySelector('[data-archive-search]').addEventListener('click', () => {
     const input = host.querySelector('#index-query');
     input.focus({preventScroll:true});
-    input.scrollIntoView({block:'center', behavior:'instant'});
+    host.querySelector('.archive-tools').scrollIntoView({block:'start', behavior:'instant'});
+  });
+  host.querySelector('#index-query').addEventListener('keydown', event => {
+    if (event.key !== 'Enter' || event.isComposing) return;
+    const first = host.querySelector('#reading-entries .archive-record:not(.is-context), #archive-relations > summary');
+    if (!first) return;
+    event.preventDefault();
+    first.focus({preventScroll:true});
+    first.scrollIntoView({block:'center',behavior:'instant'});
+  });
+  host.querySelector('#reading-entries').addEventListener('click', event => {
+    const record = event.target.closest('.archive-record');
+    if (record && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey && !event.button)
+      returnRecord = record.dataset.nodeId;
   });
   host.querySelector('[data-archive-enter]').addEventListener('click', e => {
     e.preventDefault(); const entries=host.querySelector('#reading-entries');
@@ -92,4 +106,12 @@ export function mountReading(visible, { relationCard, chambers = [] }) {
   host.querySelector('#index-reset').addEventListener('click', () => { query = ''; kind = 'all'; host.querySelector('#index-query').value = ''; host.querySelector('#index-kind').value = 'all'; render(); host.querySelector('#index-query').focus(); });
   host.querySelector('.archive-view').addEventListener('click', e => { const button = e.target.closest('[data-arrangement]'); if (button) { mode = button.dataset.arrangement; render(); } });
   render();
+  // Journey owns the scroll position. Restore keyboard context only if the record survived filtering.
+  if (returnRecord) {
+    const link = [...host.querySelectorAll('.archive-record')].find(el => el.dataset.nodeId === returnRecord);
+    returnRecord = null;
+    queueMicrotask(() => {
+      if (link?.isConnected && document.activeElement === host.closest('main')) link.focus({preventScroll:true});
+    });
+  }
 }

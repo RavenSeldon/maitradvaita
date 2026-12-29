@@ -41,7 +41,8 @@ for (const [engine,type] of Object.entries({chromium,webkit})) {
     if(prefix==='.cosmos-intro' && width===390) await page.screenshot({path:join(shots, `mobile-front-${engine}.png`)});
    }
    await page.locator('.cosmos-intro .author-hel-point').tap();await page.locator('.wakanda-hero').waitFor();
-   assert.equal(await page.locator('.wakanda-intro h1').textContent(),'NIRVANA');
+   assert.equal(new URL(page.url()).hash,'#/node/motif-nirvana');
+   assert.equal(await page.locator('.wakanda-intro h1').textContent(),'CYBERHALLA');
    await page.getByRole('button',{name:'Load YouTube player'}).scrollIntoViewIfNeeded();
    assert(await page.getByRole('link',{name:'Open on YouTube'}).isVisible());
    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));

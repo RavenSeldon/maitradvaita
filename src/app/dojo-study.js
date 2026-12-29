@@ -80,7 +80,8 @@ export function mountStudy(root,on,paint,state){
   });
   on(slider,'input',render);
   on(controls.querySelector('[data-study-close]'),'click',()=>{
-    const button=buttons[frame().round-1];close();paint();button.focus({preventScroll:true});
+    const button = buttons.find(b => b.getAttribute('aria-pressed') === 'true');
+    close(); paint(); button?.focus({preventScroll:true});
   });
   return {frame,close};
 }

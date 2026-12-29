@@ -88,3 +88,11 @@ test('every constellation lets its labels breathe', () => {
   }
   assert.ok(maps > 20);
 });
+
+test('accent-free searches find names while preserving written forms and layer boundaries', () => {
+  const query = "Manjusri's blade";
+  const blade = readingCollection(visible, {query}).nodes.find(n => n.id === 'motif-manjushri');
+  assert.equal(blade.title, 'Mañjuśrī’s Blade');
+  const restricted = view(graph, {layers:new Set(['record'])});
+  assert.ok(!readingCollection(restricted, {query}).nodes.some(n => n.id === blade.id));
+});

@@ -16,20 +16,6 @@ body:not([data-screen=cosmos]) #main {
   }
 }
 
-/* A single passing stroke along the navigation rule. */
-@media (prefers-reduced-motion:no-preference) {
-  body:not(.still) .guide-bar::after {
-    content:''; position:absolute; bottom:-1px; left:0;
-    height:2px; width:25%; pointer-events:none;
-    background:linear-gradient(90deg,transparent,#75f1ff 80%,white);
-    animation:killua-step 380ms cubic-bezier(.18,.65,.32,1) both;
-  }
-  @keyframes killua-step {
-    from { transform:translateX(0) scaleX(.14); opacity:0; }
-    22% { opacity:1; }
-    to { transform:translateX(300%); opacity:0; }
-  }
-}
 
 #main :is(.systems-page,.archive-page:not(.archive-thread-page),.strata-page) { max-width:1480px; margin:auto; padding-top:20px; }
 #main :is(.systems-page > .atlas-heading,.archive-page > .inner-heading,.strata-page > .cosmos-intro) {
@@ -195,4 +181,55 @@ body:not([data-screen=cosmos]) #main {
   .fourth-verse br { display:none; }
   .fourth-verse { font-size:15px; }
   .fourth-reading { font-size:9px; padding:3px 16px; }
+}
+
+/* Keep the actual matches close to the collection search. */
+#main .archive-tools { scroll-margin-top:12px; }
+#main .archive-tools :is(input,select), #main .archive-jump select { font-size:16px; min-height:46px; }
+#main .archive-tools label { font:12px/1.45 var(--inner-sans); text-transform:none; letter-spacing:.02em; }
+#main .archive-view button, #main #index-reset { min-height:44px; font:13px/1.4 var(--inner-sans); }
+#main .archive-view button[aria-pressed=true] { color:#b3faf0; background:#9af5ec18; }
+#main .archive-summary { gap:0 18px; margin:8px 0; flex-wrap:wrap; font-size:12px; }
+#main .archive-summary a { min-height:44px; display:flex; align-items:center; }
+#main .archive-jump { padding:0; margin:0 auto 24px; }
+#main .archive-jump select { flex:1; }
+#main .archive-filtered .archive-shared { margin-top:16px; padding-top:16px; }
+#main .archive-filtered .archive-section-heading { display:none; }
+#main .archive-filtered .archive-realms:empty { display:none; }
+#main .archive-filtered .archive-banner { padding-block:12px; margin-bottom:0; }
+#main .archive-filtered .archive-banner :is(p,.archive-emblem,.archive-numeral) { display:none; }
+#main .archive-filtered .archive-banner h2 { font-size:24px; }
+#main .archive-page .archive-record .archive-arrow { opacity:.78; font-size:13px; }
+#main .archive-page .archive-record:is(:focus-visible,:hover) { background:#9af5ec0a; }
+#main .archive-page .archive-record:is(:focus-visible,:hover) strong { color:#9af5ec; }
+#main .archive-page .archive-record:focus-visible { outline:2px solid #9af5ec; outline-offset:3px; }
+#main .archive-page .archive-record small { font-size:12px; }
+#main .archive-page .archive-shared-grid h3 { font:15px/1.5 var(--inner-sans); margin-bottom:4px; padding-bottom:6px; }
+#main .archive-page .archive-no-results { margin-top:32px; }
+@media (max-width:700px) {
+  #main .archive-tools { padding-block:12px; gap:10px; }
+  #main .archive-tools label { margin-bottom:5px; }
+  #main .archive-kind { flex:1; min-width:0; }
+  #main .archive-view { width:auto; padding:0; }
+  #main .archive-view button { white-space:nowrap; padding-inline:7px; font-size:12px; }
+  #main .archive-summary { gap:0 10px; }
+  #main .archive-summary > p { flex:auto; }
+  #main .archive-summary a { font-size:11px; }
+  #main .archive-summary a:first-of-type { margin-left:0; }
+}
+
+/* The record stays readable beside the chapter outline. */
+#main .record-reading-nav { padding:12px 16px; margin:14px 0 22px; }
+#main .record-reading-nav label { margin-bottom:6px; }
+#main .record-reading-enabled .primary-record > :is(p,.record-summary) { font:17px/1.75 var(--serif); max-width:66ch; }
+#main .record-reading-enabled .primary-record .citations summary { min-height:44px; }
+#main .chamber-page:has(> .lore-panel) .chamber-heading h1 { scroll-margin-top:76px; }
+#main .chamber-page > .lore-panel .lore-verse { font:clamp(17px,1.5vw,21px)/1.7 var(--serif); text-wrap:pretty; }
+#main .chamber-page[data-node="motif-manjushri"] > .chamber-heading { padding:clamp(14px,2vw,28px); }
+#main .chamber-page[data-node="motif-manjushri"] .lore-glyph { margin-right:.12em; }
+@media (max-width:700px) {
+  #main .chamber-page:has(> .lore-panel) > .chamber-heading { margin:8px 0 16px; }
+  #main .chamber-page:has(> .lore-panel) > .place-actions { gap:4px; padding-block:6px; margin:0 0 16px; }
+  #main .chamber-page:has(> .lore-panel) > blockquote { font-size:19px; margin-block:20px; }
+  #main .record-reading-nav { padding:10px 8px; }
 }

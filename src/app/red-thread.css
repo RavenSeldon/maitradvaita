@@ -1,0 +1,114 @@
+/* One steady light for the selected view, the tab and the room. */
+body:has(#red-thread) .view-switch a[aria-current] {
+  background:radial-gradient(ellipse at 50% 115%,#fb233a4d,transparent 79%),#ff415109;
+  color:#fff1e1; box-shadow:inset 0 0 0 1px #ff717340;
+}
+body:has(#red-thread) .view-switch a[aria-current]::before {
+  width:88%; height:1px; background:linear-gradient(90deg,transparent,#ff334f 32%,#ffe0bc,#fd3653 68%,transparent);
+  box-shadow:0 2px 9px #fa1e45a1;
+}
+body:has(#red-thread) .view-switch a[aria-current]::after {
+  width:5px; height:5px; bottom:1px; background:#fff3d4;
+  box-shadow:0 0 4px 1px #ff6351,0 0 12px 3px #ff193d;
+}
+body:has(#red-thread) .view-switch a[aria-current] .nav-glyph {color:#ffc6ae;filter:drop-shadow(0 0 5px #ff455980);}
+#workspace-tabs .workspace-tab.active::after,
+#main .guide-bar::after {
+  content:''; position:absolute; height:1px; left:0; right:0; pointer-events:none;
+  background:linear-gradient(90deg,transparent,#ff2848 24%,#ffc3a2 49%,#ff3345 64%,transparent);
+  box-shadow:none; filter:drop-shadow(0 0 4px #ff123a);
+}
+#main .guide-bar::after {bottom:-1px; width:min(240px,65%); transform-origin:left; opacity:.85;}
+@media(prefers-reduced-motion:no-preference) {
+  body:not(.still) #main .guide-bar::after {animation:killua-step .6s ease-out;}
+  @keyframes killua-step {from {transform:scaleX(.02);opacity:0;} to {transform:scaleX(1);opacity:.85;}}
+}
+#main :is(.realm-ribbon a,.chamber-rooms-nav a,.system-selector a)[aria-current] {
+  box-shadow:inset 0 -2px #ff5966, inset 0 -10px 16px -14px #f20d37;
+}
+#main :is(.realm-system-entry,.realm-chamber-door,.room-turn a,.realm-neighbors a,.echo-door):is(:hover,:focus-visible) {
+  box-shadow:inset 0 -1px #ff5d69b5;
+}
+.display-controls #red-thread {
+  display:inline-flex; gap:4px; align-items:center; justify-content:center; flex:none; padding:0 13px 0 7px;
+  color:#ffe5cf; background:radial-gradient(ellipse at 28% 50%,#81102065,transparent 74%),#0b080cbf;
+  border-color:#ff64765c; font:14px/1.25 var(--serif);
+}
+#red-thread svg {filter:drop-shadow(0 0 4px #ff273d);}
+.display-controls #red-thread:is(:focus-visible,:hover) {border-color:#fd7e81; box-shadow:inset 0 0 18px #f1263930,0 0 18px #e1083025;}
+@media(max-width:520px) {
+  .display-controls #red-thread {font-size:12px; max-width:none; padding:0 8px 0 6px; gap:3px;}
+  #red-thread svg {width:24px;}
+  body:has(#red-thread) .display-controls {flex-wrap:wrap;}
+}
+@media(max-width:360px) {
+  body:has(#red-thread) #lang-select {max-width:86px;}
+  body:has(#red-thread) .display-controls {gap:3px;}
+}
+html:has(#thread-panel[open]) {overflow:hidden;}
+#thread-panel {
+  --thread:#ff5f67; --blush:#ffae9d; --thread-edge:#fa9b9629;
+  background:radial-gradient(ellipse 85% 240px at 76% 0,#59172861,transparent),linear-gradient(140deg,#160e15,#08090f 44%,#0d0c14);
+  border:1px solid #ec9c8b59; border-radius:18px; padding:0; margin:auto;
+  color:#fcf0dc; width:min(470px,calc(100vw - 24px)); max-height:90dvh;
+  box-shadow:0 32px 100px #000d,0 0 46px #fc2b4712;
+  overflow:auto; overscroll-behavior:contain; scrollbar-width:thin; text-align:left;
+}
+#thread-panel::backdrop {background:#00030ac9; backdrop-filter:blur(8px);}
+#thread-panel header {position:relative; min-height:96px; padding:19px 60px 0 24px;}
+#thread-panel h2 {font:400 clamp(26px,6vw,34px)/1.12 var(--serif);letter-spacing:-.03em;}
+#thread-panel h2 em {font-weight:400; color:var(--blush);}
+#thread-panel .strand {position:absolute; left:0; bottom:0; width:100%; height:64px;pointer-events:none;}
+#thread-panel [data-dismiss] {position:absolute;border-radius:50%;right:10px;top:10px; width:44px;height:44px; font:24px/1 var(--serif); color:#ffdad0;}
+#thread-panel :is(button,a,summary):focus-visible {outline:2px solid #ffe5ca;outline-offset:-2px;}
+#thread-panel :is(button,a,summary):hover {color:white; background:#ffc7b70c;}
+#thread-panel .footsteps {margin-inline:5.97% 20px; border-left:1px solid var(--thread); position:relative;}
+#thread-panel ol {list-style:none; margin:0; padding:0;}
+#thread-panel .footsteps :is(div,a,summary) {position:relative; padding:10px 6px 10px 22px; overflow-wrap:anywhere; text-wrap:pretty;}
+#thread-panel .footsteps :is(div,a)::before {
+  content:''; position:absolute; top:14px; left:-5px; width:7px; height:7px; border-radius:100%; box-sizing:content-box;
+  border:1px solid var(--thread); background:#140912;
+}
+#thread-panel .footsteps div {font:400 clamp(21px,5.3vw,26px)/1.22 var(--serif); letter-spacing:-.017em; text-wrap:balance; padding:4px 4px 18px 22px;}
+#thread-panel .footsteps div::before {top:7px;background:#fffbd9; box-shadow:0 0 6px 2px #ff7171,0 0 18px 6px #ff1b4299;}
+#thread-panel .footsteps a {display:flex; align-items:center; justify-content:space-between;gap:12px; border-top:1px solid var(--thread-edge);font:17px/1.28 var(--serif); color:#e3d7d1;}
+#thread-panel .footsteps a:is(:hover,:focus-visible)::before {background:#ffb7ac;box-shadow:0 0 8px #ff3449;}
+#thread-panel .footsteps b {color:var(--blush);font:20px/1 var(--serif);}
+#thread-panel .footsteps summary {min-height:44px; cursor:pointer; color:var(--blush);font:14px/1.6 var(--serif);}
+#thread-panel small,#thread-panel h3 {
+  display:block; margin:0 0 5px; font:10px/1.48 var(--hud); letter-spacing:.14em; text-transform:uppercase; color:var(--blush);
+}
+#thread-panel .star-doors {
+  margin:18px 20px 0; padding:18px 0 10px; border-block:1px solid var(--thread-edge);
+  display:grid; grid-template-columns:1fr 1fr; gap:0 12px;
+}
+#thread-panel .star-doors h3 {grid-column:1/-1; margin-left:5px;}
+#thread-panel .star-doors a {display:flex; gap:9px; align-items:center; min-height:44px; font:16px/1.2 var(--serif);}
+#thread-panel .star-doors i {display:grid;place-items:center; width:28px; font:20px/1 var(--serif); color:var(--ink,#ffe8bf);}
+#thread-panel .star-doors a:last-child i {font-size:13px;}
+#thread-panel .star-doors [aria-current] {color:var(--blush);}
+#thread-panel .star-doors [aria-current] i {filter:drop-shadow(0 0 5px #ff4756);color:var(--blush);}
+#thread-panel footer {display:flex; justify-content:space-between; align-items:center; padding:4px 22px; min-height:52px; font:12px/1.4 var(--sans);color:#b3a7ad;}
+#thread-panel footer button {min-height:44px; color:#ffd1c0;}
+@media(max-width:420px) {
+  #thread-panel .star-doors {margin:12px 12px 0; gap:0 6px; padding-top:12px;}
+  #thread-panel .star-doors a {gap:5px; font-size:14px;}
+  #thread-panel .footsteps {margin-right:14px;}
+  #thread-panel .footsteps :is(a,div,summary) {padding-left:16px;}
+  #thread-panel header {padding-left:16px; min-height:90px;}
+  #thread-panel .strand {height:51px;}
+}
+/* A translated dock adds the learning lens. Keep each pair of controls together. */
+@media(max-width:700px) {
+  body:has(#red-thread) .display-controls {flex-wrap:wrap;}
+  body:has(#red-thread) .display-controls button {white-space:normal;line-height:1.25;}
+  body:has(#red-thread) #layers-open {max-width:92px;}
+}
+@media(max-width:480px) {
+  body:has(#red-thread) .lang-controls:has(#lens-select:not([hidden])) {
+    order:-1; flex-basis:100%; justify-content:center;
+  }
+  body:has(#red-thread) #lens-select {max-width:130px;}
+  body:has(#red-thread) .lang-controls:has(#lens-select:not([hidden])) #lang-select {max-width:126px;}
+  body:has(#red-thread) .display-controls:has(#lens-select:not([hidden])) #still {max-width:120px;}
+}

@@ -11,6 +11,21 @@ const checked = n => n.verification === 'source' ? 'Source checked' : n.verifica
 let savedThreads;
 const localStore = () => { try { return window.localStorage; } catch { return null; } };
 
+// A pair of actual passages belongs only to a direct, visible symbolic echo.
+function echoReading(path) {
+  const edge = path?.steps.length === 1 && path.steps[0].relation;
+  if (edge?.family !== 'MOTIF' || edge.subtype !== 'symbolic_echo' ||
+      !path.nodes.every(n => n.kind === 'motif' && n.lore?.length)) return '';
+  const passage = n => {
+    const line = n.id === 'motif-honest-mirror' && n.lore[1] ? n.lore[1] : n.lore[0];
+    return `<figure><figcaption><a href="${recordLink(n.id)}">${n.glyph ? `<span aria-hidden="true" lang="zh-Hant">${esc(n.glyph.text)}</span>` : ''}${esc(recordName(n))} ↗</a></figcaption>
+      <blockquote lang="en" translate="no">${esc(line)}</blockquote></figure>`;
+  };
+  return `<div class="echo-reading"><h2 id="connection-title">Symbolic echo <small>Myth</small></h2>
+    <div>${path.nodes.map(passage).join('')}</div>
+    ${edge.note ? `<details data-place="echo-${esc(edge.id)}"><summary>Why these two?</summary><p lang="en" translate="no">${esc(edge.note)}</p></details>` : ''}</div>`;
+}
+
 export function mountConnections(host, visible, { relationCard }) {
   if (!host) return;
   savedThreads ||= createSavedThreads(localStore());
@@ -20,8 +35,21 @@ export function mountConnections(host, visible, { relationCard }) {
   const parts = location.hash.split('/');
   const requested = parts.length > 2 && parts[2] !== 'connections';
   let from = requested ? decode(parts[2]) : starts[0]?.node.id || records[0]?.id || '';
-  let to = parts[3] ? decode(parts[3]) : starts.find(s => s.node.id === from)?.works[0]?.id || records.find(n => n.id !== from && connectionPath(visible, from, n.id))?.id || '';
   let mode = parts[4] === 'all' ? 'all' : 'documented';
+  let to = parts[3] ? decode(parts[3]) : '';
+  if (!parts[3] && from) {
+    // A bare motif shortcut can follow its own visible lore. Never widen an explicit pair.
+    if (requested && byId.get(from)?.kind === 'motif' && !parts[4]) {
+      const neighbours = connectionNeighbours(visible, from, {mode:'all'});
+      const partner = from === 'motif-manjushri' ? 'motif-honest-mirror'
+        : from === 'motif-honest-mirror' ? 'motif-manjushri' : null;
+      const echo = neighbours.find(({node}) => node.id === partner)
+        || neighbours.find(({node}) => node.kind === 'motif') || neighbours[0];
+      if (echo) { mode = 'all'; to = echo.node.id; }
+    }
+    to ||= starts.find(s => s.node.id === from)?.works[0]?.id
+      || connectionNeighbours(visible, from, {mode})[0]?.node.id || '';
+  }
   const unavailableFrom = Boolean(requested && !records.some(n => n.id === from));
   const unavailableTo = Boolean(parts[3] && !records.some(n => n.id === to));
   if (!records.some(n => n.id === from)) from = '';
@@ -32,12 +60,23 @@ export function mountConnections(host, visible, { relationCard }) {
     const group = records.filter(n=>n.kind===kind); return group.length ? `<optgroup label="${label} (${group.length})">${group.map(option).join('')}</optgroup>` : '';
   }).join('');
   host.innerHTML = `<section class="connection-lens" aria-labelledby="connection-title">
-    <header class="connection-heading"><div><p class="eyebrow">READ BETWEEN THE WORLDS</p><h2 id="connection-title">Follow <em>a thread.</em></h2><p>Two ideas. A path through the record.<br>Every link keeps its meaning.</p></div><div class="connection-orbit" aria-hidden="true"><i></i><i></i><i></i><span>✧</span></div></header>
+    <header class="connection-heading"><div><p class="eyebrow">READ BETWEEN THE WORLDS</p><h2 id="connection-title">Follow <em>a thread.</em></h2><p>Choose two records to see the links between them.</p></div><div class="connection-orbit" aria-hidden="true"><i></i><i></i><i></i><span>✧</span></div></header>
     ${starts.length ? `<details class="connection-suggestions" data-place="connection-suggestions"><summary>Choose a starting point <span aria-hidden="true">＋</span></summary><div class="connection-starts" aria-label="Suggested starting points">${starts.map((s, i) => `<button type="button" data-connection-start="${esc(s.node.id)}"><small>0${i + 1} / ${esc(s.node.kind)}</small><strong>${esc(recordName(s.node))}</strong><span>${s.works.length} connected ${s.works.length === 1 ? 'work' : 'works'} <b aria-hidden="true">↗</b></span></button>`).join('')}</div></details>` : ''}
     <form class="connection-controls" aria-label="Trace a connection"><label>Start with<select id="connection-from"><option value="">Choose a visible record…</option>${options}</select></label><button type="button" class="connection-swap" aria-label="Swap start and destination">⇄</button><label>Find a way to<select id="connection-to"><option value="">Choose a visible record…</option>${options}</select></label><label class="connection-mode">Relationships<select id="connection-mode"><option value="documented">Documented only</option><option value="all">All visible relationships</option></select></label></form>
     <details class="connection-shelf" data-place="saved-threads"><summary>Saved threads <span data-thread-count></span></summary><div data-thread-shelf></div></details><p class="connection-save-status" role="status" aria-live="polite"></p>
     <p class="connection-status" role="status" aria-live="polite"></p><div class="connection-result"></div>
-    <footer class="connection-footnote">A path invites further reading; it does not establish a new claim between its endpoints. Authorship is never used as a shortcut.</footer></section>`;
+    <footer class="connection-footnote">A path invites further reading. It establishes no new claim between its endpoints. Authorship is never used as a shortcut.</footer></section>`;
+  const heading = host.querySelector('.connection-heading');
+  const intro = heading.innerHTML;
+  heading.addEventListener('click', event => {
+    const summary = event.target.closest('.echo-reading summary');
+    if (!summary) return;
+    // Let the native disclosure open first. Leave restored reading positions alone.
+    requestAnimationFrame(() => {
+      const note = summary.parentElement;
+      if (note?.open) note.scrollIntoView({block:'nearest',behavior:'instant'});
+    });
+  });
   const suggestions = host.querySelector('.connection-suggestions');
   if (suggestions) host.querySelector('.connection-controls').after(suggestions);
   const source = host.querySelector('#connection-from'), target = host.querySelector('#connection-to'), modeSelect = host.querySelector('#connection-mode');
@@ -55,6 +94,8 @@ export function mountConnections(host, visible, { relationCard }) {
     target.innerHTML = '<option value="">Choose a visible record…</option>' + connectionDestinations(visible, from, {mode}).map(group => `<optgroup label="${esc(group.label)} (${group.records.length})">${group.records.map(({node})=>option(node)).join('')}</optgroup>`).join('');
     target.value = to;
     const path = connectionPath(visible, from, to, { mode });
+    const reading = echoReading(path);
+    if (reading || heading.querySelector('.echo-reading')) heading.innerHTML = reading || intro;
     const unavailable = (unavailableFrom && !from) || (unavailableTo && !to);
     if (commit && from && to) {
       host.dispatchEvent(new Event('palace-thread-changing', {bubbles:true}));
@@ -77,7 +118,7 @@ export function mountConnections(host, visible, { relationCard }) {
     const breakdown=connectionBreakdown(path);
     const classes=[['documented','Documented'],['containment','Archive containment'],['comparative','Comparative'],['proposed','Proposed'],['mythic','Mythic']];
     const documentaryAlternative=mode==='all' && path.tier!=='documented' ? connectionPath(visible,from,to,{mode:'documented'}) : null;
-    const provenance = path.steps.length ? `<section class="connection-provenance" aria-label="Types of relationships in this path"><p>Relationship types <span>Shortest hops; ties prefer documented over interpretive or mythic links.</span></p><ul>${classes.filter(([key])=>breakdown[key]).map(([key,label])=>`<li data-tier="${key}"><strong>${breakdown[key]}</strong> ${label}</li>`).join('')}</ul>${documentaryAlternative ? `<div class="connection-alt"><span>A documented-only path is also available · ${documentaryAlternative.steps.length} ${documentaryAlternative.steps.length===1?'hop':'hops'}.</span><button type="button" data-connection-documentary>Use documented-only path</button></div>` : ''}</section>` : '';
+    const provenance = path.steps.length ? `<section class="connection-provenance" aria-label="Types of relationships in this path"><p>Relationship types <span>Paths use the fewest steps. Ties favour documented links.</span></p><ul>${classes.filter(([key])=>breakdown[key]).map(([key,label])=>`<li data-tier="${key}"><strong>${breakdown[key]}</strong> ${label}</li>`).join('')}</ul>${documentaryAlternative ? `<div class="connection-alt"><span>A documented-only path is also available · ${documentaryAlternative.steps.length} ${documentaryAlternative.steps.length===1?'hop':'hops'}.</span><button type="button" data-connection-documentary>Use documented-only path</button></div>` : ''}</section>` : '';
     const questions = nearbyQuestions(visible, path);
     const questionCard = ({node, work}) => `<a href="${recordLink(node.id)}"><small>${esc(recordName(work))}</small><strong>${esc(recordName(node))} ↗</strong>${standingNote(node, byId)}</a>`;
     const sharedIdeas = sharedConnectionIdeas(visible, from, to, {mode});

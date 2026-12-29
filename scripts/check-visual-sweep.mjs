@@ -21,7 +21,9 @@ try {
       await page.locator('main h1').waitFor();
       await page.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width, `${route || 'cosmos'} overflow at ${width}`);
-      for (const control of ['#search-open', '#lang-select', '#still']) {
+      // The home sky has its own motion control. Stillness belongs to the interiors.
+      if (!route) assert.equal(await page.locator('#still').isHidden(), true);
+      for (const control of ['#search-open', '#lang-select', route ? '#still' : '.cosmos-intro [data-wheel-motion]']) {
         const box = await page.locator(control).boundingBox();
         assert.ok(box && box.x >= 0 && box.x + box.width <= width + 1, `${route}: ${control} fits at ${width}`);
       }

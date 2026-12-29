@@ -1,16 +1,17 @@
+import { searchKey } from './atlas-model.js?v=red-thread-1';
 import { realmSymbol } from './nav-glyphs.js?v=midnight-20261221';
 import { recordHref, resolveRoomRoute } from '../core/room-routes.js';
 import { mountConstellationWheel } from './constellation-wheel.js?v=midnight-20261221';
 import { mountNenoclock } from './nenoclock.js';
-import { authorNeon } from './author-neon.js?v=midnight-20261221';
+import { authorNeon } from './author-neon.js?v=red-thread-1';
 import { buildGraph, view, nodeDate, relTier } from '../core/graph.js';
 import { realms, realmWorks, realmFor } from './realms.js';
 import { drawPalace, drawRealm, ornament } from './sky.js';
 import { mountSoundtrack } from './soundtrack.js?v=midnight-20261221';
-import { mountWorkspace, syncWorkspace } from './workspace.js?v=midnight-20261221';
-import { strataPage, mountStrata } from './strata.js';
-import { systemsPage, mountSystems, realmDedication } from './systems.js?v=midnight-20261221';
-import { readingPage, mountReading } from './reading.js?v=midnight-20261221';
+import { mountWorkspace, syncWorkspace } from './workspace.js?v=red-thread-1';
+import { strataPage, mountStrata } from './strata.js?v=red-thread-1';
+import { systemsPage, mountSystems, realmDedication } from './systems.js?v=red-thread-1';
+import { readingPage, mountReading } from './reading.js?v=red-thread-1';
 import { relationRegister, registerChip, standingNote } from './register.js';
 import { mountI18n, tr, setLanguage, setLens, language, languages, learningLens, onLanguageChange } from './i18n.js';
 import { tonguesPage, tongueLine, wordsFor } from './tongues.js?v=midnight-20261221';
@@ -19,18 +20,19 @@ import { sigilIcon } from './project-sigils.js';
 import { mountMotion } from './motion.js';
 import { mountAmbient } from './ambient.js';
 import { mountDepthSky, mountCosmosOrbit } from './spatial-motion.js';
-import { chamberPage, chamberTrail, chamberLink, mountChamber } from './chamber.js';
+import { chamberPage, chamberTrail, chamberLink, mountChamber } from './chamber.js?v=red-thread-1';
 import { deepChamber, chamberOf, roomFor } from './chamber-model.js';
 import { projectFor } from './workspace-model.js';
+import { mountRedThread } from './red-thread.js';
 import { mountJourney } from './journey.js';
 import { loreReferences } from './lore-references.js';
 import { encounterPage, mountEncounter } from './encounter.js';
 import { councilPage, mountCouncil, arielaLight, nirvanaArrival } from './council.js';
 import { expansionsPage } from './expansions.js';
-import { openThreshold } from './threshold.js?v=midnight-20261221';
+import { openThreshold, enterCosmos } from './threshold.js?v=red-thread-1';
 import { afterHours, nightDoors } from './after-hours.js';
-import { dojoPage, mountDojo } from './dojo.js';
-import { dojoFor } from '../core/dojo.js';
+import { dojoPage, mountDojo } from './dojo.js?v=red-thread-1';
+import { dojoFor } from '../core/dojo.js?v=red-thread-1';
 import { encounterFor } from '../core/encounters.js';
 mountWorkspace();
 
@@ -42,6 +44,7 @@ const href = recordHref;
 const safeUrl = url => /^(https?:\/\/|docs\/)/.test(url || '') ? url : '#';
 const main = $('#main');
 const journey = mountJourney(main);
+const redThread = mountRedThread();
 document.addEventListener('click', e => { if (e.target.closest('[data-threshold-open]')) { e.preventDefault(); openThreshold({ force: true }); } });
 const motion = mountMotion(main);
 const layers = new Set(['record', 'relation', 'interpretation', 'myth']);
@@ -111,11 +114,12 @@ function workCard(n, i = 0) {
 }
 function realmLink(r) {
   const works = realmWorks(r, current);
-  return `<a class="realm-star" data-realm="${r.id}" href="#/realm/${r.id}" style="--x:${r.x}%;--y:${r.y}%;--realm:${r.color}" aria-label="${r.title}, ${works.length} ${works.length === 1 ? 'work' : 'works'}"><span class="star-orb" aria-hidden="true"><span>${realmSymbol(r)}</span></span><span class="realm-title">${r.title}</span><span class="realm-caption">${r.subtitle}</span><span class="realm-count">${r.numeral} <i>·</i> ${String(works.length).padStart(2, '0')} ${works.length === 1 ? 'WORK' : 'WORKS'}${r.id === 'ariela' ? ' · OPEN ROOM' : ''}</span></a>`;
+  return `<a class="realm-star" data-realm="${r.id}" href="#/realm/${r.id}" style="--x:${r.x}%;--y:${r.y}%;--realm:${r.color}" aria-label="${r.title}, ${works.length} ${works.length === 1 ? 'work' : 'works'}"><span class="star-orb" aria-hidden="true"><span>${realmSymbol(r)}</span></span><span class="realm-title">${r.title}</span><span class="realm-caption">${r.subtitle}</span><span class="realm-count">${r.numeral} <i>·</i> ${r.id === 'ariela' && !r.works.length ? 'OPEN ROOM' : String(works.length).padStart(2, '0') + (works.length === 1 ? ' WORK' : ' WORKS')}</span></a>`;
 }
 function cosmos() {
   const works = current.nodes.filter(n => n.kind === 'work');
-  main.innerHTML = `<section class="cosmos-page" aria-labelledby="cosmos-title"><div class="cosmos-intro">${authorNeon()}<p class="eyebrow"><span class="tiny-star">✦</span> THE CANON · AN EXPLORABLE UNIVERSE</p><h1 id="cosmos-title" tabindex="-1">Entire worlds. <em>No rush.</em></h1><p>A constellation of research, creation, and care.</p><a class="cosmos-doorway" href="#/" data-threshold-open>Open the portal <span aria-hidden="true">↗</span></a></div>${nightDoors(current)}<div class="cosmos-field ${layers.has('myth') ? '' : 'without-myth'}"><div class="cosmic-halo" aria-hidden="true"></div><canvas id="palace-canvas" aria-hidden="true"></canvas><a class="pole north invariant-sign" href="#/symbols" aria-label="≡ — explore the principles of the palace" title="≡ · What holds across every view">≡</a><a class="pole south" href="#/symbols" aria-label="∞ — an unfinished, open horizon">∞</a>${realms.map(realmLink).join('')}<a href="#/systems" class="sanctum" aria-label="Enter the palace, all chambers"><span class="sanctum-orbit" aria-hidden="true"></span><span class="sanctum-glyph" lang="zh-Hant">不二</span><span class="sanctum-name">DISTINCT · IN RELATION</span></a><span class="field-coordinate coordinate-left" aria-hidden="true">A T L A S<br>0 0 1 — ∞</span><span class="field-coordinate coordinate-right">${String(works.length).padStart(2, '0')} WORKS<br>${realms.length} DOORWAYS</span></div>${afterHours(current)}<div class="cosmos-caption"><span class="caption-line"></span><p>Each work a world. Each encounter, a possible beginning.</p><span class="caption-line"></span></div><p class="field-note">Choose a constellation to enter <span>·</span> <a href="#/about">Symbolic architecture</a> <span>·</span> <a href="#/expansions">Expansions X · XI</a> <span>·</span> <a href="#/node/motif-council-threshold">Play the Council ↗</a> <span>·</span> <a href="#/" data-threshold-open>How to enter</a></p></section>`;
+  main.innerHTML = `<section class="cosmos-page" aria-labelledby="cosmos-title"><div class="cosmos-intro"><button type="button" class="jump-atlas" data-map>Seven galaxies <span aria-hidden="true">↓</span></button>${authorNeon()}<p class="eyebrow"><span class="tiny-star">✦</span> THE CANON · AN EXPLORABLE UNIVERSE</p><h1 id="cosmos-title" tabindex="-1">Entire worlds. <em>No rush.</em></h1><p>A constellation of research, creation, and care.</p><a class="cosmos-doorway" href="#/" data-threshold-open>Open the portal <span aria-hidden="true">↗</span></a></div>${nightDoors(current)}<div class="cosmos-field ${layers.has('myth') ? '' : 'without-myth'}"><div class="cosmic-halo" aria-hidden="true"></div><canvas id="palace-canvas" aria-hidden="true"></canvas><a class="pole north invariant-sign" href="#/symbols" aria-label="≡ — explore the principles of the palace" title="≡ · What holds across every view">≡</a><a class="pole south" href="#/symbols" aria-label="∞ — an unfinished, open horizon">∞</a>${realms.map(realmLink).join('')}<a href="#/systems" class="sanctum" aria-label="Enter the palace, all chambers"><span class="sanctum-orbit" aria-hidden="true"></span><span class="sanctum-glyph" lang="zh-Hant">不二</span><span class="sanctum-name">DISTINCT · IN RELATION</span></a><span class="field-coordinate coordinate-left" aria-hidden="true">A T L A S<br>0 0 1 — ∞</span><span class="field-coordinate coordinate-right">${String(works.length).padStart(2, '0')} WORKS<br>${realms.length} DOORWAYS</span></div>${afterHours(current)}<div class="cosmos-caption"><span class="caption-line"></span><p>Each work a world. Each encounter, a possible beginning.</p><span class="caption-line"></span></div><p class="field-note">Choose a constellation to enter <span>·</span> <a href="#/about">Symbolic architecture</a> <span>·</span> <a href="#/expansions">Expansions X · XI</a> <span>·</span> <a href="#/node/motif-council-threshold">Play the Council ↗</a> <span>·</span> <a href="#/" data-threshold-open>How to enter</a></p></section>`;
+  main.querySelector('[data-map]').addEventListener('click', enterCosmos);
   drawPalace($('#palace-canvas'));
 }
 function chambers() {
@@ -126,7 +130,32 @@ function realmPage(id) {
   const r = realms.find(r => r.id === id);
   if (!r) return missing();
   const works = realmWorks(r, current);
-  main.innerHTML = `<section class="page realm-page" style="--realm:${r.color}"><a class="breadcrumb" href="#/">The cosmos <span>/</span> ${r.numeral} · ${r.title}</a><div class="realm-heading"><div><p class="eyebrow">CONSTELLATION ${r.numeral} · ${works.length} ${works.length === 1 ? 'WORK' : 'WORKS'}</p><h1>${r.title}<em>${r.subtitle}</em></h1>${realmDedication(r)}<p>${r.description}</p></div><div class="realm-emblem" aria-hidden="true"><canvas id="realm-galaxy" data-realm="${r.id}"></canvas><span>${realmSymbol(r)}</span></div></div><div class="realm-system-list">${works.map(n => `<a class="realm-system-entry" href="${href(n.id)}"><span aria-hidden="true">${sigilIcon(n.id) || '⊙'}</span><span><strong>${esc(title(n))}</strong><small>${current.nodes.filter(child => child.parent === n.id).length} contained records · ${deepChamber(data.chambers, n.id) ? 'a deep chamber' : 'enter system'}</small></span><span aria-hidden="true">↗</span></a>${deepChamber(data.chambers, n.id) ? `<a class="realm-chamber-door" href="${chamberLink(n.id)}">Enter the ${esc(title(n))} chamber ⟶</a>` : ''}`).join('') || (r.id === 'ariela' ? empty('Ariela is open.', 'No works yet. A place for art of all kinds, waiting to be filled.') + arielaLight() : empty('The doorway is quiet.', 'Turn on the Record layer to see its works.'))}</div>${r.id === 'language' ? `<a class="button tongue-door" href="#/tongues"><span lang="zh-Hant" aria-hidden="true">言</span> Language · the tongues ↗</a>` : ''}<nav class="realm-neighbors" aria-label="Other realms">${realms.filter(other => other !== r).map(other => `<a href="#/realm/${other.id}"><small>${other.numeral}</small> ${other.title} <span>↗</span></a>`).join('')}</nav></section>`;
+  const introduction = realmDedication(r) || `<p>${r.description}</p>`;
+  // A hidden collection still needs the Record-layer hint. A carried light replaces the invitation.
+  const vacant = () => r.id === 'ariela' && !r.works.length
+    ? arielaLight() || '<figure class="ariela-invitation"><figcaption>Ariela is open.</figcaption></figure>'
+    : empty('The doorway is quiet.', 'Turn on the Record layer to see its works.');
+  const entries = works.map(n => {
+    const chamber = deepChamber(data.chambers, n.id);
+    const children = current.nodes.filter(child => child.parent === n.id).length;
+    const count = children ? children + (children === 1 ? ' record' : ' records') + ' · ' : '';
+    return `<div class="realm-work">
+      <a class="realm-system-entry" href="${href(n.id)}"><span aria-hidden="true">${sigilIcon(n.id) || '⊙'}</span>
+        <span><strong>${esc(title(n))}</strong><small>${count}Read the work</small></span><span aria-hidden="true">↗</span></a>
+      ${chamber ? `<a class="realm-chamber-door" href="${chamberLink(n.id)}" aria-label="Walk the ${esc(title(n))} chamber">Walk the chamber <span>${chamber.rooms.length} rooms →</span></a>` : ''}
+    </div>`;
+  }).join('');
+  main.innerHTML = `<section class="page realm-page" style="--realm:${r.color}" data-gallery="${r.id}">
+    <a class="breadcrumb" href="#/">The cosmos <span>/</span> ${r.numeral} · ${r.title}</a>
+    <div class="realm-heading"><div><p class="eyebrow">CONSTELLATION ${r.numeral} · ${works.length} ${works.length === 1 ? 'WORK' : 'WORKS'}</p>
+      <h1>${r.title}<em>${r.subtitle}</em></h1>${introduction}</div>
+      <div class="realm-emblem" aria-hidden="true"><canvas id="realm-galaxy" data-realm="${r.id}"></canvas><span>${realmSymbol(r)}</span></div>
+    </div>
+    <div class="realm-system-list">${entries || vacant()}</div>
+    ${r.id === 'language' ? `<a class="button tongue-door" href="#/tongues"><span lang="zh-Hant" aria-hidden="true">言</span> Language · the tongues ↗</a>` : ''}
+    ${works.length ? `<a class="realm-to-map" href="#/systems/${r.id}">Explore ${r.title} on the map <span aria-hidden="true">↗</span></a>` : ''}
+    <nav class="realm-neighbors" aria-label="Other realms">${realms.filter(other => other !== r).map(other => `<a style="--neighbor:${other.color}" href="#/realm/${other.id}"><small>${other.numeral}</small> ${other.title} <span>↗</span></a>`).join('')}</nav>
+  </section>`;
   drawRealm($('#realm-galaxy'), r.id);
 }
 function empty(heading, message) { return `<div class="empty"><h2>${esc(heading)}</h2><p>${esc(message)}</p></div>`; }
@@ -200,7 +229,7 @@ function loreGroves(n) {
   }
   return doors.size ? `<div class="lore-groves"><h3>Walk into the grove it echoes</h3><p>${[...doors.values()].join('')}</p><p class="muted">The lore stays above; the records below do not rest on it.</p></div>` : '';
 }
-function matches(n, q) { return `${n.title || ''} ${n.title ? tr(n.title) : ''} ${n.summary ? tr(n.summary) : ''} ${n.summary || ''} ${n.kind || ''} ${n.system || ''} ${n.scope || ''} ${n.note || ''} ${(n.lore || []).join(' ')} ${n.glyph?.text || ''} ${n.glyph?.gloss || ''} ${n.id}`.toLowerCase().includes(q); }
+function matches(n, q) { return searchKey(`${n.title || ''} ${n.title ? tr(n.title) : ''} ${n.summary ? tr(n.summary) : ''} ${n.summary || ''} ${n.kind || ''} ${n.system || ''} ${n.scope || ''} ${n.note || ''} ${(n.lore || []).join(' ')} ${n.glyph?.text || ''} ${n.glyph?.gloss || ''} ${n.id}`).includes(q); }
 function about() {
   main.innerHTML = `<article class="page about-page">
     <p class="eyebrow">BEN.MD · 如實 · 道 · 愛 · 不二</p>
@@ -297,6 +326,7 @@ function render({ focus = false } = {}) {
   if (screen === 'node') councilView = mountCouncil(current, id);
   if (screen === 'node') dojoView = mountDojo(current, id);
   if (screen === 'node' && id === 'motif-nirvana') main.querySelector('.chamber-page > .breadcrumb')?.insertAdjacentHTML('afterend', nirvanaArrival());
+  redThread(current, data.chambers, screen);
   journey.restore(current, screen, id, layers);
   if (screen === 'reading' && id === 'fourth-sight') {
     const plate = main.querySelector('#fourth-sight');
@@ -345,8 +375,7 @@ function mountLanguages() {
   // The translated dock can wrap. Reserve its measured height on every route.
   const dock = $('.wayfinder');
   new ResizeObserver(() => document.documentElement.style.setProperty('--dock-height', `${dock.getBoundingClientRect().height}px`)).observe(dock);
-  // The first render precedes dictionary setup; English needs the full registry too.
-  render();
+
 }
 function closeLayers() { $('#layers-panel').hidden = true; $('#layers-open').setAttribute('aria-expanded', 'false'); }
 $('#layers-open').addEventListener('click', () => { const open = $('#layers-panel').hidden; $('#layers-panel').hidden = !open; $('#layers-open').setAttribute('aria-expanded', String(open)); });
@@ -360,30 +389,53 @@ document.addEventListener('click', event => { if (!event.target.closest('#layers
 const dialog = $('#search-dialog');
 function searchResults() {
   if (!current) return;
-  const q = $('#search-input').value.toLowerCase().trim();
+  const q = searchKey($('#search-input').value);
+  $('#search-results').scrollTop = 0;
   const nodes = current.nodes.filter(n => matches(n, q));
+  if (q) {
+    const rank = n => searchKey(title(n)).startsWith(q) ? 0 : searchKey(title(n)).includes(q) ? 1 : 2;
+    nodes.sort((a, b) => rank(a) - rank(b));
+  }
   $('#search-count').textContent = `${nodes.length} ${nodes.length === 1 ? 'thread' : 'threads'} ${q ? 'found' : 'to explore'}`;
   $('#search-results').innerHTML = nodes.map(n => `<a class="search-result" href="${href(n.id)}"><span><small>${esc(label(n.kind))}</small>${esc(title(n))}</span><span aria-hidden="true">↗</span></a>`).join('') || '<p class="empty">No matching threads in the current layers.</p>';
 }
-function openSearch() { closeLayers(); searchResults(); if (!dialog.open) dialog.showModal(); $('#search-input').focus(); }
+function openSearch() { closeLayers(); searchResults(); if (!dialog.open) dialog.showModal(); $('#search-input').select(); $('#search-input').focus(); }
 $('#search-open').addEventListener('click', openSearch);
 $('#search-close').addEventListener('click', () => dialog.close());
 $('#search-input').addEventListener('input', searchResults);
+dialog.addEventListener('keydown', event => {
+  if (event.isComposing || event.altKey || event.metaKey || event.ctrlKey) return;
+  const input = $('#search-input');
+  const results = [...dialog.querySelectorAll('.search-result')];
+  if (!results.length) return;
+  if (event.key === 'Enter' && event.target === input && input.value.trim()) {
+    event.preventDefault();
+    results[0].click();
+    return;
+  }
+  const index = results.indexOf(event.target);
+  if (index < 0 && event.target !== input) return;
+  if (!['ArrowDown','ArrowUp'].includes(event.key)) return;
+  event.preventDefault();
+  const next = event.key === 'ArrowDown' ? index + 1 : index === -1 ? results.length - 1 : index - 1;
+  (results[next] || input).focus();
+});
 $('#search-results').addEventListener('click', e => { if (e.target.closest('a')) dialog.close(); });
 dialog.addEventListener('click', e => { if (e.target === dialog) { const r = dialog.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dialog.close(); } });
 document.addEventListener('keydown', e => {
   // A native search input may consume Escape just to clear its value. Close the
   // palace dialog deterministically, including when a query has been entered.
   if (e.key === 'Escape' && dialog.open) { e.preventDefault(); dialog.close(); $('#search-open').focus(); return; }
-  if (e.key === '/' && !e.metaKey && !e.ctrlKey && !e.altKey && !['INPUT', 'TEXTAREA', 'SELECT', 'BUTTON'].includes(e.target.tagName) && !e.target.isContentEditable) { e.preventDefault(); openSearch(); }
+  if (e.key === '/' && !document.querySelector('.threshold, dialog[open]') && !e.metaKey && !e.ctrlKey && !e.altKey && !['INPUT', 'TEXTAREA', 'SELECT', 'BUTTON'].includes(e.target.tagName) && !e.target.isContentEditable) { e.preventDefault(); openSearch(); }
   if (e.key === 'Escape' && !$('#layers-panel').hidden) { closeLayers(); $('#layers-open').focus(); }
 });
 window.addEventListener('hashchange', () => { const changed = lastHash !== location.hash; lastHash = location.hash; closeLayers(); render({ focus: changed }); });
 try {
   const response = await fetch(new URL('../../data.json', import.meta.url));
   if (!response.ok) throw new Error('The records could not be loaded.');
-  data = await response.json(); mountSoundtrack(data.music || { tracks: [] }); graph = buildGraph(data); lastHash = location.hash; render();
-  mountI18n(data.i18n); mountLanguages();
+  data = await response.json(); mountSoundtrack(data.music || { tracks: [] }); graph = buildGraph(data); lastHash = location.hash;
+  // First-visit effects must only run once, with the full language registry ready.
+  mountI18n(data.i18n); mountLanguages(); render();
 } catch (error) {
   main.innerHTML = `<section class="page">${empty('The palace is not ready to open.', 'Run npm run build, then npm run preview to serve the complete local site.')}<p>${esc(error.message)}</p><a href="./docs/CANON.md">Read the CANON document ↗</a></section>`;
 }

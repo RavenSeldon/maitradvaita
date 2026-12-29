@@ -4,7 +4,7 @@ import { NAV_GLYPHS, realmSymbol, realmCount } from './nav-glyphs.js?v=midnight-
 import { constellationSVG, mountConstellation } from './constellation.js';
 import { realms, realmWorks } from './realms.js';
 import { contextFor, localSystem, projectFor } from './workspace-model.js';
-import { mountInteriorGuide, mountInteriorLoadingFallback } from './interior-guide.js';
+import { mountInteriorGuide, mountInteriorLoadingFallback } from './interior-guide.js?v=red-thread-1';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const name = n => n.id === 'maitradvaita' ? 'The mind palace' : n.title;
@@ -29,6 +29,13 @@ function renderTabs(visible) {
   const byId = new Map(visible.nodes.map(n => [n.id, n]));
   const tabs = document.getElementById('workspace-tabs');
   tabs.innerHTML = `<a class="overview-tab ${active ? '' : 'active'}" href="#/systems">◎ Systems</a>${notes.filter(id => byId.has(id)).map(id => `<span class="workspace-tab ${id === active ? 'active' : ''}"><a href="${link(id)}" ${id === active ? 'aria-current="page"' : ''}>${esc(name(byId.get(id)))}</a><button data-close-note="${esc(id)}" aria-label="Close ${esc(name(byId.get(id)))} tab">×</button></span>`).join('')}`;
+  // Scroll just the tab strip. Moving the page would override Journey's saved position.
+  const currentTab = tabs.querySelector('.workspace-tab.active');
+  if (currentTab) {
+    const rect = currentTab.getBoundingClientRect(), bounds = tabs.getBoundingClientRect();
+    if (rect.left < bounds.left || rect.right > bounds.right)
+      tabs.scrollLeft += rect.left - bounds.left - (bounds.width - rect.width) / 2;
+  }
 }
 export function mountWorkspace() {
   mountInteriorLoadingFallback(document.getElementById('main'), location.hash);
@@ -42,11 +49,23 @@ export function mountWorkspace() {
       const next = previous || notes.find(n => visibleIds.has(n));
       location.hash = next ? link(next) : '#/systems';
     }
-    else if (latest) renderTabs(latest);
+    else if (latest) {
+      renderTabs(latest);
+      const strip = document.getElementById('workspace-tabs');
+      (strip.querySelector('.workspace-tab.active a') || strip.querySelector('a'))?.focus({preventScroll:true});
+    }
+  });
+  document.getElementById('workspace-shell').addEventListener('keydown', e => {
+    if (e.key !== 'Escape' || !e.currentTarget.classList.contains('explorer-open')) return;
+    const toggle = document.getElementById('explorer-toggle');
+    toggle.click(); toggle.focus();
   });
   document.getElementById('explorer-toggle').addEventListener('click', () => {
     const shell = document.getElementById('workspace-shell'); const open = shell.classList.toggle('explorer-open');
-    document.getElementById('explorer-toggle').setAttribute('aria-expanded', String(open));
+    const toggle = document.getElementById('explorer-toggle');
+    toggle.setAttribute('aria-expanded', String(open));
+    // WebKit doesn't always focus a tapped button. Keep Escape inside this disclosure.
+    toggle.focus({preventScroll:true});
   });
 }
 export function syncWorkspace(visible, screen, id, { containment = true, chambers = [] } = {}) {
@@ -72,12 +91,19 @@ export function syncWorkspace(visible, screen, id, { containment = true, chamber
     if (selected.encounter) { map.querySelector('details').open = false; document.getElementById('main').append(map); }
     else {
       // Keep the illustrated opening in view. Journey restores explicit disclosure choices.
-      if (id === 'seventh-seat' || (selected.kind !== 'motif' && window.matchMedia('(max-width: 700px)').matches)) map.querySelector('details').open = false;
-      document.getElementById('main').prepend(map);
+      const main = document.getElementById('main');
+      const heading = main.querySelector('.chamber-heading');
+      const disclosure = map.querySelector('details');
+      if (disclosure && (id === 'seventh-seat' || selected.kind === 'motif' || window.matchMedia('(max-width: 700px)').matches))
+        disclosure.open = false;
+      if (heading && selected.kind !== 'motif' && id !== 'seventh-seat') heading.after(map);
+      else main.prepend(map);
     }
     mapView = mountConstellation(map);
   } else {
-    context.innerHTML = `<div class="pane-heading">ORIENTATION <span>∞</span></div><h2>You are in the palace.</h2><p class="context-note">Choose a project in the explorer or map. Its records open as tabs; backlinks keep the surrounding context close.</p><h2>Three scales</h2><ol class="scale-list"><li>Galaxy · the whole palace</li><li>System · one project</li><li>Record · a source or idea</li></ol><p class="context-note">Ariela remains an empty room for art. Nothing has been added to its record.</p><a class="context-link" href="#/realm/ariela">Enter Ariela ↗</a>`;
+    const arielaDoor = screen === 'realm' && id === 'ariela' ? ''
+      : '<p class="context-note">Ariela remains an empty room for art. Nothing has been added to its record.</p><a class="context-link" href="#/realm/ariela">Enter Ariela ↗</a>';
+    context.innerHTML = `<div class="pane-heading">ORIENTATION <span>∞</span></div><h2>You are in the palace.</h2><p class="context-note">Choose a project in the explorer or map. Its records open as tabs; backlinks keep the surrounding context close.</p><h2>Three scales</h2><ol class="scale-list"><li>Galaxy · the whole palace</li><li>System · one project</li><li>Record · a source or idea</li></ol>${arielaDoor}`;
   }
   document.getElementById('workspace-shell').classList.remove('explorer-open');
   document.getElementById('explorer-toggle').setAttribute('aria-expanded', 'false');
