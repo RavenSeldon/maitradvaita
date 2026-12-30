@@ -1,54 +1,58 @@
-// A phone uses the existing Trail and reading marker as its resting places.
-// Only the explicitly invited companion owns a moving button or a frame loop.
-export function mobileGuide({pet, panel, on, still, clearDoor, signal}) {
+// An invitation lasts for the trip. Only active play needs a frame loop.
+export function mobileGuide({pet,panel,on,still,clearDoor,signal,following,follow,park}) {
   const trail=document.getElementById('red-thread');
-  let idle, folding, thread, threadX, threadY;
+  const label=pet.getAttribute('aria-label'), title=pet.title;
+  let idle, landing, scrollEnd, launchX, launchY, thread, threadX, threadY;
   function stopThread() {
     thread?.remove();
     thread=null;
   }
+  function playing() { return pet.dataset.mobile==='companion'; }
+  function perched() { return pet.dataset.mobile==='perched'; }
+  function mode(value) {
+    pet.dataset.mobile=value;
+    pet.hidden=value==='ember' && !!trail;
+    if (trail) trail.dataset.pixy=value==='ember'?'ember':'away';
+    pet.title=perched()?'PIXY · Tap to wake, drag to move':title;
+    pet.setAttribute('aria-label',perched()?'Wake PIXY':label);
+    if (perched()) pet.removeAttribute('aria-haspopup');
+    else pet.setAttribute('aria-haspopup','dialog');
+  }
   function settle() {
     clearTimeout(idle);
-    folding?.cancel();
-    folding=null;
     stopThread();
-    // The standalone playable streets have no Trail. Keep the same button
-    // as a small, stationary ember there, so the guide is still reachable.
-    pet.hidden=!!trail;
-    pet.dataset.mobile='ember';
+    if (perched()) return;
+    const glide=playing() && !still() && !document.hidden;
+    const from=pet.style.transform;
     delete pet.dataset.reply;
     delete pet.dataset.scout;
-    if (trail) trail.dataset.pixy='ember';
+    // Opening the menu for directions alone leaves the light in Trail.
+    if (!following) return mode('ember');
+    mode('perched');
+    park(true);
+    if (glide) landing=pet.animate([{transform:from},{transform:pet.style.transform}],
+      {duration:330,easing:'cubic-bezier(.25,.05,.2,1)'});
   }
   function origin() {
     const b=trail?.querySelector('svg')?.getBoundingClientRect();
     if (!b?.width) return {x:innerWidth-35,y:innerHeight*.31};
     return {x:b.left+b.width*.5,y:b.top+b.height*.5};
   }
-  function fold() {
-    if (still() || !trail || document.hidden) return settle();
-    const {x,y}=origin();
-    pet.dataset.mobile='folding';
-    folding=pet.animate([
-      {transform:pet.style.transform,opacity:1},
-      {transform:'translate3d('+(x-24)+'px,'+(y-24)+'px,0) scale(.12)',opacity:0}
-    ],{duration:530,easing:'cubic-bezier(.45,0,.4,1)',fill:'forwards'});
-    folding.onfinish=settle;
-  }
-  function playing() { return pet.dataset.mobile==='companion'; }
   function renew() {
     if (!playing()) return;
     clearTimeout(idle);
-    idle=setTimeout(fold,12000);
+    idle=setTimeout(settle,12000);
   }
   function accompany() {
+    const from=perched()?null:origin();
+    if (!following && follow) {following=true;follow();}
     clearDoor();
-    settle();
-    pet.dataset.mobile='companion';
-    pet.hidden=false;
-    if (trail) trail.dataset.pixy='away';
+    stopThread();
+    landing?.cancel();
+    launchX=window.scrollX;launchY=window.scrollY;
+    mode('companion');
     renew();
-    return origin();
+    return from;
   }
   function guide(el) {
     settle();
@@ -80,7 +84,7 @@ export function mobileGuide({pet, panel, on, still, clearDoor, signal}) {
     arc.animate([{opacity:0},{opacity:1,offset:.12},{opacity:1,offset:.75},{opacity:0}],
       {duration:900}).onfinish=()=>{if (thread===arc) stopThread();};
   }
-  settle();
+  if (!following) mode('ember');
   on(pet,'pointerdown',()=>clearTimeout(idle));
   on(pet,'lostpointercapture',renew);
   on(pet,'pointercancel',renew);
@@ -90,22 +94,33 @@ export function mobileGuide({pet, panel, on, still, clearDoor, signal}) {
     if (panel.open || pet.contains(e.target)) return;
     clearDoor();
     stopThread();
-    if (e.target.closest('a,button,input,select,textarea,summary,[contenteditable]')) settle();
+    if (e.target.closest('input,select,textarea,[contenteditable]')) settle();
+    else if (playing()) renew();
   });
   on(document,'keydown',e=>{
     if (!panel.open && (e.key==='Escape' || e.key==='Tab')) {clearDoor();settle();}
   });
-  on(document,'selectionchange',()=>{if (!window.getSelection()?.isCollapsed) settle();});
+  on(document,'selectionchange',()=>{if (window.getSelection()?.isCollapsed===false) settle();});
   on(window,'scroll',()=>{
-    if (playing() || folding) settle();
+    // Ignore small viewport adjustments. Check for newly covered controls
+    // once scrolling stops, never on every frame of a swipe.
+    if (playing() && Math.hypot(scrollX-launchX,scrollY-launchY)>12) settle();
+    if (perched()) {
+      clearTimeout(scrollEnd);
+      scrollEnd=setTimeout(()=>{if (perched()) park();},160);
+    }
     // scrollIntoView also emits scroll after the requested door is centred.
     if (thread && (window.scrollY!==threadY || window.scrollX!==threadX)) stopThread();
   },{passive:true});
   signal.addEventListener('abort',()=>{
-    settle();
+    clearTimeout(idle);
+    clearTimeout(scrollEnd);
+    landing?.cancel();
+    stopThread();
+    mode('ember');
     if (trail) delete trail.dataset.pixy;
     delete pet.dataset.mobile;
     pet.hidden=false;
   },{once:true});
-  return {playing,renew,settle,accompany,guide};
+  return {playing,perched,renew,settle,accompany,guide};
 }

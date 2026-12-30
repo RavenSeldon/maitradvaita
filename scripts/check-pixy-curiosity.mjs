@@ -53,9 +53,9 @@ async function visit(engine,mobile) {
     assert.ok(p.url().endsWith('#/node/bookworm'));
     await p.goto(base+'/#/realm/humanity');
     if (mobile) {
-      await p.locator('#red-thread[data-pixy=ember]').waitFor();
+      await p.locator('#pixy[data-mobile=perched]').waitFor();
       await wait(1000);
-      assert.equal(await pet.isVisible(),false);
+      assert.ok(await pet.isVisible());
     } else {
       await state('found');
       const first=await door.getAttribute('href');

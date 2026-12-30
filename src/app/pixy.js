@@ -1,4 +1,4 @@
-import {mobileGuide} from './pixy-mobile.js';
+import {mobileGuide} from './pixy-mobile.js?v=presence';
 import {places} from './pixy-memory.js';
 import {drift, coast, pursuit, flicker, flight as trajectory} from './pixy-flight.js';
 import {scout} from './pixy-scout.js';
@@ -35,7 +35,7 @@ function priority(a) {
   return a.matches('.trace-record-link,.realm-system-entry,.room-turn a,.realm-chamber-door,.echo-door,.realm-star,.realm-ribbon a,.chamber-rooms-nav a') ? 0 : 1;
 }
 
-export function createGuide(rest) {
+export function createGuide(rest,follow=()=>{}) {
   const pet=document.createElement('button');
   pet.id='pixy';
   pet.type='button';
@@ -69,7 +69,7 @@ export function createGuide(rest) {
     draw();
   }
   // "Fly with me" grants movement only for this play session. Keep the
-  // visitor's palace / wing setting intact when she returns to Trail.
+  // visitor's palace / wing setting intact when she perches.
   const still=()=>mobile?.playing() ? reduced.matches : palaceStill();
   function bounds() {
     const dock=document.querySelector('.wayfinder')?.getBoundingClientRect();
@@ -79,9 +79,13 @@ export function createGuide(rest) {
   // Cache the boundaries outside the animation loop. Safari changes the
   // viewport height as its bars collapse. Keep the current perch during it.
   function resize() {
+    if (mobile?.perched()) return park();
     bounds();
-    if (mobile && !mobile.playing()) mobile.settle();
-    else if (target || marker()) perch(target || marker());
+    if (mobile) {
+      if (!mobile.playing()) return;
+      land(dx,dy);
+      if (x>innerWidth-24 || y>floor) path.snap(dx,dy);
+    } else if (target || marker()) perch(target || marker());
     else land(dx,dy);
   }
   function react(streak) {
@@ -131,6 +135,35 @@ export function createGuide(rest) {
     dy=reading?clamp(v,12,innerHeight-44):clamp(v,ceiling,floor);
     if (still() || reading || wasReading) draw();
   }
+  function safe([u,v]) {
+    if (u<32 || u>innerWidth-32 || v<ceiling || v>floor) return false;
+    for (const x of [u-23,u,u+23]) for (const y of [v-23,v,v+23]) {
+      const here=document.elementsFromPoint(x,y).find(node=>!pet.contains(node));
+      if (here?.closest('a,button,summary,input,textarea,select,[role=button],[contenteditable]')) return false;
+    }
+    return true;
+  }
+  // Keep the full touch target above navigation. Prefer a stable margin,
+  // moving only if a control would be covered or the viewport has changed.
+  function park(paint=false) {
+    bounds();
+    const right=innerWidth-34;
+    const spots=[];
+    if (dx===right || dx===34) spots.push([dx,dy]);
+    for (let v=floor;v>=ceiling;v-=48) spots.push([right,v],[34,v]);
+    const [u,v]=spots.find(safe) || [right,floor];
+    x=dx=u;y=dy=v;
+    path.snap(x,y);
+    pet.style.transform='translate3d('+(x-24)+'px,'+(y-24)+'px,0)';
+    // The same frame can move with the viewport without repainting it.
+    if (!paint) return;
+    cancelAnimationFrame(frame);
+    trip=null;
+    turn=circle=mood=affection=bank=reach=0;
+    mote.style.opacity=0;
+    c.clearRect(0,0,264,264);
+    drawPixy(c,132,132,29,{time:0,small:true});
+  }
   function perch(el,curious=false) {
     if (mobile && !mobile.playing()) return;
     const b=el?.getBoundingClientRect();
@@ -146,14 +179,6 @@ export function createGuide(rest) {
     const near=clamp(b.right-24,38,innerWidth-38);
     const spots=[[b.left-38,my],[b.right+38,my],[near,b.top-36],[mx,b.top-36],
       [near,b.bottom+36],[mx,b.bottom+36],[b.left+27,b.top-36]];
-    const safe=([u,v])=>{
-      if (u<32 || u>innerWidth-32 || v<ceiling || v>floor) return false;
-      for (const x of [u-23,u,u+23]) for (const y of [v-23,v,v+23]) {
-        const here=document.elementsFromPoint(x,y).find(node=>!pet.contains(node));
-        if (here?.closest('a,button,summary,input,textarea,select,[role=button],[contenteditable]')) return false;
-      }
-      return true;
-    };
     const [u,v]=spots.find(safe)||[innerWidth-42,innerHeight*.31];
     land(u,v);
     if (curious && !still()) {
@@ -276,12 +301,12 @@ export function createGuide(rest) {
     if (fly) {
       fly.hidden=!mobile && reduced.matches;
       fly.firstChild.textContent=reduced.matches?'Bring PIXY out ':'Fly with me ';
-      fly.setAttribute('aria-label',reduced.matches?'Bring PIXY out':mobile?'Fly with me. Wakes wings until you scroll or pause.':'Fly with me. Wake wings and explore together.');
+      fly.setAttribute('aria-label',reduced.matches?'Bring PIXY out':mobile?'Fly with me. Tap me at the edge to wake me again.':'Fly with me. Wake wings and explore together.');
     }
     const hint=panel.querySelector('.pixy-tip');
     if (hint) {
       hint.hidden=!mobile && reduced.matches;
-      hint.textContent=reduced.matches?'Drag me to move. Scroll to tuck me away.':
+      hint.textContent=mobile?'I’ll perch while you read. Tap me to wake or drag me to move.':
         'Hold me for a cuddle. Tap open space twice for a loop.';
     }
     document.dispatchEvent(new Event('pixy-motion'));
@@ -321,6 +346,20 @@ export function createGuide(rest) {
     panel.querySelector('.pixy-menu').scrollTop=0;
     motion();
   }
+  function fly() {
+    clearDoor();
+    if (!mobile) override=false;
+    if (panel.open) closePanel();
+    const from=mobile?.accompany();
+    if (from) path.snap(from.x,from.y);
+    launch();
+  }
+  function launch() {
+    mood=.9;
+    turn=circle=bank=reach=0;
+    land(innerWidth-52,Math.min(innerHeight*.42,floor-32));
+    draw();
+  }
   function greet() {
     const b=marker().getBoundingClientRect();
     if (b.top<30 || b.bottom>innerHeight-60) return;
@@ -352,7 +391,7 @@ export function createGuide(rest) {
     bank=reach=0;
     mood=turn=circle=look=gaze=yaw=pitch=0;
   }
-  function show(action,reading) {
+  function show(action,reading,following) {
     book=reading;
     if (!pet.isConnected) {
       life=new AbortController();
@@ -361,7 +400,8 @@ export function createGuide(rest) {
       bounds();
       x=innerWidth*.5;y=innerHeight*.5;
       path.snap(x,y);
-      mobile=touch.matches ? mobileGuide({pet,panel,on,still,clearDoor,signal:life.signal}) : null;
+      mobile=touch.matches ? mobileGuide({pet,panel,on,still,clearDoor,signal:life.signal,following,follow,park}) : null;
+      if (following) mobile?.settle();
       const restored=book?.restore();
       if (book) remember();
       perch(marker());
@@ -369,7 +409,10 @@ export function createGuide(rest) {
       scout({pet,panel,mobile,still,marker,doors,land,perch,play,signal:life.signal,on,react,clearDoor,hover:()=>hover,
         history:book?.recent().map(stop=>stop.href) || [],explicit:()=>!!target});
       on(reduced,'change',()=>{mobile?.settle();override=undefined;motion();draw();});
-      on(document,'visibilitychange',()=>draw());
+      on(document,'visibilitychange',()=>{
+        if (!document.hidden && mobile?.perched() && !panel.open) park(true);
+        else draw();
+      });
       // The router also broadcasts the same value when rebuilding a room.
       let previous=document.body.classList.contains('still');
       on(document,'palace-still-change',e=>{
@@ -395,7 +438,9 @@ export function createGuide(rest) {
       on(pet,'pointerdown',e=>{
         if (!e.isPrimary || e.button!==0) return;
         pet.setPointerCapture(e.pointerId);
-        blockedClick=false;
+        const waking=!!mobile?.perched();
+        blockedClick=waking;
+        if (waking) {mobile.accompany();draw();}
         if (!target && !marker() && !still()) {
           turn=circle=reach=0;
           path.snap(x,y);
@@ -406,7 +451,7 @@ export function createGuide(rest) {
           blockedClick=true;
           cuddle();
         },420);
-        pointer={id:e.pointerId,x:e.clientX,y:e.clientY,time:e.timeStamp,vx:0,vy:0,drag:false};
+        pointer={waking,id:e.pointerId,x:e.clientX,y:e.clientY,time:e.timeStamp,vx:0,vy:0,drag:false};
       });
       on(pet,'pointermove',e=>{
         if (pointer?.id!==e.pointerId) return;
@@ -430,6 +475,7 @@ export function createGuide(rest) {
       function release(e) {
         if (pointer?.id!==e.pointerId) return;
         clearTimeout(hold);
+        if (pointer.waking && !pointer.drag && e.type==='pointerup' && !pet.dataset.reply) launch();
         if (pointer.drag && e.type==='pointerup') {
           const kick=coast(pointer.vx,pointer.vy,e.timeStamp-pointer.time);
           mood=.7;
@@ -440,7 +486,10 @@ export function createGuide(rest) {
       for (const type of ['pointerup','pointercancel','lostpointercapture']) on(pet,type,release);
       on(pet,'contextmenu',e=>e.preventDefault());
       on(pet,'click',e=>{
-        if (!e.detail || !blockedClick) invite();
+        if (!e.detail || !blockedClick) {
+          if (mobile?.perched()) fly();
+          else invite();
+        }
         blockedClick=false;
       });
       for (const el of [pet,panel]) on(el,'keydown',e=>e.stopPropagation());
@@ -452,20 +501,7 @@ export function createGuide(rest) {
           return;
         }
         if (hit('[data-motion]')) {override=!still();motion();return;}
-        if (hit('[data-accompany]')) {
-          clearDoor();
-          if (!mobile) override=false;
-          closePanel();
-          if (mobile) {
-            const from=mobile.accompany();
-            path.snap(from.x,from.y);
-          }
-          mood=.9;
-          turn=circle=bank=reach=0;
-          land(innerWidth-52,Math.min(innerHeight*.42,floor-32));
-          draw();
-          return;
-        }
+        if (hit('[data-accompany]')) return fly();
         if (hit('[data-play]')) return grove();
         if (hit('.pixy-portrait')) {mood=1;draw();return;}
         if (hit('[data-memory]')) {

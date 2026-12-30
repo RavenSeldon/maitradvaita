@@ -253,7 +253,8 @@ body:has(#red-thread[data-pixy]) #main #reading-firefly::before,
 }
 #pixy[data-mobile=ember] { transform:translate3d(calc(100vw - 58px),30vh,0) !important }
 #pixy[data-mobile=ember] canvas { visibility:hidden }
-#pixy[data-mobile=folding] { pointer-events:none }
+#pixy[data-mobile=perched] canvas { width:68px; height:68px }
+#pixy[data-mobile=perched]::after { inset:-16px }
 body:has(#red-thread[data-pixy]) #main #reading-firefly > svg { visibility:hidden }
 body:has(#red-thread[data-pixy]) #main #reading-firefly::before {
   left:max(-11px,calc(6px - var(--wing))); width:7px; height:7px; animation:none;

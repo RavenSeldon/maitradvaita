@@ -84,10 +84,10 @@ try {
   }
   await p.tap('[data-door]');
   await p.waitForURL('**/#/realm/humanity');
-  await p.locator('#red-thread[data-pixy=ember]').waitFor();
+  await p.locator('#pixy[data-mobile=perched]').waitFor();
   console.log('Pet, continuous seven-star stroke, centre, door passed');
   const idle=async()=>{
-    assert.equal(await p.locator('#pixy').isVisible(),false);
+    assert.ok(await p.locator('#pixy[data-mobile=perched]').isVisible());
     assert.equal(await p.locator('[data-scout],.pixy-scout,#pixy-thread').count(),0);
   };
   const fly=async()=>{
@@ -96,8 +96,14 @@ try {
   };
   await wait(3900);await idle();
   await call();await wait(260);await idle();
-  await shot('ember');
-  await fly();await wait(600);
+  await shot('perched');
+  const perch=await point('#pixy');
+  await finger('touchStart',perch);
+  await slide(perch,end);
+  await finger('touchEnd');
+  await wait(550);
+  assert.ok(await p.locator('#pixy[data-mobile=companion]').isVisible());
+  assert.equal(await p.locator('#pixy-panel[open]').count(),0);
   await p.evaluate(()=>window.scrollBy(0,80));
   await wait(230);
   assert.ok(await p.evaluate(()=>scrollY>0));
@@ -111,7 +117,7 @@ try {
   await p.locator('.cosmos-page').waitFor({state:'attached'});
   assert.equal(await p.locator('#pixy,[data-call-pixy],#pixy-panel').count(),0);
   assert.deepEqual(errors,[]);
-  console.log('Idle, ignored taps, scroll to rest, reduced motion and home passed');
+  console.log('Idle, ignored taps, scroll to perch, reduced motion and home passed');
 } catch(e) {
   console.log(errors);
   await shot('failure');

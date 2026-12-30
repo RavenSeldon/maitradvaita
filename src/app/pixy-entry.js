@@ -1,26 +1,34 @@
 import { places } from './pixy-memory.js';
 // Only an invitation lives in the reading tools. Load the puppet on request.
 const key = 'palace-pixy';
-let awake = false, pending, guide, reading, generation=0;
-try { awake = sessionStorage.getItem(key)==='awake'; } catch { /* in-memory only */ }
+let state = 'asleep', pending, guide, reading, generation=0;
+try { state = sessionStorage.getItem(key) || state; } catch { /* in-memory only */ }
+
+const awake=()=>state==='awake' || state==='together';
+function remember(value) {
+  state=value;
+  try { sessionStorage.setItem(key,state); } catch { /* in-memory only */ }
+}
 
 export function callPixy(action) {
   const request=++generation;
-  awake = action !== 'rest';
-  try { sessionStorage.setItem(key,awake?'awake':'rest'); } catch { /* optional */ }
-  if (!awake) return guide?.hide();
-  pending ||= import('./pixy.js').then(async ({createGuide})=>{
+  if (action==='rest') {
+    remember('rest');
+    return guide?.hide();
+  }
+  if (!awake()) remember('awake');
+  pending ||= import('./pixy.js?v=presence').then(async ({createGuide})=>{
     const style = document.createElement('link');
     style.rel='stylesheet';
-    style.href=new URL('./pixy.css',import.meta.url);
+    style.href=new URL('./pixy.css?v=presence',import.meta.url);
     await new Promise(resolve=>{
       style.onload=style.onerror=resolve;
       document.head.append(style);
     });
-    guide = createGuide(()=>callPixy('rest'));
+    guide = createGuide(()=>callPixy('rest'),()=>remember('together'));
   });
   return pending.then(()=>{
-    if (request===generation && awake && document.body.dataset.screen!=='cosmos') guide.show(action,reading);
+    if (request===generation && awake() && document.body.dataset.screen!=='cosmos') guide.show(action,reading,state==='together');
   });
 }
 
@@ -35,12 +43,8 @@ export function visitPixy(screen,book) {
     url.searchParams.delete('pixy');
     history.replaceState(history.state,'',url);
     callPixy(summon);
-  } else {
-    let resting=false;
-    try { resting=sessionStorage.getItem(key)==='rest'; } catch { /* optional */ }
-    if (awake || (!resting && places.enabled())) callPixy('visit');
-  }
+  } else if (awake() || (state!=='rest' && places.enabled())) callPixy('visit');
 }
 
 // The separate playable streets have no app router. Rejoin an existing trip.
-if (awake && location.pathname.includes("/xi/")) callPixy('visit');
+if (awake() && location.pathname.includes("/xi/")) callPixy('visit');

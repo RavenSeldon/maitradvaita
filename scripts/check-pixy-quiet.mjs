@@ -25,8 +25,8 @@ async function test(engine) {
     const frames=()=>p.evaluate(()=>window.petFrames);
     const guide=async()=>{await p.tap('#red-thread');await p.tap('[data-call-pixy]');};
     const idle=async()=>{
-      await p.locator('#red-thread[data-pixy=ember]').waitFor();
-      assert.equal(await p.locator('#pixy').isVisible(),false);
+      await p.locator('#pixy[data-mobile=perched]').waitFor();
+      assert.ok(await p.locator('#pixy[data-mobile=perched]').isVisible());
       assert.equal(await p.locator('.pixy-scout,#pixy-thread').count(),0);
       const a=await frames();
       await p.waitForTimeout(380);
@@ -40,7 +40,7 @@ async function test(engine) {
     await p.waitForTimeout(950);
     assert.ok(await frames()>1);
     await shot('play');
-    await p.locator('#pixy[data-mobile=ember]').waitFor({state:'attached',timeout:14500});
+    await p.locator('#pixy[data-mobile=perched]').waitFor({timeout:14500});
     await idle();
     await shot('rest');
     await guide();
