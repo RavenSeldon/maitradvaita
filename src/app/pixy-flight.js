@@ -32,3 +32,20 @@ export function chase(seconds,radius,direction) {
     light:Math.min(1,reach*5),
   };
 }
+
+// Two slow turns and an occasional dart, with no jumps when the path repeats.
+// Ease the amplitude near the edge so a wing never pushes a call out of reach.
+export function drift(t,room=1) {
+  const dart=Math.sin(.54*t)**6;
+  return {
+    x:room*(10*Math.sin(1.37*t)+6*Math.sin(.79*t)+9*dart*Math.sin(3*t)),
+    y:room*(6*Math.sin(2.11*t)+4*Math.sin(.87*t)-10*dart)
+  };
+}
+
+// Project a short distance from the last finger velocity. Fade out the throw
+// if the visitor held still before letting go.
+export function coast(vx,vy,delay) {
+  const k=Math.min(.105,88/(Math.hypot(vx,vy)||1))*Math.exp(-delay/65);
+  return {x:vx*k,y:vy*k};
+}

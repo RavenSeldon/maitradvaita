@@ -29,7 +29,7 @@ export function star(c,x,y,r,ink) {
   c.fill();
 }
 
-export function drawPixy(c,x,y,r,{time=0,yaw=0,pitch=0,roll=0,joy=0,speed=0,asleep=false}={}) {
+export function drawPixy(c,x,y,r,{time=0,yaw=0,pitch=0,roll=0,joy=0,speed=0,asleep=false,small=false}={}) {
   c.save();
   c.translate(x,y);
   c.rotate(roll);
@@ -60,10 +60,10 @@ export function drawPixy(c,x,y,r,{time=0,yaw=0,pitch=0,roll=0,joy=0,speed=0,asle
   c.save();
   c.globalCompositeOperation='lighter';
   // Needle rays in the corona and drifting dust, with no per-frame random seed.
-  for(let i=0;i<63;i++) {
+  for(let i=0;i<(small?24:63);i++) {
     const a=i*2.4+.08*time;
     const d=1.14+.84*(1+sin(i*11.3+time*.42));
-    if (i<28) {
+    if (i<(small?10:28)) {
       c.beginPath();c.moveTo(cos(a)*.8,sin(a)*.8);c.lineTo(d*cos(a),d*sin(a));
       stroke('#ff2a3026',.007);
     }
@@ -105,7 +105,7 @@ export function drawPixy(c,x,y,r,{time=0,yaw=0,pitch=0,roll=0,joy=0,speed=0,asle
     c.save();
     c.clip();
     c.globalCompositeOperation='lighter';
-    for(let j=-4;j<=4;j++) {
+    for(let j=-4;j<=4;j+=small?4:1) {
       c.beginPath();c.moveTo(...pt(0));
       c.bezierCurveTo(...pt(.35,j*.4),...pt(.76,-j*.16),...tip);
       stroke(j%2?'#ff507449':'#ffe4d966',.011);
@@ -113,7 +113,7 @@ export function drawPixy(c,x,y,r,{time=0,yaw=0,pitch=0,roll=0,joy=0,speed=0,asle
     c.beginPath();
     c.moveTo(...pt(0));
     c.quadraticCurveTo(...pt(.56,.42),...tip);
-    for (let i=1;i<6;i++) {
+    for (let i=1;i<6;i+=small?2:1) {
       const t=i*.14;
       c.moveTo(...pt(t,.1));
       c.quadraticCurveTo(...pt(t+.08,-.35),...pt(t+.29,-1));
@@ -121,7 +121,7 @@ export function drawPixy(c,x,y,r,{time=0,yaw=0,pitch=0,roll=0,joy=0,speed=0,asle
       c.quadraticCurveTo(...pt(t+.17,.33),...pt(t+.22,1.1));
     }
     stroke('#ffe5dca8',.017);
-    for(let i=0;i<10;i++) oval(...pt(.34+i*.06,.56+.12*sin(i*9)),.025,.025,'#fff4cb');
+    if (!small) for(let i=0;i<10;i++) oval(...pt(.34+i*.06,.56+.12*sin(i*9)),.025,.025,'#fff4cb');
     c.restore();
     c.save();
     c.globalCompositeOperation='lighter';

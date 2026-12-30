@@ -1,4 +1,4 @@
-import {flight, chase} from './pixy-flight.js';
+import {flight, chase, drift} from './pixy-flight.js';
 import { realms } from './realms.js';
 import { clamp, drawPixy, glow, star } from './pixy-form.js';
 
@@ -30,6 +30,8 @@ export function mountGrove(panel,still,palace) {
   const get=s=>panel.querySelector(s);
   const canvas=get('[data-pool]'), c=canvas.getContext('2d');
   const path=flight();
+  const touch=matchMedia('(pointer:coarse)').matches;
+  let hover=false, float=0;
   // Draw the puppet once, then sample the same pose in the rippling water.
   const sprite=document.createElement('canvas');
   const brush=sprite.getContext('2d');
@@ -50,7 +52,7 @@ export function mountGrove(panel,still,palace) {
     c.translate(u,line);c.scale(1,.48);
     glow(c,0,0,scale*4.8,'#ff1a39',.38);
     c.globalCompositeOperation='screen';
-    const rows=88;
+    const rows=touch?42:88;
     for(let i=0;i<rows;i++) {
       const wave=sin(i*4.71+time*2.4)+.43*cos(i*1.2-time*2);
       const alpha=clamp(.4-gap*.47,.1,.4)*(.68+.31*wave)*Math.sin(PI*i/rows)**2;
@@ -87,14 +89,16 @@ export function mountGrove(panel,still,palace) {
     button.style.left=u+'px';
     button.style.top=v+'px';
   };
-  function resize() {
+  function resize(reset=false) {
+    const oldW=w,oldH=h;
     w=panel.clientWidth; h=panel.clientHeight;
+    if (!w || !h || (!reset && w===oldW && h===oldH)) return;
     const dpr=Math.min(2,devicePixelRatio,Math.sqrt(3200000/(w*h)));
     canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
     c.setTransform(dpr,0,0,dpr,0,0);
-    r=Math.min(w*.068,h*.062,56);
+    r=Math.min(w*(touch?.061:.068),h*(touch?.054:.062),56);
     sprite.width=sprite.height=Math.ceil(10*r*Math.max(1.75,dpr));
-    c.imageSmoothingQuality='high';
+    c.imageSmoothingQuality=touch?'medium':'high';
     const rx=Math.min(w*.365,h*.51), ry=Math.min(h*.257,(h-175)*.44);
     points=buttons.map((b,i)=>{
       const a=angle(i);
@@ -104,7 +108,11 @@ export function mountGrove(panel,still,palace) {
       return {x:u,y:v};
     });
     trail.length=sparks.length=0;
-    x=tx=w*.5;y=ty=h*.46;
+    drag=null;
+    if (!reset && oldW && oldH) {
+      x*=w/oldW;y*=h/oldH;
+      aim(tx*w/oldW,ty*h/oldH);
+    } else { x=tx=w*.5;y=ty=h*.46; }
     path.snap(x,y);rest=0;ripple=null;
     draw();
   }
@@ -117,8 +125,9 @@ export function mountGrove(panel,still,palace) {
     if(sparks.length>140) sparks.splice(0,sparks.length-140);
   }
   function aim(u,v) {
-    tx=clamp(u,r*1.15,w-r*1.15);
-    ty=clamp(v,r*1.6+15,h-r*1.2-40);
+    const edge=r*(touch?1.9:1.15);
+    tx=clamp(u,edge,w-edge);
+    ty=clamp(v,touch?Math.max(78,r*3.4):r*1.6+15,h-r*1.2-(touch?86:40));
     rest=0;chaseAt=4+1.3*sin(time*2);side=tx>w*.5?-1:1;
     if (v>h*.68 && !still()) ripple={x:u,y:v,time};
   }
@@ -130,7 +139,10 @@ export function mountGrove(panel,still,palace) {
       buttons[i].setAttribute('aria-pressed','true');
       burst(u,v,'#ffcf94',23);
     }
-    aim(u,v);
+    // Land just inside the constellation. A selected star stays visible
+    // and can be tapped again without hitting her body instead.
+    const inset=touch ? Math.min(.42,(r+24)/Math.hypot(w*.5-u,h*.46-v)) : 0;
+    aim(u+(w*.5-u)*inset,v+(h*.46-v)*inset);
     if (fresh && lit.length===7) {
       finish=time;
       aim(w/2,h*.46);
@@ -158,7 +170,7 @@ export function mountGrove(panel,still,palace) {
     buttons.forEach(b=>b.setAttribute('aria-pressed','false'));
     wish.hidden=false;door.hidden=true;
     hint.textContent='Tap a star or draw through them. Try petting PIXY.';
-    tally();resize();
+    tally();resize(true);
   }
   function seal() {
     c.save();
@@ -191,12 +203,16 @@ export function mountGrove(panel,still,palace) {
     const calm=still(), dt=calm?0:clamp((now-last)/1000,0,.04);
     last=now;time+=dt;joy=Math.max(0,joy-dt);spin=Math.max(0,spin-dt*1.35);
     rest+=dt;
-    const curious=!calm && !drag && !joy && lit.length<7 && !pet.matches(':hover,:focus-visible');
+    const curious=!calm && !drag && !joy && lit.length<7 && !hover && !pet.matches(':focus-visible');
     const range=Math.min(w*.22,h*.245,tx-22,w-tx-22,ty-22);
     const mote=curious && range>35?chase(rest-chaseAt,range,side):null;
     const pursuit=mote?chase(rest-chaseAt-.32,range*.73,side):null;
-    const aimX=tx+(pursuit?.x||0),aimY=ty+(pursuit?.y||0);
-    const pose=calm?path.snap(tx,ty):path.step(aimX,aimY,dt,drag?23:12);
+    const space=clamp((range-12)/45,0,1);
+    const freedom=curious && !mote && rest<9 ? space*(lit.length?.33:1) : 0;
+    float=calm?0:float+(freedom-float)*(1-Math.exp(-dt*4));
+    const sway=drift(time,float*Math.min(1,r/22));
+    const aimX=tx+(pursuit?.x||0)+sway.x,aimY=ty+(pursuit?.y||0)+sway.y;
+    const pose=calm?path.snap(tx,ty):path.step(aimX,aimY,dt,drag?30:12);
     x=pose.x;y=pose.y;
     const speed=clamp(hypot(pose.vx,pose.vy)/1150,0,1);
     const ease=calm?1:1-Math.exp(-dt*11);
@@ -207,7 +223,7 @@ export function mountGrove(panel,still,palace) {
     const hop=calm?0:joy>0?Math.sin(Math.PI*joy/1.3)*r*.53:0;
     const u=x+(calm?0:sin(time*1.6)*r*.13);
     const v=y+beat*r*(sleepy?.05:.14)-hop-speed*Math.min(r,y*.19);
-    place(pet,u,v);
+    pet.style.transform='translate3d('+u+'px,'+v+'px,0) translate(-50%,-50%)';
     const size=r*(1-speed*.23+.12*joy);
     const px=sprite.width/2;
     brush.clearRect(0,0,sprite.width,sprite.height);
@@ -223,7 +239,7 @@ export function mountGrove(panel,still,palace) {
       glow(c,tx+mote.x,ty+mote.y,r*1.02,'#ffbe67',mote.light);
       star(c,tx+mote.x,ty+mote.y,r*.21*mote.light,'#fffac9');
     }
-    for(let i=0;i<86;i++) {
+    for(let i=0;i<(touch?54:86);i++) {
       const a=time*.54+i*17;
       const px=w*(.5+.48*sin(i*782))+12*sin(a), py=h*(.5+.35*cos(i*79))+20*cos(a*.63);
       c.globalAlpha=.38+.35*sin(i+time*1.4);
@@ -252,6 +268,15 @@ export function mountGrove(panel,still,palace) {
       star(c,x,y,scale,awake?'#ffd5de':'#fff2bc');
       star(c,x,y,scale*.52,'white');
     });
+    // A fine thread keeps the contact point visible even when PIXY banks
+    // above the finger. The exact finger path still lights the stars.
+    if (drag?.lift && drag.moved && lit.length<7) {
+      const {x:fx,y:fy}=drag;
+      c.beginPath();c.moveTo(u,v);c.quadraticCurveTo(fx,v,fx,fy);
+      c.lineWidth=1.6;c.strokeStyle='#ff9277b0';c.stroke();
+      glow(c,fx,fy,24,'#ff2530',.82);
+      star(c,fx,fy,6,'#fff0ac');
+    }
     if (!calm && speed>.08) trail.push({x:u,y:v,t:time});
     while (trail.length && (calm || time-trail[0].t>.48 || trail.length>54)) trail.shift();
     for(let i=1;i<trail.length;i++){
@@ -282,13 +307,14 @@ export function mountGrove(panel,still,palace) {
   on(sky,'pointerdown',e=>{
     if (!e.isPrimary || e.button!==0) return;
     sky.setPointerCapture(e.pointerId);
-    drag={x:e.clientX,y:e.clientY,pet:e.target===pet,moved:false};
+    drag={x:e.clientX,y:e.clientY,pet:e.target===pet,moved:false,
+      id:e.pointerId,lift:e.pointerType==='touch'?Math.max(52,r*2.45):0};
   });
   on(sky,'pointermove',e=>{
     const u=e.clientX,v=e.clientY;
     if (hypot(u-x,v-y)<r*2.4) rest=0;
     look=clamp((u-x)/160,-1,1);nod=clamp((v-y)/145,-1,1);
-    if (!drag || !sky.hasPointerCapture(e.pointerId)) return;
+    if (drag?.id!==e.pointerId || !sky.hasPointerCapture(e.pointerId)) return;
     if (!drag.moved && hypot(u-drag.x,v-drag.y)<5) return;
     drag.moved=true;
     // Test the swept segment too, so a fast stroke cannot skip a star.
@@ -301,11 +327,12 @@ export function mountGrove(panel,still,palace) {
     });
     drag.x=u;drag.y=v;
     for (const hit of hits.sort((a,b)=>a.t-b.t)) light(hit.i);
-    if (!hits.length || lit.length<7) aim(u,v);
+    if (hits.length && lit.length===7) drag.sealed=true;
+    if (!drag.sealed) aim(u,v-drag.lift);
     if(still()) draw();
   });
   on(sky,'pointerup',e=>{
-    if (!drag || !e.isPrimary) return;
+    if (drag?.id!==e.pointerId) return;
     const u=e.clientX,v=e.clientY;
     const i=points.findIndex(p=>hypot(p.x-u,p.y-v)<30);
     if (!drag.moved) {
@@ -314,12 +341,21 @@ export function mountGrove(panel,still,palace) {
       else {aim(u,v);burst(u,v,'#ff6979',12);draw();}
     }
     drag=null;
+    if (still()) draw();
   });
-  on(sky,'lostpointercapture',()=>{drag=null;});
+  function cancel(e) {
+    if (drag?.id!==e.pointerId) return;
+    drag=null;
+    if (still()) draw();
+  }
+  on(sky,'lostpointercapture',cancel);
+  on(sky,'pointercancel',cancel);
+  on(pet,'pointerenter',e=>{hover=e.pointerType==='mouse';});
+  on(pet,'pointerleave',()=>{hover=false;});
   buttons.forEach((b,i)=>on(b,'click',e=>{if (!e.detail) light(i);}));
   on(pet,'click',e=>{if (!e.detail) cuddle();});
   on(get('[data-reset]'),'click',reset);
-  on(window,'resize',resize);
+  on(window,'resize',()=>resize());
   on(document,'visibilitychange',()=>draw());
   on(document,'pixy-motion',()=>draw());
   tally();resize();

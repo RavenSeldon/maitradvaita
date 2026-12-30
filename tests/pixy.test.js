@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { shelf, locator } from '../src/app/pixy-memory.js';
 import { nearestDoor } from '../src/app/pixy-scout.js';
-import { flight, chase } from '../src/app/pixy-flight.js';
+import { flight, chase, drift, coast } from '../src/app/pixy-flight.js';
 
 function memory() {
   let raw=null;
@@ -73,4 +73,23 @@ test('A passing mote starts and ends out of sight and stays in reach',()=>{
     const p=chase(i/100,100,-1);
     assert.ok(Math.abs(p.x)<=100 && p.y<=0 && p.y>=-100 && p.light<=1);
   }
+});
+test('Drift is continuous, leaves space near the edges and settles on a marked line',()=>{
+  let prev=drift(0);
+  for(let i=1;i<=3600;i++){
+    const t=i/60, p=drift(t);
+    assert.ok(Math.abs(p.x)<=25 && Math.abs(p.y)<=20);
+    assert.ok(Math.hypot(p.x-prev.x,p.y-prev.y)<1.3);
+    assert.equal(Math.hypot(...Object.values(drift(t,0))),0);
+    assert.equal(drift(t,.5).y,p.y*.5);
+    prev=p;
+  }
+});
+test('Momentum follows the flick, stays bounded, and fades when held',()=>{
+  const slow=coast(100,-200,0), fast=coast(2000,-4000,0);
+  assert.equal(slow.y,-2*slow.x);
+  assert.ok(slow.x>0 && fast.x>slow.x);
+  assert.ok(Math.hypot(fast.x,fast.y)<=88.001);
+  assert.ok(coast(2000,0,350).x<1);
+  assert.deepEqual(coast(0,0,0),{x:0,y:0});
 });
