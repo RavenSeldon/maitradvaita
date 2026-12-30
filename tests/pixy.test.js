@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { shelf, locator } from '../src/app/pixy-memory.js';
 import { nearestDoor } from '../src/app/pixy-scout.js';
+import { margin, current } from '../src/app/pixy-current.js';
 import { flight, chase, drift, coast, pursuit, flicker } from '../src/app/pixy-flight.js';
 
 function memory() {
@@ -117,5 +118,34 @@ test('The glimmer and PIXY turn inwards and meet back at the perch',()=>{
       }
       if(i>=260) assert.deepEqual(f.body,origin);
     }
+  }
+});
+
+test('a resting firefly keeps her side and seeks the nearest clear gap',()=>{
+  const choose=clear=>margin(390,110,680,340,400,clear);
+  assert.deepEqual(choose(()=>true),[355,400]);
+  assert.deepEqual(choose(([x,y])=>x===35 || y<380),[355,376]);
+  assert.deepEqual(choose(([x])=>x===35),[35,400]);
+  assert.deepEqual(choose(()=>false),[355,400]);
+  assert.deepEqual(margin(390,110,680,75,810,()=>true),[35,680]);
+});
+
+test('scroll drift responds to speed and reversal at 30, 60 and 120 Hz, then sleeps',()=>{
+  for (const rate of [30,60,120]) {
+    const stream=current();
+    stream.reset(355,400);
+    const step=v=>stream.step(355,400,1,110,680,v/rate,1/rate);
+    function halfSecond(v) {
+      let p;
+      for(let i=0;i<rate/2;i++) p=step(v);
+      return p;
+    }
+    const slow=halfSecond(300),fast=halfSecond(1800),turn=step(-1800);
+    assert.ok(Math.abs(slow.y-380)<2 && Math.abs(fast.y-328)<2);
+    assert.ok(fast.x>slow.x && Math.abs(turn.y-fast.y)<3 && turn.pull>0);
+    const reversed=halfSecond(-1800);
+    assert.ok(reversed.pull<0 && reversed.y>440 && reversed.y<485);
+    for(let i=0;i<rate*2;i++) step(0);
+    assert.ok(step(0).done);
   }
 });

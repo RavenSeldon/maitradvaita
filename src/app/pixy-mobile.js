@@ -1,8 +1,8 @@
-// An invitation lasts for the trip. Only active play needs a frame loop.
+// An invitation lasts for the trip. A resting sprite wakes briefly to ride the scroll.
 export function mobileGuide({pet,panel,on,still,clearDoor,signal,following,follow,park}) {
   const trail=document.getElementById('red-thread');
   const label=pet.getAttribute('aria-label'), title=pet.title;
-  let idle, landing, scrollEnd, launchX, launchY, thread, threadX, threadY;
+  let idle, scrollEnd, launchX, launchY, thread, threadX, threadY;
   function stopThread() {
     thread?.remove();
     thread=null;
@@ -18,20 +18,17 @@ export function mobileGuide({pet,panel,on,still,clearDoor,signal,following,follo
     if (perched()) pet.removeAttribute('aria-haspopup');
     else pet.setAttribute('aria-haspopup','dialog');
   }
-  function settle() {
+  function settle(scrolling=false) {
     clearTimeout(idle);
     stopThread();
     if (perched()) return;
     const glide=playing() && !still() && !document.hidden;
-    const from=pet.style.transform;
     delete pet.dataset.reply;
     delete pet.dataset.scout;
     // Opening the menu for directions alone leaves the light in Trail.
     if (!following) return mode('ember');
     mode('perched');
-    park(true);
-    if (glide) landing=pet.animate([{transform:from},{transform:pet.style.transform}],
-      {duration:330,easing:'cubic-bezier(.25,.05,.2,1)'});
+    park(!glide?'place':scrolling?'swipe':'glide',launchY);
   }
   function origin() {
     const b=trail?.querySelector('svg')?.getBoundingClientRect();
@@ -48,7 +45,8 @@ export function mobileGuide({pet,panel,on,still,clearDoor,signal,following,follo
     if (!following && follow) {following=true;follow();}
     clearDoor();
     stopThread();
-    landing?.cancel();
+    clearTimeout(scrollEnd);
+    delete pet.dataset.sway;
     launchX=window.scrollX;launchY=window.scrollY;
     mode('companion');
     renew();
@@ -104,10 +102,11 @@ export function mobileGuide({pet,panel,on,still,clearDoor,signal,following,follo
   on(window,'scroll',()=>{
     // Ignore small viewport adjustments. Check for newly covered controls
     // once scrolling stops, never on every frame of a swipe.
-    if (playing() && Math.hypot(scrollX-launchX,scrollY-launchY)>12) settle();
+    if (playing() && Math.hypot(scrollX-launchX,scrollY-launchY)>12) settle(true);
     if (perched()) {
+      park('scroll');
       clearTimeout(scrollEnd);
-      scrollEnd=setTimeout(()=>{if (perched()) park();},160);
+      scrollEnd=setTimeout(()=>{if (perched()) park('check');},150);
     }
     // scrollIntoView also emits scroll after the requested door is centred.
     if (thread && (window.scrollY!==threadY || window.scrollX!==threadX)) stopThread();
@@ -115,7 +114,7 @@ export function mobileGuide({pet,panel,on,still,clearDoor,signal,following,follo
   signal.addEventListener('abort',()=>{
     clearTimeout(idle);
     clearTimeout(scrollEnd);
-    landing?.cancel();
+    delete pet.dataset.sway;
     stopThread();
     mode('ember');
     if (trail) delete trail.dataset.pixy;

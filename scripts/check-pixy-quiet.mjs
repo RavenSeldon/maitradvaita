@@ -26,6 +26,9 @@ async function test(engine) {
     const guide=async()=>{await p.tap('#red-thread');await p.tap('[data-call-pixy]');};
     const idle=async()=>{
       await p.locator('#pixy[data-mobile=perched]').waitFor();
+      // The approach continues briefly after flight ends. Once settled,
+      // her glow should need no additional canvas drawing.
+      await p.waitForTimeout(2100);
       assert.ok(await p.locator('#pixy[data-mobile=perched]').isVisible());
       assert.equal(await p.locator('.pixy-scout,#pixy-thread').count(),0);
       const a=await frames();

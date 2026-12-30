@@ -322,3 +322,35 @@ body:has(#red-thread[data-pixy]) #main a.pixy-found {
     text-shadow:0 0 10px #ff944641;
   }
 }
+
+/* Fly with me opts just this light into motion, even on a quiet arrival.
+   Keep the touch target steady. Still wings and reduced motion take priority. */
+@media (prefers-reduced-motion:no-preference) {
+  #pixy[data-mobile=companion] canvas, #pixy[data-mobile=perched] canvas {
+    width:92px; height:92px; transition:scale .55s ease !important;
+  }
+  #pixy[data-mobile=perched] canvas { scale:.74 }
+  #pixy[data-sway=on] canvas {
+    animation:pixy-hover 8.7s ease-in-out 4, pixy-tilt 6.3s ease-in-out 5 !important;
+  }
+  #pixy[data-sway=on]::after {
+    translate:var(--wake-x,0px) var(--wake-y,0px);
+    animation:pixy-breathe 4.7s ease-in-out infinite !important;
+  }
+  @keyframes pixy-hover {
+    0%,100% { translate:0 0 }
+    22% { translate:1px -4px }
+    49% { translate:-1px 3px }
+    68% { translate:-2px -2px }
+    86% { translate:1px 1px }
+  }
+  @keyframes pixy-tilt {
+    0%,60%,100% { rotate:0deg }
+    73% { rotate:-6deg }
+    86% { rotate:2deg }
+  }
+  @keyframes pixy-breathe {
+    0%,100% { scale:.86; opacity:.62 }
+    46% { scale:1.12; opacity:1 }
+  }
+}

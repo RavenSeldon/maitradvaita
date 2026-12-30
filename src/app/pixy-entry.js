@@ -17,10 +17,10 @@ export function callPixy(action) {
     return guide?.hide();
   }
   if (!awake()) remember('awake');
-  pending ||= import('./pixy.js?v=presence').then(async ({createGuide})=>{
+  pending ||= import('./pixy.js?v=drift').then(async ({createGuide})=>{
     const style = document.createElement('link');
     style.rel='stylesheet';
-    style.href=new URL('./pixy.css?v=presence',import.meta.url);
+    style.href=new URL('./pixy.css?v=drift',import.meta.url);
     await new Promise(resolve=>{
       style.onload=style.onerror=resolve;
       document.head.append(style);
