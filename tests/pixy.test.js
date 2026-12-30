@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { shelf, locator } from '../src/app/pixy-memory.js';
+import { discoveries } from '../src/app/pixy-discovery.js';
 import { nearestDoor } from '../src/app/pixy-scout.js';
 import { margin, current } from '../src/app/pixy-current.js';
 import { flight, chase, drift, coast, pursuit, flicker } from '../src/app/pixy-flight.js';
@@ -148,4 +149,34 @@ test('scroll drift responds to speed and reversal at 30, 60 and 120 Hz, then sle
     for(let i=0;i<rate*2;i++) step(0);
     assert.ok(step(0).done);
   }
+});
+
+test('PIXY only recognises a suggestion when the matching door opens',()=>{
+  const walk=discoveries();
+  assert.equal(walk.enter('a'),undefined);
+  walk.accept('a');
+  assert.equal(walk.enter('b'),undefined);
+  assert.equal(walk.enter('a'),undefined);
+  assert.equal(walk.rank('a'),0);
+  walk.accept('a');
+  assert.equal(walk.enter('a'),'heart');
+  walk.accept('b');
+  assert.equal(walk.enter('b'),'infinity');
+  assert.ok(walk.rank('a')<walk.rank('b'));
+  walk.accept('a');
+  assert.equal(walk.enter('a'),undefined);
+  assert.ok(walk.rank('a')>walk.rank('b'));
+  assert.equal(walk.rank('elsewhere'),0);
+});
+
+test('the shared walk keeps seven suggestions and ends on dismissal',()=>{
+  const walk=discoveries();
+  for (const door of 'abcdefgh') {walk.accept(door);walk.enter(door);}
+  assert.equal(walk.rank('a'),0);
+  assert.ok(walk.rank('b')>0);
+  walk.accept('i');walk.clear();
+  assert.equal(walk.enter('i'),undefined);
+  assert.equal(walk.rank('h'),0);
+  walk.accept('h');
+  assert.equal(walk.enter('h'),'heart');
 });

@@ -49,6 +49,18 @@ async function visit(engine,mobile) {
       else {await p.mouse.up();await p.mouse.move(60,380);}
       await wait(520);
       assert.equal(await p.locator('dialog[open]').count(),0);
+      // A second deliberate hold earns a reply. Releasing must not open
+      // the controls and the extra light should remove itself.
+      const second=await pet.boundingBox();
+      const point={x:second.x+31,y:second.y+24};
+      if(mobile) await session.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[point]});
+      else {await p.mouse.move(point.x,point.y);await p.mouse.down();}
+      await p.locator('#pixy[data-reply=nuzzle] .pixy-spark[data-shape=heart]').waitFor();
+      if(mobile) await session.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+      else await p.mouse.up();
+      await wait(mobile?1040:1290);await shot('nuzzle');
+      await p.locator('.pixy-spark').waitFor({state:'detached'});
+      assert.equal(await p.locator('dialog[open]').count(),0);
     }
     assert.ok(p.url().endsWith('#/node/bookworm'));
     await p.goto(base+'/#/realm/humanity');

@@ -2,7 +2,8 @@ import {mobileGuide} from './pixy-mobile.js?v=drift';
 import {current,margin} from './pixy-current.js';
 import {places} from './pixy-memory.js';
 import {drift, coast, pursuit, flicker, flight as trajectory} from './pixy-flight.js';
-import {scout} from './pixy-scout.js';
+import {scout} from './pixy-scout.js?v=kindred';
+import {discoveries,watchDoor,thankYou} from './pixy-discovery.js';
 import { drawPixy, clamp } from './pixy-form.js';
 import { mountGrove } from './pixy-grove.js';
 
@@ -19,7 +20,7 @@ function palaceStill() {
 
 // Use only doors offered in this rendering of the room. Never reveal a record
 // hidden by the reader's filters, or pick a link from PIXY's own dialog.
-function doors() {
+function doors(rank) {
   const room = document.querySelector('#main') || document.body;
   const seen = new Set([location.href]);
   return [...room.querySelectorAll('a[href]')].filter(a=>{
@@ -29,7 +30,7 @@ function doors() {
         !(a.hash.startsWith('#/') || a.pathname.includes('/xi/'))) return false;
     seen.add(a.href);
     return true;
-  }).sort((a,b)=>priority(a)-priority(b));
+  }).sort((a,b)=>priority(a)-priority(b) || (rank?rank(a.hash)-rank(b.hash):0));
 }
 function priority(a) {
   if (a.matches('.breadcrumb,[href="#/"]')) return 2;
@@ -59,15 +60,21 @@ export function createGuide(rest,follow=()=>{}) {
   const marker=()=>document.getElementById('reading-firefly');
   let life, frame, flight, pointer, target, choice, index, book, last=0, t=0;
   let x=0, y=0, dx=0, dy=0, yaw=0, mood=0, pitch=0;
-  const path=trajectory(), stream=current();
+  const path=trajectory(), stream=current(), shared=discoveries();
   let swaying=true, afloat=false, scrollAt=0, paintedAt=0;
   let turn=0, circle=0, look=0, gaze=0, bank=0, reach=0, ceiling=40, floor=0;
   let blockedClick=false, hover=false, mobile, trip, hold;
   let affection=0, attention=0, watchX=0, watchY=0;
+  let lastCuddle=-Infinity, lean=0, stopNuzzle;
   function cuddle() {
+    const now=performance.now();
+    const again=now-lastCuddle<7000 && y>70 && !marker();
+    lastCuddle=again?-Infinity:now;
+    lean=clamp((pointer.x-x)/17,-1,1);
     mood=1.3;
     affection=1.05;
-    pet.dataset.reply='cuddle';
+    pet.dataset.reply=again?'nuzzle':'cuddle';
+    if (again) stopNuzzle=thankYou(pet,'heart',life.signal,x);
     draw();
   }
   // "Fly with me" grants movement only for this play session. Keep the
@@ -293,7 +300,7 @@ export function createGuide(rest,follow=()=>{}) {
     const loop=Math.sin(phase/2)*Math.max(0,Math.min(36,dx-16,innerWidth-dx-16,dy-12,innerHeight-dy-12));
     const aim=inquisitive?approach.body:{x:dx,y:dy};
     const {x:u,y:v,vx,vy}=quiet?path.snap(dx,dy):path.step(
-      aim.x+wander.x+loop*Math.cos(phase),clamp(aim.y,ceiling,floor)+wander.y+loop*Math.sin(phase)-7*snuggle,dt,
+      aim.x+wander.x+loop*Math.cos(phase)+lean*snuggle*6,clamp(aim.y,ceiling,floor)+wander.y+loop*Math.sin(phase)-7*snuggle,dt,
       held?33:inquisitive?22:called?15:10);
     x=u;y=v;
     bank=quiet?0:bank+(Math.tanh(vx/730)-bank)*(1-Math.exp(-dt*16));
@@ -325,7 +332,7 @@ export function createGuide(rest,follow=()=>{}) {
       c.clearRect(0,0,264,264);
       drawPixy(c,132,132,29,{time:quiet?0:t,yaw:quiet?0:bank*.51+look*(.36+attention*.31),
         pitch:quiet?0:gaze*.25+Math.tanh(vy/700)*.14,
-        roll:quiet?0:bank*.3+(waiting?.2:.08)*tilt+.27*snuggle+Math.PI*2*turn*turn*(3-2*turn),
+        roll:quiet?0:bank*.3+(waiting?.2:.08)*tilt+(.18+.22*lean)*snuggle+Math.PI*2*turn*turn*(3-2*turn),
         speed:Math.abs(bank),joy:mood>.3||dip>.73?1:0,small:true});
     }
     if (portrait) {
@@ -379,7 +386,7 @@ export function createGuide(rest,follow=()=>{}) {
   function invite() {
     if (panel.open) return;
     mobile?.settle();
-    const options=doors();
+    const options=doors(shared.rank);
     choice=options.length ? options[index%options.length] : null;
     panel.innerHTML=`<button type="button" data-close aria-label="Close" autofocus>×</button>
       <div class="pixy-cover"><button type="button" class="pixy-portrait" aria-label="Pet PIXY"><canvas data-portrait width="600" height="320" aria-hidden="true"></canvas></button>
@@ -433,7 +440,27 @@ export function createGuide(rest,follow=()=>{}) {
       el.addEventListener(name,cancel,{once:true,signal:until.signal});
     ring.finished.then(()=>until.abort(),()=>until.abort());
   }
-  function hide() {
+  function welcome(gift) {
+    if (marker() || document.hidden || reduced.matches ||
+        (mobile?!mobile.perched() || !swaying:still()) ||
+        !['realm','node','chamber','systems'].includes(document.body.dataset.screen) ||
+        document.body.matches('.dojo-active,.encounter-active')) return;
+    if (!mobile) {
+      // Use the empty space beside a short title, away from the sidebar.
+      const title=document.querySelector('#main h1');
+      if (!title) return;
+      const r=title.getBoundingClientRect();
+      const range=document.createRange();
+      range.selectNodeContents(title);
+      const right=document.getElementById('main').getBoundingClientRect().right;
+      const u=Math.min(innerWidth,right)-86, v=r.top+r.height/2;
+      if (u-range.getBoundingClientRect().right>135 && safe([u,v])) land(u,v);
+      else if (!safe([dx,dy])) return;
+    }
+    thankYou(pet,gift,life.signal,dx);
+  }
+  function hide(leaving=false) {
+    if (leaving) shared.clear();
     life?.abort();
     clearDoor();
     closePanel();
@@ -445,7 +472,8 @@ export function createGuide(rest,follow=()=>{}) {
     pointer=null;
     clearTimeout(hold);
     trip=null;
-    attention=affection=watchX=watchY=0;
+    attention=affection=watchX=watchY=lean=0;
+    lastCuddle=-Infinity;stopNuzzle=null;
     hover=blockedClick=false;
     bank=reach=0;
     mood=turn=circle=look=gaze=yaw=pitch=0;
@@ -461,12 +489,14 @@ export function createGuide(rest,follow=()=>{}) {
       path.snap(x,y);
       mobile=touch.matches ? mobileGuide({pet,panel,on,still,clearDoor,signal:life.signal,following,follow,park}) : null;
       if (following) mobile?.settle();
+      const gift=shared.enter(location.hash);
+      watchDoor(on,shared.accept);
       const restored=book?.restore();
       if (book) remember();
       perch(marker());
       if(!mobile && restored && !still() && marker() && action==='visit') greet();
       scout({pet,panel,mobile,still,marker,doors,land,perch,play,signal:life.signal,on,react,clearDoor,hover:()=>hover,
-        history:book?.recent().map(stop=>stop.href) || [],explicit:()=>!!target});
+        rank:shared.rank,history:book?.recent().map(stop=>stop.href) || [],explicit:()=>!!target});
       function syncMotion() {
         mobile?.settle();
         if (mobile?.perched()) park('restore');
@@ -527,6 +557,8 @@ export function createGuide(rest,follow=()=>{}) {
         if (!pointer.drag && Math.hypot(du,dv)<7) return;
         if (!pointer.drag) {
           clearTimeout(hold);
+          stopNuzzle?.();
+          stopNuzzle=null;
           pointer.drag=blockedClick=true;
           turn=circle=0;
           clearDoor();
@@ -593,6 +625,7 @@ export function createGuide(rest,follow=()=>{}) {
         }
       });
       draw();
+      if (gift && action==='visit') welcome(gift);
     }
     if (action==='guide') invite();
     if (action==='grove' && !flight) grove();

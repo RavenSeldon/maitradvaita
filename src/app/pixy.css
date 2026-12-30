@@ -356,3 +356,11 @@ body:has(#red-thread[data-pixy]) #main a.pixy-found {
     46% { scale:1.12; opacity:1 }
   }
 }
+
+#pixy .pixy-spark {
+  position:absolute; left:6px; top:-37px; width:124px; height:90px;
+  transform-origin:18px 61px; fill:none; stroke-linecap:round;
+  filter:drop-shadow(0 0 3px #ff1838) drop-shadow(0 0 7px #ff32036b);
+  pointer-events:none;
+}
+@media (prefers-reduced-motion:reduce) { #pixy .pixy-spark { display:none } }

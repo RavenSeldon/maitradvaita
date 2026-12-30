@@ -14,13 +14,13 @@ export function callPixy(action) {
   const request=++generation;
   if (action==='rest') {
     remember('rest');
-    return guide?.hide();
+    return guide?.hide(true);
   }
   if (!awake()) remember('awake');
-  pending ||= import('./pixy.js?v=drift').then(async ({createGuide})=>{
+  pending ||= import('./pixy.js?v=kindred').then(async ({createGuide})=>{
     const style = document.createElement('link');
     style.rel='stylesheet';
-    style.href=new URL('./pixy.css?v=drift',import.meta.url);
+    style.href=new URL('./pixy.css?v=kindred',import.meta.url);
     await new Promise(resolve=>{
       style.onload=style.onerror=resolve;
       document.head.append(style);
@@ -35,7 +35,7 @@ export function callPixy(action) {
 export function visitPixy(screen,book) {
   generation++;
   reading=book;
-  guide?.hide();
+  guide?.hide(screen==='cosmos');
   if (screen==='cosmos') return;
   const url = new URL(location.href);
   const summon = url.searchParams.get('pixy');

@@ -11,7 +11,7 @@ export function nearestDoor(candidates,origin,seen) {
   return best;
 }
 
-export function scout({pet,panel,mobile,still,marker,doors,land,perch,play,signal,on,react,history,explicit,clearDoor,hover}) {
+export function scout({pet,panel,mobile,still,marker,doors,land,perch,play,signal,on,react,rank,history,explicit,clearDoor,hover}) {
   const main=document.querySelector('#main');
   if (!main || document.body.matches('.dojo-active,.encounter-active,[data-screen=cosmos]')) return;
   const visited=new Set(history);
@@ -51,8 +51,10 @@ export function scout({pet,panel,mobile,still,marker,doors,land,perch,play,signa
     // previously seen ones. A visitor's hover always gets first refusal.
     const fresh=candidates.filter(p=>!shown.has(p.href));
     const links=fresh.filter(p=>p.a.matches('.trace-record-link,.realm-system-entry,.realm-chamber-door,.echo-door,.room-turn a'));
+    const pool=links.length?links:fresh;
+    const least=pool.reduce((min,p)=>Math.min(min,rank(p.href)),Infinity);
     const pick=preferred ? candidates.find(p=>p.a===preferred) :
-      nearestDoor(links.length?links:fresh,call || {x:innerWidth/2,y:innerHeight/2},visited);
+      nearestDoor(pool.filter(p=>rank(p.href)===least),call || {x:innerWidth/2,y:innerHeight/2},visited);
     if (!pick) {
       if (preferred || !allowChase) clear();
       else chase();
@@ -117,14 +119,22 @@ export function scout({pet,panel,mobile,still,marker,doors,land,perch,play,signa
   }
   // A sustained hover is curiosity. Don't trail every mouse movement or
   // compete with selection, keyboard focus, reading, scrolling or a live game.
-  on(main,'pointerover',e=>{
-    if (mobile || explicit() || e.pointerType!=='mouse' || e.buttons || blocked() || pet.dataset.scout==='called') return;
+  // Going back can put a new link under a motionless cursor. Wait for
+  // actual movement before preferring that link over a fresh discovery.
+  let pointed;
+  on(main,'pointermove',e=>{
+    if (mobile || e.pointerType!=='mouse' || e.buttons) return;
     const link=e.target.closest('a[href]');
-    if (link && !link.contains(e.relatedTarget) && link.origin===location.origin) plan(620,link);
+    if (!link || link===pointed || link===destination) return;
+    if (link.origin!==location.origin || explicit() || blocked() || pet.dataset.scout==='called') return;
+    pointed=link;
+    plan(620,link);
   });
   on(main,'pointerout',e=>{
     const link=e.target.closest('a[href]');
-    if (link && !destination && !link.contains(e.relatedTarget) && !pet.dataset.scout) clear();
+    if (!link || link!==pointed || link.contains(e.relatedTarget)) return;
+    pointed=null;
+    if (!destination && !pet.dataset.scout) clear();
   });
   function interrupt() {
     const visiting=destination;
