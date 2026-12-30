@@ -103,3 +103,46 @@ html:has(#pixy-panel[open]) { overflow:hidden }
 body:has(#pixy.pixy-reading) #main #reading-firefly > svg { visibility:hidden }
 #pixy-panel [data-portrait] { mask-image:linear-gradient(transparent,#000 15%,#000 86%,transparent) }
 #pixy-panel [hidden] { display:none }
+#pixy-panel .pixy-tip { margin:0 30px 18px; color:#f8d2ba; font:14px/1.45 system-ui; text-wrap:balance }
+@media (prefers-reduced-motion:no-preference) {
+  #main a.pixy-scout { box-shadow:inset 0 1px #ff5862, inset 0 24px 38px -28px #ff3239; transition:box-shadow .45s }
+  #pixy[data-scout=called]::before {
+    content:''; position:absolute; inset:8px; border:1px solid #ffbd8f; border-radius:50%;
+    animation:pixy-listens .85s ease-out forwards; pointer-events:none;
+  }
+  @keyframes pixy-listens { to { transform:scale(3.2); opacity:0 } }
+}
+#pixy::after {
+  content:''; position:absolute; inset:-65px; pointer-events:none; border-radius:50%;
+  background:radial-gradient(closest-side,#ff160c46, #ef071526 36%, #ff142500 100%);
+  mix-blend-mode:screen; z-index:-1;
+}
+#pixy.pixy-reading::after { display:none }
+#pixy-panel .pixy-portrait {
+  width:100%; display:block;
+  background:linear-gradient(180deg,#100c1815 30%,#100c18 99%),
+    url('../../public/artwork/pixy-grove.webp') center 52% / cover;
+}
+#pixy-panel [data-places] {
+  margin:0 24px; text-align:left; border-bottom:1px solid #ffc2ac32;
+}
+#pixy-panel summary {
+  list-style:none; padding:12px 6px; font-size:17px; cursor:pointer; min-height:46px;
+}
+#pixy-panel summary::-webkit-details-marker { display:none }
+#pixy-panel summary::after { content:'+'; color:var(--peach); float:right }
+#pixy-panel details[open] summary::after { content:'−' }
+#pixy-panel [data-storage] { font:13px/1.5 system-ui; color:#eacfc7; padding:4px 6px }
+#pixy-panel [data-memory], #pixy-panel [data-recent] a {
+  display:flex; align-items:center; padding:6px; color:var(--peach);
+  min-height:44px; font-size:15px; overflow-wrap:anywhere;
+}
+#pixy-panel [data-memory] { text-decoration:underline; text-underline-offset:4px }
+#pixy-panel [data-recent] a { border-top:1px solid #ffc2ac22 }
+#pixy-panel [data-places][open] { padding-bottom:6px }
+#pixy-panel [data-places] summary:focus-visible { outline:1px solid var(--peach) }
+@media(max-height:720px) {
+  #pixy-panel [data-portrait] { width:222px }
+  #pixy-panel .pixy-options :is(a,button) { min-height:44px }
+  #pixy-panel .pixy-tip { font-size:13px; margin:0 18px 12px }
+}

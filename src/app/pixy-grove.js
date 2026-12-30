@@ -1,3 +1,4 @@
+import {flight, chase} from './pixy-flight.js';
 import { realms } from './realms.js';
 import { clamp, drawPixy, glow, star } from './pixy-form.js';
 
@@ -28,12 +29,55 @@ export function mountGrove(panel,still,palace) {
     </div>`;
   const get=s=>panel.querySelector(s);
   const canvas=get('[data-pool]'), c=canvas.getContext('2d');
+  const path=flight();
+  // Draw the puppet once, then sample the same pose in the rippling water.
+  const sprite=document.createElement('canvas');
+  const brush=sprite.getContext('2d');
   const pet=get('[data-pet]'), buttons=[...panel.querySelectorAll('[data-star]')];
   const life=new AbortController();
   const on=(el,name,fn)=>el.addEventListener(name,fn,{signal:life.signal});
   const trail=[], sparks=[], lit=[];
   let w,h,r,points,x,y,tx,ty,frame,last=0,time=0,drag,joy=0,finish=0,lap=0,rest=0;
-  let look=0,nod=0,spin=0;
+  let look=0,nod=0,spin=0,bank=0,tilt=0,affection=0,lastPet=-10;
+  let chaseAt=4,side=1,ripple=null;
+  function water(u,v,scale) {
+    const surface=h*.683;
+    const gap=clamp((surface-v)/h,0,.68);
+    const line=surface+gap*h*.26;
+    const span=scale*10;
+    c.save();
+    c.beginPath();c.rect(0,surface,w,h-surface);c.clip();
+    c.translate(u,line);c.scale(1,.48);
+    glow(c,0,0,scale*4.8,'#ff1a39',.38);
+    c.globalCompositeOperation='screen';
+    const rows=88;
+    for(let i=0;i<rows;i++) {
+      const wave=sin(i*4.71+time*2.4)+.43*cos(i*1.2-time*2);
+      const alpha=clamp(.4-gap*.47,.1,.4)*(.68+.31*wave)*Math.sin(PI*i/rows)**2;
+      c.globalAlpha=alpha;
+      c.drawImage(sprite,0,i*sprite.height/rows,sprite.width,sprite.height/rows,
+        -span*.5+wave*scale*.23,span*(.5-(i+1)/rows),span,span/rows+.6);
+    }
+    c.globalCompositeOperation='lighter';
+    for(let i=0;i<32;i++) {
+      c.globalAlpha=.12+.17*sin(i*53+time)**2;
+      c.fillStyle=i%5?'#ff183b':'#ffac7d';
+      c.fillRect(scale*(sin(i*87+time)*.8-.55),i*scale*.14,scale*(.86+.82*cos(i*21+time*2)),1.6+sin(i));
+    }
+    c.restore();
+    if (!ripple || still()) return;
+    const age=time-ripple.time;
+    if (age>1.6) return;
+    c.save();c.translate(ripple.x,ripple.y);c.scale(1,.21);
+    for(let i=0;i<3;i++){
+      const t=age-.16*i;
+      if(t<=0) continue;
+      c.strokeStyle='rgba(255,160,154,'+(.72*(1-t/1.6)**2)+')';
+      c.lineWidth=2.5;
+      c.beginPath();c.arc(0,0,12+t*scale*2.3,0,turn);c.stroke();
+    }
+    c.restore();
+  }
   const wish=get('[data-wish]'), door=get('[data-door]'), hint=get('[data-hint]');
   function tally() {
     get('[data-tally]').innerHTML=sequence.map((_,i)=>`<i class="${i<lit.length?'on':''}"></i>`).join('');
@@ -49,6 +93,8 @@ export function mountGrove(panel,still,palace) {
     canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
     c.setTransform(dpr,0,0,dpr,0,0);
     r=Math.min(w*.068,h*.062,56);
+    sprite.width=sprite.height=Math.ceil(10*r*Math.max(1.75,dpr));
+    c.imageSmoothingQuality='high';
     const rx=Math.min(w*.365,h*.51), ry=Math.min(h*.257,(h-175)*.44);
     points=buttons.map((b,i)=>{
       const a=angle(i);
@@ -59,6 +105,7 @@ export function mountGrove(panel,still,palace) {
     });
     trail.length=sparks.length=0;
     x=tx=w*.5;y=ty=h*.46;
+    path.snap(x,y);rest=0;ripple=null;
     draw();
   }
   function burst(u,v,ink,n) {
@@ -72,7 +119,8 @@ export function mountGrove(panel,still,palace) {
   function aim(u,v) {
     tx=clamp(u,r*1.15,w-r*1.15);
     ty=clamp(v,r*1.6+15,h-r*1.2-40);
-    rest=0;
+    rest=0;chaseAt=4+1.3*sin(time*2);side=tx>w*.5?-1:1;
+    if (v>h*.68 && !still()) ripple={x:u,y:v,time};
   }
   function light(i) {
     const {x:u,y:v}=points[i], realm=realms[sequence[i]];
@@ -97,13 +145,15 @@ export function mountGrove(panel,still,palace) {
     draw();
   }
   function cuddle() {
-    joy=1.15;spin=1;rest=0;
-    burst(x,y,'#ff89ab',32);
-    hint.textContent='♥  Again?';
+    affection=time-lastPet<3.8?affection+1:1;
+    lastPet=time;
+    joy=1.25;spin=affection%2===0?1:0;rest=0;
+    burst(x,y,'#ff89ab',18+Math.min(affection,3)*8);
+    hint.textContent=affection===1?'♥  Again?':affection===2?'♥  ♥':'♥  ♥  ♥';
     draw();
   }
   function reset() {
-    lap++;
+    lap++;joy=spin=affection=0;
     lit.length=0;
     buttons.forEach(b=>b.setAttribute('aria-pressed','false'));
     wish.hidden=false;door.hidden=true;
@@ -141,23 +191,38 @@ export function mountGrove(panel,still,palace) {
     const calm=still(), dt=calm?0:clamp((now-last)/1000,0,.04);
     last=now;time+=dt;joy=Math.max(0,joy-dt);spin=Math.max(0,spin-dt*1.35);
     rest+=dt;
-    const bank=clamp((tx-x)/135,-1,1), speed=clamp(hypot(tx-x,ty-y)/140,0,1);
-    const ease=calm?1:1-Math.exp(-dt*8);
-    x+=(tx-x)*ease;y+=(ty-y)*ease;
-    const sleepy=rest>9 && !drag;
+    const curious=!calm && !drag && !joy && lit.length<7 && !pet.matches(':hover,:focus-visible');
+    const range=Math.min(w*.22,h*.245,tx-22,w-tx-22,ty-22);
+    const mote=curious && range>35?chase(rest-chaseAt,range,side):null;
+    const pursuit=mote?chase(rest-chaseAt-.32,range*.73,side):null;
+    const aimX=tx+(pursuit?.x||0),aimY=ty+(pursuit?.y||0);
+    const pose=calm?path.snap(tx,ty):path.step(aimX,aimY,dt,drag?23:12);
+    x=pose.x;y=pose.y;
+    const speed=clamp(hypot(pose.vx,pose.vy)/1150,0,1);
+    const ease=calm?1:1-Math.exp(-dt*11);
+    bank+=(clamp(pose.vx/900,-1,1)-bank)*ease;
+    tilt+=(clamp(pose.vy/1100,-1,1)-tilt)*ease;
+    const sleepy=rest>10 && !drag && !calm;
+    const beat=calm?0:sin(time*2.65+.37*sin(time*2.3));
+    const hop=calm?0:joy>0?Math.sin(Math.PI*joy/1.3)*r*.53:0;
     const u=x+(calm?0:sin(time*1.6)*r*.13);
-    const v=y+(calm?0:sin(time*2.75)*r*.14);
+    const v=y+beat*r*(sleepy?.05:.14)-hop-speed*Math.min(r,y*.19);
     place(pet,u,v);
+    const size=r*(1-speed*.23+.12*joy);
+    const px=sprite.width/2;
+    brush.clearRect(0,0,sprite.width,sprite.height);
+    drawPixy(brush,px,px,px/5,{
+      time:calm?0:time,yaw:calm?0:bank*.68+(mote?clamp((tx+mote.x-x)/100,-.4,.4):look*.33),
+      pitch:calm?0:nod*.21+tilt*.18,roll:calm?0:bank*.4+.085*beat+turn*spin*spin*(3-2*spin),
+      joy:joy>.33?1:0,speed,asleep:sleepy
+    });
     c.clearRect(0,0,w,h);
     c.globalCompositeOperation='lighter';
-    // The water catches a broken column of red light beneath the puppet.
-    c.save();c.translate(u,h*.778);c.scale(1,.43);
-    glow(c,0,0,r*4.1,'#fc1439',.45);
-    for(let i=0;i<29;i++) {
-      c.fillStyle='rgba(255,68,75,'+(.06+.21*(1-i/29))+')';
-      c.fillRect(r*(sin(i*87+time)*.69-.63),i*r*.15,r*(1.12+.82*cos(i*21+time*2)),1.3+sin(i));
+    water(u,v,size);
+    if (mote) {
+      glow(c,tx+mote.x,ty+mote.y,r*1.02,'#ffbe67',mote.light);
+      star(c,tx+mote.x,ty+mote.y,r*.21*mote.light,'#fffac9');
     }
-    c.restore();
     for(let i=0;i<86;i++) {
       const a=time*.54+i*17;
       const px=w*(.5+.48*sin(i*782))+12*sin(a), py=h*(.5+.35*cos(i*79))+20*cos(a*.63);
@@ -203,11 +268,7 @@ export function mountGrove(panel,still,palace) {
       star(c,s.x,s.y,s.life*4,s.ink);
     }
     c.globalCompositeOperation='source-over';
-    drawPixy(c,u,v,r*(1-speed*.31+(joy>.3?.1:0)),{
-      time:calm?0:time,yaw:calm?0:bank*.71+look*.27,pitch:calm?0:nod*.2,
-      roll:calm?0:bank*.36+.085*sin(time*2)+turn*spin*spin*(3-2*spin),
-      joy:joy>.33?1:0,speed,asleep:sleepy
-    });
+    c.drawImage(sprite,u-size*5,v-size*5,size*10,size*10);
     if (joy>.3) {
       c.fillStyle='#ffe0e0';c.font=r*.68+'px Georgia';c.textAlign='center';
       c.fillText('♥',u,v-r*(2.7-joy*.6));
@@ -225,6 +286,7 @@ export function mountGrove(panel,still,palace) {
   });
   on(sky,'pointermove',e=>{
     const u=e.clientX,v=e.clientY;
+    if (hypot(u-x,v-y)<r*2.4) rest=0;
     look=clamp((u-x)/160,-1,1);nod=clamp((v-y)/145,-1,1);
     if (!drag || !sky.hasPointerCapture(e.pointerId)) return;
     if (!drag.moved && hypot(u-drag.x,v-drag.y)<5) return;

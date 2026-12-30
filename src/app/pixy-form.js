@@ -1,3 +1,4 @@
+import {glass} from './pixy-glass.js';
 // A small orthographic puppet. One unit is the radius of the ruby shell.
 // +x right, +y down, +z towards the viewer. Wings hinge behind the face.
 const { PI, sin, cos, max, sqrt } = Math;
@@ -35,7 +36,9 @@ export function drawPixy(c,x,y,r,{time=0,yaw=0,pitch=0,roll=0,joy=0,speed=0,asle
   c.scale(r,r);
   c.lineCap='round';
   const sides = [-1,1];
-  const beat = sin(18*time + .65*sin(5*time));
+  // Keep both eyes inside the radiant core during a fast turn.
+  yaw=.67*Math.tanh(yaw/.67);
+  const beat = asleep ? .45+.2*sin(2*time) : sin(18*time + .65*sin(5*time)+.37*sin(8*time));
   const project = (u,v,w) => {
     const z = w*cos(yaw)-u*sin(yaw);
     return [u*cos(yaw)+w*sin(yaw), v*cos(pitch)+z*sin(pitch), z*cos(pitch)-v*sin(pitch)];
@@ -71,8 +74,8 @@ export function drawPixy(c,x,y,r,{time=0,yaw=0,pitch=0,roll=0,joy=0,speed=0,asle
 
   // Two pairs of bowed membranes. Each point turns in depth around its root.
   for (const side of sides) for (const lower of [true,false]) {
-    const hinge = .42 + (lower ? -.36 : .48)*beat + .16*speed;
-    const lift = (lower ? .49 : -.83) + .14*beat + (asleep ? .36 : 0);
+    const hinge = .33 + (lower ? -.32 : .41)*beat + .12*speed - side*yaw*.23;
+    const lift = (lower ? .49 : -.83) + .14*beat + (asleep ? .36 : 0) + .055*side*sin(3*time);
     const length = lower ? 1.88 : 3.52;
     const wing = (t,h=0) => {
       const u = length*t, v = h*(lower ? .35 : .47) - .18*sin(PI*t);
@@ -87,19 +90,25 @@ export function drawPixy(c,x,y,r,{time=0,yaw=0,pitch=0,roll=0,joy=0,speed=0,asle
     c.bezierCurveTo(...pt(.18,-.72),...pt(.65,-1.48),...tip);
     c.bezierCurveTo(...pt(.77,.67),...pt(.4,1.85),...pt(0));
     c.fillStyle=wash(c.createLinearGradient(...pt(0),...tip),
-      [[0,'#ff0b16eb'],[.38,'#ff002fde'],[.62+.04*beat,'#ff2245b8'],
+      [[0,'#ff0b16eb'],[.38,'#ff002fc4'],[.58+.04*beat,'#ff164080'],
        [.73+.04*beat,'#ff527bad'],[.81,'#c57bf5c7'],[.89,'#98ffefce'],[.94,'#fff5abcc'],[1,'#fff0d9']]);
     c.fill();
     stroke('#fe123951',.17);
     stroke('#ff315b97',.075);
-    stroke('#fff2be',.027);
+    stroke('#fff2be',.021);
+    // A narrow travelling sheen follows the hinge rather than the clock.
+    const band=clamp(.69+.12*beat+.19*yaw*side,.36,.91);
+    const sheen=wash(c.createLinearGradient(...pt(0),...tip),[
+      [0,'#ffffff00'],[band-.18,'#ff91cd00'],[band-.045,'#ff8ce760'],
+      [band,'#fff2eab5'],[band+.03,'#77ebffa1'],[band+.09,'#9084ed00']]);
+    c.fillStyle=sheen;c.fill();
     c.save();
     c.clip();
     c.globalCompositeOperation='lighter';
     for(let j=-4;j<=4;j++) {
       c.beginPath();c.moveTo(...pt(0));
       c.bezierCurveTo(...pt(.35,j*.4),...pt(.76,-j*.16),...tip);
-      stroke(j%2?'#ff50745c':'#ffe4d981',.012);
+      stroke(j%2?'#ff507449':'#ffe4d966',.011);
     }
     c.beginPath();
     c.moveTo(...pt(0));
@@ -141,17 +150,18 @@ export function drawPixy(c,x,y,r,{time=0,yaw=0,pitch=0,roll=0,joy=0,speed=0,asle
   // the hot spot as well as the features on the near hemisphere.
   const [cx,cy]=project(0,0,.49);
   const shell=wash(c.createRadialGradient(cx,cy,0,0,0,1),[
-    [0,'#ffffff'],[.24*pulse,'#fffbe8'],[.43*pulse,'#ffdbb9'],[.65*pulse,'#ff513e'],
-    [.82,'#ff0014'],[.93,'#d80025'],[.98,'#ff4a70'],[1,'#ffd6a5']]);
+    [0,'#ffffff'],[.24*pulse,'#fffbe8'],[.405*pulse,'#ffd0a8'],[.63*pulse,'#ff402b'],
+    [.81,'#f00016'],[.93,'#a3002a'],[.98,'#ff4a70'],[1,'#ffd6a5']]);
   oval(0,0,1,1,shell);
+  if (r>14) glass(c,-roll*.72+.16*yaw+.05*sin(time*1.8));
   c.save();
   c.globalCompositeOperation='lighter';
-  glow(c,cx,cy,1.6*pulse,'#ff381f',.58);
+  glow(c,cx,cy,1.4*pulse,'#ff381f',.52);
   function arc(radius,a,b,color,width) {
     c.beginPath();c.arc(0,0,radius,a,b);stroke(color,width);
   }
   const glint=.19*sin(time*2)+yaw*.3;
-  arc(.94,3.2+glint,4.54+glint,'#ff618d',.032);
+  arc(.94,3.2+glint,4.54+glint,'#ff618d',.022);
   arc(.91,3.7+glint,4.22+glint,'#9fffee',.022);
   arc(.94,.04+glint,1.54+glint,'#fa4956',.044);
   arc(.91,.4+glint,1.26+glint,'#7095ff',.035);
@@ -167,7 +177,8 @@ export function drawPixy(c,x,y,r,{time=0,yaw=0,pitch=0,roll=0,joy=0,speed=0,asle
   c.restore();
   c.restore();
 
-  const face=(u,v)=>project(u,v,sqrt(max(0,1-u*u-v*v)));
+  // Features float a little inside the glass, with less parallax than the rim.
+  const face=(u,v)=>project(u,v,.71*sqrt(max(0,1-u*u-v*v)));
   const blink=asleep?1:max(joy,clamp((sin(2.25*time+.7*sin(3*time))-.987)*83,0,1));
   for(const s of sides) {
     const [ex,ey,ez]=face(.29*s,.045);

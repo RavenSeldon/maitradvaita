@@ -1,3 +1,6 @@
+import {places} from './pixy-memory.js';
+import {flight as trajectory} from './pixy-flight.js';
+import {scout} from './pixy-scout.js';
 import { drawPixy, clamp } from './pixy-form.js';
 import { mountGrove } from './pixy-grove.js';
 
@@ -47,18 +50,53 @@ export function createGuide(rest) {
   panel.translate=false;
   panel.setAttribute('aria-label','PIXY · Firefly guide');
   const marker=()=>document.getElementById('reading-firefly');
-  let life, frame, flight, pointer, target, choice, index, hover, last=0, t=0;
+  let life, frame, flight, pointer, target, choice, index, book, last=0, t=0;
   let x=0, y=0, dx=0, dy=0, yaw=0, mood=0, pitch=0;
+  const path=trajectory();
+  let turn=0, circle=0, look=0, gaze=0;
+  function react(streak) {
+    if (streak<2 || still()) return;
+    pet.dataset.reply=streak===2?'loop':'tumble';
+    mood=1.1;
+    circle=streak===2?1:0;
+    turn=streak>2?1:0;
+  }
+  function remember() {
+    const here=book?.current();
+    return here && places.remember(here.href,book.position());
+  }
+  function memory() {
+    const toggle=panel.querySelector('[data-memory]');
+    if (!toggle) return;
+    const enabled=places.enabled();
+    toggle.setAttribute('aria-checked',String(enabled));
+    toggle.setAttribute('aria-label','Remember my places on this device. Turning off erases saved places.');
+    toggle.textContent=enabled?'Forget my places':'Remember my places';
+    const list=panel.querySelector('[data-recent]');
+    list.replaceChildren();
+    for (const stop of book.recent()) {
+      if (stop.href===book.current()?.href) continue;
+      const link=document.createElement('a');
+      link.href=stop.href;
+      link.textContent=stop.label+' ↗';
+      list.append(link);
+    }
+    const status=panel.querySelector('[data-storage]');
+    status.textContent=enabled?'On this device · up to seven rooms and marked lines. Forgetting turns this off and erases them.':
+      'Save up to seven rooms and marked lines in this browser. PIXY will return when you step inside.';
+  }
   const on=(el,event,fn,options={})=>el.addEventListener(event,fn,{...options,signal:life.signal});
   function clearDoor() {
     target?.classList.remove('pixy-found');
     target=null;
   }
   function land(u,v,reading=false) {
+    const wasReading=pet.classList.contains('pixy-reading');
     pet.classList.toggle('pixy-reading',reading);
+    if (reading) turn=circle=mood=0;
     dx=clamp(u,reading?12:30,innerWidth-(reading?12:30));
     dy=clamp(v,reading?12:40,innerHeight-44);
-    if (still()) draw();
+    if (still() || reading || wasReading) draw();
   }
   function perch(el) {
     const b=el?.getBoundingClientRect();
@@ -70,7 +108,7 @@ export function createGuide(rest) {
     }
     if (b.left>62) land(b.left-34,b.top+b.height/2);
     else if (innerWidth-b.right>62) land(b.right+34,b.top+b.height/2);
-    else land(clamp(b.right,30,innerWidth-30),b.top>85?b.top-16:b.bottom+16);
+    else land(clamp(b.right-12,40,innerWidth-40),b.top>85?b.top:b.bottom);
   }
   function guideTo(el) {
     clearDoor();
@@ -85,29 +123,41 @@ export function createGuide(rest) {
   function draw(now=performance.now()) {
     cancelAnimationFrame(frame);
     if (document.hidden || !pet.isConnected || flight) return;
-    const quiet=still();
+    const reading=pet.classList.contains('pixy-reading') && !panel.open;
+    const quiet=still() || reading;
     if (!quiet && now-last<1000/40) { frame=requestAnimationFrame(draw);return; }
     const dt=quiet?0:clamp((now-last)/1000,0,.05);
     last=now;
     t+=dt;
     mood=Math.max(0,mood-dt);
-    const bank=clamp((dx-x)/160,-1,1);
-    const ease=quiet?1:1-Math.exp(-dt*9);
-    x+=(dx-x)*ease;
-    y+=(dy-y)*ease;
-    const tilt=quiet || pet.classList.contains('pixy-reading')?0:Math.sin(t*2.1);
-    pet.style.transform='translate3d('+Math.round(x-24)+'px,'+Math.round(y-24+tilt*3)+'px,0)';
+    if (!mood) delete pet.dataset.reply;
+    circle=Math.max(0,circle-dt);
+    turn=Math.max(0,turn-1.22*dt);
+    const called=pet.dataset.scout==='called';
+    const waiting=pet.dataset.scout==='found';
+    const phase=circle*Math.PI*2;
+    const loop=Math.sin(phase/2)*Math.max(0,Math.min(36,dx-16,innerWidth-dx-16,dy-12,innerHeight-dy-12));
+    const {x:u,y:v,vx}=quiet?path.snap(dx,dy):path.step(dx+loop*Math.cos(phase),dy+loop*Math.sin(phase),dt,
+      pointer?.drag?24:called?15:10);
+    x=u;y=v;
+    const bank=clamp(vx/1200,-1,1);
+    const tilt=quiet?0:Math.sin(t*2.1+.33*Math.sin(t*3.4));
+    const arc=Math.min(42,Math.abs(vx)*.032,Math.max(0,y-36));
+    look+=(yaw-look)*(1-Math.exp(-dt*9));
+    gaze+=(pitch-gaze)*(1-Math.exp(-dt*9));
+    pet.style.transform='translate3d('+Math.round(x-24)+'px,'+Math.round(y-24+tilt*3-arc)+'px,0)';
     c.clearRect(0,0,264,264);
-    drawPixy(c,132,132,29,{time:quiet?0:t,yaw:quiet?0:bank*.72+yaw*.33,pitch:quiet?0:pitch*.23,
-      roll:quiet?0:bank*.3+.08*tilt,joy:mood>.3?1:0});
+    drawPixy(c,132,132,29,{time:quiet?0:t,yaw:quiet?0:bank*.55+look*(waiting?.62:.29),pitch:quiet?0:gaze*.21,
+      roll:quiet?0:bank*.28+(waiting?.2:.08)*tilt+Math.PI*2*turn*turn*(3-2*turn),
+      speed:Math.abs(bank),joy:mood>.3?1:0});
     const portrait=panel.open && panel.querySelector('[data-portrait]');
     if (portrait) {
       const brush=portrait.getContext('2d');
       brush.clearRect(0,0,600,320);
-      drawPixy(brush,300,196+tilt*6,59,{time:t,yaw:quiet?0:yaw*.42,pitch:quiet?0:pitch*.2,roll:tilt*.08,joy:mood>.3?1:0});
+      drawPixy(brush,300,196+tilt*6,59,{time:t,yaw:quiet?0:look*.42,pitch:quiet?0:gaze*.2,roll:tilt*.08,joy:mood>.3?1:0});
     }
     if (!quiet) frame=requestAnimationFrame(draw);
-    else mood=0;
+    else mood=circle=turn=0;
   }
   function closePanel() {
     const reading=panel.open && pet.classList.contains('pixy-reading');
@@ -124,6 +174,11 @@ export function createGuide(rest) {
     if (!toggle) return;
     toggle.hidden=reduced.matches;
     toggle.textContent=still()?'Wake wings':'Still wings';
+    const hint=panel.querySelector('.pixy-tip');
+    if (hint) {
+      hint.hidden=reduced.matches;
+      hint.textContent=still()?'Wake my wings to explore together.':'Tap open space to call me. Tap twice for a little mischief.';
+    }
     document.dispatchEvent(new Event('pixy-motion'));
     draw();
   }
@@ -139,20 +194,38 @@ export function createGuide(rest) {
     const options=doors();
     choice=options.length ? options[index%options.length] : null;
     panel.innerHTML=`<button type="button" data-close aria-label="Close" autofocus>×</button>
-      <canvas data-portrait width="600" height="320" aria-hidden="true"></canvas>
+      <button type="button" class="pixy-portrait" aria-label="Pet PIXY"><canvas data-portrait width="600" height="320" aria-hidden="true"></canvas></button>
       <h2>PIXY</h2><p>The red thread’s firefly</p>
+      ${document.getElementById('main') && !document.body.matches('.dojo-active,.encounter-active') && !marker() ? '<div class="pixy-tip"></div>' : ''}
       <div class="pixy-options">
         ${choice?'<button type="button" data-lead>Show me a door <span>↗</span></button>':''}
         ${marker()?'<button type="button" data-line>Find my line <span>↶</span></button>':''}
         <button type="button" data-play>Play in the grove <span>✦</span></button>
         <a href="${palace}#/systems">Palace map <span>◎</span></a>
       </div>
+      ${book?'<details data-places><summary>My places</summary><div data-recent></div><div data-storage role="status"></div><button type="button" role="switch" data-memory></button></details>':''}
       <button type="button" data-motion></button><button type="button" data-rest>Let PIXY rest</button>`;
+    memory();
     panel.showModal();
+    panel.scrollTop=0;
     motion();
   }
+  function greet() {
+    const b=marker().getBoundingClientRect();
+    if (b.top<30 || b.bottom>innerHeight-60) return;
+    pet.firstChild.getAnimations().forEach(a=>a.cancel());
+    const ring=pet.firstChild.animate([
+      {transform:'translate(-50%,-50%)'},
+      {transform:'translate(-50%,-50%) rotate(180deg) translateY(-7px) rotate(-180deg)',offset:.5},
+      {transform:'translate(-50%,-50%) rotate(360deg) translateY(0) rotate(-360deg)'}
+    ],{duration:980,easing:'ease-in-out'});
+    const cancel=()=>ring.cancel();
+    const until=new AbortController();
+    for (const [el,name] of [[life.signal,'abort'],[document,'palace-still-change'],[reduced,'change'],[document,'palace-firefly-mark']])
+      el.addEventListener(name,cancel,{once:true,signal:until.signal});
+    ring.finished.then(()=>until.abort(),()=>until.abort());
+  }
   function hide() {
-    clearTimeout(hover);
     life?.abort();
     clearDoor();
     closePanel();
@@ -160,15 +233,23 @@ export function createGuide(rest) {
     pet.remove();
     panel.remove();
     pointer=null;
+    mood=turn=circle=look=gaze=yaw=pitch=0;
   }
-  function show(action) {
+  function show(action,reading) {
+    book=reading;
     if (!pet.isConnected) {
       life=new AbortController();
       document.body.append(pet,panel);
       index=0;
       x=innerWidth*.5;
       y=innerHeight*.5;
+      path.snap(x,y);
+      const restored=book?.restore();
+      if (book) remember();
       perch(marker());
+      if(restored && !still() && marker() && action==='visit') greet();
+      scout({pet,panel,still,marker,doors,land,perch,signal:life.signal,on,react,clearDoor,
+        history:book?.recent().map(stop=>stop.href) || [],explicit:()=>!!target});
       on(reduced,'change',()=>{override=undefined;motion();draw();});
       on(document,'visibilitychange',()=>draw());
       // The router also broadcasts the same value when rebuilding a room.
@@ -177,7 +258,7 @@ export function createGuide(rest) {
         if (e.detail!==previous) {override=undefined;previous=e.detail;motion();draw();}
       });
       on(document,'palace-firefly-clear',()=>perch(target));
-      on(document,'palace-firefly-mark',()=>{clearDoor();perch(marker());});
+      on(document,'palace-firefly-mark',()=>{clearDoor();perch(marker());remember();});
       on(document,'palace-firefly-align',()=>{ if (pet.classList.contains('pixy-reading')) perch(marker()); });
       on(window,'resize',()=>perch(target||marker()));
       on(window,'scroll',()=>{if (target || marker()) perch(target||marker());},{passive:true});
@@ -185,17 +266,6 @@ export function createGuide(rest) {
         yaw=clamp((e.clientX-(panel.open?innerWidth/2:x))/180,-1,1);
         pitch=clamp((e.clientY-(panel.open?innerHeight/2:y))/200,-1,1);
       },{passive:true});
-      // Wait for interest before flitting to a doorway. A drag or a reading
-      // mark wins over hover, so the guide never chases a passing pointer.
-      on(document,'pointerover',e=>{
-        clearTimeout(hover);
-        if (e.pointerType!=='mouse' || pointer || panel.open || target || marker() || still()) return;
-        const link=e.target.closest('#main a[href]');
-        if (!link || link.origin!==location.origin) return;
-        hover=setTimeout(()=>{
-          if (link.isConnected && link.matches(':hover') && !still() && !marker() && !panel.open) perch(link);
-        },420);
-      });
       on(document,'focusin',e=>{
         if (!panel.open && e.target.matches('#main a:focus-visible')) perch(e.target);
       });
@@ -216,12 +286,26 @@ export function createGuide(rest) {
       on(panel,'cancel',e=>{e.preventDefault();closePanel();});
       on(panel,'click',e=>{
         const hit=selector=>e.target.closest(selector);
+        if (hit('[data-places] summary')) {
+          requestAnimationFrame(()=>panel.querySelector('[data-places][open]')?.scrollIntoView({block:'nearest',behavior:'instant'}));
+          return;
+        }
         if (hit('[data-motion]')) {override=!still();motion();return;}
         if (hit('[data-play]')) return grove();
-        if (hit('[data-portrait]')) {mood=1;draw();return;}
+        if (hit('.pixy-portrait')) {mood=1;draw();return;}
+        if (hit('[data-memory]')) {
+          const ok=places.enabled()?places.forget():places.enable();
+          const saved=ok && (!places.enabled() || !book.current() || remember());
+          memory();
+          if(!saved) panel.querySelector('[data-storage]').textContent='Browser storage is unavailable. The change could not be saved.';
+          return;
+        }
         if (hit('[data-rest]')) { rest(); return; }
         if (hit('[data-lead]')) { index++;closePanel();guideTo(choice);return; }
-        if (hit('[data-line]')) { closePanel();marker()?.scrollIntoView({block:'center',behavior:'instant'});clearDoor();perch(marker());return; }
+        if (hit('[data-line]')) {
+          closePanel();marker()?.scrollIntoView({block:'center',behavior:'instant'});
+          clearDoor();perch(marker());if (marker() && !still()) greet();return;
+        }
         if (hit('[data-close],a')) return closePanel();
         if (e.target===panel) {
           const b=panel.getBoundingClientRect();

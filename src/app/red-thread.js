@@ -1,3 +1,4 @@
+import { places } from './pixy-memory.js';
 import { callPixy, visitPixy } from './pixy-entry.js';
 import { mountFirefly } from './firefly.js?v=pixy';
 import { resolveRoomRoute } from '../core/room-routes.js';
@@ -115,6 +116,15 @@ export function mountRedThread() {
   sheet.translate = false;
   sheet.setAttribute('aria-labelledby','trail-title');
   const resolve = hash => resolveStop(hash, view, chambers);
+  const reading={
+    current:()=>resolve(location.hash),
+    recent:()=>places.stops(resolve),
+    position:()=>fly.position(),
+    restore() {
+      const here=this.current();
+      return here && fly.restore(places.recall(here.href,fly.context()));
+    }
+  };
   function remember() {
     const here = resolve(location.hash);
     route = route.map(resolve).filter(Boolean).map(s=>s.href);
@@ -143,11 +153,13 @@ export function mountRedThread() {
     } else if (event.target.closest('[data-firefly-switch]')) {
       sheet.close();
       fly.toggle();
+      if (!fly.position() && places.enabled() && reading.current()) places.remember(reading.current().href,null);
     } else if (event.target.closest('[data-firefly-return]')) {
       sheet.close();
       fly.find();
     } else if (event.target.closest('[data-clear]')) {
       fly.forget();
+      places.clear();
       route = [];
       draw();
       sheet.querySelector('[data-dismiss]').focus({preventScroll:true});
@@ -169,8 +181,8 @@ export function mountRedThread() {
     sheet.replaceChildren();
     view = visible;
     chambers = rooms;
-    visitPixy(screen);
     fly.visit(screen, view.layers);
+    visitPixy(screen,reading);
     if (screen === 'cosmos') {
       light.remove(); sheet.remove();
       return;

@@ -1,3 +1,4 @@
+import { locator } from './pixy-memory.js';
 // The marker rides inside one block of prose. Scrolling needs no listener or timer.
 const prose = 'p,blockquote,h1,h2,h3,h4';
 const skip = 'nav,button,summary,label,form,dialog,[hidden],[aria-hidden=true],[role=status],.sr-only,.eyebrow,.date-note,.clearing-standing,.record-meta,.dojo,.encounter,.nenoclock,.i18n-note,.chamber-path';
@@ -115,10 +116,10 @@ export function mountFirefly(main, light) {
     const center = (rect.top + rect.bottom) / 2;
     window.scrollBy({top:center - (bottom()+48)/2,behavior:'instant'});
   }
-  function mark(block, row, follow = false) {
+  function mark(block, row, follow = false, original = null) {
     clear();
     host = block;
-    point = anchor(row);
+    point = original || anchor(row);
     host.dataset.fireflyHost = getComputedStyle(host).position === 'static' ? 'relative' : 'positioned';
     paint(row);
     const text = block.textContent;
@@ -136,15 +137,17 @@ export function mountFirefly(main, light) {
     while (walker.nextNode()) nodes.push(walker.currentNode);
     return nodes;
   }
-  function resume() {
-    const saved = places.get(pageKey);
+  function resume(saved = places.get(pageKey)) {
     if (!saved) return;
     const block = main.querySelectorAll(prose)[saved.index];
-    if (!block || block.textContent !== saved.text || !readable(block)) return;
+    if (!readable(block)) return;
+    if (saved.text!==undefined ? block.textContent!==saved.text : locator(block.textContent)!==saved.signature) return;
     const node = textNodes(block)[saved.nodeIndex];
     if (!node || node.length <= saved.offset) return;
     const rect = letter(node,saved.offset), rows = lines(block);
-    if (rows.length) mark(block,nearest(rows,rect.top+rect.height/2));
+    if (!rows.length) return;
+    mark(block,nearest(rows,rect.top+rect.height/2),false,{node,offset:saved.offset});
+    return true;
   }
   function begin(follow) {
     const edge = bottom(), choices = blocks();
@@ -222,7 +225,23 @@ export function mountFirefly(main, light) {
       pageKey = screen==='cosmos' || document.body.matches('.dojo-active,.encounter-active') ? '' :
         [location.hash,document.body.dataset.lang,document.body.dataset.lens].join('|');
       syncLight();
-      if (enabled && pageKey) frame = requestAnimationFrame(resume);
+      if (enabled && pageKey) frame = requestAnimationFrame(()=>resume());
+    },
+    context() { return pageKey && pageKey.slice(location.hash.length)+'|'+layers; },
+    position() {
+      if (!enabled || !valid()) return;
+      const saved=places.get(pageKey);
+      if (!saved) return;
+      const {index,nodeIndex,offset,text}=saved;
+      return {index,nodeIndex,offset,signature:locator(text),context:this.context()};
+    },
+    restore(saved) {
+      if (!saved || !pageKey || saved.context!==this.context() || valid()) return false;
+      cancelAnimationFrame(frame);
+      if (!resume(saved)) return false;
+      enabled=true;
+      syncLight();
+      return true;
     },
     controls() {
       const call = '<button type="button" data-call-pixy aria-haspopup="dialog"><span>Call PIXY · Firefly guide</span><b aria-hidden="true">✦</b></button>';
