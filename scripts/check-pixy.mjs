@@ -31,6 +31,9 @@ for (const engine of [chromium,webkit]) {
       await tap('[data-call-pixy]');
       await panel.waitFor();
       await shot('guide');
+      await tap("#pixy-panel [data-close]");
+      await panel.waitFor({state:"hidden"});
+      await tap("#pixy");
       await tap('[data-line]');
       await p.locator('#pixy.pixy-reading').waitFor();
       await shot('line');

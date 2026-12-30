@@ -47,7 +47,7 @@ html:has(#pixy-panel[open]) { overflow:hidden }
   font:26px/1 Georgia,serif; width:44px; height:44px; border:1px solid #ffebc952;
   border-radius:50%; background:#05081570;
 }
-#pixy-panel:not(.pixy-grove) [data-close] { position:absolute; top:10px; right:10px; }
+#pixy-panel:not(.pixy-grove) [data-close] { position:absolute; z-index:1; top:10px; right:10px; }
 #pixy-panel.pixy-grove {
   width:100vw; height:100dvh; max-height:none; border:0; border-radius:0; overflow:hidden;
   background:linear-gradient(#0105149c,transparent 28%,#0004161c 66%,#010515ec),
