@@ -1,0 +1,105 @@
+#pixy, #pixy-panel, #pixy-panel * { box-sizing:border-box }
+#pixy, #pixy-panel button, #pixy-panel a {
+  margin:0; padding:0; font:inherit; text-transform:none; letter-spacing:normal;
+  background:none; border:0; cursor:pointer; color:inherit; text-decoration:none;
+}
+#pixy {
+  position:fixed; inset:0 auto auto 0; width:48px; height:48px; z-index:90;
+  border-radius:50%; touch-action:none; user-select:none; overflow:visible;
+}
+#pixy canvas {
+  pointer-events:none; position:absolute; inset:50% auto auto 50%; width:108px;
+  height:108px; max-width:none; mask-image:radial-gradient(closest-side,#000 70%,transparent); transform:translate(-50%,-50%);
+}
+#pixy:active { cursor:grabbing }
+#pixy:focus-visible, #pixy-panel :is(a,button):focus-visible, .pixy-found {
+  outline:2px solid #ffd392 !important; outline-offset:3px; box-shadow:0 0 25px #ff163d80;
+}
+html:has(#pixy-panel[open]) { overflow:hidden }
+#pixy-panel {
+  --paper:#fff1dd; --peach:#ffbbb0;
+  margin:auto; padding:0; width:min(354px,94vw); max-width:none; max-height:94dvh;
+  background:radial-gradient(ellipse 90% 160px at 50% 14%,#86142650,transparent),#100c18;
+  color:var(--paper); text-align:center; font:400 16px/1.35 var(--serif,Georgia,serif);
+  border:1px solid #fea59563; border-radius:24px; overscroll-behavior:contain;
+  box-shadow:0 20px 100px #000a; user-select:none;
+}
+#pixy-panel::backdrop { background:#03010cca; backdrop-filter:blur(6px) }
+#pixy-panel [data-portrait] {
+  position:static; width:300px; max-width:100%; height:auto; cursor:pointer; margin:auto; display:block;
+}
+#pixy-panel h2, #pixy-panel .pixy-brand {
+  font:400 32px/1.25 var(--serif,Georgia,serif); letter-spacing:.22em; margin:0; color:var(--paper);
+}
+#pixy-panel p, #pixy-panel .pixy-brand small {
+  display:block; font:400 10px/1.65 var(--hud,monospace); text-transform:uppercase; letter-spacing:.16em;
+  color:var(--peach); margin:2px 0 16px;
+}
+#pixy-panel .pixy-options { margin:0 24px; border-top:1px solid #ffc2ac32 }
+#pixy-panel .pixy-options :is(a,button) {
+  display:flex; width:100%; align-items:center; justify-content:space-between;
+  min-height:50px; border-bottom:1px solid #ffc2ac32; padding:2px 6px; font-size:17px;
+}
+#pixy-panel .pixy-options span { color:var(--peach) }
+#pixy-panel :is(button,a):hover { color:white; text-shadow:0 0 8px #ff906f }
+#pixy-panel [data-rest], #pixy-panel [data-motion] { color:var(--peach); font:13px/1.2 system-ui; min-height:46px; margin-inline:8px }
+#pixy-panel [data-close], #pixy-panel [data-reset] {
+  font:26px/1 Georgia,serif; width:44px; height:44px; border:1px solid #ffebc952;
+  border-radius:50%; background:#05081570;
+}
+#pixy-panel:not(.pixy-grove) [data-close] { position:absolute; top:10px; right:10px; }
+#pixy-panel.pixy-grove {
+  width:100vw; height:100dvh; max-height:none; border:0; border-radius:0; overflow:hidden;
+  background:linear-gradient(#0105149c,transparent 28%,#0004161c 66%,#010515ec),
+    url('../../public/artwork/pixy-grove.webp') 52% 50% / cover no-repeat,#061330;
+}
+#pixy-panel [data-pool], #pixy-panel .pixy-sky {
+  position:absolute; inset:0; width:100%; height:100%; display:block; touch-action:none;
+}
+#pixy-panel .pixy-sky button {
+  position:absolute; width:54px; height:54px; border-radius:50%; transform:translate(-50%,-50%);
+}
+#pixy-panel .pixy-sky [data-pet] { width:clamp(46px,11vmin,98px); height:clamp(46px,11vmin,98px) }
+#pixy-panel .pixy-sky [data-star]:hover { box-shadow:0 0 15px #ffc48057,inset 0 0 10px #ffe98536 }
+#pixy-panel .pixy-brand {
+  position:absolute; top:max(22px,env(safe-area-inset-top)); left:4vw;
+  text-align:left; pointer-events:none; text-shadow:0 2px 16px #01040b;
+}
+#pixy-panel .pixy-actions {
+  position:absolute; top:max(22px,env(safe-area-inset-top)); right:4vw;
+  display:flex; align-items:center; gap:10px; z-index:1;
+}
+#pixy-panel .pixy-verse {
+  position:absolute; left:50%; bottom:max(5.6vh,env(safe-area-inset-bottom)); width:96%;
+  transform:translateX(-50%); text-shadow:0 2px 10px #030411; pointer-events:none;
+}
+#pixy-panel .pixy-verse :is(a,[data-wish]) {
+  font:italic 400 clamp(26px,4.5vmin,46px)/1.35 var(--serif,Georgia,serif);
+}
+#pixy-panel .pixy-verse a { pointer-events:auto; padding:5px 10px; color:#ffdebf }
+#pixy-panel .pixy-verse small {
+  display:block; text-transform:none; letter-spacing:.02em; margin-top:6px;
+  font:400 clamp(12px,1.6vmin,16px)/1.5 system-ui; color:#edd8cf; text-wrap:balance;
+}
+#pixy-panel [data-tally] { display:flex; justify-content:center; gap:13px; margin-bottom:13px }
+#pixy-panel [data-tally] i {
+  width:7px; height:7px; border:1px solid #eac094; transform:rotate(45deg);
+}
+#pixy-panel [data-tally] .on { background:#fff5c2; box-shadow:0 0 6px #ff113d,0 0 12px #ff2649 }
+@media(max-width:600px), (max-height:540px) {
+  #pixy-panel .pixy-brand { font-size:23px; top:max(20px,env(safe-area-inset-top)) }
+  #pixy-panel .pixy-brand small { display:none }
+  #pixy-panel .pixy-actions { top:max(12px,env(safe-area-inset-top)); gap:5px }
+  #pixy-panel .pixy-verse { bottom:max(3vh,env(safe-area-inset-bottom)) }
+}
+@media(max-height:540px) {
+  #pixy-panel [data-tally] { margin-bottom:4px }
+  #pixy-panel .pixy-verse :is(a,[data-wish]) { font-size:21px }
+  #pixy-panel .pixy-verse small { margin-top:0 }
+  #pixy-panel .pixy-verse { bottom:2vh }
+}
+#pixy.pixy-reading { clip-path:circle(13px) }
+#pixy.pixy-reading canvas { width:39px; height:39px }
+body:has(#pixy.pixy-reading) #main #reading-firefly > svg { visibility:hidden }
+#pixy-panel [data-portrait] { mask-image:linear-gradient(transparent,#000 15%,#000 86%,transparent) }
+#pixy-panel [hidden] { display:none }

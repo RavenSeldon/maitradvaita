@@ -86,7 +86,9 @@ export function mountFirefly(main, light) {
   function clear() {
     size.disconnect();
     marker.classList.remove('returning');
+    const marked=marker.isConnected;
     marker.remove();
+    if (marked) document.dispatchEvent(new Event('palace-firefly-clear'));
     for (const effect of marker.getAnimations({subtree:true})) effect.cancel();
     host?.removeAttribute('data-firefly-host');
     host = point = null;
@@ -105,6 +107,7 @@ export function mountFirefly(main, light) {
     if (!rows.length) return;
     const rect = letter(point.node,point.offset);
     paint(nearest(rows,rect.top+rect.height/2));
+    document.dispatchEvent(new Event('palace-firefly-align'));
   }
   function reveal() {
     if (!valid()) return;
@@ -121,6 +124,7 @@ export function mountFirefly(main, light) {
     const text = block.textContent;
     host.append(marker);
     size.observe(host);
+    document.dispatchEvent(new Event('palace-firefly-mark'));
     places.delete(pageKey);
     places.set(pageKey,{text,offset:point.offset,
       index:[...main.querySelectorAll(prose)].indexOf(block),nodeIndex:textNodes(block).indexOf(point.node)});
@@ -221,13 +225,15 @@ export function mountFirefly(main, light) {
       if (enabled && pageKey) frame = requestAnimationFrame(resume);
     },
     controls() {
-      if (!pageKey) return '';
+      const call = '<button type="button" data-call-pixy aria-haspopup="dialog"><span>Call PIXY · Firefly guide</span><b aria-hidden="true">✦</b></button>';
+      if (!pageKey) return '<section class="firefly-tools">' + call + '</section>';
       return `<section class="firefly-tools">
         <button type="button" data-firefly-switch role="switch" aria-checked="${enabled}" aria-label="Firefly reading light" aria-describedby="firefly-hint">
           ${wings}<span>Firefly<small id="firefly-hint">Tap a line to mark it.<br>J next · K previous</small></span>
           <b aria-hidden="true">${enabled?'On':'Off'}</b>
         </button>
         ${enabled && valid() && readable(host) ? '<button type="button" data-firefly-return>Return to my line <span aria-hidden="true">↶</span></button>' : ''}
+        ${call}
       </section>`;
     },
     toggle() {

@@ -1,4 +1,5 @@
-import { mountFirefly } from './firefly.js';
+import { callPixy, visitPixy } from './pixy-entry.js';
+import { mountFirefly } from './firefly.js?v=pixy';
 import { resolveRoomRoute } from '../core/room-routes.js';
 import { esc, recordLink, recordName } from './constellation.js';
 import { realms, realmFor } from './realms.js';
@@ -136,7 +137,10 @@ export function mountRedThread() {
     sheet.showModal();
   });
   sheet.addEventListener('click', event => {
-    if (event.target.closest('[data-firefly-switch]')) {
+    if (event.target.closest('[data-call-pixy]')) {
+      sheet.close();
+      callPixy('guide');
+    } else if (event.target.closest('[data-firefly-switch]')) {
       sheet.close();
       fly.toggle();
     } else if (event.target.closest('[data-firefly-return]')) {
@@ -165,6 +169,7 @@ export function mountRedThread() {
     sheet.replaceChildren();
     view = visible;
     chambers = rooms;
+    visitPixy(screen);
     fly.visit(screen, view.layers);
     if (screen === 'cosmos') {
       light.remove(); sheet.remove();
