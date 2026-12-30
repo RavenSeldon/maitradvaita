@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { shelf, locator } from '../src/app/pixy-memory.js';
 import { nearestDoor } from '../src/app/pixy-scout.js';
-import { flight, chase, drift, coast } from '../src/app/pixy-flight.js';
+import { flight, chase, drift, coast, pursuit, flicker } from '../src/app/pixy-flight.js';
 
 function memory() {
   let raw=null;
@@ -92,4 +92,30 @@ test('Momentum follows the flick, stays bounded, and fades when held',()=>{
   assert.ok(Math.hypot(fast.x,fast.y)<=88.001);
   assert.ok(coast(2000,0,350).x<1);
   assert.deepEqual(coast(0,0,0),{x:0,y:0});
+});
+test('The spark leads the flight, then leaves the link clear',()=>{
+  const start={x:820,y:205}, perch={x:390,y:360}, edge={x:390,y:397};
+  const sample=t=>pursuit(start,perch,edge,t);
+  assert.deepEqual(sample(0).body,start);
+  assert.deepEqual(sample(.18).body,start);
+  assert.ok(sample(.18).spark.x<start.x);
+  assert.ok(sample(.55).body.x>sample(.55).spark.x);
+  const landing=sample(2);
+  assert.deepEqual(landing.body,perch);
+  assert.deepEqual(landing.spark,edge);
+  assert.equal(landing.light,0);
+  assert.ok(landing.arrived);
+});
+test('The glimmer and PIXY turn inwards and meet back at the perch',()=>{
+  for(const side of [1,-1]){
+    const origin={x:side===1?30:290,y:220};
+    for(let i=0;i<=280;i++){
+      const f=flicker(origin,i/100,side,-1);
+      for(const p of [f.body,f.spark]){
+        assert.ok((p.x-origin.x)*side>=0 && p.x>=30 && p.x<=290);
+        assert.ok(Math.abs(p.y-origin.y)<100);
+      }
+      if(i>=260) assert.deepEqual(f.body,origin);
+    }
+  }
 });

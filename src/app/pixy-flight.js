@@ -49,3 +49,40 @@ export function coast(vx,vy,delay) {
   const k=Math.min(.105,88/(Math.hypot(vx,vy)||1))*Math.exp(-delay/65);
   return {x:vx*k,y:vy*k};
 }
+
+// The scout looks up first, then follows a spark. Both take the same bowed
+// route, a fraction of a second apart. The spark fades into the door.
+export function pursuit(from,to,edge,seconds) {
+  const distance=Math.hypot(to.x-from.x,to.y-from.y);
+  const duration=.53+Math.min(.54,distance/940);
+  const bow=Math.min(94,Math.max(22,distance*.24),Math.max(0,Math.min(from.y,to.y)-42));
+  const ease=t=>t<=0?0:t>=1?1:t*t*(3-2*t);
+  const here=(p,end)=>({
+    x:from.x+(end.x-from.x)*p,
+    y:from.y+(end.y-from.y)*p-4*bow*p*(1-p)
+  });
+  const progress=ease((seconds-.21)/duration);
+  const spark=ease(seconds/(duration+.08));
+  return {
+    body:here(progress,to),spark:here(spark,edge),
+    light:ease(seconds/.16)*(1-ease((seconds-duration)/.34)),
+    arrived:seconds>=duration+.34
+  };
+}
+
+// A firefly trying to catch a wandering glimmer. Stay on the inside of
+// the screen even if the visitor drops her right against an edge.
+export function flicker(from,seconds,side,rise) {
+  const phase=t=>Math.PI*Math.min(1,Math.max(0,t/2.32));
+  const point=(t,radius)=>{
+    const p=phase(t), reach=Math.sin(p)**2*radius;
+    return {
+      x:from.x+side*reach*(.7+.3*Math.sin(4*p)),
+      y:from.y+rise*reach*(.32+.45*Math.cos(4*p))
+    };
+  };
+  return {
+    body:point(seconds-.24,86),spark:point(seconds,121),
+    light:Math.min(1,Math.sin(phase(seconds))**2*4),arrived:seconds>=2.56
+  };
+}

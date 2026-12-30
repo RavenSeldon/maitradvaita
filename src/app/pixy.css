@@ -284,3 +284,40 @@ body:has(#red-thread[data-pixy]) #main a.pixy-found {
     transform:scaleY(0); transition:none;
   }
 }
+
+/* Her play cue and the landing light share the grove's warm starlight. */
+#pixy-panel .pixy-options [data-accompany][hidden] {display:none}
+#pixy-panel .pixy-options [data-accompany] {
+  color:#ffe4c4;
+  background:linear-gradient(90deg,transparent,#ff174316 65%,transparent);
+}
+#pixy-panel .pixy-options [data-accompany] span {
+  font:25px/1 Georgia,serif; color:#ffac91; text-shadow:0 0 11px #ff303c;
+}
+#pixy .pixy-mote {
+  display:block; position:absolute; top:21px; left:21px; width:6px; height:6px;
+  pointer-events:none; opacity:0; background:#fff5cb; border-radius:50%;
+  box-shadow:0 0 4px #fff8af,0 0 9px 3px #ffab37,0 0 18px 6px #ff44224f;
+}
+#pixy .pixy-mote::before {
+  content:''; position:absolute; inset:-7px; background:#fffbd9;
+  clip-path:polygon(0 50%,43% 44%,50% 0,57% 44%,100% 50%,57% 56%,50% 100%,43% 56%);
+}
+@media(prefers-reduced-motion:no-preference) {
+  #pixy[data-reply=cuddle]::before {
+    content:'♥'; color:#ffd7cd; font:19px/1 Georgia,serif;
+    position:absolute; left:0; top:-18px; width:100%; text-align:center;
+    pointer-events:none; text-shadow:0 0 6px #ff263b,0 0 13px #ff183c;
+    animation:pixy-cuddle 1.15s ease-out forwards;
+  }
+  @keyframes pixy-cuddle {
+    0% { opacity:0; transform:translateY(12px) scale(.45) }
+    26% { opacity:1; transform:translateY(0) scale(1.2) }
+    60% { opacity:1; transform:translateY(-4px) }
+    100% { opacity:0; transform:translateY(-18px) scale(.8) }
+  }
+  #main a.pixy-scout {
+    box-shadow:inset 0 1px #ffb892, inset 0 27px 35px -28px #ff3840,0 -4px 14px -7px #ff263b;
+    text-shadow:0 0 10px #ff944641;
+  }
+}

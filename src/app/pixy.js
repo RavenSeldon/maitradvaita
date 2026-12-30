@@ -1,6 +1,6 @@
 import {mobileGuide} from './pixy-mobile.js';
 import {places} from './pixy-memory.js';
-import {drift, coast, flight as trajectory} from './pixy-flight.js';
+import {drift, coast, pursuit, flicker, flight as trajectory} from './pixy-flight.js';
 import {scout} from './pixy-scout.js';
 import { drawPixy, clamp } from './pixy-form.js';
 import { mountGrove } from './pixy-grove.js';
@@ -32,7 +32,7 @@ function doors() {
 }
 function priority(a) {
   if (a.matches('.breadcrumb,[href="#/"]')) return 2;
-  return a.matches('.realm-system-entry,.room-turn a,.realm-chamber-door,.echo-door,.realm-star,.realm-ribbon a,.chamber-rooms-nav a') ? 0 : 1;
+  return a.matches('.trace-record-link,.realm-system-entry,.room-turn a,.realm-chamber-door,.echo-door,.realm-star,.realm-ribbon a,.chamber-rooms-nav a') ? 0 : 1;
 }
 
 export function createGuide(rest) {
@@ -43,8 +43,12 @@ export function createGuide(rest) {
   pet.translate=false;
   pet.setAttribute('aria-label','PIXY · Firefly guide');
   pet.setAttribute('aria-haspopup','dialog');
-  pet.title='PIXY · Tap for a door, drag to move';
+  pet.title='PIXY · Tap for a door, hold to pet, drag to move';
   pet.innerHTML='<canvas width="264" height="264" aria-hidden="true"></canvas>';
+  const mote=document.createElement('i');
+  mote.className='pixy-mote';
+  mote.setAttribute('aria-hidden','true');
+  pet.append(mote);
   const c=pet.firstChild.getContext('2d');
   const panel=document.createElement('dialog');
   panel.id='pixy-panel';
@@ -56,7 +60,14 @@ export function createGuide(rest) {
   let x=0, y=0, dx=0, dy=0, yaw=0, mood=0, pitch=0;
   const path=trajectory();
   let turn=0, circle=0, look=0, gaze=0, bank=0, reach=0, ceiling=40, floor=0;
-  let blockedClick=false, hover=false, mobile;
+  let blockedClick=false, hover=false, mobile, trip, hold;
+  let affection=0, attention=0, watchX=0, watchY=0;
+  function cuddle() {
+    mood=1.3;
+    affection=1.05;
+    pet.dataset.reply='cuddle';
+    draw();
+  }
   // "Fly with me" grants movement only for this play session. Keep the
   // visitor's palace / wing setting intact when she returns to Trail.
   const still=()=>mobile?.playing() ? reduced.matches : palaceStill();
@@ -75,7 +86,8 @@ export function createGuide(rest) {
   }
   function react(streak) {
     mobile?.renew();
-    if (streak<2 || still()) return;
+    if (still()) return;
+    if (streak===1) {mood=.54;return;}
     pet.dataset.reply=streak===2?'loop':'tumble';
     mood=1.1;
     circle=streak===2?1:0;
@@ -111,6 +123,7 @@ export function createGuide(rest) {
     target=null;
   }
   function land(u,v,reading=false) {
+    trip=null;
     const wasReading=pet.classList.contains('pixy-reading');
     pet.classList.toggle('pixy-reading',reading);
     if (reading) turn=circle=mood=0;
@@ -118,7 +131,7 @@ export function createGuide(rest) {
     dy=reading?clamp(v,12,innerHeight-44):clamp(v,ceiling,floor);
     if (still() || reading || wasReading) draw();
   }
-  function perch(el) {
+  function perch(el,curious=false) {
     if (mobile && !mobile.playing()) return;
     const b=el?.getBoundingClientRect();
     if (!b || b.bottom<20 || b.top>innerHeight-20) return land(innerWidth-48, Math.max(ceiling+34, innerHeight*.31));
@@ -127,9 +140,31 @@ export function createGuide(rest) {
       const left=b.left>=24 || b.left>=innerWidth-b.right;
       return land(left?b.left-15:b.right+15,b.top+b.height/2,true);
     }
-    if (b.left>62) land(b.left-34,b.top+b.height/2);
-    else if (innerWidth-b.right>62) land(b.right+34,b.top+b.height/2);
-    else land(clamp(b.right-12,40,innerWidth-40),b.top>85?b.top:b.bottom);
+    // Leave the whole door and its neighbours available, even in a row of
+    // closely packed links. The spark can reach where her wings cannot fit.
+    const mx=b.left+b.width/2,my=b.top+b.height/2;
+    const near=clamp(b.right-24,38,innerWidth-38);
+    const spots=[[b.left-38,my],[b.right+38,my],[near,b.top-36],[mx,b.top-36],
+      [near,b.bottom+36],[mx,b.bottom+36],[b.left+27,b.top-36]];
+    const safe=([u,v])=>{
+      if (u<32 || u>innerWidth-32 || v<ceiling || v>floor) return false;
+      for (const x of [u-23,u,u+23]) for (const y of [v-23,v,v+23]) {
+        const here=document.elementsFromPoint(x,y).find(node=>!pet.contains(node));
+        if (here?.closest('a,button,summary,input,textarea,select,[role=button],[contenteditable]')) return false;
+      }
+      return true;
+    };
+    const [u,v]=spots.find(safe)||[innerWidth-42,innerHeight*.31];
+    land(u,v);
+    if (curious && !still()) {
+      const edge={x:clamp(u,b.left,b.right),y:clamp(v,b.top,b.bottom)};
+      trip={from:{x,y},to:{x:dx,y:dy},edge,start:t};
+      watchX=clamp((edge.x-x)/90,-1,1);
+      watchY=clamp((edge.y-y)/90,-1,1);
+    }
+  }
+  function play() {
+    trip={from:{x:dx,y:dy},start:t,side:dx>innerWidth/2?-1:1,rise:dy>(floor+ceiling)/2?-1:1};
   }
   function guideTo(el) {
     clearDoor();
@@ -148,7 +183,6 @@ export function createGuide(rest) {
     if (mobile && !mobile.playing() && !panel.open) return;
     const reading=pet.classList.contains('pixy-reading') && !panel.open;
     const quiet=still() || reading;
-    if (!mobile && !quiet && now-last<1000/40) { frame=requestAnimationFrame(draw);return; }
     const portrait=panel.open && panel.querySelector('[data-portrait]');
     const dt=quiet?0:clamp((now-last)/1000,0,.05);
     last=now;
@@ -160,30 +194,59 @@ export function createGuide(rest) {
     const called=pet.dataset.scout==='called';
     const waiting=pet.dataset.scout==='found';
     const held=pointer?.drag;
-    const free=mobile?.playing() && !quiet && !portrait && !pointer && !turn && !circle && !called;
+    const chasing=pet.dataset.scout==='chasing';
+    const seeking=chasing || pet.dataset.scout==='seeking';
+    if ((!seeking && !waiting) || quiet || held) trip=null;
+    const age=trip?t-trip.start:0;
+    const approach=trip && (chasing?flicker(trip.from,age,trip.side,trip.rise):pursuit(trip.from,trip.to,trip.edge,age));
+    const inquisitive=!!approach && !approach.arrived;
+    const arrived=waiting && !!trip && !inquisitive;
+    affection=quiet?0:Math.max(0,affection-dt);
+    const snuggle=Math.sin(Math.PI*affection/1.05);
+    const free=!quiet && !portrait && !pointer && !hover && !target && !marker() &&
+      !turn && !circle && !called && !seeking && !waiting;
+    const roaming=mobile || ['realm','node','systems','chamber','chambers'].includes(document.body.dataset.screen);
     const room=free?Math.max(0,Math.min(1,(dx-24)/25,(innerWidth-dx-24)/25,(dy-ceiling+4)/20,(floor-dy+4)/20)):0;
-    reach=quiet?0:reach+(room-reach)*(1-Math.exp(-dt*5));
+    reach=quiet?0:reach+(room*(roaming?1:.18)-reach)*(1-Math.exp(-dt*5));
     const wander=reach?drift(t,reach):{x:0,y:0};
     const phase=circle*Math.PI*2;
     const loop=Math.sin(phase/2)*Math.max(0,Math.min(36,dx-16,innerWidth-dx-16,dy-12,innerHeight-dy-12));
+    const aim=inquisitive?approach.body:{x:dx,y:dy};
     const {x:u,y:v,vx,vy}=quiet?path.snap(dx,dy):path.step(
-      dx+wander.x+loop*Math.cos(phase),dy+wander.y+loop*Math.sin(phase),dt,
-      held?(mobile?33:24):called?15:10);
+      aim.x+wander.x+loop*Math.cos(phase),clamp(aim.y,ceiling,floor)+wander.y+loop*Math.sin(phase)-7*snuggle,dt,
+      held?33:inquisitive?22:called?15:10);
     x=u;y=v;
-    bank=!mobile?clamp(vx/1200,-1,1):quiet?0:bank+(Math.tanh(vx/730)-bank)*(1-Math.exp(-dt*16));
+    bank=quiet?0:bank+(Math.tanh(vx/730)-bank)*(1-Math.exp(-dt*16));
     const tilt=quiet?0:Math.sin(t*2.1+.33*Math.sin(t*3.4));
-    const arc=mobile?Math.min(30,bank*bank*35,Math.max(0,y-ceiling)):Math.min(42,Math.abs(vx)*.032,Math.max(0,y-36));
-    look+=(yaw-look)*(1-Math.exp(-dt*9));
-    gaze+=(pitch-gaze)*(1-Math.exp(-dt*9));
-    if (!mobile || !portrait) {
-      const left=mobile?x-24:Math.round(x-24);
-      const top=mobile?y-24+tilt*2-arc:Math.round(y-24+tilt*3-arc);
-      pet.style.transform='translate3d('+left+'px,'+top+'px,0)';
+    const arc=inquisitive?0:Math.min(30,bank*bank*35,Math.max(0,y-ceiling));
+    // Her eyes find the spark before she moves. At the door she dips,
+    // looks into the opening, then turns back to the visitor.
+    if (chasing && approach) {
+      watchX=clamp((approach.spark.x-x)/45,-1,1);
+      watchY=clamp((approach.spark.y-y)/45,-1,1);
+      if (age>1.95 && age<2.3) mood=.52;
+    }
+    const dip=arrived && age<2.2 ? Math.sin(Math.PI*clamp((age-1.22)/.9,0,1))**2 : 0;
+    if (arrived) {
+      watchX=clamp((trip.edge.x-x)/32,-1,1);
+      watchY=clamp((trip.edge.y-y)/32,-1,1);
+    }
+    attention=quiet?0:attention+((trip && age<2.12?1:0)-attention)*(1-Math.exp(-dt*8));
+    look+=(yaw*(1-attention)+watchX*attention-look)*(1-Math.exp(-dt*10));
+    gaze+=(pitch*(1-attention)+watchY*attention-gaze)*(1-Math.exp(-dt*10));
+    if (!portrait) {
+      const top=y+tilt*2-arc+dip*watchY*6;
+      const left=x+dip*watchX*6;
+      pet.style.transform='translate3d('+(left-24)+'px,'+(top-24)+'px,0)';
+      if (inquisitive) {
+        mote.style.transform='translate3d('+(approach.spark.x-left)+'px,'+(approach.spark.y-top)+'px,0)';
+        mote.style.opacity=approach.light;
+      } else if (mote.style.opacity!=='0') mote.style.opacity=0;
       c.clearRect(0,0,264,264);
-      drawPixy(c,132,132,29,{time:quiet?0:t,yaw:quiet?0:bank*.55+look*(waiting?.62:.29),
-        pitch:quiet?0:gaze*.21+(mobile?Math.tanh(vy/700)*.15:0),
-        roll:quiet?0:bank*.28+(waiting?.2:.08)*tilt+Math.PI*2*turn*turn*(3-2*turn),
-        speed:Math.abs(bank),joy:mood>.3?1:0,small:!!mobile});
+      drawPixy(c,132,132,29,{time:quiet?0:t,yaw:quiet?0:bank*.51+look*(.36+attention*.31),
+        pitch:quiet?0:gaze*.25+Math.tanh(vy/700)*.14,
+        roll:quiet?0:bank*.3+(waiting?.2:.08)*tilt+.27*snuggle+Math.PI*2*turn*turn*(3-2*turn),
+        speed:Math.abs(bank),joy:mood>.3||dip>.73?1:0,small:true});
     }
     if (portrait) {
       const brush=portrait.getContext('2d');
@@ -211,15 +274,15 @@ export function createGuide(rest) {
     toggle.textContent=still()?'Wake wings':'Still wings';
     const fly=panel.querySelector('[data-accompany]');
     if (fly) {
+      fly.hidden=!mobile && reduced.matches;
       fly.firstChild.textContent=reduced.matches?'Bring PIXY out ':'Fly with me ';
-      fly.setAttribute('aria-label',reduced.matches?'Bring PIXY out':'Fly with me. Wakes wings until you scroll or pause.');
+      fly.setAttribute('aria-label',reduced.matches?'Bring PIXY out':mobile?'Fly with me. Wakes wings until you scroll or pause.':'Fly with me. Wake wings and explore together.');
     }
     const hint=panel.querySelector('.pixy-tip');
     if (hint) {
       hint.hidden=!mobile && reduced.matches;
-      if (mobile) hint.textContent=reduced.matches?'Drag me to move. Scroll to tuck me away.':
-        still()?'I’ll fly with you until you scroll or pause.':'Drag me to fly. Tap twice for a loop. Scroll to tuck me away.';
-      else hint.textContent=still()?'Wake my wings to explore together.':'Tap open space to call me. Tap twice for a little mischief.';
+      hint.textContent=reduced.matches?'Drag me to move. Scroll to tuck me away.':
+        'Hold me for a cuddle. Tap open space twice for a loop.';
     }
     document.dispatchEvent(new Event('pixy-motion'));
     draw();
@@ -243,9 +306,9 @@ export function createGuide(rest) {
       <div class="pixy-menu">
       ${document.getElementById('main') && !document.body.matches('.dojo-active,.encounter-active') && !marker() ? '<div class="pixy-tip"></div>' : ''}
       <div class="pixy-options">
+        ${(mobile || !marker()) && !document.body.matches('.dojo-active,.encounter-active')?'<button type="button" data-accompany>Fly with me <span aria-hidden="true">∞</span></button>':''}
         ${choice?'<button type="button" data-lead>Show me a door <span>↗</span></button>':''}
         ${marker()?'<button type="button" data-line>Find my line <span>↶</span></button>':''}
-        ${mobile?'<button type="button" data-accompany>Fly with me <span aria-hidden="true">∞</span></button>':''}
         <button type="button" data-play>Play in the grove <span>✦</span></button>
         <a href="${palace}#/systems">Palace map <span>◎</span></a>
       </div>
@@ -282,6 +345,9 @@ export function createGuide(rest) {
     panel.remove();
     mobile=null;
     pointer=null;
+    clearTimeout(hold);
+    trip=null;
+    attention=affection=watchX=watchY=0;
     hover=blockedClick=false;
     bank=reach=0;
     mood=turn=circle=look=gaze=yaw=pitch=0;
@@ -300,7 +366,7 @@ export function createGuide(rest) {
       if (book) remember();
       perch(marker());
       if(!mobile && restored && !still() && marker() && action==='visit') greet();
-      scout({pet,panel,mobile,still,marker,doors,land,perch,signal:life.signal,on,react,clearDoor,hover:()=>hover,
+      scout({pet,panel,mobile,still,marker,doors,land,perch,play,signal:life.signal,on,react,clearDoor,hover:()=>hover,
         history:book?.recent().map(stop=>stop.href) || [],explicit:()=>!!target});
       on(reduced,'change',()=>{mobile?.settle();override=undefined;motion();draw();});
       on(document,'visibilitychange',()=>draw());
@@ -330,6 +396,16 @@ export function createGuide(rest) {
         if (!e.isPrimary || e.button!==0) return;
         pet.setPointerCapture(e.pointerId);
         blockedClick=false;
+        if (!target && !marker() && !still()) {
+          turn=circle=reach=0;
+          path.snap(x,y);
+          land(x,y);
+        }
+        if (!still() && (mobile || !marker())) hold=setTimeout(()=>{
+          if (!pointer || pointer.drag || still() || document.hidden) return;
+          blockedClick=true;
+          cuddle();
+        },420);
         pointer={id:e.pointerId,x:e.clientX,y:e.clientY,time:e.timeStamp,vx:0,vy:0,drag:false};
       });
       on(pet,'pointermove',e=>{
@@ -338,6 +414,7 @@ export function createGuide(rest) {
         const du=u-pointer.x,dv=v-pointer.y;
         if (!pointer.drag && Math.hypot(du,dv)<7) return;
         if (!pointer.drag) {
+          clearTimeout(hold);
           pointer.drag=blockedClick=true;
           turn=circle=0;
           clearDoor();
@@ -352,14 +429,16 @@ export function createGuide(rest) {
       });
       function release(e) {
         if (pointer?.id!==e.pointerId) return;
+        clearTimeout(hold);
         if (pointer.drag && e.type==='pointerup') {
           const kick=coast(pointer.vx,pointer.vy,e.timeStamp-pointer.time);
           mood=.7;
-          if (mobile && !still()) land(dx+kick.x,dy+kick.y);
+          if (!still()) land(dx+kick.x,dy+kick.y);
         }
         pointer=null;
       }
       for (const type of ['pointerup','pointercancel','lostpointercapture']) on(pet,type,release);
+      on(pet,'contextmenu',e=>e.preventDefault());
       on(pet,'click',e=>{
         if (!e.detail || !blockedClick) invite();
         blockedClick=false;
@@ -374,9 +453,14 @@ export function createGuide(rest) {
         }
         if (hit('[data-motion]')) {override=!still();motion();return;}
         if (hit('[data-accompany]')) {
+          clearDoor();
+          if (!mobile) override=false;
           closePanel();
-          const from=mobile.accompany();
-          path.snap(from.x,from.y);
+          if (mobile) {
+            const from=mobile.accompany();
+            path.snap(from.x,from.y);
+          }
+          mood=.9;
           turn=circle=bank=reach=0;
           land(innerWidth-52,Math.min(innerHeight*.42,floor-32));
           draw();
