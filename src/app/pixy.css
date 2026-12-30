@@ -327,7 +327,9 @@ body:has(#red-thread[data-pixy]) #main a.pixy-found {
    Keep the touch target steady. Still wings and reduced motion take priority. */
 @media (prefers-reduced-motion:no-preference) {
   #pixy[data-mobile=companion] canvas, #pixy[data-mobile=perched] canvas {
-    width:92px; height:92px; transition:scale .55s ease !important;
+    /* Centre before scaling, so her core stays under the fingertip. */
+    width:92px; height:92px; margin:-46px 0 0 -46px; transform:none;
+    transition:scale .55s ease !important;
   }
   #pixy[data-mobile=perched] canvas { scale:.74 }
   #pixy[data-sway=on] canvas {

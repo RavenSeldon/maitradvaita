@@ -50,6 +50,11 @@ async function test(engine) {
     assert.ok(Math.abs(trace.at(-1).y-trace.at(-4).y)<.1);
     const animations=()=>pet.evaluate(el=>el.getAnimations({subtree:true}).map(a=>a.animationName));
     assert.ok((await animations()).includes('pixy-hover'));
+    const offset=await pet.evaluate(el=>{
+      const box=el.getBoundingClientRect(), ink=el.querySelector('canvas').getBoundingClientRect();
+      return Math.hypot(ink.left+ink.width/2-box.left-24,ink.top+ink.height/2-box.top-24);
+    });
+    assert.ok(offset<5,'core too far from touch centre: '+offset);
     const menu=async()=>{await p.tap('#red-thread');await p.tap('[data-call-pixy]');};
     await menu();
     if (await p.locator('[data-motion]').textContent()==='Wake wings') await p.tap('[data-motion]');
