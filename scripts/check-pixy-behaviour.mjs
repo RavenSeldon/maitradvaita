@@ -8,7 +8,7 @@ const reading='#/reading/motif-manjushri/motif-honest-mirror/all';
 for(const engine of [chromium,webkit]){
   const browser=await engine.launch();
   const mobile=engine===webkit;
-  const context=await browser.newContext({viewport:mobile?{width:390,height:844}:{width:1366,height:850},hasTouch:mobile});
+  const context=await browser.newContext({viewport:mobile?{width:390,height:844}:{width:1366,height:850},hasTouch:mobile,isMobile:mobile});
   const errors=[];
   context.on('page',p=>p.on('pageerror',e=>errors.push(e.message)));
   context.setDefaultTimeout(8000);
@@ -21,11 +21,26 @@ for(const engine of [chromium,webkit]){
   try {
     await p.goto(base+'/?pixy=guide#/realm/humanity');
     await tap('[data-motion]');
-    await tap('#pixy-panel [data-close]');
-    await p.locator('[data-scout=found]').waitFor();
-    const first=await p.locator('.pixy-scout').getAttribute('href');
-    assert.equal(first,'#/node/bookworm');
-    await shot('first');
+    const invite=async()=>{await tap('#red-thread');await tap('[data-call-pixy]');};
+    if (mobile) {
+      await tap('[data-lead]');
+      assert.equal(await p.locator('.pixy-found').getAttribute('href'),'#/node/bookworm');
+      await p.locator('#pixy-thread').waitFor({state:'attached'});
+      await p.waitForTimeout(260);await shot('arc');
+      await p.waitForTimeout(1000);
+      assert.equal(await p.locator('#pixy-thread').count(),0);
+      assert.equal(await p.locator('#pixy').isVisible(),false);
+      await shot('first');
+      await invite();
+      await tap('[data-accompany]');
+      await p.waitForTimeout(700);
+    } else {
+      await tap('#pixy-panel [data-close]');
+      await p.locator('[data-scout=found]').waitFor();
+      const first=await p.locator('.pixy-scout').getAttribute('href');
+      assert.equal(first,'#/node/bookworm');
+      await shot('first');
+    }
     const box=await p.locator('.realm-heading').boundingBox();
     const call=()=>press(box.x+box.width*.61,box.y+13);
     await call();
@@ -36,8 +51,15 @@ for(const engine of [chromium,webkit]){
     await p.waitForTimeout(720);
     await call();
     await p.locator('[data-reply=tumble]').waitFor();
-    await p.locator('[data-scout=found]').waitFor();
-    assert.equal(await p.locator('.pixy-scout').getAttribute('href'),'#/node/huma-n');
+    if (mobile) {
+      await p.waitForTimeout(2350);
+      assert.equal(await p.locator('.pixy-scout').count(),0);
+      await invite();await tap('[data-lead]');
+      assert.equal(await p.locator('.pixy-found').getAttribute('href'),'#/node/huma-n');
+    } else {
+      await p.locator('[data-scout=found]').waitFor();
+      assert.equal(await p.locator('.pixy-scout').getAttribute('href'),'#/node/huma-n');
+    }
     await p.waitForTimeout(650);await shot('found');
     await p.emulateMedia({reducedMotion:'reduce'});
     await p.locator('.pixy-scout').waitFor({state:'detached'});
@@ -57,7 +79,7 @@ for(const engine of [chromium,webkit]){
     assert.ok(!JSON.stringify(record).includes(before[0]));
     await p.close();p=await context.newPage();
     await p.goto(base+'/'+reading);
-    await p.locator('#pixy.pixy-reading').waitFor();
+    await p.locator(mobile?'#reading-firefly':'#pixy.pixy-reading').waitFor();
     await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(350);
     assert.deepEqual(await mark(),before);
     await shot('return');
@@ -68,7 +90,7 @@ for(const engine of [chromium,webkit]){
     await shot('places');
     await tap('[data-recent] a');
     await p.waitForURL('**/'+reading);
-    await p.locator('#pixy.pixy-reading').waitFor();
+    await p.locator(mobile?'#reading-firefly':'#pixy.pixy-reading').waitFor();
     await tap('#red-thread');await tap('[data-call-pixy]');await tap('[data-places] summary');
     await tap('[data-memory]');
     assert.equal(await saved(),null);

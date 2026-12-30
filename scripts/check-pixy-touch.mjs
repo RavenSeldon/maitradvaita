@@ -35,7 +35,7 @@ try {
   await wait(450);
   await p.tap('[data-motion]');
   await wait(560);
-  await p.tap('#pixy-panel [data-close]');
+  await p.tap('[data-accompany]');
   await wait(1050);
   const start=await point('#pixy'),end={x:104,y:440};
   await finger('touchStart',start);
@@ -84,24 +84,34 @@ try {
   }
   await p.tap('[data-door]');
   await p.waitForURL('**/#/realm/humanity');
-  await p.locator('#pixy').waitFor();
+  await p.locator('#red-thread[data-pixy=ember]').waitFor();
   console.log('Pet, continuous seven-star stroke, centre, door passed');
-  await wait(3900);
-  await p.locator('[data-scout=found]').waitFor();
+  const idle=async()=>{
+    assert.equal(await p.locator('#pixy').isVisible(),false);
+    assert.equal(await p.locator('[data-scout],.pixy-scout,#pixy-thread').count(),0);
+  };
+  const fly=async()=>{
+    await p.tap('#red-thread');await p.tap('[data-call-pixy]');await p.tap('[data-accompany]');
+    await p.locator('#pixy').waitFor();
+  };
+  await wait(3900);await idle();
+  await call();await wait(260);await idle();
+  await shot('ember');
+  await fly();await wait(600);
   await p.evaluate(()=>window.scrollBy(0,80));
   await wait(230);
   assert.ok(await p.evaluate(()=>scrollY>0));
-  assert.equal(await p.locator('[data-scout=found]').count(),0);
-  await p.locator('[data-scout=found]').waitFor();
+  await idle();
+  await wait(2400);await idle();
   await p.emulateMedia({reducedMotion:'reduce'});
-  await wait(250);
+  await fly();
   const rest=await point('#pixy');
   await wait(310);assert.deepEqual(await point('#pixy'),rest);
   await p.goto(base+'/#/');
   await p.locator('.cosmos-page').waitFor({state:'attached'});
   assert.equal(await p.locator('#pixy,[data-call-pixy],#pixy-panel').count(),0);
   assert.deepEqual(errors,[]);
-  console.log('Scroll pause, resumption, reduced motion and home passed');
+  console.log('Idle, ignored taps, scroll to rest, reduced motion and home passed');
 } catch(e) {
   console.log(errors);
   await shot('failure');

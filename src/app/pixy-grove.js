@@ -109,7 +109,7 @@ export function mountGrove(panel,still,palace) {
     });
     trail.length=sparks.length=0;
     drag=null;
-    if (!reset && oldW && oldH) {
+    if (touch && !reset && oldW && oldH) {
       x*=w/oldW;y*=h/oldH;
       aim(tx*w/oldW,ty*h/oldH);
     } else { x=tx=w*.5;y=ty=h*.46; }
@@ -208,11 +208,11 @@ export function mountGrove(panel,still,palace) {
     const mote=curious && range>35?chase(rest-chaseAt,range,side):null;
     const pursuit=mote?chase(rest-chaseAt-.32,range*.73,side):null;
     const space=clamp((range-12)/45,0,1);
-    const freedom=curious && !mote && rest<9 ? space*(lit.length?.33:1) : 0;
+    const freedom=touch && curious && !mote && rest<9 ? space*(lit.length?.33:1) : 0;
     float=calm?0:float+(freedom-float)*(1-Math.exp(-dt*4));
     const sway=drift(time,float*Math.min(1,r/22));
     const aimX=tx+(pursuit?.x||0)+sway.x,aimY=ty+(pursuit?.y||0)+sway.y;
-    const pose=calm?path.snap(tx,ty):path.step(aimX,aimY,dt,drag?30:12);
+    const pose=calm?path.snap(tx,ty):path.step(aimX,aimY,dt,drag?(touch?30:23):12);
     x=pose.x;y=pose.y;
     const speed=clamp(hypot(pose.vx,pose.vy)/1150,0,1);
     const ease=calm?1:1-Math.exp(-dt*11);

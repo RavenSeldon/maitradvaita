@@ -19,6 +19,13 @@ for (const engine of [chromium,webkit]) {
         assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
       };
       const tap=s=>touch?p.locator(s).tap():p.locator(s).click();
+      const invite=async()=>{
+        if (!touch) return tap('#pixy');
+        await p.locator('#red-thread[data-pixy=ember]').waitFor();
+        assert.equal(await pet.isVisible(),false);
+        await tap('#red-thread');
+        await tap('[data-call-pixy]');
+      };
       const pet=p.locator('#pixy'), panel=p.locator('#pixy-panel');
       await p.goto(origin+'/#/reading/motif-manjushri/motif-honest-mirror/all');
       await p.locator('.echo-reading blockquote').first().waitFor();
@@ -33,13 +40,13 @@ for (const engine of [chromium,webkit]) {
       await shot('guide');
       await tap("#pixy-panel [data-close]");
       await panel.waitFor({state:"hidden"});
-      await tap("#pixy");
+      await invite();
       await tap('[data-line]');
-      await p.locator('#pixy.pixy-reading').waitFor();
+      await p.locator(touch?'#reading-firefly':'#pixy.pixy-reading').waitFor();
       await shot('line');
       const mark=()=>p.locator('#reading-firefly').evaluate(el=>[el.style.top,el.parentNode.textContent]);
       const before=await mark();
-      await tap('#pixy');
+      await invite();
       await tap('[data-play]');
       assert.equal(await p.locator('#pixy-panel [data-motion]').isVisible(),!touch);
       await shot('grove');
@@ -47,7 +54,7 @@ for (const engine of [chromium,webkit]) {
       await shot('joy');
       await p.keyboard.press('Escape');
       assert.deepEqual(await mark(),before);
-      await tap('#pixy');
+      await invite();
       await tap('[data-play]');
       for (const i of [1,4,6,5,0,3,2]) await tap('[data-star="'+i+'"]');
       assert.equal(await panel.locator('[data-star][aria-pressed=true]').count(),7);
@@ -58,13 +65,14 @@ for (const engine of [chromium,webkit]) {
       await tap('[data-door]');
       await p.waitForURL('**/#/realm/humanity');
       await p.locator('[data-gallery=humanity]').waitFor();
-      await tap('#pixy');
+      await invite();
       await tap('[data-lead]');
       assert.equal(await p.locator('.pixy-found').getAttribute('href'),'#/node/bookworm');
+      if(touch) assert.equal(await p.locator('#pixy-thread').count(),0);
       await shot('found');
       await tap('.pixy-found');
       await p.waitForURL('**/#/node/bookworm');
-      await pet.waitFor();
+      await pet.waitFor({state:touch?'attached':'visible'});
       await p.evaluate(()=>location.hash='#/');
       await p.locator('.cosmos-page').waitFor({state:'attached'});
       assert.equal(await p.locator('#pixy,#pixy-panel,[data-call-pixy]').count(),0);
@@ -87,7 +95,7 @@ for (const engine of [chromium,webkit]) {
         await panel.locator('[data-motion]').waitFor({state:'hidden'});
       }
       await tap('#pixy-panel [data-close]');
-      await tap('#pixy');
+      await invite();
       await tap('[data-rest]');
       assert.equal(await pet.count(),0);
       await p.reload();

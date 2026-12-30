@@ -153,7 +153,7 @@ body:has(#pixy.pixy-reading) #main #reading-firefly > svg { visibility:hidden }
 #pixy-panel .pixy-sky button { touch-action:none }
 #pixy-panel .pixy-sky { -webkit-touch-callout:none; -webkit-user-select:none }
 #pixy-panel .pixy-sky [data-pet] { left:0; top:0; will-change:transform }
-@media (pointer:coarse), (max-width:600px), (max-height:540px) {
+@media (pointer:coarse) {
   #pixy:not(.pixy-reading) canvas { width:92px; height:92px }
   #pixy:not(.pixy-reading)::after { inset:-42px }
   #pixy-panel:not(.pixy-grove)[open] {
@@ -203,7 +203,7 @@ body:has(#pixy.pixy-reading) #main #reading-firefly > svg { visibility:hidden }
     border:1px solid #ffb58a69; background:linear-gradient(100deg,#72172ec9,#360e25cc); font-size:23px }
   #pixy-panel .pixy-verse a[hidden] { display:none }
 }
-@media (max-height:680px) {
+@media (pointer:coarse) and (max-height:680px) {
   #pixy-panel .pixy-cover { padding-bottom:7px }
   #pixy-panel [data-portrait] { width:min(38dvh,220px) }
   #pixy-panel .pixy-cover h2 { font-size:23px }
@@ -213,7 +213,7 @@ body:has(#pixy.pixy-reading) #main #reading-firefly > svg { visibility:hidden }
   #pixy-panel .pixy-verse small { font-size:12px; margin-top:2px }
   #pixy-panel [data-tally] { margin-bottom:6px }
 }
-@media (orientation:landscape) and (max-height:540px) and (min-width:500px) {
+@media (pointer:coarse) and (orientation:landscape) and (max-height:540px) and (min-width:500px) {
   #pixy-panel:not(.pixy-grove)[open] { width:min(94vw,740px); grid-template: minmax(0,1fr) auto / 43% 57% }
   #pixy-panel:not(.pixy-grove) [data-close] { left:8px; right:auto }
   #pixy-panel .pixy-cover {
@@ -228,4 +228,59 @@ body:has(#pixy.pixy-reading) #main #reading-firefly > svg { visibility:hidden }
   #pixy-panel .pixy-verse :is(a,[data-wish]) { font-size:19px }
   #pixy-panel .pixy-verse small { margin:0 }
   #pixy-panel [data-tally] { margin-bottom:3px }
+}
+
+/* One light, two resting places. Keep the Trail icon's original footprint
+   so changing the reading tool never shifts adjacent navigation controls. */
+#pixy[hidden] { display:none }
+#red-thread[data-pixy=ember] { position:relative }
+#red-thread[data-pixy=ember] svg { visibility:hidden }
+#red-thread[data-pixy=ember]::before {
+  content:''; position:absolute; pointer-events:none; left:23px; top:50%;
+  transform:translate(-50%,-50%) rotate(18deg); width:23px; height:19px;
+  background:#ffb299; clip-path:polygon(0 50%,42% 43%,50% 0,58% 43%,100% 50%,58% 57%,50% 100%,42% 57%);
+}
+#red-thread[data-pixy=ember]::after,
+body:has(#red-thread[data-pixy]) #main #reading-firefly::before,
+#pixy[data-mobile=ember]::after {
+  content:''; position:absolute; pointer-events:none; border-radius:50%;
+  width:10px; height:10px; inset:50% auto auto 23px; transform:translate(-50%,-50%);
+  background:radial-gradient(circle at 43% 42%,#fffbe6 14%,#ffb893 31%,#ff1534 55%,#a0002e 70%);
+  box-shadow:0 0 3px #ffcab5,0 0 8px #ff002c,0 0 15px #ff003c9c;
+}
+@media(max-width:520px) {
+  #red-thread[data-pixy=ember]::before, #red-thread[data-pixy=ember]::after { left:18px }
+}
+#pixy[data-mobile=ember] { transform:translate3d(calc(100vw - 58px),30vh,0) !important }
+#pixy[data-mobile=ember] canvas { visibility:hidden }
+#pixy[data-mobile=folding] { pointer-events:none }
+body:has(#red-thread[data-pixy]) #main #reading-firefly > svg { visibility:hidden }
+body:has(#red-thread[data-pixy]) #main #reading-firefly::before {
+  left:max(-11px,calc(6px - var(--wing))); width:7px; height:7px; animation:none;
+  box-shadow:0 0 3px #ffb9ab,0 0 7px #ff063b;
+}
+#pixy-thread {
+  position:fixed; inset:0; width:100%; height:100%; pointer-events:none; z-index:91;
+  fill:none; stroke-linecap:round; filter:drop-shadow(0 0 5px #ff283d);
+}
+body:has(#red-thread[data-pixy]) #main a.pixy-found {
+  outline:1px solid #ffb595 !important; outline-offset:2px;
+  box-shadow:inset 0 -1px #ff465b,inset 0 -20px 25px -18px #f11c304a;
+}
+@media (pointer:coarse) {
+  #pixy-panel .pixy-tip { font-size:13px; color:#e7bfb9; text-wrap:balance }
+  #pixy-panel .pixy-options [data-accompany] span { font-family:Georgia,serif; font-size:24px }
+  #pixy-panel .pixy-switches [data-motion][data-asleep=true] {
+    background:#ff806909; border-color:#fdaa8266; box-shadow:none;
+  }
+}
+/* WebKit may transfer hover from a dismissed sheet to the door beneath it.
+   Only explicit guidance, keyboard focus or a live press should light it. */
+@media (pointer:coarse) and (hover:none) {
+  body:has(#red-thread[data-pixy]) #main .realm-system-entry:hover:not(:active,:focus-visible,.pixy-found) {
+    background:transparent; box-shadow:none; color:inherit;
+  }
+  body:has(#red-thread[data-pixy]) #main .realm-system-entry:hover:not(:active,:focus-visible,.pixy-found)::after {
+    transform:scaleY(0); transition:none;
+  }
 }

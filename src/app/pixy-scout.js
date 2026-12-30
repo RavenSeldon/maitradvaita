@@ -11,7 +11,7 @@ export function nearestDoor(candidates,origin,seen) {
   return best;
 }
 
-export function scout({pet,panel,still,marker,doors,land,perch,signal,on,react,history,explicit,clearDoor,hover}) {
+export function scout({pet,panel,mobile,still,marker,doors,land,perch,signal,on,react,history,explicit,clearDoor,hover}) {
   const main=document.querySelector('#main');
   if (!main || document.body.matches('.dojo-active,.encounter-active,[data-screen=cosmos]')) return;
   const visited=new Set(history);
@@ -23,7 +23,7 @@ export function scout({pet,panel,still,marker,doors,land,perch,signal,on,react,h
     destination=null;
     delete pet.dataset.scout;
   };
-  const blocked=()=>document.hidden || still() || marker() ||
+  const blocked=()=>document.hidden || still() || (mobile?!mobile.playing():marker()) ||
     document.querySelector('dialog[open],.floating-panel:not([hidden])') ||
     !window.getSelection()?.isCollapsed || document.activeElement?.matches('input,textarea,select,[contenteditable=true]');
   function look(preferred) {
@@ -85,7 +85,8 @@ export function scout({pet,panel,still,marker,doors,land,perch,signal,on,react,h
     lastCall=now;
     // Leave the point of contact open for a second call.
     call={x:e.clientX+(e.clientX<innerWidth/2?44:-44),y:e.clientY};
-    plan(1900);
+    if (!mobile) plan(1900);
+    else next=setTimeout(clear,1500);
     pet.dataset.scout='called';
     land(call.x,call.y);
     react(streak);
@@ -93,7 +94,7 @@ export function scout({pet,panel,still,marker,doors,land,perch,signal,on,react,h
   // A sustained hover is curiosity. Don't trail every mouse movement or
   // compete with selection, keyboard focus, reading, scrolling or a live game.
   on(main,'pointerover',e=>{
-    if (explicit() || e.pointerType!=='mouse' || e.buttons || blocked() || pet.dataset.scout==='called') return;
+    if (mobile || explicit() || e.pointerType!=='mouse' || e.buttons || blocked() || pet.dataset.scout==='called') return;
     const link=e.target.closest('a[href]');
     if (link && !link.contains(e.relatedTarget) && link.origin===location.origin) plan(620,link);
   });
@@ -107,17 +108,10 @@ export function scout({pet,panel,still,marker,doors,land,perch,signal,on,react,h
   on(document,'selectionchange',()=>{if(!window.getSelection()?.isCollapsed) clear();});
   on(document,'keydown',clear);
   on(document,'pointerdown',clear);
-  function afterScroll() {
-    clear();
-    call=null;
-    if (gallery && matchMedia('(pointer:coarse)').matches && !explicit()) {
-      next=setTimeout(()=>look(),1800);
-    }
-  }
-  on(window,'resize',afterScroll);
-  on(window,'scroll',afterScroll,{passive:true});
-  on(panel,'close',()=>plan(3000));
+  on(window,'resize',clear);
+  on(window,'scroll',clear,{passive:true});
+  if (!mobile) on(panel,'close',()=>plan(3000));
   signal.addEventListener('abort',clear,{once:true});
   // Never start an unsolicited tour in the middle of a passage.
-  if (gallery) plan(3200);
+  if (!mobile && gallery) plan(3200);
 }
